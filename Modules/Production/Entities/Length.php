@@ -4,11 +4,13 @@ namespace Modules\Production\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 use DateTimeInterface;
 
 class Length extends Model
 {
+    use SoftDeletes;
     protected $guarded = [];
 
     public function user()
@@ -21,4 +23,9 @@ class Length extends Model
         return $date->format('Y-m-d H:i:s');
     }
 
+
+    public function buildingParts()
+    {
+        return $this->hasMany(BuildingPart::class);
+    }
 }

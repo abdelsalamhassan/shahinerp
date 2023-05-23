@@ -17,9 +17,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('jobs','JobsController@index')->name('jobs.index');
     Route::post('jobs','JobsController@store')->name('jobs.store');
-    Route::get('jobs/{job}/edit','JobsController@edit')->name('jobs.edit');
-    Route::put('jobs/{job}','JobsController@update')->name('jobs.update');
-    Route::delete('jobs/{id}','JobsController@delete')->name('jobs.delete');
+    Route::get('editJob','JobsController@edit')->name('jobs.edit');
+    Route::post('updateJob','JobsController@update')->name('jobs.update');
+    Route::delete('deleteJob','JobsController@delete')->name('jobs.delete');
     //</editor-fold>
 
     /* Zones */
@@ -46,9 +46,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('profileSizes','ProfileSizesController@index')->name('profileSizes.index');
     Route::post('profileSizes','ProfileSizesController@store')->name('profileSizes.store');
-    Route::get('profileSizes/{id}/edit','ProfileSizesController@edit')->name('profileSizes.edit');
-    Route::put('profileSizes/{profileSize}','ProfileSizesController@update')->name('profileSizes.update');
-    Route::delete('profileSizes/{id}','ProfileSizesController@destroy')->name('profileSizes.delete');
+    Route::get('profileSizes/edit','ProfileSizesController@edit')->name('profileSizes.edit');
+    Route::post('profileSizes/update','ProfileSizesController@update')->name('profileSizes.update');
+    Route::delete('profileSizes/delete','ProfileSizesController@destroy')->name('profileSizes.delete');
     //</editor-fold>
 
     /* Foremen*/
@@ -108,9 +108,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/buildings','BuildingsController@index')->name('buildings.index');
     Route::post('/building', 'BuildingsController@store')->name('building.store');
     Route::post('/buildings/getByZoneId/', 'BuildingsController@getBuildingsByZone')->name('buildings.byZone');
-    Route::get('/building/{id}', 'BuildingsController@edit')->name('building.edit');
-    Route::delete('/building/destroy/{id}', 'BuildingsController@destroy')->name('building.destroy');
-    Route::put('/building/update/{id}', 'BuildingsController@update')->name('building.update');
+    Route::get('/building/edit', 'BuildingsController@edit')->name('building.edit');
+    Route::delete('/building/destroy', 'BuildingsController@destroy')->name('building.destroy');
+    Route::post('/building/update', 'BuildingsController@update')->name('building.update');
     //</editor-fold>
 
     /* QcStatuses */
@@ -216,6 +216,10 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
 //    Route::get('/{jobId?}', 'ProductionController@index');
     Route::get('/', 'ProductionController@index')->name('pieces.completed.byBuilding');
+    Route::resource('preparation', 'PreparedPartsController');
+    Route::get('getProjectProfiles', 'PreparedPartsController@getProjectProfiles')->name('getProjProf');
+    Route::get('getProjectProfileLengths', 'PreparedPartsController@getProjectProfileLengths')->name('getProjProfLength');
+    Route::get('getProjectProfileLengthGrades', 'PreparedPartsController@getProjectProfileLengthGrades')->name('getProjProfLengthGrade');
 
     /* Lengths */
     Route::get('lengths' ,'LengthsController@index')->name('length.index');
@@ -223,5 +227,14 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('lengths/edit' ,'LengthsController@edit')->name('length.edit');
     Route::put('lengths' ,'LengthsController@update')->name('length.update');
     Route::delete('lengths/{id}' ,'LengthsController@destroy')->name('length.delete');
+
+
+    ////////////////Grade Route///////////////////////////////
+    Route::get('/grades', 'GradeController@index');
+    Route::post('/grades', 'GradeController@store')->name('grade.store');
+    Route::get('/editGrade', 'GradeController@edit')->name('grade.edit');
+    Route::post('/editGrade', 'GradeController@update')->name('grade.update');
+    Route::delete('/deleteGrade', 'GradeController@destroy')->name('grade.destroy');
+
 
 });
