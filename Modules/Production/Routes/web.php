@@ -53,11 +53,11 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /* Foremen*/
     //<editor-fold>
-    Route::get('foremen','FormenController@index')->name('foremen.index');
-    Route::post('foremen','FormenController@store')->name('foremen.store');
-    Route::get('foremen/{id}/edit','FormenController@edit')->name('foremen.edit');
-    Route::put('foremen/{foreman}','FormenController@update')->name('foremen.update');
-    Route::delete('foremen/{id}','FormenController@destroy')->name('foremen.delete');
+    Route::get('foremen','FormenController@index')->name('foreman.index');
+    Route::post('foremen','FormenController@store')->name('foreman.store');
+    Route::get('editForemen/edit','FormenController@edit')->name('foreman.edit');
+    Route::put('foremen','FormenController@update')->name('foreman.update');
+    Route::delete('delForemen','FormenController@destroy')->name('foreman.delete');
     //</editor-fold>
 
     /* Retrieves */

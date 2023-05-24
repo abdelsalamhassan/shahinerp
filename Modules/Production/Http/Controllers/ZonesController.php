@@ -119,6 +119,7 @@ class ZonesController extends Controller
 
         $zone_id = Zone::with('job.contract.customer','buildings')->find($request->id);
             return response()->json($zone_id);
+
     }
 
     /**

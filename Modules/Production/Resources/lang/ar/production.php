@@ -230,7 +230,17 @@
     'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
     'Adding has been failed'                               => 'فشلت عملية الاضافه',
     'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
-    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام'
+    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+
+
+      //PieceMarks
+      'all_foremen'    => 'جميع رؤساء العمال',
+      'foreman_name'      => 'اسم رئيس العمال',
+      'add_new_foreman' => 'اضافة رئيس عمال',
+      'select_foreman' => 'اختر رئيس عمال',
+      'select_area' => 'اختر منطقه',
+      'area_name' => 'اسم المنطقه',
+      'edit_foreman'    => 'تغيير رئيس العمال',
 
 
 ];
