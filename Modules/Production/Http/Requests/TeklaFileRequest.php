@@ -35,7 +35,7 @@ class TeklaFileRequest extends FormRequest
             'tekla_file' => [
                 'required',
                 'file',
-                'mimes:xlsx',
+                'mimes:xlsx,doc,pdf',
                 'max:1024'
             ],
 

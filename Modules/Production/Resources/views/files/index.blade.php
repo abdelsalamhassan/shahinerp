@@ -111,12 +111,12 @@
                                         <tr>
                                             <th>#</th>
                                             <th>id</th>
-                                            <th>{{__('File Name')}}</th>
+                                            <th>{{__('production::production.File Name')}}</th>
                                             <th>{{__('production::production.Job No.')}}</th>
                                             <th>{{__('production::production.Zone')}}</th>
                                             <th>{{__('production::production.Building')}}</th>
-                                            <th>{{__('Import Status')}}</th>
-                                            <th>{{__('Notes')}}</th>
+                                            <th>{{__('production::production.Import Status')}}</th>
+                                            <th>{{__('production::production.Notes')}}</th>
                                             <th>{{__('production::production.Created By')}}</th>
                                             <th>{{__('Create Time')}}</th>
                                             <th>{{__('production::production.Options')}}</th>
@@ -124,42 +124,7 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($dataFiles as $file)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{ $file->original_file_name }}</td>
-                                            <td style="direction: ltr;">{{ $file->building->zone->job->contract->Name }}</td>
-                                            <td>{{ $file->building->zone->name }}</td>
-                                            <td>{{ $file->building->name }}</td>
-                                            <td>
-                                                @if($file->is_imported)
-                                                    <i class="fa fa-lg  fa-check-circle text-success"></i>
-                                                @else
-                                                    <i class="fa fa-lg fa-times-circle text-danger"></i>
-                                                @endif
-                                            </td>
-                                            <td>{{$file->notes}}</td>
-                                            <td>{{$file->user->name}}</td>
-                                            <td style="direction: ltr;">{{$file->created_at}}</td>
-                                            <td>
-                                                @if(!$file->is_imported)
-                                                <form action="{{route('teklaFile.delete',$file->id)}}" class="inline-block frm_del_vClassification" method="post">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                                @endif
-
-                                                <a href="{{route('teklaFiles.download',$file->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
-                                                    <i class="fa fa-download"></i>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    @empty
-                                    @endforelse
-                                    </tbody> --}}
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
@@ -169,7 +134,7 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-    <div class="modal fade" id="teklaFileModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="teklaFileModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" >
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -181,12 +146,10 @@
             <div  class="modal-body">
               <form id="teklaForm" method="POST" role="form" enctype="multipart/form-data">
                   @csrf
-                  <input type="hidden" name="fileId" id="fileId" class="form-control"
-                  value="0">
                   <div class="form-body">
                     <div class="row">
                         <div class="form-group col-md-2" style="width: 500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                            <label class="control-label mb-10 text-left">{{__('production::production.Job Number')}}</label>
                             <select name="contract_id" id="contract_id" class="optional" required style="width: 40% !important;" >
                                 <option value=""></option>
                                 @forelse($strumisContracts as $contract)
@@ -196,11 +159,11 @@
                             </select>
                         </div>
                         <div class="form-group col-md-2" style="width: 500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                            <label class="control-label mb-10 text-left">{{__('production::production.Zone Name')}}</label>
                             <input id="zone_name" name="zone_name" type="text" class="form-control input-sm" value="{{ old('zone_name') }}" required style="width: 100% !important;">
                         </div>
                         <div class="form-group  col-md-2" style="width: 500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                            <label class="control-label mb-10 text-left">{{__('production::production.Building Name')}}</label>
                             <input id="building_name" name="building_name" type="text" class="form-control input-sm" value="{{ old('zone_name') }}" required style="width: 100% !important;">
                         </div>
                     </div>
@@ -344,64 +307,34 @@
        order: [[1, "desc"]]
    }); 
 
-    // Get Data For One Record To Update It
-    $('table#fileTable').on('click', ".edit_file_btn", function () {
-            var currentID = fileTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{route('teklaFile.edit')}}",
-                dataType: 'json',
-                type: 'GET',
-                data: {
-                    id: currentID,
-                },
-                beforeSend: function () {
-                    blockElement($('body'));
-                },
-                success: function (data) {
-                    console.log(data);
-                    $('input#fileId').val(data.id);
-                    $('select#contract_id').val(data.contract_id);
-                    $('input#zone_name').val(data.zone_name);
-                    $('input#building_name').val(data.building_name);
-                    $('input#tekla_file').val(data.tekla_file);
-                },
-                error: function () {
-                    showError('error', 'Unexpected error occurred');
-                },
-                complete: function () {
-                    $('body').unblock();
-                }
-            });
-
-            $('div#teklaFileModal').modal();
-        });
-
         
-           // Save File
+    // Save File
     $(document).on('click' , '#saveFile' , function(e){
         e.preventDefault();
-        let fileId = parseInt($('input#fileId').val());
-        console.log( $("input[name = 'name']").val());
         var formData = new FormData($('#teklaForm')[0]);
         $.ajax({
         type: 'post',
-        url : (!isNaN(fileId)) && fileId > 0 ? '{{ route('preparation.update')}}' : "{{ route('teklaFile.store') }}" ,
+        url : "{{ route('teklaFile.store') }}" ,
         data: formData,
+        processData: false,
+        cache:false,
+        contentType: false,
+        beforeSend: function () {
+            blockElement($('#teklaForm'));
+         },
         success: function(data){
+            console.log(data);
               if (data.success) {
                     showSuccess("Success", data.message);
-                }
-                if ((!isNaN(fileId)) && fileId > 0) {
-                    $('div#teklaFileModal').modal('hide');
                 }
                 resetForm();
                 fileTbl.draw();
         }, error:function(reject){
           showError('Error',reject.responseJSON.message)
-        }
+        },
+        complete: function () {
+            $('#teklaForm').unblock();
+         }
     
        })
     });
@@ -441,7 +374,7 @@
                         fileTbl.draw();
                     },
                     error: function (data) {
-                        showError('error', data.message);
+                        showError('error', data.responseJSON.message);
                     },
                     complete: function () {
                         $('body').unblock();

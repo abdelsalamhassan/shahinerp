@@ -66,31 +66,7 @@
                                     </thead>
 
                                     <tbody>
-                                        {{-- @foreach($buildings as $item)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td style="direction: ltr;">{{$item->name}}</td>
-                                            <td>{{$item->zone->name}}</td>
-                                            <td>{{$item->zone->job->contract->Name}}</td>
-                                            <td>{{$item->user->name}}</td>
-                                            <td>{{$item->created_at}}</td>
-                                            <td>
-                                                <a href="{{route('building.edit',['id'=>$item->id])}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('building.destroy',$item->id)}}">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                        @endforeach
-                                    --}}
+                                       
                                     </tbody>
                                 </table>
                             </div>
@@ -248,7 +224,7 @@
                         id: currentID,
                     },
                     beforeSend: function () {
-                        blockElement($('body'));
+                        blockElement($('#buildingForm'));
                     },
                     success: function (data) {
                         $('input#buildingId').val(data.id);
@@ -260,7 +236,7 @@
                         showError('error', 'Unexpected error occurred');
                     },
                     complete: function () {
-                        $('body').unblock();
+                        $('#buildingForm').unblock();
                     }
                 });
 
@@ -285,6 +261,9 @@
                 'name'          : $("input[name  = 'name']").val(),
 
             },
+            beforeSend: function () {
+            blockElement($('#buildingForm'));
+            },
             success: function(data){
                   if (data.success) {
                         showSuccess("Success", data.message);
@@ -296,6 +275,9 @@
                     buildingTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
+            },
+            complete: function () {
+            $('#buildingForm').unblock();
             }
            })
         });

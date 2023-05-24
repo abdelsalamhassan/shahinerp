@@ -39,21 +39,18 @@ class TeklaFilesController extends Controller
             abort(403);
         }
         $pageTitle  = 'AMI Assembly List Files';
-        $dataFiles  = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building'])->latest()->get();
+        $dataFiles  = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building']);
         $strumisContracts = Contract::latest()->get();
         if(request()->ajax()){
             return DataTables::of($dataFiles)
                 ->addColumn('tbl_options' , function ($dataFile){
                     return'
-                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_file_btn" >
-                        <i class="fa fa-pencil"></i> </button>
-                        '.'
-                        <a href= "'."{{route('teklaFiles.download',$dataFile->id)}}".'" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
+                        <a href= "'.route('teklaFiles.download',$dataFile->id).'" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
                         <i class="fa fa-download"></i>
                          </a>
                         '.'
                         <form class="inline-block frm_del_vClassification"   method="post"
-                                action="'."{{route('teklaFile.delete',$dataFile->id)}}".'" >'
+                                action="'.route('teklaFile.delete',['id'=>$dataFile->id]).'" >'
                         .csrf_field()
                         .method_field('delete').'
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteFile">
@@ -82,7 +79,6 @@ class TeklaFilesController extends Controller
      */
     public function store(TeklaFileRequest $request)
     {
-
         if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
@@ -278,9 +274,7 @@ class TeklaFilesController extends Controller
 
     public function edit(Request $request)
     {
-        $file = TeklaFile::find($request->id);
-        $file->load('user','building.zone.job.contract', 'building.zone' , 'building');
-        return response()->json($file);
+       
     }
 
     /**
@@ -288,12 +282,14 @@ class TeklaFilesController extends Controller
      * @param TeklaFile $file
      * @return Response
      */
-    public function destroy(TeklaFile $file)
+    public function destroy(Request $request)
     {
         if (!Auth::user()->hasPermission('Tekla Files', 'Delete')) {
             abort(403);
         }
-        if(!$file->is_processed){
+        $file = TeklaFile::find($request->id);
+        //$file->load('building.zone.job.contract','building.zone' ,'building');
+        if($file && !$file->is_processed){
             if($file->delete()){
                // return back()->with('success_msg','تمت عملية حذف الملف بنجاح');
                 return response()->json([
@@ -303,7 +299,7 @@ class TeklaFilesController extends Controller
                     'message'   =>  __('production::production.Record has been deleted successfully'),
                 ],200);
             }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية حذف ملف البيانات']);
+                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف ملف البيانات']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,

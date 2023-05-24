@@ -190,8 +190,12 @@
     'Save Material'        => 'Save Material',
 
 //////////////Tekla File////////////
-    'Upload File'=> 'Upload File',
-
+    'Upload File'   => 'Upload File',
+    'File Name'     => 'File Name',
+    'Notes'         => 'Notes',
+    'Import Status' =>'Import Status',
+    'Zone Name'     => 'Zone Name',
+ 
      ////////////Messages/////////////////////////
    
   'Record has been deleted successfully'                 => 'Record has been deleted successfully',

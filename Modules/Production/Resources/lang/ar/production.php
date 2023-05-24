@@ -187,8 +187,13 @@
     'Prepared Materials'   => 'المواد الجاهزه',
     'Save Material'        => 'حفظ الماده',
 
-//////////////Tekla File////////////
-'Upload File'=> 'حمل الملف',
+    //////////////Tekla File////////////
+    'Upload File'   => 'حمل الملف',
+    'File Name'     => 'اسم الملف',
+    'Notes'         => 'الملاحظات',
+    'Import Status' => 'توريد البيانات',
+    'Zone Name'     => 'المنطقه',
+
 
      
 
