@@ -108,8 +108,15 @@
     'name_of_qc' => 'اسم مراقب الجوده',
     'signature_of_qc' => 'توقيع مراقب الجوده',
     'name&signature' => 'الاسم&التوقيع',
+      'added_successfully'                => 'تمت عملية الاضافه بنجاح',
+      'add_failed'                        => 'فشلت عملية الاضافه',
+      'updated_successfully'              => 'تمت عملية التعديل بنجاح',
+      'update_failed'                     => 'فشلت عملية التعديل',
+      'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
+      'delete_failed'                     => 'فشلت عملية الحذف',
 
-    //Retrieve
+
+      //Retrieve
     'retrieves' => 'المرتجعات',
     'adding_new_retrieve' => 'اضافة مرتجع جديد',
     'select_job' => 'اختار المشروع',
@@ -158,6 +165,41 @@
     'add_piecesRetrieve' => 'اضف القطع',
 
 
+      //lengths
+      'all_lengths' =>'كل الأطوال',
+      'value' => 'الطول',
+      'adding_new_length' => 'اضافة طول جديد',
+      'edit_length'       => 'تغيير الطول',
+
+
+      //Zones
+      'all_zones' =>'جميع المناطق',
+      'name' => 'المنطقه',
+      'adding_new_zone' => 'اضافة منطقه جديده',
+      'edit_zone'       => 'تغيير المنطقه',
+
+
+      //ProfileName
+      'all_profileNames' =>'جميع اسماءالمواد',
+      'add_new_profileName' => 'اضافة ماده جديده',
+      'profile_name' => 'اسم الماده',
+      'edit_profileName'       => 'تغيير اسم الماده',
+
+      //PieceMarks
+      'all_pieceMarks'    => 'جميع ارقام القطع',
+      'mark_name'              => 'اسم القطعه',
+      'add_new_pieceMark' => 'اضافة قطعه جديد',
+      'edit_pieceMark'    => 'تغيير رقم القطعه',
+      'building_name'    => 'اسم المبنى',
+      'profile_size'    => 'حجم الماده',
+      'length (mm/Piece)'    => 'طول القطعه',
+      'area (M2/Piece)'    => 'مساحه القطعه',
+      'weight (KG/Piece)'    => 'وزن القطعه',
+      'need_painting'    => 'محتاجه دهان',
+      'need_galvanization'    => 'محتاجه جلفنه',
+      'need_fit-Up'    => 'محتاجه تنسيق',
+
+
         ////////////////////Grades///////////////////
         'All Grades' => 'كل الدرجات',
         'Add Grade'  => 'اضف الدرجه',
@@ -167,7 +209,7 @@
         'OPTIONS'    => 'العمليات',
         'Save'       => 'حفظ',
         'Close'      => 'اغلاق',
-        
+
 
     //////////////// Profile Size ////////
     'Add Profile Size' => 'اضف المواصفات',
@@ -175,10 +217,10 @@
     'All Profile Size' => 'جميع المواصفات',
     'Enter your ProfileSize Here!' => 'ادخل المواصفات هنا!',
 
-    
-    
 
-    
+
+
+
       ////////////Messages/////////////////////////
 
     'Record has been deleted successfully'                 => 'تمت عملية الحذف بنجاح',
@@ -188,7 +230,17 @@
     'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
     'Adding has been failed'                               => 'فشلت عملية الاضافه',
     'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
-    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام'
- 
+    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+
+
+      //PieceMarks
+      'all_foremen'    => 'جميع رؤساء العمال',
+      'foreman_name'      => 'اسم رئيس العمال',
+      'add_new_foreman' => 'اضافة رئيس عمال',
+      'select_foreman' => 'اختر رئيس عمال',
+      'select_area' => 'اختر منطقه',
+      'area_name' => 'اسم المنطقه',
+      'edit_foreman'    => 'تغيير رئيس العمال',
+
 
 ];
