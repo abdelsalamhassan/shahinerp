@@ -115,10 +115,18 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Add Job')}}</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
+                <table style="width:100%">
+                    <tr>
+                        <td>
+                            <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Add Job')}}</h5>
+                        </td>
+                        <td>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
             </div>
             <div  class="modal-body">
               <form id="jobForm" method="POST" role="form">

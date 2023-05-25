@@ -138,10 +138,18 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Material Preparation')}}</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
+                <table style="width:100%">
+                    <tr>
+                        <td>
+                            <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Material Preparation')}}</h5>
+                        </td>
+                        <td>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
             </div>
             <div  class="modal-body">
               <form id="teklaForm" method="POST" role="form" enctype="multipart/form-data">
@@ -170,7 +178,7 @@
                     <div class="row">
                         <div class="form-group col-md-6" style="width: 500px !important;">
                             <label for="tekla_file" class="control-label mb-10">Tekla File :</label>
-                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                            <div class="fileinput fileinput-new input-group" data-provides="fileinput" style="display: inline-block !important; max-width: 100%;">
                                 <div class="form-control" data-trigger="fileinput">
                                     <i class="glyphicon glyphicon-file fileinput-exists"></i>
                                     <span class="fileinput-filename"></span>
@@ -210,7 +218,7 @@
             </div>
             <div class="modal-footer">
               <button id="close_material" type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveFile" class="btn btn-primary btn-icon-anim "><span>{{__('production::production.Save')}}</span>&nbsp;<i class="fa fa-plus"></i></button>
+              <button id="saveFile" type="submit" form="teklaForm" class="btn btn-primary btn-icon-anim "><span>{{__('production::production.Save')}}</span>&nbsp;<i class="fa fa-plus"></i></button>
               {{-- <div class="form-group mt-30 mr-30">
                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Add Material')}}</span>&nbsp;<i class="fa fa-plus"></i> </button>
             </div> --}}
@@ -309,7 +317,7 @@
 
         
     // Save File
-    $(document).on('click' , '#saveFile' , function(e){
+    $('#teklaForm').submit(function(e){
         e.preventDefault();
         var formData = new FormData($('#teklaForm')[0]);
         $.ajax({

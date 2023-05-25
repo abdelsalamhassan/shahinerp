@@ -112,7 +112,22 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
+                <table style="width:100%">
+                    <tr>
+                        <td>
+                            <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
+                        </td>
+                        <td>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+              {{-- <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button> --}}
             </div>
             <div  class="modal-body">
               <form id="profileSizeForm" method="POST" role="form">
@@ -128,7 +143,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-                <button id="saveProfileSize" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+                <button id="saveProfileSize" type="submit" form="profileSizeForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
             </div>
           </div>
         </div>
@@ -245,7 +260,7 @@
 
 
                // Save Insurance Grade
-        $(document).on('click' , '#saveProfileSize' , function(e){
+        $('#profileSizeForm').submit(function(e){
             e.preventDefault();
             let profileSizeId = parseInt($('input#profileSizeId').val());
             console.log( $("input[name = 'name']").val());
