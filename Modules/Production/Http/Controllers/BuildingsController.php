@@ -100,7 +100,7 @@ class BuildingsController extends Controller
                     'errors'    => [],
                     'message'   => __('production::production.Record has been added successfully'),
                 ],200);
-                
+
             }else{
                 return response()->json([
                     'success'   => false,
@@ -118,7 +118,7 @@ class BuildingsController extends Controller
                 'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
-        
+
 
        // return back()->with(['success_msg'=>'Building has been added successfully']);
 
@@ -204,8 +204,8 @@ class BuildingsController extends Controller
                 'message'   => __('production::production.Updating has been failed'),
             ],500);
         }
-       
-       
+
+
     }
 
     /**
@@ -256,7 +256,7 @@ class BuildingsController extends Controller
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
-       
+
     }
 
 

@@ -112,6 +112,14 @@
                                                         <td></td>
                                                     </tr>
                                                     <tr>
+                                                        <th class="bg-primary txt-light">{{__('Prep')}}</th>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="bg-primary txt-light">{{__('Prep QC')}}</th>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
                                                         <th class="bg-primary txt-light">{{__('Fit-Up')}}</th>
                                                         <td></td>
                                                     </tr>
@@ -149,6 +157,26 @@
                                                     </tr>
                                                     <tr>
                                                         <th class="bg-primary txt-light">{{__('Paint QC')}}</th>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="bg-primary txt-light">{{__('Packing')}}</th>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="bg-primary txt-light">{{__('Packing QC')}}</th>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="bg-primary txt-light">{{__('Storing In')}}</th>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="bg-primary txt-light">{{__('Storing Out')}}</th>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="bg-primary txt-light">{{__('Storing Out QC')}}</th>
                                                         <td></td>
                                                     </tr>
                                                     <tr>
@@ -344,46 +372,69 @@
             $('table#piece_table tbody tr:eq(5) td').html(piece.mark.name);
             $('table#piece_table tbody tr:eq(6) td').html(piece.mark.profile_name.name);
             $('table#piece_table tbody tr:eq(7) td').html(piece.mark.profile_size.name);
-            $('table#piece_table tbody tr:eq(8) td').html(piece.mark.length);
+            $('table#piece_table tbody tr:eq(8) td').html(piece.mark.length.value);
             $('table#piece_table tbody tr:eq(9) td').html(piece.mark.area);
             $('table#piece_table tbody tr:eq(10) td').html(piece.mark.weight);
             $('table#piece_table tbody tr:eq(11) td').html(`<span class="lbl_status label ${badgeColors[piece.status.id%6]}">${piece.status.name}</span>`);
 
+            //Preparation check
+            let prepArray = getPreparationStatus(piece);
+            $('table#piece_table tbody tr:eq(12) td').html(prepArray[0]);
+            $('table#piece_table tbody tr:eq(13) td').html(prepArray[1]);
+
             //fitup check
             let fitupArray = getFetupStatus(piece);
-            $('table#piece_table tbody tr:eq(12) td').html(fitupArray[0]);
-            $('table#piece_table tbody tr:eq(13) td').html(fitupArray[1]);
+            $('table#piece_table tbody tr:eq(14) td').html(fitupArray[0]);
+            $('table#piece_table tbody tr:eq(15) td').html(fitupArray[1]);
 
             //Welding check
             let weldingArray = getWeldingStatus(piece);
-            $('table#piece_table tbody tr:eq(14) td').html(weldingArray[0]);
-            $('table#piece_table tbody tr:eq(15) td').html(weldingArray[1]);
+            $('table#piece_table tbody tr:eq(16) td').html(weldingArray[0]);
+            $('table#piece_table tbody tr:eq(17) td').html(weldingArray[1]);
 
             //Galvanization
             let galvArray = getGalvanizationStatus(piece);
-            $('table#piece_table tbody tr:eq(16) td').html(galvArray[0]);
-            $('table#piece_table tbody tr:eq(17) td').html(galvArray[1]);
-            $('table#piece_table tbody tr:eq(18) td').html(galvArray[2]);
-            $('table#piece_table tbody tr:eq(19) td').html(galvArray[3]);
+            $('table#piece_table tbody tr:eq(18) td').html(galvArray[0]);
+            $('table#piece_table tbody tr:eq(19) td').html(galvArray[1]);
+            $('table#piece_table tbody tr:eq(20) td').html(galvArray[2]);
+            $('table#piece_table tbody tr:eq(21) td').html(galvArray[3]);
 
             //Painting
             let paintArray = getPaintingStatus(piece);
-            $('table#piece_table tbody tr:eq(20) td').html(paintArray[0]);
-            $('table#piece_table tbody tr:eq(21) td').html(paintArray[1]);
+            $('table#piece_table tbody tr:eq(22) td').html(paintArray[0]);
+            $('table#piece_table tbody tr:eq(23) td').html(paintArray[1]);
+
+
+            //Packing
+            let packArray = getPackingStatus(piece);
+            $('table#piece_table tbody tr:eq(24) td').html(packArray[0]);
+            $('table#piece_table tbody tr:eq(25) td').html(packArray[1]);
+
+            //StoringIn
+            let storeInArray = getStoringInStatus(piece);
+            $('table#piece_table tbody tr:eq(26) td').html(storeInArray[0]);
+
+            //Packing
+            let storeOutArray = getStoringOutStatus(piece);
+            $('table#piece_table tbody tr:eq(27) td').html(storeOutArray[0]);
+            $('table#piece_table tbody tr:eq(28) td').html(storeOutArray[1]);
+
+
+
 
             //Shipping
             let shippingArray = getShippingStatus(piece);
-            $('table#piece_table tbody tr:eq(22) td').html(shippingArray[0]);
+            $('table#piece_table tbody tr:eq(29) td').html(shippingArray[0]);
 
             //Delivery
             let deliveryArray = getDeliveryStatus(piece);
-            $('table#piece_table tbody tr:eq(23) td').html(deliveryArray[0]);
-            $('table#piece_table tbody tr:eq(24) td').html(deliveryArray[1]);
+            $('table#piece_table tbody tr:eq(30) td').html(deliveryArray[0]);
+            $('table#piece_table tbody tr:eq(31) td').html(deliveryArray[1]);
 
             //Return
             let returnArray = getReturnStatus(piece);
-            $('table#piece_table tbody tr:eq(25) td').html(returnArray[0]);
-            $('table#piece_table tbody tr:eq(26) td').html(returnArray[1]);
+            $('table#piece_table tbody tr:eq(32) td').html(returnArray[0]);
+            $('table#piece_table tbody tr:eq(33) td').html(returnArray[1]);
 
             $('table#piece_table').removeClass('hide').slideDown('slow');
         }
