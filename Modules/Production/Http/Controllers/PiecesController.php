@@ -10,7 +10,9 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
+use Modules\Production\Entities\PiecePart;
 use Modules\Production\Entities\PreparedPart;
 use Modules\Production\Entities\Zone;
 use Modules\Production\Entities\Piece;
@@ -20,6 +22,7 @@ use Modules\Production\Entities\QcStatus;
 use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
 use Modules\Production\Entities\ProfileSize;
+use Illuminate\Support\Facades\Log as ErrorLog;
 
 class PiecesController extends Controller
 {
@@ -230,156 +233,177 @@ class PiecesController extends Controller
             'message'   => 'Action completed successfully'
         ];
 
-        $piece = Piece::with('mark.parts')->find($request->id);
-        $prepared = PreparedPart::where( [
-
-        ])->get();
-        dd($piece->mark->parts);
+        $piece = Piece::with('mark.parts.buildingPart','mark.building.zone.job')->find($request->id);
         if((!Auth::user()->foreman) || (!Auth::user()->foreman->area)){
             $data=[
                 'success'   => false,
                 'message'   => 'User is not a foreman'
             ];
         }else{
-            switch ($request->action){
-                case 'preparation':
-                    if (!Auth::user()->hasPermission('Preparation', 'Update')) {
-                        abort(403);
-                    }
-                    if(empty($piece->preparation_date)){
-                        $piece->preparation_date     = Carbon::now()->toDateTimeString();
-                        $piece->preparation_by       = Auth::id();
-                        $piece->preparation_area_id  = Auth::user()->foreman->area->id;
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Preparation operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                case 'fitup':
-                    if (!Auth::user()->hasPermission('FitUp', 'Update')) {
-                        abort(403);
-                    }
-                    if(empty($piece->fit_up_date) && $piece->preparation_qc_status_id ==1){
-                        $piece->fit_up_date     = Carbon::now()->toDateTimeString();
-                        $piece->fit_up_by       = Auth::id();
-                        $piece->fit_up_area_id  = Auth::user()->foreman->area->id;
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Fit-Up operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                case 'welding':
-                    if (!Auth::user()->hasPermission('Welding', 'Update')) {
-                        abort(403);
-                    }
-                    if( (empty($piece->welding_date) && $piece->fit_up_qc_status_id ==1) || (empty($piece->welding_date) && !$piece->mark->is_fitup && $piece->preparation_qc_status_id ==1) ){
-                        $piece->welding_date    = Carbon::now()->toDateTimeString();
-                        $piece->welding_by      = Auth::id();
-                        $piece->welding_area_id = Auth::user()->foreman->area->id;
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Welding operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                case 'galvanization_send':
-                    if (!Auth::user()->hasPermission('Send To Galvanization', 'Update')) {
-                        abort(403);
-                    }
-                    if(empty($piece->galvanize_send_date) && $piece->mark->is_galvanized && $piece->welding_qc_status_id==1){
-                        $piece->galvanize_send_date = Carbon::now()->toDateTimeString();
-                        $piece->galvanize_send_by   = Auth::id();
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Galvanization operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                case 'galvanization_receive':
-                    if (!Auth::user()->hasPermission('Receive From Galvanization', 'Update')) {
-                        abort(403);
-                    }
-                    if(empty($piece->galvanize_receive_date) && $piece->mark->is_galvanized && $piece->galvanize_send_qc_status_id==1){
-                        $piece->galvanize_receive_date = Carbon::now()->toDateTimeString();
-                        $piece->galvanize_receive_by   = Auth::id();
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Galvanization operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                case 'paint':
-                    if (!Auth::user()->hasPermission('Painting', 'Update')) {
-                        abort(403);
-                    }
-                    if(empty($piece->paint_date) && $piece->mark->is_painted && (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->welding_qc_status_id==1 && !$piece->mark->is_galvanized))){
-                        $piece->paint_date  = Carbon::now()->toDateTimeString();
-                        $piece->paint_by    = Auth::id();
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Paint operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                case 'packing':
-                    if (!Auth::user()->hasPermission('Packing', 'Update')) {
-                        abort(403);
-                    }
-                    if(
-                        empty($piece->packing_date) &&
-                        (
-                            ($piece->mark->is_painted && $piece->paint_qc_status_id == 1) ||
-                            ($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->mark->is_painted) ||
-                            ($piece->welding_qc_date  && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
-                        )
-                    ){
+            DB::beginTransaction();
+            try {
+                switch ($request->action) {
+                    case 'preparation':
+                        if (!Auth::user()->hasPermission('Preparation', 'Update')) {
+                            abort(403);
+                        }
+                        if (empty($piece->preparation_date)) {
+                            foreach ($piece->mark->parts as $part) {
+                                $prepared = PreparedPart::where([
+                                    'job_id' => $piece->mark->building->zone->job->id,
+                                    'profile_size_id' => $part->buildingPart->profile_size_id,
+                                    'length_id' => $part->buildingPart->length_id,
+                                    'grade_id' => $part->buildingPart->grade_id,
+                                    ['remaining', '>', 0],
+                                ])->oldest()->get();
+                                $remain = $prepared->sum('remaining');
+                                if ($remain < $part->quantity) {
+                                    throw new \Exception("Available prepared quantity is not enough", 663);
+                                } else {
+                                    $qty = $part->quantity;
+                                    foreach ($prepared as $prepItem) {
+                                        if ($qty > 0) {
+                                            if ($prepItem->remaining >= $qty) {
+                                                $prepItem->remaining -= $qty;
+                                                for($i=1;$i<=$qty;$i++){
+                                                    PiecePart::create([
+                                                        'piece_id'          => $piece->id,
+                                                        'part_id'           => $part->part_id,
+                                                        'prepared_part_id'  => $prepItem->id,
+                                                        'created_by'        => Auth::id()
+                                                    ]);
+                                                }
+                                                $prepItem->save();
+                                                break;
+                                            } else {
+                                                for($i=1;$i<=$prepItem->remaining;$i++){
+                                                    PiecePart::create([
+                                                        'piece_id'          => $piece->id,
+                                                        'part_id'           => $part->part_id,
+                                                        'prepared_part_id'  => $prepItem->id,
+                                                        'created_by'        => Auth::id()
+                                                    ]);
+                                                }
+                                                $qty -= $prepItem->remaining;
+                                                $prepItem->remaining = 0;
+                                                $prepItem->save();
+                                            }
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            $piece->preparation_date = Carbon::now()->toDateTimeString();
+                            $piece->preparation_by = Auth::id();
+                            $piece->preparation_area_id = Auth::user()->foreman->area->id;
+                        } else {
+                            throw new \Exception('Preparation operation is already complete or incorrect action performed',663);
+                        }
+                        break;
+                    case 'fitup':
+                        if (!Auth::user()->hasPermission('FitUp', 'Update')) {
+                            abort(403);
+                        }
+                        if (empty($piece->fit_up_date) && $piece->preparation_qc_status_id == 1) {
+                            $piece->fit_up_date = Carbon::now()->toDateTimeString();
+                            $piece->fit_up_by = Auth::id();
+                            $piece->fit_up_area_id = Auth::user()->foreman->area->id;
+                        } else {
+                            throw new \Exception('Fit-Up operation is already complete or incorrect action performed',663);
+                        }
+                        break;
+                    case 'welding':
+                        if (!Auth::user()->hasPermission('Welding', 'Update')) {
+                            abort(403);
+                        }
+                        if ((empty($piece->welding_date) && $piece->fit_up_qc_status_id == 1) || (empty($piece->welding_date) && !$piece->mark->is_fitup && $piece->preparation_qc_status_id == 1)) {
+                            $piece->welding_date = Carbon::now()->toDateTimeString();
+                            $piece->welding_by = Auth::id();
+                            $piece->welding_area_id = Auth::user()->foreman->area->id;
+                        } else {
+                            throw new \Exception('Welding operation is already complete or incorrect action performed',663);
+                        }
+                        break;
+                    case 'galvanization_send':
+                        if (!Auth::user()->hasPermission('Send To Galvanization', 'Update')) {
+                            abort(403);
+                        }
+                        if (empty($piece->galvanize_send_date) && $piece->mark->is_galvanized && $piece->welding_qc_status_id == 1) {
+                            $piece->galvanize_send_date = Carbon::now()->toDateTimeString();
+                            $piece->galvanize_send_by = Auth::id();
+                        } else {
+                            throw new \Exception('Galvanization operation is already complete or incorrect action performed',663);
+                        }
+                        break;
+                    case 'galvanization_receive':
+                        if (!Auth::user()->hasPermission('Receive From Galvanization', 'Update')) {
+                            abort(403);
+                        }
+                        if (empty($piece->galvanize_receive_date) && $piece->mark->is_galvanized && $piece->galvanize_send_qc_status_id == 1) {
+                            $piece->galvanize_receive_date = Carbon::now()->toDateTimeString();
+                            $piece->galvanize_receive_by = Auth::id();
+                        } else {
+                            throw new \Exception('Galvanization operation is already complete or incorrect action performed',663);
+                        }
+                        break;
+                    case 'paint':
+                        if (!Auth::user()->hasPermission('Painting', 'Update')) {
+                            abort(403);
+                        }
+                        if (empty($piece->paint_date) && $piece->mark->is_painted && (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1) || ($piece->welding_qc_status_id == 1 && !$piece->mark->is_galvanized))) {
+                            $piece->paint_date = Carbon::now()->toDateTimeString();
+                            $piece->paint_by = Auth::id();
+                        } else {
+                            throw new \Exception('Paint operation is already complete or incorrect action performed',663);
+                        }
+                        break;
+                    case 'packing':
+                        if (!Auth::user()->hasPermission('Packing', 'Update')) {
+                            abort(403);
+                        }
+                        if (
+                            empty($piece->packing_date) &&
+                            (
+                                ($piece->mark->is_painted && $piece->paint_qc_status_id == 1) ||
+                                ($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->mark->is_painted) ||
+                                ($piece->welding_qc_date && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
+                            )
+                        ) {
 
-                        $piece->packing_date  = Carbon::now()->toDateTimeString();
-                        $piece->packing_by    = Auth::id();
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Packing operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                case 'storing':
-//                    if (!Auth::user()->hasPermission('Storing', 'Update')) {
-//                        abort(403);
-//                    }
-//                    if(empty($piece->storing_date) && (
-//                        (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->mark->is_painted && $piece->paint_qc_status_id == 1)  )
-//                        || ($piece->welding_qc_status_id==1 && $piece->packing_qc_status_id==1 && !$piece->mark->is_galvanized && $piece->mark->is_painted)
-//                        )
-//                        ){
-//                        $piece->packing_date  = Carbon::now()->toDateTimeString();
-//                        $piece->packing_by    = Auth::id();
-//                    }else{
-//                        $data=[
-//                            'success'   => false,
-//                            'message'   => 'Storing operation is already complete or incorrect action performed'
-//                        ];
-//                    }
-                    break;
-                case 'shipping':
-//                    dd($request->all());
-                    if (!Auth::user()->hasPermission('Shipping', 'Update')) {
-                        abort(403);
-                    }
-                    $pieces = Piece::whereHas('packing', function ($q) use ($request) {
-                        $q->where('packing_id', $request->packing_id)->whereNotNull('saved_at')->where('out_qc_check' , 1);
-                    })->get();
-                    $packing = Packing::where('id' , $request->packing_id)->first();
-                    DB::beginTransaction();
-                    try {
+                            $piece->packing_date = Carbon::now()->toDateTimeString();
+                            $piece->packing_by = Auth::id();
+                        } else {
+                            throw new \Exception('Packing operation is already complete or incorrect action performed',663);
+                        }
+                        break;
+                    case 'storing':
+                        //                    if (!Auth::user()->hasPermission('Storing', 'Update')) {
+                        //                        abort(403);
+                        //                    }
+                        //                    if(empty($piece->storing_date) && (
+                        //                        (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->mark->is_painted && $piece->paint_qc_status_id == 1)  )
+                        //                        || ($piece->welding_qc_status_id==1 && $piece->packing_qc_status_id==1 && !$piece->mark->is_galvanized && $piece->mark->is_painted)
+                        //                        )
+                        //                        ){
+                        //                        $piece->packing_date  = Carbon::now()->toDateTimeString();
+                        //                        $piece->packing_by    = Auth::id();
+                        //                    }else{
+                        //                        $data=[
+                        //                            'success'   => false,
+                        //                            'message'   => 'Storing operation is already complete or incorrect action performed'
+                        //                        ];
+                        //                    }
+                        break;
+                    case 'shipping':
+                        //                    dd($request->all());
+                        if (!Auth::user()->hasPermission('Shipping', 'Update')) {
+                            abort(403);
+                        }
+                        $pieces = Piece::whereHas('packing', function ($q) use ($request) {
+                            $q->where('packing_id', $request->packing_id)->whereNotNull('saved_at')->where('out_qc_check', 1);
+                        })->get();
+                        $packing = Packing::where('id', $request->packing_id)->first();
                         foreach ($pieces as $piece) {
                             if (empty($piece->shipping_date) &&
                                 (
@@ -398,68 +422,62 @@ class PiecesController extends Controller
                         }
                         $packing->update([
                             'is_shipping' => 1,
-                            ]);
-
-                        DB::commit();
-                    }catch(\Exception $ex) {
-                        DB::rollBack();
-                        $data = [
-                            'success' => false,
-                            'message' => 'Shipping operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                /* case 'delivery':
-                    if (!Auth::user()->hasPermission('Delivery', 'Update')) {
-                        abort(403);
-                    }
-                    if(empty($piece->delivery_date) && $piece->shipping_date){
-                        $piece->delivery_date   = Carbon::now()->toDateTimeString();
-                        $piece->delivery_by     = Auth::id();
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Delivery operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break;
-                case 'return':
-                    if (!Auth::user()->hasPermission('Return', 'Update')) {
-                        abort(403);
-                    }
-                    if(empty($piece->return_by) && $piece->delivery_qc_status_id==1){
-                        $piece->return_date  = Carbon::now()->toDateTimeString();
-                        $piece->return_by    = Auth::id();
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Return operation is already complete or incorrect action performed'
-                        ];
-                    }
-                    break; */
-                default:
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Incorrect action performed'
-                    ];
-                    break;
-            }
-            if($data['success']){
-                $data['success'] = $piece->save();
-
-                $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
-
-                $eqBuilder = $request->has('status_id')?Piece::whereHas('mark.building',function($query) use ($request,$data){
-                    $query->where('id' ,$data['building']->id);
-                }):Piece::where('id',$request->id);
-                $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize','mark.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
-                if($request->has('status_id')&& !empty($request->status_id)){
-                    $eqBuilder->where('status_id' ,$request->status_id);
+                        ]);
+                        break;
+                    /* case 'delivery':
+                        if (!Auth::user()->hasPermission('Delivery', 'Update')) {
+                            abort(403);
+                        }
+                        if(empty($piece->delivery_date) && $piece->shipping_date){
+                            $piece->delivery_date   = Carbon::now()->toDateTimeString();
+                            $piece->delivery_by     = Auth::id();
+                        }else{
+                            $data=[
+                                'success'   => false,
+                                'message'   => 'Delivery operation is already complete or incorrect action performed'
+                            ];
+                        }
+                        break;
+                    case 'return':
+                        if (!Auth::user()->hasPermission('Return', 'Update')) {
+                            abort(403);
+                        }
+                        if(empty($piece->return_by) && $piece->delivery_qc_status_id==1){
+                            $piece->return_date  = Carbon::now()->toDateTimeString();
+                            $piece->return_by    = Auth::id();
+                        }else{
+                            $data=[
+                                'success'   => false,
+                                'message'   => 'Return operation is already complete or incorrect action performed'
+                            ];
+                        }
+                        break; */
+                    default:
+                        throw new \Exception('Incorrect action performed',663);
+//                    break;
                 }
-                $data['pieces'] = $eqBuilder->get();
-
-
-                $data['status'] = $request->status_id?Status::find($request->status_id)->name:'All';
+                    $piece->save();
+                    $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
+                    $eqBuilder = $request->has('status_id') ? Piece::whereHas('mark.building', function ($query) use ($request, $data) {
+                        $query->where('id', $data['building']->id);
+                    }) : Piece::where('id', $request->id);
+                    $eqBuilder->with(['mark.building.zone.job.contract.customer', 'mark.profileName', 'mark.profileSize', 'mark.length', 'status', 'user', 'preparationUser', 'preparationArea', 'preparationQcInspector', 'fitUpUser', 'fitUpArea', 'fitUpQcInspector', 'weldingUser', 'weldingArea', 'weldingQcInspector', 'galvanizeSendUser', 'galvanizeSendQcInspector', 'galvanizeReceiveUser', 'galvanizeReceiveQcInspector', 'paintUser', 'paintQcInspector', 'packingUser', 'packingQcInspector', 'storingInUser', 'storingOutUser', 'storingQcInspector', 'shippingUser', 'deliveryUser', 'deliveryQcInspector', 'returnUser', 'returnQcInspector']);
+                    if ($request->has('status_id') && !empty($request->status_id)) {
+                        $eqBuilder->where('status_id', $request->status_id);
+                    }
+                    $data['pieces'] = $eqBuilder->get();
+                    $data['status'] = $request->status_id ? Status::find($request->status_id)->name : 'All';
+                    DB::commit();
+            } catch (\Exception $e) {
+                DB::rollBack();
+                $data['success']= false;
+                ErrorLog::error($e->getMessage());
+                ErrorLog::error($e->getFile().' : '.$e->getLine());
+                if($e->getCode()==663){
+                    $data['message']= $e->getMessage();
+                }else{
+                    $data['message']= "Failed to perform action";
+                }
             }
         }
         return response()->json($data);
@@ -483,187 +501,169 @@ class PiecesController extends Controller
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
-        $piece = Piece::with('mark')->find($request->id);
+        $piece = Piece::with('mark','parts.preparedPart')->find($request->id);
         $packing = Packing::where('id' , $request->packing_id)->first();
         $pieces = Piece::whereHas('packing', function ($q) use ($request) {
             $q->where('packing_id',$request->packing_id);
         })->get();
 //        dd($request->all() , $request->packing_id);
-        switch ($request->action){
-            case 'preparation':
-                if (!Auth::user()->hasPermission('Preparation QC', 'Update')) {
-                    abort(403);
-                }
-                if($piece->preparation_date){
-                    $piece->preparation_qc_status_id = $request->inspection;
-                    $piece->preparation_qc_note      = $request->qc_status_notes;
-                    $piece->preparation_qc_date      = Carbon::now()->toDateTimeString();
-                    $piece->preparation_qc_by        = Auth::id();
-                    if($request->inspection==1){
-                        if($piece->mark->is_fitup){
-                            $piece->status_id = Status::where('name','Fit-Up')->first()->id;
+        try {
+            switch ($request->action) {
+                case 'preparation':
+                    if (!Auth::user()->hasPermission('Preparation QC', 'Update')) {
+                        abort(403);
+                    }
+                    if ($piece->preparation_date) {
+                        $piece->preparation_qc_status_id = $request->inspection;
+                        $piece->preparation_qc_note = $request->qc_status_notes;
+                        $piece->preparation_qc_date = Carbon::now()->toDateTimeString();
+                        $piece->preparation_qc_by = Auth::id();
+                        if ($request->inspection == 1) {
+                            if ($piece->mark->is_fitup) {
+                                $piece->status_id = Status::where('name', 'Fit-Up')->first()->id;
+                            } else {
+                                $piece->status_id = Status::where('name', 'Welding')->first()->id;
+                            }
+                        } else if ($request->inspection == 4) {
+                            $piece->preparation_date = null;
+                            $piece->preparation_by = null;
+                            foreach ($piece->parts as $part) {
+                                $part->preparedPart->remaining++;
+                                $part->preparedPart->save();
+                                $part->delete();
+                            }
                         }
-                        else{
-                            $piece->status_id = Status::where('name','Welding')->first()->id;
+                    } else {
+                        throw new \Exception('Preparation operation is not complete or incorrect action performed',663);
+                    }
+                    break;
+                case 'fitup':
+                    if (!Auth::user()->hasPermission('FitUp QC', 'Update')) {
+                        abort(403);
+                    }
+                    if ($piece->fit_up_date) {
+                        $piece->fit_up_qc_status_id = $request->inspection;
+                        $piece->fit_up_qc_note = $request->qc_status_notes;
+                        $piece->fit_up_qc_date = Carbon::now()->toDateTimeString();
+                        $piece->fit_up_qc_by = Auth::id();
+                        if ($request->inspection == 1) {
+                            $piece->status_id = Status::where('name', 'Welding')->first()->id;
+                        } else if ($request->inspection == 4) {
+                            $piece->fit_up_date = null;
+                            $piece->fit_up_by = null;
                         }
+                    } else {
+                        throw new \Exception('Fit-Up operation is not complete or incorrect action performed',663);
                     }
-                    else if($request->inspection==4){
-                        $piece->preparation_date = null;
-                        $piece->preparation_by   = null;
+                    break;
+                case 'welding':
+                    if (!Auth::user()->hasPermission('Welding QC', 'Update')) {
+                        abort(403);
                     }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Preparation operation is not complete or incorrect action performed'
-                    ];
-                }
-                break;
-            case 'fitup':
-                if (!Auth::user()->hasPermission('FitUp QC', 'Update')) {
-                    abort(403);
-                }
-                if($piece->fit_up_date){
-                    $piece->fit_up_qc_status_id = $request->inspection;
-                    $piece->fit_up_qc_note      = $request->qc_status_notes;
-                    $piece->fit_up_qc_date      = Carbon::now()->toDateTimeString();
-                    $piece->fit_up_qc_by        = Auth::id();
-                    if($request->inspection==1){
-                        $piece->status_id = Status::where('name','Welding')->first()->id;
-                    }else if($request->inspection==4){
-                        $piece->fit_up_date = null;
-                        $piece->fit_up_by   = null;
-                    }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Fit-Up operation is not complete or incorrect action performed'
-                    ];
-                }
-                break;
-            case 'welding':
-                if (!Auth::user()->hasPermission('Welding QC', 'Update')) {
-                    abort(403);
-                }
-                if($piece->welding_date){
-                    $piece->welding_qc_status_id = $request->inspection;
-                    $piece->welding_qc_note      = $request->qc_status_notes;
-                    $piece->welding_qc_date      = Carbon::now()->toDateTimeString();
-                    $piece->welding_qc_by        = Auth::id();
-                    if($request->inspection==1){
-                        if($piece->mark->is_galvanized){
-                            $piece->status_id = Status::where('name','Galvanization')->first()->id;
-                        }else if($piece->mark->is_painted){
-                            $piece->status_id = Status::where('name','Painting')->first()->id;
-                        }else{
-                            $piece->status_id = Status::where('name','Shipping')->first()->id;
+                    if ($piece->welding_date) {
+                        $piece->welding_qc_status_id = $request->inspection;
+                        $piece->welding_qc_note = $request->qc_status_notes;
+                        $piece->welding_qc_date = Carbon::now()->toDateTimeString();
+                        $piece->welding_qc_by = Auth::id();
+                        if ($request->inspection == 1) {
+                            if ($piece->mark->is_galvanized) {
+                                $piece->status_id = Status::where('name', 'Galvanization')->first()->id;
+                            } else if ($piece->mark->is_painted) {
+                                $piece->status_id = Status::where('name', 'Painting')->first()->id;
+                            } else {
+                                $piece->status_id = Status::where('name', 'Shipping')->first()->id;
+                            }
+                        } else if ($request->inspection == 4) {
+                            $piece->welding_date = null;
+                            $piece->welding_by = null;
                         }
-                    }else if($request->inspection==4){
-                        $piece->welding_date    = null;
-                        $piece->welding_by      = null;
+                    } else {
+                        throw new \Exception('Welding operation is not complete or incorrect action performed',663);
                     }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Fit-Up operation is not complete or incorrect action performed'
-                    ];
-                }
-                break;
-            case 'galvanization_send':
-                if (!Auth::user()->hasPermission('Send To Galvanization QC', 'Update')) {
-                    abort(403);
-                }
-                if($piece->mark->is_galvanized && $piece->galvanize_send_date){
-                    $piece->galvanize_send_qc_status_id = $request->inspection;
-                    $piece->galvanize_send_qc_date      = Carbon::now()->toDateTimeString();
-                    $piece->galvanize_send_qc_by        = Auth::id();
-                    $piece->galvanize_send_qc_note      = $request->qc_status_notes;
-                    if($request->inspection==4){
-                        $piece->galvanize_send_date = null;
-                        $piece->galvanize_send_by   = null;
+                    break;
+                case 'galvanization_send':
+                    if (!Auth::user()->hasPermission('Send To Galvanization QC', 'Update')) {
+                        abort(403);
                     }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Galvanization operation is already complete or incorrect action performed'
-                    ];
-                }
-                break;
-            case 'galvanization_receive':
-                if (!Auth::user()->hasPermission('Receive From Galvanization QC', 'Update')) {
-                    abort(403);
-                }
-                if($piece->mark->is_galvanized && $piece->galvanize_receive_date){
-                    $piece->galvanize_receive_qc_status_id  = $request->inspection;
-                    $piece->galvanize_receive_qc_date       = Carbon::now()->toDateTimeString();
-                    $piece->galvanize_receive_qc_by         = Auth::id();
-                    $piece->galvanize_receive_qc_note       = $request->qc_status_notes;
-                    if($request->inspection==1){
-                        if($piece->mark->is_painted){
-                            $piece->status_id = Status::where('name','Painting')->first()->id;
-                        }else{
-                            $piece->status_id = Status::where('name','Packing')->first()->id;
+                    if ($piece->mark->is_galvanized && $piece->galvanize_send_date) {
+                        $piece->galvanize_send_qc_status_id = $request->inspection;
+                        $piece->galvanize_send_qc_date = Carbon::now()->toDateTimeString();
+                        $piece->galvanize_send_qc_by = Auth::id();
+                        $piece->galvanize_send_qc_note = $request->qc_status_notes;
+                        if ($request->inspection == 4) {
+                            $piece->galvanize_send_date = null;
+                            $piece->galvanize_send_by = null;
                         }
-                    }else if($request->inspection==4){
-                        $piece->galvanize_receive_date = null;
-                        $piece->galvanize_receive_by   = null;
+                    } else {
+                        throw new \Exception('Galvanization operation is already complete or incorrect action performed',663);
                     }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Galvanization operation is already complete or incorrect action performed'
-                    ];
-                }
-                break;
-            case 'paint':
-                if (!Auth::user()->hasPermission('Painting QC', 'Update')) {
-                    abort(403);
-                }
-                if($piece->mark->is_painted && $piece->paint_date){
-                    $piece->paint_qc_status_id  = $request->inspection;
-                    $piece->paint_qc_date       = Carbon::now()->toDateTimeString();
-                    $piece->paint_qc_by         = Auth::id();
-                    $piece->paint_qc_note       = $request->qc_status_notes;
-                    if ($request->inspection==1){
-                        $piece->status_id = Status::where('name','Packing')->first()->id;
-                    }else if($request->inspection==4){
-                        $piece->paint_date = null;
-                        $piece->paint_by   = null;
+                    break;
+                case 'galvanization_receive':
+                    if (!Auth::user()->hasPermission('Receive From Galvanization QC', 'Update')) {
+                        abort(403);
                     }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Paint operation is already complete or incorrect action performed'
-                    ];
-                }
-                break;
-            case 'packing':
-                if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
-                    abort(403);
-                }
-                if( $piece->packing_date){
-                    $piece->packing_qc_status_id  = $request->inspection;
-                    $piece->packing_qc_date       = Carbon::now()->toDateTimeString();
-                    $piece->packing_qc_by         = Auth::id();
-                    $piece->packing_qc_note       = $request->qc_status_notes;
-/*                    if ($request->inspection==1){
-                        $piece->status_id = Status::where('name','Storing')->first()->id;
-                    }else*/ if($request->inspection==4){
-                        $piece->packing_date = null;
-                        $piece->packing_by   = null;
+                    if ($piece->mark->is_galvanized && $piece->galvanize_receive_date) {
+                        $piece->galvanize_receive_qc_status_id = $request->inspection;
+                        $piece->galvanize_receive_qc_date = Carbon::now()->toDateTimeString();
+                        $piece->galvanize_receive_qc_by = Auth::id();
+                        $piece->galvanize_receive_qc_note = $request->qc_status_notes;
+                        if ($request->inspection == 1) {
+                            if ($piece->mark->is_painted) {
+                                $piece->status_id = Status::where('name', 'Painting')->first()->id;
+                            } else {
+                                $piece->status_id = Status::where('name', 'Packing')->first()->id;
+                            }
+                        } else if ($request->inspection == 4) {
+                            $piece->galvanize_receive_date = null;
+                            $piece->galvanize_receive_by = null;
+                        }
+                    } else {
+                        throw new \Exception('Galvanization operation is already complete or incorrect action performed',663);
                     }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Packing operation is already complete or incorrect action performed'
-                    ];
-                }
-                break;
-            case 'storing':
-                if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
-                    abort(403);
-                }
-                DB::beginTransaction();
-                try {
+                    break;
+                case 'paint':
+                    if (!Auth::user()->hasPermission('Painting QC', 'Update')) {
+                        abort(403);
+                    }
+                    if ($piece->mark->is_painted && $piece->paint_date) {
+                        $piece->paint_qc_status_id = $request->inspection;
+                        $piece->paint_qc_date = Carbon::now()->toDateTimeString();
+                        $piece->paint_qc_by = Auth::id();
+                        $piece->paint_qc_note = $request->qc_status_notes;
+                        if ($request->inspection == 1) {
+                            $piece->status_id = Status::where('name', 'Packing')->first()->id;
+                        } else if ($request->inspection == 4) {
+                            $piece->paint_date = null;
+                            $piece->paint_by = null;
+                        }
+                    } else {
+                        throw new \Exception('Paint operation is already complete or incorrect action performed',663);
+                    }
+                    break;
+                case 'packing':
+                    if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
+                        abort(403);
+                    }
+                    if ($piece->packing_date) {
+                        $piece->packing_qc_status_id = $request->inspection;
+                        $piece->packing_qc_date = Carbon::now()->toDateTimeString();
+                        $piece->packing_qc_by = Auth::id();
+                        $piece->packing_qc_note = $request->qc_status_notes;
+                        /*                    if ($request->inspection==1){
+                                                $piece->status_id = Status::where('name','Storing')->first()->id;
+                                            }else*/
+                        if ($request->inspection == 4) {
+                            $piece->packing_date = null;
+                            $piece->packing_by = null;
+                        }
+                    } else {
+                        throw new \Exception('Packing operation is already complete or incorrect action performed',663);
+                    }
+                    break;
+                case 'storing':
+                    if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
+                        abort(403);
+                    }
                     foreach ($pieces as $piece) {
                         if ($piece->storing_out_date) {
                             $piece->storing_qc_status_id = $request->inspection;
@@ -679,38 +679,31 @@ class PiecesController extends Controller
                             $piece->save();
                         }
                     }
-                    if     ($request->inspection == 1){$packing->update([ 'out_qc_check' => 1 ]);}
-                    elseif ($request->inspection == 2){$packing->update([ 'out_qc_check' => 2 ]);}
-                    elseif ($request->inspection == 3){$packing->update([ 'out_qc_check' => 3 ]);}
-                    elseif ($request->inspection == 4) { $packing->update([ 'out_of_store' => 0,'out_qc_check' => 4 ]); }
+                    if ($request->inspection == 1) {
+                        $packing->update(['out_qc_check' => 1]);
+                    } elseif ($request->inspection == 2) {
+                        $packing->update(['out_qc_check' => 2]);
+                    } elseif ($request->inspection == 3) {
+                        $packing->update(['out_qc_check' => 3]);
+                    } elseif ($request->inspection == 4) {
+                        $packing->update(['out_of_store' => 0, 'out_qc_check' => 4]);
+                    }
+//                    throw new \Exception('Storing operation is already complete or incorrect action performed',663);
 
-                    DB::commit();
-                } catch
-                (\Exception $ex) {
-                    DB::rollBack();
-                    $data = [
-                        'success' => false,
-                        'message' => 'Storing operation is already complete or incorrect action performed'
-                    ];
-                }
-
-                break;
-            case 'delivery':
-                if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
-                    abort(403);
-                }
-//                dd($request->all());
-                DB::beginTransaction();
-                try {
+                    break;
+                case 'delivery':
+                    if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
+                        abort(403);
+                    }
                     foreach ($pieces as $piece) {
-                        if($piece->delivery_date){
+                        if ($piece->delivery_date) {
                             $piece->delivery_qc_status_id = $request->inspection;
-                            $piece->delivery_qc_date      = Carbon::now()->toDateTimeString();
-                            $piece->delivery_qc_by        = Auth::id();
-                            $piece->delivery_qc_note      = $request->qc_status_notes;
-                         /*   if ($request->inspection == 1) {
-                                $piece->status_id = Status::where('name', 'Delivered')->first()->id;
-                            } else */
+                            $piece->delivery_qc_date = Carbon::now()->toDateTimeString();
+                            $piece->delivery_qc_by = Auth::id();
+                            $piece->delivery_qc_note = $request->qc_status_notes;
+                            /*   if ($request->inspection == 1) {
+                                   $piece->status_id = Status::where('name', 'Delivered')->first()->id;
+                               } else */
                             if ($request->inspection == 4) {
                                 $piece->delivery_date = null;
                                 $piece->delivery_by = null;
@@ -718,71 +711,66 @@ class PiecesController extends Controller
                             $piece->save();
                         }
                     }
-                    if ($request->inspection == 1){
-                        $packing->update([ 'is_delivered' => 1 ,'delivery_qc_status_id' => 1]);
-                    }else{
-                        $packing->update([ 'delivery_qc_status_id' => $request->inspection]);
+                    if ($request->inspection == 1) {
+                        $packing->update(['is_delivered' => 1, 'delivery_qc_status_id' => 1]);
+                    } else {
+                        $packing->update(['delivery_qc_status_id' => $request->inspection]);
                     }
-                    DB::commit();
-                } catch
-                (\Exception $ex) {
-                    DB::rollBack();
-                    $data = [
-                        'success' => false,
-                        'message' => 'Delivery operation is already complete or incorrect action performed'
-                    ];
-                }
-
-                break;
-            case 'return':
-                if (!Auth::user()->hasPermission('Return QC', 'Update')) {
-                    abort(403);
-                }
-                if($piece->return_date){
-                    $piece->return_qc_status_id  = $request->inspection;
-                    $piece->return_qc_date       = Carbon::now()->toDateTimeString();
-                    $piece->return_qc_by         = Auth::id();
-                    $piece->return_qc_note       = $request->qc_status_notes;
-                    if($request->inspection==4){
-                        $piece->return_date = null;
-                        $piece->return_by   = null;
+                    /*throw new \Exception('Delivery operation is already complete or incorrect action performed',663);*/
+                    break;
+                case 'return':
+                    if (!Auth::user()->hasPermission('Return QC', 'Update')) {
+                        abort(403);
                     }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Return operation is already complete or incorrect action performed'
-                    ];
-                }
-                break;
-            default:
-                $data=[
-                    'success'   => false,
-                    'message'   => 'Incorrect action performed'
-                ];
-                break;
-        }
-        // dd($request->inspection,$piece->fit_up_qc_inspect_status ,$piece->fit_up_complete_date);
-        if($data['success']){
-            $data['success'] = $piece->save();
-            $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
+                    if ($piece->return_date) {
+                        $piece->return_qc_status_id = $request->inspection;
+                        $piece->return_qc_date = Carbon::now()->toDateTimeString();
+                        $piece->return_qc_by = Auth::id();
+                        $piece->return_qc_note = $request->qc_status_notes;
+                        if ($request->inspection == 4) {
+                            $piece->return_date = null;
+                            $piece->return_by = null;
+                        }
+                    } else {
+                        throw new \Exception('Return operation is already complete or incorrect action performed',663);
+                    }
+                    break;
+                default:
+                    throw new \Exception('Incorrect action performed',663);
+                    break;
+            }// dd($request->inspection,$piece->fit_up_qc_inspect_status ,$piece->fit_up_complete_date);
+            if ($data['success']) {
+                $data['success'] = $piece->save();
+                $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
 
-            $eqBuilder = $request->has('status_id')?Piece::whereHas('mark.building',function($query) use ($request,$data){
-                $query->where('id' ,$data['building']->id);
-            }):Piece::where('id',$request->id);
-            $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'mark.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
-            if($request->has('status_id')&& !empty($request->status_id)){
-                $eqBuilder->where('status_id' ,$request->status_id);
+                $eqBuilder = $request->has('status_id') ? Piece::whereHas('mark.building', function ($query) use ($request, $data) {
+                    $query->where('id', $data['building']->id);
+                }) : Piece::where('id', $request->id);
+                $eqBuilder->with(['mark.building.zone.job.contract.customer', 'mark.profileName', 'mark.profileSize', 'mark.length', 'status', 'user', 'preparationUser', 'preparationArea', 'preparationQcInspector', 'fitUpUser', 'fitUpArea', 'fitUpQcInspector', 'weldingUser', 'weldingArea', 'weldingQcInspector', 'galvanizeSendUser', 'galvanizeSendQcInspector', 'galvanizeReceiveUser', 'galvanizeReceiveQcInspector', 'paintUser', 'paintQcInspector', 'packingUser', 'packingQcInspector', 'storingInUser', 'storingOutUser', 'storingQcInspector', 'shippingUser', 'deliveryUser', 'deliveryQcInspector', 'returnUser', 'returnQcInspector']);
+                if ($request->has('status_id') && !empty($request->status_id)) {
+                    $eqBuilder->where('status_id', $request->status_id);
+                }
+                $data['pieces'] = $eqBuilder->get();
+
+                $data['status'] = $request->status_id ? Status::find($request->status_id)->name : 'All';
             }
-            $data['pieces'] = $eqBuilder->get();
-
-            $data['status'] = $request->status_id?Status::find($request->status_id)->name:'All';
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            $data['success']= false;
+            ErrorLog::error($e->getMessage());
+            ErrorLog::error($e->getFile().' : '.$e->getLine());
+            if($e->getCode()==663){
+                $data['message']= $e->getMessage();
+            }else{
+                $data['message']= "Failed to perform action";
+            }
         }
         return response()->json($data);
     }
 
     public function completeAccessoryQCAction(Request $request)
     {
-
         $request->validate([
             'packing_item_id' =>
                 [
