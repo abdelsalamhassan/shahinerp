@@ -73,31 +73,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($profileSizes as $profileSize)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$profileSize->name}}</td>
-                                            <td>{{$profileSize->user->name}}</td>
-                                            <td>{{$profileSize->created_at}}</td>
-                                            <td>
-                                                <a href="{{route('profileSizes.edit',$profileSize->id)}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('profileSizes.delete',$profileSize->id)}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-
-                                            </td>
-                                        </tr>
-                                    @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>

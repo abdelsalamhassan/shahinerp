@@ -163,14 +163,14 @@
 
 
     ////////////////////Grades///////////////////
-    'All Grades' => 'All Grades',
-    'Add Grade'  => 'Add Grade',
-    'Name'       => 'Name',
-    'Created by' => 'Created by',
-    'Created at' => 'Created at',
-    'OPTIONS'    => 'OPTIONS',
-    'Save'       => 'Save',
-    'Close'      => 'Close',
+    'All Grades'   => 'All Grades',
+    'Add Grade'    => 'Add Grade',
+    'Name'         => 'Name',
+    'Created by'   => 'Created by',
+    'Created Time' => 'Created Time',
+    'OPTIONS'      => 'OPTIONS',
+    'Save'         => 'Save',
+    'Close'        => 'Close',
 
     //////////////// Profile Size ////////
     'Add Profile Size' => 'Add Profile Size',
@@ -207,6 +207,7 @@
   'Do you want to delete this record'                    => 'Do you want to delete this record',
   'The item will be permanently deleted from the system' => 'The item will be permanently deleted from the system' ,
   'You can not edit and update and delete this record'   => 'You can not edit and update and delete this record',
+  'You can not delete imported this file'                => 'You can not delete imported this file' ,           
 
 
 ];

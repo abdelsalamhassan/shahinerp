@@ -118,7 +118,7 @@
                                             <th>{{__('production::production.Import Status')}}</th>
                                             <th>{{__('production::production.Notes')}}</th>
                                             <th>{{__('production::production.Created By')}}</th>
-                                            <th>{{__('Create Time')}}</th>
+                                            <th>{{__('production::production.Created Time')}}</th>
                                             <th>{{__('production::production.Options')}}</th>
                                         </tr>
                                     </thead>
@@ -237,9 +237,6 @@
     function resetForm(){
         $("#teklaForm")[0].reset();
         $('#contract_id').trigger('change');
-        // $('#profile_size_id').trigger('change');
-        // $('#length_id').trigger('change');
-        // $('#grade_id').trigger('change');
     }
     $(document).ready(function(){
    //Yajra Table
@@ -322,7 +319,7 @@
         var formData = new FormData($('#teklaForm')[0]);
         $.ajax({
         type: 'post',
-        url : "{{ route('teklaFile.store') }}" ,
+        url : "{{ route('teklaFile.store')}}" ,
         data: formData,
         processData: false,
         cache:false,

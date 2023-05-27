@@ -37,9 +37,6 @@ class GradeController extends Controller
                             </form>'
                         ;
                 })
-                // ->editColumn('company.name_ar', function($policy)use($lang){
-                //     return $lang=='en'?$policy->company->name_en:$policy->company->name_ar;
-                // })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);

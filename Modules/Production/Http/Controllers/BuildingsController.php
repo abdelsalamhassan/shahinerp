@@ -27,8 +27,7 @@ class BuildingsController extends Controller
             abort(403);
         }
         $pageTitle = __('production::production.All Buildings');
-        //$buildings = Building::with('zone.job.contract','user' ,'zone.job.contract.Name')->get();
-        $buildings = Building::with('user' ,'zone.job.contract')->get();
+        $buildings = Building::with('user' ,'zone.job.contract');
         $zones     = Job::latest()->first()->zones??[];
         $jobs      = Job::latest()->get();
         if(request()->ajax()){
@@ -66,10 +65,6 @@ class BuildingsController extends Controller
         if (!Auth::user()->hasPermission('Buildings', 'Create')) {
             abort(403);
         }
-        // $request->validate([
-        //     'name'       => 'required|string' ,
-        //     'zone_id'    => 'required|integer|exists:zones,id'
-        // ]);
 
         $exists = Building::where([
             ['zone_id',$request->zone_id],
@@ -77,7 +72,6 @@ class BuildingsController extends Controller
         ])->first();
 
         if($exists){
-            //return back()->withErrors(['error'=>'Building already exists']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -93,7 +87,6 @@ class BuildingsController extends Controller
         ]);
         try{
             if($building){
-                //return back()->withErrors(['error'=>'Failed to insert New building']);
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -118,10 +111,6 @@ class BuildingsController extends Controller
                 'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
-
-
-       // return back()->with(['success_msg'=>'Building has been added successfully']);
-
     }
 
     /**
@@ -141,7 +130,6 @@ class BuildingsController extends Controller
         $jobs       = Job::latest()->get();
         $zones      = $building->zone->job->zones;
         return response()->json($building);
-       // return view('production::buildings.edit',compact('building','pageTitle','zones','jobs'));
     }
 
     /**
@@ -155,17 +143,12 @@ class BuildingsController extends Controller
         if (!Auth::user()->hasPermission('Buildings', 'Update')) {
             abort(403);
         }
-        // $request->validate([
-        //     'name'       => 'required|string' ,
-        //     'zone_id'    => 'required|integer|exists:zones,id'
-        // ]);
         $exists = Building::where([
             ['zone_id',$request->zone_id],
             ['name',$request->name]
         ])->first();
 
         if($exists){
-            //return back()->withErrors(['error'=>'Building already exists']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -179,7 +162,6 @@ class BuildingsController extends Controller
         $building->updated_by= auth()->user()->id;
         try{
             if($building->save()){
-                //return redirect(route('buildings.index'))->with(['success_msg'=>"Building dataa has been updated"]);
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -187,7 +169,6 @@ class BuildingsController extends Controller
                     'message'   => __('production::production.Record has been updated successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error'=>"Failed to update building data"]);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -222,7 +203,6 @@ class BuildingsController extends Controller
 
         $pieceMarks = $building->pieceMarks;
         if(count($pieceMarks)){
-            //return back()->withErrors(['Error'=>"Cannot Delete Building With Existsing Pieces"]);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -232,7 +212,6 @@ class BuildingsController extends Controller
         }
         try{
             if($building->delete()){
-                //return back()->with(['success_msg'=>"Building has been deleted succe"]);
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,

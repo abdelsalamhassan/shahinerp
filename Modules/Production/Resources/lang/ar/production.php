@@ -163,7 +163,7 @@
         'Add Grade'  => 'اضف الدرجه',
         'Name'       => 'الاسم',
         'Created by' => 'اضيف بواسطه',
-        'Created at' => 'تاريخ الاضافه',
+        'Created Time' => 'تاريخ الاضافه',
         'OPTIONS'    => 'العمليات',
         'Save'       => 'حفظ',
         'Close'      => 'اغلاق',
@@ -212,6 +212,7 @@
     'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
     'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
     'You can not edit and update and delete this record'   => 'لا يمكنك التعديل او حذف هذا العنصر',
+    'You can not delete imported this file'                => 'لا يمكن حذف الملف المورد',
  
 
 ];

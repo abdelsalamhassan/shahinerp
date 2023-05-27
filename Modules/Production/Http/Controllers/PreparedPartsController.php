@@ -47,9 +47,6 @@ class PreparedPartsController extends Controller
                             
                         ;
                 })
-                // ->editColumn('company.name_ar', function($policy)use($lang){
-                //     return $lang=='en'?$policy->company->name_en:$policy->company->name_ar;
-                // })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
@@ -132,7 +129,6 @@ class PreparedPartsController extends Controller
             ['grade_id',$request->grade_id]
         ])->first();
         if(!$part){
-            //return back()->withErrors(['error'=>'There are no parts with specified parameter in specified job']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -152,7 +148,6 @@ class PreparedPartsController extends Controller
         ]);
         try{
             if($prepared){
-                //return back()->with('success_msg', 'Prepared parts have been added successfully Successfully');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -160,7 +155,6 @@ class PreparedPartsController extends Controller
                     'message'   => __('production::production.Record has been added successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error'=>'Failed to add prepared parts']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -198,7 +192,6 @@ class PreparedPartsController extends Controller
     public function edit(Request $request)
     {
         $part = PreparedPart::findOrFail($request->id);
-       // return view('production::edit');
        $part->load('job','profileSize' , 'grade' , 'length' , 'job.contract');
        if($part->quantity != $part->remaining){
         return response()->json([
@@ -245,7 +238,6 @@ class PreparedPartsController extends Controller
                 'message'   => __('production::production.Record has been updated successfully'),
             ],200);
         }else{
-            //return back()->withErrors(['error'=>"Failed to update building data"]);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,

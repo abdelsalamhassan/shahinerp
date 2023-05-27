@@ -1,45 +1,6 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row -->
-    {{-- <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Insert New Job</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div> 
-
-
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-
-                    <div  class="panel-body">
-
-                        <div class="form-wrap">
-
-                            @include('production::jobs.addForm')
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div> --}}
-    <!-- /Form Row -->
-
-    <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
@@ -73,34 +34,8 @@
                                     </tr>
                                     </thead>
 
-                                    {{-- <tbody>
-                                    @forelse($jobs as $job)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-
-                                            <td style="direction: ltr;">{{$job->contract->Name}}</td>
-
-                                            <td>{{$job->contract->customer->Name}}</td>
-                                            <td>{{$job->user->name}}</td>
-                                            <td>{{$job->created_at}}</td>
-                                            <td>
-                                                <a href="{{route('jobs.edit',$job->id)}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('jobs.delete',$job->id)}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @empty
-                                    @endforelse
-                                    </tbody> --}}
+                                    <tbody>
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
@@ -313,9 +248,6 @@
         $('#project_id').on('select2:close', function (e){
             $('button#saveJob').focus();
         });
-        // $('#project_id').change(function(){
-        //     alert("A7A")
-        // });
 
          /////////Clear Form///////////////
 

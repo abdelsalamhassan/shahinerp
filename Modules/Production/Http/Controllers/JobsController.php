@@ -44,14 +44,10 @@ class JobsController extends Controller
                             </form>'
                         ;
                 })
-                // ->editColumn('company.name_ar', function($policy)use($lang){
-                //     return $lang=='en'?$policy->company->name_en:$policy->company->name_ar;
-                // })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
         }
-        // dd($jobs);
         return view('production::jobs.index',compact('pageTitle','contracts','jobs'));
     }
 
@@ -65,13 +61,10 @@ class JobsController extends Controller
         if (!Auth::user()->hasPermission('Jobs', 'Create')) {
             abort(403);
         }
-        // $request->validate([
-        //     'project_id' => 'required|exists:Contract,ContractID'
-        // ]);
+
 
         $target = Job::where('project_id', $request->project_id)->first();
         if($target){
-           // return back()->withErrors(['error'=> 'You already added this job before.']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -85,7 +78,6 @@ class JobsController extends Controller
                 'created_by' => auth()->user()->id
             ]);
             if($job){
-                //return back()->with(['success_msg' => 'Job has been created successfully']);
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -93,7 +85,6 @@ class JobsController extends Controller
                     'message'   => __('production::production.Record has been added successfully'),
                 ],200);
             }else{
-                 // return back()->withErrors(['msg' => 'Failed to create job']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -126,10 +117,8 @@ class JobsController extends Controller
         if (!Auth::user()->hasPermission('Jobs', 'Update')) {
             abort(403);
         }
-        //$pageTitle = "Edit Job";
         $contracts  = Contract::with('customer')->latest()->get();
         $job = Job::findOrFail($request->id);
-        //return view('production::jobs.edit',compact(['job','pageTitle','contracts']));
         return response()->json($job);
     }
 
@@ -144,12 +133,8 @@ class JobsController extends Controller
         if (!Auth::user()->hasPermission('Jobs', 'Update')) {
             abort(403);
         }
-        // $request->validate([
-        //     'project_id' => 'required|integer|exists:Contract,ContractID'
-        // ]);
         $job = Job::findOrFail($request->id); 
         if($job->project_id == $request->project_id){
-            //return back()->withErrors(['error'=> 'You have no changes to be applied to job']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -163,7 +148,6 @@ class JobsController extends Controller
         $job->updated_by = auth()->user()->id;
         try{
             if($job->save()){
-                //return redirect(route('jobs.index'))->with(['success_msg'=>"Job has been updated"]);
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -187,11 +171,6 @@ class JobsController extends Controller
                 'message'   => __('production::production.Updating has been failed'),
             ],500);
         }
-            // if($job->save()){
-            //     return redirect(route('jobs.index'))->with(['success_msg'=>"Job has been updated"]);
-            // }
-
-            // return back()->withErrors(["error"=>"Failed To Update Job"])->withInput();
     }
 
     /**
@@ -208,7 +187,6 @@ class JobsController extends Controller
         try{
             $zones = $job->zones;
              if(count($zones)) {
-                //return back()->withErrors(['error'=>"Cannot delete Job with existing zones"]);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -218,7 +196,6 @@ class JobsController extends Controller
             }
             if($job->delete())
             {
-                //return back()->with('success_msg','Job has been deleted successfully');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -243,8 +220,5 @@ class JobsController extends Controller
             ],500);
         }
            
-            
-
-           // return back()->withErrors(['error'=>'Failed to delete Job']);
     }
 }

@@ -48,7 +48,8 @@ class TeklaFilesController extends Controller
                         <a href= "'.route('teklaFiles.download',$dataFile->id).'" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
                         <i class="fa fa-download"></i>
                          </a>
-                        '.'
+                        '.
+                        ((!$dataFile->is_imported)?'
                         <form class="inline-block frm_del_vClassification"   method="post"
                                 action="'.route('teklaFile.delete',['id'=>$dataFile->id]).'" >'
                         .csrf_field()
@@ -56,15 +57,12 @@ class TeklaFilesController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteFile">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>'
+                            </form>':'')
                         ;
                 })
                ->editColumn('import_status' , function($dataFile){
                 return ($dataFile->is_imported)?'<i class="fa fa-lg  fa-check-circle text-success"></i>':'<i class="fa fa-lg fa-times-circle text-danger"></i>';
                })
-                // ->editColumn('company.name_ar', function($policy)use($lang){
-                //     return $lang=='en'?$policy->company->name_en:$policy->company->name_ar;
-                // })
                 ->rawColumns(['tbl_options' , 'import_status'])
                 ->addIndexColumn()
                 ->make(true);
@@ -82,19 +80,11 @@ class TeklaFilesController extends Controller
         if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
-        // $request->validate([
-        //     'contract_id'       => 'required|integer|exists:Contract,ContractID',
-        //     'zone_name'         => 'required|string|max:190',
-        //     'building_name'     => 'required|string|max:190',
-        //     'tekla_file'        => 'required|file|mimes:xlsx|max:1024',
-        //     'tekla_file_notes'  => 'string|nullable'
-        // ]);
         $contract = Contract::find($request->contract_id);
         $org_file_name = $request->file('tekla_file')->getClientOriginalName();
         $filePath = $request->file('tekla_file')->store('tekla');
 
         if(!$filePath){
-            //return back()->withErrors(['error_msg'=>'Failed To Store Data File']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -104,7 +94,6 @@ class TeklaFilesController extends Controller
         }
         $excelData = Excel::toArray(new RowsImport,$filePath,null, \Maatwebsite\Excel\Excel::XLSX);
         if((!is_array($excelData)) || count($excelData) > 1 || empty($excelData[0]) || count($excelData[0]) < 7 || count($excelData[0][0]) < 9){
-            //return back()->withErrors(['error_msg'=>'Wrong Structure, empty File, multiple sheets or file error found']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -115,7 +104,6 @@ class TeklaFilesController extends Controller
         $date       = Date::excelToDateTimeObject($excelData[0][1][7]);
         $project    = $excelData[0][2][1];
         if($project !== $contract->Name){
-            //return back()->withErrors(['error_msg'=>'Job Number Mismatch']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -236,7 +224,6 @@ class TeklaFilesController extends Controller
             }
 
             DB::commit();
-           // return back()->with('success_msg','Data File Has Been Uploaded Successfully');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -247,7 +234,6 @@ class TeklaFilesController extends Controller
             DB::rollBack();
             Storage::delete($filePath);
             Log::error($e->getMessage());
-           // return back()->withErrors(['error_msg'=>'Failed To Upload Data File']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -288,33 +274,40 @@ class TeklaFilesController extends Controller
             abort(403);
         }
         $file = TeklaFile::find($request->id);
-        //$file->load('building.zone.job.contract','building.zone' ,'building');
-        if($file && !$file->is_processed){
-            if($file->delete()){
-               // return back()->with('success_msg','تمت عملية حذف الملف بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'errors'    => [],
-                    'message'   =>  __('production::production.Record has been deleted successfully'),
-                ],200);
+        try{
+            if($file && !$file->is_imported){
+                if($file->delete()){
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   =>  __('production::production.Record has been deleted successfully'),
+                    ],200);
+                }else{
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الحذف'],
+                        'message'   => __('production::production.The deletion has been failed'),
+                    ],500);
+                }
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف ملف البيانات']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => __('production::production.The deletion has been failed'),
+                    'message'   =>__('production::production.You can not delete imported this file'),
                 ],500);
             }
-        }else{
-            //return back()->withErrors(['error_msg'=>'لا يمكن حذف الملف المورد']);
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الحذف'],
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
+       
     }
 }
