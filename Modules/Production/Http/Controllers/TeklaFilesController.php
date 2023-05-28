@@ -60,10 +60,10 @@ class TeklaFilesController extends Controller
                             </form>':'')
                         ;
                 })
-               ->editColumn('import_status' , function($dataFile){
+               ->editColumn('is_imported' , function($dataFile){
                 return ($dataFile->is_imported)?'<i class="fa fa-lg  fa-check-circle text-success"></i>':'<i class="fa fa-lg fa-times-circle text-danger"></i>';
                })
-                ->rawColumns(['tbl_options' , 'import_status'])
+                ->rawColumns(['tbl_options' , 'is_imported'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -273,33 +273,29 @@ class TeklaFilesController extends Controller
         if (!Auth::user()->hasPermission('Tekla Files', 'Delete')) {
             abort(403);
         }
-        $file = TeklaFile::find($request->id);
+        
+        $file = TeklaFile::with('building.pieceMarks' ,'building.pieceMarks.pieces')->find($request->id);
+        // dd($file->building->pieceMarks[0]->pieces);
+        DB::beginTransaction();
         try{
             if($file && !$file->is_imported){
-                if($file->delete()){
-                    return response()->json([
-                        'success'   => true,
-                        'status'    => 200,
-                        'errors'    => [],
-                        'message'   =>  __('production::production.Record has been deleted successfully'),
-                    ],200);
-                }else{
-                    return response()->json([
-                        'success'   => false,
-                        'status'    => 500,
-                        'errors'    => ['فشلت عملية الحذف'],
-                        'message'   => __('production::production.The deletion has been failed'),
-                    ],500);
-                }
-            }else{
+                
+                 Piece::whereHas('mark',function($q)use($file){
+                   $q->where('building_id',$file->building_id);
+                 })->delete();
+                $file->building->pieceMarks()->delete(); 
+                $file->delete();
+                DB::commit();
+                
                 return response()->json([
-                    'success'   => false,
-                    'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
-                    'message'   =>__('production::production.You can not delete imported this file'),
-                ],500);
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('production::production.Record has been deleted successfully'),
+                ],200);
             }
         }catch(\Throwable $e){
+            DB::rollBack();
             Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,

@@ -303,7 +303,7 @@
            {data: 'building.zone.job.contract.Name', name: 'building.zone.job.contract.Name'},
            {data: 'building.zone.name' , name: 'building.zone.name'},
            {data: 'building.name' , name: 'building.name'},
-           {data: 'import_status', name: 'import_status'},
+           {data: 'is_imported', name: 'is_imported'},
            {data: 'notes' , name: 'notes'},
            {data: 'user.name', name: 'user.name'},
            {data: 'created_at', name: 'created_at'},
