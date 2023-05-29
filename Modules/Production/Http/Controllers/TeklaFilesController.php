@@ -23,6 +23,8 @@ use Modules\Production\Entities\TeklaRecord;
 use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
 use Illuminate\Support\Facades\Storage;
+use Modules\Production\Entities\MarkPart;
+use Modules\Production\Entities\PartListFile;
 use Modules\Production\Http\Requests\TeklaFileRequest;
 use \PhpOffice\PhpSpreadsheet\Shared\Date;
 use Yajra\DataTables\Facades\DataTables;
@@ -274,17 +276,23 @@ class TeklaFilesController extends Controller
             abort(403);
         }
         
-        $file = TeklaFile::with('building.pieceMarks' ,'building.pieceMarks.pieces')->find($request->id);
-        // dd($file->building->pieceMarks[0]->pieces);
+        $file = TeklaFile::with('building.pieceMarks' ,'building.pieceMarks.pieces')->find($request->id); // Get tekala file will be deleted
         DB::beginTransaction();
         try{
             if($file && !$file->is_imported){
                 
-                 Piece::whereHas('mark',function($q)use($file){
+                Piece::whereHas('mark',function($q)use($file){            // Get pieaces that related with building in this tekala file and delete it
                    $q->where('building_id',$file->building_id);
                  })->delete();
-                $file->building->pieceMarks()->delete(); 
+                 
+                $file->building->pieceMarks()->delete();                  // Get pieaces marks that related with building in this tekala file and delete it
+                
+                PartListFile::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it
+                    $q->where('building_id',$file->building_id);
+                })->delete();
+ 
                 $file->delete();
+                
                 DB::commit();
                 
                 return response()->json([
@@ -293,6 +301,13 @@ class TeklaFilesController extends Controller
                     'errors'    => [],
                     'message'   =>  __('production::production.Record has been deleted successfully'),
                 ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('production::production.The deletion has been failed'),
+                ],500);
             }
         }catch(\Throwable $e){
             DB::rollBack();
