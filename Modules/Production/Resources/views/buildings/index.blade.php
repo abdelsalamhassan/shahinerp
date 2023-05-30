@@ -10,12 +10,21 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark"> {{__('production::production.All Buildings')}}</h6>
                     </div>
-                    <div style="text-align:center;">
+                    @if ($lang == 'ar')
+                    <div style="text-align:left;">
+                       <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#buildingModal" >
+                            <span>{{__('production::production.Add Building')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        </button>  
+                    </div>
+                    @endif
+                    @if ($lang == 'en')                   
+                    <div style="text-align:right;">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#buildingModal" >
-                            {{__('production::production.Add Building')}}
-                        </button>
-                      </div>
-                    <div class="clearfix"></div>
+                             <span>{{__('production::production.Add Building')}}</span>&nbsp;<i class="fa fa-plus"></i>
+                         </button>  
+                    </div>
+                    @endif
+                <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
@@ -47,7 +56,7 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-    <div class="modal fade" id="buildingModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="buildingModal" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -72,7 +81,8 @@
                   <div class="row">
                     <div style="width: 500px !important;"  class="form-group col-sm-4">
                         <label class="control-label mb-10 text-left">{{__('production::production.Select Job')}}</label>
-                        <select  class="select2" required name="job_id" id="job_id" required style="width: 100% !important;">
+                        <select  class="optional" required name="job_id" id="job_id" required style="width: 100% !important;">
+                            <option value=""></option>
                         @foreach ($jobs as $item)
                             <option value="{{$item->id}}">{{$item->contract->Name}}</option>
                         @endforeach
@@ -311,7 +321,10 @@
 
 
             $('#job_id').change(function(e,extData) {
-                var job_id = $(this).val();
+                var job_id = parseInt($(this).val());
+                if(isNaN(job_id) || job_id<=0){
+                    return false;
+                }
                 $("#zone_id").empty();
                 $.ajax({
                     headers: {
