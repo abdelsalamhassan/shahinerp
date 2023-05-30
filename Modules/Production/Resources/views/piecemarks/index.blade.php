@@ -55,7 +55,7 @@
 
     <div class="modal fade" id="pieceMarkModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog  ">
-            <div class="modal-content">
+            <div class="modal-content modal-lg">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>

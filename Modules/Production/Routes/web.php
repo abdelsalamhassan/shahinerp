@@ -96,7 +96,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /*PartList Files*/
     //<editor-fold>
-    Route::resource('partList', 'PartListFileController')->only(['index','store','show','delete']);
+    Route::resource('partList', 'PartListFileController')->only(['index','store','show','destroy']);
     //</editor-fold>
 
     /* Zones */
@@ -217,13 +217,13 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
 //    Route::get('/{jobId?}', 'ProductionController@index');
     Route::get('/', 'ProductionController@index')->name('pieces.completed.byBuilding');
-    
+
     Route::get('/preparation', 'PreparedPartsController@index');
     Route::post('/preparation', 'PreparedPartsController@store')->name('preparation.store');
     Route::get('editPreparation' ,'PreparedPartsController@edit')->name('preparation.edit');
     Route::post('/updatePreparation', 'PreparedPartsController@update')->name('preparation.update');
     Route::delete('/deletePreparation', 'PreparedPartsController@destroy')->name('preparation.delete');
-    
+
    // Route::resource('preparation', 'PreparedPartsController');
     Route::get('getProjectProfiles', 'PreparedPartsController@getProjectProfiles')->name('getProjProf');
     Route::get('getProjectProfileLengths', 'PreparedPartsController@getProjectProfileLengths')->name('getProjProfLength');
