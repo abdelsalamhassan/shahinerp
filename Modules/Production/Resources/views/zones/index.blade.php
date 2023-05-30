@@ -67,7 +67,7 @@
                                             @csrf
                                             <div class="row">
                                             <input type="hidden" name="zone_id" id="zone_id" class="form-control">
-                                            <div class="form-group col-md-4">
+                                            <div class="form-group col-md-4" style="width: 500px !important;">
                                                 <label class="control-label mb-10 text-left">{{__('production::production.select_job')}}</label>
                                                 <select name="job_id" id="job_id" class="select2" required dir="ltr">
                                                     <option value=""></option>
@@ -91,7 +91,10 @@
                                                     @endforelse
                                                 </select>
                                             </div>
-                                                <div class="form-group col-md-4">
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="form-group col-md-4" style="width: 350px !important;">
                                                     <label class="control-label mb-10 text-left">{{__('production::production.name')}}</label>
                                                     <input type="text" id="name" name="name"
                                                            value="{{old('name')}}" class="form-control"

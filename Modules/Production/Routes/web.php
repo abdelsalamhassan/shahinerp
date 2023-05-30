@@ -89,13 +89,13 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');;
     Route::post('/teklaFiles', 'TeklaFilesController@store')->name('teklaFile.store');;
-    Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
+    Route::delete('teklaFiles','TeklaFilesController@destroy')->name('teklaFile.delete');
     Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
     //</editor-fold>
 
     /*PartList Files*/
     //<editor-fold>
-    Route::resource('partList', 'PartListFileController')->only(['index','store','show','delete']);
+    Route::resource('partList', 'PartListFileController')->only(['index','store','show','destroy']);
     //</editor-fold>
 
     /* Zones */

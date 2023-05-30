@@ -233,7 +233,7 @@
     'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
 
 
-      //PieceMarks
+      //Foremen
       'all_foremen'    => 'جميع رؤساء العمال',
       'foreman_name'      => 'اسم رئيس العمال',
       'add_new_foreman' => 'اضافة رئيس عمال',
@@ -241,6 +241,27 @@
       'select_area' => 'اختر منطقه',
       'area_name' => 'اسم المنطقه',
       'edit_foreman'    => 'تغيير رئيس العمال',
+
+
+    //PartListFiles
+      'all_ami_part_list_files'    => 'جميع الملفات',
+      'file_name'      => 'اسم الملف',
+      'add_new_partListFile' => 'اضافة ملف',
+      'job_no.' => 'رقم المشروع',
+      'zone_name' => 'اسم المنطقه',
+      'building_name' => 'اسم المبانى',
+      'import_status' => 'توريد البيانات',
+      'create_time' => 'تاريخ الانشاء',
+      'job_number' => 'رقم المشروع',
+      'part_list_file' => 'اسم الملف',
+      'select_file' => 'اختر الملف',
+      'Failed_To_Store_Data_File' => 'فشلت عملية تخزين الملف',
+      'Data_File_Has_Been_Uploaded_Successfully' => 'تم تحميل الملف بنجاح',
+      'Failed_To_Upload_Data_File' => 'فشلت عملية تحميل الملف',
+      'file_deleted_successfully' => 'تم حذف الملف بنجاح',
+      'failed_to_delete_file' => 'فشلت عملية حذف الملف',
+      'can_not_delete_imported_file' => 'لا يمكن حذف الملف المورد',
+
 
 
 ];

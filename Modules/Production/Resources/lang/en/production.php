@@ -131,9 +131,7 @@
     'weight_on_load' => 'Weight ON Load',
     'return_date' => 'Return Date',
     'departure_date' => 'Departure Date',
-    'arrival_date' => 'Arrival Date',
     'driver_and_vehicle' => 'Driver And Vehicle',
-    'company' => 'Company',
     'customer' => 'Customer',
     'customer_vehicle_plate' => 'Customer Vehicle',
     'customer_driver' => 'Customer Driver',
@@ -185,7 +183,6 @@
 
       //ProfileName
       'all_profileNames' =>'All ProfileNames',
-      'name' => 'Name',
       'add_new_profileName' => 'Add new ProfileName',
       'profile_name' => 'Profile Name',
       'edit_profileName'       => 'Edit ProfileName',
@@ -203,7 +200,6 @@
       'need_painting'    => 'Need Painting',
       'need_galvanization'    => 'Need Galvanization',
       'need_fit-Up'    => 'Need Fit UP',
-    'add_piecesRetrieve' => 'Add PiecesRetrieve',
 
 
     ////////////////////Grades///////////////////
@@ -234,6 +230,34 @@
   'Record has been added successfully'               => 'Record has been added successfully',
   'Adding has been failed'                              => 'Adding has been failed',
   'Do you want to delete this record'                    => 'Do you want to delete this record',
-  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system'
+  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system',
 
-];
+
+      //Foremen
+      'all_foremen'    => 'All Foremen',
+      'foreman_name'      => 'Foreman Name',
+      'add_new_foreman' => 'Add New Foreman',
+      'select_foreman' => 'Select Foreman',
+      'select_area' => 'Select Area',
+      'area_name' => 'Area Name',
+      'edit_foreman'    => 'Edit Foreman',
+
+
+      //PartListFiles
+      'all_ami_part_list_files'    => 'All AMI Part List Files',
+      'file_name'      => 'File Name',
+      'add_new_partListFile' => 'Add New PartListFile',
+      'job_no.' => 'Job No.',
+      'zone_name' => 'Zone Name',
+      'import_status' => 'Import Status',
+      'create_time' => 'Create Time',
+      'job_number' => 'Job Number',
+      'part_list_file' => 'Part List File',
+      'Failed_To_Store_Data_File' => 'Failed To Store Data File',
+      'Data_File_Has_Been_Uploaded_Successfully' => 'Data File Has Been Uploaded Successfully',
+      'Failed_To_Upload_Data_File' => 'Failed To Upload Data File',
+      'file_deleted_successfully' => 'File Deleted Successfully',
+      'failed_to_delete_file' => 'Failed To Delete File',
+      'can_not_delete_imported_file' => 'Can Not Delete Imported File',
+
+  ];

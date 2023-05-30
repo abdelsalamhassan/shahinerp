@@ -35,34 +35,6 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    {{--@forelse($foremen as $foreman)--}}
-                                        {{--<tr>--}}
-                                            {{--<td>{{$loop->iteration}}</td>--}}
-
-                                            {{--<td>{{$foreman->user->name}}</td>--}}
-
-                                            {{--<td>{{$foreman->area->ar_name}}</td>--}}
-
-                                            {{--<td>{{$foreman->creator->name}}</td>--}}
-
-                                            {{--<td>{{$foreman->created_at}}</td>--}}
-                                            {{--<td>--}}
-                                                {{--<a href="{{route('foremen.edit',$foreman->id)}}">--}}
-                                                    {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
-                                                        {{--<i class="fa fa-pencil"></i>--}}
-                                                    {{--</button>--}}
-                                                {{--</a>--}}
-                                                {{--<form class="inline-block frm_del_vtype" method="post" action="{{route('foremen.delete',$foreman->id)}}">--}}
-                                                    {{--@csrf--}}
-                                                    {{--@method('DELETE')--}}
-                                                    {{--<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">--}}
-                                                        {{--<i class="fa fa-trash"></i>--}}
-                                                    {{--</button>--}}
-                                                {{--</form>--}}
-                                            {{--</td>--}}
-                                        {{--</tr>--}}
-                                    {{--@empty--}}
-                                    {{--@endforelse--}}
                                     </tbody>
                                 </table>
                             </div>
@@ -99,7 +71,7 @@
                                                     @csrf
                                                     <div class="row">
                                                         <input type="hidden" name="foreman_id" id="foreman_id" class="form-control">
-                                                    <div class="form-group col-md-4">
+                                                    <div class="form-group col-md-4" style="width: 500px !important;">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.select_foreman')}}</label>
 
                                                         <select name="user_id" id="user_id" class="select2" required>
@@ -115,7 +87,10 @@
                                                             @endforelse
                                                         </select>
                                                     </div>
-                                                    <div class="form-group col-md-4">
+                                                    </div>
+
+                                                    <div class="row">
+                                                    <div class="form-group col-md-4" style="width: 500px !important;">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.select_area')}}</label>
 
                                                         <select name="area_id" id="area_id" class="select2" required>
@@ -131,7 +106,9 @@
                                                             @endforelse
                                                         </select>
                                                     </div>
+                                                    </div>
 
+                                                    <div class="row">
                                                     <div class="form-group col-md-2">
                                                         <div class="form-actions">
                                                             <div class="form-group mt-30 mr-30">
