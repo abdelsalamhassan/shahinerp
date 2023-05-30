@@ -15,11 +15,20 @@
                         <h6 class="panel-title txt-dark">{{__('production::production.Prepared Materials')}}</h6>
                     </div>
                     <div class="clearfix"></div>
-                    <div style="text-align:center;">
+                    @if ($lang == 'ar')
+                    <div style="text-align:left;">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#preparedModal" >
+                            <span>{{__('production::production.Add Material')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                    @endif
+                    @if ($lang == 'en')
+                    <div style="text-align:right;">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#preparedModal" >
                             {{__('production::production.Add Material')}}
                         </button>
                     </div>
+                    @endif
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
@@ -54,7 +63,7 @@
     </div>
     <!-- /DataTable Row -->
 
-    <div class="modal fade" id="preparedModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="preparedModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">

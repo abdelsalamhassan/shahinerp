@@ -22,8 +22,9 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Read') && !Auth::user()->hasPermission('Profile Size', 'Create')) {
             abort(403);
         }
-        $pageTitle = __('production::production.All Profile Size');
+        $pageTitle     = __('production::production.All Profile Size');
         $profileSizes  = ProfileSize::latest()->with('user')->get();
+        $lang          = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($profileSizes)
                 ->addColumn('tbl_options' , function ($profileSize){
@@ -45,7 +46,7 @@ class ProfileSizesController extends Controller
                 ->addIndexColumn()
                 ->make(true);
                 }
-        return view('production::profileSizes.index',compact('pageTitle','profileSizes'));
+        return view('production::profileSizes.index',compact('pageTitle','profileSizes' , 'lang'));
     }
 
     /**

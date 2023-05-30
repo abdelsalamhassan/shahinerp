@@ -1,45 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row -->
-    {{-- <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Adding New ProfileNames</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-
-
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-
-                    <div  class="panel-body">
-
-                        <div class="form-wrap">
-
-                            @include('production::profileSizes.add')
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div> --}}
-    <!-- /Form Row -->
-
-
+   
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -48,11 +10,20 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark"> {{__('production::production.All Profile Size')}}</h6>
                     </div>
-                    <div style="text-align:center;">
+                    @if ($lang == 'ar')
+                    <div style="text-align:left;">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#profileSizeModal" >
-                            {{__('production::production.Add Profile Size')}}
+                            <span>{{__('production::production.Add Profile Size')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
-                      </div>
+                    </div>
+                    @endif
+                    @if ($lang == 'en')
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#profileSizeModal" >
+                            <span>{{__('production::production.Add Profile Size')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                    @endif
                     <div class="clearfix"></div>
                 </div>
 
