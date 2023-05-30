@@ -20,6 +20,7 @@ class GradeController extends Controller
     {
         $pageTitle = __('production::production.All Grades');
         $grades = Grade::with('user');
+        $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($grades)
                 ->addColumn('tbl_options' , function ($grade){
@@ -41,7 +42,7 @@ class GradeController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('production::grade.index' , compact('pageTitle'));
+        return view('production::grade.index' , compact('pageTitle' , 'lang'));
     }
 
     /**

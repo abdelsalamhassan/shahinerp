@@ -30,6 +30,7 @@ class BuildingsController extends Controller
         $buildings = Building::with('user' ,'zone.job.contract');
         $zones     = Job::latest()->first()->zones??[];
         $jobs      = Job::latest()->get();
+        $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($buildings)
                 ->addColumn('tbl_options' , function ($building){
@@ -51,7 +52,7 @@ class BuildingsController extends Controller
                 ->addIndexColumn()
                 ->make(true);
             }
-        return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' ));
+        return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' , 'lang' ));
     }
 
 

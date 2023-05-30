@@ -11,11 +11,20 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">{{__('production::production.All Grades')}}</h6>
                     </div>
-                        <div style="text-align:center;">
+                    @if ($lang == 'ar')
+                        <div style="text-align:left;">
                           <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#gradeModal" >
-                            {{__('production::production.Add Grade')}}
+                            <span>{{__('production::production.Add Grade')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                           </button>
                         </div>
+                    @endif
+                    @if ($lang == 'en')
+                        <div style="text-align:right;">
+                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#gradeModal" >
+                              <span>{{__('production::production.Add Grade')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    @endif
                     <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">

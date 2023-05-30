@@ -8,11 +8,20 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">{{__('production::production.All Jobs')}}</h6>
                     </div>
-                    <div style="text-align:center;">
-                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobModal" >
-                            {{__('production::production.Add Job')}}
+                    @if ($lang == 'ar')
+                    <div style="text-align:left;">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobModal">
+                            <span> {{__('production::production.Add Job')}}&nbsp;&nbsp;<i class="fa fa-plus"></i></span>
                         </button>
-                      </div>
+                    </div>
+                    @endif
+                    @if ($lang == 'en')
+                    <div style="text-align:right;">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobModal">
+                            <span> {{__('production::production.Add Job')}}&nbsp;&nbsp;<i class="fa fa-plus"></i></span>
+                        </button>
+                    </div>
+                    @endif
                     <div class="clearfix"></div>
                 </div>
                 
@@ -46,7 +55,7 @@
     </div>
     <!-- /DataTable Row -->
 
-    <div class="modal fade" id="jobModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="jobModal" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -72,7 +81,7 @@
 
                     <label class="control-label mb-10 text-left">{{__('production::production.Select Project')}}</label>
         
-                    <select name="project_id" id="project_id" class="select2 optional" required style="width: 100% !important;">
+                    <select name="project_id" id="project_id" class="optional" required style="width: 100% !important;">
                         <option value=""></option>
                         @forelse($contracts as $contract)
         
