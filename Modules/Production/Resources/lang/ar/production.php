@@ -108,12 +108,12 @@
     'name_of_qc' => 'اسم مراقب الجوده',
     'signature_of_qc' => 'توقيع مراقب الجوده',
     'name&signature' => 'الاسم&التوقيع',
-      'added_successfully'                => 'تمت عملية الاضافه بنجاح',
-      'add_failed'                        => 'فشلت عملية الاضافه',
-      'updated_successfully'              => 'تمت عملية التعديل بنجاح',
-      'update_failed'                     => 'فشلت عملية التعديل',
-      'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
-      'delete_failed'                     => 'فشلت عملية الحذف',
+    'added_successfully'                => 'تمت عملية الاضافه بنجاح',
+    'add_failed'                        => 'فشلت عملية الاضافه',
+    'updated_successfully'              => 'تمت عملية التعديل بنجاح',
+    'update_failed'                     => 'فشلت عملية التعديل',
+    'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
+    'delete_failed'                     => 'فشلت عملية الحذف',
 
 
       //Retrieve
@@ -216,6 +216,24 @@
     'Profile Size'     => 'مواصفات الماده',
     'All Profile Size' => 'جميع المواصفات',
     'Enter your ProfileSize Here!' => 'ادخل المواصفات هنا!',
+
+      /////////////// Preperation ///////////
+      'Add Material'         => 'اضافه الماده',
+      'Material Preparation' => 'تجهيز المواد',
+      'Quantity'             => 'الكميه',
+      'Grade'                => 'الدرجه',
+      'Remaining'            => 'المتبقى',
+      'Job No.'              => 'رقم المشروع',
+      'Job Number'           => 'رقم المشروع',
+      'Prepared Materials'   => 'المواد الجاهزه',
+      'Save Material'        => 'حفظ الماده',
+  
+      //////////////Tekla File////////////
+      'Upload File'   => 'حمل الملف',
+      'File Name'     => 'اسم الملف',
+      'Notes'         => 'الملاحظات',
+      'Import Status' => 'توريد البيانات',
+      'Zone Name'     => 'المنطقه',
 
     
     
