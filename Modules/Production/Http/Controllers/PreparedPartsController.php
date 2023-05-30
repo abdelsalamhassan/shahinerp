@@ -6,12 +6,16 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Grade;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Length;
 use Modules\Production\Entities\PreparedPart;
 use Modules\Production\Entities\ProfileSize;
+use Modules\Strumis\Entities\Contract;
+use Modules\Production\Http\Requests\PreparedPartsRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class PreparedPartsController extends Controller
 {
@@ -21,10 +25,32 @@ class PreparedPartsController extends Controller
      */
     public function index()
     {
-        $pageTitle  = "Material Preparation";
+        $pageTitle  = __('production::production.Material Preparation');
         $jobs       = Job::all();
         $dataFiles  = [];
-        $prepared = PreparedPart::with('job.contract','profileSize', 'length','grade')->latest()->get();
+        $prepared = PreparedPart::with('job.contract','profileSize', 'length','grade' , 'user');
+        if(request()->ajax()){
+            return DataTables::of($prepared)
+                ->addColumn('tbl_options' , function ($prepare){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('preparation.delete',['id' =>  $prepare->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                            
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('production::prepared.index', compact(['pageTitle', 'jobs','dataFiles','prepared']));
     }
 
@@ -92,16 +118,8 @@ class PreparedPartsController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(Request $request)
+    public function store(PreparedPartsRequest $request)
     {
-
-        $request->validate([
-            'job_id'            =>'required|integer|exists:jobs,id',
-            'profile_size_id'   =>'required|integer|exists:profile_sizes,id',
-            'length_id'         =>'required|integer|exists:lengths,id',
-            'grade_id'          =>'required|integer|exists:grades,id',
-            'quantity'          =>'required|integer|min:1'
-        ]);
         $part = BuildingPart::whereHas(
             'building.zone.job',function ($q)use($request){
             $q->where('id',$request->job_id);
@@ -111,7 +129,12 @@ class PreparedPartsController extends Controller
             ['grade_id',$request->grade_id]
         ])->first();
         if(!$part){
-            return back()->withErrors(['error'=>'There are no parts with specified parameter in specified job']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'There are no parts with specified parameter in specified job',
+            ],500);
         }
 
         $prepared = PreparedPart::create([
@@ -123,10 +146,32 @@ class PreparedPartsController extends Controller
             'remaining'         => $request->quantity,
             'created_by'        => Auth::id()
         ]);
-        if($prepared){
-            return back()->with('success_msg', 'Prepared parts have been added successfully Successfully');
+        try{
+            if($prepared){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('production::production.Record has been added successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('production::production.Adding has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('production::production.Adding has been failed'),
+            ],500);
         }
-        return back()->withErrors(['error'=>'Failed to add prepared parts']);
+       
     }
 
     /**
@@ -144,10 +189,22 @@ class PreparedPartsController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function edit($id)
+    public function edit(Request $request)
     {
-        return view('production::edit');
+        $part = PreparedPart::findOrFail($request->id);
+       $part->load('job','profileSize' , 'grade' , 'length' , 'job.contract');
+       if($part->quantity != $part->remaining){
+        return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['فشلت عملية التعديل'],
+            'message'   => __('production::production.You can not edit and update and delete this record'),
+        ],500);
+       }else{
+        return response()->json($part);
+       }
     }
+    
 
     /**
      * Update the specified resource in storage.
@@ -155,18 +212,85 @@ class PreparedPartsController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, $id)
+    public function update(PreparedPartsRequest $request)
     {
-        //
+        $part = PreparedPart::findOrFail($request->id);
+        if($part->quantity != $part->remaining){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => __('production::production.You can not edit and update and delete this record'),
+            ],500);
+        }
+        $part->job_id          = $request->job_id;
+        $part->profile_size_id = $request->profile_size_id;
+        $part->length_id       = $request->length_id;
+        $part->grade_id        = $request->grade_id;
+        $part->quantity        = $request->quantity;
+        $part->remaining       = $request->quantity;
+        $part->updated_by      = Auth::id();        
+        if($part->save()){
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('production::production.Record has been updated successfully'),
+            ],200);
+        }else{
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => __('production::production.Updating has been failed'),
+            ],500);
+        }
     }
+
+
+
 
     /**
      * Remove the specified resource from storage.
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        //
+        $part = PreparedPart::findOrFail($request->id);
+        $part->load('job','profileSize' , 'grade' , 'length' , 'job.contract');
+          if($part->quantity != $part->remaining){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => __('production::production.You can not edit and update and delete this record'),
+            ],500);
+        }
+        try{
+            if($part->delete()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('production::production.Record has been deleted successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('production::production.The deletion has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('production::production.The deletion has been failed'),
+            ],500);
+        }
     }
 }

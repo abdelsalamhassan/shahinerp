@@ -111,12 +111,12 @@
     'name_of_qc' => 'Name OF Q.C',
     'signature_of_qc' => 'Signature OF Q.C',
     'name&signature' => 'Name & Signature',
-      'added_successfully'      => 'Added Successfully',
-      'add_failed'              => 'Failed To Add',
-      'updated_successfully'    => 'Updated Successfully',
-      'update_failed'           => 'Failed To Update',
-      'deleted_successfully'    => 'Deleted Successfully',
-      'delete_failed'           => 'Failed To Delete',
+    'added_successfully'      => 'Added Successfully',
+    'add_failed'              => 'Failed To Add',
+    'updated_successfully'    => 'Updated Successfully',
+    'update_failed'           => 'Failed To Update',
+    'deleted_successfully'    => 'Deleted Successfully',
+    'delete_failed'           => 'Failed To Delete',
 
 
 
@@ -207,26 +207,46 @@
 
 
     ////////////////////Grades///////////////////
-    'All Grades' => 'All Grades',
-    'Add Grade'  => 'Add Grade',
-    'Name'       => 'Name',
-    'Created by' => 'Created by',
-    'Created at' => 'Created at',
-    'OPTIONS'    => 'OPTIONS',
-    'Save'       => 'Save',
-    'Close'      => 'Close',
+    'All Grades'   => 'All Grades',
+    'Add Grade'    => 'Add Grade',
+    'Name'         => 'Name',
+    'Created by'   => 'Created by',
+    'Created Time' => 'Created Time',
+    'OPTIONS'      => 'OPTIONS',
+    'Save'         => 'Save',
+    'Close'        => 'Close',
 
     //////////////// Profile Size ////////
     'Add Profile Size' => 'Add Profile Size',
     'Profile Size'     => 'Profile Size',
     'All Profile Size' => 'All Profile Size',
     'Enter your ProfileSize Here!' => 'Enter your ProfileSize Here!',
+    
+     
+    /////////////// Preperation ///////////
+    'Add Material'         => 'Add Material',
+    'Material Preparation' => 'Material Preparation',
+    'Quantity'             => 'Quantity',
+    'Grade'                => 'Grade',
+    'Remaining'            => 'Remaining',
+    'Job No.'              => 'Job No.',
+    'Job Number'           => 'Job Number',
+    'Prepared Materials'   => 'Prepared Materials',
+    'Save Material'        => 'Save Material',
 
-
+//////////////Tekla File////////////
+    'Upload File'   => 'Upload File',
+    'File Name'     => 'File Name',
+    'Notes'         => 'Notes',
+    'Import Status' =>'Import Status',
+    'Zone Name'     => 'Zone Name',
+ 
+    
+    
 
 
      ////////////Messages/////////////////////////
-
+   
   'Record has been deleted successfully'            => 'Record has been deleted successfully',
   'The deletion has been failed'         => 'The deletion has been failed',
   'Record has been updated successfully' => 'Record has been updated successfully',
@@ -234,6 +254,6 @@
   'Record has been added successfully'               => 'Record has been added successfully',
   'Adding has been failed'                              => 'Adding has been failed',
   'Do you want to delete this record'                    => 'Do you want to delete this record',
-  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system'
+  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system' 
 
 ];

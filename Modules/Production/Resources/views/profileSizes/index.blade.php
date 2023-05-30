@@ -73,31 +73,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($profileSizes as $profileSize)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$profileSize->name}}</td>
-                                            <td>{{$profileSize->user->name}}</td>
-                                            <td>{{$profileSize->created_at}}</td>
-                                            <td>
-                                                <a href="{{route('profileSizes.edit',$profileSize->id)}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('profileSizes.delete',$profileSize->id)}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-
-                                            </td>
-                                        </tr>
-                                    @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -112,7 +87,22 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
+                <table style="width:100%">
+                    <tr>
+                        <td>
+                            <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
+                        </td>
+                        <td>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+              {{-- <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button> --}}
             </div>
             <div  class="modal-body">
               <form id="profileSizeForm" method="POST" role="form">
@@ -128,7 +118,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-                <button id="saveProfileSize" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+                <button id="saveProfileSize" type="submit" form="profileSizeForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
             </div>
           </div>
         </div>
@@ -137,7 +127,10 @@
 
 @section('addCustomScripts')
     <script>
-    
+     
+     function resetForm(){
+            $("#profileSizeForm")[0].reset();
+        }
                
       $(document).ready(function(){
        //Yajra Table
@@ -242,7 +235,7 @@
 
 
                // Save Insurance Grade
-        $(document).on('click' , '#saveProfileSize' , function(e){
+        $('#profileSizeForm').submit(function(e){
             e.preventDefault();
             let profileSizeId = parseInt($('input#profileSizeId').val());
             console.log( $("input[name = 'name']").val());
@@ -258,21 +251,22 @@
                   if (data.success) {
                         showSuccess("Success", data.message);
                     }
-                        $('#profileSizeForm').each(function () {
-                            // Hide Modal after edit
-                            if ((!isNaN(profileSizeId)) && profileSizeId > 0) {
-                                $('div#profileSizeModal').modal('hide');
-                            }
-                            $('input#profileSizeModal').val(0);
-                            // clear form
-                            this.reset();
-                        });
-                        profileSizeTbl.draw();
+                    if ((!isNaN(profileSizeId)) && profileSizeId > 0) {
+                        $('div#profileSizeModal').modal('hide');
+                    }
+                    resetForm();
+                    profileSizeTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
         
            })
+        });
+
+        /////////Clear Form///////////////
+
+        $("#profileSizeModal").on("hidden.bs.modal", function(){
+            resetForm();
         });
 
 

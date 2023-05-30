@@ -41,9 +41,6 @@ class ProfileSizesController extends Controller
                             </form>'
                         ;
                 })
-                // ->editColumn('company.name_ar', function($policy)use($lang){
-                //     return $lang=='en'?$policy->company->name_en:$policy->company->name_ar;
-                // })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
@@ -61,9 +58,6 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Create')) {
             abort(403);
         }
-        // $request->validate([
-        //     'name' => 'required|min:3|unique:profile_sizes'
-        // ]);
         try{
             $profileSize = ProfileSize::create([
                 'name'       =>$request->name,
@@ -71,7 +65,6 @@ class ProfileSizesController extends Controller
             ]);
     
             if ($profileSize) {
-                //return back()->with(['success_msg' => 'ProfileSize has been created successfully']);
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -79,7 +72,6 @@ class ProfileSizesController extends Controller
                     'message'   => __('production::production.Record has been added successfully'),
                 ],200);
             }else{
-               // return back()->withErrors(['msg' => 'Failed to create ProfileSize']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -112,7 +104,6 @@ class ProfileSizesController extends Controller
         $pageTitle = "profile Size";
         $profileSize = profileSize::findOrFail($request->id);
         return response()->json($profileSize);
-        //return view('production::profileSizes.edit',compact(['pageTitle','profileSize']));
     }
 
     /**
@@ -126,12 +117,8 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Update')) {
             abort(403);
         }
-        // $request->validate([
-        //     'name'=>'required|min:3'
-        // ]);
         $profileSize= ProfileSize::findOrFail($request->id);
         if($profileSize->name == $request->name){
-          //  return back()->withErrors(['error'=>'You have no changes to be applied to ProfileSize']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -140,23 +127,10 @@ class ProfileSizesController extends Controller
             ],500);
         }
 
-        // $duplicProfileSize = ProfileSize::where('name', $request->name)->first();
-
-        // if($duplicProfileSize){
-        //     return back()->withErrors(['error'=> 'You already added this ProfileSize before.']);
-        //     return response()->json([
-        //         'success'   => false,
-        //         'status'    => 500,
-        //         'errors'    => ['فشلت عملية التعديل'],
-        //         'message'   => 'You already added this ProfileSize before',
-        //     ],500);
-        // }
-
         $profileSize->name= $request->name;
         $profileSize->updated_by= auth()->user()->id;
         try{
              if($profileSize->save()){
-                //return redirect(route('profileSizes.index'))->with(['success_msg'=>"ProfileSize has been updated"]);
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -164,7 +138,6 @@ class ProfileSizesController extends Controller
                     'message'   => __('production::production.Record has been updated successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(["error"=>"Failed To Update ProfileSize"])->withInput();
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -200,7 +173,6 @@ class ProfileSizesController extends Controller
         try{
             if($profileSize->delete())
            {
-            //return back()->with('success_msg','ProfileSize has been deleted successfully');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -208,7 +180,6 @@ class ProfileSizesController extends Controller
                 'message'   =>  __('production::production.Record has been deleted successfully'),
             ],200);
            }else{
-            //return back()->withErrors('errors','Failed to delete ProfileSize');
             return response()->json([
                 'success'   => false,
                 'status'    => 500,

@@ -1,37 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row -->
-    {{-- <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Insert New Building</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap">
-                            @include('production::buildings.addForm')
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- /Form Row -->
-
+  
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -66,31 +36,7 @@
                                     </thead>
 
                                     <tbody>
-                                        {{-- @foreach($buildings as $item)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td style="direction: ltr;">{{$item->name}}</td>
-                                            <td>{{$item->zone->name}}</td>
-                                            <td>{{$item->zone->job->contract->Name}}</td>
-                                            <td>{{$item->user->name}}</td>
-                                            <td>{{$item->created_at}}</td>
-                                            <td>
-                                                <a href="{{route('building.edit',['id'=>$item->id])}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('building.destroy',$item->id)}}">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                        @endforeach
-                                    --}}
+                                       
                                     </tbody>
                                 </table>
                             </div>
@@ -105,10 +51,18 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Insert New Building')}}</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
+                <table style="width:100%">
+                    <tr>
+                        <td>
+                            <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Insert New Building')}}</h5>
+                        </td>
+                        <td>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
             </div>
             <div  class="modal-body">
               <form id="buildingForm" method="POST" role="form">
@@ -146,7 +100,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveBuilding" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+              <button id="saveBuilding" type="submit" form="buildingForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
             </div>
           </div>
         </div>
@@ -156,6 +110,12 @@
 @section('addCustomScripts')
     <script>
     
+    
+    function resetForm(){
+            $("#buildingForm")[0].reset();
+            $('#job_id').trigger('change');
+            $('#zone_id').trigger('change');
+        }
                
       $(document).ready(function(){
        //Yajra Table
@@ -242,7 +202,7 @@
                         id: currentID,
                     },
                     beforeSend: function () {
-                        blockElement($('body'));
+                        blockElement($('#buildingForm'));
                     },
                     success: function (data) {
                         $('input#buildingId').val(data.id);
@@ -254,7 +214,7 @@
                         showError('error', 'Unexpected error occurred');
                     },
                     complete: function () {
-                        $('body').unblock();
+                        $('#buildingForm').unblock();
                     }
                 });
 
@@ -264,7 +224,7 @@
 
 
                // Save Building
-        $(document).on('click' , '#saveBuilding' , function(e){
+        $('#buildingForm').submit(function(e){
             e.preventDefault();
             let buildingId = parseInt($('input#buildingId').val());
             console.log( $("input[name = 'name']").val());
@@ -279,26 +239,33 @@
                 'name'          : $("input[name  = 'name']").val(),
 
             },
+            beforeSend: function () {
+            blockElement($('#buildingForm'));
+            },
             success: function(data){
                   if (data.success) {
                         showSuccess("Success", data.message);
                     }
-                        $('#buildingForm').each(function () {
-                            // Hide Modal after edit
-                            if ((!isNaN(buildingId)) && buildingId > 0) {
-                                $('div#buildingModal').modal('hide');
-                            }
-                            $('input#buildingModal').val(0);
-                            // clear form
-                            this.reset();
-                        });
-                        buildingTbl.draw();
+                    if ((!isNaN(buildingId)) && buildingId > 0) {
+                        $('div#buildingModal').modal('hide');
+                    }
+                    resetForm();
+                    buildingTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
+            },
+            complete: function () {
+            $('#buildingForm').unblock();
             }
-        
            })
         });
+
+        /////////Clear Form///////////////
+
+        $("#buildingModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
 
 
          //Delete Record
@@ -357,7 +324,8 @@
                         id: job_id,
                     },
                     beforeSend: function() {
-                        blockElement($('body'));
+                       //blockElement($('body'));
+                        blockElement($('#job_id').closest('form'));
                     },
                     success: function(res) {
                         $.each(res, function(key, value) {
@@ -375,7 +343,7 @@
                         showError('error','Unexpected error occurred');
                     },
                     complete:function(){
-                        $('body').unblock();
+                        $('#job_id').closest('form').unblock();
                     }
                 });
             });
