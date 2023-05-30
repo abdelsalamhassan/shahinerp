@@ -18,7 +18,7 @@ class GradeController extends Controller
      */
     public function index()
     {
-        $pageTitle = 'All Grades';
+        $pageTitle = __('production::production.All Grades');
         $grades = Grade::with('user');
         if(request()->ajax()){
             return DataTables::of($grades)
@@ -37,9 +37,6 @@ class GradeController extends Controller
                             </form>'
                         ;
                 })
-                // ->editColumn('company.name_ar', function($policy)use($lang){
-                //     return $lang=='en'?$policy->company->name_en:$policy->company->name_ar;
-                // })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);

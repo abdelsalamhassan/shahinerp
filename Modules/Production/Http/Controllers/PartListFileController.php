@@ -86,7 +86,7 @@ class PartListFileController extends Controller
                 'message' => __('production::production.Failed_To_Store_Data_File'),
             ], 500);
         }
-//        dd($request->file('part_list_file')->getMimeType(),$request->file('part_list_file')->getContent());
+//      dd($request->file('part_list_file')->getMimeType(),$request->file('part_list_file')->getContent());
         $partList = [];
         $path = storage_path('app/' . $filePath);
         $counter = 1;

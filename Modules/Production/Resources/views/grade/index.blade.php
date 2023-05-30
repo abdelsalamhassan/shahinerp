@@ -56,10 +56,18 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Add Grade')}}</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <table style="width:100%">
+            <tr>
+                <td>
+                    <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Add Grade')}}</h5>
+                </td>
+                <td>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                </td>
+            </tr>
+        </table>
       </div>
       <div class="modal-body">
         <form id="policyForm" method="POST" role="form">
@@ -74,7 +82,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-        <button id="saveGrade" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+        <button id="saveGrade" type="submit" form="policyForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
       </div>
     </div>
   </div>
@@ -88,7 +96,9 @@
 
 @section('addCustomScripts')
     <script>
-    
+    function resetForm(){
+            $("#policyForm")[0].reset();
+        }
                
       $(document).ready(function(){
        //Yajra Table
@@ -178,6 +188,7 @@
                     success: function (data) {
                         $('input#gradeId').val(data.id);
                         $('input#name').val(data.name);
+                        $('div#gradeModal').modal();
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
@@ -187,13 +198,12 @@
                     }
                 });
 
-                $('div#gradeModal').modal();
-            });
+        });
 
 
 
-               // Save Insurance Grade
-        $(document).on('click' , '#saveGrade' , function(e){
+        // Save Insurance Grade
+        $('#policyForm').submit(function(e){
             e.preventDefault();
             let gradeId = parseInt($('input#gradeId').val());
             console.log( $("input[name = 'name']").val());
@@ -209,22 +219,24 @@
                   if (data.success) {
                         showSuccess("Success", data.message);
                     }
-                        $('#typeForm').each(function () {
-                            // Hide Modal after edit
-                            if ((!isNaN(gradeId)) && gradeId > 0) {
-                                $('div#gradeModal').modal('hide');
-                            }
-                            $('input#gradeModal').val(0);
-                            // clear form
-                            this.reset();
-                        });
-                        gradeTbl.draw();
+                    if ((!isNaN(gradeId)) && gradeId > 0) {
+                        $('div#gradeModal').modal('hide');
+                    }
+                    resetForm();
+                    gradeTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
         
            })
         });
+
+        /////////Clear Form///////////////
+
+        $("#gradeModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
 
 
          //Delete Record
@@ -265,7 +277,7 @@
                         return false;
                     }
                 });
-            });
+        });
 
        
       })

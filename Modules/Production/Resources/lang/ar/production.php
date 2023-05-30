@@ -25,7 +25,6 @@
     'driver'                => 'اسم السائق' ,
     'arrival_date'          => 'تاريخ الوصول',
     'arrival_kilometres'    => 'كيلومترات الوصول' ,
-    'update'                => 'تحديث',
     'All Deliveries'        => 'كل التسليمات',
     'Created By'            => 'اضافه بواسطه',
     'Created At'            => 'تاريخ الانشاء',
@@ -65,11 +64,10 @@
     //table of pieces
     'Code'                  => 'الكود',
     'Mark Name'             => 'رقم القطعه',
-    'Profile'               => 'الملف',
+    'Profile'               => 'وصف الماده',
     'Size'                  => 'الحجم',
     'Length'                => 'الطول',
     'Area'                  => 'المساحه',
-    'Weight'                => 'الوزن',
     'Qc Action'             => 'فحص الجوده',
     'Save Deliveries'       => 'حفظ التسليم',
     
@@ -101,19 +99,18 @@
     'delivery_number' => 'رقم التسليم',
     'completedSave' => 'حفظ نهائى',
     'cancel' => 'الغاء',
-    'company' => 'شركة',
     'prepared_by' => 'تم اعدادها بواسطة',
     'reviewed&approved_by' => 'تم مراجعتها وقبولها من',
     'qc_inspector' => 'مفتش الجوده',
     'name_of_qc' => 'اسم مراقب الجوده',
     'signature_of_qc' => 'توقيع مراقب الجوده',
     'name&signature' => 'الاسم&التوقيع',
-      'added_successfully'                => 'تمت عملية الاضافه بنجاح',
-      'add_failed'                        => 'فشلت عملية الاضافه',
-      'updated_successfully'              => 'تمت عملية التعديل بنجاح',
-      'update_failed'                     => 'فشلت عملية التعديل',
-      'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
-      'delete_failed'                     => 'فشلت عملية الحذف',
+    'added_successfully'                => 'تمت عملية الاضافه بنجاح',
+    'add_failed'                        => 'فشلت عملية الاضافه',
+    'updated_successfully'              => 'تمت عملية التعديل بنجاح',
+    'update_failed'                     => 'فشلت عملية التعديل',
+    'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
+    'delete_failed'                     => 'فشلت عملية الحذف',
 
 
       //Retrieve
@@ -127,7 +124,6 @@
     'weight_on_load' => 'الوزن بالحموله',
     'return_date' => 'تاريخ المرتجع',
     'departure_date' => 'تاريخ المغادره',
-    'arrival_date' => 'تاريخ الوصول',
     'driver_and_vehicle' => 'السائق/المركبه',
     'company' => 'الشركة',
     'customer' => 'العميل',
@@ -153,8 +149,8 @@
     'back_to_retrieve_page' => 'العوده الى صفحة المرتجع الرئيسيه',
     'items_of_retrieve' => 'عناصر المرتجع',
     'for_job' => 'عن مشروع',
-    'barCode' => 'رقم القطعه',
-    'mark_name' => 'علامه خاصه',
+    'barCode' => 'كود القطعة',
+    'mark_name' => 'رقم القطعة',
     'profile' => 'الملف',
     'size' => 'حجم القطعه',
     'length' => 'طول القطعه',
@@ -187,7 +183,6 @@
 
       //PieceMarks
       'all_pieceMarks'    => 'جميع ارقام القطع',
-      'mark_name'              => 'اسم القطعه',
       'add_new_pieceMark' => 'اضافة قطعه جديد',
       'edit_pieceMark'    => 'تغيير رقم القطعه',
       'building_name'    => 'اسم المبنى',
@@ -206,6 +201,7 @@
         'Name'       => 'الاسم',
         'Created by' => 'اضيف بواسطه',
         'Created at' => 'تاريخ الاضافه',
+        'Created Time' => 'تاريخ الاضافه',
         'OPTIONS'    => 'العمليات',
         'Save'       => 'حفظ',
         'Close'      => 'اغلاق',
@@ -217,7 +213,22 @@
     'All Profile Size' => 'جميع المواصفات',
     'Enter your ProfileSize Here!' => 'ادخل المواصفات هنا!',
 
+      /////////////// Preperation ///////////
+      'Add Material'         => 'اضافه الماده',
+      'Material Preparation' => 'تجهيز المواد',
+      'Quantity'             => 'الكميه',
+      'Grade'                => 'الدرجه',
+      'Remaining'            => 'المتبقى',
+      'Job No.'              => 'رقم المشروع',
+      'Prepared Materials'   => 'المواد الجاهزه',
+      'Save Material'        => 'حفظ الماده',
 
+      //////////////Tekla File////////////
+      'Upload File'   => 'حمل الملف',
+      'File Name'     => 'اسم الملف',
+      'Notes'         => 'الملاحظات',
+      'Import Status' => 'توريد البيانات',
+      'Zone Name'     => 'المنطقه',
 
 
 
@@ -233,7 +244,7 @@
     'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
 
 
-      //Foremen
+        //Foremen
       'all_foremen'    => 'جميع رؤساء العمال',
       'foreman_name'      => 'اسم رئيس العمال',
       'add_new_foreman' => 'اضافة رئيس عمال',
@@ -243,18 +254,16 @@
       'edit_foreman'    => 'تغيير رئيس العمال',
 
 
-    //PartListFiles
+      //PartListFiles
       'all_ami_part_list_files'    => 'جميع الملفات',
       'file_name'      => 'اسم الملف',
       'add_new_partListFile' => 'اضافة ملف',
       'job_no.' => 'رقم المشروع',
       'zone_name' => 'اسم المنطقه',
-      'building_name' => 'اسم المبانى',
       'import_status' => 'توريد البيانات',
       'create_time' => 'تاريخ الانشاء',
       'job_number' => 'رقم المشروع',
       'part_list_file' => 'اسم الملف',
-      'select_file' => 'اختر الملف',
       'Failed_To_Store_Data_File' => 'فشلت عملية تخزين الملف',
       'Data_File_Has_Been_Uploaded_Successfully' => 'تم تحميل الملف بنجاح',
       'Failed_To_Upload_Data_File' => 'فشلت عملية تحميل الملف',
@@ -264,4 +273,4 @@
 
 
 
-];
+  ];

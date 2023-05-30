@@ -210,8 +210,7 @@
                                 text: value.name,
                             }));
                         });
-                    }
-                    ,
+                    },
                     error: function() {
                         showError('error','Unexpected error occurred');
                     },

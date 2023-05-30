@@ -72,7 +72,6 @@
     'Size'                  => 'Size',
     'Length'                => 'Length',
     'Area'                  => 'Area',
-    'Weight'                => 'Weight',
     'Qc Action'             => 'Qc Action',
     'Save Deliveries'       => 'Save Deliveries',
 
@@ -111,12 +110,12 @@
     'name_of_qc' => 'Name OF Q.C',
     'signature_of_qc' => 'Signature OF Q.C',
     'name&signature' => 'Name & Signature',
-      'added_successfully'      => 'Added Successfully',
-      'add_failed'              => 'Failed To Add',
-      'updated_successfully'    => 'Updated Successfully',
-      'update_failed'           => 'Failed To Update',
-      'deleted_successfully'    => 'Deleted Successfully',
-      'delete_failed'           => 'Failed To Delete',
+    'added_successfully'      => 'Added Successfully',
+    'add_failed'              => 'Failed To Add',
+    'updated_successfully'    => 'Updated Successfully',
+    'update_failed'           => 'Failed To Update',
+    'deleted_successfully'    => 'Deleted Successfully',
+    'delete_failed'           => 'Failed To Delete',
 
 
 
@@ -156,7 +155,7 @@
     'items_of_retrieve' => 'Items OF Retrieve',
     'for_job' => 'For Job',
     'barCode' => 'BarCode',
-    'mark_name' => 'Mark Name',
+    'mark_name' => 'Mark Number',
     'profile' => 'Profile',
     'size' => 'Size',
     'length' => 'Length',
@@ -189,7 +188,6 @@
 
       //PieceMarks
       'all_pieceMarks'    => 'All PieceMarks',
-      'mark_name'              => 'Mark Name',
       'add_new_pieceMark' => 'Add New PieceMark',
       'edit_pieceMark'    => 'Edit PieceMark',
       'building_name'    => 'Building Name',
@@ -203,14 +201,14 @@
 
 
     ////////////////////Grades///////////////////
-    'All Grades' => 'All Grades',
-    'Add Grade'  => 'Add Grade',
-    'Name'       => 'Name',
-    'Created by' => 'Created by',
-    'Created at' => 'Created at',
-    'OPTIONS'    => 'OPTIONS',
-    'Save'       => 'Save',
-    'Close'      => 'Close',
+    'All Grades'   => 'All Grades',
+    'Add Grade'    => 'Add Grade',
+    'Name'         => 'Name',
+    'Created by'   => 'Created by',
+    'Created Time' => 'Created Time',
+    'OPTIONS'      => 'OPTIONS',
+    'Save'         => 'Save',
+    'Close'        => 'Close',
 
     //////////////// Profile Size ////////
     'Add Profile Size' => 'Add Profile Size',
@@ -219,10 +217,28 @@
     'Enter your ProfileSize Here!' => 'Enter your ProfileSize Here!',
 
 
+    /////////////// Preperation ///////////
+    'Add Material'         => 'Add Material',
+    'Material Preparation' => 'Material Preparation',
+    'Quantity'             => 'Quantity',
+    'Grade'                => 'Grade',
+    'Remaining'            => 'Remaining',
+    'Job No.'              => 'Job No.',
+    'Prepared Materials'   => 'Prepared Materials',
+    'Save Material'        => 'Save Material',
+
+//////////////Tekla File////////////
+    'Upload File'   => 'Upload File',
+    'File Name'     => 'File Name',
+    'Notes'         => 'Notes',
+    'Import Status' =>'Import Status',
+    'Zone Name'     => 'Zone Name',
+
+
+
 
 
      ////////////Messages/////////////////////////
-
   'Record has been deleted successfully'            => 'Record has been deleted successfully',
   'The deletion has been failed'         => 'The deletion has been failed',
   'Record has been updated successfully' => 'Record has been updated successfully',
@@ -260,4 +276,4 @@
       'failed_to_delete_file' => 'Failed To Delete File',
       'can_not_delete_imported_file' => 'Can Not Delete Imported File',
 
-  ];
+];
