@@ -10,6 +10,7 @@ use DateTimeInterface;
 class ProfileSize extends Model
 {
     use SoftDeletes;
+    protected $table ='profile_sizes';
     protected $guarded = [];
     
     protected function serializeDate(DateTimeInterface $date)

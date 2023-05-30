@@ -51,7 +51,7 @@
     'Job'                   => 'Job',
     'Zone'                  => 'Zone',
     'Building'              => 'Building',
-    
+
 
 
 
@@ -111,6 +111,13 @@
     'name_of_qc' => 'Name OF Q.C',
     'signature_of_qc' => 'Signature OF Q.C',
     'name&signature' => 'Name & Signature',
+      'added_successfully'      => 'Added Successfully',
+      'add_failed'              => 'Failed To Add',
+      'updated_successfully'    => 'Updated Successfully',
+      'update_failed'           => 'Failed To Update',
+      'deleted_successfully'    => 'Deleted Successfully',
+      'delete_failed'           => 'Failed To Delete',
+
 
 
     //Retrieve
@@ -162,6 +169,43 @@
     'add_piecesRetrieve' => 'Add PiecesRetrieve',
 
 
+      //lengths
+      'all_lengths' =>'All Lengths',
+      'value' => 'Value',
+      'adding_new_length' => 'Add New Length',
+      'edit_length'       => 'Edit Length',
+
+
+      //Zones
+      'all_zones' =>'All Zones',
+      'name' => 'Name',
+      'adding_new_zone' => 'Add new Zone',
+      'edit_zone'       => 'Edit Zone',
+
+
+      //ProfileName
+      'all_profileNames' =>'All ProfileNames',
+      'name' => 'Name',
+      'add_new_profileName' => 'Add new ProfileName',
+      'profile_name' => 'Profile Name',
+      'edit_profileName'       => 'Edit ProfileName',
+
+      //PieceMarks
+      'all_pieceMarks'    => 'All PieceMarks',
+      'mark_name'              => 'Mark Name',
+      'add_new_pieceMark' => 'Add New PieceMark',
+      'edit_pieceMark'    => 'Edit PieceMark',
+      'building_name'    => 'Building Name',
+      'profile_size'    => 'Profile Size',
+      'length (mm/Piece)'    => 'Length(MM/Piece)',
+      'area (M2/Piece)'    => 'Area(M2/Piece)',
+      'weight (KG/Piece)'    => 'Weight(KG/Piece)',
+      'need_painting'    => 'Need Painting',
+      'need_galvanization'    => 'Need Galvanization',
+      'need_fit-Up'    => 'Need Fit UP',
+    'add_piecesRetrieve' => 'Add PiecesRetrieve',
+
+
     ////////////////////Grades///////////////////
     'All Grades'   => 'All Grades',
     'Add Grade'    => 'Add Grade',
@@ -178,36 +222,18 @@
     'All Profile Size' => 'All Profile Size',
     'Enter your ProfileSize Here!' => 'Enter your ProfileSize Here!',
     
-    /////////////// Preperation ///////////
-    'Add Material'         => 'Add Material',
-    'Material Preparation' => 'Material Preparation',
-    'Quantity'             => 'Quantity',
-    'Grade'                => 'Grade',
-    'Remaining'            => 'Remaining',
-    'Job No.'              => 'Job No.',
-    'Job Number'           => 'Job Number',
-    'Prepared Materials'   => 'Prepared Materials',
-    'Save Material'        => 'Save Material',
+    
 
-//////////////Tekla File////////////
-    'Upload File'   => 'Upload File',
-    'File Name'     => 'File Name',
-    'Notes'         => 'Notes',
-    'Import Status' =>'Import Status',
-    'Zone Name'     => 'Zone Name',
- 
+
      ////////////Messages/////////////////////////
    
-  'Record has been deleted successfully'                 => 'Record has been deleted successfully',
-  'The deletion has been failed'                         => 'The deletion has been failed',
-  'Record has been updated successfully'                 => 'Record has been updated successfully',
-  'Updating has been failed'                             => 'Updating has been failed',
-  'Record has been added successfully'                   => 'Record has been added successfully',
-  'Adding has been failed'                               => 'Adding has been failed',
+  'Record has been deleted successfully'            => 'Record has been deleted successfully',
+  'The deletion has been failed'         => 'The deletion has been failed',
+  'Record has been updated successfully' => 'Record has been updated successfully',
+  'Updating has been failed'             => 'Updating has been failed',
+  'Record has been added successfully'               => 'Record has been added successfully',
+  'Adding has been failed'                              => 'Adding has been failed',
   'Do you want to delete this record'                    => 'Do you want to delete this record',
-  'The item will be permanently deleted from the system' => 'The item will be permanently deleted from the system' ,
-  'You can not edit and update and delete this record'   => 'You can not edit and update and delete this record',
-  'You can not delete imported this file'                => 'You can not delete imported this file' ,           
-
+  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system' 
 
 ];
