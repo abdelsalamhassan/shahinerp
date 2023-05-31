@@ -14,7 +14,7 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">الملفات الموردة</h6>
                     </div>
-                    <div style="text-align:center;">
+                    <div style="text-align:left;">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#teklaFileModal" >
                             {{__('production::production.Upload File')}}
                         </button>

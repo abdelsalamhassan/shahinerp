@@ -29,6 +29,7 @@ class JobsController extends Controller
         $contracts  = Contract::with('customer')->latest()->get();
         $jobs       = Job::with('zones.buildings','contract.customer' , 'user');
         $pageTitle  = __('production::production.All Jobs');
+        $lang       = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($jobs)
                 ->addColumn('tbl_options' , function ($job){
@@ -50,7 +51,7 @@ class JobsController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('production::jobs.index',compact('pageTitle','contracts','jobs'));
+        return view('production::jobs.index',compact('pageTitle','contracts','jobs' ,'lang'));
     }
 
     /**
