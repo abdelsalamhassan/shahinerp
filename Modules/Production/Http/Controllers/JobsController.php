@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -11,13 +12,14 @@ use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Job;
 use Modules\Production\Http\Requests\JobRequest;
 use Modules\Strumis\Entities\Contract;
+use Psy\Util\Json;
 use Yajra\DataTables\Facades\DataTables;
 
 class JobsController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse
      */
     public function index()
     {

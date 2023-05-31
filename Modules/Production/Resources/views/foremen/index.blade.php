@@ -74,7 +74,8 @@
                                                     <div class="form-group col-md-4" style="width: 500px !important;">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.select_foreman')}}</label>
 
-                                                        <select name="user_id" id="user_id" class="select2" required>
+                                                        <select name="user_id" id="user_id" class="optional" required>
+                                                            <option value=""></option>
 
                                                             @forelse($users as $user)
 
@@ -93,7 +94,8 @@
                                                     <div class="form-group col-md-4" style="width: 500px !important;">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.select_area')}}</label>
 
-                                                        <select name="area_id" id="area_id" class="select2" required>
+                                                        <select name="area_id" id="area_id" class="optional" required>
+                                                            <option value=""></option>
 
                                                             @forelse($areas as $area)
 
@@ -285,8 +287,8 @@
                     },
                     success: function (data) {
                         $('input#foreman_id').val(data.id);
-                        $('select#area_id').val(data.area_id);
-                        $('select#user_id').val(data.user_id);
+                        $('select#area_id').val(data.area_id).trigger('change');
+                        $('select#user_id').val(data.user_id).trigger('change');
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
@@ -325,8 +327,12 @@
                                 foremanTbl.draw(); //Make automatic refresh for yajra table in index page after
                                 // deleting record to show remaining values.
                             },
-                            error: function () {
-                                showError('error', 'Unexpected error occurred');
+                            error: function (error) {
+                                if(typeof error.responseJSON.message !== "undefined"){
+                                    showError('error', error.responseJSON.message);
+                                }else{
+                                    showError('error', 'Unexpected error occurred');
+                                }
                             },
                             complete: function () {
                                 $('body').unblock();
