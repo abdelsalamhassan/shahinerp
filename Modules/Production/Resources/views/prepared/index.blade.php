@@ -15,20 +15,11 @@
                         <h6 class="panel-title txt-dark">{{__('production::production.Prepared Materials')}}</h6>
                     </div>
                     <div class="clearfix"></div>
-                    @if ($lang == 'ar')
-                    <div style="text-align:left;">
+                    <div style="text-align:{{($lang=='ar'? 'left' : 'right')}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#preparedModal" >
                             <span>{{__('production::production.Add Material')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
-                    @endif
-                    @if ($lang == 'en')
-                    <div style="text-align:right;">
-                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#preparedModal" >
-                            {{__('production::production.Add Material')}}
-                        </button>
-                    </div>
-                    @endif
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">

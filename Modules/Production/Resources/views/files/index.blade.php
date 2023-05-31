@@ -14,9 +14,9 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">الملفات الموردة</h6>
                     </div>
-                    <div style="text-align:left;">
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#teklaFileModal" >
-                            {{__('production::production.Upload File')}}
+                          <span>  {{__('production::production.Upload File')}} </span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -53,7 +53,7 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-    <div class="modal fade" id="teklaFileModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" >
+    <div class="modal fade" id="teklaFileModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" >
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -122,15 +122,6 @@
                             <textarea name="tekla_file_notes" id="tekla_file_notes" class="form-control" rows="3" style="resize: none;" style="width: 100% !important;"></textarea>
                         </div>
                     </div>
-                    {{-- <div class="row">
-                        <div class="form-group col-md-2">
-                            <div class="form-actions">
-                                <div class="form-group mt-30 mr-30">
-                                    <button type="submit" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Upload Data File')}}</span>&nbsp;<i class="fa fa-upload"></i> </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
                 </div>
             
               </form>
@@ -138,9 +129,6 @@
             <div class="modal-footer">
               <button id="close_material" type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
               <button id="saveFile" type="submit" form="teklaForm" class="btn btn-primary btn-icon-anim "><span>{{__('production::production.Save')}}</span>&nbsp;<i class="fa fa-plus"></i></button>
-              {{-- <div class="form-group mt-30 mr-30">
-                <button type="submit" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Add Material')}}</span>&nbsp;<i class="fa fa-plus"></i> </button>
-            </div> --}}
             </div>
           </div>
         </div>

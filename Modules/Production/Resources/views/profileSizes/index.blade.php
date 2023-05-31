@@ -10,20 +10,11 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark"> {{__('production::production.All Profile Size')}}</h6>
                     </div>
-                    @if ($lang == 'ar')
-                    <div style="text-align:left;">
+                    <div style="text-align:{{($lang=='ar'? 'left' : 'right')}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#profileSizeModal" >
                             <span>{{__('production::production.Add Profile Size')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
-                    @endif
-                    @if ($lang == 'en')
-                    <div style="text-align:right;">
-                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#profileSizeModal" >
-                            <span>{{__('production::production.Add Profile Size')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                        </button>
-                    </div>
-                    @endif
                     <div class="clearfix"></div>
                 </div>
 
@@ -54,7 +45,7 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-    <div class="modal fade" id="profileSizeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="profileSizeModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -70,10 +61,6 @@
                         </td>
                     </tr>
                 </table>
-              {{-- <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button> --}}
             </div>
             <div  class="modal-body">
               <form id="profileSizeForm" method="POST" role="form">

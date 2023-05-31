@@ -8,20 +8,11 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">{{__('production::production.All Jobs')}}</h6>
                     </div>
-                    @if ($lang == 'ar')
-                    <div style="text-align:left;">
+                    <div style="text-align:{{($lang=='ar'? 'left' : 'right')}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobModal">
                             <span> {{__('production::production.Add Job')}}&nbsp;&nbsp;<i class="fa fa-plus"></i></span>
                         </button>
                     </div>
-                    @endif
-                    @if ($lang == 'en')
-                    <div style="text-align:right;">
-                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobModal">
-                            <span> {{__('production::production.Add Job')}}&nbsp;&nbsp;<i class="fa fa-plus"></i></span>
-                        </button>
-                    </div>
-                    @endif
                     <div class="clearfix"></div>
                 </div>
                 
@@ -38,7 +29,7 @@
                                         <th>{{__('production::production.Job Name')}}</th>
                                         <th>{{__('production::production.Customer Name')}}</th>
                                         <th>{{__('production::production.Created by')}}</th>
-                                        <th>{{__('production::production.Created at')}}</th>
+                                        <th>{{__('production::production.Created Time')}}</th>
                                         <th>{{__('production::production.OPTIONS')}}</th>
                                     </tr>
                                     </thead>
