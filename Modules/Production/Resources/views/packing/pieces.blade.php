@@ -7,15 +7,15 @@
                     <div class="panel-body">
                         <div class="pills-struct " id="Tab">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded">
-                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a
-                                        aria-expanded="true" data-toggle="tab" role="tab" id="tab_add_request_item"
+                                <li class="active" role="presentation"><a
+                                        aria-expanded="true" data-toggle="tab" role="tab"
                                         href="#tab_add_piece">Add Piece</a></li>
-                                <li role="presentation" @if(old('service_description')) class="active" @endif><a
-                                        data-toggle="tab" id="tab_add_request_service" role="tab"
+                                <li role="presentation"><a
+                                        data-toggle="tab" role="tab"
                                         href="#tab_add_accessory"
                                         aria-expanded="false">Add Accessory</a></li>
-                                <li role="presentation" @if(old('service_description')) class="active" @endif><a
-                                        data-toggle="tab" id="tab_add_request_service" role="tab"
+                                <li role="presentation"><a
+                                        data-toggle="tab" role="tab"
                                         href="#tab_add_sandwich_panel"
                                         aria-expanded="false">Add Sandwich Panel</a></li>
                             </ul>
@@ -105,313 +105,339 @@
                                 {{--End Added Accessory --}}
                             </div>
                         </div>
-                 </div>
+                    </div>
+                </div>
              @endif
 
-            <!-- //DataTable Pieces Row-->
-            <div class="row">
-                <div class="col-sm-12">
-                    <div class="panel panel-default border-panel card-view">
-                        <div class="panel-heading">
-                            <div class="pull-left">
-                                <h6 class="panel-title txt-dark" style="direction: ltr !important;">Pieces of packing :
-                                    <span class="text-danger bolder">{{$packing->packing_note_number}}</span>, for Job
-                                    : <span class="text-danger bolder">{{$packing->job->contract->Name}}</span></h6>
-                            </div>
-                            <div class="clearfix"></div>
-                        </div>
-                        <div class="panel-wrapper collapse in">
-                            <div class="panel-body">
-                                <div class="table-wrap">
-                                    <div class="table-responsive">
-                                        <table id="datable_1"
-                                               class="table table-condensed table-hover table-bordered display txt-center">
-                                            <thead class="bg-primary txt-light">
-                                            <tr>
-                                                <th>#</th>
-                                                <th>{{__('production::production.Code')}}</th>
-                                                <th>{{__('production::production.Mark Name')}}</th>
-                                                <th>{{__('production::production.Profile')}}</th>
-                                                <th>{{__('production::production.Size')}}</th>
-                                                <th>{{__('production::production.Length')}}</th>
-                                                <th>{{__('production::production.Area')}}</th>
-                                                <th>{{__('production::production.Weight')}}</th>
-                                                <th>{{__('production::production.Qc Action')}}</th>
-                                                <th style="width: 10%">{{__('production::production.Options')}}</th>
-                                            </tr>
-                                            </thead>
+            <div class="pills-struct " id="Tab">
+                <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                    <li class="active" role="presentation"><a
+                            aria-expanded="true" data-toggle="tab" role="tab"
+                            href="#table_added_pieces">Pieces</a></li>
+                    <li role="presentation"><a
+                            data-toggle="tab" role="tab"
+                            href="#table_added_accessories"
+                            aria-expanded="false">Accessories</a></li>
+                    <li role="presentation"><a
+                            data-toggle="tab" role="tab"
+                            href="#table_added_sandwich_panels"
+                            aria-expanded="false">Sandwich Panels</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="table_added_pieces" class="tab-pane fade active in" role="tabpanel">
 
-                                            <tbody>
-                                            @foreach($packing->pieces as $item)
-                                                <tr>
-                                                    <td>{{$loop->iteration}}</td>
-                                                    <td>{{$item->barcode}}</td>
-                                                    <td>{{$item->mark->name}}</td>
-                                                    <td>{{$item->mark->profileName->name}}</td>
-                                                    <td>{{$item->mark->profileSize->name}}</td>
-                                                    <td>{{$item->mark->length}}</td>
-                                                    <td>{{$item->mark->area}}</td>
-                                                    <td>{{$item->mark->weight}}</td>
-                                                    <td>
-                                                        @if ($item->packing_qc_status_id === null )
-                                                            @if($item->packing_date && $item->status_id == 6)
-                                                                <button data-piece_id="{{$item->id}}"
-                                                                        class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc">
-                                                                    <i class="fa fa-check"></i>
-                                                                </button>
-                                                            @else
-                                                                <button
-                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm"
-                                                                    disabled>
-                                                                    <i class="fa fa-hourglass-half"></i>
-                                                                </button>
-                                                            @endif
-                                                        @elseif ($item->packing_qc_status_id == 1)
-                                                            <i class="fa fa-check-circle fa-2x text-success"
-                                                               title="QC Accepted at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>
-                                                        @elseif ($item->packing_qc_status_id == 2)
-                                                            <i class="fa fa-times-circle fa-2x text-danger"
-                                                               title="QC Rejected at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>
-                                                        @elseif ($item->packing_qc_status_id == 3)
-                                                            <button data-piece_id="{{$item->id}}"
-                                                                    class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc"
-                                                                    title="QC put piece Onhold at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}">
-                                                                <i class="fa fa-pause"></i>
-                                                            </button>
-                                                        @elseif ($item->packing_qc_status_id == 4)
-                                                            <button data-piece_id="{{$item->id}}"
-                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc"
-                                                                    title="QC returned piece to packing at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"
-                                                                {{$item->packing_date ? '' : 'disabled'}}>
-                                                                <i class="fa fa-repeat"></i>
-                                                            </button>
-                                                        @endif
-                                                    </td>
-                                                    <td>
-                                                        @if(!$packing->saved_at)
-                                                            <form class="inline-block frm_del_vtype_submit" method="post"
-                                                                  action="{{route('packingPiece.deletePiece',[$packing->id,$item->id])}}">
-                                                                @csrf
-                                                                @method('DELETE')
-                                                                <button type="button"
-                                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                                    <i class="fa fa-trash"></i>
-                                                                </button>
-                                                            </form>
-                                                        @else
-                                                            --
-                                                        @endif
-                                                    </td>
-                                                </tr>
-                                            @endforeach
+                        <!-- //DataTable Pieces Row-->
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="panel panel-default border-panel card-view">
+                                    <div class="panel-heading">
+                                        <div class="pull-left">
+                                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">Pieces of packing :
+                                                <span class="text-danger bolder">{{$packing->packing_note_number}}</span>, for Job
+                                                : <span class="text-danger bolder">{{$packing->job->contract->Name}}</span></h6>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                    <div class="panel-wrapper collapse in">
+                                        <div class="panel-body">
+                                            <div class="table-wrap">
+                                                <div class="table-responsive">
+                                                    <table id="datable_1"
+                                                           class="table table-condensed table-hover table-bordered display txt-center">
+                                                        <thead class="bg-primary txt-light">
+                                                        <tr>
+                                                            <th>#</th>
+                                                            <th>{{__('production::production.Code')}}</th>
+                                                            <th>{{__('production::production.Mark Name')}}</th>
+                                                            <th>{{__('production::production.Profile')}}</th>
+                                                            <th>{{__('production::production.Size')}}</th>
+                                                            <th>{{__('production::production.Length')}}</th>
+                                                            <th>{{__('production::production.Area')}}</th>
+                                                            <th>{{__('production::production.Weight')}}</th>
+                                                            <th>{{__('production::production.Qc Action')}}</th>
+                                                            <th style="width: 10%">{{__('production::production.Options')}}</th>
+                                                        </tr>
+                                                        </thead>
 
-                                            </tbody>
-                                        </table>
+                                                        <tbody>
+                                                        @foreach($packing->pieces as $item)
+                                                            <tr>
+                                                                <td>{{$loop->iteration}}</td>
+                                                                <td>{{$item->barcode}}</td>
+                                                                <td>{{$item->mark->name}}</td>
+                                                                <td>{{$item->mark->profileName->name}}</td>
+                                                                <td>{{$item->mark->profileSize->name}}</td>
+                                                                <td>{{$item->mark->length->value}}</td>
+                                                                <td>{{$item->mark->area}}</td>
+                                                                <td>{{$item->mark->weight}}</td>
+                                                                <td>
+                                                                    @if ($item->packing_qc_status_id === null )
+                                                                        @if($item->packing_date && $item->status_id == 6)
+                                                                            <button data-piece_id="{{$item->id}}"
+                                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc">
+                                                                                <i class="fa fa-check"></i>
+                                                                            </button>
+                                                                        @else
+                                                                            <button
+                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm"
+                                                                                disabled>
+                                                                                <i class="fa fa-hourglass-half"></i>
+                                                                            </button>
+                                                                        @endif
+                                                                    @elseif ($item->packing_qc_status_id == 1)
+                                                                        <i class="fa fa-check-circle fa-2x text-success"
+                                                                           title="QC Accepted at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>
+                                                                    @elseif ($item->packing_qc_status_id == 2)
+                                                                        <i class="fa fa-times-circle fa-2x text-danger"
+                                                                           title="QC Rejected at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>
+                                                                    @elseif ($item->packing_qc_status_id == 3)
+                                                                        <button data-piece_id="{{$item->id}}"
+                                                                                class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc"
+                                                                                title="QC put piece Onhold at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}">
+                                                                            <i class="fa fa-pause"></i>
+                                                                        </button>
+                                                                    @elseif ($item->packing_qc_status_id == 4)
+                                                                        <button data-piece_id="{{$item->id}}"
+                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc"
+                                                                                title="QC returned piece to packing at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"
+                                                                            {{$item->packing_date ? '' : 'disabled'}}>
+                                                                            <i class="fa fa-repeat"></i>
+                                                                        </button>
+                                                                    @endif
+                                                                </td>
+                                                                <td>
+                                                                    @if(!$packing->saved_at)
+                                                                        <form class="inline-block frm_del_vtype_submit" method="post"
+                                                                              action="{{route('packingPiece.deletePiece',[$packing->id,$item->id])}}">
+                                                                            @csrf
+                                                                            @method('DELETE')
+                                                                            <button type="button"
+                                                                                    class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                                                <i class="fa fa-trash"></i>
+                                                                            </button>
+                                                                        </form>
+                                                                    @else
+                                                                        --
+                                                                    @endif
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
+
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        <!-- /DataTable Row -->
                     </div>
-                </div>
-            </div>
-            <!-- /DataTable Row -->
+                    <div id="table_added_accessories" class="tab-pane fade" role="tabpanel">
+                        <!-- //DataTable Accessory Row-->
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="panel panel-default border-panel card-view">
+                                    <div class="panel-heading">
+                                        <div class="pull-left">
+                                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">Items of packing :
+                                                <span class="text-danger bolder">{{$packing->packing_note_number}}</span>, Job :
+                                                <span class="text-danger bolder">{{$packing->job->contract->Name}}</span></h6>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                    <div class="panel-wrapper collapse in">
+                                        <div class="panel-body">
+                                            <div class="table-wrap">
+                                                <div class="table-responsive">
+                                                    <table id="datable_1"
+                                                           class="table table-condensed table-hover table-bordered display txt-center">
+                                                        <thead class="bg-primary txt-light">
+                                                        <tr>
+                                                            <th>#</th>
+                                                            <th>Item Description</th>
+                                                            <th>Item Type</th>
+                                                            <th>Issue Quantity</th>
+                                                            <th>Qc Check</th>
+                                                            <th style="width: 10%">Options</th>
+                                                        </tr>
+                                                        </thead>
 
-            <!-- //DataTable Accessory Row-->
-            <div class="row">
-                <div class="col-sm-12">
-                    <div class="panel panel-default border-panel card-view">
-                        <div class="panel-heading">
-                            <div class="pull-left">
-                                <h6 class="panel-title txt-dark" style="direction: ltr !important;">Items of packing :
-                                    <span class="text-danger bolder">{{$packing->packing_note_number}}</span>, Job :
-                                    <span class="text-danger bolder">{{$packing->job->contract->Name}}</span></h6>
-                            </div>
-                            <div class="clearfix"></div>
-                        </div>
-                        <div class="panel-wrapper collapse in">
-                            <div class="panel-body">
-                                <div class="table-wrap">
-                                    <div class="table-responsive">
-                                        <table id="datable_1"
-                                               class="table table-condensed table-hover table-bordered display txt-center">
-                                            <thead class="bg-primary txt-light">
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Item Description</th>
-                                                <th>Item Type</th>
-                                                <th>Issue Quantity</th>
-                                                <th>Qc Check</th>
-                                                <th style="width: 10%">Options</th>
-                                            </tr>
-                                            </thead>
+                                                        <tbody>
+                                                        @foreach($accesories as $accesory)
+                                                            <tr>
+                                                                <td>{{$loop->iteration}}</td>
+                                                                <td>{{$accesory->product->description}}</td>
+                                                                <td>{{$accesory->pivot->item_type}}</td>
+                                                                <td>{{$accesory->pivot->issue_quantity}}</td>
+                                                                <td>
+                                                                    @if ($accesory->pivot->qc_status_id=== null )
+                                                                        @if($packing->packing_date)
+                                                                            <button data-accessory_id="{{$accesory->id}}"
+                                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
+                                                                                <i class="fa fa-check"></i>
+                                                                            </button>
+                                                                        @else
+                                                                            <button
+                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm"
+                                                                                disabled>
+                                                                                <i class="fa fa-hourglass-half"></i>
+                                                                            </button>
+                                                                        @endif
+                                                                    @elseif ($accesory->pivot->qc_status_id== 1)
+                                                                        <i class="fa fa-check-circle fa-2x text-success"
+                                                                           title="QC Accepted"></i>
+                                                                    @elseif ($accesory->pivot->qc_status_id== 2)
+                                                                        <i class="fa fa-times-circle fa-2x text-danger"
+                                                                           title="QC Rejected "></i>
+                                                                    @elseif ($accesory->pivot->qc_status_id== 3)
+                                                                        <button data-accessory_id="{{$accesory->id}}"
+                                                                                class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_accessory_qc"
+                                                                                title="QC put piece Onhold ">
+                                                                            <i class="fa fa-pause"></i>
+                                                                        </button>
+                                                                    @elseif ($accesory->pivot->qc_status_id == 4)
+                                                                        <button data-accessory_id="{{$accesory->id}}"
+                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
+                                                                            <i class="fa fa-repeat"></i>
+                                                                        </button>
+                                                                    @endif
+                                                                </td>
 
-                                            <tbody>
-                                            @foreach($accesories as $accesory)
-                                                <tr>
-                                                    <td>{{$loop->iteration}}</td>
-                                                    <td>{{$accesory->product->description}}</td>
-                                                    <td>{{$accesory->pivot->item_type}}</td>
-                                                    <td>{{$accesory->pivot->issue_quantity}}</td>
-                                                    <td>
-                                                        @if ($accesory->pivot->qc_status_id=== null )
-                                                            @if($packing->packing_date)
-                                                                <button data-accessory_id="{{$accesory->id}}"
-                                                                        class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
-                                                                    <i class="fa fa-check"></i>
-                                                                </button>
-                                                            @else
-                                                                <button
-                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm"
-                                                                    disabled>
-                                                                    <i class="fa fa-hourglass-half"></i>
-                                                                </button>
-                                                            @endif
-                                                        @elseif ($accesory->pivot->qc_status_id== 1)
-                                                            <i class="fa fa-check-circle fa-2x text-success"
-                                                               title="QC Accepted"></i>
-                                                        @elseif ($accesory->pivot->qc_status_id== 2)
-                                                            <i class="fa fa-times-circle fa-2x text-danger"
-                                                               title="QC Rejected "></i>
-                                                        @elseif ($accesory->pivot->qc_status_id== 3)
-                                                            <button data-accessory_id="{{$accesory->id}}"
-                                                                    class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_accessory_qc"
-                                                                    title="QC put piece Onhold ">
-                                                                <i class="fa fa-pause"></i>
-                                                            </button>
-                                                        @elseif ($accesory->pivot->qc_status_id == 4)
-                                                            <button data-accessory_id="{{$accesory->id}}"
-                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
-                                                                <i class="fa fa-repeat"></i>
-                                                            </button>
-                                                        @endif
-                                                    </td>
+                                                                <td>
+                                                                    @if(!$packing->saved_at)
+                                                                        <form class="inline-block frm_del_vtype" method="post"
+                                                                              action="{{route('packingAcessory.deleteAccessory',[$packing->id,$accesory->id,$accesory->pivot->item_type])}}">
+                                                                            @csrf
+                                                                            @method('DELETE')
+                                                                            <button type="button"
+                                                                                    class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                                                <i class="fa fa-trash"></i>
+                                                                            </button>
+                                                                        </form>
+                                                                    @else
+                                                                        --
+                                                                    @endif
+                                                                </td>
 
-                                                    <td>
-                                                        @if(!$packing->saved_at)
-                                                            <form class="inline-block frm_del_vtype" method="post"
-                                                                  action="{{route('packingAcessory.deleteAccessory',[$packing->id,$accesory->id,$accesory->pivot->item_type])}}">
-                                                                @csrf
-                                                                @method('DELETE')
-                                                                <button type="button"
-                                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                                    <i class="fa fa-trash"></i>
-                                                                </button>
-                                                            </form>
-                                                        @else
-                                                            --
-                                                        @endif
-                                                    </td>
+                                                            </tr>
+                                                        @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
 
-                                                </tr>
-                                            @endforeach
-                                            </tbody>
-                                        </table>
+                                        </div>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
+                        <!-- /DataTable Row -->
+
                     </div>
-                </div>
-            </div>
-            <!-- /DataTable Row -->
+                    <div id="table_added_sandwich_panels" class="tab-pane fade" role="tabpanel">
+                        <!-- //DataTable Sandwich Panel Row-->
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="panel panel-default border-panel card-view">
+                                    <div class="panel-heading">
+                                        <div class="pull-left">
+                                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">Sandwich Panel  :
+                                                <span class="text-danger bolder">{{$packing->packing_note_number}}</span>, for Job
+                                                : <span class="text-danger bolder">{{$packing->job->contract->Name}}</span></h6>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                    <div class="panel-wrapper collapse in">
+                                        <div class="panel-body">
+                                            <div class="table-wrap">
+                                                <div class="table-responsive">
+                                                    <table id="datable_1"
+                                                           class="table table-condensed table-hover table-bordered display txt-center">
+                                                        <thead class="bg-primary txt-light">
+                                                        <tr>
+                                                            <th>#</th>
 
-            <!-- //DataTable Sandwich Panel Row-->
-            <div class="row">
-                <div class="col-sm-12">
-                    <div class="panel panel-default border-panel card-view">
-                        <div class="panel-heading">
-                            <div class="pull-left">
-                                <h6 class="panel-title txt-dark" style="direction: ltr !important;">Sandwich Panel  :
-                                    <span class="text-danger bolder">{{$packing->packing_note_number}}</span>, for Job
-                                    : <span class="text-danger bolder">{{$packing->job->contract->Name}}</span></h6>
-                            </div>
-                            <div class="clearfix"></div>
-                        </div>
-                        <div class="panel-wrapper collapse in">
-                            <div class="panel-body">
-                                <div class="table-wrap">
-                                    <div class="table-responsive">
-                                        <table id="datable_1"
-                                               class="table table-condensed table-hover table-bordered display txt-center">
-                                            <thead class="bg-primary txt-light">
-                                            <tr>
-                                                <th>#</th>
+                                                            <th style="width: 10%">{{__('production::production.Options')}}</th>
+                                                        </tr>
+                                                        </thead>
 
-                                                <th style="width: 10%">{{__('production::production.Options')}}</th>
-                                            </tr>
-                                            </thead>
+                                                        <tbody>
+                                                        {{--                                            @foreach($packing->sandwichPanel as $item)--}}
+                                                        {{--                                                <tr>--}}
+                                                        {{--                                                    <td>{{$loop->iteration}}</td>--}}
+                                                        {{--                                                    <td>{{$item->barcode}}</td>--}}
+                                                        {{--                                                    --}}
+                                                        {{--                                                    <td>--}}
+                                                        {{--                                                        @if ($item->packing_qc_status_id === null )--}}
+                                                        {{--                                                            @if($item->packing_date && $item->status_id == 7)--}}
+                                                        {{--                                                                <button data-piece_id="{{$item->id}}"--}}
+                                                        {{--                                                                        class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc">--}}
+                                                        {{--                                                                    <i class="fa fa-check"></i>--}}
+                                                        {{--                                                                </button>--}}
+                                                        {{--                                                            @else--}}
+                                                        {{--                                                                <button--}}
+                                                        {{--                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm"--}}
+                                                        {{--                                                                    disabled>--}}
+                                                        {{--                                                                    <i class="fa fa-hourglass-half"></i>--}}
+                                                        {{--                                                                </button>--}}
+                                                        {{--                                                            @endif--}}
+                                                        {{--                                                        @elseif ($item->packing_qc_status_id == 1)--}}
+                                                        {{--                                                            <i class="fa fa-check-circle fa-2x text-success"--}}
+                                                        {{--                                                               title="QC Accepted at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>--}}
+                                                        {{--                                                        @elseif ($item->packing_qc_status_id == 2)--}}
+                                                        {{--                                                            <i class="fa fa-times-circle fa-2x text-danger"--}}
+                                                        {{--                                                               title="QC Rejected at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>--}}
+                                                        {{--                                                        @elseif ($item->packing_qc_status_id == 3)--}}
+                                                        {{--                                                            <button data-piece_id="{{$item->id}}"--}}
+                                                        {{--                                                                    class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc"--}}
+                                                        {{--                                                                    title="QC put piece Onhold at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}">--}}
+                                                        {{--                                                                <i class="fa fa-pause"></i>--}}
+                                                        {{--                                                            </button>--}}
+                                                        {{--                                                        @elseif ($item->packing_qc_status_id == 4)--}}
+                                                        {{--                                                            <button data-piece_id="{{$item->id}}"--}}
+                                                        {{--                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc"--}}
+                                                        {{--                                                                    title="QC returned piece to packing at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"--}}
+                                                        {{--                                                                {{$item->packing_date ? '' : 'disabled'}}>--}}
+                                                        {{--                                                                <i class="fa fa-repeat"></i>--}}
+                                                        {{--                                                            </button>--}}
+                                                        {{--                                                        @endif--}}
+                                                        {{--                                                    </td>--}}
+                                                        {{--                                                    <td>--}}
+                                                        {{--                                                        @if(!$packing->saved_at)--}}
+                                                        {{--                                                            <form class="inline-block frm_del_vtype" method="post"--}}
+                                                        {{--                                                                  action="{{route('packingPiece.destroy',[$packing->id,$item->id])}}">--}}
+                                                        {{--                                                                @csrf--}}
+                                                        {{--                                                                @method('DELETE')--}}
+                                                        {{--                                                                <button type="button"--}}
+                                                        {{--                                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">--}}
+                                                        {{--                                                                    <i class="fa fa-trash"></i>--}}
+                                                        {{--                                                                </button>--}}
+                                                        {{--                                                            </form>--}}
+                                                        {{--                                                        @else--}}
+                                                        {{--                                                            ----}}
+                                                        {{--                                                        @endif--}}
+                                                        {{--                                                    </td>--}}
+                                                        {{--                                                </tr>--}}
+                                                        {{--                                            @endforeach--}}
 
-                                            <tbody>
-{{--                                            @foreach($packing->sandwichPanel as $item)--}}
-{{--                                                <tr>--}}
-{{--                                                    <td>{{$loop->iteration}}</td>--}}
-{{--                                                    <td>{{$item->barcode}}</td>--}}
-{{--                                                    --}}
-{{--                                                    <td>--}}
-{{--                                                        @if ($item->packing_qc_status_id === null )--}}
-{{--                                                            @if($item->packing_date && $item->status_id == 7)--}}
-{{--                                                                <button data-piece_id="{{$item->id}}"--}}
-{{--                                                                        class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc">--}}
-{{--                                                                    <i class="fa fa-check"></i>--}}
-{{--                                                                </button>--}}
-{{--                                                            @else--}}
-{{--                                                                <button--}}
-{{--                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm"--}}
-{{--                                                                    disabled>--}}
-{{--                                                                    <i class="fa fa-hourglass-half"></i>--}}
-{{--                                                                </button>--}}
-{{--                                                            @endif--}}
-{{--                                                        @elseif ($item->packing_qc_status_id == 1)--}}
-{{--                                                            <i class="fa fa-check-circle fa-2x text-success"--}}
-{{--                                                               title="QC Accepted at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>--}}
-{{--                                                        @elseif ($item->packing_qc_status_id == 2)--}}
-{{--                                                            <i class="fa fa-times-circle fa-2x text-danger"--}}
-{{--                                                               title="QC Rejected at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>--}}
-{{--                                                        @elseif ($item->packing_qc_status_id == 3)--}}
-{{--                                                            <button data-piece_id="{{$item->id}}"--}}
-{{--                                                                    class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc"--}}
-{{--                                                                    title="QC put piece Onhold at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}">--}}
-{{--                                                                <i class="fa fa-pause"></i>--}}
-{{--                                                            </button>--}}
-{{--                                                        @elseif ($item->packing_qc_status_id == 4)--}}
-{{--                                                            <button data-piece_id="{{$item->id}}"--}}
-{{--                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc"--}}
-{{--                                                                    title="QC returned piece to packing at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"--}}
-{{--                                                                {{$item->packing_date ? '' : 'disabled'}}>--}}
-{{--                                                                <i class="fa fa-repeat"></i>--}}
-{{--                                                            </button>--}}
-{{--                                                        @endif--}}
-{{--                                                    </td>--}}
-{{--                                                    <td>--}}
-{{--                                                        @if(!$packing->saved_at)--}}
-{{--                                                            <form class="inline-block frm_del_vtype" method="post"--}}
-{{--                                                                  action="{{route('packingPiece.destroy',[$packing->id,$item->id])}}">--}}
-{{--                                                                @csrf--}}
-{{--                                                                @method('DELETE')--}}
-{{--                                                                <button type="button"--}}
-{{--                                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">--}}
-{{--                                                                    <i class="fa fa-trash"></i>--}}
-{{--                                                                </button>--}}
-{{--                                                            </form>--}}
-{{--                                                        @else--}}
-{{--                                                            ----}}
-{{--                                                        @endif--}}
-{{--                                                    </td>--}}
-{{--                                                </tr>--}}
-{{--                                            @endforeach--}}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
 
-                                            </tbody>
-                                        </table>
+                                        </div>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
+                        <!-- /DataTable Row -->
                     </div>
                 </div>
             </div>
-            <!-- /DataTable Row -->
+
+
 
             <!-- //DataTable Save packing Row-->
             <div class="row">
@@ -643,10 +669,9 @@
                             <td>${piece.mark.name}</td>
                             <td>${piece.mark.profile_name.name}</td>
                             <td>${piece.mark.profile_size.name}</td>
-                            <td>${piece.mark.length}</td>
+                            <td>${piece.mark.length.value}</td>
                             <td>${piece.mark.area}</td>
                             <td>${piece.mark.weight}</td>
-
                         </tr>
                     `);
                                 });
