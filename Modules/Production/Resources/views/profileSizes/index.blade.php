@@ -255,8 +255,8 @@
                                 showSuccess('Success', data.message);
                                 profileSizeTbl.draw();
                             },
-                            error: function () {
-                                showError('error', data.message);
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
                             },
                             complete: function () {
                                 $('body').unblock();

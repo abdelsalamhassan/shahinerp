@@ -248,7 +248,8 @@
     'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
     'Adding has been failed'                               => 'فشلت عملية الاضافه',
     'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
-    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام'
+    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+    'This Record Not Found'                                => 'هذا العنصر غير موجود',  
  
 
 ];

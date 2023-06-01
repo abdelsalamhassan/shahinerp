@@ -14,12 +14,13 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">{{__('production::production.Prepared Materials')}}</h6>
                     </div>
-                    <div class="clearfix"></div>
-                    <div style="text-align:{{($lang=='ar'? 'left' : 'right')}};">
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#preparedModal" >
-                            <span>{{__('production::production.Add Material')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                           <span>{{__('production::production.Add Material')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
+        
+                    <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">

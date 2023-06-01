@@ -266,8 +266,8 @@
                                 showSuccess('Success', data.message);
                                 gradeTbl.draw();
                             },
-                            error: function () {
-                                showError('error', data.message);
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
                             },
                             complete: function () {
                                 $('body').unblock();
