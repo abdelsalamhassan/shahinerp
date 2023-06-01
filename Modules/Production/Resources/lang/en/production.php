@@ -89,8 +89,9 @@
     'download' => 'Download',
     'created_by' => 'Created By',
     'created_at' => 'Created At',
-    'delete_element' => 'Are You Really want to delete the item?',
-    'remove_element' => 'Element will be completely Removed',
+    'delete_element' => 'Are You Sure You want to delete This Item?',
+    'remove_element_completely' => 'Element will be Removed Completely',
+    'remove_element' => 'Remove Element',
     'job_name' => 'Job Name',
     'customer_name' => 'Customer Name',
     'vehicle_plate' => 'Vehicle Plate',
@@ -116,6 +117,7 @@
     'update_failed'           => 'Failed To Update',
     'deleted_successfully'    => 'Deleted Successfully',
     'delete_failed'           => 'Failed To Delete',
+    'close'                   => 'Close',
 
 
 
@@ -145,6 +147,7 @@
     'expected_weight' => 'Expected Weight',
     'actual_weight' => 'Actual Weight',
     'notes' => 'Notes',
+
 
     //PiecesRetrieve
     'piecesRetrieves' => 'PiecesRetrieves',

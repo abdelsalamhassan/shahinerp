@@ -82,7 +82,7 @@ class PartListFileController extends Controller
             return response()->json([
                 'success' => false,
                 'status' => 500,
-//                'errors'    => ['فشلت عملية حفظ الملف'],
+                'errors'    => [],
                 'message' => __('production::production.Failed_To_Store_Data_File'),
             ], 500);
         }
@@ -268,7 +268,6 @@ class PartListFileController extends Controller
                })->delete();
 
                 if ($partList->delete()) {
-                    //return back()->with('success_msg', 'production::production.file_deleted_successfully');
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -276,7 +275,6 @@ class PartListFileController extends Controller
                         'message'   => __('production::production.file_deleted_successfully'),
                     ],200);
                 } else {
-                    //return back()->withErrors(['error_msg' => 'production::production.failed_to_delete_file']);
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
@@ -285,7 +283,6 @@ class PartListFileController extends Controller
                     ],500);
                 }
             }else {
-           // return back()->withErrors(['error_msg' => 'production::production.can_not_delete_imported_file']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -301,7 +298,6 @@ class PartListFileController extends Controller
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('production::production.failed_to_delete_file'),
             ],500);
-                //return back()->withErrors(['error_msg' => 'production::production.failed_to_delete_file']);
             }
     }
 }

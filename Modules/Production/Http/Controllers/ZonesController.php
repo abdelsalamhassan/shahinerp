@@ -73,7 +73,6 @@ class ZonesController extends Controller
            return response()->json([
                'success'   => false,
                'status'    => 500,
-               //'errors'    => ['فشلت عملية التعديل'],
                'message'   =>  __('You already added this zone before, for this Job.'),
            ],500);
         }
@@ -145,7 +144,7 @@ class ZonesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                //'errors'    => ['فشلت عملية التعديل'],
+                'errors'    => [],
                 'message'   =>  __('You have no changes to be applied to zone'),
             ],500);
 
@@ -157,7 +156,7 @@ class ZonesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                //'errors'    => ['فشلت عملية التعديل'],
+                'errors'    => [],
                 'message'   =>  __('You already added this zone before.'),
             ],500);
         }
@@ -208,7 +207,6 @@ class ZonesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('Zone not Found'),
             ],500);
         }
@@ -217,7 +215,6 @@ class ZonesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-               // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('Cannot delete Zone with existing buildings'),
             ],500);
         }
@@ -242,8 +239,7 @@ class ZonesController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                   // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                    'message'   => __('production::production.delete_failed'),
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 ],500);
             }
         }

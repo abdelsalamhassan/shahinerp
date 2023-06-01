@@ -73,7 +73,7 @@ class FormenController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-               // 'errors'    => ['فشلت عملية الاضافه'],
+                'errors'    => [],
                 'message'   => __('you already added this Foreman before'),
             ],500);
         }
@@ -104,8 +104,7 @@ class FormenController extends Controller
         return response()->json([
         'success'   => false,
         'status'    => 500,
-       // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-        'message'   => __('production::production.add_failed'),
+        'errors'    => ['Unexpected error occured, kindly contact system admin'],
         ],500);
         }
     }
@@ -144,7 +143,7 @@ class FormenController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                // 'errors'    => ['فشلت عملية الاضافه'],
+                 'errors'    => [],
                 'message'   => __('You have no change to be applied to Foreman'),
             ],500);
         }
@@ -155,7 +154,7 @@ class FormenController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                // 'errors'    => ['فشلت عملية الاضافه'],
+                 'errors'    => [],
                 'message'   => __('you already added that Foreman before'),
             ],500);
         }
@@ -184,7 +183,6 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.update_failed'),
             ],500);
         }
 
@@ -205,7 +203,7 @@ class FormenController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                 'errors'    => [],
                 'message'   => __('Foreman not Found'),
             ],500);
         }
@@ -231,7 +229,6 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.delete_failed'),
             ],500);
         }
     }

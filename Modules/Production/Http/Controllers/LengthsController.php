@@ -78,7 +78,6 @@ class LengthsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.add_failed'),
             ],500);
         }
     }
@@ -127,7 +126,6 @@ class LengthsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.update_failed'),
             ],500);
         }
     }
@@ -162,7 +160,6 @@ class LengthsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.delete_failed'),
             ],500);
         }
     }
