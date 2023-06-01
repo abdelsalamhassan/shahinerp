@@ -1,45 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row -->
-    {{-- <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Adding New ProfileNames</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-
-
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-
-                    <div  class="panel-body">
-
-                        <div class="form-wrap">
-
-                            @include('production::profileSizes.add')
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div> --}}
-    <!-- /Form Row -->
-
-
+   
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -48,11 +10,11 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark"> {{__('production::production.All Profile Size')}}</h6>
                     </div>
-                    <div style="text-align:center;">
+                    <div style="text-align:{{($lang=='ar'? 'left' : 'right')}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#profileSizeModal" >
-                            {{__('production::production.Add Profile Size')}}
+                            <span>{{__('production::production.Add Profile Size')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
-                      </div>
+                    </div>
                     <div class="clearfix"></div>
                 </div>
 
@@ -83,7 +45,7 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-    <div class="modal fade" id="profileSizeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="profileSizeModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
@@ -99,10 +61,6 @@
                         </td>
                     </tr>
                 </table>
-              {{-- <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button> --}}
             </div>
             <div  class="modal-body">
               <form id="profileSizeForm" method="POST" role="form">
@@ -297,8 +255,8 @@
                                 showSuccess('Success', data.message);
                                 profileSizeTbl.draw();
                             },
-                            error: function () {
-                                showError('error', data.message);
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
                             },
                             complete: function () {
                                 $('body').unblock();

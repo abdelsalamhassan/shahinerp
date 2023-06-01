@@ -28,7 +28,8 @@ class PreparedPartsController extends Controller
         $pageTitle  = __('production::production.Material Preparation');
         $jobs       = Job::all();
         $dataFiles  = [];
-        $prepared = PreparedPart::with('job.contract','profileSize', 'length','grade' , 'user');
+        $prepared   = PreparedPart::with('job.contract','profileSize', 'length','grade' , 'user');
+        $lang       = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($prepared)
                 ->addColumn('tbl_options' , function ($prepare){
@@ -51,7 +52,7 @@ class PreparedPartsController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('production::prepared.index', compact(['pageTitle', 'jobs','dataFiles','prepared']));
+        return view('production::prepared.index', compact(['pageTitle', 'jobs','dataFiles','prepared' , 'lang']));
     }
 
     public function getProjectProfiles(Request $request)

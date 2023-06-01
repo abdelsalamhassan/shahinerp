@@ -10,20 +10,11 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark"> {{__('production::production.All Buildings')}}</h6>
                     </div>
-                    @if ($lang == 'ar')
-                    <div style="text-align:left;">
+                    <div style="text-align:{{($lang == 'ar')?'left':'right'}};">
                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#buildingModal" >
                             <span>{{__('production::production.Add Building')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>  
                     </div>
-                    @endif
-                    @if ($lang == 'en')                   
-                    <div style="text-align:right;">
-                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#buildingModal" >
-                             <span>{{__('production::production.Add Building')}}</span>&nbsp;<i class="fa fa-plus"></i>
-                         </button>  
-                    </div>
-                    @endif
                 <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
@@ -123,8 +114,8 @@
     
     function resetForm(){
             $("#buildingForm")[0].reset();
-            $('#job_id').trigger('change');
-            $('#zone_id').trigger('change');
+            $('#job_id') .val('') .trigger('change');
+            $('#zone_id').val('').trigger('change');
         }
                
       $(document).ready(function(){
@@ -217,6 +208,7 @@
                     success: function (data) {
                         $('input#buildingId').val(data.id);
                         $('select#job_id').val(data.zone.job_id).trigger('change',{zoneID:data.zone.id});
+                        // $('select#zone_id').val(data.zone_id);
                         $('input#name').val(data.name);
 
                     },
@@ -305,8 +297,8 @@
                                 showSuccess('Success', data.message);
                                 buildingTbl.draw();
                             },
-                            error: function () {
-                                showError('error', data.message);
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
                             },
                             complete: function () {
                                 $('body').unblock();
@@ -325,6 +317,7 @@
                 if(isNaN(job_id) || job_id<=0){
                     return false;
                 }
+                //resetForm();
                 $("#zone_id").empty();
                 $.ajax({
                     headers: {
@@ -349,7 +342,7 @@
                         });
                         if(typeof(extData)!=="undefined" && typeof(extData.zoneID)!=="undefined"){
                         
-                            $('select#zone_id').val(data.zoneID).trigger('change');
+                            $('select#zone_id').val(extData.zoneID).trigger('change');
                         }
                     },
                     error: function() {
