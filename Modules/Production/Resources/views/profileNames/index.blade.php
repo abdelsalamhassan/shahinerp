@@ -286,8 +286,12 @@
                                 profileNameTbl.draw(); //Make automatic refresh for yajra table in index page after
                                 // deleting record to show remaining values.
                             },
-                            error: function () {
-                                showError('error', 'Unexpected error occurred');
+                            error: function (error) {
+                                if(typeof error.responseJSON.message !== "undefined"){
+                                    showError('error', error.responseJSON.message);
+                                }else{
+                                    showError('error', 'Unexpected error occurred');
+                                }
                             },
                             complete: function () {
                                 $('body').unblock();

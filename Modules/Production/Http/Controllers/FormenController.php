@@ -70,7 +70,12 @@ class FormenController extends Controller
             ])->first();
         if($duplicate)
         {
-            return back()->withErrors(['error'=>'you already added this Foreman before']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+               // 'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('you already added this Foreman before'),
+            ],500);
         }
 
         try {
@@ -99,7 +104,7 @@ class FormenController extends Controller
         return response()->json([
         'success'   => false,
         'status'    => 500,
-        'errors'    => ['Unexpected error occured, kindly contact system admin'],
+       // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
         'message'   => __('production::production.add_failed'),
         ],500);
         }
@@ -136,13 +141,23 @@ class FormenController extends Controller
 
         if($foreman->area_id == $request->area_id && $foreman->user_id == $request->user_id)
         {
-            return back()->withErrors(['error'=>'You have no change to be applied to Foreman']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                // 'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('You have no change to be applied to Foreman'),
+            ],500);
         }
 
         $duplicateForeman= Foreman::where('user_id',$request->user_id)->first();
         if($duplicateForeman)
         {
-            return back()->withErrors(['error'=>'you already added that Foreman before']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                // 'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('you already added that Foreman before'),
+            ],500);
         }
         $foreman->area_id= $request->area_id;
         $foreman->user_id= $request->user_id;
@@ -186,6 +201,14 @@ class FormenController extends Controller
             abort(403);
         }
         $foreman = Foreman::find($request->id);
+        if (!$foreman) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('Foreman not Found'),
+            ],500);
+        }
         try {
             if ($foreman->delete()) {
                 return response()->json([

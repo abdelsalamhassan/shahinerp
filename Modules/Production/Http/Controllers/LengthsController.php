@@ -3,6 +3,7 @@
 namespace Modules\Production\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;
@@ -15,7 +16,7 @@ class LengthsController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Renderable
+     * @return JsonResponse Renderable
      */
     public function index(Request $request)
     {
@@ -136,10 +137,11 @@ class LengthsController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy(Length $id)
+    public function destroy(Request $request)
     {
+        $length= Length::find($request->id);
         try {
-            if ($id->delete()) {
+            if ($length->delete()) {
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,

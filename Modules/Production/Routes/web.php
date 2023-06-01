@@ -28,7 +28,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('zones','ZonesController@store')->name('zone.store');
     Route::get('zones/edit','ZonesController@edit')->name('zone.edit');
     Route::put('zones','ZonesController@update')->name('zone.update');
-    Route::delete('zones/{id}','ZonesController@delete')->name('zone.delete');
+    Route::delete('zones','ZonesController@delete')->name('zone.delete');
     //</editor-fold>
 
 
@@ -38,7 +38,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('profileNames','ProfileNamesController@store')->name('profileName.store');
     Route::get('profileNames/edit','ProfileNamesController@edit')->name('profileName.edit');
     Route::put('profileNames','ProfileNamesController@update')->name('profileName.update');
-    Route::delete('profileNames/{id}','ProfileNamesController@destroy')->name('profileName.delete');
+    Route::delete('profileNames','ProfileNamesController@destroy')->name('profileName.delete');
     //</editor-fold>
 
 
@@ -210,7 +210,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMark.store');
     Route::get('pieceMarks/edit' ,'PieceMarksController@edit')->name('pieceMark.edit');
     Route::put('pieceMarks' ,'PieceMarksController@update')->name('pieceMark.update');
-    Route::delete('pieceMarks/{id}' ,'PieceMarksController@destroy')->name('pieceMark.delete');
+    Route::delete('pieceMarks' ,'PieceMarksController@destroy')->name('pieceMark.delete');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMark.byBuilding');
 
 
@@ -234,7 +234,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('lengths' ,'LengthsController@store')->name('length.store');
     Route::get('lengths/edit' ,'LengthsController@edit')->name('length.edit');
     Route::put('lengths' ,'LengthsController@update')->name('length.update');
-    Route::delete('lengths/{id}' ,'LengthsController@destroy')->name('length.delete');
+    Route::delete('lengths' ,'LengthsController@destroy')->name('length.delete');
 
 
     ////////////////Grade Route///////////////////////////////

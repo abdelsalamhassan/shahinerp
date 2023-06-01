@@ -133,7 +133,12 @@ class ProfileNamesController extends Controller
         $duplicProfileName = ProfileName::where('name', $request->name)->first();
 
         if ($duplicProfileName) {
-            return back()->withErrors(['error' => 'You already added this ProfileName before.']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                //'errors'    => ['فشلت عملية التعديل'],
+                'message'   =>  __('You already added this ProfileName before.'),
+            ],500);
         }
 
         $profileName->name = $request->name;
@@ -172,14 +177,23 @@ class ProfileNamesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy(ProfileName $id)
+    public function destroy(Request $request)
     {
 
         if (!Auth::user()->hasPermission('Profile Name', 'Delete')) {
             abort(403);
         }
+        $profileName= ProfileName::find($request->id);
+        if (!$profileName) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('ProfileName not Found'),
+            ],500);
+        }
         try {
-            if ($id->delete()) {
+            if ($profileName->delete()) {
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
