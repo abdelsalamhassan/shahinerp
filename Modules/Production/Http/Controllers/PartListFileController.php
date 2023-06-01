@@ -3,6 +3,7 @@
 namespace Modules\Production\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -14,26 +15,53 @@ use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Grade;
 use Modules\Production\Entities\Length;
+use Modules\Production\Entities\MarkPart;
 use Modules\Production\Entities\PartListFile;
 use Modules\Production\Entities\ProfileSize;
 use Modules\Production\Entities\TeklaFile;
+use Modules\Production\Http\Requests\PartListFileRequest;
 use Modules\Strumis\Entities\Contract;
+use Yajra\DataTables\Facades\DataTables;
 
 class PartListFileController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Renderable
+     * @return JsonResponse; Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
-        /*if (!Auth::user()->hasPermission('Tekla Files', 'Read') && !Auth::user()->hasPermission('Tekla Files', 'Create')) {
-            abort(403);
-        }*/
-        $pageTitle = 'AMI Part List Files';
-        $dataFiles = PartListFile::with(['user', 'building.zone.job.contract'])->latest()->get();
+
+//        if (!Auth::user()->hasPermission('Part List Files', 'Read') && !Auth::user()->hasPermission('Tekla Files', 'Create')) {
+//            abort(403);
+//        }
+        $pageTitle = __('production::production.all_ami_part_list_files');
+        $dataFiles = PartListFile::with(['user', 'building.zone.job.contract']);
         $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
-        return view('production::partListFiles.index', compact(['pageTitle', 'dataFiles', 'jobs']));
+        if ($request->ajax()) {
+            return DataTables::of($dataFiles)
+                ->addColumn('options', function ($partList) {
+                    return ((!$partList->is_imported) ? '
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="' . route('partList.destroy', $partList->id) . '" >'
+                            . csrf_field()
+                            . method_field('delete') . '
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>' : '') .
+
+                        '<a href="' . route('partList.show', $partList->id) . '" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
+                                                    <i class="fa fa-download"></i>
+                                                </a>';
+                })->editColumn('is_imported', function ($partList) {
+                    return $partList->is_imported ? '<i class="fa fa-lg fa-check-circle text-success"></i>' : '<i class="fa fa-lg fa-times-circle text-danger"></i>';
+                })
+                ->rawColumns(['options', 'is_imported'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('production::partListFiles.index', compact('pageTitle', 'dataFiles', 'jobs'));
     }
 
     /**
@@ -41,23 +69,24 @@ class PartListFileController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(Request $request)
+    public function store(PartListFileRequest $request)
     {
-        /*if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
+        /*if (!Auth::user()->hasPermission('Part List Files', 'Create')) {
             abort(403);
         }*/
-        $request->validate([
-            'building_id' => 'required|integer|exists:buildings,id',
-            'part_list_file' => 'required|file|mimetypes:text/plain|max:1024',//|mimes:xlsx
-            'part_list_file_notes' => 'string|nullable'
-        ]);
+
         $contract = Contract::find($request->contract_id);
         $org_file_name = $request->file('part_list_file')->getClientOriginalName();
         $filePath = $request->file('part_list_file')->store('partList');
         if (!$filePath) {
-            return back()->withErrors(['error_msg' => 'Failed To Store Data File']);
+            return response()->json([
+                'success' => false,
+                'status' => 500,
+//                'errors'    => ['فشلت عملية حفظ الملف'],
+                'message' => __('production::production.Failed_To_Store_Data_File'),
+            ], 500);
         }
-//        dd($request->file('part_list_file')->getMimeType(),$request->file('part_list_file')->getContent());
+//      dd($request->file('part_list_file')->getMimeType(),$request->file('part_list_file')->getContent());
         $partList = [];
         $path = storage_path('app/' . $filePath);
         $counter = 1;
@@ -167,7 +196,7 @@ class PartListFileController extends Controller
                             'weight' => $partData[5],
                             'created_by' => auth()->id()
                         ]);
-                        $mark->parts()->attach($part->id, ['quantity' => $partData[1], 'created_by' => auth()->id()]);
+                        $mark->parts()->save(new MarkPart(['part_id' => $part->id, 'quantity' => $partData[1], 'created_by' => auth()->id()]));
                     }
                 }
             }
@@ -176,15 +205,30 @@ class PartListFileController extends Controller
             $dataFile->save();
 
             DB::commit();
-            return back()->with('success_msg', 'Data File Has Been Uploaded Successfully');
+            return response()->json([
+                'success' => true,
+                'status' => 200,
+                'errors' => [],
+                'message' => __('production::production.Data_File_Has_Been_Uploaded_Successfully'),
+            ], 200);
         } catch (\Exception $e) {
             DB::rollBack();
             Storage::delete($filePath);
             Log::error($e->getMessage());
             if ($e->getCode() == 663) {
-                return back()->withErrors(['error_msg' => $e->getMessage()]);
+                return response()->json([
+                    'success' => false,
+                    'status' => 500,
+                    //'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'message' => $e->getMessage(),
+                ], 500);
             } else {
-                return back()->withErrors(['error_msg' => 'Failed To Upload Data File']);
+                return response()->json([
+                    'success' => false,
+                    'status' => 500,
+                    //'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'message' => __('production::production.Failed_To_Upload_Data_File'),
+                ], 500);
             }
         }
     }
@@ -196,9 +240,9 @@ class PartListFileController extends Controller
      */
     public function show($id)
     {
-        /*if (!Auth::user()->hasPermission('Tekla Files', 'Read')) {
-            abort(403);
-        }*/
+//        if (!Auth::user()->hasPermission('Part List Files', 'Read')) {
+//            abort(403);
+//        }
         $file = PartListFile::findOrFail($id);
         $path = storage_path('app/' . $file->file_path);
 
@@ -210,21 +254,54 @@ class PartListFileController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function destroy(PartListFile $partList)
     {
-        /*        if (!Auth::user()->hasPermission('Tekla Files', 'Delete')) {
-            abort(403);
-        }*/
-        $file = PartListFile::findOrFail($id);
-        if (!$file->is_processed) {
-            if ($file->delete()) {
-                return back()->with('success_msg', 'تمت عملية حذف الملف بنجاح');
-            } else {
-                return back()->withErrors(['error_msg' => 'فشلت عملية حذف ملف البيانات']);
-            }
-        } else {
-            return back()->withErrors(['error_msg' => 'لا يمكن حذف الملف المورد']);
-        }
+        try {
+        if (!$partList->is_imported) {
+                 BuildingPart::where([
+                    'building_id' => $partList->building_id,
+                ])->delete();
+               // $partList->building->buildingPart()->delete();
 
+               MarkPart::whereHas('mark',function($q)use($partList){
+                   $q->where('building_id',$partList->building_id);
+               })->delete();
+
+                if ($partList->delete()) {
+                    //return back()->with('success_msg', 'production::production.file_deleted_successfully');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   => __('production::production.file_deleted_successfully'),
+                    ],200);
+                } else {
+                    //return back()->withErrors(['error_msg' => 'production::production.failed_to_delete_file']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الاضافه'],
+                        'message'   => __('production::production.failed_to_delete_file'),
+                    ],500);
+                }
+            }else {
+           // return back()->withErrors(['error_msg' => 'production::production.can_not_delete_imported_file']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('production::production.can_not_delete_imported_file'),
+            ],500);
+        }
+        }catch (\Throwable $e) {
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('production::production.failed_to_delete_file'),
+            ],500);
+                //return back()->withErrors(['error_msg' => 'production::production.failed_to_delete_file']);
+            }
     }
 }

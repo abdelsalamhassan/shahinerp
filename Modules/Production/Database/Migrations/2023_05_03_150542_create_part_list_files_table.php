@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('part_list_files', function (Blueprint $table) {
             $table->id();
             $table->integer('revision')->unsigned()->default(0);
-            $table->integer('building_id')->unsigned()->unique();
+            $table->integer('building_id')->unsigned();
             $table->string('original_file_name');
             $table->text('file_path');
             $table->text('notes')->nullable()->default(null);

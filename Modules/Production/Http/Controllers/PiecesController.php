@@ -571,7 +571,8 @@ class PiecesController extends Controller
                             } else if ($piece->mark->is_painted) {
                                 $piece->status_id = Status::where('name', 'Painting')->first()->id;
                             } else {
-                                $piece->status_id = Status::where('name', 'Shipping')->first()->id;
+//                                $piece->status_id = Status::where('name', 'Shipping')->first()->id;
+                                $piece->status_id = Status::where('name', 'Packing')->first()->id;
                             }
                         } else if ($request->inspection == 4) {
                             $piece->welding_date = null;

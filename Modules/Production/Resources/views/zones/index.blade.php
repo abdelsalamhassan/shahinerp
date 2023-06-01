@@ -67,18 +67,13 @@
                                             @csrf
                                             <div class="row">
                                             <input type="hidden" name="zone_id" id="zone_id" class="form-control">
-                                            <div class="form-group col-md-4">
+                                            <div class="form-group col-md-4" style="width: 500px !important;">
                                                 <label class="control-label mb-10 text-left">{{__('production::production.select_job')}}</label>
-                                                <select name="job_id" id="job_id" class="select2" required dir="ltr">
+                                                <select name="job_id" id="job_id" class="optional" required dir="ltr">
                                                     <option value=""></option>
                                                     @forelse($jobs as $job)
 
-                                                        <option value="{{$job->id}}"
-
-                                                                @if($job->id == old('job_id'))
-
-                                                                selected
-                                                                @endif>
+                                                        <option value="{{$job->id}}">
 
                                                             {{ $job->contract->Name }}
 
@@ -91,7 +86,10 @@
                                                     @endforelse
                                                 </select>
                                             </div>
-                                                <div class="form-group col-md-4">
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="form-group col-md-4" style="width: 330px !important;">
                                                     <label class="control-label mb-10 text-left">{{__('production::production.name')}}</label>
                                                     <input type="text" id="name" name="name"
                                                            value="{{old('name')}}" class="form-control"
@@ -274,6 +272,7 @@
                     },
                     success: function (data) {
                         $('input#zone_id').val(data.id);
+                        $('select#job_id').val(data.job_id).trigger('change');
                         $('input#name').val(data.name);
                     },
                     error: function () {
@@ -302,9 +301,9 @@
                     if(isConfirmed){
                         let actionUrl = clickedButton.closest('form').attr('action');
                         $.ajax({
-                            headers: {
+                            /*headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
+                            },*/
                             url: actionUrl,
                             dataType: 'json',
                             type: 'delete',
@@ -313,8 +312,12 @@
                                 zoneTbl.draw(); //Make automatic refresh for yajra table in index page after
                                 // deleting record to show remaining values.
                             },
-                            error: function () {
-                                showError('error', 'Unexpected error occurred');
+                            error: function (error) {
+                                if(typeof error.responseJSON.message !== "undefined"){
+                                    showError('error', error.responseJSON.message);
+                                }else{
+                                    showError('error', 'Unexpected error occurred');
+                                }
                             },
                             complete: function () {
                                 $('body').unblock();

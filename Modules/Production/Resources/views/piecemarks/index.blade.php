@@ -55,7 +55,7 @@
 
     <div class="modal fade" id="pieceMarkModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog  ">
-            <div class="modal-content">
+            <div class="modal-content modal-lg">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>
@@ -193,7 +193,6 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
                                             </form>
                                         </div>
                                     </div>
@@ -220,8 +219,12 @@
             });
 
             $('#addPieceMark').click(function () {
+                $('#pieceMarkForm')[0].reset();
                 $('input#pieceMark_id').val('');
-                $('#pieceMarkForm').trigger("reset");
+                $('select#building_id').trigger('change');
+                $('select#profile_name_id').trigger('change');
+                $('select#profile_size_id').trigger('change');
+                $('select#length_id').trigger('change');
                 $("#modalHeading").html("{{__('production::production.add_new_pieceMark')}}");
                 $("#saveBtn").html("{{__('production::production.add_data')}}");
                 $('#pieceMarkModel').modal('show');
@@ -368,10 +371,10 @@
                     },
                     success: function (data) {
                         $('input#pieceMark_id').val(data.id);
-                        $('select#building_id').val(data.building_id);
-                        $('select#profile_name_id').val(data.profile_name_id);
-                        $('select#profile_size_id').val(data.profile_size_id);
-                        $('select#length_id').val(data.length_id);
+                        $('select#building_id').val(data.building_id).trigger('change');
+                        $('select#profile_name_id').val(data.profile_name_id).trigger('change');
+                        $('select#profile_size_id').val(data.profile_size_id).trigger('change');
+                        $('select#length_id').val(data.length_id).trigger('change');
                         $('input#name').val(data.name);
                         $('input#area').val(data.area);
                         $('input#weight').val(data.weight);
@@ -416,8 +419,12 @@
                                 pieceMarkTbl.draw(); //Make automatic refresh for yajra table in index page after
                                 // deleting record to show remaining values.
                             },
-                            error: function () {
-                                showError('error', 'Unexpected error occurred');
+                            error: function (error) {
+                                if(typeof error.responseJSON.message !== "undefined"){
+                                    showError('error', error.responseJSON.message);
+                                }else{
+                                    showError('error', 'Unexpected error occurred');
+                                }
                             },
                             complete: function () {
                                 $('body').unblock();

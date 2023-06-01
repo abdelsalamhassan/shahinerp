@@ -25,7 +25,6 @@
     'driver'                => 'اسم السائق' ,
     'arrival_date'          => 'تاريخ الوصول',
     'arrival_kilometres'    => 'كيلومترات الوصول' ,
-    'update'                => 'تحديث',
     'All Deliveries'        => 'كل التسليمات',
     'Created By'            => 'اضافه بواسطه',
     'Created At'            => 'تاريخ الانشاء',
@@ -69,7 +68,6 @@
     'Size'                  => 'الحجم',
     'Length'                => 'الطول',
     'Area'                  => 'المساحه',
-    'Weight'                => 'الوزن',
     'Qc Action'             => 'فحص الجوده',
     'Save Deliveries'       => 'حفظ التسليم',
     
@@ -101,7 +99,6 @@
     'delivery_number' => 'رقم التسليم',
     'completedSave' => 'حفظ نهائى',
     'cancel' => 'الغاء',
-    'company' => 'شركة',
     'prepared_by' => 'تم اعدادها بواسطة',
     'reviewed&approved_by' => 'تم مراجعتها وقبولها من',
     'qc_inspector' => 'مفتش الجوده',
@@ -127,7 +124,6 @@
     'weight_on_load' => 'الوزن بالحموله',
     'return_date' => 'تاريخ المرتجع',
     'departure_date' => 'تاريخ المغادره',
-    'arrival_date' => 'تاريخ الوصول',
     'driver_and_vehicle' => 'السائق/المركبه',
     'company' => 'الشركة',
     'customer' => 'العميل',
@@ -153,8 +149,8 @@
     'back_to_retrieve_page' => 'العوده الى صفحة المرتجع الرئيسيه',
     'items_of_retrieve' => 'عناصر المرتجع',
     'for_job' => 'عن مشروع',
-    'barCode' => 'رقم القطعه',
-    'mark_name' => 'علامه خاصه',
+    'barCode' => 'كود القطعة',
+    'mark_name' => 'رقم القطعة',
     'profile' => 'الملف',
     'size' => 'حجم القطعه',
     'length' => 'طول القطعه',
@@ -187,7 +183,6 @@
 
       //PieceMarks
       'all_pieceMarks'    => 'جميع ارقام القطع',
-      'mark_name'              => 'اسم القطعه',
       'add_new_pieceMark' => 'اضافة قطعه جديد',
       'edit_pieceMark'    => 'تغيير رقم القطعه',
       'building_name'    => 'اسم المبنى',
@@ -205,6 +200,7 @@
         'Add Grade'  => 'اضف الدرجه',
         'Name'       => 'الاسم',
         'Created by' => 'اضيف بواسطه',
+        'Created at' => 'تاريخ الاضافه',
         'Created Time' => 'تاريخ الاضافه',
         'OPTIONS'    => 'العمليات',
         'Save'       => 'حفظ',
@@ -224,10 +220,9 @@
       'Grade'                => 'الدرجه',
       'Remaining'            => 'المتبقى',
       'Job No.'              => 'رقم المشروع',
-      'Job Number'           => 'رقم المشروع',
       'Prepared Materials'   => 'المواد الجاهزه',
       'Save Material'        => 'حفظ الماده',
-  
+
       //////////////Tekla File////////////
       'Upload File'   => 'حمل الملف',
       'File Name'     => 'اسم الملف',
@@ -235,8 +230,6 @@
       'Import Status' => 'توريد البيانات',
       'Zone Name'     => 'المنطقه',
 
-    
-    
 
 
       ////////////Messages/////////////////////////
@@ -249,7 +242,34 @@
     'Adding has been failed'                               => 'فشلت عملية الاضافه',
     'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
     'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
-    'This Record Not Found'                                => 'هذا العنصر غير موجود',  
- 
+    'This Record Not Found'                                => 'هذا العنصر غير موجود',
 
-];
+        //Foremen
+      'all_foremen'    => 'جميع رؤساء العمال',
+      'foreman_name'      => 'اسم رئيس العمال',
+      'add_new_foreman' => 'اضافة رئيس عمال',
+      'select_foreman' => 'اختر رئيس عمال',
+      'select_area' => 'اختر منطقه',
+      'area_name' => 'اسم المنطقه',
+      'edit_foreman'    => 'تغيير رئيس العمال',
+
+      //PartListFiles
+      'all_ami_part_list_files'    => 'جميع الملفات',
+      'file_name'      => 'اسم الملف',
+      'add_new_partListFile' => 'اضافة ملف',
+      'job_no.' => 'رقم المشروع',
+      'zone_name' => 'اسم المنطقه',
+      'import_status' => 'توريد البيانات',
+      'create_time' => 'تاريخ الانشاء',
+      'job_number' => 'رقم المشروع',
+      'part_list_file' => 'اسم الملف',
+      'Failed_To_Store_Data_File' => 'فشلت عملية تخزين الملف',
+      'Data_File_Has_Been_Uploaded_Successfully' => 'تم تحميل الملف بنجاح',
+      'Failed_To_Upload_Data_File' => 'فشلت عملية تحميل الملف',
+      'file_deleted_successfully' => 'تم حذف الملف بنجاح',
+      'failed_to_delete_file' => 'فشلت عملية حذف الملف',
+      'can_not_delete_imported_file' => 'لا يمكن حذف الملف المورد',
+
+
+
+  ];

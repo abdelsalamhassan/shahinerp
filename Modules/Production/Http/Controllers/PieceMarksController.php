@@ -39,7 +39,7 @@ class PieceMarksController extends Controller
         $profileSizes  = ProfileSize::all();
         $lengths  = Length::all();
         // $pieceMarks = PieceMark::all();
-        $pieceMarks = PieceMark::with('profileName','profileSize','user','building','length','parts')->select('*');
+        $pieceMarks = PieceMark::with('profileName','profileSize','user','building','length','parts')->select('piece_marks.*');
         if($request->ajax()){
             return DataTables::of($pieceMarks)
                 ->addColumn('options',function ($row){
@@ -192,21 +192,36 @@ class PieceMarksController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy(PieceMark $id)
+    public function destroy(Request $request)
     {
 
         if (!Auth::user()->hasPermission('Piece Marks', 'Delete')) {
             abort(403);
         }
+        $pieceMark= PieceMark::find($request->id);
 
-       $usedPiece = $id->pieces;
+        if (!$pieceMark) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('PieceMark not Found'),
+            ],500);
+        }
+
+       $usedPiece = $pieceMark->pieces;
        if (count($usedPiece) )
        {
-           return back()->withErrors(['error_msg' => 'Piece Mark Used Can Not Deleted']);
+           return response()->json([
+               'success'   => false,
+               'status'    => 500,
+               // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
+               'message'   => __('Piece Mark Used Can Not Deleted'),
+           ],500);
        }else
        {
            try {
-               if ($id->delete()) {
+               if ($pieceMark->delete()) {
                    return response()->json([
                        'success'   => true,
                        'status'    => 200,

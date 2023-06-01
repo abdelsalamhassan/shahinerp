@@ -70,7 +70,12 @@ class ZonesController extends Controller
             ['name', $request->name]])->first();
 
        if($duplicate){
-            return back()->withErrors(['error'=>'You already added this zone before, for this Job.']);
+           return response()->json([
+               'success'   => false,
+               'status'    => 500,
+               //'errors'    => ['فشلت عملية التعديل'],
+               'message'   =>  __('You already added this zone before, for this Job.'),
+           ],500);
         }
         try {
         $zone = Zone::create([
@@ -137,13 +142,24 @@ class ZonesController extends Controller
 
         $zone= Zone::find($request->zone_id);
         if($zone->job_id == $request->job_id && $zone->name == $request->name){
-            return back()->withErrors(['error'=>'You have no changes to be applied to zone']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                //'errors'    => ['فشلت عملية التعديل'],
+                'message'   =>  __('You have no changes to be applied to zone'),
+            ],500);
+
         }
 
         $duplicateZone = Zone::where('job_id', $request->job_id)->where('name', $request->name)->first();
 
         if($duplicateZone){
-            return back()->withErrors(['error'=> 'You already added this zone before.']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                //'errors'    => ['فشلت عملية التعديل'],
+                'message'   =>  __('You already added this zone before.'),
+            ],500);
         }
 
         $zone->job_id = $request->job_id;
@@ -181,19 +197,32 @@ class ZonesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function delete(Zone $id)
+    public function delete(Request $request)
     {
 
         if (!Auth::user()->hasPermission('Zones', 'Delete')) {
             abort(403);
         }
-
-        $buildings = $id->buildings;
+        $zone= Zone::find($request->id);
+        if (!$zone) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('Zone not Found'),
+            ],500);
+        }
+        $buildings = $zone->buildings;
         if(count($buildings)){
-            return back()->withErrors(['error'=>"Cannot delete Zone with existing buildings"]);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+               // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('Cannot delete Zone with existing buildings'),
+            ],500);
         }
          try {
-                if ($id->delete()) {
+                if($zone->delete()) {
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -213,7 +242,7 @@ class ZonesController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                   // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
                     'message'   => __('production::production.delete_failed'),
                 ],500);
             }

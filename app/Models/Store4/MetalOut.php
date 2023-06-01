@@ -40,6 +40,7 @@ class MetalOut extends Model
 	protected $connection = 'mysql3';
 	protected $table = 'metal_out';
     protected $guarded = [];
+    const CREATED_AT = 'create_date';
 	public $timestamps = false;
 
 	protected $casts = [
