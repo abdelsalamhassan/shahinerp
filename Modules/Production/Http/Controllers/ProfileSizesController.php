@@ -22,8 +22,9 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Read') && !Auth::user()->hasPermission('Profile Size', 'Create')) {
             abort(403);
         }
-        $pageTitle = __('production::production.All Profile Size');
+        $pageTitle     = __('production::production.All Profile Size');
         $profileSizes  = ProfileSize::latest()->with('user')->get();
+        $lang          = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($profileSizes)
                 ->addColumn('tbl_options' , function ($profileSize){
@@ -45,7 +46,7 @@ class ProfileSizesController extends Controller
                 ->addIndexColumn()
                 ->make(true);
                 }
-        return view('production::profileSizes.index',compact('pageTitle','profileSizes'));
+        return view('production::profileSizes.index',compact('pageTitle','profileSizes' , 'lang'));
     }
 
     /**
@@ -117,7 +118,14 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Update')) {
             abort(403);
         }
-        $profileSize= ProfileSize::findOrFail($request->id);
+        $profileSize= ProfileSize::find($request->id);
+        if(!$profileSize){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => __('production::production.This Record Not Found'),
+            ],404);
+        }
         if($profileSize->name == $request->name){
             return response()->json([
                 'success'   => false,
@@ -169,21 +177,26 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Delete')) {
             abort(403);
         }
-        $profileSize= ProfileSize::findOrFail($request->id);
+        $profileSize= ProfileSize::find($request->id);
+        if(!$profileSize){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => __('production::production.This Record Not Found'),
+            ],404);
+        }
         try{
             if($profileSize->delete())
            {
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
-                'errors'    => [],
                 'message'   =>  __('production::production.Record has been deleted successfully'),
             ],200);
            }else{
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الحذف'],
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
           }
@@ -192,7 +205,6 @@ class ProfileSizesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }

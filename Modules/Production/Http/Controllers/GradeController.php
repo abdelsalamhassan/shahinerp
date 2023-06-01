@@ -121,7 +121,14 @@ class GradeController extends Controller
      */
     public function update(GradeRequest $request)
     {
-        $grade = Grade::findorFail($request->id);
+        $grade = Grade::find($request->id);
+        if(!$grade){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => __('production::production.This Record Not Found'),
+            ],404);
+        }
         $grade->name       = $request->name;
         $grade->updated_by = Auth::id();
         try{
@@ -158,20 +165,25 @@ class GradeController extends Controller
      */
     public function destroy(Request $request)
     {
-        $grade = Grade::findorFail($request->id);
+        $grade = Grade::find($request->id);
+        if(!$grade){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => __('production::production.This Record Not Found'),
+            ],404);
+        }
         try{
             if($grade->delete()){
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
-                    'errors'    => [],
                     'message'   =>  __('production::production.Record has been deleted successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
                     'message'   =>  __('production::production.The deletion has been failed'),
                 ],500);
             }
@@ -180,7 +192,6 @@ class GradeController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   =>  __('production::production.The deletion has been failed'),
             ],500);
         }

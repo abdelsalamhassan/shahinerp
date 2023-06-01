@@ -242,12 +242,13 @@
 
 
      ////////////Messages/////////////////////////
-  'Record has been deleted successfully'            => 'Record has been deleted successfully',
-  'The deletion has been failed'         => 'The deletion has been failed',
-  'Record has been updated successfully' => 'Record has been updated successfully',
-  'Updating has been failed'             => 'Updating has been failed',
-  'Record has been added successfully'               => 'Record has been added successfully',
-  'Adding has been failed'                              => 'Adding has been failed',
+   
+  'Record has been deleted successfully'                 => 'Record has been deleted successfully',
+  'The deletion has been failed'                         => 'The deletion has been failed',
+  'Record has been updated successfully'                 => 'Record has been updated successfully',
+  'Updating has been failed'                             => 'Updating has been failed',
+  'Record has been added successfully'                   => 'Record has been added successfully',
+  'Adding has been failed'                               => 'Adding has been failed',
   'Do you want to delete this record'                    => 'Do you want to delete this record',
   'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system',
 
@@ -278,5 +279,5 @@
       'file_deleted_successfully' => 'File Deleted Successfully',
       'failed_to_delete_file' => 'Failed To Delete File',
       'can_not_delete_imported_file' => 'Can Not Delete Imported File',
-
+  'This Record Not Found'                                =>  'This Record Not Found',  
 ];

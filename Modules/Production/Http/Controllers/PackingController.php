@@ -83,8 +83,8 @@ class PackingController extends Controller
         $packing->load('job.zones','pieces.mark','job.contract','metalItems.product','nonMetalItems.product');
         $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
 
-        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->get();
-        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->get();
+        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
 
         // Check If Pieces Of This Packing Is Already Storing
@@ -110,7 +110,7 @@ class PackingController extends Controller
             'building_id'        => 'required|integer|exists:buildings,id',
         ]);
 
-        $showPieace = Piece::with(['mark.profileName','mark.profileSize'])->whereHas('mark' , function($query) use($request){
+        $showPieace = Piece::with(['mark.profileName','mark.profileSize','mark.length'])->whereHas('mark' , function($query) use($request){
             $query->where('building_id' , $request->building_id);
         })
 //            ->where('status_id',6)

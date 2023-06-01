@@ -200,14 +200,20 @@ class BuildingsController extends Controller
         if (!Auth::user()->hasPermission('Buildings', 'Delete')) {
             abort(403);
         }
-        $building=Building::findOrFail($request->id);
+        $building=Building::find($request->id);
+        if(!$building){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => __('production::production.This Record Not Found'),
+            ],404);
+        }
 
         $pieceMarks = $building->pieceMarks;
         if(count($pieceMarks)){
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الحذف'],
                 'message'   => "Cannot delete Job with existing zones",
             ],500);
         }
@@ -216,14 +222,12 @@ class BuildingsController extends Controller
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
-                    'errors'    => [],
                     'message'   =>  __('production::production.Record has been deleted successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
                     'message'   => __('production::production.The deletion has been failed'),
                 ],500);
             }
@@ -232,7 +236,6 @@ class BuildingsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
