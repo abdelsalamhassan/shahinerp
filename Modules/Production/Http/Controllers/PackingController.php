@@ -3,6 +3,7 @@
 namespace Modules\Production\Http\Controllers;
 
 use App\InventoryProject;
+use App\Models\Store3\BoardOut;
 use App\Models\Store4\MetalOut;
 use App\Models\Store4\NonMetalOut;
 use Carbon\Carbon;
@@ -35,11 +36,6 @@ class PackingController extends Controller
 
 
         return view('production::packing.index' , compact('pageTitle' , 'packing' , 'jobs','qc_statuses'));
-    }
-
-    public function create()
-    {
-        return view('production::create');
     }
 
     public function store(Request $request)
@@ -80,11 +76,12 @@ class PackingController extends Controller
         $pageTitle   = 'Add Items For Packing';
         $qc_statuses = QcStatus::all();
         $packing->load('job.zones','pieces.mark','job.contract');
-        $packing->load('job.zones','pieces.mark','job.contract','metalItems.product','nonMetalItems.product');
+        $packing->load('job.zones','pieces.mark','job.contract','metalItems.product','nonMetalItems.product','sandwichPanels.product');
         $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
 
         $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
         $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+        $sandwiches = BoardOut::/*where('project_number',$invProj->id)->*/where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
 
         // Check If Pieces Of This Packing Is Already Storing
@@ -98,7 +95,7 @@ class PackingController extends Controller
             $q->where('packing_id',$packing->id);
         })->whereNull('shipping_date')->count();
 
-        return view('production::packing.pieces' , compact('pageTitle' , 'packing','qc_statuses','metals','nonMetals','accesories','piece_storing_qc','piece_shipping'));
+        return view('production::packing.pieces' , compact('pageTitle' , 'packing','qc_statuses','metals','nonMetals','accesories','sandwiches','piece_storing_qc','piece_shipping'));
     }
 
     public function showPieces(Request $request)
@@ -234,6 +231,7 @@ class PackingController extends Controller
         $request->validate([
             'item_metal_id' => Rule::exists(MetalOut::class, 'id'),
             'item_non_metal_id' => Rule::exists(NonMetalOut::class, 'id'),
+            'content_type'      => 'Required|string|in:metal,nonMetal'
         ]);
 
         if ($packing->saved_at) {
@@ -242,7 +240,7 @@ class PackingController extends Controller
 
         if ($request->content_type == 'metal') {
 
-            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_metal_id)->first();
+            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_metal_id)->where('item_type','Metal')->first();
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
             }
@@ -257,7 +255,7 @@ class PackingController extends Controller
 
         } elseif ($request->content_type == 'nonMetal') {
 
-            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_non_metal_id)->first();
+            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_non_metal_id)->where('item_type','Non Metal')->first();
 
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
@@ -274,9 +272,34 @@ class PackingController extends Controller
 
     }
 
+    public function saveSandwichPanel(Request $request, Packing $packing)
+    {
+        if ( !Auth::user()->hasPermission('Packing Accessory', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'sp_item_id' => Rule::exists(BoardOut::class, 'id'),
+        ]);
+
+        if ($packing->saved_at) {
+            return back()->withErrors(['error_msg' => 'Can Not Add Item To Saved Packing']);
+        }
+        $sp_exist = DB::table('sandwich_panel_packing')->where('item_id', $request->sp_item_id)->first();
+        if ($sp_exist) {
+            return back()->withErrors(['error_msg' => 'Item Already Exist']);
+        }
+        $boardOut = BoardOut::where('id', $request->sp_item_id)->first();
+        $packing->sandwichPanels()->attach($request->sp_item_id, [
+                'issue_quantity' => $boardOut->count_of_pro
+            ]
+        );
+
+        return back()->with(['success_msg' => 'Item Added Successfully']);
+
+    }
+
     public function deleteAccessory(Packing $packing, $id, $type)
     {
-
         if ( !Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
             abort(403);
         }
@@ -286,15 +309,31 @@ class PackingController extends Controller
             return back()->withErrors(['error' => 'you Cannot remove items from saved packing']);
         }
 
-        if ($packing->metalItems()->detach($id) && ($type == 'Metal')) {
+        if (($type == 'Metal') && $packing->metalItems()->where('accessory_id',$id)->update(['deleted_at'=>Carbon::now()])) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
-        } elseif ($packing->nonMetalItems()->detach($id) && ($type == 'Non Metal')) {
+        } elseif (($type == 'Non Metal') && $packing->nonMetalItems()->where('accessory_id',$id)->update(['deleted_at'=>Carbon::now()])) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
         } else {
             return back()->withErrors('error_msg', 'فشلت عملية الحذف');
         }
+    }
 
+    public function deleteSandwichPanel(Packing $packing, $id)
+    {
+        if ( !Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
+            abort(403);
+        }
+        if ($packing->created_by != Auth()->id()) {
+            return back()->withErrors(['error' => ' you Cannot delete this item in this packing']);
+        } else if ($packing->saved_at) {
+            return back()->withErrors(['error' => 'you Cannot remove items from saved packing']);
+        }
 
+        if ($packing->sandwichPanels()->where('item_id',$id)->update(['deleted_at'=>Carbon::now()])) {
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية الحذف');
+        }
     }
 
     public function edit(Packing $packing)
@@ -392,12 +431,12 @@ class PackingController extends Controller
         {
             return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save packing']);
         }
-//        if($packing->sandwichPanel()->where(function($query){
-//            $query->where('packing_qc_status_id','!=',1)->orWhereNull('packing_qc_status_id');
-//        })->count())  //check column packing_qc_status_id and get the count
-//        {
-//            return back()->withErrors(['error'=>'Pieces must be accepted to save packing']);
-//        }
+        if($packing->sandwichPanels()->where(function($query){
+            $query->where('packing_qc_status_id','!=',1)->orWhereNull('packing_qc_status_id');
+        })->count())  //check column packing_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Sandwich panels must be accepted to save packing']);
+        }
         $dvPieces = $packing->pieces()->with('mark')->get();  //get collection of pieces with its marks
 
         DB::beginTransaction();
@@ -432,7 +471,6 @@ class PackingController extends Controller
     }
 
     /*********     Start Working In Storing and Issue Packing    *********/
-
     public function insertPacking(Packing $packing){
         if (!Auth::user()->hasPermission('Packing Storing', 'Create')) {
             abort(403);
@@ -521,6 +559,4 @@ class PackingController extends Controller
             return back()->withErrors(['error'=>'Failed to issued pieces  from store']);
         }
     }
-
-
 }

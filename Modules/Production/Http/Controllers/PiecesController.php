@@ -833,6 +833,69 @@ class PiecesController extends Controller
 
     }
 
+    public function completeSandwichPanelQCAction(Request $request)
+    {
+        $request->validate([
+            'packing_item_id' =>
+                [
+                    Rule::requiredIf($request->get('retrieve_item_id') == null),
+                    'exists:sandwich_panel_packing,item_id'
+                ]/*,
+            'retrieve_item_id' =>
+                [
+                    Rule::requiredIf($request->get('packing_item_id') == null),
+                    'exists:accessory_retrieves,accessory_id'
+                ]*/,
+            'status_id' => 'nullable|integer|exists:statuses,id',
+            'action' => [
+                'required',
+                'string',
+                Rule::in(['paint', 'packing', 'storing', 'return'])
+            ],
+            'inspection' => 'required|integer|exists:qc_statuses,id',
+            'qc_status_notes' => 'nullable|string'
+        ]);
+        $data=[
+            'success'   => true,
+            'message'   => 'Action completed successfully'
+        ];
+        $packing_item      = DB::table('accessory_packing')->where('packing_id' ,$request->accessory_status_id)->where('accessory_id',$request->packing_item_id)->first();
+//        $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)->first();
+
+        if ($packing_item){
+            if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
+                abort(403);
+            }
+            DB::beginTransaction();
+            try {
+                DB::table('accessory_packing')->where('packing_id' ,$request->accessory_status_id)->where('accessory_id',$request->packing_item_id)
+                    ->update([
+                   'qc_status_id'           => $request->inspection,
+                   'accessory_qc_check_by'  => Auth()->id()
+               ]);
+                DB::commit();
+                return response()->json($data);
+            } catch (\Exception $ex) { DB::rollBack(); }
+        }
+        /*elseif ($retrieve_item){
+            if (!Auth::user()->hasPermission('Return QC', 'Update')) {
+                abort(403);
+            }
+            DB::beginTransaction();
+            try {
+             DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)
+                 ->update([
+                    'qc_status_id'          => $request->inspection,
+                    'accessory_qc_check_by'     => Auth()->id()
+                ]);
+                DB::commit();
+                    return response()->json($data);
+            } catch (\Exception $ex) {  DB::rollBack();  }
+        }*/
+
+
+    }
+
     public function trackPiece()
     {
         if (!Auth::user()->hasPermission('Track Pieces', 'Read')) {

@@ -78,12 +78,12 @@ class MetalContent extends Model
     {
         return $this->setConnection('mysql')->belongsToMany(Retrieve::class,$this->getConnection('mysql')->getDatabaseName().'.accessory_retrieves','accessory_id','retrieve_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
-
+/*
     public function metalOuts(){
         return $this->hasMany(MetalOut::class,'pro_id');
     }
 
     public function nonMetalOuts(){
         return $this->hasMany(NonMetalOut::class,'pro_id');
-    }
+    }*/
 }
