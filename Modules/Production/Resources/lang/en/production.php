@@ -89,8 +89,9 @@
     'download' => 'Download',
     'created_by' => 'Created By',
     'created_at' => 'Created At',
-    'delete_element' => 'Are You Really want to delete the item?',
-    'remove_element' => 'Element will be completely Removed',
+    'delete_element' => 'Are You Sure You want to delete This Item?',
+    'remove_element_completely' => 'Element will be Removed Completely',
+    'remove_element' => 'Remove Element',
     'job_name' => 'Job Name',
     'customer_name' => 'Customer Name',
     'vehicle_plate' => 'Vehicle Plate',
@@ -116,6 +117,7 @@
     'update_failed'           => 'Failed To Update',
     'deleted_successfully'    => 'Deleted Successfully',
     'delete_failed'           => 'Failed To Delete',
+    'close'                   => 'Close',
 
 
 
@@ -145,6 +147,7 @@
     'expected_weight' => 'Expected Weight',
     'actual_weight' => 'Actual Weight',
     'notes' => 'Notes',
+
 
     //PiecesRetrieve
     'piecesRetrieves' => 'PiecesRetrieves',
@@ -239,12 +242,13 @@
 
 
      ////////////Messages/////////////////////////
-  'Record has been deleted successfully'            => 'Record has been deleted successfully',
-  'The deletion has been failed'         => 'The deletion has been failed',
-  'Record has been updated successfully' => 'Record has been updated successfully',
-  'Updating has been failed'             => 'Updating has been failed',
-  'Record has been added successfully'               => 'Record has been added successfully',
-  'Adding has been failed'                              => 'Adding has been failed',
+   
+  'Record has been deleted successfully'                 => 'Record has been deleted successfully',
+  'The deletion has been failed'                         => 'The deletion has been failed',
+  'Record has been updated successfully'                 => 'Record has been updated successfully',
+  'Updating has been failed'                             => 'Updating has been failed',
+  'Record has been added successfully'                   => 'Record has been added successfully',
+  'Adding has been failed'                               => 'Adding has been failed',
   'Do you want to delete this record'                    => 'Do you want to delete this record',
   'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system',
 
@@ -275,5 +279,5 @@
       'file_deleted_successfully' => 'File Deleted Successfully',
       'failed_to_delete_file' => 'Failed To Delete File',
       'can_not_delete_imported_file' => 'Can Not Delete Imported File',
-
+  'This Record Not Found'                                =>  'This Record Not Found',  
 ];

@@ -115,7 +115,6 @@ class PieceMarksController extends Controller
                         'success'   => false,
                         'status'    => 500,
                         'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                        'message'   => __('production::production.add_failed'),
                     ],500);
                 }
             }
@@ -182,7 +181,6 @@ class PieceMarksController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                    'message'   => __('production::production.update_failed'),
                 ],500);
             }
     }
@@ -204,7 +202,6 @@ class PieceMarksController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('PieceMark not Found'),
             ],500);
         }
@@ -215,7 +212,6 @@ class PieceMarksController extends Controller
            return response()->json([
                'success'   => false,
                'status'    => 500,
-               // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
                'message'   => __('Piece Mark Used Can Not Deleted'),
            ],500);
        }else

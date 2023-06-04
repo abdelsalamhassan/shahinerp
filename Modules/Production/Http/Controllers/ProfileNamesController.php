@@ -70,7 +70,6 @@ class ProfileNamesController extends Controller
         ]);
 
         if ($profileName) {
-            //return back()->with(['success_msg' => 'ProfileName has been created successfully']);
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -91,7 +90,6 @@ class ProfileNamesController extends Controller
             'success'   => false,
             'status'    => 500,
             'errors'    => ['Unexpected error occured, kindly contact system admin'],
-            'message'   => __('production::production.add_failed'),
         ],500);
     }
     }
@@ -127,7 +125,11 @@ class ProfileNamesController extends Controller
 
         $profileName = ProfileName::find($request->profileName_id);
         if ($profileName->name == $request->name) {
-            return back()->withErrors(['error' => 'You have no changes to be applied to ProfileName']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'   =>  __('You have no changes to be applied to ProfileName'),
+            ],500);
         }
 
         $duplicProfileName = ProfileName::where('name', $request->name)->first();
@@ -136,7 +138,6 @@ class ProfileNamesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                //'errors'    => ['فشلت عملية التعديل'],
                 'message'   =>  __('You already added this ProfileName before.'),
             ],500);
         }
@@ -167,7 +168,6 @@ class ProfileNamesController extends Controller
                     'success' => false,
                     'status' => 500,
                     'errors' => ['Unexpected error occured, kindly contact system admin'],
-                    'message' => __('production::production.update_failed'),
                 ], 500);
             }
     }
@@ -188,7 +188,6 @@ class ProfileNamesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                // 'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('ProfileName not Found'),
             ],500);
         }
@@ -214,7 +213,6 @@ class ProfileNamesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.delete_failed'),
             ],500);
         }
     }

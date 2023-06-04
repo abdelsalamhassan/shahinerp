@@ -84,8 +84,9 @@
     'download' => 'تنزيل',
     'created_by' => 'انشئ بواسطة',
     'created_at' => ' تاريخ الانشاء',
-    'delete_element' => 'هل تريد حقا ح\ف العنصر؟',
-    'remove_element' => 'سيتم ازالة العنصر نهائيا؟',
+    'delete_element' => 'هل تريد حقا حذف العنصر؟',
+    'remove_element_completely' => 'سيتم ازالة العنصر نهائيا؟',
+    'remove_element' => 'حذف العنصر',
     'close' => 'اغلاق',
     'job_name' => 'اسم المشروع',
     'customer_name' => 'اسم العميل',
@@ -242,7 +243,7 @@
     'Adding has been failed'                               => 'فشلت عملية الاضافه',
     'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
     'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
-
+    'This Record Not Found'                                => 'هذا العنصر غير موجود',
 
         //Foremen
       'all_foremen'    => 'جميع رؤساء العمال',
@@ -252,7 +253,6 @@
       'select_area' => 'اختر منطقه',
       'area_name' => 'اسم المنطقه',
       'edit_foreman'    => 'تغيير رئيس العمال',
-
 
       //PartListFiles
       'all_ami_part_list_files'    => 'جميع الملفات',

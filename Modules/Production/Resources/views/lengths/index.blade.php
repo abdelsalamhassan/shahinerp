@@ -71,18 +71,8 @@
                                                            value="{{old('value')}}" class="form-control"
                                                            required>
                                                 </div>
-                                                <div class="form-group col-md-2">
-                                                    <div class="form-actions">
-                                                        <div class="form-group mt-30 mr-30">
-                                                            <button type="submit" id="saveBtn"
-                                                                    class="btn btn-primary">
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
                                             </div>
                                         </form>
-
                                     </div>
                                 </div>
                             </div>
@@ -90,6 +80,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
+                    <button type="submit" id="saveBtn" form="lengthForm" class="btn btn-primary fa fa-plus"></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
                 </div>
             </div>
@@ -107,10 +98,10 @@
             });
 
             $('#addLength').click(function () {
-                $('input#length_id').val('');
                 $('#lengthForm').trigger("reset");
+                $('input#length_id').val('');
                 $("#modalHeading").html("{{__('production::production.adding_new_length')}}");
-                $("#saveBtn").html("{{__('production::production.add_data')}}");
+                $("#saveBtn").html(" {{__('production::production.add_data')}}");
                 $('#lengthModel').modal('show');
             });
 
@@ -262,13 +253,13 @@
             $('body').on('click', 'button.frm_del_vClassification_submit', function () {
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: "{{__('production::production.delete_element')}}",
+                    text: "{{__('production::production.remove_element_completely')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: "{{__('production::production.remove_element')}}",
+                    cancelButtonText: "{{__('production::production.cancel')}}",
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
