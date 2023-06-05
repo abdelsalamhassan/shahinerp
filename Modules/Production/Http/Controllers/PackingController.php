@@ -432,7 +432,7 @@ class PackingController extends Controller
             return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save packing']);
         }
         if($packing->sandwichPanels()->where(function($query){
-            $query->where('packing_qc_status_id','!=',1)->orWhereNull('packing_qc_status_id');
+            $query->where('qc_status_id','!=',1)->orWhereNull('qc_status_id');
         })->count())  //check column packing_qc_status_id and get the count
         {
             return back()->withErrors(['error'=>'Sandwich panels must be accepted to save packing']);
@@ -513,7 +513,7 @@ class PackingController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('packing.index')->with(['success_msg'=>'Pieces have been successfully added to the store ']);
+            return back()->with(['success_msg'=>'Pieces have been successfully added to the store ']);
         } catch (\Exception $ex) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Failed to add pieces to store']);
@@ -553,7 +553,7 @@ class PackingController extends Controller
                 $piecehistory ->save();
             }
             DB::commit();
-            return redirect()->route('packing.index')->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
+            return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
         } catch (\Exception $ex) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Failed to issued pieces  from store']);

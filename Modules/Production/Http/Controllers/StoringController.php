@@ -20,7 +20,6 @@ class StoringController extends Controller
      */
     public function index()
     {
-
         $pageTitle = "Storing Item";
         $packing = Packing::with('pieces','metalItems','nonMetalItems')->whereNotNull('saved_by')/*->doesntHave('storing')*/->get();
         $storing = Storing::with('packing.pieces','packing.metalItems','packing.nonMetalItems','user')->get();
