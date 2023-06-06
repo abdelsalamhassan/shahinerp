@@ -2,26 +2,51 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use Modules\Vms\Entities\VehicleStatus;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
+use Modules\Vms\Http\Requests\UpdateVehicleStatusRequest;
+use Modules\Vms\Http\Requests\VehicleStatusRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleStatusController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse Response
      */
-    public function index()
+    public function index(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Statuses','Read') && !Auth::user()->hasPermission('Vehicles Statuses','Create')){
             abort(403);
         }
-        $vStatuses     = VehicleStatus::all();
-        $pageTitle  = 'حالات المركبات';
+        $vStatuses     = VehicleStatus::with('user');
+        $pageTitle= __('vms::vehicle.vehicles_statuses');
+        if($request->ajax()){
+            return DataTables::of($vStatuses)
+                ->addColumn('options',function ($row){
+                    return '
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleStatus_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              ' . '
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="' . route('vehicleStatus.destroy', ['id' => $row->id]) . '" >'
+                        . csrf_field()
+                        . method_field('delete') . '
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>';
+                })
+                ->rawColumns(['options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::vStatuses.index',compact(['pageTitle','vStatuses']));
     }
 
@@ -30,15 +55,11 @@ class VehicleStatusController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleStatusRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Statuses','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_status_ar'=>'required|unique:vehicle_statuses|max:190',
-            'vehicle_status_en'=>'required|unique:vehicle_statuses|max:190'
-        ]);
 
         $vStatus = new VehicleStatus([
             'vehicle_status_ar'   =>$request->vehicle_status_ar,
@@ -46,10 +67,29 @@ class VehicleStatusController extends Controller
             'added_by'          =>Auth::user()->id
         ]);
 
-        if($vStatus->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        try {
+            if($vStatus->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
@@ -57,13 +97,13 @@ class VehicleStatusController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleStatus $vehicleStatus)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Statuses','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل حالة مركبة';
-        return view('vms::vStatuses.edit',compact(['pageTitle','vehicleStatus']));
+        $vehicleStatus= VehicleStatus::find($request->id);
+        return response()->json($vehicleStatus);
     }
 
     /**
@@ -71,31 +111,40 @@ class VehicleStatusController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleStatus $vehicleStatus)
+    public function update(UpdateVehicleStatusRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Statuses','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_status_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_statuses')->ignore($vehicleStatus->id),
-            ],
-            'vehicle_status_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_statuses')->ignore($vehicleStatus->id),
-            ]
-        ]);
+
+        $vehicleStatus= VehicleStatus::find($request->vehicleStatus_id);
         $vehicleStatus->vehicle_status_ar = $request->vehicle_status_ar;
         $vehicleStatus->vehicle_status_en = $request->vehicle_status_en;
+        $vehicleStatus->updated_by        = auth()->user()->id;
 
-
-        if($vehicleStatus->save()){
-            return redirect('/vms/VehicleStatuses')->with('success_msg','تمت عملية التعديل بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        try {
+            if ($vehicleStatus->save()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.updated_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   =>  __('vms::vehicle.update_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
@@ -103,15 +152,44 @@ class VehicleStatusController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleStatus $vehicleStatus)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Statuses','Delete')){
             abort(403);
         }
-        if($vehicleStatus->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        $vehicleStatus = VehicleStatus::find($request->id);
+
+        if (!$vehicleStatus) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('VehicleServiceLocation not Found'),
+            ],500);
+        }
+        try {
+            if ($vehicleStatus->delete()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.deleted_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('vms::vehicle.delete_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 }

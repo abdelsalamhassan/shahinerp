@@ -43,11 +43,11 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
 	/*Vehicles Colors*/
     //<editor-fold>
-	Route::get('VehicleColors','VehicleColorController@index');
-	Route::post('VehicleColors','VehicleColorController@store');
-    Route::get('VehicleColors/{vehicleColor}/edit','VehicleColorController@edit');
-    Route::put('VehicleColors/{vehicleColor}','VehicleColorController@update');
-    Route::delete('VehicleColors/{vehicleColor}','VehicleColorController@destroy');
+	Route::get('VehicleColors','VehicleColorController@index')->name('vehicleColor.index');
+	Route::post('VehicleColors','VehicleColorController@store')->name('vehicleColor.store');
+    Route::get('VehicleColors/edit','VehicleColorController@edit')->name('vehicleColor.edit');
+    Route::put('VehicleColors','VehicleColorController@update')->name('vehicleColor.update');
+    Route::delete('VehicleColors','VehicleColorController@destroy')->name('vehicleColor.destroy');
     //</editor-fold>
 
 	/*Vehicles Insurance Companies*/
@@ -79,20 +79,20 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
     /*Vehicles Service Locations*/
     //<editor-fold>
-    Route::get('VehicleServiceLocations','VehicleServiceLocationController@index');
-    Route::post('VehicleServiceLocations','VehicleServiceLocationController@store');
-    Route::get('VehicleServiceLocations/{vehicleServiceLocation}/edit','VehicleServiceLocationController@edit');
-    Route::put('VehicleServiceLocations/{vehicleServiceLocation}','VehicleServiceLocationController@update');
-    Route::delete('VehicleServiceLocations/{vehicleServiceLocation}','VehicleServiceLocationController@destroy');
+    Route::get('VehicleServiceLocations','VehicleServiceLocationController@index')->name('vehicleServiceLocation.index');
+    Route::post('VehicleServiceLocations','VehicleServiceLocationController@store')->name('vehicleServiceLocation.store');
+    Route::get('VehicleServiceLocations/edit','VehicleServiceLocationController@edit')->name('vehicleServiceLocation.edit');
+    Route::put('VehicleServiceLocations','VehicleServiceLocationController@update')->name('vehicleServiceLocation.update');
+    Route::delete('VehicleServiceLocations','VehicleServiceLocationController@destroy')->name('vehicleServiceLocation.destroy');
     //</editor-fold>
 
     /*Vehicles Statuses*/
     //<editor-fold>
-    Route::get('VehicleStatuses','VehicleStatusController@index');
-    Route::post('VehicleStatuses','VehicleStatusController@store');
-    Route::get('VehicleStatuses/{vehicleStatus}/edit','VehicleStatusController@edit');
-    Route::put('VehicleStatuses/{vehicleStatus}','VehicleStatusController@update');
-    Route::delete('VehicleStatuses/{vehicleStatus}','VehicleStatusController@destroy');
+    Route::get('VehicleStatuses','VehicleStatusController@index')->name('vehicleStatus.index');
+    Route::post('VehicleStatuses','VehicleStatusController@store')->name('vehicleStatus.store');
+    Route::get('VehicleStatuses/edit','VehicleStatusController@edit')->name('vehicleStatus.edit');
+    Route::put('VehicleStatuses','VehicleStatusController@update')->name('vehicleStatus.update');
+    Route::delete('VehicleStatuses','VehicleStatusController@destroy')->name('vehicleStatus.destroy');
     //</editor-fold>
 
     /*Vehicles Classifications*/
@@ -151,11 +151,11 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
     /*Vehicles Attachment Types*/
     //<editor-fold>
-    Route::get('VehicleInsuranceTypes','VehicleInsuranceTypeController@index');
-    Route::post('VehicleInsuranceTypes','VehicleInsuranceTypeController@store');
-    Route::get('VehicleInsuranceTypes/{vehicleInsuranceType}/edit','VehicleInsuranceTypeController@edit');
-    Route::put('VehicleInsuranceTypes/{vehicleInsuranceType}','VehicleInsuranceTypeController@update');
-    Route::delete('VehicleInsuranceTypes/{vehicleInsuranceType}','VehicleInsuranceTypeController@destroy');
+    Route::get('VehicleInsuranceTypes','VehicleInsuranceTypeController@index')->name('vehicleInsuranceType.index');
+    Route::post('VehicleInsuranceTypes','VehicleInsuranceTypeController@store')->name('vehicleInsuranceType.store');
+    Route::get('VehicleInsuranceTypes/edit','VehicleInsuranceTypeController@edit')->name('vehicleInsuranceType.edit');
+    Route::put('VehicleInsuranceTypes','VehicleInsuranceTypeController@update')->name('vehicleInsuranceType.update');
+    Route::delete('VehicleInsuranceTypes','VehicleInsuranceTypeController@destroy')->name('vehicleInsuranceType.destroy');
     //</editor-fold>
 
     /*Vehicles*/

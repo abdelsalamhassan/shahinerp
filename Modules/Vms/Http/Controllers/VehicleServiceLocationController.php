@@ -2,26 +2,51 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use Modules\Vms\Entities\VehicleServiceLocation;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Http\Requests\UpdateVehicleServiceLocationRequest;
+use Modules\Vms\Http\Requests\VehicleServiceLocationRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleServiceLocationController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse Response
      */
-    public function index()
+    public function index(Request $request)
     {
         if(!Auth::user()->hasPermission('Service Locations','Read') && !Auth::user()->hasPermission('Service Locations','Create')){
             abort(403);
         }
-        $vServiceLocations        = VehicleServiceLocation::all();
-        $pageTitle      = 'أماكن الخدمات';
+        $vServiceLocations        = VehicleServiceLocation::with('user');
+        $pageTitle= __('vms::vehicle.vehicles_services_locations');
+        if($request->ajax()){
+            return DataTables::of($vServiceLocations)
+                ->addColumn('options',function ($row){
+                    return '
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleServiceLocation_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              ' . '
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="' . route('vehicleServiceLocation.destroy', ['id' => $row->id]) . '" >'
+                        . csrf_field()
+                        . method_field('delete') . '
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>';
+                })
+                ->rawColumns(['options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::vServiceLocations.index',compact(['pageTitle','vServiceLocations']));
     }
 
@@ -30,15 +55,11 @@ class VehicleServiceLocationController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleServiceLocationRequest $request)
     {
         if(!Auth::user()->hasPermission('Service Locations','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_service_location_ar'      =>'required|unique:vehicle_service_locations|max:190',
-            'vehicle_service_location_en'      =>'required|unique:vehicle_service_locations|max:190'
-        ]);
 
         $vServiceLocations = new VehicleServiceLocation([
             'vehicle_service_location_ar'      =>$request->vehicle_service_location_ar,
@@ -46,10 +67,29 @@ class VehicleServiceLocationController extends Controller
             'added_by'                          =>Auth::user()->id
         ]);
 
-        if($vServiceLocations->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        try {
+            if($vServiceLocations->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
@@ -57,13 +97,13 @@ class VehicleServiceLocationController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleServiceLocation $vehicleServiceLocation)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Service Locations','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل مكان خدمة';
-        return view('vms::vServiceLocations.edit',compact(['pageTitle','vehicleServiceLocation']));
+        $vehicleServiceLocation= VehicleServiceLocation::find($request->id);
+        return response()->json($vehicleServiceLocation);
     }
 
     /**
@@ -71,31 +111,40 @@ class VehicleServiceLocationController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleServiceLocation $vehicleServiceLocation)
+    public function update(UpdateVehicleServiceLocationRequest $request)
     {
         if(!Auth::user()->hasPermission('Service Locations','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_service_location_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_service_locations')->ignore($vehicleServiceLocation->id),
-            ],
-            'vehicle_service_location_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_service_locations')->ignore($vehicleServiceLocation->id),
-            ]
-        ]);
+        $vehicleServiceLocation= VehicleServiceLocation::find($request->vehicleServiceLocation_id);
+
         $vehicleServiceLocation->vehicle_service_location_ar = $request->vehicle_service_location_ar;
         $vehicleServiceLocation->vehicle_service_location_en = $request->vehicle_service_location_en;
+        $vehicleServiceLocation->updated_by        = auth()->user()->id;
 
-
-        if($vehicleServiceLocation->save()){
-            return redirect('/vms/VehicleServiceLocations')->with('success_msg','تمت عملية التعديل بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        try {
+            if ($vehicleServiceLocation->save()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.updated_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   =>  __('vms::vehicle.update_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
@@ -103,15 +152,44 @@ class VehicleServiceLocationController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleServiceLocation $vehicleServiceLocation)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Service Locations','Delete')){
             abort(403);
         }
-        if($vehicleServiceLocation->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        $vehicleServiceLocation = VehicleServiceLocation::find($request->id);
+
+        if (!$vehicleServiceLocation) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('VehicleServiceLocation not Found'),
+            ],500);
+        }
+        try {
+            if ($vehicleServiceLocation->delete()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.deleted_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('vms::vehicle.delete_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 }
