@@ -6,9 +6,11 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Modules\Vms\Entities\VehicleType;
 use Modules\Vms\Entities\VehicleClassification;
 use Illuminate\Validation\Rule;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleTypeController extends Controller
 {
@@ -21,10 +23,38 @@ class VehicleTypeController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Types','Read') && !Auth::user()->hasPermission('Vehicles Types','Create')){
             abort(403);
         }
-        $vTypes     = VehicleType::with('vehicleClassification')->get();
+        $vTypes     = VehicleType::with('vehicleClassification' , 'user')->get();
         $vClasses   = VehicleClassification::all();
         $pageTitle  = 'أنواع المركبات';
-        return view('vms::vTypes.index',compact(['pageTitle','vTypes','vClasses']));
+        $lang      = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($vTypes)
+                ->addColumn('tbl_options' , function ($vType){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleTypes_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('VehicleModels.delete',['id' =>  $vType->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleTradeMarks">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->addColumn('vehicle_profile_pic', function ($vType) { 
+                    return !is_null($vType->vehicle_profile_pic) ? '<img src= "'.url(Storage::url($vType->vehicle_profile_pic)).'" class="preview-xs" alt="Vehicle Profile" />': '--'; 
+                })
+                ->editColumn('vehicle_classification.vehicle_classification_ar', function($vType)use($lang){
+                    return $lang=='en'?$vType->vehicleClassification->vehicle_classification_en:$vType->vehicleClassification->vehicle_classification_ar;
+                })
+                ->rawColumns(['tbl_options','vehicle_profile_pic'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('vms::vTypes.index',compact(['pageTitle','vTypes','vClasses' , 'lang']));
     }
 
     /**
@@ -37,12 +67,12 @@ class VehicleTypeController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Types','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
-            'vehicle_type_ar'           => 'required|unique:vehicle_types|max:190',
-            'vehicle_type_en'           => 'required|unique:vehicle_types|max:190',
-            'vehicle_profile_pic'       => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
-        ]);
+        // $request->validate([
+        //     'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+        //     'vehicle_type_ar'           => 'required|unique:vehicle_types|max:190',
+        //     'vehicle_type_en'           => 'required|unique:vehicle_types|max:190',
+        //     'vehicle_profile_pic'       => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
+        // ]);
 
         $vType = new VehicleType([
             'vehicle_classification_id' => $request->vehicle_classification_id,
@@ -57,23 +87,45 @@ class VehicleTypeController extends Controller
             }
         }
         if($vType->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+             return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => 'تمت عملية الإضافة بنجاح',
+            ],200);
+        }else{
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => "فشلت عملية الإضافة"
+            ],500);
         }
-        return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
     }
 
     /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleType $vehicleType)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Types','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل نوع مركبة';
-        $vClasses   = VehicleClassification::all();
-        return view('vms::vTypes.edit',compact(['pageTitle','vehicleType','vClasses']));
+       // $pageTitle = 'تعديل نوع مركبة';
+       $vehicleType = VehicleType::find($request->id);
+       if(!$vehicleType){
+        return response()->json([
+            'success'   => false,
+            'status'    => 404,
+            'message'   => "This Record Not Found",
+        ],404);
+       }
+       //$vClasses   = VehicleClassification::all();
+        //return view('vms::vTypes.edit',compact(['pageTitle','vehicleType','vClasses']));
+        return response()->json($vehicleType);
     }
 
     /**
@@ -98,7 +150,7 @@ class VehicleTypeController extends Controller
                 'max:190',
                 Rule::unique('vehicle_types')->ignore($vehicleType->id),
             ],
-            'vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
+           ' vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
         ]);
         $vehicleType->vehicle_classification_id = $request->vehicle_classification_id;
         $vehicleType->vehicle_type_ar           = $request->vehicle_type_ar;

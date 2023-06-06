@@ -270,7 +270,7 @@
                         blockElement($('vehicleModelsForm'));
                     },
                     success: function (data) {
-                        $('input#vehicleTradeMarksId').val(data.id);
+                        $('input#vehicleModelsId').val(data.id);
                         $('select#vehicle_trademark_id').val(data.vehicle_trademark_id).trigger('change',{vehicle_trademark_id:data.vehicle_trademark_id});
                         $('input#vehicle_model_ar').val(data.vehicle_model_ar);
                         $('input#vehicle_model_en').val(data.vehicle_model_en);

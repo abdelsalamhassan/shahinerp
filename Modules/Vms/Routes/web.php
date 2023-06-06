@@ -17,9 +17,9 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 	/*Vehicles Types*/
 	//<editor-fold>
 	Route::get('VehicleTypes','VehicleTypeController@index');
-	Route::post('VehicleTypes','VehicleTypeController@store');
-    Route::get('VehicleTypes/{vehicleType}/edit','VehicleTypeController@edit');
-    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
+	Route::post('VehicleTypes','VehicleTypeController@store')->name('VehicleTypes.store');
+    Route::get('editVehicleTypes','VehicleTypeController@edit')->name('VehicleTypes.edit');
+    Route::put('updateVehicleTypes','VehicleTypeController@update')->name('VehicleTypes.update');
     Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
     //</editor-fold>
 
