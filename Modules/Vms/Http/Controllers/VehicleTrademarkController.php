@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Modules\Vms\Entities\VehicleTrademark;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleTrademarkController extends Controller
 {
@@ -20,8 +21,29 @@ class VehicleTrademarkController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Trademarks','Read') && !Auth::user()->hasPermission('Vehicles Trademarks','Create')){
             abort(403);
         }
-        $vTrademarks     = VehicleTrademark::all();
+        $vTrademarks     = VehicleTrademark::with('user');
         $pageTitle  = 'طراز المركبات';
+        if(request()->ajax()){
+            return DataTables::of($vTrademarks)
+                ->addColumn('tbl_options' , function ($vTrademark){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('VehicleClassifications.delete',['id' =>  $vTrademark->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::vTradeMarks.index',compact(['pageTitle','vTrademarks']));
     }
 
@@ -47,9 +69,21 @@ class VehicleTrademarkController extends Controller
         ]);
 
         if($vTrademark->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => 'تمت عملية الإضافة بنجاح',
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => "فشلت عملية الإضافة"
+            ],500);
         }
     }
 
