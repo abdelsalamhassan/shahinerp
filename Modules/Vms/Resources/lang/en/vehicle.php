@@ -273,4 +273,14 @@ return [
     'bar_printer'       => 'Barcode Printer',
     'norm_printer'      => 'Normal Printer',
 
+
+///////////////Vehicle Classifications//////////////////////// 
+'Add Vehicle Classification'         => 'Add Vehicle Classification',
+'Vehicles Classifications'           => 'Vehicles Classifications',
+'Vehicle Classification - Arabic'    => 'Vehicle Classification - Arabic',
+'Vehicle Classification - English'   => 'Vehicle Classification - English',
+
+
+
+
 ];

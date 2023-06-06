@@ -24,6 +24,8 @@ class VehicleClassificationController extends Controller
         }
         $vClassifications        = VehicleClassification::with('user');
         $pageTitle               = 'تصنيف المركبات';
+        $lang      = app()->getLocale();
+
         if(request()->ajax()){
             return DataTables::of($vClassifications)
                 ->addColumn('tbl_options' , function ($vClassification){
@@ -45,7 +47,7 @@ class VehicleClassificationController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('vms::vClassifications.index',compact(['pageTitle','vClassifications']));
+        return view('vms::vClassifications.index',compact(['pageTitle','vClassifications' , 'lang']));
     }
 
     /**

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Vms\Entities\VehicleType;
 use Modules\Vms\Entities\VehicleClassification;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Http\Requests\VehicleTypesRequest;
 use Yajra\DataTables\Facades\DataTables;
 
 class VehicleTypeController extends Controller
@@ -35,10 +36,10 @@ class VehicleTypeController extends Controller
                               <i class="fa fa-pencil"></i> </button>
                               '.'
                             <form class="inline-block frm_del_vClassification"   method="post"
-                                  action="'.route('VehicleModels.delete',['id' =>  $vType->id]).'" >'
+                                  action="'.route('VehicleTypes.delete',['id' =>  $vType->id]).'" >'
                         .csrf_field()
                         .method_field('delete').'
-                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleTradeMarks">
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleTypes">
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>'
@@ -62,7 +63,7 @@ class VehicleTypeController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleTypesRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Types','Create')){
             abort(403);
@@ -123,6 +124,7 @@ class VehicleTypeController extends Controller
             'message'   => "This Record Not Found",
         ],404);
        }
+       $vehicleType->vehicle_profile_pic = $vehicleType->vehicle_profile_pic?url(Storage::url($vehicleType->vehicle_profile_pic)):null;
        //$vClasses   = VehicleClassification::all();
         //return view('vms::vTypes.edit',compact(['pageTitle','vehicleType','vClasses']));
         return response()->json($vehicleType);
@@ -133,29 +135,38 @@ class VehicleTypeController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleType $vehicleType)
+    public function update(VehicleTypesRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Types','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
-            'vehicle_type_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_types')->ignore($vehicleType->id),
-            ],
-            'vehicle_type_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_types')->ignore($vehicleType->id),
-            ],
-           ' vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
-        ]);
+        // $request->validate([
+        //     'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+        //     'vehicle_type_ar' => [
+        //         'required',
+        //         'max:190',
+        //         Rule::unique('vehicle_types')->ignore($vehicleType->id),
+        //     ],
+        //     'vehicle_type_en' => [
+        //         'required',
+        //         'max:190',
+        //         Rule::unique('vehicle_types')->ignore($vehicleType->id),
+        //     ],
+        //    ' vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
+        //]);
+        $vehicleType = VehicleType::find($request->vehicleTypesId);
+        if(!$vehicleType){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => "This Record Not Found",
+            ],404);
+        }
         $vehicleType->vehicle_classification_id = $request->vehicle_classification_id;
         $vehicleType->vehicle_type_ar           = $request->vehicle_type_ar;
         $vehicleType->vehicle_type_en           = $request->vehicle_type_en;
-
+        $vehicleType->updated_by                = Auth::id();
+ 
         if($request->hasFile('vehicle_profile_pic')){
             $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
             if($filePath){
@@ -164,9 +175,21 @@ class VehicleTypeController extends Controller
         }
 
         if($vehicleType->save()){
-            return redirect('/vms/VehicleTypes')->with('success_msg','تمت عملية التعديل بنجاح');
+            //return redirect('/vms/VehicleTypes')->with('success_msg','تمت عملية التعديل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => "تمت عملية التعديل بنجاح",
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+            //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+             return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => "فشلت عملية التعديل"
+                ],500); 
         }
     }
 
@@ -174,15 +197,33 @@ class VehicleTypeController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleType $vehicleType)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Types','Delete')){
             abort(403);
         }
+        $vehicleType = VehicleType::find($request->id);
+        if(!$vehicleType){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => "This Record Not Found",
+            ],404);
+        }
         if($vehicleType->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'تمت عملية الحذف بنجاح',
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => 'فشلت عملية حذف العنصر',
+            ],500);
         }
     }
 }

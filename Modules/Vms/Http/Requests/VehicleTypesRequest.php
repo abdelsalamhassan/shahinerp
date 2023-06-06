@@ -24,17 +24,18 @@ class VehicleTypesRequest extends FormRequest
             'vehicle_type_ar'  =>[
                 'required',
                 'max:190',
-                Rule::unique('vehicle_types')->ignore($this->id),
+                Rule::unique('vehicle_types')->ignore($this->vehicleTypesId),
             ],
 
             'vehicle_type_en' => [
                 'required',
                 'max:190',
-                Rule::unique('vehicle_types')->ignore($this->id),
+                Rule::unique('vehicle_types')->ignore($this->vehicleTypesId),
             ],
 
             'vehicle_profile_pic' => [
                 'sometimes',
+                'nullable',
                 'file',
                 'image',
                 'mimes:jpeg,jpg,png,bmp,tiff,gif,svg',

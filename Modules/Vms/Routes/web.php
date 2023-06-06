@@ -20,7 +20,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 	Route::post('VehicleTypes','VehicleTypeController@store')->name('VehicleTypes.store');
     Route::get('editVehicleTypes','VehicleTypeController@edit')->name('VehicleTypes.edit');
     Route::put('updateVehicleTypes','VehicleTypeController@update')->name('VehicleTypes.update');
-    Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
+    Route::delete('deleteVehicleTypes','VehicleTypeController@destroy')->name('VehicleTypes.delete');
     //</editor-fold>
 
     /*Vehicles Trademarks*/

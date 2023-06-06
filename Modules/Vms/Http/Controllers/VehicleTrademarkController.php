@@ -24,6 +24,7 @@ class VehicleTrademarkController extends Controller
         }
         $vTrademarks     = VehicleTrademark::with('user');
         $pageTitle  = 'طراز المركبات';
+        $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($vTrademarks)
                 ->addColumn('tbl_options' , function ($vTrademark){
@@ -45,7 +46,7 @@ class VehicleTrademarkController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('vms::vTradeMarks.index',compact(['pageTitle','vTrademarks']));
+        return view('vms::vTradeMarks.index',compact(['pageTitle','vTrademarks' , 'lang']));
     }
 
     /**

@@ -53,7 +53,7 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">تصنيفات المركبات</h6>
                     </div>
-                    <div style="text-align:left;">
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleClassificationsModal" >
                        <span>إضافة تصنيف مركبة</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>

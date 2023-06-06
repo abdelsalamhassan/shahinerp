@@ -76,7 +76,7 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">أنواع المركبات</h6>
                     </div>
-                    <div style="text-align:left;">
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleTypesModal" >
                        <span>إضافة نوع المركبة</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
@@ -218,6 +218,8 @@
         function resetForm(){
             $('input[type=hidden]').val('');
             $("#vehicleTypesForm")[0].reset();
+            
+            $('img#img_vehicle_profile_preview').attr('src','http://shahinerp.test/img/user.png');
             $('#vehicle_classification_id').trigger('change');
         }
                
@@ -314,8 +316,10 @@
                         $('select#vehicle_classification_id').val(data.vehicle_classification_id).trigger('change',{vehicle_classification_id:data.vehicle_classification_id});
                         $('input#vehicle_type_ar').val(data.vehicle_type_ar);
                         $('input#vehicle_type_en').val(data.vehicle_type_en);
-                        $('input#vehicle_profile_pic').val(data.vehicle_profile_pic);
-                        $('img#img_vehicle_profile_preview').val(data.img_vehicle_profile_preview);
+                        if(data.vehicle_profile_pic){ 
+                            $('img#img_vehicle_profile_preview').attr('src',data.vehicle_profile_pic);
+                        }
+                        //var formData = new FormData($('#vehicleTypesForm')[0]);
                         $('div#vehicleTypesModal').modal();
                     },
                     error: function () {
@@ -333,9 +337,13 @@
         // Save Vehicle types
         $('#vehicleTypesForm').submit(function(e){
             e.preventDefault();
-            //let vehicleTypesId = parseInt($('input#vehicleTypesId').val());
             var formData = new FormData($('#vehicleTypesForm')[0]);
-            console.log( $("input[name = 'name']").val());
+            let vehicleTypesId = parseInt($('input#vehicleTypesId').val());
+            
+            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+            if(!isNaN(vehicleTypesId) && vehicleTypesId > 0){
+                formData.append('_method','PUT');
+            }
             $.ajax({
             type: 'post',
             enctype: 'multipart/form-data',
@@ -375,7 +383,7 @@
 
 
          //Delete Record
-         $('body').on('click', '.deleteVehicleTradeMarks', function (e) {
+         $('body').on('click', '.deleteVehicleTypes', function (e) {
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
@@ -399,7 +407,7 @@
                             type: 'delete',
                             success: function (data) {
                                 showSuccess('Success', data.message);
-                                vehicleModelsTbl.draw();
+                                vehicleTypesTbl.draw();
                             },
                             error: function (data) {
                                 showError('error', data.responseJSON.message);
@@ -413,7 +421,12 @@
                     }
                 });
         });
-
+        $('input#vehicle_profile_pic').change(function(e){
+            previewImage(e.target,'img_vehicle_profile_preview');
+        });
+        $('a.fileinput-exists').on('click',function () {
+            $('img#img_vehicle_profile_preview').attr('src','{{asset('img/user.png')}}');
+        });
        
       })
     </script>

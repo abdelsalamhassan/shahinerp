@@ -279,9 +279,16 @@ return [
 
 /////////////////////////////////////////////////////////////////////////////////
 
-    'bar_printer_type'  => 'طباعة على ',
-    'bar_printer'       => 'طابعة باركود',
-    'norm_printer'      => 'طابعة عادية',
+'bar_printer_type'  => 'طباعة على ',
+'bar_printer'       => 'طابعة باركود',
+'norm_printer'      => 'طابعة عادية',
+
+///////////////Vehicle Classifications//////////////////////// 
+
+'Add Vehicle Classification'         => 'إضافة تصنيف مركبه',
+'Vehicles Classifications'           => 'تصنيفات المركبات',
+'Vehicle Classification - Arabic'    => 'تصنيف المركبة - عربي',
+'Vehicle Classification - English'   => 'تصنيف المركبة - انجليزى',
 
 
 ];

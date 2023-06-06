@@ -51,7 +51,7 @@ class VehicleModelController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('vms::vModels.index',compact(['pageTitle','vModels','vTrademarks']));
+        return view('vms::vModels.index',compact(['pageTitle','vModels','vTrademarks' , 'lang']));
    }
 
     /**
