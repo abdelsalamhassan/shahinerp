@@ -2,67 +2,59 @@
 
 @section('pageContent')
     @if(!$delivery->saved_at)
-        <div id="collapse_1" class="panel-wrapper collapse in">
-            <div class="panel-body">
-                <div class="pills-struct " id="Tab">
-                    <div class="form-wrap">
-                        <!-- Form Row -->
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="panel panel-default card-view border-panel">
-                                    <div class="refresh-container">
-                                        <div class="la-anim-1"></div>
-                                    </div>
-                                    <div class="panel-heading">
-                                        <div class="pull-left">
-                                            <h6 class="panel-title txt-dark">Packing Deliveried</h6>
+        <!-- /Form Row -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-default card-view border-panel">
+                    <div class="refresh-container">
+                        <div class="la-anim-1"></div>
+                    </div>
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Packing Deliveried</h6>
+                        </div>
+                        <div class="pull-right">
+                            <a class="pull-left inline-block mr-15" data-toggle="collapse"
+                               href="#collapse_1" aria-expanded="true">
+                                <i class="zmdi zmdi-chevron-down"></i>
+                                <i class="zmdi zmdi-chevron-up"></i>
+                            </a>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div id="collapse_1" class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="form-wrap">
+                                <form action="{{route('deliveries.addPackingDelivery',$delivery->id)}}"
+                                      method="post" id="frmGetDvPieces">
+                                    @csrf
+                                    <div class="row">
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">Choose
+                                                Packing</label>
+                                            <select class="optional" required name="packing_id"
+                                                    id="packing_id">
+                                                <option value=""></option>
+                                                @foreach ($packing as $pack)
+                                                    <option
+                                                        value="{{$pack->id}}">{{$pack->packing_barcode}}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
-                                        <div class="pull-right">
-                                            <a class="pull-left inline-block mr-15" data-toggle="collapse"
-                                               href="#collapse_1" aria-expanded="true">
-                                                <i class="zmdi zmdi-chevron-down"></i>
-                                                <i class="zmdi zmdi-chevron-up"></i>
-                                            </a>
-                                        </div>
-                                        <div class="clearfix"></div>
-                                    </div>
-                                    <div id="collapse_1" class="panel-wrapper collapse in">
-                                        <div class="panel-body">
-                                            <div class="form-wrap">
-                                                <form action="{{route('deliveries.addPackingDelivery',$delivery->id)}}"
-                                                      method="post" id="frmGetDvPieces">
-                                                    @csrf
-                                                    <div class="row">
-                                                        <div class="form-group col-md-4">
-                                                            <label class="control-label mb-10 text-left">Choose
-                                                                Packing</label>
-                                                            <select class="optional" required name="packing_id"
-                                                                    id="packing_id">
-                                                                <option value=""></option>
-                                                                @foreach ($packing as $pack)
-                                                                    <option
-                                                                        value="{{$pack->id}}">{{$pack->packing_barcode}}</option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
-                                                        <div class="form-group col-md-2">
-                                                            <button type="submit"
-                                                                    class="btn btn-primary btn-icon-anim mt-30"> Add
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </form>
-                                            </div>
+                                        <div class="form-group col-md-2">
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-icon-anim mt-30"> Add
+                                            </button>
                                         </div>
                                     </div>
-                                </div>
+                                </form>
                             </div>
                         </div>
-                        <!-- /Form Row -->
                     </div>
                 </div>
             </div>
         </div>
+        <!-- /Form Row -->
     @endif
         <!-- //DataTable Row-->
         <div class="row">
@@ -173,9 +165,6 @@
             </div>
         </div>
         <!-- /DataTable Row -->
-
-
-
 @endsection
 
 

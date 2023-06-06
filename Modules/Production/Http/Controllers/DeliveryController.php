@@ -113,9 +113,8 @@ class DeliveryController extends Controller
     public function show(Delivery $delivery)
     {
         $pageTitle = 'Delivery Items';
-        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems')->get();
-//        dd($packing);
-        $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems');
+        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems','sandwichPanels')->get();
+        $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems','packing.nonMetalItems');
         return view('production::deliveries.show',compact('pageTitle','delivery','packing'));
     }
 
@@ -124,7 +123,10 @@ class DeliveryController extends Controller
         $request->validate([
             'packing_id'           => 'required|integer|exists:packings,id',
         ]);
-
+        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->find($request->packing_id);
+        if(!$packing){
+            return back()->withErrors(['error'=>'Invalid packing']);
+        }
         // Check if same packing with same delivery exist
         $packing_exists = DB::table('delivery_packing')->where('packing_id' , $request->packing_id)->where('delivery_id' , $delivery->id)->whereNull('deleted_at')->count();
         if($delivery->saved_at){
@@ -219,10 +221,6 @@ class DeliveryController extends Controller
         $qc_statuses = QcStatus::all();
         return view('production::deliveries.packingItems',compact('pageTitle' ,'packing','delivery','accesories','qc_statuses'));
     }
-
-
-
-
 
     public function editArrival($id)
     {
@@ -336,14 +334,7 @@ class DeliveryController extends Controller
         }
         return Storage::download($fileName->delivery_note_file);
     }
-
     //////////////////////////////////////////////////////////////////////
-
-
-
-
-
-
     public function printDelivery(Delivery $delivery)
     {
        $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->get();
@@ -358,19 +349,7 @@ class DeliveryController extends Controller
         return view('production::deliveries.printDelivery' , compact('delivery' , 'pieces'));
 
     }
-
     //////////////////////////////////////////////////////////////////////
-
-
-
-
-
-
-
-
-
-
-
     public function saveDelivery(Request $request ,  Delivery $delivery)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Create')) {

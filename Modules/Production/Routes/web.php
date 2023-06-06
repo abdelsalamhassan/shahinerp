@@ -173,8 +173,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 
     Route::post('/addPackingSandwichPanel/{packing}', 'PackingController@saveSandwichPanel')->name('packingSandwichPanel.saveSandwichPanel');
-    Route::delete('/packingSandwichPanel/{packing}/destroy/{id}/{type}', 'PackingController@deleteSandwichPanel')->name('packingSandwichPanel.deleteSandwichPanel');
-//    Route::post('/accessories/completeSandwichPanelQCAction','PiecesController@completeSandwichPanelQCAction')->name('accessories.completeSandwichPanelQCAction');
+    Route::delete('/packingSandwichPanel/{packing}/destroy/{id}', 'PackingController@deleteSandwichPanel')->name('packingSandwichPanel.deleteSandwichPanel');
+    Route::post('/sandwichPanel/completeSandwichPanelQCAction','PiecesController@completeSandwichPanelQCAction')->name('sandwichPanel.completeSandwichPanelQCAction');
 
     // Storing Route
     Route::post('/insertPacking/{packing}','PackingController@insertPacking')->name('storing.insertPacking'); // Insert packing to store
@@ -182,10 +182,10 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/storingOutQcCheck/{packing}','PackingController@storingOutQcCheck')->name('storing.storingOutQcCheck');  // Issue packing from store
 
     /*   Storing Items  */
-    Route::get('storing','StoringController@index')->name('storing.index');
+/*    Route::get('storing','StoringController@index')->name('storing.index');
     Route::post('storing','StoringController@store')->name('storing.store');
     Route::get('storing/{store}','StoringController@show')->name('storing.show');
-    Route::delete('storing/{store}','StoringController@destroy')->name('storing.destroy');
+    Route::delete('storing/{store}','StoringController@destroy')->name('storing.destroy');*/
 
 
     //</editor-fold>
