@@ -109,7 +109,14 @@ class GradeController extends Controller
      */
     public function edit(Request $request)
     {
-        $grade = Grade::findorFail($request->id);
+        $grade = Grade::find($request->id);
+        if(!$grade){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => __('production::production.This Record Not Found'),
+            ],404);
+        }
         return response()->json($grade);
     }
 
