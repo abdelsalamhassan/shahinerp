@@ -32,6 +32,47 @@ return [
     'vehicle_current_price'                 => 'Current Value',
     'vehicle_serial_number'                 => 'Serial number',
     'vehicle_notes'                         => 'Vehicle notes',
+    'add_data'                              => 'Add Data',
+    'added_successfully'                    => 'Added Successfully',
+    'add_failed'                            => 'Add Failed',
+    'updated_successfully'                  => 'Update Successfully',
+    'update_failed'                         => 'Update Failed',
+    'deleted_successfully'                  => 'Deleted Successfully',
+    'delete_failed'                         => 'Deleted Failed',
+
+
+
+    //Vehicles Colors
+    'vehicle_color_ar' => 'Vehicle Color AR',
+    'vehicle_color_en' => 'Vehicle Color EN',
+    'vehicle_color_hex' => 'Vehicle Color HEX',
+    'created_by' => 'Created BY',
+    'created_at' => 'Created AT',
+
+
+    //Vehicles Services Locations
+    'vehicles_services_locations' => 'Vehicles Services Locations',
+    'adding_vehicleServiceLocation' => 'AddVehicleServiceLocation',
+    'edit_vehicleServiceLocation' => 'Edit VehicleServiceLocation',
+    'vehicle_service_location_ar' => 'Vehicle Service Location AR',
+    'vehicle_service_location_en' => 'Vehicle Service Location EN',
+
+
+    //Vehicles Statuses
+    'vehicles_statuses' => 'Vehicles Statuses',
+    'adding_vehicleStatus' => 'Add VehicleStatus',
+    'edit_vehicleStatus' => 'Edit VehicleStatus',
+    'vehicle_status_ar' => 'Vehicle Status AR',
+    'vehicle_status_en' => 'Vehicle Status EN',
+
+
+    //Vehicles Insurance Types
+    'vehicles_insurance_types' => 'Vehicles Insurance Types',
+    'adding_vehicleInsuranceType' => 'Add VehicleInsuranceType',
+    'edit_vehicleInsuranceType' => 'Edit VehicleInsuranceType',
+    'insurance_type_ar' => 'Insurance Type AR',
+    'insurance_type_en' => 'Insurance Type EN',
+
     /////////////////////////////////////////////////////////////////
     ////////////////////////INVENTORY//////////////////////////////////
     'enter_material_quantity_for_inventory' => 'Enter Material Quantity For Inventory',
