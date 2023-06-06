@@ -137,11 +137,11 @@
               <input type="hidden" name="vehicleTradeMarksId" id="vehicleTradeMarksId" class="form-control" value="0">
             <div class="form-group">
               <label for="recipient-name" class="col-form-label">العلامة التجارية - عربى</label>
-              <input type="text"  name="vehicle_trademark_ar" id="vehicle_trademark_ar" class="form-control" id="vehicle_classification_ar" value=""/>
+              <input type="text"  name="vehicle_trademark_ar" id="vehicle_trademark_ar" class="form-control"  value=""/>
             </div>
             <div class="form-group">
                 <label for="recipient-name" class="col-form-label">العلامة التجارية - انجليزى</label>
-                <input type="text"  name="vehicle_trademark_en " id="vehicle_trademark_en" class="form-control" id="vehicle_classification_en" value=""/>
+                <input type="text"  name="vehicle_trademark_en" id="vehicle_trademark_en" class="form-control"  value=""/>
               </div>
           </form>
         </div>
@@ -231,32 +231,32 @@
        }); 
 
         // Get Data For One Record To Update It
-        $('table#vehicleClassificationsTable').on('click', ".edit_vehicleClassifications_btn", function () {
-                var currentID = vehicleClassificationsTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+        $('table#vehicleTradeMarksTable').on('click', ".edit_vehicleTradeMarks_btn", function () {
+                var currentID = vehicleTradeMarksTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: "{{route('VehicleClassifications.edit')}}",
+                    url: "{{route('VehicleTrademarks.edit')}}",
                     dataType: 'json',
                     type: 'GET',
                     data: {
                         id: currentID,
                     },
                     beforeSend: function () {
-                        blockElement($('body'));
+                        blockElement($('vehicleTradeMarksForm'));
                     },
                     success: function (data) {
-                        $('input#vehicleClassificationsId').val(data.id);
-                        $('input#vehicle_classification_ar').val(data.vehicle_classification_ar);
-                        $('input#vehicle_classification_en').val(data.vehicle_classification_en);
-                        $('div#vehicleClassificationsModal').modal();
+                        $('input#vehicleTradeMarksId').val(data.id);
+                        $('input#vehicle_trademark_ar').val(data.vehicle_trademark_ar);
+                        $('input#vehicle_trademark_en').val(data.vehicle_trademark_en);
+                        $('div#vehicleTradeMarksModal').modal();
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
                     },
                     complete: function () {
-                        $('body').unblock();
+                        $('vehicleTradeMarksForm').unblock();
                     }
                 });
 
@@ -264,20 +264,20 @@
 
 
 
-        // Save Insurance Grade
-        $('#vehicleClassificationsForm').submit(function(e){
+        // Save Trade Mark
+        $('#vehicleTradeMarksForm').submit(function(e){
             e.preventDefault();
             let vehicleTradeMarksId = parseInt($('input#vehicleTradeMarksId').val());
             console.log( $("input[name = 'name']").val());
             $.ajax({
             type: 'post',
-            url : (!isNaN(vehicleTradeMarksId)) && vehicleTradeMarksId > 0 ? '{{ route('VehicleClassifications.update')}}' : "{{ route('VehicleTrademarks.store') }}" ,
+            url : (!isNaN(vehicleTradeMarksId)) && vehicleTradeMarksId > 0 ? '{{ route('VehicleTrademarks.update')}}' : "{{ route('VehicleTrademarks.store') }}" ,
             data: {
                 '_token'                : "{{csrf_token()}}" ,
                 'id'                    : $("input[name = 'vehicleTradeMarksId']").val(),
                 'vehicle_trademark_ar'  : $("input[name = 'vehicle_trademark_ar']").val(),
                 'vehicle_trademark_en'  : $("input[name = 'vehicle_trademark_en']").val(),
-                '_method'                    : (!isNaN(vehicleClassificationsId) && vehicleClassificationsId > 0)?"PUT":"POST"
+                '_method'               : (!isNaN(vehicleTradeMarksId) && vehicleTradeMarksId > 0)?"PUT":"POST"
             },
             success: function(data){
                   if (data.success) {
@@ -297,14 +297,14 @@
 
         /////////Clear Form///////////////
 
-        $("#vehicleClassificationsModal").on("hidden.bs.modal", function(){
+        $("#vehicleTradeMarksModal").on("hidden.bs.modal", function(){
             resetForm();
         });
 
 
 
          //Delete Record
-         $('body').on('click', '.deleteVehicleClassifications', function (e) {
+         $('body').on('click', '.deleteVehicleTradeMarks', function (e) {
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
@@ -328,7 +328,7 @@
                             type: 'delete',
                             success: function (data) {
                                 showSuccess('Success', data.message);
-                                vehicleClassificationsTbl.draw();
+                                vehicleTradeMarksTbl.draw();
                             },
                             error: function (data) {
                                 showError('error', data.responseJSON.message);

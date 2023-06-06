@@ -128,6 +128,7 @@ class VehicleClassificationController extends Controller
        }
         $vehicleClassification->vehicle_classification_ar = $request->vehicle_classification_ar;
         $vehicleClassification->vehicle_classification_en = $request->vehicle_classification_en;
+        $vehicleClassification->updated_by                 = Auth::id();
         if($vehicleClassification->save()){
             //return redirect(url('/vms/VehicleClassifications'))->with('success_msg','تمت عملية التعديل بنجاح');
             return response()->json([
