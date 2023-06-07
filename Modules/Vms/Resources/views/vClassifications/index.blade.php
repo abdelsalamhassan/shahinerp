@@ -51,11 +51,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">تصنيفات المركبات</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicles Classifications')}} </h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleClassificationsModal" >
-                       <span>إضافة تصنيف مركبة</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                       <span>{{__('vms::vehicle.Add Vehicle Classification')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -69,11 +69,11 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>تصنيف المركبة - عربي</th>
-                                            <th>تصنيف المركبة - إنجليزي</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.Vehicle Classification - Arabic')}}</th>
+                                            <th>{{__('vms::vehicle.Vehicle Classification - English')}}</th>
+                                            <th>{{__('vms::vehicle.Created By')}}</th>
+                                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                                            <th>{{__('vms::vehicle.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -122,7 +122,7 @@
           <table style="width:100%">
               <tr>
                   <td>
-                      <h5 class="modal-title" id="exampleModalLabel"> إضافة تصنيف مركبه</h5>
+                      <h5 class="modal-title" id="exampleModalLabel"> {{__('vms::vehicle.Add Vehicle Classification')}} </h5>
                   </td>
                   <td>
                       <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -137,18 +137,18 @@
               @csrf
               <input type="hidden" name="vehicleClassificationsId" id="vehicleClassificationsId" class="form-control" value="0">
             <div class="form-group">
-              <label for="recipient-name" class="col-form-label">تصنيف المركبة - عربي</label>
+              <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Classification - Arabic')}}</label>
               <input type="text"  name="vehicle_classification_ar" class="form-control" id="vehicle_classification_ar" value=""/>
             </div>
             <div class="form-group">
-                <label for="recipient-name" class="col-form-label">تصنيف المركبة - انجليزى</label>
+                <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Classification - English')}}</label>
                 <input type="text"  name="vehicle_classification_en" class="form-control" id="vehicle_classification_en" value=""/>
               </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-          <button id="savevehicleClassifications" type="submit" form="vehicleClassificationsForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+          <button id="savevehicleClassifications" type="submit" form="vehicleClassificationsForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
         </div>
       </div>
     </div>

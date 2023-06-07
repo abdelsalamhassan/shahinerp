@@ -60,11 +60,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">طرازات المركبات</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicles Models')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleModelsModal" >
-                       <span>إضافة طراز المركبة</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                       <span>{{__('vms::vehicle.Add Vehicle Model')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -78,12 +78,12 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>العلامة التجارية</th>
-                                            <th>طراز المركبة - عربى</th>
-                                            <th>طراز المركبة - إنجليزى</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.Tread Mark')}}</th>
+                                            <th>{{__('vms::vehicle.Vehicle Model - Arabic')}}</th>
+                                            <th>{{__('vms::vehicle.Vehicle Model - English')}}</th>
+                                            <th>{{__('vms::vehicle.Created By')}}</th>
+                                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                                            <th>{{__('vms::vehicle.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -132,7 +132,7 @@
           <table style="width:100%">
               <tr>
                   <td>
-                      <h5 class="modal-title" id="exampleModalLabel"> إضافة علامة تجارية</h5>
+                      <h5 class="modal-title" id="exampleModalLabel"> {{__('vms::vehicle.Add Vehicle Model')}}</h5>
                   </td>
                   <td>
                       <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -147,7 +147,7 @@
               @csrf
               <input type="hidden" name="vehicleModelsId" id="vehicleModelsId" class="form-control" value="0">
               <div class="form-group">
-                <label class="control-label mb-10 text-left">العلامة التجارية</label>
+                <label class="control-label mb-10 text-left">{{__('vms::vehicle.Tread Mark')}}</label>
                 <select name="vehicle_trademark_id" id="vehicle_trademark_id" class="optional">
                     <option value=""></option>
                     @forelse($vTrademarks as $vTrademark)
@@ -157,18 +157,18 @@
                 </select>
              </div>
             <div class="form-group">
-            <label for="recipient-name" class="col-form-label">طراز المركبة - عربى</label>
+            <label for="recipient-name" class="col-form-label"> {{__('vms::vehicle.Vehicle Model - Arabic')}}</label>
             <input type="text"  name="vehicle_model_ar" id="vehicle_model_ar" class="form-control"  value=""/>
             </div>
             <div class="form-group">
-                <label for="recipient-name" class="col-form-label">طراز المركبة - انجليزى</label>
+                <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Model - English')}}</label>
                 <input type="text"  name="vehicle_model_en" id="vehicle_model_en" class="form-control"  value=""/>
               </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-          <button id="vehicleModelsSave" type="submit" form="vehicleModelsForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+          <button id="vehicleModelsSave" type="submit" form="vehicleModelsForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
         </div>
       </div>
     </div>

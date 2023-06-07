@@ -23,7 +23,7 @@ class VehicleClassificationController extends Controller
             abort(403);
         }
         $vClassifications        = VehicleClassification::with('user');
-        $pageTitle               = 'تصنيف المركبات';
+        $pageTitle               = __('vms::vehicle.Vehicles Classification');
         $lang      = app()->getLocale();
 
         if(request()->ajax()){

@@ -24,7 +24,7 @@ class VehicleModelController extends Controller
             abort(403);
         }
         $vModels        = VehicleModel::with('user' ,'tradeMark');
-        $pageTitle      = 'طراز المركبات';
+        $pageTitle      = __('vms::vehicle.Vehicles Model') ;
         $vTrademarks    = VehicleTrademark::all();
         $lang      = app()->getLocale();
         if(request()->ajax()){

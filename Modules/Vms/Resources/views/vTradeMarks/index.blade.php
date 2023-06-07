@@ -51,11 +51,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">أنواع المركبات</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicle Types')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleTradeMarksModal" >
-                       <span>إضافة علامه تجاريه</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                       <span>{{__('vms::vehicle.Add Tread Mark')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -69,11 +69,11 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>العلامة التجارية - عربى</th>
-                                            <th>العلامة التجارية - إنجليزى</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.Tread Mark - Arabic')}}</th>
+                                            <th>{{__('vms::vehicle.Tread Mark - English')}}</th>
+                                            <th>{{__('vms::vehicle.Created By')}}</th>
+                                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                                            <th>{{__('vms::vehicle.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -121,7 +121,7 @@
           <table style="width:100%">
               <tr>
                   <td>
-                      <h5 class="modal-title" id="exampleModalLabel"> إضافة علامة تجارية</h5>
+                      <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Tread Mark')}}</h5>
                   </td>
                   <td>
                       <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -136,18 +136,18 @@
               @csrf
               <input type="hidden" name="vehicleTradeMarksId" id="vehicleTradeMarksId" class="form-control" value="0">
             <div class="form-group">
-              <label for="recipient-name" class="col-form-label">العلامة التجارية - عربى</label>
+              <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Tread Mark - Arabic')}}</label>
               <input type="text"  name="vehicle_trademark_ar" id="vehicle_trademark_ar" class="form-control"  value=""/>
             </div>
             <div class="form-group">
-                <label for="recipient-name" class="col-form-label">العلامة التجارية - انجليزى</label>
+                <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Tread Mark - English')}}</label>
                 <input type="text"  name="vehicle_trademark_en" id="vehicle_trademark_en" class="form-control"  value=""/>
               </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-          <button id="vehicleTradeMarksSave" type="submit" form="vehicleTradeMarksForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+          <button id="vehicleTradeMarksSave" type="submit" form="vehicleTradeMarksForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
         </div>
       </div>
     </div>

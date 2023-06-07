@@ -274,11 +274,54 @@ return [
     'norm_printer'      => 'Normal Printer',
 
 
+////////////General/////////////////////
+'Created Time' => 'Created Time',
+'Created By'   => 'Created By',
+'Options'      => 'Options' ,
+'Close'        => 'Close',
+'Save'         => 'Save',
+
+
 ///////////////Vehicle Classifications//////////////////////// 
 'Add Vehicle Classification'         => 'Add Vehicle Classification',
 'Vehicles Classifications'           => 'Vehicles Classifications',
+'Vehicles Classification'            => 'Vehicles Classification',
 'Vehicle Classification - Arabic'    => 'Vehicle Classification - Arabic',
 'Vehicle Classification - English'   => 'Vehicle Classification - English',
+
+
+////////////////////Vehicle Types///////////////////////
+
+'Vehicle Types'           => 'Vehicle Types',
+'Add Vehicle Type'        => 'Add Vehicle Type',
+'Vehicle Classification'  => 'Vehicle Classification',
+'Vehicle Type - Arabic'   => 'Vehicle Type - Arabic',
+'Vehicle Type - English'  => 'Vehicle Type - English',
+'Profile'                 => 'Profile',
+'Profile Picture'         => 'Profile Picture',
+'Select File'             => 'Select File',
+'Change'                  => 'Change',
+'Remove'                  => 'Remove',
+
+
+///////////////// Vehicle Trademarks ////////////////////
+'Vehicles Model'          => 'Vehicle Model',
+'Add Tread Mark'          => 'Add Tread Mark',
+'Tread Mark - Arabic'     => 'Tread Mark - Arabic',
+'Tread Mark - English'    => 'Tread Mark - English',
+
+
+//////////////// Vehicle Models  ////////////////////////
+'Add Vehicle Model'        => 'Add Vehicle Model' ,
+'Vehicles Models'          => 'Vehicle Models',
+'Vehicle Model - Arabic'   => 'Vehicle Model - Arabic',
+'Vehicle Model - English'  => 'Vehicle Model - English',
+'Vehicles Models'          => 'Vehicle Models',
+'Tread Mark'               => 'Tread Mark'
+
+
+
+
 
 
 

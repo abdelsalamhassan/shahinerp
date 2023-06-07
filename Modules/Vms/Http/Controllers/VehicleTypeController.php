@@ -26,7 +26,7 @@ class VehicleTypeController extends Controller
         }
         $vTypes     = VehicleType::with('vehicleClassification' , 'user')->get();
         $vClasses   = VehicleClassification::all();
-        $pageTitle  = 'أنواع المركبات';
+        $pageTitle  =__('vms::vehicle.Vehicle Types');
         $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($vTypes)
