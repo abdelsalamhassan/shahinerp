@@ -8,6 +8,8 @@ use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\VehicleClassification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Http\Requests\VehicleClassificationRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleClassificationController extends Controller
 {
@@ -20,9 +22,32 @@ class VehicleClassificationController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Classifications','Read') && !Auth::user()->hasPermission('Vehicles Classifications','Create')){
             abort(403);
         }
-        $vClassifications        = VehicleClassification::all();
-        $pageTitle               = 'تصنيف المركبات';
-        return view('vms::vClassifications.index',compact(['pageTitle','vClassifications']));
+        $vClassifications        = VehicleClassification::with('user');
+        $pageTitle               = __('vms::vehicle.Vehicles Classification');
+        $lang      = app()->getLocale();
+
+        if(request()->ajax()){
+            return DataTables::of($vClassifications)
+                ->addColumn('tbl_options' , function ($vClassification){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('VehicleClassifications.delete',['id' =>  $vClassification->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('vms::vClassifications.index',compact(['pageTitle','vClassifications' , 'lang']));
     }
 
     /**
@@ -30,15 +55,15 @@ class VehicleClassificationController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleClassificationRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Classifications','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_classification_ar'      =>'required|unique:vehicle_classifications|max:190',
-            'vehicle_classification_en'      =>'required|unique:vehicle_classifications|max:190'
-        ]);
+        // $request->validate([
+        //     'vehicle_classification_ar'      =>'required|unique:vehicle_classifications|max:190',
+        //     'vehicle_classification_en'      =>'required|unique:vehicle_classifications|max:190'
+        // ]);
 
         $vClassification = new VehicleClassification([
             'vehicle_classification_ar'      =>$request->vehicle_classification_ar,
@@ -47,9 +72,21 @@ class VehicleClassificationController extends Controller
         ]);
 
         if($vClassification->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => 'تمت عملية الإضافة بنجاح',
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+           return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['فشلت عملية الاضافه'],
+            'message'   => "فشلت عملية الإضافة"
+        ],500);
         }
     }
 
@@ -57,13 +94,20 @@ class VehicleClassificationController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleClassification $vehicleClassification)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Classifications','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل تصنيف المركبة';
-        return view('vms::vClassifications.edit',compact(['pageTitle','vehicleClassification']));
+       $vClassification = VehicleClassification::find($request->id);
+       if(!$vClassification){
+        return response()->json([
+            'success'   => false,
+            'status'    => 404,
+            'message'   => "This Record Not Found",
+        ],404);
+    }
+       return response()->json($vClassification);
     }
 
     /**
@@ -71,31 +115,38 @@ class VehicleClassificationController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleClassification $vehicleClassification)
+    public function update( VehicleClassificationRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Classifications','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_classification_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_classifications')->ignore($vehicleClassification->id),
-            ],
-            'vehicle_classification_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_classifications')->ignore($vehicleClassification->id),
-            ]
-        ]);
+        $vehicleClassification = VehicleClassification::find($request->id);
+        if(!$vehicleClassification){
+        return response()->json([
+            'success'   => false,
+            'status'    => 404,
+            'message'   => "This Record Not Found",
+        ],404);
+       }
         $vehicleClassification->vehicle_classification_ar = $request->vehicle_classification_ar;
         $vehicleClassification->vehicle_classification_en = $request->vehicle_classification_en;
-
-
+        $vehicleClassification->updated_by                 = Auth::id();
         if($vehicleClassification->save()){
-            return redirect(url('/vms/VehicleClassifications'))->with('success_msg','تمت عملية التعديل بنجاح');
+            //return redirect(url('/vms/VehicleClassifications'))->with('success_msg','تمت عملية التعديل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => "تمت عملية التعديل بنجاح",
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+           return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['فشلت عملية التعديل'],
+            'message'   => "فشلت عملية التعديل"
+        ],500);
         }
     }
 
@@ -103,15 +154,33 @@ class VehicleClassificationController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleClassification $vehicleClassification)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Classifications','Delete')){
             abort(403);
         }
+        $vehicleClassification = VehicleClassification::find($request->id);
+        if(!$vehicleClassification){
+        return response()->json([
+            'success'   => false,
+            'status'    => 404,
+            'message'   => "This Record Not Found",
+        ],404);
+       }
         if($vehicleClassification->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'تمت عملية الحذف بنجاح',
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+           // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => 'فشلت عملية حذف العنصر',
+            ],500);
         }
     }
 }

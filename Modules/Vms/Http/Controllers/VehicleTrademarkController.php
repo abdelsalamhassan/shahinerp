@@ -8,6 +8,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Modules\Vms\Entities\VehicleTrademark;
+use Modules\Vms\Http\Requests\VehicleTreadmarkRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleTrademarkController extends Controller
 {
@@ -20,9 +22,31 @@ class VehicleTrademarkController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Trademarks','Read') && !Auth::user()->hasPermission('Vehicles Trademarks','Create')){
             abort(403);
         }
-        $vTrademarks     = VehicleTrademark::all();
-        $pageTitle  = 'طراز المركبات';
-        return view('vms::vTradeMarks.index',compact(['pageTitle','vTrademarks']));
+        $vTrademarks     = VehicleTrademark::with('user');
+        $pageTitle  = __('vms::vehicle.Vehicles Model');
+        $lang      = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($vTrademarks)
+                ->addColumn('tbl_options' , function ($vTrademark){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleTradeMarks_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('VehicleTrademarks.delete',['id' =>  $vTrademark->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleTradeMarks">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('vms::vTradeMarks.index',compact(['pageTitle','vTrademarks' , 'lang']));
     }
 
     /**
@@ -30,26 +54,38 @@ class VehicleTrademarkController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleTreadmarkRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Trademarks','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_trademark_ar'=>'required|unique:vehicle_trademarks|max:190',
-            'vehicle_trademark_en'=>'required|unique:vehicle_trademarks|max:190'
-        ]);
+        // $request->validate([
+        //     'vehicle_trademark_ar'=>'required|unique:vehicle_trademarks|max:190',
+        //     'vehicle_trademark_en'=>'required|unique:vehicle_trademarks|max:190'
+        // ]);
 
         $vTrademark = new VehicleTrademark([
             'vehicle_trademark_ar'  =>$request->vehicle_trademark_ar,
             'vehicle_trademark_en'  =>$request->vehicle_trademark_en,
-            'added_by'          =>Auth::user()->id
+            'added_by'              =>Auth::user()->id
         ]);
 
         if($vTrademark->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => 'تمت عملية الإضافة بنجاح',
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => "فشلت عملية الإضافة"
+            ],500);
         }
     }
 
@@ -57,13 +93,22 @@ class VehicleTrademarkController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleTrademark $vehicleTrademark)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Trademarks','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل نوع مركبة';
-        return view('vms::vTradeMarks.edit',compact(['pageTitle','vehicleTrademark']));
+        //$pageTitle = 'تعديل نوع مركبة';
+        $vehicleTrademark = VehicleTrademark::find($request->id);
+        if(!$vehicleTrademark){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => "This Record Not Found",
+            ],404);
+        }
+        return response()->json($vehicleTrademark);
+        //return view('vms::vTradeMarks.edit',compact(['pageTitle','vehicleTrademark']));
     }
 
     /**
@@ -71,31 +116,51 @@ class VehicleTrademarkController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleTrademark $vehicleTrademark)
+    public function update(VehicleTreadmarkRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Trademarks','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_trademark_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_trademarks')->ignore($vehicleTrademark->id),
-            ],
-            'vehicle_trademark_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_trademarks')->ignore($vehicleTrademark->id),
-            ]
-        ]);
+        // $request->validate([
+        //     'vehicle_trademark_ar' => [
+        //         'required',
+        //         'max:190',
+        //         Rule::unique('vehicle_trademarks')->ignore($vehicleTrademark->id),
+        //     ],
+        //     'vehicle_trademark_en' => [
+        //         'required',
+        //         'max:190',
+        //         Rule::unique('vehicle_trademarks')->ignore($vehicleTrademark->id),
+        //     ]
+        // ]);
+        $vehicleTrademark = VehicleTrademark::find($request->id);
+        if(!$vehicleTrademark){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => "This Record Not Found",
+            ],404);
+        }
         $vehicleTrademark->vehicle_trademark_ar = $request->vehicle_trademark_ar;
         $vehicleTrademark->vehicle_trademark_en = $request->vehicle_trademark_en;
-
+        $vehicleTrademark->updated_by           = Auth::id();
 
         if($vehicleTrademark->save()){
-            return redirect('/vms/VehicleTrademarks')->with('success_msg','تمت عملية التعديل بنجاح');
+            //return redirect('/vms/VehicleTrademarks')->with('success_msg','تمت عملية التعديل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => "تمت عملية التعديل بنجاح",
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+           return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['فشلت عملية التعديل'],
+            'message'   => "فشلت عملية التعديل"
+           ],500);
         }
     }
 
@@ -103,15 +168,33 @@ class VehicleTrademarkController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleTrademark $vehicleTrademark)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Trademarks','Delete')){
             abort(403);
         }
+         $vehicleTrademark = VehicleTrademark::find($request->id);
+        if(!$vehicleTrademark){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => "This Record Not Found",
+            ],404);
+        }
         if($vehicleTrademark->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'تمت عملية الحذف بنجاح',
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => 'فشلت عملية حذف العنصر',
+            ],500);
         }
     }
 }

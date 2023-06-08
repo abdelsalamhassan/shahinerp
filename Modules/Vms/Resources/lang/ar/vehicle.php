@@ -322,9 +322,60 @@ return [
 
 /////////////////////////////////////////////////////////////////////////////////
 
-    'bar_printer_type'  => 'طباعة على ',
-    'bar_printer'       => 'طابعة باركود',
-    'norm_printer'      => 'طابعة عادية',
+'bar_printer_type'  => 'طباعة على ',
+'bar_printer'       => 'طابعة باركود',
+'norm_printer'      => 'طابعة عادية',
+
+
+////////////General/////////////////////
+'Created Time' => 'اضيف بتاريخ',
+'Created By'   => 'اضيف بواسطه',
+'Options'      => 'الخيارات' ,
+'Close'        => 'اغلاق',
+'Save'         => 'حفظ',
+
+
+
+///////////////Vehicle Classifications//////////////////////// 
+
+'Add Vehicle Classification'         => 'إضافة تصنيف مركبه',
+'Vehicles Classifications'           => 'تصنيفات المركبات',
+'Vehicles Classification'           => 'تصنيف المركبات',
+'Vehicle Classification - Arabic'    => 'تصنيف المركبة - عربي',
+'Vehicle Classification - English'   => 'تصنيف المركبة - انجليزى',
+
+////////////////////Vehicle Types///////////////////////
+
+'Vehicle Types'           => 'انواع المركبات',
+'Add Vehicle Type'        => 'اضافه نوع المركبه',
+'Vehicle Classification'  => 'تصنيف المركبه',
+'Vehicle Type - Arabic'   => 'نوع المركبه - عربى',
+'Vehicle Type - English'  => 'نوع المركبه - انجليزى',
+'Profile'                 => 'التعريف',
+'Profile Picture'         => 'صورة التعريف',
+'Show Profile Picture'    => 'عرض صورة التعريف',
+'Select File'             => 'اختر الصوره',
+'Change'                  => 'تغيير',
+'Remove'                  => 'حذف',
+
+
+///////////////// Vehicle Trademarks ////////////////////
+'Vehicles Model'         => 'طراز المركبات',
+'Add Tread Mark'         => 'إضافة علامه تجاريه',
+'Tread Mark - Arabic'    => 'العلامة التجارية - عربى',
+'Tread Mark - English'   => 'العلامة التجارية - انجليزى',
+
+
+//////////////// Vehicle Models  ////////////////////////
+'Add Vehicle Model'        => 'اضافه طراز المركبه' ,
+'Vehicles Models'          => 'طراز المركبه',
+'Vehicle Model - Arabic'   => 'طراز المركبه - عربى',
+'Vehicle Model - English'  => 'طراز المركبه - انجليزى',
+'Vehicles Models'          => 'طرازات المركبات',
+'Tread Mark'               => 'العلامه التجاريه'
+
+
+
 
 
 ];

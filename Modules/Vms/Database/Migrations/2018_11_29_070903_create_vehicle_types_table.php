@@ -20,8 +20,10 @@ class CreateVehicleTypesTable extends Migration
             $table->string('vehicle_type_en')->unique();
             $table->string('vehicle_profile_pic')->nullable()->default(null);
             $table->integer('added_by')->unsigned();
+            
             $table->foreign('added_by')->references('id')->on('users');
             $table->foreign('vehicle_classification_id')->references('id')->on('vehicle_classifications');
+            
             $table->timestamps();
             $table->softDeletes();
         });
