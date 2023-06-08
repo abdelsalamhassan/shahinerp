@@ -2,7 +2,7 @@
 
 @section('pageContent')
     <!-- Form Row -->
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -54,7 +54,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- /Form Row -->
 
     <!-- DataTable Row -->
@@ -65,16 +65,22 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">تصنيفات المركبات</h6>
                     </div>
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleDriversModal" >
+                       <span>{{__('vms::vehicle.Add Vehicle Driver')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        </button>
+                    </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="vehicleDriversTable" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>Id</th>
                                             <th>الرقم الوظيفى</th>
                                             <th>إسم السائق - عربى</th>
                                             <th>إسم السائق - إنجليزي</th>
@@ -86,7 +92,7 @@
                                         </tr>
                                     </thead>
 
-                                    <tbody>
+                                    {{-- <tbody>
                                     @forelse($vDrivers as $vDriver)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
@@ -114,7 +120,7 @@
                                         </tr>
                                         @empty
                                     @endforelse
-                                    </tbody>
+                                    </tbody> --}}
                                 </table>
                             </div>
                         </div>
@@ -126,10 +132,220 @@
     <!-- /DataTable Row -->
 @endsection
 
-@section('addScripts')
+<div class="modal fade" id="vehicleDriversModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <table style="width:100%">
+              <tr>
+                  <td>
+                      <h5 class="modal-title" id="exampleModalLabel"> {{__('vms::vehicle.Add Vehicle Driver')}}</h5>
+                  </td>
+                  <td>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                  </td>
+              </tr>
+          </table>
+        </div>
+        <div class="modal-body">
+          <form id="vehicleDriversForm" method="POST" role="form">
+              @csrf
+              <input type="hidden" name="vehicleDriversId" id="vehicleDriversId" class="form-control" value="0">
+            <div class="form-group">
+                <label for="recipient-name" class="col-form-label"> الرقم الوظيفى</label>
+                <input type="text"  name="employee_id" id="employee_id" class="form-control"  value=""/>
+            </div>
+            <div class="form-group">
+                <label for="recipient-name" class="col-form-label">اسم السائق -عربى</label>
+                <input type="text"  name="employee_name_ar" id="employee_name_ar" class="form-control"  value=""/>
+            </div>
+            <div class="form-group">
+                <label for="recipient-name" class="col-form-label">اسم السائق -انجليزى</label>
+                <input type="text"  name="employee_name_en" id="employee_name_en" class="form-control"  value=""/>
+            </div>
+            <div class="form-group">
+                <label for="recipient-name" class="col-form-label">رقم الهوية -الاقامه</label>
+                <input type="text"  name="employee_identity" id="employee_identity" class="form-control"  value=""/>
+            </div>
+            <div class="form-group">
+                <label for="recipient-name" class="col-form-label">رقم الجوال</label>
+                <input type="text"  name="employee_mobile_number" id="employee_mobile_number" class="form-control"  value=""/>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+          <button id="vehicleModelsSave" type="submit" form="vehicleDriversForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+@section('addCustomScripts')
     <script>
-        $(document).ready(function(){
-            $('button.frm_del_vClassification_submit').click(function(){
+        function resetForm(){
+            $('input[type=hidden]').val('');
+            $("#vehicleDriversForm")[0].reset();
+        }
+               
+      $(document).ready(function(){
+       //Yajra Table
+       let vehicleDriversTbl = $('table#vehicleDriversTable').DataTable({
+           dom: 'Blfrtip',
+           buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+           stateSave: true,
+           lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+           processing: true,
+           serverSide: true,
+           ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+               {data: 'employee_id', name: 'employee_id'},
+               {data: 'employee_name_ar', name: 'employee_name_ar'},
+               {data: 'employee_name_en', name: 'employee_name_en'},
+               {data: 'employee_identity', name: 'employee_identity'},
+               {data: 'employee_mobile_number', name: 'employee_mobile_number'},
+               {data: 'user.name', name: 'user.name'},
+               {data: 'created_at', name: 'created_at'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "asc"]]
+       }); 
+
+        // Get Data For One Record To Update It
+        $('table#vehicleDriversTable').on('click', ".edit_vehicleDrivers_btn", function () {
+                var currentID = vehicleDriversTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('VehicleDrivers.edit')}}",
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        id: currentID,
+                    },
+                    beforeSend: function () {
+                        blockElement($('vehicleDriversForm'));
+                    },
+                    success: function (data) {
+                        $('input#vehicleTradeMarksId').val(data.id);
+                        $('input#employee_id').val(data.employee_id);
+                        $('input#employee_name_ar').val(data.employee_name_ar);
+                        $('input#employee_name_en').val(data.employee_name_en);
+                        $('input#employee_identity').val(data.employee_identity);
+                        $('input#employee_mobile_number').val(data.employee_mobile_number);
+                        $('div#vehicleDriversModal').modal();
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('vehicleDriversForm').unblock();
+                    }
+                });
+
+        });
+
+
+
+        // Save Trade Mark
+        $('#vehicleDriversForm').submit(function(e){
+            e.preventDefault();
+            let vehicleDriversId = parseInt($('input#vehicleDriversId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : (!isNaN(vehicleDriversId)) && vehicleDriversId > 0 ? '{{ route('VehicleDrivers.update')}}' : "{{ route('VehicleDrivers.store') }}" ,
+            data: {
+                '_token'                : "{{csrf_token()}}" ,
+                'id'                    : $("input[name = 'vehicleDriversId']").val(),
+                'employee_id'           : $("input[name = 'employee_id']").val(),
+                'employee_name_ar'      : $("input[name = 'employee_name_ar']").val(),
+                'employee_name_en'      : $("input[name = 'employee_name_en']").val(),
+                'employee_identity'     : $("input[name = 'employee_identity']").val(),
+                'employee_mobile_number': $("input[name = 'employee_mobile_number']").val(),
+                '_method'               : (!isNaN(vehicleDriversId) && vehicleDriversId > 0)?"PUT":"POST"
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    if ((!isNaN(vehicleDriversId)) && vehicleDriversId > 0) {
+                        $('div#vehicleDriversModal').modal('hide');
+                    }
+                    resetForm();
+                    vehicleDriversTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+
+        /////////Clear Form///////////////
+
+        $("#vehicleDriversModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
+
+
+         //Delete Record
+         $('body').on('click', '.deleteVehicleDrivers', function (e) {
+                e.preventDefault();
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -140,14 +356,34 @@
                     confirmButtonText: "حذف العنصر",
                     cancelButtonText: "إلغاء",
                     closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                          headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success', data.message);
+                                vehicleDriversTbl.draw();
+                            },
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    } else {
                         return false;
                     }
                 });
-            });
         });
+
+       
+      })
     </script>
 @endsection

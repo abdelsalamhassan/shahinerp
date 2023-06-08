@@ -302,6 +302,7 @@ return [
 'Select File'             => 'Select File',
 'Change'                  => 'Change',
 'Remove'                  => 'Remove',
+'Add'                     => 'Add',
 
 
 ///////////////// Vehicle Trademarks ////////////////////
@@ -317,9 +318,10 @@ return [
 'Vehicle Model - Arabic'   => 'Vehicle Model - Arabic',
 'Vehicle Model - English'  => 'Vehicle Model - English',
 'Vehicles Models'          => 'Vehicle Models',
-'Tread Mark'               => 'Tread Mark'
+'Tread Mark'               => 'Tread Mark',
 
-
+/////////////////Vehicle Driver/////////////////////////
+'Add Vehicle Driver'          => 'Add Vehicle Driver' ,
 
 
 

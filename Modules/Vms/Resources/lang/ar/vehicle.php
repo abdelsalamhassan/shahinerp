@@ -314,6 +314,8 @@ return [
 'Select File'             => 'اختر الصوره',
 'Change'                  => 'تغيير',
 'Remove'                  => 'حذف',
+'Add'                     => 'اضافه',
+
 
 
 ///////////////// Vehicle Trademarks ////////////////////
@@ -329,7 +331,11 @@ return [
 'Vehicle Model - Arabic'   => 'طراز المركبه - عربى',
 'Vehicle Model - English'  => 'طراز المركبه - انجليزى',
 'Vehicles Models'          => 'طرازات المركبات',
-'Tread Mark'               => 'العلامه التجاريه'
+'Tread Mark'               => 'العلامه التجاريه',
+
+
+/////////////////Vehicle Driver/////////////////////////
+'Add Vehicle Driver'          => 'إضافة سائق مركبه' ,
 
 
 

@@ -116,10 +116,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Vehicles Insurance Policies*/
     //<editor-fold>
     Route::get('VehicleDrivers','VehicleDriverController@index');
-    Route::post('VehicleDrivers','VehicleDriverController@store');
-    Route::get('VehicleDrivers/{vehicleDriver}/edit','VehicleDriverController@edit');
-    Route::put('VehicleDrivers/{vehicleDriver}','VehicleDriverController@update');
-    Route::delete('VehicleDrivers/{vehicleDriver}','VehicleDriverController@destroy');
+    Route::post('VehicleDrivers','VehicleDriverController@store')->name('VehicleDrivers.store');
+    Route::get('editVehicleDrivers','VehicleDriverController@edit')->name('VehicleDrivers.edit');
+    Route::put('updateVehicleDrivers','VehicleDriverController@update')->name('VehicleDrivers.update');
+    Route::delete('deleteVehicleDrivers','VehicleDriverController@destroy')->name('VehicleDrivers.delete');
     //</editor-fold>
 
     /*Vehicles Kye Types*/

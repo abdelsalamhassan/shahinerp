@@ -11,11 +11,18 @@ use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Production\Entities\Delivery;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use DateTimeInterface;
+
 
 class VehicleDriver extends Model
 {
     use SoftDeletes;
     protected $fillable = ['employee_id','employee_name_ar','employee_name_en','employee_mobile_number','employee_identity','added_by'];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function trips(){
         return $this->hasMany(Trip::class ,'vehicle_driver_id');
