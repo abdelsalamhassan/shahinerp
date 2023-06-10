@@ -61,14 +61,14 @@ class VehicleInsuranceTypeController extends Controller
             abort(403);
         }
 
-        $vInsuranceCompany = new VehicleInsuranceType([
+        $vInsuranceType = new VehicleInsuranceType([
             'vehicle_insurance_type_ar'      =>$request->vehicle_insurance_type_ar,
             'vehicle_insurance_type_en'      =>$request->vehicle_insurance_type_en,
             'added_by'                          =>Auth::user()->id
         ]);
 
         try {
-            if($vInsuranceCompany->save()){
+            if($vInsuranceType->save()){
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
