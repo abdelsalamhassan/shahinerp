@@ -140,8 +140,7 @@ class DeliveryController extends Controller
 
         if($packing_exists) {
             return back()->withErrors(['error'=>'Packing Already Exist']);
-        }else
-        {
+        }else{
             DB::beginTransaction();
             try {
                 foreach ($packingPieces as $piece)
@@ -157,9 +156,7 @@ class DeliveryController extends Controller
                 DB::rollBack();
                 return back()->withErrors(['error'=>'Failed To Add Packing For This Delivery'])->withInput();
             }
-
         }
-
     }
 
     // delete packing from delivery
@@ -216,7 +213,7 @@ class DeliveryController extends Controller
     public function packingItems(Delivery $delivery ,Packing $packing)
     {
         $pageTitle = 'Packing Items';
-        $packing->load('pieces','metalItems','nonMetalItems');
+        $packing->load('pieces','metalItems.product','nonMetalItems.product','sandwichPanels.product');
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
         $qc_statuses = QcStatus::all();
         return view('production::deliveries.packingItems',compact('pageTitle' ,'packing','delivery','accesories','qc_statuses'));
