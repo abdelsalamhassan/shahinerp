@@ -17,28 +17,28 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 	/*Vehicles Types*/
 	//<editor-fold>
 	Route::get('VehicleTypes','VehicleTypeController@index');
-	Route::post('VehicleTypes','VehicleTypeController@store');
-    Route::get('VehicleTypes/{vehicleType}/edit','VehicleTypeController@edit');
-    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
-    Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
+	Route::post('VehicleTypes','VehicleTypeController@store')->name('VehicleTypes.store');
+    Route::get('editVehicleTypes','VehicleTypeController@edit')->name('VehicleTypes.edit');
+    Route::put('updateVehicleTypes','VehicleTypeController@update')->name('VehicleTypes.update');
+    Route::delete('deleteVehicleTypes','VehicleTypeController@destroy')->name('VehicleTypes.delete');
     //</editor-fold>
 
     /*Vehicles Trademarks*/
     //<editor-fold>
     Route::get('VehicleTrademarks','VehicleTrademarkController@index');
-    Route::post('VehicleTrademarks','VehicleTrademarkController@store');
-    Route::get('VehicleTrademarks/{vehicleTrademark}/edit','VehicleTrademarkController@edit');
-    Route::put('VehicleTrademarks/{vehicleTrademark}','VehicleTrademarkController@update');
-    Route::delete('VehicleTrademarks/{vehicleTrademark}','VehicleTrademarkController@destroy');
+    Route::post('VehicleTrademarks','VehicleTrademarkController@store')->name('VehicleTrademarks.store');
+    Route::get('editVehicleTrademarks','VehicleTrademarkController@edit')->name('VehicleTrademarks.edit');
+    Route::put('VehicleTrademarks','VehicleTrademarkController@update')->name('VehicleTrademarks.update');
+    Route::delete('deleteVehicleTrademarks','VehicleTrademarkController@destroy')->name('VehicleTrademarks.delete');
     //</editor-fold>
 
 	/*Vehicles Models*/
     //<editor-fold>
 	Route::get('VehicleModels','VehicleModelController@index');
-	Route::post('VehicleModels','VehicleModelController@store');
-    Route::get('VehicleModels/{vehicleModel}/edit','VehicleModelController@edit');
-    Route::put('VehicleModels/{vehicleModel}','VehicleModelController@update');
-    Route::delete('VehicleModels/{vehicleModel}','VehicleModelController@destroy');
+	Route::post('VehicleModels','VehicleModelController@store')->name('VehicleModels.store');
+    Route::get('editVehicleModels','VehicleModelController@edit')->name('VehicleModels.edit');
+    Route::put('updateVehicleModels','VehicleModelController@update')->name('VehicleModels.update');
+    Route::delete('deleteVehicleModels','VehicleModelController@destroy')->name('VehicleModels.delete');
     //</editor-fold>
 
 	/*Vehicles Colors*/
@@ -98,10 +98,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Vehicles Classifications*/
     //<editor-fold>
     Route::get('VehicleClassifications','VehicleClassificationController@index');
-    Route::post('VehicleClassifications','VehicleClassificationController@store');
-    Route::get('VehicleClassifications/{vehicleClassification}/edit','VehicleClassificationController@edit');
-    Route::put('VehicleClassifications/{vehicleClassification}','VehicleClassificationController@update');
-    Route::delete('VehicleClassifications/{vehicleClassification}','VehicleClassificationController@destroy');
+    Route::post('VehicleClassifications','VehicleClassificationController@store')->name('VehicleClassifications.store');
+    Route::get('editVehicleClassifications','VehicleClassificationController@edit')->name('VehicleClassifications.edit');
+    Route::put('VehicleClassifications','VehicleClassificationController@update')->name('VehicleClassifications.update');
+    Route::delete('deleteVehicleClassifications','VehicleClassificationController@destroy')->name('VehicleClassifications.delete');
     //</editor-fold>
 
     /*Vehicles Insurance Policies*/
