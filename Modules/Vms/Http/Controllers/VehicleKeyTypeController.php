@@ -21,8 +21,10 @@ class VehicleKeyTypeController extends Controller
             abort(403);
         }
         $vehicleKeyTypes  = VehicleKeyType::all();
+        $lang      = app()->getLocale();
+
         $pageTitle  = 'أنواع مفاتيح المركبات';
-        return view('vms::vKeyTypes.index',compact(['pageTitle','vehicleKeyTypes']));
+        return view('vms::vKeyTypes.index',compact(['pageTitle','vehicleKeyTypes' , 'lang']));
     }
 
     /**

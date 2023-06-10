@@ -139,79 +139,81 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-@endsection
 
-<div class="modal fade" id="vehicleTypesModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <table style="width:100%">
-              <tr>
-                  <td>
-                      <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Vehicle Type')}}</h5>
-                  </td>
-                  <td>
-                      <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                  </td>
-              </tr>
-          </table>
-        </div>
-        <div class="modal-body">
-          <form id="vehicleTypesForm" method="POST" role="form">
-              @csrf
-              <input type="hidden" name="vehicleTypesId" id="vehicleTypesId" class="form-control" value="0">
-              {{-- <div class="form-group">
-                <label class="control-label mb-10 text-left">العلامة التجارية</label>
-                <select name="vehicle_trademark_id" id="vehicle_trademark_id" class="optional">
-                    <option value=""></option>
-                    @forelse($vTrademarks as $vTrademark)
-                        <option value="{{$vTrademark->id}}">{{$vTrademark->vehicle_trademark_ar.' - '.$vTrademark->vehicle_trademark_en}}</option>
+    <div class="modal fade" id="vehicleTypesModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Vehicle Type')}}</h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
+            </div>
+            <div class="modal-body">
+              <form id="vehicleTypesForm" method="POST" role="form">
+                  @csrf
+                  <input type="hidden" name="vehicleTypesId" id="vehicleTypesId" class="form-control" value="0">
+                  {{-- <div class="form-group">
+                    <label class="control-label mb-10 text-left">العلامة التجارية</label>
+                    <select name="vehicle_trademark_id" id="vehicle_trademark_id" class="optional">
+                        <option value=""></option>
+                        @forelse($vTrademarks as $vTrademark)
+                            <option value="{{$vTrademark->id}}">{{$vTrademark->vehicle_trademark_ar.' - '.$vTrademark->vehicle_trademark_en}}</option>
+                            @empty
+                        @endforelse
+                    </select>
+                 </div> --}}
+                 <div class="form-group">
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Vehicle Classification')}}</label>
+                    <select name="vehicle_classification_id" id="vehicle_classification_id" class="optional" required>
+                        <option value=""></option>
+                        @forelse($vClasses as $vClass)
+                            <option value="{{$vClass->id}}" @if($vClass->id == old('vehicle_classification_id')) selected @endif>{{$vClass->vehicle_classification_ar.' - '.$vClass->vehicle_classification_en }}</option>
                         @empty
-                    @endforelse
-                </select>
-             </div> --}}
-             <div class="form-group">
-                <label class="control-label mb-10 text-left">{{__('vms::vehicle.Vehicle Classification')}}</label>
-                <select name="vehicle_classification_id" id="vehicle_classification_id" class="optional" required>
-                    <option value=""></option>
-                    @forelse($vClasses as $vClass)
-                        <option value="{{$vClass->id}}" @if($vClass->id == old('vehicle_classification_id')) selected @endif>{{$vClass->vehicle_classification_ar.' - '.$vClass->vehicle_classification_en }}</option>
-                    @empty
-                    @endforelse
-                </select>
-            </div>
-            <div class="form-group">
-            <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Type - Arabic')}}</label>
-            <input type="text"  name="vehicle_type_ar" id="vehicle_type_ar" class="form-control"  value=""/>
-            </div>
-            <div class="form-group">
-                <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Type - English')}}</label>
-                <input type="text"  name="vehicle_type_en" id="vehicle_type_en" class="form-control"  value=""/>
-            </div>
-            <div class="form-group">
-                <label class="control-label mb-10 text-left">{{__('vms::vehicle.Profile Picture')}}</label>
-                <div class="fileinput fileinput-new input-group " data-provides="fileinput" style="display: inline-block;">
-                    <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                    <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.Select File')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.Change')}}</span>
-                        <input type="file" name="vehicle_profile_pic" id="vehicle_profile_pic" class="upload">
-                    </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.Remove')}}</span></a>
+                        @endforelse
+                    </select>
                 </div>
+                <div class="form-group">
+                <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Type - Arabic')}}</label>
+                <input type="text"  name="vehicle_type_ar" id="vehicle_type_ar" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Type - English')}}</label>
+                    <input type="text"  name="vehicle_type_en" id="vehicle_type_en" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Profile Picture')}}</label>
+                    <div class="fileinput fileinput-new input-group " data-provides="fileinput" style="display: inline-block;">
+                        <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                        <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.Select File')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.Change')}}</span>
+                            <input type="file" name="vehicle_profile_pic" id="vehicle_profile_pic" class="upload">
+                        </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.Remove')}}</span></a>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Show Profile Picture')}}</label>
+                    <img src="{{asset('img/user.png')}}" class="img-thumbnail preview-md block" id="img_vehicle_profile_preview" />
+                </div>
+              </form>
             </div>
-            <div class="form-group">
-                <label class="control-label mb-10 text-left">{{__('vms::vehicle.Show Profile Picture')}}</label>
-                <img src="{{asset('img/user.png')}}" class="img-thumbnail preview-md block" id="img_vehicle_profile_preview" />
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleTypesSave" type="submit" form="vehicleTypesForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-          <button id="vehicleTypesSave" type="submit" form="vehicleTypesForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+    
+@endsection
+
 
 @section('addCustomScripts')
     <script>

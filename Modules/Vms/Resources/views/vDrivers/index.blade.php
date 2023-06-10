@@ -130,58 +130,60 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-@endsection
 
-<div class="modal fade" id="vehicleDriversModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <table style="width:100%">
-              <tr>
-                  <td>
-                      <h5 class="modal-title" id="exampleModalLabel"> {{__('vms::vehicle.Add Vehicle Driver')}}</h5>
-                  </td>
-                  <td>
-                      <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                  </td>
-              </tr>
-          </table>
-        </div>
-        <div class="modal-body">
-          <form id="vehicleDriversForm" method="POST" role="form">
-              @csrf
-              <input type="hidden" name="vehicleDriversId" id="vehicleDriversId" class="form-control" value="0">
-            <div class="form-group">
-                <label for="recipient-name" class="col-form-label"> الرقم الوظيفى</label>
-                <input type="text"  name="employee_id" id="employee_id" class="form-control"  value=""/>
+    <div class="modal fade" id="vehicleDriversModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel"> {{__('vms::vehicle.Add Vehicle Driver')}}</h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
             </div>
-            <div class="form-group">
-                <label for="recipient-name" class="col-form-label">اسم السائق -عربى</label>
-                <input type="text"  name="employee_name_ar" id="employee_name_ar" class="form-control"  value=""/>
+            <div class="modal-body">
+              <form id="vehicleDriversForm" method="POST" role="form">
+                  @csrf
+                  <input type="hidden" name="vehicleDriversId" id="vehicleDriversId" class="form-control" value="0">
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label"> الرقم الوظيفى</label>
+                    <input type="text"  name="employee_id" id="employee_id" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">اسم السائق -عربى</label>
+                    <input type="text"  name="employee_name_ar" id="employee_name_ar" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">اسم السائق -انجليزى</label>
+                    <input type="text"  name="employee_name_en" id="employee_name_en" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">رقم الهوية -الاقامه</label>
+                    <input type="text"  name="employee_identity" id="employee_identity" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">رقم الجوال</label>
+                    <input type="text"  name="employee_mobile_number" id="employee_mobile_number" class="form-control"  value=""/>
+                </div>
+              </form>
             </div>
-            <div class="form-group">
-                <label for="recipient-name" class="col-form-label">اسم السائق -انجليزى</label>
-                <input type="text"  name="employee_name_en" id="employee_name_en" class="form-control"  value=""/>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleModelsSave" type="submit" form="vehicleDriversForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
-            <div class="form-group">
-                <label for="recipient-name" class="col-form-label">رقم الهوية -الاقامه</label>
-                <input type="text"  name="employee_identity" id="employee_identity" class="form-control"  value=""/>
-            </div>
-            <div class="form-group">
-                <label for="recipient-name" class="col-form-label">رقم الجوال</label>
-                <input type="text"  name="employee_mobile_number" id="employee_mobile_number" class="form-control"  value=""/>
-            </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-          <button id="vehicleModelsSave" type="submit" form="vehicleDriversForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+@endsection
+
+
 
 
 @section('addCustomScripts')
@@ -261,7 +263,7 @@
                {data: 'created_at', name: 'created_at'},
                {data: 'tbl_options', name: 'tbl_options'}
            ],
-           order: [[1, "asc"]]
+           order: [[1, "desc"]]
        }); 
 
         // Get Data For One Record To Update It
@@ -281,7 +283,7 @@
                         blockElement($('vehicleDriversForm'));
                     },
                     success: function (data) {
-                        $('input#vehicleTradeMarksId').val(data.id);
+                        $('input#vehicleDriversId').val(data.id);
                         $('input#employee_id').val(data.employee_id);
                         $('input#employee_name_ar').val(data.employee_name_ar);
                         $('input#employee_name_en').val(data.employee_name_en);

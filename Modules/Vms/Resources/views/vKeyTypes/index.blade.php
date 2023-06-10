@@ -2,7 +2,7 @@
 
 @section('pageContent')
     <!-- Form Row -->
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -42,7 +42,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- /Form Row -->
 
     <!-- DataTable Row -->
@@ -52,6 +52,11 @@
                 <div class="panel-heading">
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">تصنيفات المركبات</h6>
+                    </div>
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleKeysTypesModal" >
+                       <span>إضافة نوع مفتاح مركبة</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        </button>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -106,6 +111,46 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+    <div class="modal fade" id="vehicleKeysTypesModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel"> إضافة نوع مفتاح مركبة</h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
+            </div>
+            <div class="modal-body">
+              <form id="vehicleKeysTypesForm" method="POST" role="form">
+                  @csrf
+                  <input type="hidden" name="vehicleAccessoryTypesId" id="vehicleAccessoryTypesId" class="form-control" value="0">
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label"> نوع المفتاح - عربى</label>
+                    <input type="text"  name="key_type_ar" id="key_type_ar" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label"> نوع المفتاح - انجليزى</label>
+                    <input type="text"  name="key_type_en" id="key_type_en" class="form-control"  value=""/>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleAccessoryTypesSave" type="submit" form="vehicleAccessoryTypesForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
 @endsection
 
 @section('addScripts')
