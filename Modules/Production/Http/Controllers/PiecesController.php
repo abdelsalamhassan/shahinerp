@@ -248,55 +248,59 @@ class PiecesController extends Controller
                             abort(403);
                         }
                         if (empty($piece->preparation_date)) {
-                            foreach ($piece->mark->parts as $part) {
-                                $prepared = PreparedPart::where([
-                                    'job_id' => $piece->mark->building->zone->job->id,
-                                    'profile_size_id' => $part->buildingPart->profile_size_id,
-                                    'length_id' => $part->buildingPart->length_id,
-                                    'grade_id' => $part->buildingPart->grade_id,
-                                    ['remaining', '>', 0],
-                                ])->oldest()->get();
-                                $remain = $prepared->sum('remaining');
-                                if ($remain < $part->quantity) {
-                                    throw new \Exception("Available prepared quantity is not enough", 663);
-                                } else {
-                                    $qty = $part->quantity;
-                                    foreach ($prepared as $prepItem) {
-                                        if ($qty > 0) {
-                                            if ($prepItem->remaining >= $qty) {
-                                                $prepItem->remaining -= $qty;
-                                                for($i=1;$i<=$qty;$i++){
-                                                    PiecePart::create([
-                                                        'piece_id'          => $piece->id,
-                                                        'part_id'           => $part->part_id,
-                                                        'prepared_part_id'  => $prepItem->id,
-                                                        'created_by'        => Auth::id()
-                                                    ]);
+                            if (count($piece->mark->parts)) {
+                                foreach ($piece->mark->parts as $part) {
+                                    $prepared = PreparedPart::where([
+                                        'job_id' => $piece->mark->building->zone->job->id,
+                                        'profile_size_id' => $part->buildingPart->profile_size_id,
+                                        'length_id' => $part->buildingPart->length_id,
+                                        'grade_id' => $part->buildingPart->grade_id,
+                                        ['remaining', '>', 0],
+                                    ])->oldest()->get();
+                                    $remain = $prepared->sum('remaining');
+                                    if ($remain < $part->quantity) {
+                                        throw new \Exception("Available prepared quantity is not enough", 663);
+                                    } else {
+                                        $qty = $part->quantity;
+                                        foreach ($prepared as $prepItem) {
+                                            if ($qty > 0) {
+                                                if ($prepItem->remaining >= $qty) {
+                                                    $prepItem->remaining -= $qty;
+                                                    for ($i = 1; $i <= $qty; $i++) {
+                                                        PiecePart::create([
+                                                            'piece_id' => $piece->id,
+                                                            'part_id' => $part->part_id,
+                                                            'prepared_part_id' => $prepItem->id,
+                                                            'created_by' => Auth::id()
+                                                        ]);
+                                                    }
+                                                    $prepItem->save();
+                                                    break;
+                                                } else {
+                                                    for ($i = 1; $i <= $prepItem->remaining; $i++) {
+                                                        PiecePart::create([
+                                                            'piece_id' => $piece->id,
+                                                            'part_id' => $part->part_id,
+                                                            'prepared_part_id' => $prepItem->id,
+                                                            'created_by' => Auth::id()
+                                                        ]);
+                                                    }
+                                                    $qty -= $prepItem->remaining;
+                                                    $prepItem->remaining = 0;
+                                                    $prepItem->save();
                                                 }
-                                                $prepItem->save();
-                                                break;
                                             } else {
-                                                for($i=1;$i<=$prepItem->remaining;$i++){
-                                                    PiecePart::create([
-                                                        'piece_id'          => $piece->id,
-                                                        'part_id'           => $part->part_id,
-                                                        'prepared_part_id'  => $prepItem->id,
-                                                        'created_by'        => Auth::id()
-                                                    ]);
-                                                }
-                                                $qty -= $prepItem->remaining;
-                                                $prepItem->remaining = 0;
-                                                $prepItem->save();
+                                                break;
                                             }
-                                        } else {
-                                            break;
                                         }
                                     }
                                 }
+                                $piece->preparation_date = Carbon::now()->toDateTimeString();
+                                $piece->preparation_by = Auth::id();
+                                $piece->preparation_area_id = Auth::user()->foreman->area->id;
+                            } else {
+                                throw new \Exception('No parts assigned to selected piece mark',663);
                             }
-                            $piece->preparation_date = Carbon::now()->toDateTimeString();
-                            $piece->preparation_by = Auth::id();
-                            $piece->preparation_area_id = Auth::user()->foreman->area->id;
                         } else {
                             throw new \Exception('Preparation operation is already complete or incorrect action performed',663);
                         }
