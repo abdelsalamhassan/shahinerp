@@ -52,7 +52,7 @@
 
 
 
-<div class="modal fade" id="gradeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="gradeModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
@@ -97,6 +97,7 @@
 @section('addCustomScripts')
     <script>
     function resetForm(){
+            $('input[type=hidden]').val('');
             $("#policyForm")[0].reset();
         }
                
