@@ -63,7 +63,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">تصنيفات المركبات</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicles Classifications')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleDriversModal" >
@@ -81,14 +81,14 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>الرقم الوظيفى</th>
-                                            <th>إسم السائق - عربى</th>
-                                            <th>إسم السائق - إنجليزي</th>
-                                            <th>رقم الهوية - الإقامة</th>
-                                            <th>رقم الجوال</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.Job Number')}}</th>
+                                            <th>{{__('vms::vehicle.Driver Name - Arabic')}}</th>
+                                            <th>{{__('vms::vehicle.Driver Name - English')}}</th>
+                                            <th>{{__('vms::vehicle.Identity Number')}}</th>
+                                            <th>{{__('vms::vehicle.Phone Number')}}</th>
+                                            <th>{{__('vms::vehicle.Created By')}}</th>
+                                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                                            <th>{{__('vms::vehicle.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -138,7 +138,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exampleModalLabel"> {{__('vms::vehicle.Add Vehicle Driver')}}</h5>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Vehicle Driver')}}</h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -153,23 +153,23 @@
                   @csrf
                   <input type="hidden" name="vehicleDriversId" id="vehicleDriversId" class="form-control" value="0">
                 <div class="form-group">
-                    <label for="recipient-name" class="col-form-label"> الرقم الوظيفى</label>
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Job Number')}}</label>
                     <input type="text"  name="employee_id" id="employee_id" class="form-control"  value=""/>
                 </div>
                 <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">اسم السائق -عربى</label>
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Driver Name - Arabic')}}</label>
                     <input type="text"  name="employee_name_ar" id="employee_name_ar" class="form-control"  value=""/>
                 </div>
                 <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">اسم السائق -انجليزى</label>
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Driver Name - English')}}</label>
                     <input type="text"  name="employee_name_en" id="employee_name_en" class="form-control"  value=""/>
                 </div>
                 <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">رقم الهوية -الاقامه</label>
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Identity Number')}}</label>
                     <input type="text"  name="employee_identity" id="employee_identity" class="form-control"  value=""/>
                 </div>
                 <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">رقم الجوال</label>
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Phone Number')}}</label>
                     <input type="text"  name="employee_mobile_number" id="employee_mobile_number" class="form-control"  value=""/>
                 </div>
               </form>

@@ -321,7 +321,27 @@ return [
 'Tread Mark'               => 'Tread Mark',
 
 /////////////////Vehicle Driver/////////////////////////
-'Add Vehicle Driver'          => 'Add Vehicle Driver' ,
+'Add Vehicle Driver'       => 'Add Vehicle Driver',
+'Phone Number'             => 'Phone Number',
+'Identity Number'          => 'Identity Number', 
+'Driver Name - Arabic'     => 'Driver Name - Arabic', 
+'Driver Name - English'    => 'Driver Name - English', 
+'Job Number'               => 'Job Number',          
+'Vehicles Drivers'         => 'Vehicles Drivers',
+
+
+/////////////////Vehicle Attachment/////////////////////////
+'Attachment Type - Arabic'     => 'Attachment Type - Arabic',
+'Attachment Type - English'    => 'Attachment Type - English',
+'Vehicles Attachments'         => 'Vehicles Attachments',  
+'Add Vehicle Attachment Type'  => 'Add Vehicle Attachment Type',
+'Vehicles Attachments Types'   => 'Vehicles Attachments Types',
+
+
+
+
+
+
 
 
 

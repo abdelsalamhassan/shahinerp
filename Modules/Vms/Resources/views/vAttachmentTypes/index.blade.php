@@ -51,11 +51,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">مرفقات المركبات</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicles Attachments')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleAttachmentTypesModal" >
-                       <span>إضافة نوع مرفق مركبة</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                       <span>{{__('vms::vehicle.Add Vehicle Attachment Type')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -69,11 +69,11 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>نوع المرفق - عربي</th>
-                                            <th>نوع المرفق - إنجليزي</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.Attachment Type - Arabic')}}</th>
+                                            <th>{{__('vms::vehicle.Attachment Type - English')}}</th>
+                                            <th>{{__('vms::vehicle.Created By')}}</th>
+                                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                                            <th>{{__('vms::vehicle.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -120,7 +120,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exampleModalLabel"> إضافة نوع مرفق مركبة</h5>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Vehicle Attachment Type')}}</h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -135,11 +135,11 @@
                   @csrf
                   <input type="hidden" name="vehicleAttachmentTypesId" id="vehicleAttachmentTypesId" class="form-control" value="0">
                 <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">نوع المرفق - عربى</label>
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Attachment Type - Arabic')}}</label>
                     <input type="text"  name="attachment_type_ar" id="attachment_type_ar" class="form-control"  value=""/>
                 </div>
                 <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">نوع المرفق - انجليزى</label>
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Attachment Type - English')}}</label>
                     <input type="text"  name="attachment_type_en" id="attachment_type_en" class="form-control"  value=""/>
                 </div>
               </form>

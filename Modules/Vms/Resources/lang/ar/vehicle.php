@@ -335,7 +335,29 @@ return [
 
 
 /////////////////Vehicle Driver/////////////////////////
-'Add Vehicle Driver'          => 'إضافة سائق مركبه' ,
+'Add Vehicle Driver'       => 'إضافة سائق مركبه',
+'Phone Number'             => 'رقم الجوال',
+'Identity Number'          => 'رقم الهوية - الإقامة', 
+'Driver Name - Arabic'     => 'إسم السائق - عربى', 
+'Driver Name - English'    => 'إسم السائق - إنجليزي', 
+'Job Number'               => 'الرقم الوظيفى',      
+'Vehicles Drivers'         => 'سائقى المركبات',
+
+
+/////////////////Vehicle Attachment/////////////////////////
+'Attachment Type - Arabic'     => 'نوع المرفق - عربي',
+'Attachment Type - English'    => 'نوع المرفق - إنجليزي',
+'Vehicles Attachments'         => 'مرفقات المركبات',  
+'Add Vehicle Attachment Type'  => 'إضافة نوع مرفق مركبة',
+'Vehicles Attachments Types'   => 'أنواع ملحقات المركبات',
+
+
+
+
+
+
+
+
 
 
 

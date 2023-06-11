@@ -24,7 +24,7 @@ class VehicleAttachmentTypeController extends Controller
             abort(403);
         }
         $vehicleAttachmentTypes  = VehicleAttachmentType::with('user');
-        $pageTitle  = 'أنواع ملحقات المركبات';
+        $pageTitle  = __('vms::vehicle.Vehicles Attachments Types');
         $lang      = app()->getLocale();
 
         if(request()->ajax()){

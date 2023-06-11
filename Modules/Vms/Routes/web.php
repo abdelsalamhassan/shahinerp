@@ -125,10 +125,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Vehicles Kye Types*/
     //<editor-fold>
     Route::get('VehicleKeyTypes','VehicleKeyTypeController@index');
-    Route::post('VehicleKeyTypes','VehicleKeyTypeController@store');
-    Route::get('VehicleKeyTypes/{vehicleKeyType}/edit','VehicleKeyTypeController@edit');
-    Route::put('VehicleKeyTypes/{vehicleKeyType}','VehicleKeyTypeController@update');
-    Route::delete('VehicleKeyTypes/{vehicleKeyType}','VehicleKeyTypeController@destroy');
+    Route::post('VehicleKeyTypes','VehicleKeyTypeController@store')->name('VehicleKeyTypes.store');
+    Route::get('editVehicleKeyTypes','VehicleKeyTypeController@edit')->name('VehicleKeyTypes.edit');
+    Route::put('updateVehicleKeyTypes','VehicleKeyTypeController@update')->name('VehicleKeyTypes.update');
+    Route::delete('deleteVehicleKeyTypes','VehicleKeyTypeController@destroy')->name('VehicleKeyTypes.delete');
     //</editor-fold>
 
     /*Vehicles Accessory Types*/

@@ -24,7 +24,7 @@ class VehicleDriverController extends Controller
             abort(403);
         }
         $vDrivers   = VehicleDriver::with('user');
-        $pageTitle  = 'سائقي المركبات';
+        $pageTitle  = __('vms::vehicle.Vehicles Drivers');
         $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($vDrivers)
