@@ -2,6 +2,7 @@
 
 return [
     ////////////////////vehicle////////////////////////////
+    'vehicles_colors' => 'ألوان المركبات',
     'add_new_vehicle' => 'إضافة مركبة',
     'add_external_vehicle' => 'إضافة مركبة خارجية',
     'add_new_vehicle_details' => 'إضافة بيانات المركبة',
@@ -33,6 +34,56 @@ return [
     'vehicle_current_price' => 'القيمة الحالية للمركبة',
     'vehicle_serial_number' => 'الرقم التسلسلي',
     'vehicle_notes' => 'الملاحظات على المركبة',
+    'add_data' => 'اضف البيانات',
+    'added_successfully'                => 'تمت عملية الاضافه بنجاح',
+    'add_failed'                        => 'فشلت عملية الاضافه',
+    'updated_successfully'              => 'تمت عملية التعديل بنجاح',
+    'update_failed'                     => 'فشلت عملية التعديل',
+    'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
+    'delete_failed'                     => 'فشلت عملية الحذف',
+
+    //Vehicles Colors
+    'adding_vehicleColor' => 'إضافة لون للمركبة',
+    'edit_vehicleColor' => 'تغيير لون المركبة',
+    'vehicle_color_ar' => 'لون المركبه - عربى',
+    'vehicle_color_en' => 'لون المركبه - انجليزى',
+    'vehicle_color_hex' => 'كود لون المركبه',
+    'created_by' => 'أضيف بواسطة',
+    'created_at' => 'تاريخ الانشاء',
+    'update' => 'تعديل',
+
+
+    //Vehicles Services Locations
+    'vehicles_services_locations' => 'أماكن الخدمات للمركبات',
+    'adding_vehicleServiceLocation' => 'اضافة مكان خدمة للمركبة',
+    'edit_vehicleServiceLocation' => 'تغيير مكان الخدمة للمركبة',
+    'vehicle_service_location_ar' => 'مكان الخدمة - عربى',
+    'vehicle_service_location_en' => 'مكان الخدمة - انجليزى',
+
+
+    //Vehicles Statuses
+    'vehicles_statuses' => 'حالات المركبات',
+    'adding_vehicleStatus' => 'إضافة حالة المركبة',
+    'edit_vehicleStatus' => 'تغيير حالة المركبة',
+    'vehicle_status_ar' => 'حالة المركبة - عربى',
+    'vehicle_status_en' => 'حالة المركبة - انجليزى',
+
+
+    //Vehicles Insurance Types
+    'vehicles_insurance_types' => 'أنواع تأمين المركبات',
+    'adding_vehicleInsuranceType' => 'إضافة نوع التأمين للمركبة',
+    'edit_vehicleInsuranceType' => 'تغيير نوع التأمين للمركبة',
+    'insurance_type_ar' => 'نوع التأمين - عربى',
+    'insurance_type_en' => 'نوع التأمين - انجليزى',
+
+
+    //Vehicles Insurance Compnies
+    'vehicles_insurance_companies' => 'شركات تأمين المركبات',
+    'adding_vehicleInsuranceCompany' => 'إضافة شركة تأمين للمركبة',
+    'edit_vehicleInsuranceCompany' => 'تغيير شركة التأمين للمركبة',
+    'insurance_company_ar' => 'اسم الشركة - عربى',
+    'insurance_company_en' => 'اسم الشركة - انجليزى',
+
     /////////////////////////////////////////////////////////////////
     ////////////////////////INVENTORY//////////////////////////////////
     'enter_material_quantity_for_inventory' => 'إدخال كمية مواد للمستودع',

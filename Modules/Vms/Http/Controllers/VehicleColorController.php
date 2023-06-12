@@ -2,28 +2,53 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use Modules\Vms\Entities\VehicleColor;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Http\Requests\UpdateVehicleColorRequest;
+use Modules\Vms\Http\Requests\VehicleColorRequest;
+use Yajra\DataTables\Facades\DataTables;
 use function substr;
 
 class VehicleColorController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse Response
      */
-    public function index()
+    public function index(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Colors','Read') && !Auth::user()->hasPermission('Vehicles Colors','Create')){
             abort(403);
         }
-        $vColors        = VehicleColor::orderBy('vehicle_color_hex','asc')->get();
-        $pageTitle      = 'الوان المركبات';
-        return view('vms::vColors.index',compact(['pageTitle','vColors']));
+        $pageTitle= __('vms::vehicle.vehicles_colors');
+        $vColors        = VehicleColor::with('user')->orderBy('vehicle_color_hex','asc');
+        if($request->ajax()){
+            return DataTables::of($vColors)
+                ->addColumn('options',function ($row){
+                    return '
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleColor_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              ' . '
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="' . route('vehicleColor.destroy', ['id' => $row->id]) . '" >'
+                        . csrf_field()
+                        . method_field('delete') . '
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>';
+                })
+                ->rawColumns(['options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('vms::vColors.index',compact('pageTitle','vColors'));
     }
 
     /**
@@ -31,27 +56,11 @@ class VehicleColorController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleColorRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Colors','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_color_ar'      =>'required|unique:vehicle_colors|max:190',
-            'vehicle_color_en'      =>'required|unique:vehicle_colors|max:190',
-            'vehicle_color_hex'     => [
-                'required',
-                'max:7',
-                'unique:vehicle_colors',
-                function ($attribute, $value, $fail) {
-                    $hash_char  = substr($value,0,1);
-                    $hex_num    = substr($value,1);
-                    if (!($hash_char === '#' && ctype_xdigit($hex_num))) {
-                        $fail($attribute.' is not a valid color code.');
-                    }
-                }
-            ]
-        ]);
 
         $vColor = new VehicleColor([
             'vehicle_color_ar'      =>$request->vehicle_color_ar,
@@ -59,11 +68,29 @@ class VehicleColorController extends Controller
             'vehicle_color_hex'      =>$request->vehicle_color_hex,
             'added_by'              =>Auth::user()->id
         ]);
-
-        if($vColor->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        try {
+            if($vColor->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
@@ -71,13 +98,14 @@ class VehicleColorController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleColor $vehicleColor)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Colors','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل لون مركبة';
-        return view('vms::vColors.edit',compact(['pageTitle','vehicleColor']));
+
+        $vehicleColor= VehicleColor::find($request->id);
+        return response()->json($vehicleColor);
     }
 
     /**
@@ -85,60 +113,83 @@ class VehicleColorController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleColor $vehicleColor)
+    public function update(UpdateVehicleColorRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Colors','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_color_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
-            ],
-            'vehicle_color_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
-            ],
-            'vehicle_color_hex'     => [
-                'required',
-                'max:7',
-                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
-                function ($attribute, $value, $fail) {
-                    $hash_char  = substr($value,0,1);
-                    $hex_num    = substr($value,1);
-                    if (!($hash_char === '#' && ctype_xdigit($hex_num))) {
-                        $fail($attribute.' is not a valid color code.');
-                    }
-                }
-            ]
-        ]);
-        $vehicleColor->vehicle_color_ar = $request->vehicle_color_ar;
-        $vehicleColor->vehicle_color_en = $request->vehicle_color_en;
+        $vehicleColor= VehicleColor::find($request->vehicleColor_id);
+
+        $vehicleColor->vehicle_color_ar  = $request->vehicle_color_ar;
+        $vehicleColor->vehicle_color_en  = $request->vehicle_color_en;
         $vehicleColor->vehicle_color_hex = $request->vehicle_color_hex;
-
-
-        if($vehicleColor->save()){
-            return redirect(url('/vms/VehicleColors'))->with('success_msg','تمت عملية التعديل بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-        }
+        $vehicleColor->updated_by        = auth()->user()->id;
+            try {
+                if ($vehicleColor->save()) {
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   => __('vms::vehicle.updated_successfully'),
+                    ],200);
+                }else {
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية التعديل'],
+                        'message'   =>  __('vms::vehicle.update_failed'),
+                    ],500);
+                }
+            }catch (\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                ],500);
+            }
     }
-
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleColor $vehicleColor)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Colors','Delete')){
             abort(403);
         }
-        if($vehicleColor->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        $vehicleColor = VehicleColor::find($request->id);
+        if (!$vehicleColor) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('VehicleColor not Found'),
+            ],500);
+        }
+        try {
+            if ($vehicleColor->delete()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.deleted_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('vms::vehicle.delete_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 }
