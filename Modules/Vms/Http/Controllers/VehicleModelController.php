@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\VehicleModel;
 use Modules\Vms\Entities\VehicleTrademark;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Modules\Vms\Http\Requests\VehicleModelsRequest;
 use Yajra\DataTables\Facades\DataTables;
@@ -81,34 +82,44 @@ class VehicleModelController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => "بيانات طراز المركبة تم إدخالها سابقا",
+                'message'   => __('vms::vehicle.Vehicle Model Data Has Been Previously Entered'),
             ],500);
         }
-
-        $vModel = new VehicleModel([
-            'vehicle_trademark_id'  =>$request->vehicle_trademark_id,
-            'vehicle_model_ar'      =>$request->vehicle_model_ar,
-            'vehicle_model_en'      =>$request->vehicle_model_en,
-            'added_by'              =>Auth::user()->id
-        ]);
-
-        if($vModel->save()){
-            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-            return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'errors'    => [],
-                'message'   => 'تمت عملية الإضافة بنجاح',
-            ],200);
-        }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        try{
+            $vModel = new VehicleModel([
+                'vehicle_trademark_id'  =>$request->vehicle_trademark_id,
+                'vehicle_model_ar'      =>$request->vehicle_model_ar,
+                'vehicle_model_en'      =>$request->vehicle_model_en,
+                'added_by'              =>Auth::user()->id
+            ]);
+    
+            if($vModel->save()){
+                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.Record has been added successfully'),
+                ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => "فشلت عملية الإضافة"
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
+       
     }
 
     /**
@@ -127,7 +138,7 @@ class VehicleModelController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
         //return view('vms::vModels.edit',compact(['pageTitle','vehicleModel','vTrademarks']));
@@ -162,7 +173,7 @@ class VehicleModelController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
         $item_exists = VehicleModel::where([
@@ -175,7 +186,7 @@ class VehicleModelController extends Controller
            return response()->json([
             'success'   => false,
             'status'    => 500,
-            'message'   => "بيانات طراز المركبة تم إدخالها سابقا",
+            'message'   => __('vms::vehicle.Vehicle Model Data Has Been Previously Entered'),
         ],500);
         }
 
@@ -183,25 +194,35 @@ class VehicleModelController extends Controller
         $vehicleModel->vehicle_trademark_id = $request->vehicle_trademark_id;
         $vehicleModel->vehicle_model_ar     = $request->vehicle_model_ar;
         $vehicleModel->vehicle_model_en     = $request->vehicle_model_en;
-
-
-        if($vehicleModel->save()){
-            //return redirect(url('/vms/VehicleModels'))->with('success_msg','تمت عملية التعديل بنجاح');
-            return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'errors'    => [],
-                'message'   => "تمت عملية التعديل بنجاح",
-            ],200);
-        }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        $vehicleModel->updated_by           = Auth::id();
+        try{
+            if($vehicleModel->save()){
+                //return redirect(url('/vms/VehicleModels'))->with('success_msg','تمت عملية التعديل بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   => __('vms::vehicle.Updating has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية التعديل'],
-                'message'   => "فشلت عملية التعديل"
-               ],500);
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+            ],500);
         }
+        
     }
 
     /**
@@ -218,23 +239,33 @@ class VehicleModelController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-        if($vModel->delete()){
-            //return back()->with('success_msg','تمت عملية الحذف بنجاح');
-            return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'message'   => 'تمت عملية الحذف بنجاح',
-            ],200);
-        }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        try{
+            if($vModel->delete()){
+                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'message'   => __('vms::vehicle.Record has been deleted successfully'),                
+                ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => 'فشلت عملية حذف العنصر',
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
+        
     }
 }

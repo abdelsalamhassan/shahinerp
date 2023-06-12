@@ -315,6 +315,8 @@ return [
 'Change'                  => 'تغيير',
 'Remove'                  => 'حذف',
 'Add'                     => 'اضافه',
+'Show Profile Picture'    => 'عرض صوره التعريف',
+
 
 
 
@@ -350,6 +352,35 @@ return [
 'Vehicles Attachments'         => 'مرفقات المركبات',  
 'Add Vehicle Attachment Type'  => 'إضافة نوع مرفق مركبة',
 'Vehicles Attachments Types'   => 'أنواع ملحقات المركبات',
+
+///////////////Vehicle Accessory////////////////////////
+'Vehicles Accessories'        => 'ملحقات المركبات',
+'Add Vehicle Accessory Type'  => 'إضافة نوع مرفق مركبة',
+'Vehicles Accessories Types'  => 'أنواع ملحقات المركبات',
+'Accessories Types - Arabic'  => 'نوع الملحق - عربى',
+'Accessories Types - English' => 'نوع الملحق - انجليزى',
+
+///////////////Vehicle Key///////////////////////////
+'Add Vehicle Key Type'  => 'إضافة نوع مفتاح مركبة',
+'Key Type - Arabic'     => 'نوع المفتاح - عربي' ,
+'Key Type - English'    => 'نوع المفتاح - انجليزى',
+'Vehicles Keys Types'   => 'أنواع مفاتيح المركبات',
+
+
+////////////Messages/////////////////////////
+
+'Record has been deleted successfully'                 => 'تمت عملية الحذف بنجاح',
+'The deletion has been failed'                         => 'فشلت عملية الحذف',
+'Record has been updated successfully'                 => 'تمت عملية التعديل بنجاح',
+'Updating has been failed'                             => 'فشلت عملية التعديل',
+'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
+'Adding has been failed'                               => 'فشلت عملية الاضافه',
+'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
+'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+'This Record Not Found'                                => 'هذا العنصر غير موجود',
+'Vehicle Model Data Has Been Previously Entered'       => 'بيانات طراز المركبة تم إدخالها سابقا',
+'This Record Not Found'                                => 'هذا الملف غير موجود',
+
 
 
 

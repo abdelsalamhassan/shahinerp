@@ -86,7 +86,7 @@ class VehicleDriverController extends Controller
                 'success'   => true,
                 'status'    => 200,
                 'errors'    => [],
-                'message'   => 'تمت عملية الإضافة بنجاح',
+                'message'   => __('vms::vehicle.Record has been added successfully'),
             ],200);
             }else{
                 //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
@@ -94,7 +94,7 @@ class VehicleDriverController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => "فشلت عملية الإضافة"
+                'message'   => __('vms::vehicle.Adding has been failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -103,7 +103,7 @@ class VehicleDriverController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   =>'Adding has been failed',// __('production::production.Adding has been failed'),
+                'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
 
@@ -122,7 +122,7 @@ class VehicleDriverController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
        // $pageTitle = 'تعديل سائق المركبة';
@@ -146,7 +146,7 @@ class VehicleDriverController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
         // $request->validate([
@@ -184,7 +184,7 @@ class VehicleDriverController extends Controller
                 'success'   => true,
                 'status'    => 200,
                 'errors'    => [],
-                'message'   => "تمت عملية التعديل بنجاح",
+                'message'   =>__('vms::vehicle.Record has been updated successfully'),
             ],200);
             }else{
                 //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
@@ -192,7 +192,7 @@ class VehicleDriverController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية التعديل'],
-                    'message'   => "فشلت عملية التعديل"
+                    'message'   => __('vms::vehicle.Updating has been failed'),
                    ],500);
             }
         }catch(\Throwable $e){
@@ -201,7 +201,7 @@ class VehicleDriverController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   =>'Updating has been failed',// __('production::production.Adding has been failed'),
+                'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
         
@@ -221,7 +221,7 @@ class VehicleDriverController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>__('vms::vehicle.Record has been updated successfully'),
             ],404);
         }
         try{
@@ -231,7 +231,7 @@ class VehicleDriverController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  'Record has been deleted successfully'//__('production::production.Record has been deleted successfully'),
+                    'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
                 //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
@@ -239,7 +239,7 @@ class VehicleDriverController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => 'The deletion has been failed',//__('production::production.The deletion has been failed'),
+                    'message'   =>  __('vms::vehicle.The deletion has been failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -248,7 +248,7 @@ class VehicleDriverController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.The deletion has been failed'),
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
        
