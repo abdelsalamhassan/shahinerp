@@ -76,6 +76,14 @@ return [
     'insurance_type_ar' => 'نوع التأمين - عربى',
     'insurance_type_en' => 'نوع التأمين - انجليزى',
 
+
+    //Vehicles Insurance Compnies
+    'vehicles_insurance_companies' => 'شركات تأمين المركبات',
+    'adding_vehicleInsuranceCompany' => 'إضافة شركة تأمين للمركبة',
+    'edit_vehicleInsuranceCompany' => 'تغيير شركة التأمين للمركبة',
+    'insurance_company_ar' => 'اسم الشركة - عربى',
+    'insurance_company_en' => 'اسم الشركة - انجليزى',
+
     /////////////////////////////////////////////////////////////////
     ////////////////////////INVENTORY//////////////////////////////////
     'enter_material_quantity_for_inventory' => 'إدخال كمية مواد للمستودع',

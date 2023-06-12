@@ -52,11 +52,11 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
 	/*Vehicles Insurance Companies*/
     //<editor-fold>
-	Route::get('VehicleInsuranceCompanies','VehicleInsuranceCompanyController@index');
-	Route::post('VehicleInsuranceCompanies','VehicleInsuranceCompanyController@store');
-    Route::get('VehicleInsuranceCompanies/{vehicleInsuranceCompany}/edit','VehicleInsuranceCompanyController@edit');
-    Route::put('VehicleInsuranceCompanies/{vehicleInsuranceCompany}','VehicleInsuranceCompanyController@update');
-    Route::delete('VehicleInsuranceCompanies/{vehicleInsuranceCompany}','VehicleInsuranceCompanyController@destroy');
+	Route::get('VehicleInsuranceCompanies','VehicleInsuranceCompanyController@index')->name('vehicleInsuranceCompany.index');
+	Route::post('VehicleInsuranceCompanies','VehicleInsuranceCompanyController@store')->name('vehicleInsuranceCompany.store');
+    Route::get('VehicleInsuranceCompanies/edit','VehicleInsuranceCompanyController@edit')->name('vehicleInsuranceCompany.edit');
+    Route::put('VehicleInsuranceCompanies','VehicleInsuranceCompanyController@update')->name('vehicleInsuranceCompany.update');
+    Route::delete('VehicleInsuranceCompanies','VehicleInsuranceCompanyController@destroy')->name('vehicleInsuranceCompany.destroy');
     //</editor-fold>
 
 	/*Vehicles Owners*/
