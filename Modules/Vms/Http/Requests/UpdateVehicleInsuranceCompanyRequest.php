@@ -15,6 +15,7 @@ class UpdateVehicleInsuranceCompanyRequest extends FormRequest
     public function rules()
     {
         return [
+            'vehicleInsuranceCompany_id'  =>'required|integer|exists:vehicle_insurance_companies,id',
             'vehicle_insurance_company_ar' => [
                 'required',
                 'max:190',

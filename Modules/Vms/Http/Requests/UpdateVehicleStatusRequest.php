@@ -15,6 +15,7 @@ class UpdateVehicleStatusRequest extends FormRequest
     public function rules()
     {
         return [
+            'vehicleStatus_id'  =>'required|integer|exists:vehicle_statuses,id',
             'vehicle_status_ar' => [
                 'required',
                 'max:190',

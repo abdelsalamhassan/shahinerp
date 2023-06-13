@@ -84,6 +84,31 @@ return [
     'insurance_company_ar' => 'اسم الشركة - عربى',
     'insurance_company_en' => 'اسم الشركة - انجليزى',
 
+    //Vehicles Insurance Policies
+    'vehicles_insurance_policies' => 'بوليصات التأمين على المركبات',
+    'adding_vehicleInsurancePolicy' => 'إضافة بوليصة تأمين للمركبة',
+    'insurance_company' => 'اسم شركة التأمين',
+    'edit_vehicleInsurancePolicy' => 'تغيير بوليصةالتأمين للمركبة',
+    'policy_number' => 'رقم بوليصة التأمين',
+    'validation_period' => 'مدة الفعالية',
+    'start_date' => 'تاريخ البدء',
+    'expiry_date' => 'تاريخ الانتهاء',
+
+    //Vehicles Owners
+    'vehicles_owners' => 'أسماء مالكي المركبات',
+    'adding_vehicleOwner' => 'إضافة مالك للمركبة',
+    'edit_vehicleOwner' => 'تغيير اسم مالك المركبة',
+    'vehicle_owner_ar' => 'اسم المالك - عربى',
+    'vehicle_owner_en' => 'اسم المالك - انجليزى',
+    'vehicle_owner_identity' => 'رقم هوية المالك',
+
+    //Vehicle Ownership Statuses
+    'vehicles_ownership_statuses' => 'حالات ملكية المركبات',
+    'adding_vehicleOwnershipStatus' => 'إضافة حالة ملكية للمركبة',
+    'edit_vehicleOwnershipStatus' => 'تغيير حالة ملكية المركبة',
+    'vehicle_ownership_status_ar' => 'حالة الملكية - عربى',
+    'vehicle_ownership_status_en' => 'حالة الملكية - إنجليزى',
+
     /////////////////////////////////////////////////////////////////
     ////////////////////////INVENTORY//////////////////////////////////
     'enter_material_quantity_for_inventory' => 'إدخال كمية مواد للمستودع',

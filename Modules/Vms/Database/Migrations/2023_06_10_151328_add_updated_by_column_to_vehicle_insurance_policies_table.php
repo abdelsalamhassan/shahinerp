@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('vehicle_insurance_companies', function (Blueprint $table) {
+        Schema::table('vehicle_insurance_policies', function (Blueprint $table) {
             $table->integer('updated_by')->nullable()->default(null)->unsigned()->after('created_at');
             $table->foreign('updated_by')->references('id')->on('users');
 
@@ -27,10 +27,9 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('vehicle_insurance_companies', function (Blueprint $table) {
+        Schema::table('vehicle_insurance_policies', function (Blueprint $table) {
             Schema::disableForeignKeyConstraints();
-            $table->dropForeign('updated_by');
-            $table->dropColumn('updated_by');
+            $table->dropConstrainedForeignId('updated_by');
             Schema::enableForeignKeyConstraints();
 
         });
