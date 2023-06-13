@@ -27,7 +27,8 @@ class AuthorizationController extends Controller
         $drivers        = VehicleDriver::all();
         $authorizations = Authorization::with(['vehicle','driver','user'])->get();
         $pageTitle              = 'التفاويض على المركبات';
-        return view('vms::vAuthorizations.index',compact(['pageTitle','vehicles','drivers','authorizations']));
+        $lang      = app()->getLocale();
+        return view('vms::vAuthorizations.index',compact(['pageTitle','vehicles','drivers','authorizations' , 'lang']));
     }
 
     /**
