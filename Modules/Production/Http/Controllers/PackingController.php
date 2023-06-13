@@ -81,7 +81,7 @@ class PackingController extends Controller
 
         $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
         $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
-        $sandwiches = BoardOut::/*where('project_number',$invProj->id)->*/where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+        $sandwiches = BoardOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
 
         // Check If Pieces Of This Packing Is Already Storing
