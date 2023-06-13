@@ -116,37 +116,37 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Vehicles Insurance Policies*/
     //<editor-fold>
     Route::get('VehicleDrivers','VehicleDriverController@index');
-    Route::post('VehicleDrivers','VehicleDriverController@store');
-    Route::get('VehicleDrivers/{vehicleDriver}/edit','VehicleDriverController@edit');
-    Route::put('VehicleDrivers/{vehicleDriver}','VehicleDriverController@update');
-    Route::delete('VehicleDrivers/{vehicleDriver}','VehicleDriverController@destroy');
+    Route::post('VehicleDrivers','VehicleDriverController@store')->name('VehicleDrivers.store');
+    Route::get('editVehicleDrivers','VehicleDriverController@edit')->name('VehicleDrivers.edit');
+    Route::put('updateVehicleDrivers','VehicleDriverController@update')->name('VehicleDrivers.update');
+    Route::delete('deleteVehicleDrivers','VehicleDriverController@destroy')->name('VehicleDrivers.delete');
     //</editor-fold>
 
     /*Vehicles Kye Types*/
     //<editor-fold>
     Route::get('VehicleKeyTypes','VehicleKeyTypeController@index');
-    Route::post('VehicleKeyTypes','VehicleKeyTypeController@store');
-    Route::get('VehicleKeyTypes/{vehicleKeyType}/edit','VehicleKeyTypeController@edit');
-    Route::put('VehicleKeyTypes/{vehicleKeyType}','VehicleKeyTypeController@update');
-    Route::delete('VehicleKeyTypes/{vehicleKeyType}','VehicleKeyTypeController@destroy');
+    Route::post('VehicleKeyTypes','VehicleKeyTypeController@store')->name('VehicleKeyTypes.store');
+    Route::get('editVehicleKeyTypes','VehicleKeyTypeController@edit')->name('VehicleKeyTypes.edit');
+    Route::put('updateVehicleKeyTypes','VehicleKeyTypeController@update')->name('VehicleKeyTypes.update');
+    Route::delete('deleteVehicleKeyTypes','VehicleKeyTypeController@destroy')->name('VehicleKeyTypes.delete');
     //</editor-fold>
 
     /*Vehicles Accessory Types*/
     //<editor-fold>
     Route::get('VehicleAccessoryTypes','VehicleAccessoryTypeController@index');
-    Route::post('VehicleAccessoryTypes','VehicleAccessoryTypeController@store');
-    Route::get('VehicleAccessoryTypes/{vehicleAccessoryType}/edit','VehicleAccessoryTypeController@edit');
-    Route::put('VehicleAccessoryTypes/{vehicleAccessoryType}','VehicleAccessoryTypeController@update');
-    Route::delete('VehicleAccessoryTypes/{vehicleAccessoryType}','VehicleAccessoryTypeController@destroy');
+    Route::post('VehicleAccessoryTypes','VehicleAccessoryTypeController@store')->name('VehicleAccessoryTypes.store');
+    Route::get('editVehicleAccessoryTypes','VehicleAccessoryTypeController@edit')->name('VehicleAccessoryTypes.edit');
+    Route::put('updateVehicleAccessoryTypes','VehicleAccessoryTypeController@update')->name('VehicleAccessoryTypes.update');
+    Route::delete('deleteVehicleAccessoryTypes','VehicleAccessoryTypeController@destroy')->name('VehicleAccessoryTypes.delete');
     //</editor-fold>
 
     /*Vehicles Attachment Types*/
     //<editor-fold>
     Route::get('VehicleAttachmentTypes','VehicleAttachmentTypeController@index');
-    Route::post('VehicleAttachmentTypes','VehicleAttachmentTypeController@store');
-    Route::get('VehicleAttachmentTypes/{vehicleAttachmentType}/edit','VehicleAttachmentTypeController@edit');
-    Route::put('VehicleAttachmentTypes/{vehicleAttachmentType}','VehicleAttachmentTypeController@update');
-    Route::delete('VehicleAttachmentTypes/{vehicleAttachmentType}','VehicleAttachmentTypeController@destroy');
+    Route::post('VehicleAttachmentTypes','VehicleAttachmentTypeController@store')->name('VehicleAttachmentTypes.store');
+    Route::get('editVehicleAttachmentTypes','VehicleAttachmentTypeController@edit')->name('VehicleAttachmentTypes.edit');
+    Route::put('updateVehicleAttachmentTypes','VehicleAttachmentTypeController@update')->name('VehicleAttachmentTypes.update');
+    Route::delete('deleteVehicleAttachmentTypes','VehicleAttachmentTypeController@destroy')->name('VehicleAttachmentTypes.delete');
     //</editor-fold>
 
     /*Vehicles Attachment Types*/

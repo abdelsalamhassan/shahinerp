@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Modules\Vms\Entities\VehicleType;
 use Modules\Vms\Entities\VehicleClassification;
@@ -74,36 +75,46 @@ class VehicleTypeController extends Controller
         //     'vehicle_type_en'           => 'required|unique:vehicle_types|max:190',
         //     'vehicle_profile_pic'       => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
         // ]);
-
-        $vType = new VehicleType([
-            'vehicle_classification_id' => $request->vehicle_classification_id,
-            'vehicle_type_ar'           => $request->vehicle_type_ar,
-            'vehicle_type_en'           => $request->vehicle_type_en,
-            'added_by'                  => Auth::user()->id
-        ]);
-        if($request->hasFile('vehicle_profile_pic')){
-            $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
-            if($filePath){
-                $vType->vehicle_profile_pic = $filePath;
+        try{
+            $vType = new VehicleType([
+                'vehicle_classification_id' => $request->vehicle_classification_id,
+                'vehicle_type_ar'           => $request->vehicle_type_ar,
+                'vehicle_type_en'           => $request->vehicle_type_en,
+                'added_by'                  => Auth::user()->id
+            ]);
+            if($request->hasFile('vehicle_profile_pic')){
+                $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
+                if($filePath){
+                    $vType->vehicle_profile_pic = $filePath;
+                }
             }
-        }
-        if($vType->save()){
-            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-             return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'errors'    => [],
-                'message'   => 'تمت عملية الإضافة بنجاح',
-            ],200);
-        }else{
+            if($vType->save()){
+                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+                 return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.Record has been added successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
+            }
+            //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => "فشلت عملية الإضافة"
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-        //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+       
     }
 
     /**
@@ -121,7 +132,7 @@ class VehicleTypeController extends Controller
         return response()->json([
             'success'   => false,
             'status'    => 404,
-            'message'   => "This Record Not Found",
+            'message'   =>  __('vms::vehicle.This Record Not Found'),
         ],404);
        }
        $vehicleType->vehicle_profile_pic = $vehicleType->vehicle_profile_pic?url(Storage::url($vehicleType->vehicle_profile_pic)):null;
@@ -159,38 +170,48 @@ class VehicleTypeController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
         $vehicleType->vehicle_classification_id = $request->vehicle_classification_id;
         $vehicleType->vehicle_type_ar           = $request->vehicle_type_ar;
         $vehicleType->vehicle_type_en           = $request->vehicle_type_en;
         $vehicleType->updated_by                = Auth::id();
- 
+        
         if($request->hasFile('vehicle_profile_pic')){
             $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
             if($filePath){
                 $vehicleType->vehicle_profile_pic = $filePath;
             }
         }
-
-        if($vehicleType->save()){
-            //return redirect('/vms/VehicleTypes')->with('success_msg','تمت عملية التعديل بنجاح');
+        try{
+            if($vehicleType->save()){
+                //return redirect('/vms/VehicleTypes')->with('success_msg','تمت عملية التعديل بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                 return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   => __('vms::vehicle.Updating has been failed'),
+                ],500); 
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'errors'    => [],
-                'message'   => "تمت عملية التعديل بنجاح",
-            ],200);
-        }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية التعديل'],
-                'message'   => "فشلت عملية التعديل"
-                ],500); 
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+            ],500);
         }
+       
     }
 
     /**
@@ -203,27 +224,38 @@ class VehicleTypeController extends Controller
             abort(403);
         }
         $vehicleType = VehicleType::find($request->id);
-        if(!$vehicleType){
-            return response()->json([
-                'success'   => false,
-                'status'    => 404,
-                'message'   => "This Record Not Found",
-            ],404);
-        }
-        if($vehicleType->delete()){
-            //return back()->with('success_msg','تمت عملية الحذف بنجاح');
-            return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'message'   => 'تمت عملية الحذف بنجاح',
-            ],200);
-        }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        try{
+            if(!$vehicleType){
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 404,
+                    'message'   =>  __('vms::vehicle.This Record Not Found'),
+                ],404);
+            }
+            if($vehicleType->delete()){
+                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'message'   => __('vms::vehicle.Updating has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => 'فشلت عملية حذف العنصر',
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
+        
     }
 }

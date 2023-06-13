@@ -343,6 +343,8 @@ return [
 'Select File'             => 'Select File',
 'Change'                  => 'Change',
 'Remove'                  => 'Remove',
+'Add'                     => 'Add',
+'Show Profile Picture'    => 'Show Profile Picture',
 
 
 ///////////////// Vehicle Trademarks ////////////////////
@@ -358,7 +360,59 @@ return [
 'Vehicle Model - Arabic'   => 'Vehicle Model - Arabic',
 'Vehicle Model - English'  => 'Vehicle Model - English',
 'Vehicles Models'          => 'Vehicle Models',
-'Tread Mark'               => 'Tread Mark'
+'Tread Mark'               => 'Tread Mark',
+
+/////////////////Vehicle Driver/////////////////////////
+'Add Vehicle Driver'       => 'Add Vehicle Driver',
+'Phone Number'             => 'Phone Number',
+'Identity Number'          => 'Identity Number', 
+'Driver Name - Arabic'     => 'Driver Name - Arabic', 
+'Driver Name - English'    => 'Driver Name - English', 
+'Job Number'               => 'Job Number',          
+'Vehicles Drivers'         => 'Vehicles Drivers',
+
+
+/////////////////Vehicle Attachment/////////////////////////
+'Attachment Type - Arabic'     => 'Attachment Type - Arabic',
+'Attachment Type - English'    => 'Attachment Type - English',
+'Vehicles Attachments'         => 'Vehicles Attachments',  
+'Add Vehicle Attachment Type'  => 'Add Vehicle Attachment Type',
+'Vehicles Attachments Types'   => 'Vehicles Attachments Types',
+
+
+///////////////Vehicle Accessory////////////////////////
+'Vehicles Accessories'        => 'Vehicles Accessories',
+'Add Vehicle Accessory Type'  => 'Add Vehicle Accessory Type',
+'Vehicles Accessories Types'  => 'Vehicles Accessories Types',
+'Accessories Types - Arabic'  => 'Accessories Types - Arabic',
+'Accessories Types - English' => 'Accessories Types - English',
+
+///////////////Vehicle Key///////////////////////////
+'Add Vehicle Key Type'  => 'Add Vehicle Key Type',
+'Key Type - Arabic'     => 'Key Type - Arabic' ,
+'Key Type - English'    => 'Key Type - English',
+'Vehicles Keys Types'   => 'Vehicles Keys Types',
+
+
+////////////Messages/////////////////////////
+
+'Record has been deleted successfully'                 => 'Record has been deleted successfully',
+'The deletion has been failed'                         => 'The deletion has been failed',
+'Record has been updated successfully'                 => 'Record has been updated successfully',
+'Updating has been failed'                             => 'Updating has been failed',
+'Record has been added successfully'                   => 'Record has been added successfully',
+'Adding has been failed'                               => 'Adding has been failed',
+'Do you want to delete this record'                    => 'Do you want to delete this record',
+'The item will be permanently deleted from the system' => 'The item will be permanently deleted from the system',
+'Vehicle Model Data Has Been Previously Entered'       => 'Vehicle Model Data Has Been Previously Entered',
+'This Record Not Found'                                => 'This Record Not Found'
+
+   
+
+
+
+
+
 
 
 

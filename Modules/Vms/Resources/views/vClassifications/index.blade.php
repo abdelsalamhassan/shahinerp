@@ -112,47 +112,50 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+    <div class="modal fade" id="vehicleClassificationsModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel"> {{__('vms::vehicle.Add Vehicle Classification')}} </h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
+            </div>
+            <div class="modal-body">
+              <form id="vehicleClassificationsForm" method="POST" role="form">
+                  @csrf
+                  <input type="hidden" name="vehicleClassificationsId" id="vehicleClassificationsId" class="form-control" value="0">
+                <div class="form-group">
+                  <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Classification - Arabic')}}</label>
+                  <input type="text"  name="vehicle_classification_ar" class="form-control" id="vehicle_classification_ar" value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Classification - English')}}</label>
+                    <input type="text"  name="vehicle_classification_en" class="form-control" id="vehicle_classification_en" value=""/>
+                  </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="savevehicleClassifications" type="submit" form="vehicleClassificationsForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
 @endsection
 
 
-<div class="modal fade" id="vehicleClassificationsModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <table style="width:100%">
-              <tr>
-                  <td>
-                      <h5 class="modal-title" id="exampleModalLabel"> {{__('vms::vehicle.Add Vehicle Classification')}} </h5>
-                  </td>
-                  <td>
-                      <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                  </td>
-              </tr>
-          </table>
-        </div>
-        <div class="modal-body">
-          <form id="vehicleClassificationsForm" method="POST" role="form">
-              @csrf
-              <input type="hidden" name="vehicleClassificationsId" id="vehicleClassificationsId" class="form-control" value="0">
-            <div class="form-group">
-              <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Classification - Arabic')}}</label>
-              <input type="text"  name="vehicle_classification_ar" class="form-control" id="vehicle_classification_ar" value=""/>
-            </div>
-            <div class="form-group">
-                <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Classification - English')}}</label>
-                <input type="text"  name="vehicle_classification_en" class="form-control" id="vehicle_classification_en" value=""/>
-              </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-          <button id="savevehicleClassifications" type="submit" form="vehicleClassificationsForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
-        </div>
-      </div>
-    </div>
-  </div>
+
   
 
 @section('addCustomScripts')

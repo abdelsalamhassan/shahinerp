@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Modules\Vms\Entities\VehicleTrademark;
 use Modules\Vms\Http\Requests\VehicleTreadmarkRequest;
@@ -63,30 +64,40 @@ class VehicleTrademarkController extends Controller
         //     'vehicle_trademark_ar'=>'required|unique:vehicle_trademarks|max:190',
         //     'vehicle_trademark_en'=>'required|unique:vehicle_trademarks|max:190'
         // ]);
-
-        $vTrademark = new VehicleTrademark([
-            'vehicle_trademark_ar'  =>$request->vehicle_trademark_ar,
-            'vehicle_trademark_en'  =>$request->vehicle_trademark_en,
-            'added_by'              =>Auth::user()->id
-        ]);
-
-        if($vTrademark->save()){
-            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-            return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'errors'    => [],
-                'message'   => 'تمت عملية الإضافة بنجاح',
-            ],200);
-        }else{
-           // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        try{
+            $vTrademark = new VehicleTrademark([
+                'vehicle_trademark_ar'  =>$request->vehicle_trademark_ar,
+                'vehicle_trademark_en'  =>$request->vehicle_trademark_en,
+                'added_by'              =>Auth::user()->id
+            ]);
+    
+            if($vTrademark->save()){
+                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.Record has been added successfully'),
+                ],200);
+            }else{
+               // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => "فشلت عملية الإضافة"
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
+       
     }
 
     /**
@@ -104,7 +115,7 @@ class VehicleTrademarkController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
         return response()->json($vehicleTrademark);
@@ -138,30 +149,40 @@ class VehicleTrademarkController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
         $vehicleTrademark->vehicle_trademark_ar = $request->vehicle_trademark_ar;
         $vehicleTrademark->vehicle_trademark_en = $request->vehicle_trademark_en;
         $vehicleTrademark->updated_by           = Auth::id();
-
-        if($vehicleTrademark->save()){
-            //return redirect('/vms/VehicleTrademarks')->with('success_msg','تمت عملية التعديل بنجاح');
+        try{
+            if($vehicleTrademark->save()){
+                //return redirect('/vms/VehicleTrademarks')->with('success_msg','تمت عملية التعديل بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                ],200);
+            }else{
+               // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+               return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+               ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'errors'    => [],
-                'message'   => "تمت عملية التعديل بنجاح",
-            ],200);
-        }else{
-           // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-           return response()->json([
-            'success'   => false,
-            'status'    => 500,
-            'errors'    => ['فشلت عملية التعديل'],
-            'message'   => "فشلت عملية التعديل"
-           ],500);
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+            ],500);
         }
+       
     }
 
     /**
@@ -178,23 +199,33 @@ class VehicleTrademarkController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => "This Record Not Found",
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-        if($vehicleTrademark->delete()){
-            //return back()->with('success_msg','تمت عملية الحذف بنجاح');
-            return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'message'   => 'تمت عملية الحذف بنجاح',
-            ],200);
-        }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        try{
+            if($vehicleTrademark->delete()){
+                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => 'فشلت عملية حذف العنصر',
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
+        
     }
 }

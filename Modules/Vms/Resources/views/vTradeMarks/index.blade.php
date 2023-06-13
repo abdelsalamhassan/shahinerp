@@ -112,46 +112,49 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-@endsection
 
-<div class="modal fade" id="vehicleTradeMarksModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <table style="width:100%">
-              <tr>
-                  <td>
-                      <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Tread Mark')}}</h5>
-                  </td>
-                  <td>
-                      <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                  </td>
-              </tr>
-          </table>
-        </div>
-        <div class="modal-body">
-          <form id="vehicleTradeMarksForm" method="POST" role="form">
-              @csrf
-              <input type="hidden" name="vehicleTradeMarksId" id="vehicleTradeMarksId" class="form-control" value="0">
-            <div class="form-group">
-              <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Tread Mark - Arabic')}}</label>
-              <input type="text"  name="vehicle_trademark_ar" id="vehicle_trademark_ar" class="form-control"  value=""/>
+    <div class="modal fade" id="vehicleTradeMarksModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Tread Mark')}}</h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
             </div>
-            <div class="form-group">
-                <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Tread Mark - English')}}</label>
-                <input type="text"  name="vehicle_trademark_en" id="vehicle_trademark_en" class="form-control"  value=""/>
-              </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-          <button id="vehicleTradeMarksSave" type="submit" form="vehicleTradeMarksForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+            <div class="modal-body">
+              <form id="vehicleTradeMarksForm" method="POST" role="form">
+                  @csrf
+                  <input type="hidden" name="vehicleTradeMarksId" id="vehicleTradeMarksId" class="form-control" value="0">
+                <div class="form-group">
+                  <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Tread Mark - Arabic')}}</label>
+                  <input type="text"  name="vehicle_trademark_ar" id="vehicle_trademark_ar" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Tread Mark - English')}}</label>
+                    <input type="text"  name="vehicle_trademark_en" id="vehicle_trademark_en" class="form-control"  value=""/>
+                  </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleTradeMarksSave" type="submit" form="vehicleTradeMarksForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+      
+@endsection
+
+
 
 @section('addCustomScripts')
     <script>
