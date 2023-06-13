@@ -359,6 +359,15 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
     /*Traffic Violations*/
     //<editor-fold>
+    Route::get('TrafficViolations','TrafficViolationController@index');
+    Route::post('TrafficViolations','TrafficViolationController@store');
+    Route::get('TrafficViolations/{trafficViolation}/edit','TrafficViolationController@edit');
+    Route::put('TrafficViolations/{trafficViolation}','TrafficViolationController@update');
+    Route::delete('TrafficViolations/{trafficViolation}','TrafficViolationController@destroy');
+    //</editor-fold>
+
+    /*External Maintenance*/
+    //<editor-fold>
     Route::get('ExternalMaintenance','VehicleMaintenanceServiceController@index');
     /*Route::post('ExternalMaintenance','VehicleMaintenanceServiceController@store');*///These Routes Is Disabled Permanently
     Route::post('ExternalMaintenance/GetServiceItems','VehicleMaintenanceServiceController@getPurchaseInvoiceServices');
