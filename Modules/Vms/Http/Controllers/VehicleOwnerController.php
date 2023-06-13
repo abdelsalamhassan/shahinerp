@@ -2,26 +2,51 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Modules\Vms\Entities\VehicleOwner;
+use Modules\Vms\Http\Requests\UpdateVehicleOwnerRequest;
+use Modules\Vms\Http\Requests\VehicleOwnerRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleOwnerController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse Response
      */
-    public function index()
+    public function index(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Owners','Read') && !Auth::user()->hasPermission('Vehicles Owners','Create')){
             abort(403);
         }
-        $vOwners        = VehicleOwner::all();
-        $pageTitle      = 'أسماء مالكي المركبات';
+        $vOwners        = VehicleOwner::with('user');
+        $pageTitle= __('vms::vehicle.vehicles_owners');
+        if($request->ajax()){
+            return DataTables::of($vOwners)
+                ->addColumn('options',function ($row){
+                    return '
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleOwner_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              ' . '
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="' . route('vehicleOwner.destroy', ['id' => $row->id]) . '" >'
+                        . csrf_field()
+                        . method_field('delete') . '
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>';
+                })
+                ->rawColumns(['options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::vOwners.index',compact(['pageTitle','vOwners']));
     }
 
@@ -30,17 +55,11 @@ class VehicleOwnerController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleOwnerRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Owners','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_owner_name_ar'      =>'required|unique:vehicle_owners|max:190',
-            'vehicle_owner_name_en'      =>'required|unique:vehicle_owners|max:190',
-            // 'vehicle_owner_identity'         =>'required|numeric|digits:10|unique:vehicle_owners',
-            'vehicle_owner_identity'         =>'required|numeric|digits:10'
-        ]);
 
         $vOwner = new VehicleOwner([
             'vehicle_owner_name_ar'     =>$request->vehicle_owner_name_ar,
@@ -49,10 +68,29 @@ class VehicleOwnerController extends Controller
             'added_by'                  =>Auth::user()->id
         ]);
 
-        if($vOwner->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        try {
+            if($vOwner->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
@@ -60,13 +98,13 @@ class VehicleOwnerController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleOwner $vehicleOwner)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Owners','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل إسم المالك';
-        return view('vms::vOwners.edit',compact(['pageTitle','vehicleOwner']));
+        $vehicleOwner= VehicleOwner::find($request->id);
+        return response()->json($vehicleOwner);
     }
 
     /**
@@ -74,54 +112,87 @@ class VehicleOwnerController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleOwner $vehicleOwner)
+    public function update(UpdateVehicleOwnerRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Owners','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_owner_name_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_owners')->ignore($vehicleOwner->id),
-            ],
-            'vehicle_owner_name_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_owners')->ignore($vehicleOwner->id),
-            ],
-            'vehicle_owner_identity' => [
-                'required',
-                'numeric',
-                'digits:10'
-                // Rule::unique('vehicle_owners')->ignore($vehicleOwner->id)
-            ]
-        ]);
+        $vehicleOwner= VehicleOwner::find($request->vehicleOwner_id);
+
         $vehicleOwner->vehicle_owner_name_ar    = $request->vehicle_owner_name_ar;
         $vehicleOwner->vehicle_owner_name_en    = $request->vehicle_owner_name_en;
         $vehicleOwner->vehicle_owner_identity   = $request->vehicle_owner_identity;
+        $vehicleOwner->updated_by        = auth()->user()->id;
 
-
-        if($vehicleOwner->save()){
-            return redirect(url('/vms/VehicleOwners'))->with('success_msg','تمت عملية التعديل بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        try {
+            if ($vehicleOwner->save()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.updated_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   =>  __('vms::vehicle.update_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
+
     }
 
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleOwner $vehicleOwner)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Owners','Delete')){
             abort(403);
         }
-        if($vehicleOwner->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        $vehicleOwner = VehicleOwner::find($request->id);
+
+        if (!$vehicleOwner) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('VehicleOwner not Found'),
+            ],500);
+        }
+        try {
+            if ($vehicleOwner->delete()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.deleted_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('vms::vehicle.delete_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 }

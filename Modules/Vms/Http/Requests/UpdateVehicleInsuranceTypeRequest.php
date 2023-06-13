@@ -15,6 +15,7 @@ class UpdateVehicleInsuranceTypeRequest extends FormRequest
     public function rules()
     {
         return [
+            'vehicleInsuranceType_id'  =>'required|integer|exists:vehicle_insurance_types,id',
             'vehicle_insurance_type_ar' => [
                 'required',
                 'max:190',

@@ -88,31 +88,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($vModels as $vModel)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$vModel->tradeMark->vehicle_trademark_ar.' - '.$vModel->tradeMark->vehicle_trademark_en}}</td>
-                                            <td>{{$vModel->vehicle_model_ar}}</td>
-                                            <td>{{$vModel->vehicle_model_en}}</td>
-                                            <td>{{$vModel->user->name}}</td>
-                                            <td>{{$vModel->created_at}}</td>
-                                            <td>
-                                                <a href="{{url('/vms')}}/VehicleModels/{{$vModel->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/VehicleModels/{{$vModel->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                        @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>

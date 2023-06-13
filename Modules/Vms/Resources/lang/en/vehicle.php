@@ -73,6 +73,40 @@ return [
     'insurance_type_ar' => 'Insurance Type AR',
     'insurance_type_en' => 'Insurance Type EN',
 
+
+    //Vehicles Insurance Compnies
+    'vehicles_insurance_companies' => 'Vehicle Insurance Companies',
+    'adding_vehicleInsuranceCompany' => 'Add VehicleInsuranceCompany',
+    'edit_vehicleInsuranceCompany' => 'Edit VehicleInsuranceCompany',
+    'insurance_company_ar' => 'Insurance Company AR',
+    'insurance_company_en' => 'Insurance Company EN',
+
+    //Vehicles Insurance Policies
+    'vehicles_insurance_policies' => 'Vehicles Insurance Policies',
+    'adding_vehicleInsurancePolicy' => 'Adding VehicleInsurancePolicy',
+    'insurance_company' => 'Insurance Company',
+    'edit_vehicleInsurancePolicy' => 'Edit VehicleInsurancePolicy',
+    'policy_number' => 'Policy Number',
+    'validation_period' => 'Validation Period',
+    'start_date' => 'Start Date',
+    'expiry_date' => 'Expiry Date',
+
+    //Vehicles Owners
+    'vehicles_owners' => 'Vehicles Owners',
+    'adding_vehicleOwner' => 'Add VehicleOwner',
+    'edit_vehicleOwner' => 'Edit VehicleOwner',
+    'vehicle_owner_ar' => 'Vehicle Owner AR',
+    'vehicle_owner_en' => 'Vehicle Owner EN',
+    'vehicle_owner_identity' => 'Vehicle Owner Identity',
+
+    //Vehicle Ownership Statuses
+    'vehicles_ownership_statuses' => 'Vehicle Ownership Statuses',
+    'adding_vehicleOwnershipStatus' => 'Add VehicleOwnershipStatus',
+    'edit_vehicleOwnershipStatus' => 'Edit VehicleOwnershipStatus',
+    'vehicle_ownership_status_ar' => 'Vehicle Ownership Status AR',
+    'vehicle_ownership_status_en' => 'Vehicle Ownership Status EN',
+
+
     /////////////////////////////////////////////////////////////////
     ////////////////////////INVENTORY//////////////////////////////////
     'enter_material_quantity_for_inventory' => 'Enter Material Quantity For Inventory',

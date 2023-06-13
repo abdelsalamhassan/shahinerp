@@ -163,7 +163,7 @@ class VehicleInsuranceTypeController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('VehicleServiceLocation not Found'),
+                'message'   => __('VehicleInsuranceType not Found'),
             ],500);
         }
         try {

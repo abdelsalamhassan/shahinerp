@@ -33,30 +33,6 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                    {{--@forelse($vInsuranceTypes as $vInsuranceType)--}}
-                                        {{--<tr>--}}
-                                            {{--<td>{{$loop->iteration}}</td>--}}
-                                            {{--<td>{{$vInsuranceType->vehicle_insurance_type_ar}}</td>--}}
-                                            {{--<td>{{$vInsuranceType->vehicle_insurance_type_en}}</td>--}}
-                                            {{--<td>{{$vInsuranceType->user->name}}</td>--}}
-                                            {{--<td>{{$vInsuranceType->created_at}}</td>--}}
-                                            {{--<td>--}}
-                                                {{--<a href="{{url('/vms')}}/VehicleInsuranceTypes/{{$vInsuranceType->id}}/edit">--}}
-                                                    {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
-                                                        {{--<i class="fa fa-pencil"></i>--}}
-                                                    {{--</button>--}}
-                                                {{--</a>--}}
-                                                {{--<form class="inline-block frm_del_vcolor" method="post" action="{{url('/vms')}}/VehicleInsuranceTypes/{{$vInsuranceType->id}}">--}}
-                                                    {{--@csrf--}}
-                                                    {{--@method('DELETE')--}}
-                                                    {{--<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vcolor_submit">--}}
-                                                        {{--<i class="fa fa-trash"></i>--}}
-                                                    {{--</button>--}}
-                                                {{--</form>--}}
-                                            {{--</td>--}}
-                                        {{--</tr>--}}
-                                        {{--@empty--}}
-                                    {{--@endforelse--}}
                                     </tbody>
                                 </table>
                             </div>

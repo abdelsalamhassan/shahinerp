@@ -29,8 +29,7 @@ return new class extends Migration
     {
         Schema::table('vehicle_models', function (Blueprint $table) {
             Schema::disableForeignKeyConstraints();
-            $table->dropForeign('updated_by');
-            $table->dropColumn('updated_by');
+            $table->dropConstrainedForeignId('updated_by');
             Schema::enableForeignKeyConstraints();
         });
     }

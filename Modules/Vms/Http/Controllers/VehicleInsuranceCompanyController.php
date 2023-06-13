@@ -121,13 +121,6 @@ class VehicleInsuranceCompanyController extends Controller
         $vehicleInsuranceCompany->vehicle_insurance_company_en = $request->vehicle_insurance_company_en;
         $vehicleInsuranceCompany->updated_by        = auth()->user()->id;
 
-
-
-//        if($vehicleInsuranceCompany->save()){
-//            return redirect(url('/vms/VehicleInsuranceCompanies'))->with('success_msg','تمت عملية التعديل بنجاح');
-//        }else{
-//            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-//        }
         try {
             if ($vehicleInsuranceCompany->save()) {
                 return response()->json([
@@ -170,7 +163,7 @@ class VehicleInsuranceCompanyController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('VehicleServiceLocation not Found'),
+                'message'   => __('VehicleInsuranceCompany not Found'),
             ],500);
         }
         try {

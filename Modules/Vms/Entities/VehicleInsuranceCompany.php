@@ -10,7 +10,7 @@ use DateTimeInterface;
 class VehicleInsuranceCompany extends Model
 {
     use SoftDeletes;
-    protected $fillable = ['vehicle_insurance_company_ar', 'vehicle_insurance_company_en', 'added_by'];
+    protected $fillable = ['vehicle_insurance_company_ar', 'vehicle_insurance_company_en', 'added_by','updated_by'];
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');
@@ -19,5 +19,13 @@ class VehicleInsuranceCompany extends Model
     protected function serializeDate(DateTimeInterface $date)
     {
         return $date->format('Y-m-d H:i:s');
+    }
+
+    public function getCompanyNameAttribute(){
+        if(app()->getLocale() == 'en'){
+            return $this->vehicle_insurance_company_en;
+        }else{
+            return $this->vehicle_insurance_company_ar;
+        }
     }
 }

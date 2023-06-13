@@ -15,6 +15,7 @@ class UpdateVehicleServiceLocationRequest extends FormRequest
     public function rules()
     {
         return [
+            'vehicleServiceLocation_id'  =>'required|integer|exists:vehicle_service_locations,id',
             'vehicle_service_location_ar' => [
                 'required',
                 'max:190',
