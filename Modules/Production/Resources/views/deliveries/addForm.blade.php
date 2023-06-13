@@ -46,18 +46,18 @@
             <label class="control-label mb-10 text-left">{{__('production::production.Departure kilometres')}}</label>
             <input type="number" name="departure_km" class="form-control" value="{{old('departure_km')}}"/>
         </div>
-        
+
         <div class="form-group col-md-3">
             <label class="control-label mb-10 text-left">{{__('production::production.Delivery Note File')}}</label>
             <input type="file" name="delivery_note_file" class="form-control" />
         </div>
         <div class="form-group col-md-3">
             <label class="control-label mb-10 text-left">{{__('production::production.Weight Onload')}}</label>
-            <input type="text" name="weight_onload" class="form-control" />
+            <input type="text" name="weight_onload" class="form-control" value="{{old('weight_onload')}}" />
         </div>
         <div class="form-group col-md-3">
             <label class="control-label mb-10 text-left">{{__('production::production.Weight Noload')}}</label>
-            <input type="text" name="weight_noload" class="form-control" />
+            <input type="text" name="weight_noload" class="form-control" value="{{old('weight_noload')}}"/>
         </div>
     </div>
 
