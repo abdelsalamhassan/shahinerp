@@ -76,8 +76,8 @@
                                             <td>{{$item->delivery_note_number}}</td>
                                             <td>{{$item->departure_date}}</td>
                                             <td>{{$item->job->contract->Name}}</td>
-                                            <td>{{$item->vehicle->vehicle_plate_no_ar}}</td>
-                                            <td>{{$item->vehicleDriver->employee_name_en}}</td>
+                                            <td>@if($item->vehicle_id) {{$item->vehicle->vehicle_plate_no_ar}} @else{{$item->vehicle_name}} <br/>(خارج الشركه) @endif</td>
+                                            <td>@if($item->vehicle_id) {{$item->vehicleDriver->employee_name_en}} @else{{$item->driver_name}} <br/>(خارج الشركه) @endif</td>
                                             <td>{{$item->arrival_date}}</td>
                                             <td>{{$item->departure_km}}</td>
                                             <td>{{$item->arrival_km}}</td>
@@ -234,6 +234,37 @@
                     $('button.btn_options_popover').popover('hide');
                 }
             });
+
+            // Cache the elements that will be used repeatedly
+            const customerInput = $("#customer_input");
+            const companySelect1 = $("#company_select1");
+            const vehicleName = $("#vehicle_name");
+            const driverName = $("#driver_name");
+            const vehicleId = $("#vehicle_id");
+            const driverId = $("#driver_id");
+
+          // Initialize the initial state of the page
+            customerInput.show();
+            companySelect1.hide();
+            vehicleId.val('');
+            driverId.val('');
+
+         // Listen for changes to the radio button inputs
+            $("input[name=content_type]").change(function () {
+                if ($("#company1").is(':checked')) {
+                    companySelect1.show();
+                    customerInput.hide();
+                    vehicleName.val('');
+                    driverName.val('');
+                } else if ($("#customer1").is(':checked')) {
+                    customerInput.show();
+                    companySelect1.hide();
+                    vehicleId.val('');
+                    driverId.val('');
+                }
+            });
+
+
         });
     </script>
 @endsection

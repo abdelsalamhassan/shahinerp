@@ -51,8 +51,10 @@ class DeliveryController extends Controller
             'delivery_date'        => 'required|date|before_or_equal:today',
             'delivery_note_number' => 'required|integer',
             'job_id'               => 'required|integer|exists:jobs,id',
-            'vehicle_id'           => 'required|integer|exists:vehicles,id',
-            'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
+            'vehicle_id'           => 'nullable|required_without:vehicle_name|integer|exists:vehicles,id',
+            'vehicle_name'         => 'nullable|required_without:vehicle_id|string',
+            'driver_id'            => 'nullable|required_without:driver_name|integer|exists:vehicle_drivers,id',
+            'driver_name'          => 'nullable|required_without:driver_id|string',
             'departure_date'       => 'required|date|before_or_equal:now',
             'departure_km'         => 'required|integer',
             'delivery_note_file'   => 'required|file',
@@ -60,7 +62,6 @@ class DeliveryController extends Controller
             'weight_noload'        => 'required|numeric|min:1' ,
             'weight_onload'        => 'required|numeric|min:1|gt:weight_noload'
         ]);
-
         $filePath = $request->file('delivery_note_file')->store('production/deliveries/delivery_note_file');
 
         if(!$filePath){
@@ -79,6 +80,8 @@ class DeliveryController extends Controller
             'notes'                => $request->notes,
             'weight_onload'        => $request->weight_onload,
             'weight_noload'        => $request->weight_noload,
+            'vehicle_name'       =>  $request->vehicle_name,
+            'driver_name'        => $request->driver_name,
             'created_by'           => Auth::id()
         ]);
 
