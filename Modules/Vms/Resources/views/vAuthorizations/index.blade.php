@@ -114,10 +114,11 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="vehicleAuthorizationsTable" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>Id</th>
                                             <th>رقم المركبة</th>
                                             <th>إسم السائق</th>
                                             <th>تاريخ البداية</th>
@@ -132,7 +133,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($authorizations as $authorization)
+                                    {{-- @forelse($authorizations as $authorization)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td style="padding: 0 !important;">
@@ -194,7 +195,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse
+                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -288,13 +289,221 @@
 @endsection
 
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
+         function resetForm(){
+            $('input[type=hidden]').val('');
+            $("#vehicleAuthorizationsForm")[0].reset();
+            //$('#vehicle_trademark_id').trigger('change');
+        }
+
         $(document).ready(function(){
 
             $('input.txt_date_input').datetimepicker({
                 format: 'YYYY-MM-DD'
             });
+
+           let vehicleAuthorizationsTbl = $('table#vehicleAuthorizationsTable').DataTable({
+           dom: 'Blfrtip',
+           buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+           stateSave: true,
+           lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+           processing: true,
+           serverSide: true,
+           ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+            //    {data: 'vehicle.plate_number', name: 'vehicle.plate_number'},
+               {
+                    render: function ( data, type, row ) {
+                        return `${row.vehicle.vehicle_plate_char_ar} - ${row.vehicle.vehicle_plate_no_ar}`;
+                    } 
+               },
+               {data: 'driver.employee_name_ar', name: 'driver.employee_name_ar'},
+               {data: 'start_date', name: 'start_date'},
+               {data: 'end_date', name: 'end_date'},
+               {data: 'is_international', name: 'is_international'},
+               {data: 'is_cancelled', name: 'is_cancelled'},
+               {data: 'notes', name: 'notes'},
+               {data: 'user.name', name: 'user.name'},
+               {data: 'created_at', name: 'created_at'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+        //    columnDefs: [
+        //     {
+        //         "targets": [ 2 ],
+        //         "render": function ( data, type, row ) {
+        //                 return data +'vehicle.vehicle_plate_char_ar' + row.vehicle->vehicle_plate_no_ar;
+        //             }  
+        //     }
+        //    ],
+           order: [[1, "desc"]]
+       }); 
+
+        // Get Data For One Record To Update It
+        $('table#vehicleModelsTable').on('click', ".edit_vehicleModels_btn", function () {
+                var currentID = vehicleModelsTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('VehicleModels.edit')}}",
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        id: currentID,
+                    },
+                    beforeSend: function () {
+                        blockElement($('vehicleModelsForm'));
+                    },
+                    success: function (data) {
+                        $('input#vehicleModelsId').val(data.id);
+                        $('select#vehicle_trademark_id').val(data.vehicle_trademark_id).trigger('change',{vehicle_trademark_id:data.vehicle_trademark_id});
+                        $('input#vehicle_model_ar').val(data.vehicle_model_ar);
+                        $('input#vehicle_model_en').val(data.vehicle_model_en);
+                        $('div#vehicleModelsModal').modal();
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('vehicleModelsForm').unblock();
+                    }
+                });
+
+        });
+
+
+
+        // Save Trade Mark
+        $('#vehicleModelsForm').submit(function(e){
+            e.preventDefault();
+            let vehicleModelsId = parseInt($('input#vehicleModelsId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : (!isNaN(vehicleModelsId)) && vehicleModelsId > 0 ? '{{ route('VehicleModels.update')}}' : "{{ route('VehicleModels.store') }}" ,
+            data: {
+                '_token'                : "{{csrf_token()}}" ,
+                'id'                    : $("input[name = 'vehicleModelsId']").val(),
+                'vehicle_trademark_id'  : $("select[name = 'vehicle_trademark_id']").val(),
+                'vehicle_model_ar'      : $("input[name = 'vehicle_model_ar']").val(),
+                'vehicle_model_en'      : $("input[name = 'vehicle_model_en']").val(),
+                '_method'               : (!isNaN(vehicleModelsId) && vehicleModelsId > 0)?"PUT":"POST"
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    if ((!isNaN(vehicleModelsId)) && vehicleModelsId > 0) {
+                        $('div#vehicleModelsModal').modal('hide');
+                    }
+                    resetForm();
+                    vehicleModelsTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+
+        /////////Clear Form///////////////
+
+        $("#vehicleModelsModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
+
+
+         //Delete Record
+         $('body').on('click', '.deleteVehicleTradeMarks', function (e) {
+                e.preventDefault();
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                          headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success', data.message);
+                                vehicleModelsTbl.draw();
+                            },
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    } else {
+                        return false;
+                    }
+                });
+        });
+
 
             $('a.btn_canthel_auth').click(function(e){
                 e.preventDefault();

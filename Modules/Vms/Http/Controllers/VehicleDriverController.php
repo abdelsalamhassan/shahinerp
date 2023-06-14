@@ -43,9 +43,9 @@ class VehicleDriverController extends Controller
                             </form>'
                         ;
                 })
-                // ->editColumn('trade_mark.vehicle_trademark_ar', function($vModel)use($lang){
-                //     return $lang=='en'?$vModel->tradeMark->vehicle_trademark_en:$vModel->tradeMark->vehicle_trademark_ar;
-                // })
+                ->editColumn('trade_mark.vehicle_trademark_ar', function($vModel)use($lang){
+                    return $lang=='en'?$vModel->tradeMark->vehicle_trademark_en:$vModel->tradeMark->vehicle_trademark_ar;
+                })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
