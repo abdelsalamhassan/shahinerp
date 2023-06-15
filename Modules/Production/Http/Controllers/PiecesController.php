@@ -23,6 +23,7 @@ use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
 use Modules\Production\Entities\ProfileSize;
 use Illuminate\Support\Facades\Log as ErrorLog;
+use Yajra\DataTables\Facades\DataTables;
 
 class PiecesController extends Controller
 {
@@ -30,17 +31,66 @@ class PiecesController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index()
+    public function index(Request $request)
     {
         if (!Auth::user()->hasPermission('Pieces', 'Read')) {
             abort(403);
         }
-        $pageTitle  = "Pieces";
-        $jobs       = Job::with('zones.buildings','contract')->latest()->get();
-        $statuses   = Status::all();
-        $qc_statuses   = QcStatus::all();
-        $dataFiles = [];
-        return view('production::pieces.index',compact('jobs','pageTitle','dataFiles','statuses','qc_statuses'));
+        if($request->ajax()){
+            $badgeColors = [
+                'label-default',
+                'label-primary',
+                'label-warning',
+                'label-danger',
+                'label-success',
+                'label-info',
+                'label-primary'
+            ];
+            $qbuilder = Piece::with(['mark.building.zone.job'=>function($query)use($request){
+                if($request->job_id && !$request->zone_id && !$request->building_id) {
+                    $query->where('id', $request->job_id);
+                }
+            },'mark.building.zone'=>function($query)use($request){
+                if($request->zone_id && !$request->building_id) {
+                    $query->where('id', $request->zone_id);
+                }
+            },'mark.building'=>function($query)use($request){
+                if($request->building_id) {
+                    $query->where('id', $request->building_id);
+                }
+            },'mark.profileName','mark.profileSize','mark.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+            if($request->status_id){
+                $qbuilder->where('status_id',$request->status_id);
+            }
+            $qbuilder->select('*');
+            return DataTables::of($qbuilder)
+                /*->addColumn('status' , function ($building){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_building_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('building.destroy',['id' =>  $building->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteBuilding">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })*/
+                /*->rawColumns(['status'])*/
+                ->addIndexColumn()
+                ->make(true);
+        }else{
+            $pageTitle  = "Pieces";
+            $jobs       = Job::with('zones.buildings','contract')->latest()->get();
+            $statuses   = Status::all();
+            $qc_statuses   = QcStatus::all();
+            $dataFiles = [];
+
+            return view('production::pieces.index',compact('jobs','pageTitle','dataFiles','statuses','qc_statuses'));
+        }
     }
 
     /**
@@ -201,9 +251,12 @@ class PiecesController extends Controller
             'message'   => "Data Has been retrieved successfully",
         ];
         $data['building'] = $request->has('building_id')?Building::with('zone.job.contract.customer')->find($request->building_id):null;
-        $eqBuilder = $request->has('building_id')?Piece::whereHas('mark.building',function($query) use ($request){
+        $eqBuilder = $request->has('building_id')?
+            Piece::whereHas('mark.building',function($query) use ($request){
             $query->where('id' ,$request->building_id);
-        }):Piece::where('barcode',$request->piece_barcode);
+        })
+            :
+            Piece::where('barcode',$request->piece_barcode);
         $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize','mark.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
         if($request->has('status_id')&& !empty($request->status_id)){
             $eqBuilder->where('status_id' ,$request->status_id);

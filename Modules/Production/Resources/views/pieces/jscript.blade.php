@@ -543,6 +543,47 @@
         return fieldsArr;
     }
 
+    function getPieceOptions(piece){
+        let fieldsArr = [];
+        fieldsArr.push(
+            `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
+                <i class="ti-more"></i>
+            </button>
+            <div class="tbl_options_div hidden">
+                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${piece.barcode}')">
+                    <i class="fa fa-barcode"></i>
+                </button>
+                <a href=" {{route('pieces.edit','' )}}/${piece.id}" title="Edit Piece Data">
+                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                        <i class="fa fa-pencil"></i>
+                    </button>
+                </a>
+                <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${piece.id} ">
+                    @csrf
+                @method('DELETE')
+                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" title="Delete Piece">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </form>
+            <button type="button" class="btn btn-warning btn-icon-anim btn-square btn-xsm" title="Piece Details" onclick="showPieceDetails(
+            '${piece.barcode}',
+                '${piece.mark.profile_name.name}',
+                '${piece.mark.profile_size.name}',
+                '${piece.mark.length.value}',
+                '${piece.mark.area}',
+                '${piece.mark.weight}'
+                )">
+                    <i class="fa fa-info-circle"></i>
+                </button>
+                <button data-piece_id="${piece.id}" type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm get_logs_btn"
+                title="Piece History">
+                    <i class="fa fa-history"></i>
+                </button>
+            </div>`
+        );
+        return fieldsArr;
+    }
+
     $(document).ready(function(){
         $('body').on('click', 'button.btn_preparation_complete,button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_packing_complete,button.btn_storing_complete,button.btn_shipping_received,button.btn_delivery_complete,button.btn_return_complete', function () {
             let actionType  = '';

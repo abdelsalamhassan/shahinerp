@@ -106,30 +106,19 @@
                                     </div>
                             </div>
                             <hr />
-                            <table class="table table-bordered table-condensed text-center align-center">
-                                <tbody>
-                                    <tr>
-                                        <th class="bg-primary" style="width: 13%;">{{__('Job Number')}}</th>
-                                        <td id="td_job_number" style="width: 12%;font-weight: bolder"></td>
-                                        <th class="bg-primary" style="width: 13%;font-weight: bolder">{{__('Zone')}}</th>
-                                        <td id="td_zone_name" style="width: 12%;font-weight: bolder"></td>
-                                        <th class="bg-primary" style="width: 13%;">{{__('Building')}}</th>
-                                        <td id="td_building_name" style="width: 12%;font-weight: bolder"></td>
-                                        <th class="bg-primary" style="width: 13%;">{{__('Status')}}</th>
-                                        <td id="td_status_name" style="width: 12%;font-weight: bolder"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <hr />
                             <div class="table-wrap">
                                 <div class="table-responsive">
                                     <table id="pieces_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
                                         <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>{{__('ID')}}</th>
                                             <th>{{__('Rev.')}}</th>
                                             <th>{{__('Code')}}</th>
                                             <th>{{__('Mark')}}</th>
+<!--                                            <th>{{__('Building')}}</th>
+                                            <th>{{__('zone')}}</th>
+                                            <th>{{__('Job')}}</th>-->
 <!--                                        <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
                                             <th>{{__('Length(mm)')}}</th>
@@ -262,18 +251,273 @@
     <script src="{{asset('dist/js/dataTables.fixedColumns.min.js')}}"></script>
     <script>
         $(document).ready(function (){
-            var pieces_table   = $('table#pieces_table').DataTable({
-                /*fixedHeader: {
-                    header: true,
-                    footer: true
+            let badgeColors = [
+                'label-default',
+                'label-primary',
+                'label-warning',
+                'label-danger',
+                'label-success',
+                'label-info',
+                'label-primary'
+            ];
+            var pieces_table   = $('table#pieces_table').on('processing.dt', function (e, settings, processing) {
+                if (processing) {
+                    blockElement($('table#pieces_table'));
+                } else {
+                    $('table#pieces_table').unblock();
+                }
+            }).DataTable({
+                /*dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend: 'copyHtml5',
+                        text: '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function (win) {
+                            $(win.document.body)
+                                .css('font-size', '10pt')
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function (e, dt, button, config) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob([JSON.stringify(data)]),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend: 'colvis',
+                        colvis: 'Change columns',
+                        columnText: function (dt, idx, title) {
+                            return (idx + 1) + ': ' + title;
+                        },
+                        text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],*/
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
+                processing: false,
+                serverSide: true,
+                ajax: {
+                    url:window.location.href,
+                    data:function(d){
+                        d.building_id = $("#building_id").val();
+                        d.zone_id     = $("#zone_id").val();
+                        d.job_id      = $("#job_id").val();
+                        d.status_id   = $("#status_id").val();
+                    }
                 },
-                fixedColumns:   {
-                    left: 11
-                }*/
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+                    {data: 'id', name: 'id', visible: false},
+                    {data: 'revision', name: 'revision'},
+                    {data: 'barcode', name: 'barcode'},
+                    {data: 'mark.name', name: 'mark.name'},
+                    /*{data: 'mark.building.name', name: 'mark.building.name'},
+                    {data: 'mark.building.zone.name', name: 'mark.building.zone.name'},
+                    {data: 'mark.building.zone.job.contract.Name', name: 'mark.building.zone.job.contract.Name'},*/
+                    {
+                        data: 'status',
+                        name: 'status_id',
+                        render: function (data, type, row) {
+                            return `<span class="label ${badgeColors[data.id%6]}">${data.name}</span>`;
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPreparationStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPreparationStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getFetupStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getFetupStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getWeldingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getWeldingStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getGalvanizationStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getGalvanizationStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getGalvanizationStatus(row)[2];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getGalvanizationStatus(row)[3];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPaintingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPaintingStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPackingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPackingStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getStoringInStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getStoringOutStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getStoringOutStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getShippingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getDeliveryStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getDeliveryStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getReturnStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getReturnStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPieceOptions(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    }
+                ],
+                order: [[1, "desc"]]
             });
 
             $('#job_id').change(function() {
-                var job_id = $(this).val();
+                var job_id = parseInt($(this).val());
+                if(isNaN(job_id) || job_id<1){
+                    return false;
+                }
                 $("#zone_id").empty().append("<option><option/>");
                 $.ajax({
                     headers: {
@@ -306,7 +550,10 @@
             });
 
             $('#zone_id').change(function() {
-                var zone_id = $(this).val();
+                var zone_id = parseInt($(this).val());
+                if(isNaN(zone_id) || zone_id<1){
+                    return false;
+                }
                 $("#building_id").empty().append("<option><option/>");
                 $.ajax({
                     headers: {
@@ -339,7 +586,11 @@
             });
 
             $('#get_pieces_btn').click(function() {
-                var building_id = parseInt($("#building_id").val());
+
+                var status_id = $("#status_id").val();
+                /*alert(status_id)
+                pieces_table.ajax.data.status_id = status_id;*/
+                /*var building_id = parseInt($("#building_id").val());
                 var status_id = $("#status_id").val();
                 // pieces_table.clear();
                 if(isNaN(building_id) || building_id < 1){
@@ -371,7 +622,8 @@
                     complete:function(){
                         $('body').unblock();
                     }
-                });
+                });*/
+                pieces_table.draw();
             });
 
             $('body').on('click','button.frm_del_vtype_submit',function () {
@@ -489,27 +741,15 @@
         });
 
 
-        function reloadPiecesTable(table, building, pieces, status){
-            let serial  = 1;
+        function reloadPiecesTable(table/*, building, pieces, status*/){
+            let pageNum = table.page();
+            table.page(pageNum);
+            table.draw('page');
+            // table.draw();
+            /*let serial  = 1;
             let pageNum = table.page();
 
             table.clear();
-            if(typeof(building) != "undefined"){
-                $('td#td_building_name').text(building.name);
-                $('td#td_zone_name').text(building.zone.name);
-                $('td#td_job_number').text(building.zone.job.contract.Name);
-                $('td#td_status_name').text(status);
-            }
-            let badgeColors = [
-                'label-default',
-                'label-primary',
-                'label-warning',
-                'label-danger',
-                'label-success',
-                'label-info',
-                'label-primary',
-
-            ]
             if(typeof(pieces) != "undefined" && pieces.length > 0){
                 for(idx in pieces){
                     let rowArray = [
@@ -527,7 +767,7 @@
                     ]
 
                     //preparation check
-                    rowArray = rowArray.concat(getPreparationStatus(pieces[idx]));
+                    rowArray = rowArray.concat( (pieces[idx]));
 
                     //fitup check
                     rowArray = rowArray.concat(getFetupStatus(pieces[idx]));
@@ -559,48 +799,15 @@
                     //Return
                     rowArray = rowArray.concat(getReturnStatus(pieces[idx]));
 
-                    rowArray.push(
-                        `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                <i class="ti-more"></i>
-                            </button>
-                            <div class="tbl_options_div hidden">
-                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
-                                    <i class="fa fa-barcode"></i>
-                                </button>
-                                <a href=" {{route('pieces.edit','' )}}/${pieces[idx].id}" title="Edit Piece Data">
-                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                        <i class="fa fa-pencil"></i>
-                                    </button>
-                                </a>
-                                <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
-                                    @csrf
-                        @method('DELETE')
-                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" title="Delete Piece">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>
-                    <button type="button" class="btn btn-warning btn-icon-anim btn-square btn-xsm" title="Piece Details" onclick="showPieceDetails(
-                    '${pieces[idx].barcode}',
-                                '${pieces[idx].mark.profile_name.name}',
-                                '${pieces[idx].mark.profile_size.name}',
-                                '${pieces[idx].mark.length.value}',
-                                '${pieces[idx].mark.area}',
-                                '${pieces[idx].mark.weight}'
-                                )">
-                                    <i class="fa fa-info-circle"></i>
-                                </button>
-                                <button data-piece_id="${pieces[idx].id}" type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm get_logs_btn"
-                                title="Piece History">
-                                    <i class="fa fa-history"></i>
-                                </button>
-                            </div>`
-                    );
+                    //Options
+                    rowArray = rowArray.concat(getPieceOptions(pieces[idx]));
+
                     table.row.add(rowArray);
                 }
             }
             table.draw();
             table.page(pageNum);
-            table.draw('page');
+            table.draw('page');*/
         }
 
         function showPieceDetails(barcode,profName,profSize,length,area,weight) {
