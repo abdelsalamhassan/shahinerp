@@ -514,7 +514,7 @@ class PiecesController extends Controller
 //                    break;
                 }
                     $piece->save();
-                    $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
+                   /* $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
                     $eqBuilder = $request->has('status_id') ? Piece::whereHas('mark.building', function ($query) use ($request, $data) {
                         $query->where('id', $data['building']->id);
                     }) : Piece::where('id', $request->id);
@@ -523,7 +523,7 @@ class PiecesController extends Controller
                         $eqBuilder->where('status_id', $request->status_id);
                     }
                     $data['pieces'] = $eqBuilder->get();
-                    $data['status'] = $request->status_id ? Status::find($request->status_id)->name : 'All';
+                    $data['status'] = $request->status_id ? Status::find($request->status_id)->name : 'All';*/
                     DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
@@ -799,7 +799,7 @@ class PiecesController extends Controller
             }// dd($request->inspection,$piece->fit_up_qc_inspect_status ,$piece->fit_up_complete_date);
             if ($data['success']) {
                 $data['success'] = $piece->save();
-                $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
+               /* $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
 
                 $eqBuilder = $request->has('status_id') ? Piece::whereHas('mark.building', function ($query) use ($request, $data) {
                     $query->where('id', $data['building']->id);
@@ -810,7 +810,7 @@ class PiecesController extends Controller
                 }
                 $data['pieces'] = $eqBuilder->get();
 
-                $data['status'] = $request->status_id ? Status::find($request->status_id)->name : 'All';
+                $data['status'] = $request->status_id ? Status::find($request->status_id)->name : 'All';*/
             }
             DB::commit();
         } catch (\Exception $e) {
