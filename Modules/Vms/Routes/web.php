@@ -185,10 +185,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Vehicles Authorizations*/
     //<editor-fold>
     Route::get('Authorizations','AuthorizationController@index');
-    Route::post('Authorizations','AuthorizationController@store');
+    Route::post('Authorizations','AuthorizationController@store')->name('Authorizations.store');
     Route::get('Authorizations/{authorization}/edit','AuthorizationController@edit');
-    Route::put('Authorizations/{authorization}','AuthorizationController@update');
-    Route::delete('Authorizations/{authorization}','AuthorizationController@destroy');
+    Route::put('Authorizations/{authorization}','AuthorizationController@update')->name('Authorizations.update');
+    Route::delete('Authorizations/{authorization}','AuthorizationController@destroy')->name('Authorizations.delete');
     Route::get('Authorizations/{authorization}/cancel','AuthorizationController@cancel');
     //</editor-fold>
 

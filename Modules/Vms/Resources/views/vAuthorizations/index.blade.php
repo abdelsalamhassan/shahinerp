@@ -275,13 +275,13 @@
                 </div>
                 <div class="form-group">
                     <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}ملاحظات</label>
-                    <textarea name="notes" class="form-control" rows="3" style="resize: none;">{{ old('notes') }}</textarea>
+                    <textarea name="notes" id="notes" class="form-control" rows="3" style="resize: none;">{{ old('notes') }}</textarea>
                 </div>
               </form>
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="vehicleAttachmentTypesSave" type="submit" form="vehicleAttachmentTypesForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button id="vehicleAuthorizationsSave" type="submit" form="vehicleAuthorizationsForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
@@ -294,7 +294,9 @@
          function resetForm(){
             $('input[type=hidden]').val('');
             $("#vehicleAuthorizationsForm")[0].reset();
-            //$('#vehicle_trademark_id').trigger('change');
+            $('#vehicle_id').trigger('change');
+            $('#driver_id').trigger('change');
+
         }
 
         $(document).ready(function(){
@@ -390,33 +392,35 @@
        }); 
 
         // Get Data For One Record To Update It
-        $('table#vehicleModelsTable').on('click', ".edit_vehicleModels_btn", function () {
-                var currentID = vehicleModelsTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+        $('table#vehicleAuthorizationsTable').on('click', ".edit_auth_btn", function () {
+                var currentID = vehicleAuthorizationsTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: "{{route('VehicleModels.edit')}}",
+                    url: '{{ url('vms/Authorizations')}}/'+currentID+'/edit',
                     dataType: 'json',
                     type: 'GET',
-                    data: {
-                        id: currentID,
-                    },
                     beforeSend: function () {
-                        blockElement($('vehicleModelsForm'));
+                        blockElement($('vehicleAuthorizationsForm'));
                     },
                     success: function (data) {
-                        $('input#vehicleModelsId').val(data.id);
-                        $('select#vehicle_trademark_id').val(data.vehicle_trademark_id).trigger('change',{vehicle_trademark_id:data.vehicle_trademark_id});
-                        $('input#vehicle_model_ar').val(data.vehicle_model_ar);
-                        $('input#vehicle_model_en').val(data.vehicle_model_en);
-                        $('div#vehicleModelsModal').modal();
+                        $('input#vehicleAuthorizationsId').val(data.id);
+                        $('select#vehicle_id').val(data.vehicle_id).trigger('change',{vehicle_id:data.vehicle_id});
+                        $('select#driver_id').val(data.driver_id).trigger('change',{driver_id:data.driver_id});
+                        $('input#start_date').val(data.start_date);
+                        $('input#end_date').val(data.end_date);
+                        $('input[name = is_international]').prop('checked',false);
+                        $('input[name = is_international][value='+data.is_international+']').prop('checked',true);
+                        //$('input#auth_type_loc').val(data.auth_type_loc);
+                        $('textarea#notes').val(data.notes);
+                        $('div#vehicleAuthorizationsModal').modal();
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
                     },
                     complete: function () {
-                        $('vehicleModelsForm').unblock();
+                        $('vehicleAuthorizationsForm').unblock();
                     }
                 });
 
@@ -425,30 +429,33 @@
 
 
         // Save Trade Mark
-        $('#vehicleModelsForm').submit(function(e){
+        $('#vehicleAuthorizationsForm').submit(function(e){
             e.preventDefault();
-            let vehicleModelsId = parseInt($('input#vehicleModelsId').val());
+            let vehicleAuthorizationsId = parseInt($('input#vehicleAuthorizationsId').val());
             console.log( $("input[name = 'name']").val());
             $.ajax({
             type: 'post',
-            url : (!isNaN(vehicleModelsId)) && vehicleModelsId > 0 ? '{{ route('VehicleModels.update')}}' : "{{ route('VehicleModels.store') }}" ,
+            url : (!isNaN(vehicleAuthorizationsId)) && vehicleAuthorizationsId > 0 ? '{{ url('vms/Authorizations')}}/'+vehicleAuthorizationsId : "{{ route('Authorizations.store') }}" ,
             data: {
                 '_token'                : "{{csrf_token()}}" ,
-                'id'                    : $("input[name = 'vehicleModelsId']").val(),
-                'vehicle_trademark_id'  : $("select[name = 'vehicle_trademark_id']").val(),
-                'vehicle_model_ar'      : $("input[name = 'vehicle_model_ar']").val(),
-                'vehicle_model_en'      : $("input[name = 'vehicle_model_en']").val(),
-                '_method'               : (!isNaN(vehicleModelsId) && vehicleModelsId > 0)?"PUT":"POST"
+                'id'                    : $("input[name = 'vehicleAuthorizationsId']").val(),
+                'vehicle_id'            : $("select[name = 'vehicle_id']").val(),
+                'driver_id'             : $("select[name = 'driver_id']").val(),
+                'start_date'            : $("input[name  = 'start_date']").val(),
+                'end_date'              : $("input[name  = 'end_date']").val(),
+                'is_international'      : $("input[name  = 'is_international']:checked").val(),
+                'notes'                 : $("textarea[name  = 'notes']").val(),
+                '_method'               : (!isNaN(vehicleAuthorizationsId) && vehicleAuthorizationsId > 0)?"PUT":"POST"
             },
             success: function(data){
                   if (data.success) {
                         showSuccess("Success", data.message);
                     }
-                    if ((!isNaN(vehicleModelsId)) && vehicleModelsId > 0) {
-                        $('div#vehicleModelsModal').modal('hide');
+                    if ((!isNaN(vehicleAuthorizationsId)) && vehicleAuthorizationsId > 0) {
+                        $('div#vehicleAuthorizationsModal').modal('hide');
                     }
                     resetForm();
-                    vehicleModelsTbl.draw();
+                    vehicleAuthorizationsTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
@@ -458,14 +465,14 @@
 
         /////////Clear Form///////////////
 
-        $("#vehicleModelsModal").on("hidden.bs.modal", function(){
+        $("#vehicleAuthorizationsModal").on("hidden.bs.modal", function(){
             resetForm();
         });
 
 
 
          //Delete Record
-         $('body').on('click', '.deleteVehicleTradeMarks', function (e) {
+         $('body').on('click', '.deleteAuthorization', function (e) {
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
@@ -489,7 +496,7 @@
                             type: 'delete',
                             success: function (data) {
                                 showSuccess('Success', data.message);
-                                vehicleModelsTbl.draw();
+                                vehicleAuthorizationsTbl.draw();
                             },
                             error: function (data) {
                                 showError('error', data.responseJSON.message);
@@ -520,32 +527,51 @@
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
-                        window.location.href=href;
+                       // window.location.href=href;
+                       let actionUrl = clickedButton.closest('form').attr('action');
+                       $.ajax({
+                          headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success', data.message);
+                                vehicleAuthorizationsTbl.draw();
+                            },
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
                     }else{
                         return false;
                     }
                 });
             });
 
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
-            });
+            // $('button.frm_del_vClassification_submit').click(function(){
+            //     var clickedButton = $(this);
+            //     swal({
+            //         title: "هل تريد حقا حذف العنصر ؟",
+            //         text: "سيتم حذف العنصر نهائيا من النظام",
+            //         type: "warning",
+            //         showCancelButton: true,
+            //         dangerMode: true,
+            //         confirmButtonText: "حذف العنصر",
+            //         cancelButtonText: "إلغاء",
+            //         closeOnConfirm: false
+            //     }, function(isConfirmed){
+            //         if(isConfirmed){
+            //             clickedButton.closest('form').submit();
+            //         }else{
+            //             return false;
+            //         }
+            //     });
+            // });
         });
     </script>
 @endsection
