@@ -214,7 +214,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Vehicle Attachment Type')}}</h5>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add New Authorizations')}}إضافة تفويض جديد</h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -512,7 +512,7 @@
         });
 
 
-            $('a.btn_canthel_auth').click(function(e){
+        $('body').on('click','a.btn_canthel_auth',function(e){
                 e.preventDefault();
                 var href = $(this).attr('href');
                 swal({
@@ -527,15 +527,12 @@
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
-                       // window.location.href=href;
-                       let actionUrl = clickedButton.closest('form').attr('action');
                        $.ajax({
                           headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
-                            url: actionUrl,
+                            url: href,
                             dataType: 'json',
-                            type: 'delete',
                             success: function (data) {
                                 showSuccess('Success', data.message);
                                 vehicleAuthorizationsTbl.draw();
@@ -553,25 +550,6 @@
                 });
             });
 
-            // $('button.frm_del_vClassification_submit').click(function(){
-            //     var clickedButton = $(this);
-            //     swal({
-            //         title: "هل تريد حقا حذف العنصر ؟",
-            //         text: "سيتم حذف العنصر نهائيا من النظام",
-            //         type: "warning",
-            //         showCancelButton: true,
-            //         dangerMode: true,
-            //         confirmButtonText: "حذف العنصر",
-            //         cancelButtonText: "إلغاء",
-            //         closeOnConfirm: false
-            //     }, function(isConfirmed){
-            //         if(isConfirmed){
-            //             clickedButton.closest('form').submit();
-            //         }else{
-            //             return false;
-            //         }
-            //     });
-            // });
         });
     </script>
 @endsection
