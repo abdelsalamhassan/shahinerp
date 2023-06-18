@@ -28,7 +28,8 @@ class TrafficViolationController extends Controller
         $drivers        = VehicleDriver::all();
         $violations     = TrafficViolation::with(['violationType','vehicle','driver','user'])->get();
         $pageTitle      = 'المخالفات المرورية';
-        return view('vms::violations.index',compact(['pageTitle','violationTypes','vehicles','drivers','violations']));
+        $lang           = app()->getLocale();
+        return view('vms::violations.index',compact(['pageTitle','violationTypes','vehicles','drivers','violations', 'lang']));
     }
 
     /**

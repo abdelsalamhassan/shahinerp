@@ -4,6 +4,8 @@ namespace Modules\Vms\Http\Controllers;
 
 use function compact;
 use function date;
+use function PHPUnit\Framework\returnSelf;
+
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -11,6 +13,9 @@ use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Modules\Vms\Entities\Authorization;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Modules\Vms\Http\Requests\AuthorizationRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class AuthorizationController extends Controller
 {
@@ -27,7 +32,52 @@ class AuthorizationController extends Controller
         $drivers        = VehicleDriver::all();
         $authorizations = Authorization::with(['vehicle','driver','user'])->get();
         $pageTitle              = 'التفاويض على المركبات';
-        return view('vms::vAuthorizations.index',compact(['pageTitle','vehicles','drivers','authorizations']));
+        $lang      = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($authorizations)
+                ->addColumn('tbl_options' , function ($authorization){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_auth_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.
+                              ((date('Y-m-d') <= $authorization->end_date && !$authorization->is_cancelled)?
+                              '<a class="btn_canthel_auth" href="'.route('Authorizations.cancel',['authorization' =>  $authorization->id]).'">
+                              <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                  <i class="fa fa-ban"></i>
+                              </button>
+                             </a>':'').
+                              
+                            '<form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('Authorizations.delete',['authorization' =>  $authorization->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteAuthorization">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>';
+                        
+                })
+                
+                ->editColumn('is_international' , function($authorization){
+                return ($authorization->is_international)?'<span class="label label-success font-15 bold">دولى</span>
+                ':'<span class="label label-success font-15 bold">محلى</span>';
+                 })
+                ->editColumn('is_cancelled' , function($authorization){
+                    if($authorization->is_cancelled){
+                      return '<span class="label label-danger font-15 bold">لاغى</span>' ;
+                    }else if(date('Y-m-d') >= $authorization->start_date && date('Y-m-d') <= $authorization->end_date){
+                        return '<span class="label label-success font-15 bold">فعال</span>';
+                    }else if(date('Y-m-d') >= $authorization->end_date){
+                        return '<span class="label label-default font-15 bold">منتهى</span>';
+                    }else{
+                        return '<span class="label label-warning font-15 bold">غير معرف</span>';
+                    }
+                })
+                ->rawColumns(['tbl_options' , 'is_international' , 'is_cancelled'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('vms::vAuthorizations.index',compact(['pageTitle','vehicles','drivers','authorizations' , 'lang']));
     }
 
     /**
@@ -35,19 +85,19 @@ class AuthorizationController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(AuthorizationRequest $request)
     {
         if(!Auth::user()->hasPermission('Authorizations','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_id'        => 'required|integer|exists:vehicles,id',
-            'driver_id'         => 'required|integer|exists:vehicle_drivers,id',
-            'start_date'        => 'required|date|before:end_date',
-            'end_date'          => 'required|date|required_with:start_date|after:start_date',
-            'is_international'  => 'boolean',
-            'notes'             => 'string|nullable'
-        ]);
+        // $request->validate([
+        //     'vehicle_id'        => 'required|integer|exists:vehicles,id',
+        //     'driver_id'         => 'required|integer|exists:vehicle_drivers,id',
+        //     'start_date'        => 'required|date|before:end_date',
+        //     'end_date'          => 'required|date|required_with:start_date|after:start_date',
+        //     'is_international'  => 'boolean',
+        //     'notes'             => 'string|nullable'
+        // ]);
 
         $valid_auth_exists = Authorization::where('vehicle_id','=',$request->vehicle_id)
             ->where('driver_id','=',$request->driver_id)
@@ -55,22 +105,51 @@ class AuthorizationController extends Controller
             ->where('end_date','>=',date('Y-m-d'))
             ->where('is_cancelled','=',false)->orderBy('end_date','desc')->limit(1)->get();
         if(count($valid_auth_exists)){
-            return back()->withErrors(['error_msg'=>'يوجد تفويض فعال للسائق على نفس المركبة'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'يوجد تفويض فعال للسائق على نفس المركبة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => 'يوجد تفويض فعال للسائق على نفس المركبة' ,
+            ],500);
         }
-        $authorization = new Authorization([
-            'driver_id'         =>  $request->driver_id,
-            'vehicle_id'        =>  $request->vehicle_id,
-            'start_date'        =>  $request->start_date,
-            'end_date'          =>  $request->end_date,
-            'is_international'  =>  $request->is_international,
-            'notes'             =>  $request->notes,
-            'added_by'          => Auth::user()->id
-        ]);
-        if($authorization->save()){
-            return back()->with('success_msg','تمت عملية إضافة التفويض بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة التفويض'])->withInput($request->input());
+        try{
+            $authorization = new Authorization([
+                'driver_id'         =>  $request->driver_id,
+                'vehicle_id'        =>  $request->vehicle_id,
+                'start_date'        =>  $request->start_date,
+                'end_date'          =>  $request->end_date,
+                'is_international'  =>  $request->is_international,
+                'notes'             =>  $request->notes,
+                'added_by'          => Auth::user()->id
+            ]);
+            if($authorization->save()){
+                //return back()->with('success_msg','تمت عملية إضافة التفويض بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.Record has been added successfully'),
+                ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية إضافة التفويض'])->withInput($request->input());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.Adding has been failed'),
+                    ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+            ],500);
         }
+        
         //
     }
 
@@ -84,11 +163,14 @@ class AuthorizationController extends Controller
         if(!Auth::user()->hasPermission('Authorizations','Update')){
             abort(403);
         }
+        
+        
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
-        $pageTitle  = 'تعديل بيانات التفويض';
-        $authorization->load(['vehicle','driver','user']);
-        return view('vms::vAuthorizations.edit',compact(['vehicles','drivers','authorization','pageTitle']));
+        $authorization->load(['vehicle' , 'driver' ,'user']);
+    //     $pageTitle  = 'تعديل بيانات التفويض';
+    //   return view('vms::vAuthorizations.edit',compact(['vehicles','drivers','authorization','pageTitle']));
+       return response()->json($authorization);
     }
 
     /**
@@ -97,19 +179,19 @@ class AuthorizationController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, Authorization $authorization)
+    public function update(AuthorizationRequest $request, Authorization $authorization)
     {
         if(!Auth::user()->hasPermission('Authorizations','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_id'        => 'required|integer|exists:vehicles,id',
-            'driver_id'         => 'required|integer|exists:vehicle_drivers,id',
-            'start_date'        => 'required|date|before:end_date',
-            'end_date'          => 'required|date|required_with:start_date|after:start_date',
-            'is_international'  => 'boolean',
-            'notes'             => 'string|nullable'
-        ]);
+        // $request->validate([
+        //     'vehicle_id'        => 'required|integer|exists:vehicles,id',
+        //     'driver_id'         => 'required|integer|exists:vehicle_drivers,id',
+        //     'start_date'        => 'required|date|before:end_date',
+        //     'end_date'          => 'required|date|required_with:start_date|after:start_date',
+        //     'is_international'  => 'boolean',
+        //     'notes'             => 'string|nullable'
+        // ]);
 
         $valid_auth_exists = Authorization::where('id','!=',$authorization->id)
             ->where('vehicle_id','=',$request->vehicle_id)
@@ -118,7 +200,13 @@ class AuthorizationController extends Controller
             ->where('end_date','>=',date('Y-m-d'))
             ->where('is_cancelled','=',false)->orderBy('end_date','desc')->limit(1)->get();
         if(count($valid_auth_exists)){
-            return back()->withErrors(['error_msg'=>'يوجد تفويض فعال للسائق على نفس المركبة'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'يوجد تفويض فعال للسائق على نفس المركبة'])->withInput($request->input());
+           return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['فشلت عملية الاضافه'],
+            'message'   => 'يوجد تفويض فعال للسائق على نفس المركبة'//__('vms::vehicle.Adding has been failed'),
+            ],500);
         }
 
         $authorization->vehicle_id          = $request->vehicle_id;
@@ -127,12 +215,35 @@ class AuthorizationController extends Controller
         $authorization->end_date            = $request->end_date;
         $authorization->is_international    = $request->is_international;
         $authorization->notes               = $request->notes;
-
-        if($authorization->save()){
-            return redirect(url('/vms/Authorizations'))->with('success_msg','تمت عملية تعديل التفويض بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل التفويض'])->withInput($request->input());
+        $authorization->updated_by          = Auth::id();
+        try{
+            if($authorization->save()){
+                // return redirect(url('/vms/Authorizations'))->with('success_msg','تمت عملية تعديل التفويض بنجاح');
+                 return response()->json([
+                     'success'   => true,
+                     'status'    => 200,
+                     'errors'    => [],
+                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                 ],200);
+             }else{
+                 //return back()->withErrors(['error_msg'=>'فشلت عملية تعديل التفويض'])->withInput($request->input());
+                 return response()->json([
+                     'success'   => false,
+                     'status'    => 500,
+                     'errors'    => ['فشلت عملية التعديل'],
+                     'message'   => __('vms::vehicle.Updating has been failed'),
+                    ],500);
+             }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+            ],500);
         }
+      
     }
 
     public function cancel(Request $request, Authorization $authorization)
@@ -145,9 +256,21 @@ class AuthorizationController extends Controller
         $authorization->cancelled_at    = date('Y-m-d H:i:s');
 
         if($authorization->save()){
-            return redirect(url('/vms/Authorizations'))->with('success_msg','تمت عملية إلغاء التفويض بنجاح');
+           // return redirect(url('/vms/Authorizations'))->with('success_msg','تمت عملية إلغاء التفويض بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   =>'تمت عملية إلغاء التفويض بنجاح'//__('vms::vehicle.Record has been updated successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إلغاء التفويض'])->withInput($request->input());
+            //return back()->withErrors(['error_msg'=>'فشلت عملية إلغاء التفويض'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => 'فشلت عملية إلغاء التفويض'//__('vms::vehicle.Updating has been failed'),
+            ],500);
         }
     }
 
@@ -162,9 +285,21 @@ class AuthorizationController extends Controller
             abort(403);
         }
         if($authorization->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been deleted successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الحذف'],
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
+            ],500);
         }
     }
 }

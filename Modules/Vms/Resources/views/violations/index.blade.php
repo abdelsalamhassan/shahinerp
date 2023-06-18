@@ -6,7 +6,7 @@
 
 @section('pageContent')
     <!-- Form Row -->
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -32,7 +32,7 @@
                                 <div class="form-body">
                                     <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}رقم المركبة</label>
+                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_driver_id')رقم المركبة</label>
                                             <select name="vehicle_id" id="vehicle_id" required class="select2" style="direction: ltr">
                                                 @forelse($vehicles as $vehicle)
                                                     <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif>{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
@@ -41,7 +41,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}إسم السائق</label>
+                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_driver_id')إسم السائق</label>
                                             <select name="driver_id" id="driver_id" class="select2" required>
                                                 @forelse($drivers as $driver)
                                                     <option value="{{$driver->id}}" @if($driver->id == old('driver_id')) selected @endif>{{$driver->employee_id.' - '.$driver->employee_name_ar }}</option>
@@ -50,7 +50,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}نوع المخالفة</label>
+                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_driver_id')نوع المخالفة</label>
                                             <select name="violation_type_id" id="violation_type_id" required class="select2" style="direction: ltr">
                                                 @forelse($violationTypes as $violationType)
                                                     <option value="{{$violationType->id}}" @if($violationType->id == old('violation_type_id')) selected @endif>{{ $violationType->violation_type_name_ar }}</option>
@@ -73,7 +73,7 @@
                                             <input name="violation_value" id="violation_value" type="number" class="form-control input-sm" value="{{ old('violation_value') }}" required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}حالة السداد</label>
+                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_owner_id')حالة السداد</label>
                                             <div class="radio-list">
                                                 <div class="radio-inline pl-0">
                                                         <span class="radio radio-primary">
@@ -92,7 +92,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}ملاحظات</label>
+                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_notes')ملاحظات</label>
 
                                             <textarea name="violation_notes" id="violation_notes" class="form-control" rows="3" style="resize: none;">{{ old('violation_notes') }}</textarea>
                                         </div>
@@ -107,7 +107,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- /Form Row -->
 
     <!-- DataTable Row -->
@@ -117,6 +117,11 @@
                 <div class="panel-heading">
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">المخالفات المرورية</h6>
+                    </div>
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#violationsModal" >
+                       <span>{{__('vms::vehicle.Add New violation')}}إضافة مخالفه جديده</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        </button>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -177,13 +182,13 @@
                                                     </button>
                                                 </a>
 
-                                                {{--@if(date('Y-m-d') <= $authorization->end_date && !$authorization->is_cancelled)
+                                                {{-- @if(date('Y-m-d') <= $violation->end_date && !$violation->is_cancelled)
                                                     <a href="{{url('/vms')}}/Authorizations/{{$authorization->id}}/cancel" class="btn_canthel_auth">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-ban"></i>
                                                         </button>
                                                     </a>
-                                                @endif--}}
+                                                @endif --}}
                                                 <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/TrafficViolations/{{$violation->id}}">
                                                     @csrf
                                                     @method('DELETE')
@@ -205,7 +210,103 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+    <div class="modal fade" id="violationsModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add New violation')}}إضافة مخالفه جديده</h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
+            </div>
+            <div class="modal-body">
+              <form id="violationsForm" method="POST" role="form">
+                  @csrf
+                  <input type="hidden" name="vehicleAuthorizationsId" id="vehicleAuthorizationsId" class="form-control" value="0">
+                    <div class="form-group">
+                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}رقم المركبة</label>
+                        <select name="vehicle_id" id="vehicle_id" required class="optional" style="direction: ltr">
+                            <option></option>
+                            @forelse($vehicles as $vehicle)
+                                <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif>{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
+                            @empty
+                            @endforelse
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}إسم السائق</label>
+                        <select name="driver_id" id="driver_id" class="optional" required>
+                            <option></option>
+                            @forelse($drivers as $driver)
+                                <option value="{{$driver->id}}" @if($driver->id == old('driver_id')) selected @endif>{{$driver->employee_id.' - '.$driver->employee_name_ar }}</option>
+                            @empty
+                            @endforelse
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}نوع المخالفة</label>
+                        <select name="violation_type_id" id="violation_type_id" required class="optional" style="direction: ltr">
+                            <option></option>
+                            @forelse($violationTypes as $violationType)
+                                <option value="{{$violationType->id}}" @if($violationType->id == old('violation_type_id')) selected @endif>{{ $violationType->violation_type_name_ar }}</option>
+                            @empty
+                            @endforelse
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label mb-10 text-left">رقم المخالفة</label>
+                        <input name="violation_number" id="violation_number" type="text" class="form-control input-sm" value="{{ old('violation_number') }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label mb-10 text-left">تاريخ المخالفة</label>
+                        <input name="violation_date" id="violation_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('violation_date') }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label mb-10 text-left">قيمة المخالفة</label>
+                        <input name="violation_value" id="violation_value" type="number" class="form-control input-sm" value="{{ old('violation_value') }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}حالة السداد</label>
+                        <div class="radio-list">
+                            <div class="radio-inline pl-0">
+                                    <span class="radio radio-primary">
+                                        <input type="radio" name="is_paid" id="is_paid_no" value="0" checked>
+                                        <label for="is_paid_no">غير مسددة</label>
+                                    </span>
+                            </div>
+                            <div class="radio-inline">
+                                    <span class="radio radio-primary">
+                                        <input type="radio" name="is_paid" id="is_paid_yes" value="1">
+                                        <label for="is_paid_yes">مسددة</label>
+                                    </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}ملاحظات</label>
+
+                        <textarea name="violation_notes" id="violation_notes" class="form-control" rows="3" style="resize: none;">{{ old('violation_notes') }}</textarea>
+                    </div>       
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleAuthorizationsSave" type="submit" form="vehicleAuthorizationsForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
 @endsection
+
 
 
 @section('addScripts')

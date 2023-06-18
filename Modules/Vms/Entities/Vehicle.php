@@ -13,6 +13,7 @@ class Vehicle extends Model
 {
     use SoftDeletes;
     protected $casts = ['deleted_at'=>'datetime'];
+    protected $appends=['plate_number'];
     protected $fillable = [
         'vehicle_type_id',
         'vehicle_trademark_id',

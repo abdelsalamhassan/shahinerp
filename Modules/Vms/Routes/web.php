@@ -185,11 +185,11 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Vehicles Authorizations*/
     //<editor-fold>
     Route::get('Authorizations','AuthorizationController@index');
-    Route::post('Authorizations','AuthorizationController@store');
+    Route::post('Authorizations','AuthorizationController@store')->name('Authorizations.store');
     Route::get('Authorizations/{authorization}/edit','AuthorizationController@edit');
-    Route::put('Authorizations/{authorization}','AuthorizationController@update');
-    Route::delete('Authorizations/{authorization}','AuthorizationController@destroy');
-    Route::get('Authorizations/{authorization}/cancel','AuthorizationController@cancel');
+    Route::put('Authorizations/{authorization}','AuthorizationController@update')->name('Authorizations.update');
+    Route::delete('Authorizations/{authorization}','AuthorizationController@destroy')->name('Authorizations.delete');
+    Route::get('Authorizations/{authorization}/cancel','AuthorizationController@cancel')->name('Authorizations.cancel');
     //</editor-fold>
 
 
@@ -351,10 +351,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Traffic Violations Types*/
     //<editor-fold>
     Route::get('TrafficViolationTypes','TrafficViolationTypeController@index');
-    Route::post('TrafficViolationTypes','TrafficViolationTypeController@store');
-    Route::get('TrafficViolationTypes/{trafficViolationType}/edit','TrafficViolationTypeController@edit');
-    Route::put('TrafficViolationTypes/{trafficViolationType}','TrafficViolationTypeController@update');
-    Route::delete('TrafficViolationTypes/{trafficViolationType}','TrafficViolationTypeController@destroy');
+    Route::post('TrafficViolationTypes','TrafficViolationTypeController@store')->name('TrafficViolationTypes.store');
+    Route::get('TrafficViolationTypes/{trafficViolationType}/edit','TrafficViolationTypeController@edit')->name('TrafficViolationTypes.edit');
+    Route::put('TrafficViolationTypes/{trafficViolationType}','TrafficViolationTypeController@update')->name('TrafficViolationTypes.update');
+    Route::delete('TrafficViolationTypes/{trafficViolationType}','TrafficViolationTypeController@destroy')->name('TrafficViolationTypes.delete');
     //</editor-fold>
 
     /*Traffic Violations*/
