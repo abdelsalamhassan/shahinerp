@@ -31,7 +31,7 @@ class AuthorizationController extends Controller
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers        = VehicleDriver::all();
         $authorizations = Authorization::with(['vehicle','driver','user'])->get();
-        $pageTitle              = 'التفاويض على المركبات';
+        $pageTitle              = __('vms::vehicle.Vehicle Authorizations');
         $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($authorizations)
@@ -59,9 +59,11 @@ class AuthorizationController extends Controller
                 })
                 
                 ->editColumn('is_international' , function($authorization){
-                return ($authorization->is_international)?'<span class="label label-success font-15 bold">دولى</span>
-                ':'<span class="label label-success font-15 bold">محلى</span>';
+                return ($authorization->is_international)?'<span class="label label-success font-15 bold">'.__('vms::vehicle.International').'</span>
+                ':'<span class="label label-success font-15 bold">'.__('vms::vehicle.Local').'</span>';
                  })
+
+                     
                 ->editColumn('is_cancelled' , function($authorization){
                     if($authorization->is_cancelled){
                       return '<span class="label label-danger font-15 bold">لاغى</span>' ;
@@ -163,10 +165,7 @@ class AuthorizationController extends Controller
         if(!Auth::user()->hasPermission('Authorizations','Update')){
             abort(403);
         }
-        
-        
-        $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $drivers    = VehicleDriver::all();
+    
         $authorization->load(['vehicle' , 'driver' ,'user']);
     //     $pageTitle  = 'تعديل بيانات التفويض';
     //   return view('vms::vAuthorizations.edit',compact(['vehicles','drivers','authorization','pageTitle']));

@@ -427,6 +427,28 @@ return [
 'Key Type - English'    => 'Key Type - English',
 'Vehicles Keys Types'   => 'Vehicles Keys Types',
 
+//////////////////////Authorizations ///////////////////////////
+'Vehicle Authorizations' => 'Vehicle Authorizations',
+'Add New Authorizations' => 'Add New Authorizations',
+'Vehicle Number'         => 'Vehicle Number',
+'Driver Name'            => 'Driver Name',
+'Start Date'             => 'Start Date' ,
+'End Date'               => 'End Date',
+'Authorization Type'     => 'Authorization Type',
+'Authorization Status'   => 'Authorization Status',
+'Notes'                  => 'Notes',
+'International'          => 'International',
+'Local'                  => 'Local',
+'Active'                 => 'Active',
+'Canceled'               => 'Canceled',
+
+
+
+
+
+
+
+
 
 ////////////Messages/////////////////////////
 

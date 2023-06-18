@@ -360,10 +360,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Traffic Violations*/
     //<editor-fold>
     Route::get('TrafficViolations','TrafficViolationController@index');
-    Route::post('TrafficViolations','TrafficViolationController@store');
+    Route::post('TrafficViolations','TrafficViolationController@store')->name('TrafficViolations.store');
     Route::get('TrafficViolations/{trafficViolation}/edit','TrafficViolationController@edit');
     Route::put('TrafficViolations/{trafficViolation}','TrafficViolationController@update');
-    Route::delete('TrafficViolations/{trafficViolation}','TrafficViolationController@destroy');
+    Route::delete('TrafficViolations/{trafficViolation}','TrafficViolationController@destroy')->name('TrafficViolations.delete');
     //</editor-fold>
 
     /*External Maintenance*/
