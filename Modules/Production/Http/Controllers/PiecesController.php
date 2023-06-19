@@ -10,6 +10,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Length;
 use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\PiecePart;
@@ -138,16 +139,6 @@ class PiecesController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
@@ -244,7 +235,6 @@ class PiecesController extends Controller
 
     public function completeAction(Request $request)
     {
-
         $request->validate([
             'id'           => 'required_without:packing_id|integer|exists:pieces',
             'packing_id'   => 'required_without:id|integer|exists:packings,id',

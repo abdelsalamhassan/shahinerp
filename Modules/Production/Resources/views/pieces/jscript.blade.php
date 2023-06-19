@@ -551,7 +551,7 @@
             </button>
             <div class="tbl_options_div hidden">
                 <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${piece.barcode}')">
-                    <i class="fa fa-barcode"></i>
+                    <i class="fa fa-qrcode"></i>
                 </button>
                 <a href=" {{route('pieces.edit','' )}}/${piece.id}" title="Edit Piece Data">
                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
