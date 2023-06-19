@@ -829,6 +829,7 @@ class PiecesController extends Controller
 
     public function completeAccessoryQCAction(Request $request)
     {
+
         $request->validate([
             'packing_item_id' =>
                 [
@@ -854,9 +855,13 @@ class PiecesController extends Controller
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
-        $packing_item      = DB::table('accessory_packing')->where('packing_id' ,$request->packing_id)->where('accessory_id',$request->packing_item_id)->first();
-        $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->packing_id)->where('accessory_id',$request->retrieve_item_id)->first();
 
+        $packing_item      = DB::table('accessory_packing')->where('packing_id' ,$request->packing_id)
+                                 ->where('accessory_id',$request->packing_item_id)->first();
+        $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)
+                                  ->where('accessory_id',$request->retrieve_item_id)->first();
+
+//        dd($packing_item , $retrieve_item , $request->retrieve_item_id , $request->all());
         if ($packing_item){
             if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
                 abort(403);
@@ -878,7 +883,8 @@ class PiecesController extends Controller
             }
             DB::beginTransaction();
             try {
-             DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)
+             DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)
+                 ->where('accessory_id',$request->retrieve_item_id)
                  ->update([
                     'qc_status_id'          => $request->inspection,
                     'accessory_qc_check_by'     => Auth()->id()
@@ -893,6 +899,7 @@ class PiecesController extends Controller
 
     public function completeSandwichPanelQCAction(Request $request)
     {
+//        dd($request->all(),$request->packing_id);
         $request->validate([
             'packing_item_id' =>
                 [
@@ -919,7 +926,8 @@ class PiecesController extends Controller
             'message'   => 'Action completed successfully'
         ];
         $packing_item      = DB::table('sandwich_panel_packing')->where('packing_id' ,$request->packing_id)->where('item_id',$request->packing_item_id)->first();
-//        $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)->first();
+        $sandwich_retrieve = DB::table('sandwich_panel_retrieve')->where('retrieve_id' ,$request->accessory_status_id)->where('item_id',$request->retrieve_item_id)->first();
+
 
         if ($packing_item){
             if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
@@ -932,6 +940,24 @@ class PiecesController extends Controller
                    'qc_status_id'       => $request->inspection,
                    'item_qc_check_by'   => Auth()->id()
                ]);
+                DB::commit();
+                return response()->json($data);
+            } catch (\Exception $ex) {
+                DB::rollBack();
+            }
+        }
+        elseif ($sandwich_retrieve)
+        {
+            if (!Auth::user()->hasPermission('Retrieve QC', 'Update')) {
+                abort(403);
+            }
+            DB::beginTransaction();
+            try {
+                DB::table('sandwich_panel_retrieve')->where('retrieve_id' ,$request->accessory_status_id)->where('item_id',$request->retrieve_item_id)
+                    ->update([
+                        'qc_status_id'       => $request->inspection,
+                        'item_qc_check_by'   => Auth()->id()
+                    ]);
                 DB::commit();
                 return response()->json($data);
             } catch (\Exception $ex) {
