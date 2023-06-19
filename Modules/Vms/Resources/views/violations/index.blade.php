@@ -116,11 +116,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">المخالفات المرورية</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Violations Traffic')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#violationsModal" >
-                       <span>{{__('vms::vehicle.Add New violation')}}إضافة مخالفه جديده</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                       <span>{{__('vms::vehicle.Add New Violation')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -134,17 +134,17 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>رقم المخالفة</th>
-                                            <th>نوع المخالفة</th>
-                                            <th>رقم المركبة</th>
-                                            <th>إسم السائق</th>
-                                            <th>تاريخ المخالفة</th>
-                                            <th>قيمة المخالفة</th>
-                                            <th>حالة السداد</th>
-                                            <th>الملاحظات</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.Violation Number')}}</th>
+                                            <th>{{__('vms::vehicle.Violation Type')}}</th>
+                                            <th>{{__('vms::vehicle.Vehicle Number')}}</th>
+                                            <th>{{__('vms::vehicle.driver_name')}}</th>
+                                            <th>{{__('vms::vehicle.Violation Date')}}</th>
+                                            <th>{{__('vms::vehicle.Violation Value')}}</th>
+                                            <th>{{__('vms::vehicle.Paied Status')}}</th>
+                                            <th>{{__('vms::vehicle.Notes')}}</th>
+                                            <th>{{__('vms::vehicle.Created By')}}</th>
+                                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                                            <th>{{__('vms::vehicle.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -219,7 +219,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add New violation')}}إضافة مخالفه جديده</h5>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add New Violation')}}</h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -234,7 +234,7 @@
                   @csrf
                   <input type="hidden" name="violationsId" id="violationsId" class="form-control" value="0">
                     <div class="form-group col-md-6">
-                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}رقم المركبة</label>
+                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Vehicle Number')}}</label>
                         <select name="vehicle_id" id="vehicle_id" required class="optional" style="direction: ltr">
                             <option></option>
                             @forelse($vehicles as $vehicle)
@@ -244,7 +244,7 @@
                         </select>
                     </div>
                     <div class="form-group col-md-6">
-                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}إسم السائق</label>
+                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.driver_name')}}</label>
                         <select name="driver_id" id="driver_id" class="optional" required>
                             <option></option>
                             @forelse($drivers as $driver)
@@ -254,46 +254,46 @@
                         </select>
                     </div>
                     <div class="form-group col-md-6">
-                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}نوع المخالفة</label>
+                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Violation Type')}}</label>
                         <select name="violation_type_id" id="violation_type_id" required class="optional" style="direction: ltr">
                             <option></option>
                             @forelse($violationTypes as $violationType)
-                                <option value="{{$violationType->id}}" @if($violationType->id == old('violation_type_id')) selected @endif>{{ $violationType->violation_type_name_ar }}</option>
+                                <option value="{{$violationType->id}}" @if($violationType->id == old('violation_type_id')) selected @endif>@if($lang == 'ar'){{ $violationType->violation_type_name_ar }}@elseif($lang=='en'){{ $violationType->violation_type_name_en }}@endif</option>
                             @empty
                             @endforelse
                         </select>
                     </div>
                     <div class="form-group col-md-6">
-                        <label class="control-label mb-10 text-left">رقم المخالفة</label>
+                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Violation Number')}}</label>
                         <input name="violation_number" id="violation_number" type="text" class="form-control input-sm" value="{{ old('violation_number') }}" required>
                     </div>
                     <div class="form-group col-md-6">
-                        <label class="control-label mb-10 text-left">تاريخ المخالفة</label>
+                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Violation Date')}}</label>
                         <input name="violation_date" id="violation_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('violation_date') }}" required>
                     </div>
                     <div class="form-group col-md-6">
-                        <label class="control-label mb-10 text-left">قيمة المخالفة</label>
+                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Violation Value')}}</label>
                         <input name="violation_value" id="violation_value" type="number" class="form-control input-sm" value="{{ old('violation_value') }}" required>
                     </div>
                     <div class="form-group">
-                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}حالة السداد</label>
+                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Paied Status')}}</label>
                         <div class="radio-list">
                             <div class="radio-inline pl-0">
                                     <span class="radio radio-primary">
                                         <input type="radio" name="is_paid" id="is_paid_no" value="0" checked>
-                                        <label for="is_paid_no">غير مسددة</label>
+                                        <label for="is_paid_no">{{__('vms::vehicle.Not Paied')}}</label>
                                     </span>
                             </div>
                             <div class="radio-inline">
                                     <span class="radio radio-primary">
                                         <input type="radio" name="is_paid" id="is_paid_yes" value="1">
-                                        <label for="is_paid_yes">مسددة</label>
+                                        <label for="is_paid_yes">{{__('vms::vehicle.Paied')}}</label>
                                     </span>
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}ملاحظات</label>
+                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Notes')}}</label>
 
                         <textarea name="violation_notes" id="violation_notes" class="form-control" rows="3" style="resize: none;">{{ old('violation_notes') }}</textarea>
                     </div>       

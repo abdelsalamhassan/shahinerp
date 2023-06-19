@@ -441,6 +441,36 @@ return [
 'Local'                  => 'Local',
 'Active'                 => 'Active',
 'Canceled'               => 'Canceled',
+'Expired'                => 'Expired',
+'Active'                 => 'Active',
+'Does not Exixt'         => 'Does not Exixt',
+
+
+
+
+//////////////////////Traffic Violation Types ///////////////////////////
+'Violation Type - Arabic'    => 'Violation Type - Arabic',
+'Violation Type - English'   => 'Violation Type - English',
+'Violations Types'           => 'Violations Types',
+'Add Traffic Violation Type' => 'Add Traffic Violation Type',
+'Traffics Violations Types'  => 'Traffics Violations Types',
+
+
+//////////////////////Traffic Violations/////////////////////////
+'Violation Number'        => 'Violation Number',
+'Add New Violation'       => 'Add New Violation',
+'Violation Type'          =>  'Violation Type',
+'Violation Date'          => 'Violation Date',
+'Violation Value'         => 'Violation Value',
+'Paied Status'            => 'Paied Status',
+'Add New Violation'       => 'Add New Violation',
+'Violations Traffic'      => 'Violations Traffic',
+'Paied'                    => 'Paied',
+'Not Paied'                => 'Not Paied',
+
+
+
+
 
 
 

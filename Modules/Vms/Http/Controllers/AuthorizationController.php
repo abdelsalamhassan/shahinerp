@@ -66,13 +66,13 @@ class AuthorizationController extends Controller
                      
                 ->editColumn('is_cancelled' , function($authorization){
                     if($authorization->is_cancelled){
-                      return '<span class="label label-danger font-15 bold">لاغى</span>' ;
+                      return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.Canceled').'</span>' ;
                     }else if(date('Y-m-d') >= $authorization->start_date && date('Y-m-d') <= $authorization->end_date){
-                        return '<span class="label label-success font-15 bold">فعال</span>';
+                        return '<span class="label label-success font-15 bold">'.__('vms::vehicle.Active').'</span>';
                     }else if(date('Y-m-d') >= $authorization->end_date){
-                        return '<span class="label label-default font-15 bold">منتهى</span>';
+                        return '<span class="label label-default font-15 bold">'.__('vms::vehicle.Expired').'</span>';
                     }else{
-                        return '<span class="label label-warning font-15 bold">غير معرف</span>';
+                        return '<span class="label label-warning font-15 bold">'.__('vms::vehicle.Does not Exixt').' </span>';
                     }
                 })
                 ->rawColumns(['tbl_options' , 'is_international' , 'is_cancelled'])

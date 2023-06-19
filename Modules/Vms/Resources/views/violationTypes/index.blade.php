@@ -51,11 +51,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">أنواع المخالفات</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Violations Types')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#violationTypesModal" >
-                       <span>{{__('vms::vehicle.Add Traffic Violation Type')}}إضافة نوع مخالفة مرورية</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                       <span>{{__('vms::vehicle.Add Traffic Violation Type')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -69,11 +69,11 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>نوع المخالفة - عربي</th>
-                                            <th>نوع المخالفة - إنجليزي</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.Violation Type - Arabic')}}</th>
+                                            <th>{{__('vms::vehicle.Violation Type - English')}}</th>
+                                            <th>{{__('vms::vehicle.Created By')}}</th>
+                                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                                            <th>{{__('vms::vehicle.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -120,7 +120,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Traffic Violation Type')}}إضافة نوع مخالفة مرورية</h5>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Traffic Violation Type')}}</h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -135,11 +135,11 @@
                   @csrf
                   <input type="hidden" name="violationTypesId" id="violationTypesId" class="form-control" value="0">
                   <div class="form-group">
-                    <label class="control-label mb-10 text-left">نوع المخالفة - عربي</label>
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Violation Type - Arabic')}}</label>
                     <input name="violation_type_name_ar" id="violation_type_name_ar" type="text" class="form-control input-sm" value="{{ old('violation_type_name_ar') }}" required>
                   </div>
                   <div class="form-group">
-                    <label class="control-label mb-10 text-left">نوع المخالفة - إنجليزي</label>
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Violation Type - English')}}</label>
                     <input name="violation_type_name_en" id="violation_type_name_en" type="text" class="form-control input-sm" value="{{ old('violation_type_name_en') }}" required>
                   </div>
               </form>
