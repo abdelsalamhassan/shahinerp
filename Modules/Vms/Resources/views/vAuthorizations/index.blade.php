@@ -101,11 +101,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">التفاويض على المركبات</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicle Authorizations')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleAuthorizationsModal" >
-                       <span>{{__('vms::vehicle.Add New Authorizations')}}إضافة تفويض جديد</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                       <span>{{__('vms::vehicle.Add New Authorizations')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -119,16 +119,16 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>رقم المركبة</th>
-                                            <th>إسم السائق</th>
-                                            <th>تاريخ البداية</th>
-                                            <th>تاريخ الإنتهاء</th>
-                                            <th>نوع التفويض</th>
-                                            <th>حالة التفويض</th>
-                                            <th>الملاحظات</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.Vehicle Number')}}</th>
+                                            <th>{{__('vms::vehicle.Driver Name')}}</th>
+                                            <th>{{__('vms::vehicle.Start Date')}}</th>
+                                            <th>{{__('vms::vehicle.End Date')}}</th>
+                                            <th>{{__('vms::vehicle.Authorization Type')}}</th>
+                                            <th>{{__('vms::vehicle.Authorization Status')}}</th>
+                                            <th>{{__('vms::vehicle.Notes')}}</th>
+                                            <th>{{__('vms::vehicle.Created By')}}</th>
+                                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                                            <th>{{__('vms::vehicle.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -214,7 +214,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add New Authorizations')}}إضافة تفويض جديد</h5>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add New Authorizations')}}</h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -228,7 +228,7 @@
               <form id="vehicleAuthorizationsForm" method="POST" role="form">
                   @csrf
                   <input type="hidden" name="vehicleAuthorizationsId" id="vehicleAuthorizationsId" class="form-control" value="0">
-                  <div class="form-group">
+                  <div class="form-group col-md-6">
                     <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}رقم المركبة</label>
                     <select name="vehicle_id" id="vehicle_id" required class="optional" style="direction: ltr">
                         <option></option>
@@ -238,7 +238,7 @@
                         @endforelse
                     </select>
                   </div>
-                  <div class="form-group">
+                  <div class="form-group col-md-6">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
                     <select name="driver_id" id="driver_id" class="optional" required>
                         <option></option>
@@ -248,11 +248,11 @@
                         @endforelse
                     </select>
                  </div>
-                 <div class="form-group">
+                 <div class="form-group col-md-6">
                     <label class="control-label mb-10 text-left">تاريخ البدء</label>
                     <input name="start_date"  id="start_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('start_date') }}" required>
                 </div>
-                <div class="form-group">
+                <div class="form-group col-md-6">
                     <label class="control-label mb-10 text-left">تاريخ الإنتهاء</label>
                     <input name="end_date" id="end_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('end_date') }}" required>
                 </div>
@@ -370,7 +370,12 @@
                         return `${row.vehicle.vehicle_plate_char_ar} - ${row.vehicle.vehicle_plate_no_ar}`;
                     } 
                },
-               {data: 'driver.employee_name_ar', name: 'driver.employee_name_ar'},
+               {
+                    render: function ( data, type, row ) {
+                        return `${row.driver.employee_id} - ${row.driver.employee_name_ar}`;
+                    } 
+               },
+              // {data: 'driver.employee_name_ar', name: 'driver.employee_name_ar'},
                {data: 'start_date', name: 'start_date'},
                {data: 'end_date', name: 'end_date'},
                {data: 'is_international', name: 'is_international'},

@@ -443,6 +443,21 @@ return [
 'Vehicles Keys Types'   => 'أنواع مفاتيح المركبات',
 
 
+//////////////////////Authorizations ///////////////////////////
+'Vehicle Authorizations' => 'التفاويض على المركبات',
+'Add New Authorizations' => 'إضافة تفويض جديد',
+'Vehicle Number'         => 'رقم المركبة',
+'Driver Name'            => 'إسم السائق',
+'Start Date'             => 'تاريخ البداية' ,
+'End Date'               => 'تاريخ الإنتهاء',
+'Authorization Type'     => 'نوع التفويض',
+'Authorization Status'   => 'حالة التفويض',
+'Notes'                  => 'الملاحظات',
+'International'          => 'دولى',
+'Local'                  => 'محلى',
+
+
+
 ////////////Messages/////////////////////////
 
 'Record has been deleted successfully'                 => 'تمت عملية الحذف بنجاح',
