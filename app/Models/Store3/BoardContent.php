@@ -37,7 +37,7 @@ use Modules\Production\Entities\Retrieve;
  */
 class BoardContent extends Model
 {
-//    use ReadOnlyTrait;
+    use ReadOnlyTrait;
 	protected $table = 'board_content';
 	public $timestamps = false;
     protected $connection = 'mysql4';

@@ -33,7 +33,9 @@ class PiecesRetrievesController extends Controller
             abort(403);
         }
         $pageTitle      = __('production::production.piecesRetrieves');
-        $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
+        $retrieve->load(['job.deliveries'=>function($q){
+            $q->whereNotNull('saved_at');
+        },'piecesRetrieves.piece.returnQcStatus']);
         $qc_statuses    = QcStatus::all();
         $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus','piece.mark')->get();
         $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
@@ -42,16 +44,16 @@ class PiecesRetrievesController extends Controller
         $metals = MetalContent::whereIn('project_number',[$invProj->id,1001])->where('count_of_pro','>',0)
             ->where('id' , 5)
             ->doesntHave('retrieves')->has('product')->with(['product'])
-//            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())
+            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())
             ->get();
 
         $nonMetals = NonMetalContent::whereIn('project_number',[$invProj->id,1001])->where('count_of_pro','>',0)
             ->doesntHave('retrieves')->has('product')->with(['product'])
-//            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())
+            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())
             ->get();
         $accesories =  $retrieve->metalItems->merge($retrieve->nonMetalItems);
 
-        $sandwiches = BoardContent::where('project_number',2727/*$invProj->id*/)->where('count_of_pro','>',0)
+        $sandwiches = BoardContent::where('project_number',$invProj->id)->where('count_of_pro','>',0)
             ->doesntHave('retrieves')->has('product')->with(['product'])->get();
 
         $retrieve_sandwiches =  $retrieve->sandwichPanels;
@@ -185,13 +187,13 @@ class PiecesRetrievesController extends Controller
         $delivery_id = $request->deliver_id;
 
         $pieces = Piece::whereHas('packing.deliveries', function ($query) use ($delivery_id) {
-            $query->where('deliveries.id', $delivery_id)->where('status_id', 10);
+            $query->where('deliveries.id', $delivery_id);
 //           ->whereHas('status', function (Builder $query) {$query->where('name', 'Delivered');})
         })
             ->whereDoesntHave('piecesRetrieves.retrieve', function ($query) {
                 $query->whereNull('saved_at');
             })
-            ->with(['mark.profileName', 'mark.profileSize', 'mark.building', 'mark.length', 'status'])->get();
+            ->with(['mark.profileName', 'mark.profileSize', 'mark.building', 'mark.length', 'status'])->where('status_id', 10)->get();
 //        dd($pieces);
         return response()->json(['pieces' => $pieces]);
 
