@@ -91,8 +91,6 @@
                                             <td>{{$retrieve->arrival_km}}</td>
                                             <td>{{$retrieve->departure_date}}</td>
                                             <td>{{$retrieve->arrival_date}}</td>
-
-
                                             <td>
                                             @if(!$retrieve->saved_at)
                                                 <span class="label label-success">

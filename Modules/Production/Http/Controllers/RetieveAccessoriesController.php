@@ -16,29 +16,16 @@ use Modules\Production\Entities\Retrieve;
 
 class RetieveAccessoriesController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+
     public function index()
     {
         return view('production::index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
     public function create()
     {
         return view('production::create');
     }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
 
     public function store(Request $request, Retrieve $retrieve)
     {
@@ -50,7 +37,7 @@ class RetieveAccessoriesController extends Controller
             'item_metal_id' => Rule::exists(MetalContent::class, 'id'),
             'item_non_metal_id' => Rule::exists(NonMetalContent::class, 'id'),
         ]);
-
+//       dd($retrieve, $request->all());
         if ($retrieve->saved_at) {
             return back()->withErrors(['error_msg' => 'Can Not Add Item To Saved Retrieve']);
         }
@@ -89,43 +76,21 @@ class RetieveAccessoriesController extends Controller
 
     }
 
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
     public function show($id)
     {
         return view('production::show');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
     public function edit($id)
     {
         return view('production::edit');
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
     public function update(Request $request, $id)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
     public function destroy(Retrieve $retrieve, $id, $type)
     {
 

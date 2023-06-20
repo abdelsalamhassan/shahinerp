@@ -72,8 +72,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
     Route::get('retrieves/{retrieve}/print','RetrievesController@print')->name('print');
 
-    Route::post('/addRetieveAccessories/{retrieve}', 'RetieveAccessoriesController@store')->name('retieveAccessories.store');
-    Route::delete('/retieveAcessory/{retrieve}/destroy/{id}/{type}', 'RetieveAccessoriesController@destroy')->name('retieveAcessory.destroy');
     //</editor-fold>
 
     /* PiecesRetrieves */
@@ -83,6 +81,12 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('piecesRetrieves/{retrieve}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
     Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
     Route::delete('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
+
+    Route::post('/addRetieveAccessories/{retrieve}', 'RetieveAccessoriesController@store')->name('retrieveAccessories.store');
+    Route::delete('/retrieveAccessory/{retrieve}/destroy/{id}/{type}', 'RetieveAccessoriesController@destroy')->name('retrieveAccessory.destroy');
+
+    Route::post('/addSandwich/{retrieve}', 'SandwichRetrievesController@store')->name('SandwichRetrieves.store');
+    Route::delete('/deleteSandwich/{retrieve}/destroy/{id}/', 'SandwichRetrievesController@destroy')->name('SandwichRetrieves.destroy');
     //</editor-fold>
 
     /*Tekla Files*/

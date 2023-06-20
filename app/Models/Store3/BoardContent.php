@@ -62,6 +62,15 @@ class BoardContent extends Model
 
     public function retrieves()
     {
-        return $this->setConnection('mysql')->belongsToMany(Retrieve::class,$this->getConnection('mysql')->getDatabaseName().'.accessory_retrieves','accessory_id','retrieve_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+        /*return $this->setConnection('mysql')
+            ->belongsToMany(Retrieve::class,$this->getConnection('mysql')
+            ->getDatabaseName().'.sandwich_panel_retrieve','retrieve_id','item_id')
+            ->withTimestamps()->withPivot('id','retrieve_quantity')->wherePivot('deleted_at',null);*/
+
+
+        return $this->setConnection('mysql')
+            ->belongsToMany(Retrieve::class,$this->getConnection('mysql')->getDatabaseName().'.sandwich_panel_retrieve','item_id','retrieve_id')
+            ->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
+
 }

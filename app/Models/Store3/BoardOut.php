@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\Packing;
+use Modules\Production\Entities\Retrieve;
 
 /**
  * Class BoardOut
