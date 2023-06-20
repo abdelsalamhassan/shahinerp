@@ -221,7 +221,7 @@
                         <h5 class="modal-title">Scan Barcode</h5>
                     </div>
                     <div class="modal-body">
-                        <div style="width: 270px;" id="barcode_reader"></div>
+                        <div id="barcode_reader"></div>
                     </div>
                     <hr class="light-grey-hr" />
                     <div class="modal-footer">
@@ -240,14 +240,13 @@
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     <script>
         let badgeColors = [
-            'label-success',
-            'label-warning',
-            'label-primary',
-            'label-danger',
             'label-default',
-            // 'label-#86729E',
-            // 'label-#256592',
-            'label-info'
+            'label-primary',
+            'label-warning',
+            'label-danger',
+            'label-success',
+            'label-info',
+            'label-primary'
         ];
         $(document).ready(function () {
             html5QrCode = new Html5Qrcode("barcode_reader");
@@ -256,7 +255,6 @@
                 // ignoreIfFocusOn: 'input#piece_barcode',
                 onScan: function(sCode)
                 {
-                    console.log(sCode)
                     $('input#piece_barcode').val(sCode).trigger('change');
                 },
                 onScanError:function (data){
@@ -274,20 +272,48 @@
             });
 
             $('button#btn_barcode_submit').click(function (){
-                $('input#piece_barcode').trigger('change');
+                var piece_barcode = $('input#piece_barcode').val();
+                if(piece_barcode.length < 1){
+                    showError("Error",'Kindly provide a valid barcode');
+                    return false;
+                }
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieces.get')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        piece_barcode
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                        $('table#piece_table').slideUp('slow').addClass('hide');
+                    },
+                    success: function(data) {
+                        reloadPiecetable(data.piece);
+                    },
+                    error: function(data) {
+                        if(typeof(data.responseJSON.errors)!=="undefined"){
+                            let errMSg = "";
+                            for(idx in data.responseJSON.errors){
+                                errMSg+=data.responseJSON.errors[idx][0];
+                                break;
+                            }
+                            showError('error',errMSg);
+                        }else{
+                            showError('error','Unexpected error occurred');
+                        }
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
             });
 
             $('button#btn_barcode_capture').click(function (){
                 $('div#piece_barcode_reader_modal').modal({});
-                /*
-                // If you want to prefer front camera
-                html5QrCode.start({ facingMode: "user" }, config, qrCodeSuccessCallback);
-
-                // If you want to prefer back camera
-                html5QrCode.start({ facingMode: "environment" }, config, qrCodeSuccessCallback);
-
-                // Select front camera or fail with `OverconstrainedError`.
-                html5QrCode.start({ facingMode: { exact: "user"} }, config, qrCodeSuccessCallback);*/
             });
 
             const qrCodeSuccessCallback = (decodedText, decodedResult) => {
@@ -324,42 +350,9 @@
 
             $('input#piece_barcode').change(function() {
                 var piece_barcode = $(this).val();
-                if(piece_barcode.length < 1){
-                    showError("Error",'Kindly provide a valid barcode');
-                    return false;
+                if(piece_barcode.length>0){
+                    $('button#btn_barcode_submit').trigger('click')
                 }
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: "{{ route('pieces.get')}}",
-                    dataType: 'json',
-                    type: 'POST',
-                    data: {
-                        piece_barcode
-                    },
-                    beforeSend: function() {
-                        blockElement($('body'));
-                        $('table#piece_table').slideUp('slow').addClass('hide');
-                    },
-                    success: function(data) {
-                        reloadPiecetable(data.pieces[0])
-                    },
-                    error: function(data) {
-                        if(typeof(data.responseJSON.errors)!=="undefined"){
-                            let errMSg = "";
-                            for(idx in data.responseJSON.errors){
-                                errMSg+=data.responseJSON.errors[idx][0]+'<br />';
-                            }
-                            showError('error',errMSg);
-                        }else{
-                            showError('error','Unexpected error occurred');
-                        }
-                    },
-                    complete:function(){
-                        $('body').unblock();
-                    }
-                });
             });
         });
 
@@ -404,7 +397,6 @@
             $('table#piece_table tbody tr:eq(22) td').html(paintArray[0]);
             $('table#piece_table tbody tr:eq(23) td').html(paintArray[1]);
 
-
             //Packing
             let packArray = getPackingStatus(piece);
             $('table#piece_table tbody tr:eq(24) td').html(packArray[0]);
@@ -418,9 +410,6 @@
             let storeOutArray = getStoringOutStatus(piece);
             $('table#piece_table tbody tr:eq(27) td').html(storeOutArray[0]);
             $('table#piece_table tbody tr:eq(28) td').html(storeOutArray[1]);
-
-
-
 
             //Shipping
             let shippingArray = getShippingStatus(piece);

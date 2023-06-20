@@ -166,11 +166,11 @@
 
         <!-- Piece qc inspection Modal -->
         <div id="piece_details_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-            <div class="modal-dialog modal-sm">
+            <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                        <h5 class="modal-title">QC Inspection</h5>
+                        <h5 class="modal-title">Piece Details</h5>
                     </div>
                     <div class="modal-body">
                         <table id="piece_details_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
@@ -178,26 +178,30 @@
                                 <tr>
                                     <th class="bg-primary txt-light">{{__('Barcode')}}</th>
                                     <td></td>
-                                </tr>
-                                <tr>
                                     <th class="bg-primary txt-light">{{__('Profile')}}</th>
                                     <td></td>
                                 </tr>
                                 <tr>
                                     <th class="bg-primary txt-light">{{__('Size')}}</th>
                                     <td></td>
-                                </tr>
-                                <tr>
                                     <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
                                     <td></td>
                                 </tr>
                                 <tr>
                                     <th class="bg-primary txt-light">{!!__('Area(M<sup>2</sup>)')!!}</th>
                                     <td></td>
-                                </tr>
-                                <tr>
                                     <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
                                     <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Building')}}</th>
+                                    <td></td>
+                                    <th class="bg-primary txt-light">{{__('zone')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Job')}}</th>
+                                    <td colspan="3"></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -247,7 +251,8 @@
 @endsection
 
 @section('addCustomScripts')
-    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
+{{--    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>--}}
+    <script src="{{asset('dist/js/qrcode.min.js')}}"></script>
     <script src="{{asset('dist/js/dataTables.fixedColumns.min.js')}}"></script>
     <script>
         $(document).ready(function (){
@@ -267,56 +272,6 @@
                     $('table#pieces_table').unblock();
                 }
             }).DataTable({
-                /*dom: 'Blfrtip',
-                buttons: [
-                    //Copy Table
-                    {
-                        extend: 'copyHtml5',
-                        text: '<i class="fa fa-copy"></i>',
-                        titleAttr: 'Copy'
-                    },
-                    //EXCEl Sheet
-                    {
-                        extend: 'excelHtml5',
-                        text: '<i class="fa fa-file-excel-o"></i>',
-                        titleAttr: 'Excel'
-                    },
-                    {
-                        extend: 'print',
-                        text: '<i class="fa fa-print"></i>',
-                        exportOptions: {
-                            columns: ':visible'
-                        },
-                        customize: function (win) {
-                            $(win.document.body)
-                                .css('font-size', '10pt')
-                        }
-                    },
-                    //JSON Collection
-                    {
-                        text: '<i class="fa fa-file-code-o"></i>',
-                        titleAttr: 'JSON Collection',
-                        action: function (e, dt, button, config) {
-                            var data = dt.buttons.exportData();
-
-                            $.fn.dataTable.fileSave(
-                                new Blob([JSON.stringify(data)]),
-                                'Export.json'
-                            );
-                        }
-                    },
-                    //HIDE Colmuns
-                    {
-                        extend: 'colvis',
-                        colvis: 'Change columns',
-                        columnText: function (dt, idx, title) {
-                            return (idx + 1) + ': ' + title;
-                        },
-                        text: '<i class="fa fa-spin fa-eye-slash"></i>',
-                        titleAttr: 'Column visibility'
-                    },
-
-                ],*/
                 stateSave: true,
                 lengthMenu: [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
                 processing: false,
@@ -336,9 +291,6 @@
                     {data: 'revision', name: 'revision'},
                     {data: 'barcode', name: 'barcode'},
                     {data: 'mark.name', name: 'mark.name'},
-                    /*{data: 'mark.building.name', name: 'mark.building.name'},
-                    {data: 'mark.building.zone.name', name: 'mark.building.zone.name'},
-                    {data: 'mark.building.zone.job.contract.Name', name: 'mark.building.zone.job.contract.Name'},*/
                     {
                         data: 'status',
                         name: 'status_id',
@@ -510,7 +462,7 @@
                         orderable: false
                     }
                 ],
-                order: [[1, "desc"]]
+                order: [[1, "asc"]]
             });
 
             $('#job_id').change(function() {
@@ -586,43 +538,7 @@
             });
 
             $('#get_pieces_btn').click(function() {
-
                 var status_id = $("#status_id").val();
-                /*alert(status_id)
-                pieces_table.ajax.data.status_id = status_id;*/
-                /*var building_id = parseInt($("#building_id").val());
-                var status_id = $("#status_id").val();
-                // pieces_table.clear();
-                if(isNaN(building_id) || building_id < 1){
-                    showError("Error",'Kindly Select Building');
-                    return false;
-                }
-                localStorage.setItem('building_id',building_id);
-                localStorage.setItem('status_id',status_id);
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: "{{ route('pieces.get')}}",
-                    dataType: 'json',
-                    type: 'POST',
-                    data: {
-                        building_id,
-                        status_id
-                    },
-                    beforeSend: function() {
-                        blockElement($('body'));
-                    },
-                    success: function(data) {
-                        reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
-                    },
-                    error: function() {
-                        showError('error','Unexpected error occurred');
-                    },
-                    complete:function(){
-                        $('body').unblock();
-                    }
-                });*/
                 pieces_table.draw();
             });
 
@@ -699,15 +615,8 @@
         });
 
         function print_barcode(code){
-            JsBarcode("#item_barcode", code, {
-                format: "CODE128",
-                width: 1.5,
-                height:50,
-                lineColor: "#000",
-                fontOptions:"normal",
-                font:"arial",
-                fontSize:17
-            });
+            $("div#item_barcode").empty();
+            new QRCode($("div#item_barcode")[0], code);
             $('div#modal_barcode').modal();
         }
 
@@ -723,7 +632,7 @@
                 a.document.write('</div>');
             }else{
                 a.document.write('<table style="width: 100%;">');
-                for(rcount=1;rcount<=6;rcount++){
+                for(rcount=1;rcount<=3;rcount++){
                     a.document.write('<tr>');
                     for(ccount=1;ccount<=3;ccount++){
                         a.document.write('<td>');
@@ -740,83 +649,22 @@
             a.print();
         });
 
-
-        function reloadPiecesTable(table/*, building, pieces, status*/){
+        function reloadPiecesTable(table){
             let pageNum = table.page();
             table.page(pageNum);
             table.draw('page');
-            // table.draw();
-            /*let serial  = 1;
-            let pageNum = table.page();
-
-            table.clear();
-            if(typeof(pieces) != "undefined" && pieces.length > 0){
-                for(idx in pieces){
-                    let rowArray = [
-                        serial++,
-                        pieces[idx].revision,
-                        pieces[idx].barcode,
-                        pieces[idx].mark.name,
-                        // pieces[idx].mark.profile_name.name,
-                        // pieces[idx].mark.profile_size.name,
-                        // pieces[idx].mark.length,
-                        // pieces[idx].mark.area,
-                        // pieces[idx].mark.weight,
-                        `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`,
-
-                    ]
-
-                    //preparation check
-                    rowArray = rowArray.concat( (pieces[idx]));
-
-                    //fitup check
-                    rowArray = rowArray.concat(getFetupStatus(pieces[idx]));
-
-                    //Welding check
-                    rowArray = rowArray.concat(getWeldingStatus(pieces[idx]));
-
-                    //Galvanization
-                    rowArray = rowArray.concat(getGalvanizationStatus(pieces[idx]));
-
-                    //Painting
-                    rowArray = rowArray.concat(getPaintingStatus(pieces[idx]));
-
-                    //Packing
-                    rowArray = rowArray.concat(getPackingStatus(pieces[idx]));
-
-                    //Storing In
-                    rowArray = rowArray.concat(getStoringInStatus(pieces[idx]));
-
-                    //Storing Out
-                    rowArray = rowArray.concat(getStoringOutStatus(pieces[idx]));
-
-                    //Shipping
-                    rowArray = rowArray.concat(getShippingStatus(pieces[idx]));
-
-                    //Delivery
-                    rowArray = rowArray.concat(getDeliveryStatus(pieces[idx]));
-
-                    //Return
-                    rowArray = rowArray.concat(getReturnStatus(pieces[idx]));
-
-                    //Options
-                    rowArray = rowArray.concat(getPieceOptions(pieces[idx]));
-
-                    table.row.add(rowArray);
-                }
-            }
-            table.draw();
-            table.page(pageNum);
-            table.draw('page');*/
         }
 
-        function showPieceDetails(barcode,profName,profSize,length,area,weight) {
-            $('table#piece_details_table tbody tr:eq(0) td').html(barcode);
-            $('table#piece_details_table tbody tr:eq(1) td').html(profName);
-            $('table#piece_details_table tbody tr:eq(2) td').html(profSize);
-            $('table#piece_details_table tbody tr:eq(3) td').html(length);
-            $('table#piece_details_table tbody tr:eq(4) td').html(area);
-            $('table#piece_details_table tbody tr:eq(5) td').html(weight);
+        function showPieceDetails(barcode,profName,profSize,length,area,weight,building,zone,job) {
+            $('table#piece_details_table tbody tr:eq(0) td:eq(0)').html(barcode);
+            $('table#piece_details_table tbody tr:eq(0) td:eq(1)').html(profName);
+            $('table#piece_details_table tbody tr:eq(1) td:eq(0)').html(profSize);
+            $('table#piece_details_table tbody tr:eq(1) td:eq(1)').html(length);
+            $('table#piece_details_table tbody tr:eq(2) td:eq(0)').html(area);
+            $('table#piece_details_table tbody tr:eq(2) td:eq(1)').html(weight);
+            $('table#piece_details_table tbody tr:eq(3) td:eq(0)').html(building);
+            $('table#piece_details_table tbody tr:eq(3) td:eq(1)').html(zone);
+            $('table#piece_details_table tbody tr:eq(4) td:eq(0)').html(job);
             $('button.btn_options_popover').popover('hide');
             $('div#piece_details_modal').modal();
         }

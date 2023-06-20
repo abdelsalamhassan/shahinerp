@@ -571,7 +571,10 @@
                 '${piece.mark.profile_size.name}',
                 '${piece.mark.length.value}',
                 '${piece.mark.area}',
-                '${piece.mark.weight}'
+                '${piece.mark.weight}',
+                '${piece.mark.building.name}',
+                '${piece.mark.building.zone.name}',
+                '${piece.mark.building.zone.job.contract.Name}'
                 )">
                     <i class="fa fa-info-circle"></i>
                 </button>
@@ -615,9 +618,6 @@
                 id      : piece_id,
                 action  : actionType
             }
-            if($('#piece_table').length===0){
-                dataObject.status_id   = localStorage.getItem('status_id')
-            }
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -635,7 +635,7 @@
                         if($('#pieces_table').length===1){
                             reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
                         }else if($('#piece_table').length===1){
-                            reloadPiecetable(data.pieces[0])
+                            $('input#piece_barcode').trigger('change');
                         }
                     } else {
                         showError("Error", data.message);
@@ -714,7 +714,7 @@
                         if($('#pieces_table').length===1){
                             reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
                         }else if($('#piece_table').length===1){
-                            reloadPiecetable(data.pieces[0])
+                            $('input#piece_barcode').trigger('change');
                         }
                     }
                 },
