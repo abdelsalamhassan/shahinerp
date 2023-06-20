@@ -24,7 +24,7 @@ class TrafficViolationTypeController extends Controller
             abort(403);
         }
         $violationTypes = TrafficViolationType::with('user');
-        $pageTitle      = 'أنواع المخالفات المرورية';
+        $pageTitle      = __('vms::vehicle.Violations Types');
         $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($violationTypes)

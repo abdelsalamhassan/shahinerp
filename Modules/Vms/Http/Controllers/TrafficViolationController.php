@@ -30,7 +30,7 @@ class TrafficViolationController extends Controller
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers        = VehicleDriver::all();
         $violations     = TrafficViolation::with(['violationType','vehicle','driver','user'])->get();
-        $pageTitle      = 'المخالفات المرورية';
+        $pageTitle      = __('vms::vehicle.Violations Traffic');
         $lang           = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($violations)
@@ -52,12 +52,40 @@ class TrafficViolationController extends Controller
                 ->editColumn('is_paid', function($violation){
                    // return $lang=='en'?$vModel->tradeMark->vehicle_trademark_en:$vModel->tradeMark->vehicle_trademark_ar;
                    if($violation->is_paid){
-                    return'<span class="label label-success font-15 bold">مسددة</span>';
+                    return'<span class="label label-success font-15 bold">'.__('vms::vehicle.Paied').'</span>';
                    }else{
-                    return '<span class="label label-danger font-15 bold">غير مسددة</span>';
+                    return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.Not Paied').'</span>';
                    }
                 })
-                ->rawColumns(['tbl_options' , 'is_paid'])
+                ->editColumn('violation_type.violation_type_name_ar', function($violation) use($lang){
+                   if($lang=='en'){
+                    return $violation->violationType->violation_type_name_en;
+                   }else{
+                    return $violation->violationType->violation_type_name_ar;
+                   }
+                })
+                ->editColumn('driver.employee_name_ar', function($violation) use($lang){
+                    if($lang=='en'){
+                     return $violation->driver->employee_name_en;
+                    }else{
+                     return $violation->driver->employee_name_ar;
+                    }
+                 })
+                 ->editColumn('vehicle.vehicle_plate_char_ar', function($violation) use($lang){
+                    if($lang=='en'){
+                     return $violation->vehicle->vehicle_plate_char_en;
+                    }else{
+                     return $violation->vehicle->vehicle_plate_char_ar;
+                    }
+                 })
+                 ->editColumn('vehicle.vehicle_plate_no_ar', function($violation) use($lang){
+                    if($lang=='en'){
+                     return $violation->vehicle->vehicle_plate_no_en;
+                    }else{
+                     return $violation->vehicle->vehicle_plate_no_ar;
+                    }
+                 })
+                ->rawColumns(['tbl_options' , 'is_paid' , 'violation_type.violation_type_name_ar' , 'driver.employee_name_ar' , 'vehicle.vehicle_plate_char_ar' , 'vehicle.vehicle_plate_no_ar' ])
                 ->addIndexColumn()
                 ->make(true);
         }

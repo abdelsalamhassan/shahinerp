@@ -229,7 +229,7 @@
                   @csrf
                   <input type="hidden" name="vehicleAuthorizationsId" id="vehicleAuthorizationsId" class="form-control" value="0">
                   <div class="form-group col-md-6">
-                    <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}رقم المركبة</label>
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Vehicle Number')}}</label>
                     <select name="vehicle_id" id="vehicle_id" required class="optional" style="direction: ltr">
                         <option></option>
                         @forelse($vehicles as $vehicle)
@@ -249,32 +249,32 @@
                     </select>
                  </div>
                  <div class="form-group col-md-6">
-                    <label class="control-label mb-10 text-left">تاريخ البدء</label>
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Start Date')}}</label>
                     <input name="start_date"  id="start_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('start_date') }}" required>
                 </div>
                 <div class="form-group col-md-6">
-                    <label class="control-label mb-10 text-left">تاريخ الإنتهاء</label>
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.End Date')}}</label>
                     <input name="end_date" id="end_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('end_date') }}" required>
                 </div>
                 <div class="form-group">
-                    <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}نوع التفويض</label>
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Authorization Type')}}</label>
                     <div class="radio-list">
                         <div class="radio-inline pl-0">
                                 <span class="radio radio-primary">
                                     <input type="radio" name="is_international" id="auth_type_int" value="0" checked>
-                                    <label for="auth_type_int">محلى</label>
+                                    <label for="auth_type_int">{{__('vms::vehicle.Local')}}</label>
                                 </span>
                         </div>
                         <div class="radio-inline">
                                 <span class="radio radio-primary">
                                     <input type="radio" name="is_international" id="auth_type_loc" value="1">
-                                    <label for="auth_type_loc">دولى</label>
+                                    <label for="auth_type_loc">{{__('vms::vehicle.International')}}</label>
                                 </span>
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}ملاحظات</label>
+                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.Notes')}}</label>
                     <textarea name="notes" id="notes" class="form-control" rows="3" style="resize: none;">{{ old('notes') }}</textarea>
                 </div>
               </form>
