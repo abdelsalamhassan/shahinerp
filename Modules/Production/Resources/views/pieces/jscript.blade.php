@@ -553,7 +553,7 @@
                 <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${piece.barcode}')">
                     <i class="fa fa-qrcode"></i>
                 </button>
-                <a href=" {{route('pieces.edit','' )}}/${piece.id}" title="Edit Piece Data">
+                <a href="{{route('pieces.edit','' )}}/${piece.id}" class="btn_edit_single_piece" title="Edit Piece Data">
                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                         <i class="fa fa-pencil"></i>
                     </button>

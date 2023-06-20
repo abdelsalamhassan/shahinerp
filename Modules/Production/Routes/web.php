@@ -194,8 +194,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('/pieces', 'PiecesController@index');
     Route::get('/pieces/track' , 'PiecesController@trackPiece')->name('pieces.track');
-    Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
-    Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
+//    Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
+    Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.store');
     Route::post('/pieces/logs', 'PiecesController@getPieceLogs')->name('pieces.logs');
     Route::post('/pieces', 'PiecesController@getPieces')->name('pieces.get');
     Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');

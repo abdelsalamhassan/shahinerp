@@ -79,25 +79,6 @@ class PiecesController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        if (!Auth::user()->hasPermission('Pieces', 'Create')) {
-            abort(403);
-        }
-        $pageTitle    = "Add Single Piece" ;
-        $jobs         = Job::with('contract')->get();
-        $profileNames = ProfileName::all();
-        $profileSizes = ProfileSize::all();
-        $pieceMarks   = PieceMark::all();
-        $buildings    = Building::all();
-        $zones        = Zone::all();
-        return view('production::pieces.singlePiece',compact('pageTitle','jobs','profileNames','profileSizes','pieceMarks','buildings','zones'));
-    }
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
@@ -115,7 +96,7 @@ class PiecesController extends Controller
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
             'quantity'         => 'required|integer|min:1'
         ]);
-        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_mark_exist = PieceMark::find($request->piece_mark_id);
 
         DB::beginTransaction();
         try {
@@ -131,10 +112,20 @@ class PiecesController extends Controller
             }
             $piece->save();
             DB::commit();
-            return redirect('/production/pieces/')->with(['success_msg' => 'Piece Added Successfully']);
+
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'Piece Added Successfully',
+            ],200);
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error_msg' => 'Failed to import data']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Failed to add piece',
+            ],500);
         }
     }
 
@@ -148,15 +139,20 @@ class PiecesController extends Controller
         if (!Auth::user()->hasPermission('Pieces', 'Update')) {
             abort(403);
         }
-        $pageTitle = "Edit Piece";
-        $piece         = Piece::findOrFail($piece);
-        $jobs         = Job::with('contract')->get();
-        $profileNames = ProfileName::all();
-        $profileSizes = ProfileSize::all();
-        $pieceMarks   = PieceMark::all();
-        $buildings    = Building::all();
-        $zones        = Zone::all();
-        return view('production::pieces.edit',compact('pageTitle','piece','jobs','profileNames','profileSizes','pieceMarks','buildings','zones'));
+        $piece         = Piece::with('mark.building.zone.job')->find($piece);
+        if(!$piece){
+
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => 'Piece Not Found',
+            ],404);
+        }
+        return response()->json([
+            'success'   => true,
+            'status'    => 200,
+            'data'      => ['piece'=>$piece]
+        ],200);
     }
 
     /**
@@ -177,7 +173,7 @@ class PiecesController extends Controller
             'building_id' => 'required|integer|exists:buildings,id',
             'piece_mark_id' => 'required|integer|exists:piece_marks,id',
         ]);
-        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_mark_exist = PieceMark::find($request->piece_mark_id);
 
         $piece->mark_id = $piece_mark_exist->id;
         $piece->revision = $request->revision_num;
@@ -186,11 +182,18 @@ class PiecesController extends Controller
         $piece->updated_by = auth()->id();
         $updated = empty($diffs) ?: $piece->save();
         if ($updated) {
-            return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'Piece Updated Successfully',
+            ],200);
         } else {
-            return back()->withErrors(['error_msg' => 'Failed To Edit Piece']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => 'Failed To Update Piece',
+            ],500);
         }
-
     }
 
     /**
