@@ -8,7 +8,7 @@ namespace App\Models\Store3;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
-use MichaelAChrisco\readonly\ReadOnlyTrait;
+use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Retrieve;
 
 /**
