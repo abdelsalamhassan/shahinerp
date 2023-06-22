@@ -524,6 +524,14 @@
                 </div>--}}
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
+                        <div style="text-align:{{($lang=='ar')?'left':'right'}};">
+                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#externalVehicleModal" >
+                               <span>اضافه مركبة خارجية</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                            </button>
+                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleModal" >
+                                <span>اضافه مركبة</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                            </button>
+                        </div>
                         <div  class="pills-struct">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="vehicles_tables_tab_menu">
                                 <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="vehicles_table_tab_lnk" href="#vehicles_table_tab">بيانات المركبات</a></li>
@@ -1096,27 +1104,234 @@
                 <div class="modal-body">
                     <form id="frm_add_vehicle_attachment">
                         <input type="hidden" name="attachment_vehicle_id" id="attachment_vehicle_id" />
-                        <div class="form-group">
-                            <label  for ="attachment_type_id" class="control-label mb-10">نوع المرفق :</label>
-                            <select name="attachment_type_id" id="attachment_type_id" class="select2" required>
-                                @forelse($vehicleAttachmentTypes as $attachmentType)
-                                    <option value="{{$attachmentType->id}}">{{ $attachmentType->attachment_type_ar }}</option>
-                                @empty
-                                @endforelse
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
-                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">Select file</span> <span class="fileinput-exists btn-text">Change</span>
-                                <input type="file" name="vehicle_attachment" id="vehicle_attachment" class="upload">
-                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> Remove</span></a>
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_type_id')}}</label>
+                                    <select name="vehicle_type_id" id="vehicle_type_id" class="select2" required>
+                                        @forelse($vehicleTypes as $vehicleType)
+                                            <option value="{{$vehicleType->id}}" @if($vehicleType->id == old('vehicle_type_id')) selected @endif>{{ $vehicleType->vehicle_type_ar }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
+                                    <select name="vehicle_trademark_id" id="vehicle_trademark_id" class="select2" required>
+                                        @forelse($vehicleTrademarks as $vehicleTrademark)
+                                            <option value="{{$vehicleTrademark->id}}" @if($vehicleTrademark->id == old('vehicle_trademark_id')) selected @endif>{{$vehicleTrademark->vehicle_trademark_ar }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_model_id')}}</label>
+                                    <select name="vehicle_model_id" id="vehicle_model_id" class="select2" required>
+                                        @forelse($vehicleModels as $vehicleModel)
+                                            <option value="{{$vehicleModel->id}}" @if($vehicleModel->id == old('vehicle_model_id')) selected @endif>{{$vehicleModel->vehicle_model_ar }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_color_id')}}</label>
+                                    <div class="row">
+                                        <div class="col-md-10">
+                                            <select name="vehicle_color_id" id="vehicle_color_id" class="select2" required>
+                                                @forelse($vehicleColors as $vehicleColor)
+                                                    <option title="{{$vehicleColor->vehicle_color_hex}}" value="{{$vehicleColor->id}}" @if($vehicleColor->id == old('vehicle_color_id')) selected @endif>{{$vehicleColor->vehicle_color_ar }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2 pl-0"><div id="icolor_preview" style="background-color: {{$vehicleColors[0]->vehicle_color_hex}};"></div></div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_manufacturing_year')}}</label>
+                                    <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2optional" >
+                                        <option></option>
+                                        @for($year = (intval(date('Y'))+20);$year>=1970;$year--)
+                                            <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year')) selected @endif>{{$year }}</option>
+                                        @endfor
+                                    </select>
+                                </div>
+                                {{--<div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">وصف المركبة</label>
+                                    <input name="vehicle_description" id="vehicle_description" type="text" class="form-control input-sm" value="{{ old('vehicle_status_en') }}" readonly required>
+                                </div>--}}
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_status_id')}}</label>
+                                    <select name="vehicle_status_id" id="vehicle_status_id" class="select2" required>
+                                        @forelse($vehicleStatuses as $vehicleStatus)
+                                            <option value="{{$vehicleStatus->id}}" @if($vehicleStatus->id == old('vehicle_status_id')) selected @endif>{{ $vehicleStatus->vehicle_status_ar }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_en')}}</label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <input name="vehicle_plate_char_en" id="vehicle_plate_char_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_en') }}" required maxlength="3" placeholder="ABC">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input name="vehicle_plate_no_en" id="vehicle_plate_no_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_en') }}" required maxlength="4" placeholder="1234">
+                                        </div>
+                                        <div class="col-md-4">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_GPS_serial')}}</label>
+                                    <input name="vehicle_GPS_serial" type="text" class="form-control input-sm" value="{{ old('vehicle_GPS_serial') }}" >
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
+                                    <select name="vehicle_driver_id" id="vehicle_driver_id">
+                                        <option></option>
+                                        @forelse($vehicleDrivers as $vehicleDriver)
+                                            <option value="{{$vehicleDriver->id}}" @if($vehicleDriver->id == old('vehicle_driver_id')) selected @endif>{{$vehicleDriver->employee_id.' - '.$vehicleDriver->employee_name_ar }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_service_location_id')}}</label>
+                                    <select name="vehicle_service_location_id" id="vehicle_service_location_id" class="select2" required>
+                                        @forelse($vehicleServiceLocations as $serviceLocation)
+                                            <option value="{{$serviceLocation->id}}" @if($serviceLocation->id == old('vehicle_service_location_id')) selected @endif>{{ $serviceLocation->vehicle_service_location_ar }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_policy_id')}}</label>
+                                    <select name="vehicle_insurance_policy_id" id="vehicle_insurance_policy_id">
+                                        <option></option>
+                                        @forelse($vehicleInsurancePolicies as $insurancePolicy)
+                                            <option value="{{$insurancePolicy->id}}" @if($insurancePolicy->id == old('vehicle_insurance_policy_id')) selected @endif>{{ $insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$insurancePolicy->expiry_date }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_type_id')}}</label>
+                                    <select name="vehicle_insurance_type_id" id="vehicle_insurance_type_id" class="select2" required>
+                                        @forelse($vehicleInsuranceTypes as $insuranceType)
+                                            <option value="{{$insuranceType->id}}" @if($insuranceType->id == old('vehicle_insurance_type_id')) selected @endif>{{ $insuranceType->vehicle_insurance_type_ar }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_ar')}}</label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <input name="vehicle_plate_char_ar" id="vehicle_plate_char_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_ar') }}" readonly maxlength="8" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input name="vehicle_plate_no_ar" id="vehicle_plate_no_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_ar') }}" readonly maxlength="3" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_owner_id')}}</label>
+                                    <select name="vehicle_owner_id" id="vehicle_owner_id" class="select2" required>
+                                        @forelse($vehicleOwners as $vehicleOwner)
+                                            {{-- <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }}</option> --}}
+                                            <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }} -- {{$vehicleOwner->vehicle_owner_identity}}</option>
+
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_ownership_status_id')}}</label>
+                                    <select name="vehicle_ownership_status_id" id="vehicle_ownership_status_id" class="select2" required>
+                                        @forelse($vehicleOwnershipStatuses as $ownershipStatus)
+                                            <option value="{{$ownershipStatus->id}}" @if($ownershipStatus->id == old('vehicle_ownership_status_id')) selected @endif>{{ $ownershipStatus->vehicle_ownership_status_ar }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_chassis_number')}}</label>
+                                    <input name="vehicle_chassis_number" type="text" class="form-control input-sm" value="{{ old('vehicle_chassis_number') }}" >
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_engine_number')}}</label>
+                                    <input name="vehicle_engine_number" type="text" class="form-control input-sm" value="{{ old('vehicle_engine_number') }}" >
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_gear_number')}}</label>
+                                    <input name="vehicle_gear_number" type="text" class="form-control input-sm" value="{{ old('vehicle_gear_number') }}" >
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_weight')}}</label>
+                                    <input name="vehicle_weight" type="number" min="1" step="1"  class="form-control input-sm" value="{{ old('vehicle_weight') }}" >
+                                </div>
+                                {{--<div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_number')}}</label>
+                                    <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ old('vehicle_license_number') }}" >
+                                </div>--}}
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_end_date')}}</label>
+                                    <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_license_end_date') }}" >
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_periodic_inspection_end_date')}}</label>
+                                    <input name="vehicle_periodic_inspection_end_date" id="vehicle_periodic_inspection_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_periodic_inspection_end_date') }}" >
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_start_date')}}</label>
+                                    <input name="vehicle_balance_card_start_date" id="vehicle_balance_card_start_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_start_date') }}" >
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_end_date')}}</label>
+                                    <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_end_date') }}" >
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_working_status')}}</label>
+                                    <div>
+                                        <input name="vehicle_working_status" type="checkbox" value="1" checked="checked" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_current_price')}}</label>
+                                    <div>
+                                        <input name="vehicle_current_price" id="vehicle_current_price" type="number" value="{{old('vehicle_current_price')}}" min="1" step="0.01" class="form-control"  />
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-2">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_serial_number')}}</label>
+                                    <div>
+                                        <input name="vehicle_serial_number" id="vehicle_serial_number" type="text" value="{{old('vehicle_serial_number')}}" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-md-12">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
+
+                                    <textarea name="vehicle_notes" class="form-control" rows="3" style="resize: none;">{{ old('vehicle_notes') }}</textarea>
+                                </div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label for="attachment_notes" class="control-label mb-10">الملاحظات:</label>
-                            <textarea class="form-control" name="attachment_notes" id="attachment_notes" style="resize: vertical; "></textarea>
+                        <div class="form-actions">
+                            <div class="form-group mb-0">
+                                <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_new_vehicle_details')}}</button>
+                            </div>
                         </div>
                         <div class="form-group">
                             <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
@@ -1298,6 +1513,318 @@
             </div>
         </div>
     </div>
+
+
+    <div class="modal fade" id="vehicleModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" >
+        <div class="modal-dialog" role="document" style="width: 60%;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Vehicle')}}</h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
+            </div>
+            <div class="modal-body">
+                <form action="{{url('/vms')}}/Vehicles" method="post">
+                    @csrf
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_type_id')}}</label>
+                                <select name="vehicle_type_id" id="vehicle_type_id" class="select2" required>
+                                    @forelse($vehicleTypes as $vehicleType)
+                                        <option value="{{$vehicleType->id}}" @if($vehicleType->id == old('vehicle_type_id')) selected @endif>{{ $vehicleType->vehicle_type_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
+                                <select name="vehicle_trademark_id" id="vehicle_trademark_id" class="select2" required>
+                                    @forelse($vehicleTrademarks as $vehicleTrademark)
+                                        <option value="{{$vehicleTrademark->id}}" @if($vehicleTrademark->id == old('vehicle_trademark_id')) selected @endif>{{$vehicleTrademark->vehicle_trademark_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_model_id')}}</label>
+                                <select name="vehicle_model_id" id="vehicle_model_id" class="select2" required>
+                                    @forelse($vehicleModels as $vehicleModel)
+                                        <option value="{{$vehicleModel->id}}" @if($vehicleModel->id == old('vehicle_model_id')) selected @endif>{{$vehicleModel->vehicle_model_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_color_id')}}</label>
+                                <div class="row">
+                                    <div class="col-md-10">
+                                        <select name="vehicle_color_id" id="vehicle_color_id" class="select2" required>
+                                            @forelse($vehicleColors as $vehicleColor)
+                                                <option title="{{$vehicleColor->vehicle_color_hex}}" value="{{$vehicleColor->id}}" @if($vehicleColor->id == old('vehicle_color_id')) selected @endif>{{$vehicleColor->vehicle_color_ar }}</option>
+                                            @empty
+                                            @endforelse
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2 pl-0"><div id="icolor_preview" style="background-color: {{$vehicleColors[0]->vehicle_color_hex}};"></div></div>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_manufacturing_year')}}</label>
+                                <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2optional" >
+                                    <option></option>
+                                    @for($year = (intval(date('Y'))+20);$year>=1970;$year--)
+                                        <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year')) selected @endif>{{$year }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            {{--<div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">وصف المركبة</label>
+                                <input name="vehicle_description" id="vehicle_description" type="text" class="form-control input-sm" value="{{ old('vehicle_status_en') }}" readonly required>
+                            </div>--}}
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_status_id')}}</label>
+                                <select name="vehicle_status_id" id="vehicle_status_id" class="select2" required>
+                                    @forelse($vehicleStatuses as $vehicleStatus)
+                                        <option value="{{$vehicleStatus->id}}" @if($vehicleStatus->id == old('vehicle_status_id')) selected @endif>{{ $vehicleStatus->vehicle_status_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_en')}}</label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input name="vehicle_plate_char_en" id="vehicle_plate_char_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_en') }}" required maxlength="3" placeholder="ABC">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input name="vehicle_plate_no_en" id="vehicle_plate_no_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_en') }}" required maxlength="4" placeholder="1234">
+                                    </div>
+                                    <div class="col-md-4">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_GPS_serial')}}</label>
+                                <input name="vehicle_GPS_serial" type="text" class="form-control input-sm" value="{{ old('vehicle_GPS_serial') }}" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
+                                <select name="vehicle_driver_id" id="vehicle_driver_id">
+                                    <option></option>
+                                    @forelse($vehicleDrivers as $vehicleDriver)
+                                        <option value="{{$vehicleDriver->id}}" @if($vehicleDriver->id == old('vehicle_driver_id')) selected @endif>{{$vehicleDriver->employee_id.' - '.$vehicleDriver->employee_name_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_service_location_id')}}</label>
+                                <select name="vehicle_service_location_id" id="vehicle_service_location_id" class="select2" required>
+                                    @forelse($vehicleServiceLocations as $serviceLocation)
+                                        <option value="{{$serviceLocation->id}}" @if($serviceLocation->id == old('vehicle_service_location_id')) selected @endif>{{ $serviceLocation->vehicle_service_location_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_policy_id')}}</label>
+                                <select name="vehicle_insurance_policy_id" id="vehicle_insurance_policy_id">
+                                    <option></option>
+                                    @forelse($vehicleInsurancePolicies as $insurancePolicy)
+                                        <option value="{{$insurancePolicy->id}}" @if($insurancePolicy->id == old('vehicle_insurance_policy_id')) selected @endif>{{ $insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$insurancePolicy->expiry_date }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4" style="margin-top: -88px">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_type_id')}}</label>
+                                <select name="vehicle_insurance_type_id" id="vehicle_insurance_type_id" class="select2" required>
+                                    @forelse($vehicleInsuranceTypes as $insuranceType)
+                                        <option value="{{$insuranceType->id}}" @if($insuranceType->id == old('vehicle_insurance_type_id')) selected @endif>{{ $insuranceType->vehicle_insurance_type_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_ar')}}</label>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <input name="vehicle_plate_char_ar" id="vehicle_plate_char_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_ar') }}" readonly maxlength="8" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input name="vehicle_plate_no_ar" id="vehicle_plate_no_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_ar') }}" readonly maxlength="3" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_owner_id')}}</label>
+                                <select name="vehicle_owner_id" id="vehicle_owner_id" class="select2" required>
+                                    @forelse($vehicleOwners as $vehicleOwner)
+                                        {{-- <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }}</option> --}}
+                                        <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }} -- {{$vehicleOwner->vehicle_owner_identity}}</option>
+
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_ownership_status_id')}}</label>
+                                <select name="vehicle_ownership_status_id" id="vehicle_ownership_status_id" class="select2" required>
+                                    @forelse($vehicleOwnershipStatuses as $ownershipStatus)
+                                        <option value="{{$ownershipStatus->id}}" @if($ownershipStatus->id == old('vehicle_ownership_status_id')) selected @endif>{{ $ownershipStatus->vehicle_ownership_status_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_chassis_number')}}</label>
+                                <input name="vehicle_chassis_number" type="text" class="form-control input-sm" value="{{ old('vehicle_chassis_number') }}" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_engine_number')}}</label>
+                                <input name="vehicle_engine_number" type="text" class="form-control input-sm" value="{{ old('vehicle_engine_number') }}" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_gear_number')}}</label>
+                                <input name="vehicle_gear_number" type="text" class="form-control input-sm" value="{{ old('vehicle_gear_number') }}" >
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_weight')}}</label>
+                                <input name="vehicle_weight" type="number" min="1" step="1"  class="form-control input-sm" value="{{ old('vehicle_weight') }}" >
+                            </div>
+                            {{--<div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_number')}}</label>
+                                <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ old('vehicle_license_number') }}" >
+                            </div>--}}
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_end_date')}}</label>
+                                <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_license_end_date') }}" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_periodic_inspection_end_date')}}</label>
+                                <input name="vehicle_periodic_inspection_end_date" id="vehicle_periodic_inspection_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_periodic_inspection_end_date') }}" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_start_date')}}</label>
+                                <input name="vehicle_balance_card_start_date" id="vehicle_balance_card_start_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_start_date') }}" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_end_date')}}</label>
+                                <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_end_date') }}" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_working_status')}}</label>
+                                <div>
+                                    <input name="vehicle_working_status" type="checkbox" value="1" checked="checked" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_current_price')}}</label>
+                                <div>
+                                    <input name="vehicle_current_price" id="vehicle_current_price" type="number" value="{{old('vehicle_current_price')}}" min="1" step="0.01" class="form-control"  />
+                                </div>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_serial_number')}}</label>
+                                <div>
+                                    <input name="vehicle_serial_number" id="vehicle_serial_number" type="text" value="{{old('vehicle_serial_number')}}" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-12">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
+
+                                <textarea name="vehicle_notes" class="form-control" rows="3" style="resize: none;">{{ old('vehicle_notes') }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- <div class="form-actions">
+                        <div class="form-group mb-0">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_new_vehicle_details')}}</button>
+                        </div>
+                    </div> --}}
+                </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleModelsSave" type="submit" form="vehicleDriversForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="modal fade" id="externalVehicleModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add Vehicle Driver')}}</h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
+            </div>
+            <div class="modal-body">
+              <form id="vehicleDriversForm" method="POST" role="form">
+                  @csrf
+                  <input type="hidden" name="vehicleDriversId" id="vehicleDriversId" class="form-control" value="0">
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Job Number')}}</label>
+                    <input type="text"  name="employee_id" id="employee_id" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Driver Name - Arabic')}}</label>
+                    <input type="text"  name="employee_name_ar" id="employee_name_ar" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Driver Name - English')}}</label>
+                    <input type="text"  name="employee_name_en" id="employee_name_en" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Identity Number')}}</label>
+                    <input type="text"  name="employee_identity" id="employee_identity" class="form-control"  value=""/>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Phone Number')}}</label>
+                    <input type="text"  name="employee_mobile_number" id="employee_mobile_number" class="form-control"  value=""/>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleModelsSave" type="submit" form="vehicleDriversForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
 
 @endsection
 

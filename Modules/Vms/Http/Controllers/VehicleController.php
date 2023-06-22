@@ -125,10 +125,11 @@ class VehicleController extends Controller
         $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
 
         $pageTitle  = 'المركبات';
+        $lang      = app()->getLocale();
         return view('vms::vehicles.index',compact([
             'pageTitle','vehicles','soldVehicles','externalVehicles','vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
             'vehicleInsurancePolicies','vehicleInsuranceTypes','vehicleStatuses','vehicleServiceLocations','vehicleAttachmentTypes','vehicleKeyTypes','vehicleAccessoryTypes',
-            'vehicleOwnershipStatuses','stolenVehicles'
+            'vehicleOwnershipStatuses','stolenVehicles' , 'lang'
         ]));
     }
 
