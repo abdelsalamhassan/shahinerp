@@ -30,7 +30,7 @@ class RetieveAccessoriesController extends Controller
     public function store(Request $request, Retrieve $retrieve)
     {
 
-        if (!Auth::user()->hasPermission('Retrieve Accessory ', 'Create') ) {
+        if (!Auth::user()->hasPermission('Retrieve Accessory', 'Create') ) {
             abort(403);
         }
         $request->validate([
@@ -94,7 +94,7 @@ class RetieveAccessoriesController extends Controller
     public function destroy(Retrieve $retrieve, $id, $type)
     {
 
-        if (!Auth::user()->hasPermission('Retrieve Accessory ', 'Delete') ) {
+        if (!Auth::user()->hasPermission('Retrieve Accessory', 'Delete') ) {
             abort(403);
         }
         if ($retrieve->created_by != Auth()->id()) {

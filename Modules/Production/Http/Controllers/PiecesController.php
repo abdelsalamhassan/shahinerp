@@ -752,7 +752,6 @@ class PiecesController extends Controller
         $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)
                                   ->where('accessory_id',$request->retrieve_item_id)->first();
 
-//        dd($packing_item , $retrieve_item , $request->retrieve_item_id , $request->all());
         if ($packing_item){
             if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
                 abort(403);
