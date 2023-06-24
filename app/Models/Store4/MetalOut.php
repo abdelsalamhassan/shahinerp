@@ -13,6 +13,7 @@ use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\QcStatus;
+use Modules\Production\Entities\Retrieve;
 
 /**
  * Class MetalOut
@@ -40,6 +41,7 @@ class MetalOut extends Model
 	protected $connection = 'mysql3';
 	protected $table = 'metal_out';
     protected $guarded = [];
+    const CREATED_AT = 'create_date';
 	public $timestamps = false;
 
 	protected $casts = [
@@ -72,6 +74,10 @@ class MetalOut extends Model
     {
         return $this->setConnection('mysql')->belongsToMany(Delivery::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
+//    public function retrieves()
+//    {
+//        return $this->setConnection('mysql')->belongsToMany(Retrieve::class,$this->getConnection('mysql')->getDatabaseName().'.accessory_retrieves','accessory_id','retrieve_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+//    }
 //    public function qcStatus()
 //    {
 //        return $this->setConnection('mysql')->belongsToMany(QcStatus::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','qc_status_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
