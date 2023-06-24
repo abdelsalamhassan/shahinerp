@@ -347,6 +347,10 @@ class RetrievesController extends Controller
 
     public function print(Retrieve $retrieve)
     {
+        if (!Auth::user()->hasPermission('Return ', 'Read')) {
+            abort(403);
+        }
+
         if ($retrieve->created_by != Auth::id()) {
             return back()->with(["error" => "Can't print this Retrieve "]);
         }
@@ -367,6 +371,6 @@ class RetrievesController extends Controller
             return view('production::retrieves.print', compact('pageTitle','retrieve','pieces','sum_total_weight'));
         }
 
-        return back()->withErrors(["error" => "You Must Save This Retrieve First,Before Printting it"]);
+        return back()->withErrors(["error" => "You Must Save This Retrieve First,Before Printing it"]);
     }
 }
