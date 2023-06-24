@@ -6,6 +6,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Modules\Production\Entities\Length;
 use Modules\Production\Http\Requests\LengthRequest;
@@ -20,6 +21,9 @@ class LengthsController extends Controller
      */
     public function index(Request $request)
     {
+        if (!Auth::user()->hasPermission('Lengths', 'Read') && !Auth::user()->hasPermission('Lengths', 'Create')) {
+            abort(403);
+        }
         $pageTitle= __('production::production.all_lengths');
         $lengths= Length::with(['user']);
         if($request->ajax()){
@@ -51,6 +55,9 @@ class LengthsController extends Controller
      */
     public function store(LengthRequest $request)
     {
+        if (!Auth::user()->hasPermission('Lengths', 'Create')) {
+            abort(403);
+        }
         $validatedData= $request->validated();
         try {
             $length= Length::create([
@@ -88,6 +95,9 @@ class LengthsController extends Controller
      */
     public function edit(Request $request)
     {
+        if (!Auth::user()->hasPermission('Lengths', 'Update')) {
+            abort(403);
+        }
         $length_id= Length::find($request->id);
         return response()->json($length_id);
     }
@@ -100,6 +110,9 @@ class LengthsController extends Controller
      */
     public function update(UpdateLengthRequest $request)
     {
+        if (!Auth::user()->hasPermission('Lengths', 'Update')) {
+            abort(403);
+        }
         $length= Length::find($request->length_id);
         $validatedData= $request->validated();
         $length->value = $validatedData['value'] ?? $length->value;
@@ -137,6 +150,9 @@ class LengthsController extends Controller
      */
     public function destroy(Request $request)
     {
+        if (!Auth::user()->hasPermission('Lengths', 'Delete')) {
+            abort(403);
+        }
         $length= Length::find($request->id);
         try {
             if ($length->delete()) {

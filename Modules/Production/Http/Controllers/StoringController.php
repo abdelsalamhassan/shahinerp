@@ -20,6 +20,9 @@ class StoringController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Storing', 'Read')) {
+            abort(403);
+        }
         $pageTitle = "Storing Item";
         $packing = Packing::with('pieces','metalItems','nonMetalItems')->whereNotNull('saved_by')/*->doesntHave('storing')*/->get();
         $storing = Storing::with('packing.pieces','packing.metalItems','packing.nonMetalItems','user')->get();
@@ -43,7 +46,9 @@ class StoringController extends Controller
      */
     public function store(Request $request )
     {
-
+        if (!Auth::user()->hasPermission('Storing', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'packing_id'   => 'required|exists:packings,id|unique:storings',
             'storing_note' => 'nullable'
