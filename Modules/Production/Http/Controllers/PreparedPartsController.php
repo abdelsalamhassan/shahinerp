@@ -21,10 +21,13 @@ class PreparedPartsController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Preparation Parts', 'Read')) {
+            abort(403);
+        }
         $pageTitle  = __('production::production.Material Preparation');
         $jobs       = Job::all();
         $dataFiles  = [];
@@ -45,7 +48,7 @@ class PreparedPartsController extends Controller
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>'
-                            
+
                         ;
                 })
                 ->rawColumns(['tbl_options'])
@@ -117,10 +120,13 @@ class PreparedPartsController extends Controller
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
     public function store(PreparedPartsRequest $request)
     {
+        if (!Auth::user()->hasPermission('Preparation Parts', 'Create')) {
+            abort(403);
+        }
         $part = BuildingPart::whereHas(
             'building.zone.job',function ($q)use($request){
             $q->where('id',$request->job_id);
@@ -172,7 +178,7 @@ class PreparedPartsController extends Controller
                 'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
@@ -192,6 +198,9 @@ class PreparedPartsController extends Controller
      */
     public function edit(Request $request)
     {
+        if (!Auth::user()->hasPermission('Preparation Parts', 'Update')) {
+            abort(403);
+        }
         $part = PreparedPart::findOrFail($request->id);
        $part->load('job','profileSize' , 'grade' , 'length' , 'job.contract');
        if($part->quantity != $part->remaining){
@@ -205,7 +214,7 @@ class PreparedPartsController extends Controller
         return response()->json($part);
        }
     }
-    
+
 
     /**
      * Update the specified resource in storage.
@@ -215,6 +224,9 @@ class PreparedPartsController extends Controller
      */
     public function update(PreparedPartsRequest $request)
     {
+        if (!Auth::user()->hasPermission('Preparation Parts', 'Update')) {
+            abort(403);
+        }
         $part = PreparedPart::findOrFail($request->id);
         if($part->quantity != $part->remaining){
             return response()->json([
@@ -230,7 +242,7 @@ class PreparedPartsController extends Controller
         $part->grade_id        = $request->grade_id;
         $part->quantity        = $request->quantity;
         $part->remaining       = $request->quantity;
-        $part->updated_by      = Auth::id();        
+        $part->updated_by      = Auth::id();
         if($part->save()){
             return response()->json([
                 'success'   => true,
@@ -258,6 +270,9 @@ class PreparedPartsController extends Controller
      */
     public function destroy(Request $request)
     {
+        if (!Auth::user()->hasPermission('Preparation Parts', 'Delete')) {
+            abort(403);
+        }
         $part = PreparedPart::findOrFail($request->id);
         $part->load('job','profileSize' , 'grade' , 'length' , 'job.contract');
           if($part->quantity != $part->remaining){
