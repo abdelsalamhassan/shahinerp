@@ -51,7 +51,7 @@ class RetrievesController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Return ', 'Create')) {
+        if (!Auth::user()->hasPermission('Return', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -254,7 +254,7 @@ class RetrievesController extends Controller
     public function completedSaved(Request $request, Retrieve $retrieve)
     {
 
-        if (!Auth::user()->hasPermission('Return ', 'Create')) {
+        if (!Auth::user()->hasPermission('Return', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -347,7 +347,7 @@ class RetrievesController extends Controller
 
     public function print(Retrieve $retrieve)
     {
-        if (!Auth::user()->hasPermission('Return ', 'Read')) {
+        if (!Auth::user()->hasPermission('Return', 'Read')) {
             abort(403);
         }
 
