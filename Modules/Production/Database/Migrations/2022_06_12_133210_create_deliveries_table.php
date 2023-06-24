@@ -17,8 +17,8 @@ class CreateDeliveriesTable extends Migration
             $table->increments('id');
             $table->string('delivery_date');
             $table->integer('job_id')->unsigned();
-            $table->integer('vehicle_id')->unsigned();
-            $table->integer('driver_id')->unsigned();
+            $table->integer('vehicle_id')->unsigned()->nullable();
+            $table->integer('driver_id')->unsigned()->nullable();
             $table->string('delivery_note_number');
             $table->string('delivery_note_file');
             $table->dateTime('departure_date');
@@ -33,7 +33,9 @@ class CreateDeliveriesTable extends Migration
             $table->double('weight_noload', 15, 4)->default(0);
             $table->double('weight_onload', 15, 4)->default(0);
             $table->double('expected_weight', 15, 4)->default(0);
-
+            // These two columns are used when delivery is by the customer's car.
+            $table->text('vehicle_name')->nullable()->default(null);
+            $table->text('driver_name')->nullable()->default(null);
 
             $table->timestamps();
             $table->softDeletes();
@@ -55,7 +57,7 @@ class CreateDeliveriesTable extends Migration
     public function down()
     {
         Schema::disableForeignKeyConstraints();
-        Schema::dropIfExists('deliveries');    
-        Schema::enableForeignKeyConstraints();                                                                                            
+        Schema::dropIfExists('deliveries');
+        Schema::enableForeignKeyConstraints();
     }
 }

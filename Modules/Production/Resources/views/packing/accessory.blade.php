@@ -20,7 +20,7 @@
                 @foreach($metals as $metal)
                     <option value="{{$metal->id}}"
                             @if($metal->id == old('item_metal_id'))selected @endif >
-                        {{ $metal->product?->description }} -- Project NO :( {{ $metal->project_number }} )--  Issue Qt : ( {{$metal->count_of_pro}} )
+                        {{ $metal->product?->description }} -- Issue Qt : ( {{$metal->count_of_pro}} )
                     </option>
                 @endforeach
             </select>
@@ -32,7 +32,7 @@
             <select name="item_non_metal_id"  id="item_non_metal_id" class="select2 item_non_metal_id "  >
                 @foreach($nonMetals as $nonMetal)
                     <option value="{{$nonMetal->id}}"
-                            @if($nonMetal->id == old('item_non_metal_id'))selected @endif > {{ $nonMetal->product?->description }} -- Project NO :  ( {{ $nonMetal->project_number }} )-- Issue Qt : ( {{$nonMetal->count_of_pro}} )
+                            @if($nonMetal->id == old('item_non_metal_id'))selected @endif > {{ $nonMetal->product?->description }} -- Issue Qt : ( {{$nonMetal->count_of_pro}} )
                     </option>
                 @endforeach
             </select>

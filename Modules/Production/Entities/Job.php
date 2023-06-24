@@ -9,11 +9,19 @@ use Modules\Strumis\Entities\Contract;
 use Modules\production\Entities\Zone;
 use Modules\production\Entities\Delivery;
 use Modules\production\Entities\Retrieve;
+use DateTimeInterface;
+
 
 class Job extends Model
 {
     use SoftDeletes;
     protected $guarded = [];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
+    
 
     public function contract()
     {

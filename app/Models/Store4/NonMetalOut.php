@@ -41,6 +41,8 @@ class NonMetalOut extends Model
     protected $table = 'non_metal_out';
     public $timestamps = false;
 
+    const CREATED_AT = 'create_date';
+
     protected $casts = [
         'pro_id' => 'int',
         'blk_id' => 'int',
@@ -67,6 +69,11 @@ class NonMetalOut extends Model
     {
         return $this->setConnection('mysql')->belongsToMany(Delivery::class, $this->getConnection('mysql')->getDatabaseName() . '.delivery_accessories', 'accessory_id', 'delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at', null);
     }
+
+//    public function retrieves()
+//    {
+//        return $this->setConnection('mysql')->belongsToMany(Retrieve::class,$this->getConnection('mysql')->getDatabaseName().'.accessory_retrieves','accessory_id','retrieve_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+//    }
 //
 //    public function qcStatus()
 //    {
