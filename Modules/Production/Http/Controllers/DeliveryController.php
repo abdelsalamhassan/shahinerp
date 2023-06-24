@@ -115,6 +115,9 @@ class DeliveryController extends Controller
 
     public function show(Delivery $delivery)
     {
+        if ((!Auth::user()->hasPermission('Delivery Items', 'Read')) || (!Auth::user()->hasPermission('Delivery Items', 'Create'))) {
+            abort(403);
+        }
         $pageTitle = 'Delivery Items';
         $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems','sandwichPanels')->get();
         $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems','packing.nonMetalItems');
@@ -123,6 +126,9 @@ class DeliveryController extends Controller
 
     public function addPackingDelivery(Request $request , Delivery $delivery)
     {
+        if ((!Auth::user()->hasPermission('Delivery Packing', 'Read')) || (!Auth::user()->hasPermission('Delivery Packing', 'Create'))) {
+            abort(403);
+        }
         $request->validate([
             'packing_id'           => 'required|integer|exists:packings,id',
         ]);
@@ -165,7 +171,9 @@ class DeliveryController extends Controller
     // delete packing from delivery
     public function deletePacking(Delivery $delivery ,Packing $packing )
     {
-
+        if ((!Auth::user()->hasPermission('Delivery Packing', 'Delete'))) {
+            abort(403);
+        }
         if($delivery->saved_at){
             return redirect(route('deliveries.packingItems'))->withErrors(['error'=>'Cannot delete saved delivery']);
         }
@@ -215,6 +223,9 @@ class DeliveryController extends Controller
     // Show Packing Details Pieces and Accessories and SandwichPanel
     public function packingItems(Delivery $delivery ,Packing $packing)
     {
+        if (!Auth::user()->hasPermission('Delivery Packing ', 'Update')) {
+            abort(403);
+        }
         $pageTitle = 'Packing Items';
         $packing->load('pieces','metalItems.product','nonMetalItems.product','sandwichPanels.product');
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
@@ -337,6 +348,9 @@ class DeliveryController extends Controller
     //////////////////////////////////////////////////////////////////////
     public function printDelivery(Delivery $delivery)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Read')) {
+            abort(403);
+        }
        $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->get();
        $pieces = Piece::whereHas('deliveries', function ($q) use ($delivery) {
        $q->where('delivery_id', $delivery->id);

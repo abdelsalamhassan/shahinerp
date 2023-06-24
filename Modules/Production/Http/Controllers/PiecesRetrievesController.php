@@ -128,6 +128,10 @@ class PiecesRetrievesController extends Controller
 
     public function destroy(PieceRetrieve $pieceRetrieve)
     {
+        if ((!Auth::user()->hasPermission('Retrieve Piece ', 'Delete')) ) {
+            abort(403);
+        }
+
         if($pieceRetrieve->retrieve->saved_at){
             return back()->with(["error" => "Can't Delete this PieceRetrieve for Retrieve because This Retrieve has been Saved"]);
         }

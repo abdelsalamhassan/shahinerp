@@ -82,7 +82,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
     Route::delete('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
 
-    Route::post('/addRetieveAccessories/{retrieve}', 'RetieveAccessoriesController@store')->name('retrieveAccessories.store');
+    Route::post('/addRetrieveAccessories/{retrieve}', 'RetieveAccessoriesController@store')->name('retrieveAccessories.store');
     Route::delete('/retrieveAccessory/{retrieve}/destroy/{id}/{type}', 'RetieveAccessoriesController@destroy')->name('retrieveAccessory.destroy');
 
     Route::post('/addSandwich/{retrieve}', 'SandwichRetrievesController@store')->name('SandwichRetrieves.store');
@@ -151,7 +151,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('/deliveryPiece/{delivery}/destroy/{piece}', 'DeliveryPieceController@destroy')->name('deliveryPiece.destroy');
 
     Route::post('/addDeliveryAccessories/{delivery}', 'DeliveryAccessoriesController@store')->name('deliveryAccessories.store');
-    Route::delete('/deliveryAcessory/{delivery}/destroy/{id}/{type}', 'DeliveryAccessoriesController@destroy')->name('deliveryAcessory.destroy');
+    Route::delete('/deliveryAccessory/{delivery}/destroy/{id}/{type}', 'DeliveryAccessoriesController@destroy')->name('deliveryAccessory.destroy');
 
     Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 //    Route::post('/quantities/getItem/', 'DeliveryAccessoriesController@getQuantityByItem')->name('quantity.byItem');
@@ -173,7 +173,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('/packingPiece/{packing}/destroy/{piece}', 'PackingController@deletePiece')->name('packingPiece.deletePiece');
 
     Route::post('/addPackingAccessories/{packing}', 'PackingController@saveAccessory')->name('packingAccessories.saveAccessory');
-    Route::delete('/packingAcessory/{packing}/destroy/{id}/{type}', 'PackingController@deleteAccessory')->name('packingAcessory.deleteAccessory');
+    Route::delete('/packingAccessory/{packing}/destroy/{id}/{type}', 'PackingController@deleteAccessory')->name('packingAcessory.deleteAccessory');
     Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 
     Route::post('/addPackingSandwichPanel/{packing}', 'PackingController@saveSandwichPanel')->name('packingSandwichPanel.saveSandwichPanel');
