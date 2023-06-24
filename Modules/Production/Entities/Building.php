@@ -5,11 +5,17 @@ namespace Modules\Production\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class Building extends Model
 {
     use SoftDeletes;
     protected $guarded = [];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function zone()
     {
@@ -21,6 +27,11 @@ class Building extends Model
         return $this->hasMany(TeklaFile::class);
     }
 
+    public function partFiles()
+    {
+        return $this->hasMany(PartListFile::class);
+    }
+
     public function user(){
         return $this->belongsTo(User::class,'created_by');
     }
@@ -28,5 +39,10 @@ class Building extends Model
     public function pieceMarks()
     {
         return $this->hasMany(PieceMark::class);
+    }
+
+    public function buildingPart()
+    {
+        return $this->belongsTo(BuildingPart::class,'part_id');
     }
 }

@@ -262,7 +262,7 @@ class RetrievesController extends Controller
         ]);
 
         if($retrieve->created_by!=Auth::id()){
-            return back()->with(["error" => "Can't Save this Retrieve "]);
+            return back()->with(["error" => "You cannot delete an item that you did not create."]);
         }
 
         if($retrieve->saved_at){
@@ -275,12 +275,21 @@ class RetrievesController extends Controller
         {
             return back()->withErrors(['error'=>'Accessory Items must be accepted by QC to save retrieve']);
         }
+
         if($retrieve->nonMetalItems()->where(function($query){
             $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
         })->count())  //check column return_qc_status_id and get the count
         {
             return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save retrieve']);
         }
+
+        if($retrieve->sandwichPanels()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('item_qc_check_by');
+        })->count())  //check column sandwich panel qc status and get the count
+        {
+            return back()->withErrors(['error'=>'Sandwich Panel  must be accepted by QC to save retrieve']);
+        }
+
         $retrieve->load('piecesRetrieves.piece.mark');
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 

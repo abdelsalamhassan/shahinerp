@@ -82,6 +82,20 @@ return [
             'strict' => true,
             'engine' => null,
         ],
+        'mysql4' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_4', '127.0.0.1'),
+            'port' => env('DB_PORT_4', '3306'),
+            'database' => env('DB_DATABASE_4', 'forge'),
+            'username' => env('DB_USERNAME_4', 'forge'),
+            'password' => env('DB_PASSWORD_4', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+            'engine' => null,
+        ],
 
         'inventory' => [
             'driver' => 'mysql',

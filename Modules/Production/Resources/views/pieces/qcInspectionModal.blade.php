@@ -98,7 +98,6 @@
                             <label class="control-label mb-10 text-left">Notes</label>
                             <textarea name="item_qc_status_notes" id="qc_status_notes" class="form-control" rows="2" style="resize: none;"></textarea>
                         </div>
-
                     </div>
                 </form>
             </div>

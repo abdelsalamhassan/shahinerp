@@ -55,6 +55,12 @@
                         <div class="pull-left">
                             <h6 class="panel-title txt-dark">Pieces</h6>
                         </div>
+                        <div class="pull-right">
+                            <button class="btn btn-primary btn-icon btn-icon-anim" id="add_single_piece_btn">
+                                <span>Add New</span>
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
                         <div class="clearfix"></div>
                     </div>
                     <div class="panel-wrapper collapse in">
@@ -106,30 +112,19 @@
                                     </div>
                             </div>
                             <hr />
-                            <table class="table table-bordered table-condensed text-center align-center">
-                                <tbody>
-                                    <tr>
-                                        <th class="bg-primary" style="width: 13%;">{{__('Job Number')}}</th>
-                                        <td id="td_job_number" style="width: 12%;font-weight: bolder"></td>
-                                        <th class="bg-primary" style="width: 13%;font-weight: bolder">{{__('Zone')}}</th>
-                                        <td id="td_zone_name" style="width: 12%;font-weight: bolder"></td>
-                                        <th class="bg-primary" style="width: 13%;">{{__('Building')}}</th>
-                                        <td id="td_building_name" style="width: 12%;font-weight: bolder"></td>
-                                        <th class="bg-primary" style="width: 13%;">{{__('Status')}}</th>
-                                        <td id="td_status_name" style="width: 12%;font-weight: bolder"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <hr />
                             <div class="table-wrap">
                                 <div class="table-responsive">
                                     <table id="pieces_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
                                         <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>{{__('ID')}}</th>
                                             <th>{{__('Rev.')}}</th>
                                             <th>{{__('Code')}}</th>
                                             <th>{{__('Mark')}}</th>
+<!--                                            <th>{{__('Building')}}</th>
+                                            <th>{{__('zone')}}</th>
+                                            <th>{{__('Job')}}</th>-->
 <!--                                        <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
                                             <th>{{__('Length(mm)')}}</th>
@@ -177,11 +172,11 @@
 
         <!-- Piece qc inspection Modal -->
         <div id="piece_details_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-            <div class="modal-dialog modal-sm">
+            <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                        <h5 class="modal-title">QC Inspection</h5>
+                        <h5 class="modal-title">Piece Details</h5>
                     </div>
                     <div class="modal-body">
                         <table id="piece_details_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
@@ -189,26 +184,30 @@
                                 <tr>
                                     <th class="bg-primary txt-light">{{__('Barcode')}}</th>
                                     <td></td>
-                                </tr>
-                                <tr>
                                     <th class="bg-primary txt-light">{{__('Profile')}}</th>
                                     <td></td>
                                 </tr>
                                 <tr>
                                     <th class="bg-primary txt-light">{{__('Size')}}</th>
                                     <td></td>
-                                </tr>
-                                <tr>
                                     <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
                                     <td></td>
                                 </tr>
                                 <tr>
                                     <th class="bg-primary txt-light">{!!__('Area(M<sup>2</sup>)')!!}</th>
                                     <td></td>
-                                </tr>
-                                <tr>
                                     <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
                                     <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Building')}}</th>
+                                    <td></td>
+                                    <th class="bg-primary txt-light">{{__('zone')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Job')}}</th>
+                                    <td colspan="3"></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -252,28 +251,307 @@
             </div>
         </div>
 
+        <!-- Add Piece Modal -->
+        <div id="single_piece_modal" class="modal fade"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h5 class="modal-title">Add New Piece(s)</h5>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-wrap">
+                            <form action="{{url('/production')}}/pieces/singlePiece" method="POST" id="frm_single_piece" name="frm_single_piece" >
+                                <input type="hidden" name="single_piece_id" id="single_piece_id" value="" />
+                                @csrf
+                                @method('POST')
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('Revision Number')}}</label>
+                                            <input name="revision_num" id="revision_num" type="number" min="0"  step="1" class="form-control input-sm" value="{{ old('revision_num')?:0}}" required>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                            <select name="job_id" id="sp_job_id" class="optional" required>
+                                                <option value=""></option>
+                                                @forelse($jobs as $job)
+                                                    <option value="{{$job->id}}" @if($job->id == old('job_id')) selected @endif>{{ $job->contract->Name }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('Zone Name')}}
+<!--                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Zone" id="add_zone_btn"></i>-->
+                                            </label>
+                                            <select name="zone_id" id="sp_zone_id" class="optional" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group  col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('Building Name')}}
+<!--                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Profile Name" id="add_building_btn"></i>-->
+                                            </label>
+                                            <select name="building_id" id="sp_building_id" class="optional" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('Mark Name')}}
+<!--                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Piece Mark " id="add_piece_mark_btn"></i>-->
+                                            </label>
+                                            <select name="piece_mark_id" id="sp_piece_mark_id" class="optional" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('Quantity (Piece)')}}</label>
+                                            <input id="quantity" name="quantity" type="number" min="1" step="1" class="form-control input-sm" value="{{ old('quantity')?:1}}" required>
+                                        </div>
+<!--                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">Notes</label>
+                                            <textarea name="tekla_file_notes" id="tekla_file_notes" class="form-control" rows="2" style="resize: none;"></textarea>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <hr class="light-grey-hr" />
+                    <div class="modal-footer">
+                        <button type="submit" form="frm_single_piece" class="btn btn-primary btn-icon btn-icon-anim" ><span> Add Piece </span> </button>
+                        <button type="button" class="btn btn-default btn-icon-anim" data-dismiss="modal" style="margin-right: 35px;">{{__('Close')}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         @include('production::pieces.qcInspectionModal')
         @include('production::pieces.barcodeModal')
     @endif
 @endsection
 
 @section('addCustomScripts')
-    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
+{{--    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>--}}
+    <script src="{{asset('dist/js/qrcode.min.js')}}"></script>
     <script src="{{asset('dist/js/dataTables.fixedColumns.min.js')}}"></script>
     <script>
         $(document).ready(function (){
-            var pieces_table   = $('table#pieces_table').DataTable({
-                /*fixedHeader: {
-                    header: true,
-                    footer: true
+            let badgeColors = [
+                'label-default',
+                'label-primary',
+                'label-warning',
+                'label-danger',
+                'label-success',
+                'label-info',
+                'label-primary'
+            ];
+            var pieces_table   = $('table#pieces_table').on('processing.dt', function (e, settings, processing) {
+                if (processing) {
+                    blockElement($('table#pieces_table'));
+                } else {
+                    $('table#pieces_table').unblock();
+                }
+            }).DataTable({
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
+                processing: false,
+                serverSide: true,
+                ajax: {
+                    url:window.location.href,
+                    data:function(d){
+                        d.building_id = $("#building_id").val();
+                        d.zone_id     = $("#zone_id").val();
+                        d.job_id      = $("#job_id").val();
+                        d.status_id   = $("#status_id").val();
+                    }
                 },
-                fixedColumns:   {
-                    left: 11
-                }*/
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+                    {data: 'id', name: 'id', visible: false},
+                    {data: 'revision', name: 'revision'},
+                    {data: 'barcode', name: 'barcode'},
+                    {data: 'mark.name', name: 'mark.name'},
+                    {
+                        data: 'status',
+                        name: 'status_id',
+                        render: function (data, type, row) {
+                            return `<span class="label ${badgeColors[data.id%6]}">${data.name}</span>`;
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPreparationStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPreparationStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getFetupStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getFetupStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getWeldingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getWeldingStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getGalvanizationStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getGalvanizationStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getGalvanizationStatus(row)[2];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getGalvanizationStatus(row)[3];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPaintingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPaintingStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPackingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPackingStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getStoringInStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getStoringOutStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getStoringOutStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getShippingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getDeliveryStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getDeliveryStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getReturnStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getReturnStatus(row)[1];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPieceOptions(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    }
+                ],
+                order: [[1, "asc"]]
             });
 
             $('#job_id').change(function() {
-                var job_id = $(this).val();
+                var job_id = parseInt($(this).val());
+                if(isNaN(job_id) || job_id<1){
+                    return false;
+                }
                 $("#zone_id").empty().append("<option><option/>");
                 $.ajax({
                     headers: {
@@ -306,7 +584,10 @@
             });
 
             $('#zone_id').change(function() {
-                var zone_id = $(this).val();
+                var zone_id = parseInt($(this).val());
+                if(isNaN(zone_id) || zone_id<1){
+                    return false;
+                }
                 $("#building_id").empty().append("<option><option/>");
                 $.ajax({
                     headers: {
@@ -339,39 +620,8 @@
             });
 
             $('#get_pieces_btn').click(function() {
-                var building_id = parseInt($("#building_id").val());
                 var status_id = $("#status_id").val();
-                // pieces_table.clear();
-                if(isNaN(building_id) || building_id < 1){
-                    showError("Error",'Kindly Select Building');
-                    return false;
-                }
-                localStorage.setItem('building_id',building_id);
-                localStorage.setItem('status_id',status_id);
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: "{{ route('pieces.get')}}",
-                    dataType: 'json',
-                    type: 'POST',
-                    data: {
-                        building_id,
-                        status_id
-                    },
-                    beforeSend: function() {
-                        blockElement($('body'));
-                    },
-                    success: function(data) {
-                        reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
-                    },
-                    error: function() {
-                        showError('error','Unexpected error occurred');
-                    },
-                    complete:function(){
-                        $('body').unblock();
-                    }
-                });
+                pieces_table.draw();
             });
 
             $('body').on('click','button.frm_del_vtype_submit',function () {
@@ -443,19 +693,202 @@
             $('body').on('click','button.btn_options_popover',function(){
                 $('button.btn_options_popover').popover('hide');
             });
+            $('body').on('click','a.btn_edit_single_piece',function(e){
+                e.preventDefault();
+                let url=$(this).attr('href');
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url,
+                    dataType: 'json',
+                    success: function(data){
+                        let piece = data.data.piece;
+                        $('#single_piece_id').val(piece.id);
+                        $('#revision_num').val(piece.revision);
+                        $('#quantity').val(1).attr('disabled',true);
+
+                        $('div#single_piece_modal').modal();
+                        $('#sp_job_id').val(piece.mark.building.zone.job.id).trigger('change',piece);
+
+                    }, error:function(reject){
+                        showError('Error',reject.responseJSON.message)
+                    }
+
+                })
+            });
             $('body').popover(vSettingsPopover);
+
+            $('button#add_single_piece_btn').click(function(){
+
+                $('#quantity').val(1).attr('disabled',false);
+                $('div#single_piece_modal').modal();
+            });
+
+            $("div#single_piece_modal").on("hidden.bs.modal", function(){
+                resetSinglePieceForm();
+            });
+
+            $('#sp_job_id').change(function(e,data) {
+                var job_id = parseInt($(this).val());
+                if(isNaN(job_id) || job_id<1){
+                    return false;
+                }
+                $("#sp_zone_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('zones.byJob')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: job_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('#frm_single_piece'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#sp_zone_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(data) !== "undefined"){
+                            $('#sp_zone_id').val(data.mark.building.zone.id).trigger('change',data);
+                        }
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('#frm_single_piece').unblock();
+                    }
+                });
+            });
+            $('#sp_zone_id').change(function(e,data) {
+                var zone_id = parseInt($(this).val());
+                if(isNaN(zone_id) || zone_id<1){
+                    return false;
+                }
+                $("#sp_building_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('buildings.byZone')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: zone_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('#frm_single_piece'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#sp_building_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+
+                        if(typeof(data) !== "undefined"){
+                            $('#sp_building_id').val(data.mark.building.id).trigger('change',data);
+                        }
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('#frm_single_piece').unblock();
+                    }
+                });
+            });
+            $('#sp_building_id').change(function(e,data) {
+                var building_id = parseInt($(this).val());
+                if(isNaN(building_id) || building_id<1){
+                    return false;
+                }
+                $("#sp_piece_mark_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieceMark.byBuilding')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: building_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('#frm_single_piece'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#sp_piece_mark_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+
+                        if(typeof(data) !== "undefined"){
+                            $('#sp_piece_mark_id').val(data.mark.id).trigger('change');
+                        }
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('#frm_single_piece').unblock();
+                    }
+                });
+            });
+
+            // Save Insurance Grade
+            $('#frm_single_piece').submit( function(e){
+                e.preventDefault();
+                let formData = new FormData(e.target);
+                let pieceId  = parseInt(formData.get('single_piece_id'));
+                if((!isNaN(pieceId)) && pieceId > 0){
+                    formData.set('_method','PUT');
+                }
+                $.ajax({
+                    type: 'post',
+                    url : ((!isNaN(pieceId)) && pieceId > 0 )? '{{ url('production/pieces')}}/'+pieceId : "{{ route('singlePiece.store') }}" ,
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    cache: false,
+                    success: function(data){
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                        }
+                        if ((!isNaN(pieceId)) && pieceId > 0) {
+                            $('div#single_piece_modal').modal('hide');
+                        }
+                        resetSinglePieceForm();
+                        pieces_table.draw();
+                    }, error:function(reject){
+                        showError('Error',reject.responseJSON.message)
+                    }
+
+                })
+            });
+
+            function resetSinglePieceForm(){
+                $('#frm_single_piece')[0].reset();
+                $('#sp_building_id').val('').trigger('change');
+                $('#sp_zone_id').val('').trigger('change');
+                $('#sp_job_id').val('').trigger('change');
+                $('#sp_piece_mark_id').val('').trigger('change');
+            }
         });
 
         function print_barcode(code){
-            JsBarcode("#item_barcode", code, {
-                format: "CODE128",
-                width: 1.5,
-                height:50,
-                lineColor: "#000",
-                fontOptions:"normal",
-                font:"arial",
-                fontSize:17
-            });
+            $("div#item_barcode").empty();
+            new QRCode($("div#item_barcode")[0], code);
             $('div#modal_barcode').modal();
         }
 
@@ -471,7 +904,7 @@
                 a.document.write('</div>');
             }else{
                 a.document.write('<table style="width: 100%;">');
-                for(rcount=1;rcount<=6;rcount++){
+                for(rcount=1;rcount<=3;rcount++){
                     a.document.write('<tr>');
                     for(ccount=1;ccount<=3;ccount++){
                         a.document.write('<td>');
@@ -488,128 +921,22 @@
             a.print();
         });
 
-
-        function reloadPiecesTable(table, building, pieces, status){
-            let serial  = 1;
+        function reloadPiecesTable(table){
             let pageNum = table.page();
-
-            table.clear();
-            if(typeof(building) != "undefined"){
-                $('td#td_building_name').text(building.name);
-                $('td#td_zone_name').text(building.zone.name);
-                $('td#td_job_number').text(building.zone.job.contract.Name);
-                $('td#td_status_name').text(status);
-            }
-            let badgeColors = [
-                'label-default',
-                'label-primary',
-                'label-warning',
-                'label-danger',
-                'label-success',
-                'label-info',
-                'label-primary',
-
-            ]
-            if(typeof(pieces) != "undefined" && pieces.length > 0){
-                for(idx in pieces){
-                    let rowArray = [
-                        serial++,
-                        pieces[idx].revision,
-                        pieces[idx].barcode,
-                        pieces[idx].mark.name,
-                        // pieces[idx].mark.profile_name.name,
-                        // pieces[idx].mark.profile_size.name,
-                        // pieces[idx].mark.length,
-                        // pieces[idx].mark.area,
-                        // pieces[idx].mark.weight,
-                        `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`,
-
-                    ]
-
-                    //preparation check
-                    rowArray = rowArray.concat(getPreparationStatus(pieces[idx]));
-
-                    //fitup check
-                    rowArray = rowArray.concat(getFetupStatus(pieces[idx]));
-
-                    //Welding check
-                    rowArray = rowArray.concat(getWeldingStatus(pieces[idx]));
-
-                    //Galvanization
-                    rowArray = rowArray.concat(getGalvanizationStatus(pieces[idx]));
-
-                    //Painting
-                    rowArray = rowArray.concat(getPaintingStatus(pieces[idx]));
-
-                    //Packing
-                    rowArray = rowArray.concat(getPackingStatus(pieces[idx]));
-
-                    //Storing In
-                    rowArray = rowArray.concat(getStoringInStatus(pieces[idx]));
-
-                    //Storing Out
-                    rowArray = rowArray.concat(getStoringOutStatus(pieces[idx]));
-
-                    //Shipping
-                    rowArray = rowArray.concat(getShippingStatus(pieces[idx]));
-
-                    //Delivery
-                    rowArray = rowArray.concat(getDeliveryStatus(pieces[idx]));
-
-                    //Return
-                    rowArray = rowArray.concat(getReturnStatus(pieces[idx]));
-
-                    rowArray.push(
-                        `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                <i class="ti-more"></i>
-                            </button>
-                            <div class="tbl_options_div hidden">
-                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
-                                    <i class="fa fa-barcode"></i>
-                                </button>
-                                <a href=" {{route('pieces.edit','' )}}/${pieces[idx].id}" title="Edit Piece Data">
-                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                        <i class="fa fa-pencil"></i>
-                                    </button>
-                                </a>
-                                <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
-                                    @csrf
-                        @method('DELETE')
-                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" title="Delete Piece">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>
-                    <button type="button" class="btn btn-warning btn-icon-anim btn-square btn-xsm" title="Piece Details" onclick="showPieceDetails(
-                    '${pieces[idx].barcode}',
-                                '${pieces[idx].mark.profile_name.name}',
-                                '${pieces[idx].mark.profile_size.name}',
-                                '${pieces[idx].mark.length}',
-                                '${pieces[idx].mark.area}',
-                                '${pieces[idx].mark.weight}'
-                                )">
-                                    <i class="fa fa-info-circle"></i>
-                                </button>
-                                <button data-piece_id="${pieces[idx].id}" type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm get_logs_btn"
-                                title="Piece History">
-                                    <i class="fa fa-history"></i>
-                                </button>
-                            </div>`
-                    );
-                    table.row.add(rowArray);
-                }
-            }
-            table.draw();
             table.page(pageNum);
             table.draw('page');
         }
 
-        function showPieceDetails(barcode,profName,profSize,length,area,weight) {
-            $('table#piece_details_table tbody tr:eq(0) td').html(barcode);
-            $('table#piece_details_table tbody tr:eq(1) td').html(profName);
-            $('table#piece_details_table tbody tr:eq(2) td').html(profSize);
-            $('table#piece_details_table tbody tr:eq(3) td').html(length);
-            $('table#piece_details_table tbody tr:eq(4) td').html(area);
-            $('table#piece_details_table tbody tr:eq(5) td').html(weight);
+        function showPieceDetails(barcode,profName,profSize,length,area,weight,building,zone,job) {
+            $('table#piece_details_table tbody tr:eq(0) td:eq(0)').html(barcode);
+            $('table#piece_details_table tbody tr:eq(0) td:eq(1)').html(profName);
+            $('table#piece_details_table tbody tr:eq(1) td:eq(0)').html(profSize);
+            $('table#piece_details_table tbody tr:eq(1) td:eq(1)').html(length);
+            $('table#piece_details_table tbody tr:eq(2) td:eq(0)').html(area);
+            $('table#piece_details_table tbody tr:eq(2) td:eq(1)').html(weight);
+            $('table#piece_details_table tbody tr:eq(3) td:eq(0)').html(building);
+            $('table#piece_details_table tbody tr:eq(3) td:eq(1)').html(zone);
+            $('table#piece_details_table tbody tr:eq(4) td:eq(0)').html(job);
             $('button.btn_options_popover').popover('hide');
             $('div#piece_details_modal').modal();
         }

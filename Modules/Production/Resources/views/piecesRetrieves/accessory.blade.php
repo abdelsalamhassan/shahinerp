@@ -1,4 +1,4 @@
-<form action="{{route('retieveAccessories.store',$retrieve->id)}}" method="post" id="frmGetDvPieces">
+<form action="{{route('retrieveAccessories.store',$retrieve->id)}}" method="post" id="frmGetDvPieces">
     @csrf
     <div class="form-group col-md-2">
         <h6>: Accessory Type </h6>
