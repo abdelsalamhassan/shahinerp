@@ -51,8 +51,10 @@ class DeliveryController extends Controller
             'delivery_date'        => 'required|date|before_or_equal:today',
             'delivery_note_number' => 'required|integer',
             'job_id'               => 'required|integer|exists:jobs,id',
-            'vehicle_id'           => 'required|integer|exists:vehicles,id',
-            'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
+            'vehicle_id'           => 'nullable|required_without:vehicle_name|integer|exists:vehicles,id',
+            'vehicle_name'         => 'nullable|required_without:vehicle_id|string',
+            'driver_id'            => 'nullable|required_without:driver_name|integer|exists:vehicle_drivers,id',
+            'driver_name'          => 'nullable|required_without:driver_id|string',
             'departure_date'       => 'required|date|before_or_equal:now',
             'departure_km'         => 'required|integer',
             'delivery_note_file'   => 'required|file',
@@ -60,7 +62,6 @@ class DeliveryController extends Controller
             'weight_noload'        => 'required|numeric|min:1' ,
             'weight_onload'        => 'required|numeric|min:1|gt:weight_noload'
         ]);
-
         $filePath = $request->file('delivery_note_file')->store('production/deliveries/delivery_note_file');
 
         if(!$filePath){
@@ -79,6 +80,8 @@ class DeliveryController extends Controller
             'notes'                => $request->notes,
             'weight_onload'        => $request->weight_onload,
             'weight_noload'        => $request->weight_noload,
+            'vehicle_name'       =>  $request->vehicle_name,
+            'driver_name'        => $request->driver_name,
             'created_by'           => Auth::id()
         ]);
 
@@ -113,9 +116,8 @@ class DeliveryController extends Controller
     public function show(Delivery $delivery)
     {
         $pageTitle = 'Delivery Items';
-        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems')->get();
-//        dd($packing);
-        $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems');
+        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems','sandwichPanels')->get();
+        $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems','packing.nonMetalItems');
         return view('production::deliveries.show',compact('pageTitle','delivery','packing'));
     }
 
@@ -124,7 +126,10 @@ class DeliveryController extends Controller
         $request->validate([
             'packing_id'           => 'required|integer|exists:packings,id',
         ]);
-
+        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->find($request->packing_id);
+        if(!$packing){
+            return back()->withErrors(['error'=>'Invalid packing']);
+        }
         // Check if same packing with same delivery exist
         $packing_exists = DB::table('delivery_packing')->where('packing_id' , $request->packing_id)->where('delivery_id' , $delivery->id)->whereNull('deleted_at')->count();
         if($delivery->saved_at){
@@ -138,8 +143,7 @@ class DeliveryController extends Controller
 
         if($packing_exists) {
             return back()->withErrors(['error'=>'Packing Already Exist']);
-        }else
-        {
+        }else{
             DB::beginTransaction();
             try {
                 foreach ($packingPieces as $piece)
@@ -155,9 +159,7 @@ class DeliveryController extends Controller
                 DB::rollBack();
                 return back()->withErrors(['error'=>'Failed To Add Packing For This Delivery'])->withInput();
             }
-
         }
-
     }
 
     // delete packing from delivery
@@ -214,15 +216,11 @@ class DeliveryController extends Controller
     public function packingItems(Delivery $delivery ,Packing $packing)
     {
         $pageTitle = 'Packing Items';
-        $packing->load('pieces','metalItems','nonMetalItems');
+        $packing->load('pieces','metalItems.product','nonMetalItems.product','sandwichPanels.product');
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
         $qc_statuses = QcStatus::all();
         return view('production::deliveries.packingItems',compact('pageTitle' ,'packing','delivery','accesories','qc_statuses'));
     }
-
-
-
-
 
     public function editArrival($id)
     {
@@ -336,14 +334,7 @@ class DeliveryController extends Controller
         }
         return Storage::download($fileName->delivery_note_file);
     }
-
     //////////////////////////////////////////////////////////////////////
-
-
-
-
-
-
     public function printDelivery(Delivery $delivery)
     {
        $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->get();
@@ -358,19 +349,7 @@ class DeliveryController extends Controller
         return view('production::deliveries.printDelivery' , compact('delivery' , 'pieces'));
 
     }
-
     //////////////////////////////////////////////////////////////////////
-
-
-
-
-
-
-
-
-
-
-
     public function saveDelivery(Request $request ,  Delivery $delivery)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Create')) {
