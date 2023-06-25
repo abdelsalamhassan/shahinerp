@@ -154,7 +154,7 @@ $(document).ready(function(){
         }
     });
 
-    /*var vehiclesTable = */$('table.vehicles_data_table').DataTable({
+    /*var vehiclesTable = *//* $('table.vehicles_data_table').DataTable({
         "columns": [
             {
                 "class":          "details-control",
@@ -197,7 +197,7 @@ $(document).ready(function(){
             { "data": "options" }
         ],
         "order": [[ 1, 'asc' ]]
-    });
+    }); */
 
     function format ( d ) {
         // `d` is the original data object for the row

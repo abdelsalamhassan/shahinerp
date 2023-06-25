@@ -73,6 +73,8 @@ use function strtoupper;
 use Maatwebsite\Excel;
 use App\Imports\RowsImport;
 use Elibyy\TCPDF\Facades\TCPDF as PDF;
+use Yajra\DataTables\Facades\DataTables;
+
 use function trim;
 
 class VehicleController extends Controller
@@ -86,7 +88,7 @@ class VehicleController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Data','Read') && !Auth::user()->hasPermission('Vehicles Data','Create')){
             abort(403);
         }
-        $vehicles           = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
+        /* $vehicles           = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
             ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','!=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
         $soldVehicles       = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
             ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
@@ -94,15 +96,15 @@ class VehicleController extends Controller
             ->where('is_external_vehicle','=',true)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
 
         $stolenVehicles     = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','=',5)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
+            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','=',5)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id') */
         /*$vehicles->load(['vehicleDriver'=>function($query){
             $query->whereNotNull('vehicle_driver_id');
         }]);*/
 //        dd($vehicles);
         $orderArr = [4,1,2,3,5];
-        $vehicles = $vehicles->sortBy(function ($vehicle) use ($orderArr) {
+        /* $vehicles = $vehicles->sortBy(function ($vehicle) use ($orderArr) {
             return array_search($vehicle->vehicleType->vehicle_classification_id, $orderArr);
-        });
+        }); */
         $vehicleClassifications     = VehicleClassification::all();
         $vehicleTypes               = VehicleType::all();
         $vehicleTrademarks          = VehicleTrademark::all();
@@ -127,10 +129,34 @@ class VehicleController extends Controller
         $pageTitle  = 'المركبات';
         $lang      = app()->getLocale();
         return view('vms::vehicles.index',compact([
-            'pageTitle','vehicles','soldVehicles','externalVehicles','vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
+            'pageTitle',/* 'vehicles','soldVehicles','externalVehicles', */'vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
             'vehicleInsurancePolicies','vehicleInsuranceTypes','vehicleStatuses','vehicleServiceLocations','vehicleAttachmentTypes','vehicleKeyTypes','vehicleAccessoryTypes',
-            'vehicleOwnershipStatuses','stolenVehicles' , 'lang'
+            'vehicleOwnershipStatuses',/* 'stolenVehicles' , */ 'lang'
         ]));
+    }
+
+    public function getDataTable(Request $request){
+        $vehicles  = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
+            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','!=',3);
+        return DataTables::of($vehicles)
+        ->addColumn('tbl_options' , function ($vehicle){
+            return'
+                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicle_btn" >
+                      <i class="fa fa-pencil"></i> </button>
+                      '.'
+                    <form class="inline-block frm_del_vClassification"   method="post"
+                          action="'.route('VehicleDrivers.delete',['id' =>  $vehicle->id]).'" >'
+                .csrf_field()
+                .method_field('delete').'
+                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleDrivers">
+                     <i class="fa fa-trash"></i>
+                    </button>
+                    </form>'
+                ;
+        })
+        ->rawColumns(['tbl_options'])
+        ->addIndexColumn()
+        ->make(true);
     }
 
     /**

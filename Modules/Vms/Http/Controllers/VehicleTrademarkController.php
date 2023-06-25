@@ -152,36 +152,44 @@ class VehicleTrademarkController extends Controller
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-        $vehicleTrademark->vehicle_trademark_ar = $request->vehicle_trademark_ar;
-        $vehicleTrademark->vehicle_trademark_en = $request->vehicle_trademark_en;
-        $vehicleTrademark->updated_by           = Auth::id();
-        try{
-            if($vehicleTrademark->save()){
-                //return redirect('/vms/VehicleTrademarks')->with('success_msg','تمت عملية التعديل بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'errors'    => [],
-                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
-                ],200);
-            }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-               return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'errors'    => ['فشلت عملية التعديل'],
-                'message'   => __('vms::vehicle.Updating has been failed'),
-               ],500);
-            }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
+        if($vehicleTrademark->models->count()){
             return response()->json([
-                'success'   => false,
+                'success'   => true,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('vms::vehicle.Updating has been failed'),
+                'message'   => "You Can not Update This Record",                
             ],500);
-        }
+        }else{
+                $vehicleTrademark->vehicle_trademark_ar = $request->vehicle_trademark_ar;
+                $vehicleTrademark->vehicle_trademark_en = $request->vehicle_trademark_en;
+                $vehicleTrademark->updated_by           = Auth::id();
+                try{
+                    if($vehicleTrademark->save()){
+                        //return redirect('/vms/VehicleTrademarks')->with('success_msg','تمت عملية التعديل بنجاح');
+                        return response()->json([
+                            'success'   => true,
+                            'status'    => 200,
+                            'errors'    => [],
+                            'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                        ],200);
+                    }else{
+                    // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية التعديل'],
+                        'message'   => __('vms::vehicle.Updating has been failed'),
+                    ],500);
+                    }
+                }catch(\Throwable $e){
+                    Log::error($e->getMessage());
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                        'message'   => __('vms::vehicle.Updating has been failed'),
+                    ],500);
+                }
+           }
        
     }
 
@@ -202,30 +210,39 @@ class VehicleTrademarkController extends Controller
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-        try{
-            if($vehicleTrademark->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'message'   => __('vms::vehicle.Record has been deleted successfully'),
-                ],200);
-            }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        if($vehicleTrademark->models->count()){
+            return response()->json([
+                'success'   => true,
+                'status'    => 500,
+                'message'   => "You Can not Delete This Record",                
+            ],500);
+        }else{
+            
+            try{
+                if($vehicleTrademark->delete()){
+                    //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                    ],200);
+                }else{
+                    //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'message'   =>  __('vms::vehicle.The deletion has been failed'),
                 ],500);
             }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
-            return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'message'   =>  __('vms::vehicle.The deletion has been failed'),
-            ],500);
-        }
+     }
         
     }
 }

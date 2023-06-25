@@ -37,7 +37,7 @@
                             <div class="tab-content" id="vehicles_forms_tabs">
                                 <div id="add_vehicle_form_tab" class="tab-pane fade active in" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="{{url('/vms')}}/Vehicles" method="post">
+                                        {{-- <form action="{{url('/vms')}}/Vehicles" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -90,12 +90,12 @@
                                                                 <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year')) selected @endif>{{$year }}</option>
                                                             @endfor
                                                         </select>
-                                                    </div>
+                                                    </div> --}}
                                                     {{--<div class="form-group col-md-2">
 														<label class="control-label mb-10 text-left">وصف المركبة</label>
 														<input name="vehicle_description" id="vehicle_description" type="text" class="form-control input-sm" value="{{ old('vehicle_status_en') }}" readonly required>
 													</div>--}}
-                                                    <div class="form-group col-md-2">
+                                                    {{-- <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_status_id')}}</label>
                                                         <select name="vehicle_status_id" id="vehicle_status_id" class="select2" required>
                                                             @forelse($vehicleStatuses as $vehicleStatus)
@@ -179,9 +179,9 @@
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_owner_id')}}</label>
                                                         <select name="vehicle_owner_id" id="vehicle_owner_id" class="select2" required>
-                                                            @forelse($vehicleOwners as $vehicleOwner)
+                                                            @forelse($vehicleOwners as $vehicleOwner) --}}
                                                                 {{-- <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }}</option> --}}
-                                                                <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }} -- {{$vehicleOwner->vehicle_owner_identity}}</option>
+                                                                {{-- <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }} -- {{$vehicleOwner->vehicle_owner_identity}}</option>
 
                                                             @empty
                                                             @endforelse
@@ -213,12 +213,12 @@
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_weight')}}</label>
                                                         <input name="vehicle_weight" type="number" min="1" step="1"  class="form-control input-sm" value="{{ old('vehicle_weight') }}" >
-                                                    </div>
+                                                    </div> --}}
                                                     {{--<div class="form-group col-md-2">
 														<label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_number')}}</label>
 														<input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ old('vehicle_license_number') }}" >
 													</div>--}}
-                                                    <div class="form-group col-md-2">
+                                                    {{-- <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_end_date')}}</label>
                                                         <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_license_end_date') }}" >
                                                     </div>
@@ -270,7 +270,7 @@
                                             </div>
                                         </form>
                                     </div>
-                                </div>
+                                </div> --}}
                                 <div  id="add_externalvehicle_form_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="form-wrap">
                                         <form action="{{url('/vms')}}/ExternalVehicles" method="post">
@@ -516,12 +516,6 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
-                {{--<div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title">بيانات المركبات</h6>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>--}}
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div style="text-align:{{($lang=='ar')?'left':'right'}};">
@@ -543,7 +537,7 @@
                                 <div id="vehicles_table_tab" class="tab-pane fade active in" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
+                                            <table id="vehicles_table" class="table striped table-hover table-bordered display txt-center" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
@@ -584,95 +578,6 @@
                                                 </thead>
 
                                                 <tbody>
-                                                @forelse($vehicles as $vehicle)
-                                                    <tr>
-                                                        <td></td>
-                                                        <td>{{$loop->iteration}}</td>
-                                                        <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
-                                                        <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{url(Storage::url($vehicle->vehicleType->vehicle_profile_pic))}}" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />@endif </td>
-                                                        <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
-                                                        <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
-                                                        <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
-                                                        <td style="padding: 0 !important;">
-                                                            <table class="table_vehicle_plate">
-                                                                <tr>
-                                                                    <td rowspan="2"></td>
-                                                                    <td>{{$vehicle->vehicle_plate_char_ar}}</td>
-                                                                    <td>{{$vehicle->vehicle_plate_no_ar}}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>{{$vehicle->vehicle_plate_char_en}}</td>
-                                                                    <td>{{$vehicle->vehicle_plate_no_en}}</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                        <td>{{$vehicle->vehicle_manufacturing_year}}</td>
-                                                        {{--<td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->--}}
-                                                        <td>{{$vehicle->vehicle_weight}}</td>
-                                                        <td>{{$vehicle->vehicle_license_end_date}}</td>
-                                                        <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
-                                                        <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
-                                                        {{-- <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td> --}}
-                                                        <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}} <br> <strong>{{$vehicle->vehicleOwner->vehicle_owner_identity}}</strong></td>
-                                                        <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
-                                                        <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
-                                                        <td>{{$vehicle->vehicle_GPS_serial}}</td>
-                                                        <td>@if($vehicle->insurancePolicy){{ $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date }}@endif</td>
-                                                        <td>{{$vehicle->vehicleStatus->vehicle_status_ar}}</td>
-                                                        <td>{{$vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar}}</td>
-                                                        <td>{{$vehicle->vehicle_chassis_number}}</td>
-                                                        <td>{{$vehicle->vehicle_engine_number}}</td>
-                                                        <td>{{$vehicle->vehicle_gear_number}}</td>
-                                                        <td>{{$vehicle->vehicle_balance_card_start_date}}</td>
-                                                        <td>{{$vehicle->vehicle_balance_card_end_date}}</td>
-                                                        <td>{{$vehicle->insuranceType->vehicle_insurance_type_ar}}</td>
-                                                        <td>{{$vehicle->vehicle_current_price}}</td>
-                                                        <td>{{$vehicle->vehicle_serial_number}}</td>
-                                                        <td>{{$vehicle->vehicle_notes}}</td>
-                                                        <td>{{$vehicle->user->name}}</td>
-                                                        <td>{{$vehicle->created_at}}</td>
-                                                        <td>
-                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                                                <i class="ti-more"></i>
-                                                            </button>
-                                                            <div class="tbl_options_div hidden">
-                                                                <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                                <a href="{{url('/vms')}}/Vehicles/{{$vehicle->id}}/edit">
-                                                                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
-                                                                        <i class="fa fa-pencil"></i>
-                                                                    </button>
-                                                                </a>
-
-                                                                @if(Auth::user()->id != 5)
-                                                                    <button class="btn_vehicle_attachments btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
-                                                                        <i class="fa fa-folder-open"></i>
-                                                                    </button>
-                                                                    <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
-                                                                        <i class="fa fa-wrench"></i>
-                                                                    </button>
-                                                                    <button class="btn_vehicle_keys btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
-                                                                        <i class="fa fa-key"></i>
-                                                                    </button>
-<!--                                                                    <button class="btn_vehicle_authorizations btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="التفاويض على المركبة">
-                                                                        <i class="fa fa-file-text"></i>
-                                                                    </button>-->
-                                                                    {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
-																		<i class="fa fa-history"></i>
-																	</button>--}}
-                                                                    <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/Vehicles/{{$vehicle->id}}">
-                                                                        @csrf
-                                                                        @method('DELETE')
-                                                                        <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </button>
-                                                                    </form>
-                                                                @endif
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                @empty
-                                                @endforelse
                                                 </tbody>
                                             </table>
                                         </div>
@@ -681,7 +586,7 @@
                                 <div id="sold_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="sold_vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
+                                            <table id="sold_vehicles_table" class="table striped table-hover table-bordered display txt-center" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
@@ -722,92 +627,7 @@
                                                 </thead>
 
                                                 <tbody>
-                                                @forelse($soldVehicles as $vehicle)
-                                                    <tr>
-                                                        <td></td>
-                                                        <td>{{$loop->iteration}}</td>
-                                                        <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
-                                                        <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{url(Storage::url($vehicle->vehicleType->vehicle_profile_pic))}}" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />@endif </td>
-                                                        <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
-                                                        <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
-                                                        <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
-                                                        <td style="padding: 0 !important;">
-                                                            <table class="table_vehicle_plate">
-                                                                <tr>
-                                                                    <td rowspan="2"></td>
-                                                                    <td>{{$vehicle->vehicle_plate_char_ar}}</td>
-                                                                    <td>{{$vehicle->vehicle_plate_no_ar}}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>{{$vehicle->vehicle_plate_char_en}}</td>
-                                                                    <td>{{$vehicle->vehicle_plate_no_en}}</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                        <td>{{$vehicle->vehicle_manufacturing_year}}</td>
-                                                        {{--<td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->--}}
-                                                        <td>{{$vehicle->vehicle_weight}}</td>
-                                                        <td>{{$vehicle->vehicle_license_end_date}}</td>
-                                                        <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
-                                                        <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
-                                                        {{-- <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td> --}}
-                                                        <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}} <br> <strong>{{$vehicle->vehicleOwner->vehicle_owner_identity}}</strong></td>
-                                                        <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
-                                                        <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
-                                                        <td>{{$vehicle->vehicle_GPS_serial}}</td>
-                                                        <td>@if($vehicle->insurancePolicy){{ $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date }}@endif</td>
-                                                        <td>{{$vehicle->vehicleStatus->vehicle_status_ar}}</td>
-                                                        <td>{{$vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar}}</td>
-                                                        <td>{{$vehicle->vehicle_chassis_number}}</td>
-                                                        <td>{{$vehicle->vehicle_engine_number}}</td>
-                                                        <td>{{$vehicle->vehicle_gear_number}}</td>
-                                                        <td>{{$vehicle->vehicle_balance_card_start_date}}</td>
-                                                        <td>{{$vehicle->vehicle_balance_card_end_date}}</td>
-                                                        <td>{{$vehicle->insuranceType->vehicle_insurance_type_ar}}</td>
-                                                        <td>{{$vehicle->vehicle_current_price}}</td>
-                                                        <td>{{$vehicle->vehicle_serial_number}}</td>
-                                                        <td>{{$vehicle->vehicle_notes}}</td>
-                                                        <td>{{$vehicle->user->name}}</td>
-                                                        <td>{{$vehicle->created_at}}</td>
-                                                        <td>
-                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                                                <i class="ti-more"></i>
-                                                            </button>
-                                                            <div class="tbl_options_div hidden">
-                                                                <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                                <a href="{{url('/vms')}}/Vehicles/{{$vehicle->id}}/edit">
-                                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
-                                                                        <i class="fa fa-pencil"></i>
-                                                                    </button>
-                                                                </a>
-
-                                                                @if(Auth::user()->id != 5)
-                                                                    <button class="btn_vehicle_attachments btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
-                                                                        <i class="fa fa-folder"></i>
-                                                                    </button>
-                                                                    <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
-                                                                        <i class="fa fa-wrench"></i>
-                                                                    </button>
-                                                                    <button class="btn_vehicle_keys btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
-                                                                        <i class="fa fa-key"></i>
-                                                                    </button>
-                                                                    {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
-																		<i class="fa fa-history"></i>
-																	</button>--}}
-                                                                    <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/Vehicles/{{$vehicle->id}}">
-                                                                        @csrf
-                                                                        @method('DELETE')
-                                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </button>
-                                                                    </form>
-                                                                @endif
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                @empty
-                                                @endforelse
+                                                
                                                 </tbody>
                                             </table>
                                         </div>
@@ -816,7 +636,7 @@
                                 <div id="stolen_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="stolen_vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
+                                            <table id="stolen_vehicles_table" class="table striped table-hover table-bordered display txt-center" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
@@ -857,105 +677,19 @@
                                                 </thead>
 
                                                 <tbody>
-                                                @forelse($stolenVehicles as $vehicle)
-                                                    <tr>
-                                                        <td></td>
-                                                        <td>{{$loop->iteration}}</td>
-                                                        <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
-                                                        <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{url(Storage::url($vehicle->vehicleType->vehicle_profile_pic))}}" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />@endif </td>
-                                                        <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
-                                                        <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
-                                                        <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
-                                                        <td style="padding: 0 !important;">
-                                                            <table class="table_vehicle_plate">
-                                                                <tr>
-                                                                    <td rowspan="2"></td>
-                                                                    <td>{{$vehicle->vehicle_plate_char_ar}}</td>
-                                                                    <td>{{$vehicle->vehicle_plate_no_ar}}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>{{$vehicle->vehicle_plate_char_en}}</td>
-                                                                    <td>{{$vehicle->vehicle_plate_no_en}}</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                        <td>{{$vehicle->vehicle_manufacturing_year}}</td>
-                                                        {{--<td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->--}}
-                                                        <td>{{$vehicle->vehicle_weight}}</td>
-                                                        <td>{{$vehicle->vehicle_license_end_date}}</td>
-                                                        <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
-                                                        <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
-                                                        {{-- <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td> --}}
-                                                        <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}} <br> <strong>{{$vehicle->vehicleOwner->vehicle_owner_identity}}</strong></td>
-                                                        <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
-                                                        <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
-                                                        <td>{{$vehicle->vehicle_GPS_serial}}</td>
-                                                        <td>@if($vehicle->insurancePolicy){{ $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date }}@endif</td>
-                                                        <td>{{$vehicle->vehicleStatus->vehicle_status_ar}}</td>
-                                                        <td>{{$vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar}}</td>
-                                                        <td>{{$vehicle->vehicle_chassis_number}}</td>
-                                                        <td>{{$vehicle->vehicle_engine_number}}</td>
-                                                        <td>{{$vehicle->vehicle_gear_number}}</td>
-                                                        <td>{{$vehicle->vehicle_balance_card_start_date}}</td>
-                                                        <td>{{$vehicle->vehicle_balance_card_end_date}}</td>
-                                                        <td>{{$vehicle->insuranceType->vehicle_insurance_type_ar}}</td>
-                                                        <td>{{$vehicle->vehicle_current_price}}</td>
-                                                        <td>{{$vehicle->vehicle_serial_number}}</td>
-                                                        <td>{{$vehicle->vehicle_notes}}</td>
-                                                        <td>{{$vehicle->user->name}}</td>
-                                                        <td>{{$vehicle->created_at}}</td>
-                                                        <td>
-                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                                                <i class="ti-more"></i>
-                                                            </button>
-                                                            <div class="tbl_options_div hidden">
-                                                                <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                                <a href="{{url('/vms')}}/Vehicles/{{$vehicle->id}}/edit">
-                                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
-                                                                        <i class="fa fa-pencil"></i>
-                                                                    </button>
-                                                                </a>
-
-                                                                @if(Auth::user()->id != 5)
-                                                                    <button class="btn_vehicle_attachments btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
-                                                                        <i class="fa fa-folder"></i>
-                                                                    </button>
-                                                                    <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
-                                                                        <i class="fa fa-wrench"></i>
-                                                                    </button>
-                                                                    <button class="btn_vehicle_keys btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
-                                                                        <i class="fa fa-key"></i>
-                                                                    </button>
-                                                                    {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
-																		<i class="fa fa-history"></i>
-																	</button>--}}
-                                                                    <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/Vehicles/{{$vehicle->id}}">
-                                                                        @csrf
-                                                                        @method('DELETE')
-                                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </button>
-                                                                    </form>
-                                                                @endif
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                @empty
-                                                @endforelse
                                                 </tbody>
                                             </table>
                                         </div>
                                     </div>
                                 </div>
                                 <div id="external_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
-
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="external_vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
+                                            <table id="external_vehicles_table" class="table striped table-hover table-bordered display txt-center" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
+                                                    <th>Id</th>
                                                     <th>م</th>
                                                     <th>التصنيف</th>
                                                     <th>النوع</th>
@@ -993,91 +727,6 @@
                                                 </thead>
 
                                                 <tbody>
-                                                @forelse($externalVehicles as $vehicle)
-                                                    <tr>
-                                                        <td></td>
-                                                        <td>{{$loop->iteration}}</td>
-                                                        <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
-                                                        <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{url(Storage::url($vehicle->vehicleType->vehicle_profile_pic))}}" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />@endif </td>
-                                                        <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
-                                                        <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
-                                                        <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
-                                                        <td style="padding: 0 !important;">
-                                                            <table class="table_vehicle_plate">
-                                                                <tr>
-                                                                    <td rowspan="2"></td>
-                                                                    <td>{{$vehicle->vehicle_plate_char_ar}}</td>
-                                                                    <td>{{$vehicle->vehicle_plate_no_ar}}</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>{{$vehicle->vehicle_plate_char_en}}</td>
-                                                                    <td>{{$vehicle->vehicle_plate_no_en}}</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                        <td>{{$vehicle->vehicle_manufacturing_year}}</td>
-                                                        {{--<td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->--}}
-                                                        <td>{{$vehicle->vehicle_weight}}</td>
-                                                        <td>{{$vehicle->vehicle_license_end_date}}</td>
-                                                        <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
-                                                        <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
-                                                        <td>@if($vehicle->vehicleOwner){{$vehicle->vehicleOwner->vehicle_owner_name_ar}}@endif</td>
-                                                        <td>@if($vehicle->serviceLocation){{$vehicle->serviceLocation->vehicle_service_location_ar}}@endif</td>
-                                                        <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
-                                                        <td>{{$vehicle->vehicle_GPS_serial}}</td>
-                                                        <td>@if($vehicle->insurancePolicy){{ $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date }}@endif</td>
-                                                        <td>@if($vehicle->vehicleStatus){{$vehicle->vehicleStatus->vehicle_status_ar}}@endif</td>
-                                                        <td>@if($vehicle->vehicleOwnershipStatus){{$vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar}}@endif</td>
-                                                        <td>{{$vehicle->vehicle_chassis_number}}</td>
-                                                        <td>{{$vehicle->vehicle_engine_number}}</td>
-                                                        <td>{{$vehicle->vehicle_gear_number}}</td>
-                                                        <td>{{$vehicle->vehicle_balance_card_start_date}}</td>
-                                                        <td>{{$vehicle->vehicle_balance_card_end_date}}</td>
-                                                        <td>@if($vehicle->insuranceType){{$vehicle->insuranceType->vehicle_insurance_type_ar}}@endif</td>
-                                                        <td>{{$vehicle->vehicle_current_price}}</td>
-                                                        <td>{{$vehicle->vehicle_serial_number}}</td>
-                                                        <td>{{$vehicle->vehicle_notes}}</td>
-                                                        <td>{{$vehicle->user->name}}</td>
-                                                        <td>{{$vehicle->created_at}}</td>
-                                                        <td>
-                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                                                <i class="ti-more"></i>
-                                                            </button>
-                                                            <div class="tbl_options_div hidden">
-                                                                <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                                <a href="{{url('/vms')}}/Vehicles/{{$vehicle->id}}/editExternal">
-                                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
-                                                                        <i class="fa fa-pencil"></i>
-                                                                    </button>
-                                                                </a>
-
-                                                                @if(Auth::user()->id != 5)
-                                                                    <button class="btn_vehicle_attachments btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
-                                                                        <i class="fa fa-folder"></i>
-                                                                    </button>
-                                                                    <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
-                                                                        <i class="fa fa-wrench"></i>
-                                                                    </button>
-                                                                    <button class="btn_vehicle_keys btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
-                                                                        <i class="fa fa-key"></i>
-                                                                    </button>
-                                                                    {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
-																		<i class="fa fa-history"></i>
-																	</button>--}}
-                                                                    <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/Vehicles/{{$vehicle->id}}">
-                                                                        @csrf
-                                                                        @method('DELETE')
-                                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </button>
-                                                                    </form>
-                                                                @endif
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                @empty
-                                                @endforelse
                                                 </tbody>
                                             </table>
                                         </div>
@@ -1533,7 +1182,7 @@
               </table>
             </div>
             <div class="modal-body">
-                <form action="{{url('/vms')}}/Vehicles" method="post">
+                <form id ="vechileForm" action="{{url('/vms')}}/Vehicles" method="post">
                     @csrf
                     <div class="form-body">
                         <div class="row">
@@ -1793,30 +1442,233 @@
               </table>
             </div>
             <div class="modal-body">
-              <form id="vehicleDriversForm" method="POST" role="form">
-                  @csrf
-                  <input type="hidden" name="vehicleDriversId" id="vehicleDriversId" class="form-control" value="0">
-                <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Job Number')}}</label>
-                    <input type="text"  name="employee_id" id="employee_id" class="form-control"  value=""/>
-                </div>
-                <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Driver Name - Arabic')}}</label>
-                    <input type="text"  name="employee_name_ar" id="employee_name_ar" class="form-control"  value=""/>
-                </div>
-                <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Driver Name - English')}}</label>
-                    <input type="text"  name="employee_name_en" id="employee_name_en" class="form-control"  value=""/>
-                </div>
-                <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Identity Number')}}</label>
-                    <input type="text"  name="employee_identity" id="employee_identity" class="form-control"  value=""/>
-                </div>
-                <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Phone Number')}}</label>
-                    <input type="text"  name="employee_mobile_number" id="employee_mobile_number" class="form-control"  value=""/>
-                </div>
-              </form>
+                <form action="{{url('/vms')}}/ExternalVehicles" method="post">
+                    @csrf
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_type_id')}}</label>
+                                <select name="ex_vehicle_type_id" id="ex_vehicle_type_id" class="select2" required>
+                                    @forelse($vehicleTypes as $vehicleType)
+                                        <option value="{{$vehicleType->id}}" @if($vehicleType->id == old('vehicle_type_id')) selected @endif>{{ $vehicleType->vehicle_type_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
+                                <select name="ex_vehicle_trademark_id" id="ex_vehicle_trademark_id" class="select2" required>
+                                    @forelse($vehicleTrademarks as $vehicleTrademark)
+                                        <option value="{{$vehicleTrademark->id}}" @if($vehicleTrademark->id == old('vehicle_trademark_id')) selected @endif>{{$vehicleTrademark->vehicle_trademark_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_model_id')}}</label>
+                                <select name="ex_vehicle_model_id" id="ex_vehicle_model_id" class="select2" required>
+                                    @forelse($vehicleModels as $vehicleModel)
+                                        <option value="{{$vehicleModel->id}}" @if($vehicleModel->id == old('vehicle_model_id')) selected @endif>{{$vehicleModel->vehicle_model_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_color_id')}}</label>
+                                <div class="row">
+                                    <div class="col-md-10">
+                                        <select name="ex_vehicle_color_id" id="ex_vehicle_color_id" class="select2" required>
+                                            @forelse($vehicleColors as $vehicleColor)
+                                                <option title="{{$vehicleColor->vehicle_color_hex}}" value="{{$vehicleColor->id}}" @if($vehicleColor->id == old('vehicle_color_id')) selected @endif>{{$vehicleColor->vehicle_color_ar }}</option>
+                                            @empty
+                                            @endforelse
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2 pl-0"><div id="icolor_preview" style="background-color: {{$vehicleColors[0]->vehicle_color_hex}};"></div></div>
+                                </div>
+                            </div>
+                            {{--<div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_manufacturing_year')}}</label>
+                                <select name="ex_vehicle_manufacturing_year" id="ex_vehicle_manufacturing_year" class="select2optional" >
+                                    <option></option>
+                                    @for($year = (intval(date('Y'))+1);$year>=1970;$year--)
+                                        <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year')) selected @endif>{{$year }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_status_id')}}</label>
+                                <select name="ex_vehicle_status_id" id="ex_vehicle_status_id" class="select2optional" >
+                                    <option></option>
+                                    @forelse($vehicleStatuses as $vehicleStatus)
+                                        <option value="{{$vehicleStatus->id}}" @if($vehicleStatus->id == old('vehicle_status_id')) selected @endif>{{ $vehicleStatus->vehicle_status_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>--}}
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_en')}}</label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input name="ex_vehicle_plate_char_en" id="ex_vehicle_plate_char_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_en') }}" required maxlength="3" placeholder="ABC">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input name="ex_vehicle_plate_no_en" id="ex_vehicle_plate_no_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_en') }}" required maxlength="4" placeholder="1234">
+                                    </div>
+                                    <div class="col-md-6">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_ar')}}</label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input name="ex_vehicle_plate_char_ar" id="ex_vehicle_plate_char_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_ar') }}" readonly maxlength="8" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input name="ex_vehicle_plate_no_ar" id="ex_vehicle_plate_no_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_ar') }}" readonly maxlength="3" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                    </div>
+                                </div>
+                            </div>
+                            {{--<div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_GPS_serial')}}</label>
+                                <input name="ex_vehicle_GPS_serial" type="text" class="form-control input-sm" value="{{ old('vehicle_GPS_serial') }}" >
+                            </div>--}}
+                            <div class="form-group col-md-4">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
+                                <select name="ex_vehicle_driver_id" id="ex_vehicle_driver_id" class="select2optional" >
+                                    <option></option>
+                                    @forelse($vehicleDrivers as $vehicleDriver)
+                                        <option value="{{$vehicleDriver->id}}" @if($vehicleDriver->id == old('vehicle_driver_id')) selected @endif>{{$vehicleDriver->employee_id.' - '.$vehicleDriver->employee_name_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            {{--<div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_service_location_id')}}</label>
+                                <select name="ex_vehicle_service_location_id" id="ex_vehicle_service_location_id" class="select2optional" >
+                                    <option></option>
+                                    @forelse($vehicleServiceLocations as $serviceLocation)
+                                        <option value="{{$serviceLocation->id}}" @if($serviceLocation->id == old('vehicle_service_location_id')) selected @endif>{{ $serviceLocation->vehicle_service_location_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_policy_id')}}</label>
+                                <select name="ex_vehicle_insurance_policy_id" id="ex_vehicle_insurance_policy_id" class="select2optional" >
+                                    <option></option>
+                                    @forelse($vehicleInsurancePolicies as $insurancePolicy)
+                                        <option value="{{$insurancePolicy->id}}" @if($insurancePolicy->id == old('vehicle_insurance_policy_id')) selected @endif>{{ $insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$insurancePolicy->expiry_date }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_type_id')}}</label>
+                                <select name="ex_vehicle_insurance_type_id" id="ex_vehicle_insurance_type_id" class="select2optional" >
+                                    <option></option>
+                                    @forelse($vehicleInsuranceTypes as $insuranceType)
+                                        <option value="{{$insuranceType->id}}" @if($insuranceType->id == old('vehicle_insurance_type_id')) selected @endif>{{ $insuranceType->vehicle_insurance_type_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>--}}
+                        </div>
+                        <div class="row">
+                            {{--<div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_owner_id')}}</label>
+                                <select name="ex_vehicle_owner_id" id="ex_vehicle_owner_id" class="select2optional" >
+                                    <option></option>
+                                    @forelse($vehicleOwners as $vehicleOwner)
+                                        <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_ownership_status_id')}}</label>
+                                <select name="ex_vehicle_ownership_status_id" id="ex_vehicle_ownership_status_id" class="select2optional" >
+                                    <option></option>
+                                    @forelse($vehicleOwnershipStatuses as $ownershipStatus)
+                                        <option value="{{$ownershipStatus->id}}" @if($ownershipStatus->id == old('vehicle_ownership_status_id')) selected @endif>{{ $ownershipStatus->vehicle_ownership_status_ar }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_chassis_number')}}</label>
+                                <input name="ex_vehicle_chassis_number" type="text" class="form-control input-sm" value="{{ old('vehicle_chassis_number') }}" >
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_engine_number')}}</label>
+                                <input name="ex_vehicle_engine_number" type="text" class="form-control input-sm" value="{{ old('vehicle_engine_number') }}" >
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_gear_number')}}</label>
+                                <input name="ex_vehicle_gear_number" type="text" class="form-control input-sm" value="{{ old('vehicle_gear_number') }}" >
+                            </div>--}}
+                        </div>
+                        {{--<div class="row">
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_weight')}}</label>
+                                <input name="ex_vehicle_weight" type="number" min="1" step="1"  class="form-control input-sm" value="{{ old('vehicle_weight') }}" >
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_end_date')}}</label>
+                                <input name="ex_vehicle_license_end_date" id="ex_vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_license_end_date') }}" >
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_periodic_inspection_end_date')}}</label>
+                                <input name="ex_vehicle_periodic_inspection_end_date" id="ex_vehicle_periodic_inspection_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_periodic_inspection_end_date') }}" >
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_start_date')}}</label>
+                                <input name="ex_vehicle_balance_card_start_date" id="ex_vehicle_balance_card_start_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_start_date') }}" >
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_end_date')}}</label>
+                                <input name="ex_vehicle_balance_card_end_date" id="ex_vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_end_date') }}" >
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_working_status')}}</label>
+                                <div>
+                                    <input name="ex_vehicle_working_status" type="checkbox" value="1" checked="checked" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_current_price')}}</label>
+                                <div>
+                                    <input name="ex_vehicle_current_price" id="ex_vehicle_current_price" type="number" value="{{old('vehicle_current_price')}}" min="1" step="0.01" class="form-control"  />
+                                </div>
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_serial_number')}}</label>
+                                <div>
+                                    <input name="ex_vehicle_serial_number" id="ex_vehicle_serial_number" type="text" value="{{old('vehicle_serial_number')}}" class="form-control" />
+                                </div>
+                            </div>
+                        </div>--}}
+                        <div class="row">
+                            <div class="form-group col-md-12">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
+
+                                <textarea name="ex_vehicle_notes" class="form-control" rows="3" style="resize: none;">{{ old('vehicle_notes') }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- <div class="form-actions">
+                        <div class="form-group mb-0">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_new_vehicle_details')}}</button>
+                        </div>
+                    </div> --}}
+                </form>
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
@@ -1830,4 +1682,246 @@
 
 @section('addCustomScripts')
     <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
+
+    <script>
+        function resetForm(){
+            $('input[type=hidden]').val('');
+            $("#vechileForm")[0].reset();
+        }
+               
+      $(document).ready(function(){
+       //Yajra Table
+       /*  let vehicleTbl = $('table#vehicles_table').DataTable({
+            dom: 'Blfrtip',
+            buttons: [
+                //Copy Table
+                {
+                    extend: 'copyHtml5',
+                    text: '<i class="fa fa-copy"></i>',
+                    titleAttr: 'Copy'
+                },
+                //EXCEl Sheet
+                {
+                    extend: 'excelHtml5',
+                    text: '<i class="fa fa-file-excel-o"></i>',
+                    titleAttr: 'Excel'
+                },
+                {
+                    extend: 'print',
+                    text: '<i class="fa fa-print"></i>',
+                    exportOptions: {
+                        columns: ':visible'
+                    },
+                    customize: function (win) {
+                        $(win.document.body)
+                            .css('font-size', '10pt')
+                    }
+                },
+                //JSON Collection
+                {
+                    text: '<i class="fa fa-file-code-o"></i>',
+                    titleAttr: 'JSON Collection',
+                    action: function (e, dt, button, config) {
+                        var data = dt.buttons.exportData();
+
+                        $.fn.dataTable.fileSave(
+                            new Blob([JSON.stringify(data)]),
+                            'Export.json'
+                        );
+                    }
+                },
+                //HIDE Colmuns
+                {
+                    extend: 'colvis',
+                    colvis: 'Change columns',
+                    columnText: function (dt, idx, title) {
+                        return (idx + 1) + ': ' + title;
+                    },
+                    text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                    titleAttr: 'Column visibility'
+                },
+
+            ],
+            stateSave: true,
+            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+            processing: true,
+            serverSide: true,
+            ajax: {
+                url: '{{route("vehicles.datatable")}}',
+                type: 'POST',
+            },
+            columns: [
+                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+                {data: 'id', name: 'id', visible: false},
+                {data: 'vehicle_classification.vehicle_classification_ar', name: 'vehicleClassification.vehicle_classification_ar'},
+                {data: 'vehicle_type.vehicle_type_ar', name: 'vehicleType.vehicle_type_ar'},
+                {data: 'vehicle_type.vehicle_profile_pic', name: 'vehicleType.vehicle_profile_pic'},
+                {data: 'vehicle_trademark.vehicle_trademark_ar', name: 'vehicleTrademark.vehicle_trademark_ar'},
+                {data: 'vehicle_model.vehicle_model_ar', name: 'vehicleModel.vehicle_model_ar'},
+                {data: 'vehicle_color.vehicle_color_hex', name: 'vehicleColor.vehicle_color_hex'},
+                {
+                        render: function ( data, type, row ) {
+                            return `${row.vehicle_plate_char_ar} - ${row.vehicle_plate_no_ar}`;
+                        } ,
+
+                        render: function ( data, type, row ) {
+                            return `${row.vehicle_plate_char_en} - ${row.vehicle_plate_no_en}`;
+                        }
+                },
+                {data: 'vehicle_manufacturing_year', name: 'vehicle_manufacturing_year'},
+                {data: 'vehicle_weight', name: 'vehicle_weight'},
+                {data: 'vehicle_license_end_date', name: 'vehicle_license_end_date'},
+                {data: 'vehicle_periodic_inspection_end_date', name: 'vehicle_periodic_inspection_end_date'},
+                {data: 'vehicle_driver.employee_name_ar', name: 'vehicleDriver.employee_name_ar'},
+                {
+                        render: function ( data, type, row ) {
+                            return `${row.vehicleOwner.vehicle_owner_name_ar} - ${row.vehicleOwner.vehicle_owner_identity}`;
+                        } 
+                },
+                {data: 'service_location.vehicle_service_location_ar', name: 'serviceLocation.vehicle_service_location_ar'},
+                {data: 'vehicle_working_status', name: 'vehicle_working_status'},
+                {data: 'vehicle_GPS_serial', name: 'vehicle_GPS_serial'},
+                {
+                        render: function ( data, type, row ) {
+                            return `${row.insurancePolicy.insuranceCompany.vehicle_insurance_company_ar} - ${row.insurancePolicy.expiry_date}`;
+                        } 
+                },
+                {data: 'vehicle_status.vehicle_status_ar', name: 'vehicleStatus.vehicle_status_ar'},
+                {data: 'vehicle_ownership_status.vehicle_ownership_status_ar', name: 'vehicleOwnershipStatus.vehicle_ownership_status_ar'},
+                {data: 'vehicle_chassis_number',     name: 'vehicle_chassis_number'},
+                {data: 'vehicle_engine_number', name: 'vehicle_engine_number'},
+                {data: 'vehicle_gear_number',   name: 'vehicle_gear_number'},
+                {data: 'vehicle_balance_card_start_date', name: 'vehicle_balance_card_start_date'},
+                {data: 'vehicle_balance_card_end_date', name: 'vehicle_balance_card_end_date'},
+                {data: 'insurance_type.vehicle_insurance_type_ar', name: 'insuranceType.vehicle_insurance_type_ar'},
+                {data: 'vehicle_current_price', name: 'vehicle_current_price'},
+                {data: 'vehicle_serial_number', name: 'vehicle_serial_number'},
+                {data: 'vehicle_notes', name: 'vehicle_notes'},
+                {data: 'user.name', name: 'user.name'},
+                {data: 'created_at', name: 'created_at'},
+                {data: 'tbl_options', name: 'tbl_options'}
+            ],
+            order: [[1, "desc"]]
+        });  */
+
+        // Get Data For One Record To Update It
+        $('table#vehicleDriversTable').on('click', ".edit_vehicleDrivers_btn", function () {
+                var currentID = vehicleDriversTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('VehicleDrivers.edit')}}",
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        id: currentID,
+                    },
+                    beforeSend: function () {
+                        blockElement($('vehicleDriversForm'));
+                    },
+                    success: function (data) {
+                        $('input#vehicleDriversId').val(data.id);
+                        $('input#employee_id').val(data.employee_id);
+                        $('input#employee_name_ar').val(data.employee_name_ar);
+                        $('input#employee_name_en').val(data.employee_name_en);
+                        $('input#employee_identity').val(data.employee_identity);
+                        $('input#employee_mobile_number').val(data.employee_mobile_number);
+                        $('div#vehicleDriversModal').modal();
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('vehicleDriversForm').unblock();
+                    }
+                });
+
+        });
+
+
+
+        // Save Trade Mark
+        $('#vehicleDriversForm').submit(function(e){
+            e.preventDefault();
+            let vehicleDriversId = parseInt($('input#vehicleDriversId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : (!isNaN(vehicleDriversId)) && vehicleDriversId > 0 ? '{{ route('VehicleDrivers.update')}}' : "{{ route('VehicleDrivers.store') }}" ,
+            data: {
+                '_token'                : "{{csrf_token()}}" ,
+                'id'                    : $("input[name = 'vehicleDriversId']").val(),
+                'employee_id'           : $("input[name = 'employee_id']").val(),
+                'employee_name_ar'      : $("input[name = 'employee_name_ar']").val(),
+                'employee_name_en'      : $("input[name = 'employee_name_en']").val(),
+                'employee_identity'     : $("input[name = 'employee_identity']").val(),
+                'employee_mobile_number': $("input[name = 'employee_mobile_number']").val(),
+                '_method'               : (!isNaN(vehicleDriversId) && vehicleDriversId > 0)?"PUT":"POST"
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    if ((!isNaN(vehicleDriversId)) && vehicleDriversId > 0) {
+                        $('div#vehicleDriversModal').modal('hide');
+                    }
+                    resetForm();
+                    vehicleDriversTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+
+        /////////Clear Form///////////////
+
+        $("#vehicleDriversModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
+         //Delete Record
+         $('body').on('click', '.deleteVehicleDrivers', function (e) {
+                e.preventDefault();
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                          headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success', data.message);
+                                vehicleDriversTbl.draw();
+                            },
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    } else {
+                        return false;
+                    }
+                });
+          });
+
+       
+      });
+    </script>
 @endsection

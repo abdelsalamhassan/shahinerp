@@ -249,7 +249,7 @@
                         id: currentID,
                     },
                     beforeSend: function () {
-                        blockElement($('body'));
+                        blockElement($('vehicleClassificationsForm'));
                     },
                     success: function (data) {
                         $('input#vehicleClassificationsId').val(data.id);
@@ -261,7 +261,7 @@
                         showError('error', 'Unexpected error occurred');
                     },
                     complete: function () {
-                        $('body').unblock();
+                        $('vehicleClassificationsForm').unblock();
                     }
                 });
 

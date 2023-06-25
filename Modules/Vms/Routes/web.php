@@ -12,6 +12,8 @@
 */
 
 Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
+    
+    Route::post('A7A','VehicleController@getDataTable')->name('vehicles.datatable');
     Route::get('/', 'VmsController@index')->name('vmsHome');
 
 	/*Vehicles Types*/
