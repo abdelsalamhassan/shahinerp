@@ -98,9 +98,9 @@ class RetieveAccessoriesController extends Controller
             abort(403);
         }
         if ($retrieve->created_by != Auth()->id()) {
-            return back()->withErrors(['error' => ' you Cannot delete this item in this delivery']);
+            return back()->withErrors(['error' => 'You are not authorized to delete this item from this return.']);
         } else if ($retrieve->saved_at) {
-            return back()->withErrors(['error' => 'you Cannot remove items from saved delivery']);
+            return back()->withErrors(['error' => 'you Cannot remove items from saved return']);
         }
 
         if ($retrieve->metalItems()->detach($id) && ($type == 'Metal')) {

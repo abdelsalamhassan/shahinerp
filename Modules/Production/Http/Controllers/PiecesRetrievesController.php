@@ -68,7 +68,7 @@ class PiecesRetrievesController extends Controller
             abort(403);
         }
         if($retrieve->saved_at){
-            return back()->with(["error" => "Can't Create new PieceRetrieve for this Retrieve because This Retrieve has been Saved"]);
+            return back()->with(["error" => "You cannot add a piece to a Return that has already been saved"]);
         }
         if($retrieve->created_by!=Auth::id()){
             return back()->with(["error" => "can't Create new PieceRetrieve"]);
@@ -116,10 +116,10 @@ class PiecesRetrievesController extends Controller
                 'return_qc_note'        =>null
             ]);
             DB::commit();
-            return back()->with(['success_msg' => 'PieceRetrieve has been created successfully']);
+            return back()->with(['success_msg' => 'Retrieve Pieces has been created successfully']);
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['msg' => 'Failed to create PieceRetrieve']);
+            return back()->withErrors(['msg' => 'Failed to create Retrieve Pieces']);
         }
     }
 
@@ -130,10 +130,10 @@ class PiecesRetrievesController extends Controller
         }
 
         if($pieceRetrieve->retrieve->saved_at){
-            return back()->with(["error" => "Can't Delete this PieceRetrieve for Retrieve because This Retrieve has been Saved"]);
+            return back()->with(["error" => "You cannot delete a piece to a Return that has already been saved"]);
         }
         if($pieceRetrieve->retrieve->created_by!=Auth::id()){
-            return back()->with(["error" => "Can't Delete this PieceRetrieve"]);
+            return back()->with(["error" => "Can't Delete this Retrieve Pieces"]);
         }
 
         DB::beginTransaction();
@@ -153,10 +153,10 @@ class PiecesRetrievesController extends Controller
             $pieceRetrieve->piece()->update($update_array);
             $pieceRetrieve->delete();
             DB::commit();
-            return back()->with('success_msg','PiecesRetrieve has been deleted successfully');
+            return back()->with('success_msg','Retrieve Pieces has been deleted successfully');
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error'=>'Failed to delete PiecesRetrieve']);
+            return back()->withErrors(['error'=>'Failed to delete Retrieve Pieces ']);
         }
     }
 
