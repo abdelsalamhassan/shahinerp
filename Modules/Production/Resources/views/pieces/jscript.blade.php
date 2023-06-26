@@ -545,6 +545,10 @@
 
     function getPieceOptions(piece){
         let fieldsArr = [];
+        let parts = encodeURIComponent(JSON.stringify(piece.mark.parts));
+        /*console.log(parts);
+        console.log(JSON.parse(parts));
+        return '';*/
         fieldsArr.push(
             `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
                 <i class="ti-more"></i>
@@ -574,7 +578,8 @@
                 '${piece.mark.weight}',
                 '${piece.mark.building.name}',
                 '${piece.mark.building.zone.name}',
-                '${piece.mark.building.zone.job.contract.Name}'
+                '${piece.mark.building.zone.job.contract.Name}',
+                '${parts}'
                 )">
                     <i class="fa fa-info-circle"></i>
                 </button>
