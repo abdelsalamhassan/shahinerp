@@ -150,7 +150,7 @@ class RetrievesController extends Controller
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
-     * @return Response
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(Request $request, Retrieve $retrieve)
     {
@@ -159,7 +159,7 @@ class RetrievesController extends Controller
         }
 
         if($retrieve->saved_at){
-            return back()->with(["error" => "Can't Update this Retrieve because This Retrieve has been already Saved"]);
+            return back()->with(["error" => "Can't update this Retrieve because it has already been saved."]);
         }
 
         if($retrieve->created_by!=Auth::id()){

@@ -171,8 +171,8 @@
 
 
         <!-- Piece qc inspection Modal -->
-        <div id="piece_details_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-            <div class="modal-dialog">
+        <div id="piece_details_modal" class="modal fade bs-example-modal-lg"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
@@ -186,14 +186,12 @@
                                     <td></td>
                                     <th class="bg-primary txt-light">{{__('Profile')}}</th>
                                     <td></td>
-                                </tr>
-                                <tr>
                                     <th class="bg-primary txt-light">{{__('Size')}}</th>
                                     <td></td>
-                                    <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
-                                    <td></td>
                                 </tr>
                                 <tr>
+                                    <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
+                                    <td></td>
                                     <th class="bg-primary txt-light">{!!__('Area(M<sup>2</sup>)')!!}</th>
                                     <td></td>
                                     <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
@@ -204,11 +202,27 @@
                                     <td></td>
                                     <th class="bg-primary txt-light">{{__('zone')}}</th>
                                     <td></td>
-                                </tr>
-                                <tr>
                                     <th class="bg-primary txt-light">{{__('Job')}}</th>
-                                    <td colspan="3"></td>
+                                    <td></td>
                                 </tr>
+                            </tbody>
+                        </table>
+                        <table id="piece_parts_table" class="table table-condensed table-hover table-bordered display txt-center dataTable" style="width: 100%;" >
+                            <thead>
+<!--                                <tr>
+                                    <th class="bg-grey txt-light" colspan="7">{{__('Piece Parts')}}</th>
+                                </tr>-->
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('#')}}</th>
+                                    <th class="bg-primary txt-light">{{__('Name')}}</th>
+                                    <th class="bg-primary txt-light">{{__('Profile')}}</th>
+                                    <th class="bg-primary txt-light">{{__('Grade')}}</th>
+                                    <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
+                                    <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
+                                    <th class="bg-primary txt-light">{{__('Quantity')}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                             </tbody>
                         </table>
                     </div>
@@ -927,18 +941,38 @@
             table.draw('page');
         }
 
-        function showPieceDetails(barcode,profName,profSize,length,area,weight,building,zone,job) {
+        function showPieceDetails(barcode,profName,profSize,length,area,weight,building,zone,job,parts){
+            let pieceParts = JSON.parse(decodeURIComponent(parts));
             $('table#piece_details_table tbody tr:eq(0) td:eq(0)').html(barcode);
             $('table#piece_details_table tbody tr:eq(0) td:eq(1)').html(profName);
-            $('table#piece_details_table tbody tr:eq(1) td:eq(0)').html(profSize);
-            $('table#piece_details_table tbody tr:eq(1) td:eq(1)').html(length);
-            $('table#piece_details_table tbody tr:eq(2) td:eq(0)').html(area);
-            $('table#piece_details_table tbody tr:eq(2) td:eq(1)').html(weight);
-            $('table#piece_details_table tbody tr:eq(3) td:eq(0)').html(building);
-            $('table#piece_details_table tbody tr:eq(3) td:eq(1)').html(zone);
-            $('table#piece_details_table tbody tr:eq(4) td:eq(0)').html(job);
+            $('table#piece_details_table tbody tr:eq(0) td:eq(2)').html(profSize);
+            $('table#piece_details_table tbody tr:eq(1) td:eq(0)').html(length);
+            $('table#piece_details_table tbody tr:eq(1) td:eq(1)').html(area);
+            $('table#piece_details_table tbody tr:eq(1) td:eq(2)').html(weight);
+            $('table#piece_details_table tbody tr:eq(2) td:eq(0)').html(building);
+            $('table#piece_details_table tbody tr:eq(2) td:eq(1)').html(zone);
+            $('table#piece_details_table tbody tr:eq(2) td:eq(2)').html(job);
             $('button.btn_options_popover').popover('hide');
             $('div#piece_details_modal').modal();
+
+            $('table#piece_parts_table tbody').empty();
+            $('table#piece_parts_table').DataTable().clear().destroy();
+            if(pieceParts.length>0){
+                pieceParts.forEach(function(part,idx){
+                    $('table#piece_parts_table tbody').append(`
+                        <tr>
+                            <td >${idx+1}</td>
+                            <td >${part.building_part.name}</td>
+                            <td >${part.building_part.profile_size.name}</td>
+                            <td >${part.building_part.grade.name}</td>
+                            <td >${part.building_part.length.value}</td>
+                            <td >${part.building_part.weight}</td>
+                            <td >${part.quantity}</td>
+                        </tr>
+                    `);
+                });
+            }
+            $('table#piece_parts_table').DataTable();
         }
     </script>
 
