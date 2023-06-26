@@ -47,7 +47,7 @@ class PiecesController extends Controller
                 'label-info',
                 'label-primary'
             ];
-            $qbuilder = Piece::with(['mark.building.zone.job.contract','mark.building.zone.job','mark.building.zone','mark.building','mark.profileName','mark.profileSize','mark.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+            $qbuilder = Piece::with(['mark.building.zone.job.contract','mark.building.zone.job','mark.building.zone','mark.building','mark.profileName','mark.profileSize','mark.length','mark.parts.buildingPart.profileSize','mark.parts.buildingPart.grade','mark.parts.buildingPart.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
 
             if($request->building_id) {
                 $qbuilder->whereHas('mark.building',function($query)use($request){
@@ -752,7 +752,6 @@ class PiecesController extends Controller
         $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)
                                   ->where('accessory_id',$request->retrieve_item_id)->first();
 
-//        dd($packing_item , $retrieve_item , $request->retrieve_item_id , $request->all());
         if ($packing_item){
             if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
                 abort(403);
