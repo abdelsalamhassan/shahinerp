@@ -76,11 +76,9 @@ class PieceMarksController extends Controller
      */
     public function store(PieceMarkRequest $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Create')) {
             abort(403);
         }
-
         $piecemark = new PieceMark();
         $piecemark ->building_id       = $request->building_id;
         $piecemark ->profile_name_id   = $request->profile_name_id;
@@ -125,7 +123,6 @@ class PieceMarksController extends Controller
      */
     public function edit(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
@@ -142,7 +139,6 @@ class PieceMarksController extends Controller
      */
     public function update(UpdatePieceMarkRequest $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
@@ -192,7 +188,6 @@ class PieceMarksController extends Controller
      */
     public function destroy(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Delete')) {
             abort(403);
         }
@@ -243,6 +238,7 @@ class PieceMarksController extends Controller
            }
        }
     }
+
     public function getPieceMarksByBuilding(PieceMarksByBuildingRequest $request){
 
         if (!Auth::user()->hasPermission('Piece Marks', 'Read')) {

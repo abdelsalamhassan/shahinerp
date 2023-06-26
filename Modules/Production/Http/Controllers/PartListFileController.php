@@ -31,7 +31,6 @@ class PartListFileController extends Controller
      */
     public function index(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Part List Files', 'Read') && !Auth::user()->hasPermission('Part List Files', 'Create')) {
             abort(403);
         }
@@ -85,7 +84,6 @@ class PartListFileController extends Controller
                 'message' => __('production::production.Failed_To_Store_Data_File'),
             ], 500);
         }
-//      dd($request->file('part_list_file')->getMimeType(),$request->file('part_list_file')->getContent());
         $partList = [];
         $path = storage_path('app/' . $filePath);
         $counter = 1;
@@ -263,8 +261,6 @@ class PartListFileController extends Controller
                  BuildingPart::where([
                     'building_id' => $partList->building_id,
                 ])->delete();
-               // $partList->building->buildingPart()->delete();
-
                MarkPart::whereHas('mark',function($q)use($partList){
                    $q->where('building_id',$partList->building_id);
                })->delete();

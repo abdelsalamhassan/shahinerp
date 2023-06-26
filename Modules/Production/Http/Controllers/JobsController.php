@@ -65,7 +65,6 @@ class JobsController extends Controller
             abort(403);
         }
 
-
         $target = Job::where('project_id', $request->project_id)->first();
         if($target){
             return response()->json([
@@ -104,11 +103,8 @@ class JobsController extends Controller
                 'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
-           
+
     }
-
-
-
 
     /**
      * Show the form for editing the specified resource.
@@ -136,7 +132,7 @@ class JobsController extends Controller
         if (!Auth::user()->hasPermission('Jobs', 'Update')) {
             abort(403);
         }
-        $job = Job::findOrFail($request->id); 
+        $job = Job::findOrFail($request->id);
         if($job->project_id == $request->project_id){
             return response()->json([
                 'success'   => false,
@@ -222,6 +218,6 @@ class JobsController extends Controller
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
-           
+
     }
 }
