@@ -546,9 +546,6 @@
     function getPieceOptions(piece){
         let fieldsArr = [];
         let parts = encodeURIComponent(JSON.stringify(piece.mark.parts));
-        /*console.log(parts);
-        console.log(JSON.parse(parts));
-        return '';*/
         fieldsArr.push(
             `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
                 <i class="ti-more"></i>
