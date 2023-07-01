@@ -44,7 +44,8 @@
                                                             {{__('vms::vehicle.item_name')}}
                                                             <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Store Item" id="add_store_item_modal_btn"></i>
                                                         </label>
-                                                        <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
+                                                        <select name="store_item_id" id="store_item_id" required class="select2optional" style="direction: ltr">
+                                                            <option value=""></option>
                                                             @forelse($storeItems as $storeItem)
                                                                 <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
                                                                     {{--{{ $storeItem->itemType->item_type_ar }} -
