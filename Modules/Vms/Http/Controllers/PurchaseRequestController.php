@@ -23,6 +23,8 @@ use function redirect;
 use function str_pad;
 use const STR_PAD_LEFT;
 use Elibyy\TCPDF\Facades\TCPDF as PDF;
+use Yajra\DataTables\Facades\DataTables;
+
 use function strtotime;
 
 class PurchaseRequestController extends Controller
@@ -37,7 +39,63 @@ class PurchaseRequestController extends Controller
             abort(403);
         }
         $pageTitle          = 'طلبات الشراء';
-        $purchaseRequests   = PurchaseRequest::with(['user'])->get();
+        $purchaseRequests   = PurchaseRequest::with(['user']);
+        if(request()->ajax()){
+            return DataTables::of($purchaseRequests)
+                ->addColumn('tbl_options' , function ($purchaseRequest){
+                    $options = '
+                    <a href="'.url('/vms/PurchaseRequests/').$purchaseRequest->id.'" target="_blank">
+                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                            <i class="fa fa-folder-open"></i>
+                        </button>
+                    </a>
+                     ';
+                    if($purchaseRequest->request_attachment){
+                        $options .='<a href="'.url('/vms/PurchaseRequests/').$purchaseRequest->id.'/download" target="_blank">
+                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                <i class="fa fa-download"></i>
+                            </button>
+                        </a>';
+                     }
+                     if(!$purchaseRequest->is_saved){
+                        $options .='
+                        <form class="inline-block frm_del_vClassification"   method="post"
+                                    action="'. url('/vms/PurchaseRequests').$purchaseRequest->id.'" >'
+                            .csrf_field()
+                            .method_field('delete').'
+                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseRequest">
+                                <i class="fa fa-trash"></i>
+                                </button>
+                                </form>'
+                            ;
+                     }
+                        return $options;
+                })
+                ->editColumn('is_saved' , function($purchaseRequest){
+                    if(!$purchaseRequest->is_saved){
+                       return '<span class="label label-default font-15 bold">'.__('vms::vehicle.under_construction').'</span>';
+                    }elseif($purchaseRequest->is_stores_approved === null){
+                        return '<span class="label label-primary font-15 bold">'.__('vms::vehicle.pending_store_approval').'</span>';
+                    }elseif(!$purchaseRequest->is_stores_approved){
+                        return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.canceled_from_store').'</span>';
+                    }elseif($purchaseRequest->is_purchases_approved === null){
+                        return '<span class="label label-primary font-15 bold">'.__('vms::vehicle.pending_sales_approval').'</span>';
+                    }elseif(!$purchaseRequest->is_purchases_approved){
+                        return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.canceled_from_sales').'</span>' ;
+                    }elseif($purchaseRequest->is_finance_approved === null){
+                        return '<span class="label label-primary font-15 bold">'.__('vms::vehicle.pending_finance_approval').'</span>' ;
+                    }elseif(!$purchaseRequest->is_finance_approved){
+                        return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.canceled_from_finance').'</span>';
+                    }elseif($purchaseRequest->is_cfo_approved === null){
+                        return '<span class="label label-primary font-15 bold">'.__('vms::vehicle.pending_cfo_finance_approval').'</span>';
+                    }elseif(!$purchaseRequest->is_cfo_approved){
+                        return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.canceled_from_cfo_finance').'</span>' ;
+                    }
+                })
+                ->rawColumns(['tbl_options' , 'is_saved'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::purchase.index',compact(['pageTitle','purchaseRequests']));
     }
 
@@ -56,7 +114,13 @@ class PurchaseRequestController extends Controller
         ]);
         $openRequest = PurchaseRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
         if(count($openRequest)){
-            return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
+          //  return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'لديك أمر شراء تحت الإنشاء',
+                ],500);
         }
         $requestCode = 'WPR-'.str_pad(1+PurchaseRequest::withTrashed()->where('request_date','like', date('Y-m',strtotime($request->request_date)).'-%')->count(),4,'0',STR_PAD_LEFT).'-'.date('m',strtotime($request->request_date)).'-'.date('Y',strtotime($request->request_date));
         $purchaseRequest = new PurchaseRequest([
@@ -65,9 +129,21 @@ class PurchaseRequestController extends Controller
             'added_by'          => Auth::user()->id
         ]);
         if($purchaseRequest->save()){
-            return redirect(url('/vms/PurchaseRequests/'.$purchaseRequest->id))->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+           // return redirect(url('/vms/PurchaseRequests/'.$purchaseRequest->id))->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been added successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
+            //return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
         }
     }
 

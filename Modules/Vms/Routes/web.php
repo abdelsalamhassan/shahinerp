@@ -278,7 +278,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Purchase Request */
     //<editor-fold>
     Route::get('PurchaseRequests','PurchaseRequestController@index');
-    Route::post('PurchaseRequests','PurchaseRequestController@store');
+    Route::post('PurchaseRequests','PurchaseRequestController@store')->name('PurchaseRequests.store');
     Route::post('PurchaseRequests/{purchaseRequest}/addItem','PurchaseRequestController@addPurchaseRequestItem');
     Route::post('PurchaseRequests/{purchaseRequest}/addService','PurchaseRequestController@addPurchaseRequestService');
     Route::post('PurchaseRequests/{purchaseRequest}/save','PurchaseRequestController@savePurchaseRequest');
