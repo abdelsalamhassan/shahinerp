@@ -149,9 +149,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group pt-30 col-md-2">
+                            {{-- <div class="form-group pt-30 col-md-2">
                                 <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
-                            </div>
+                            </div> --}}
                         </form>
                     </div>
                 </div>

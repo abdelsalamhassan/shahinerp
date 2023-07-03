@@ -90,6 +90,14 @@ class PurchaseRequestController extends Controller
                         return '<span class="label label-primary font-15 bold">'.__('vms::vehicle.pending_cfo_finance_approval').'</span>';
                     }elseif(!$purchaseRequest->is_cfo_approved){
                         return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.canceled_from_cfo_finance').'</span>' ;
+                    }elseif($purchaseRequest->is_approved===null){
+                        return '<span class="label label-default font-15 bold">'.__('vms::vehicle.pending_ceo_approval').'</span>';
+                    }elseif($purchaseRequest->is_approved){
+                        return '<span class="label label-success font-15 bold">'.__('vms::vehicle.ceo_approved').'</span>';
+                    }elseif(!$purchaseRequest->is_approved){
+                        return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.canceled_from_ceo').'</span>';
+                    }else{
+                        'return <span class="label label-warning font-15 bold">'.__('vms::vehicle.not_defined').'</span>' ;
                     }
                 })
                 ->rawColumns(['tbl_options' , 'is_saved'])
