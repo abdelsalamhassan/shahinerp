@@ -491,6 +491,47 @@ return [
 'Vehicles Keys Types'   => 'أنواع مفاتيح المركبات',
 
 
+//////////////////////Authorizations ///////////////////////////
+'Vehicle Authorizations' => 'التفاويض على المركبات',
+'Add New Authorizations' => 'إضافة تفويض جديد',
+'Vehicle Number'         => 'رقم المركبة',
+'Driver Name'            => 'إسم السائق',
+'Start Date'             => 'تاريخ البداية' ,
+'End Date'               => 'تاريخ الإنتهاء',
+'Authorization Type'     => 'نوع التفويض',
+'Authorization Status'   => 'حالة التفويض',
+'Notes'                  => 'الملاحظات',
+'International'          => 'دولى',
+'Local'                  => 'محلى',
+'Canceled'               => 'لاغى',
+'Expired'                => 'منتهى',
+'Active'                 => 'فعال',
+'Does not Exixt'         => 'غير معرف',
+
+
+//////////////////////Traffic Violation Types ///////////////////////////
+'Violation Type - Arabic'    => 'نوع المخالفة - عربي',
+'Violation Type - English'   => 'نوع المخالفة - إنجليزي',
+'Violations Types'           => 'أنواع المخالفات',
+'Add Traffic Violation Type' => 'إضافة نوع مخالفة مرورية',
+'Traffics Violations Types'  => 'أنواع المخالفات المرورية',
+
+//////////////////////Traffic Violations/////////////////////////
+'Violation Number'        => 'رقم المخالفة',
+'Add New Violation'       => 'إضافة مخالفه جديده',
+'Violation Type'          => 'نوع المخالفة',
+'Violation Date'          => 'تاريخ المخالفة',
+'Violation Value'         => 'قيمة المخالفة',
+'Paied Status'            => 'حالة السداد',
+'Add New Violation'       => 'إضافة مخالفه جديده',
+'Violations Traffic'      => 'المخالفات المرورية',
+'Not Paied'                => 'غير مسددة',
+'Paied'                    => 'مسددة',
+
+
+
+
+
 ////////////Messages/////////////////////////
 
 'Record has been deleted successfully'                 => 'تمت عملية الحذف بنجاح',
