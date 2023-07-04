@@ -9,6 +9,7 @@ use Modules\Vms\Entities\Routes;
 use Modules\Vms\Entities\TripItem;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
+use DateTimeInterface;
 
 class Location extends Model
 {
@@ -18,7 +19,13 @@ class Location extends Model
         'location_name_ar',
         'location_name_en',
         'added_by',
+        'updated_by'
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function user()
     {

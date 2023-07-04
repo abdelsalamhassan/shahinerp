@@ -420,25 +420,35 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*--------------    Start Trip Routes    ----------------*/
 
     /*--------------    Start Locations Routes    ----------------*/
-    Route::get('locations','LocationController@index');
-    Route::post('locations','LocationController@store');
+    Route::get('locations','LocationController@index')->name('location.index');
+    Route::post('locations','LocationController@store')->name('location.store');
+    Route::get('locations/edit','LocationController@edit')->name('location.edit');
+    Route::put('locations','LocationController@update')->name('location.update');
+    Route::delete('locations','LocationController@destroy')->name('location.destroy');
     /*--------------    end Locations Routes      ----------------*/
-    Route::get('tripRoutes','TripRouteController@index');
-    Route::post('tripRoutes','TripRouteController@store');
-    Route::get('tripRoutes/{tripRoute}/edit','TripRouteController@edit');
-    Route::put('tripRoutes/{tripRoute}','TripRouteController@update');
-    Route::delete('tripRoutes/{tripRoute}', 'TripController@destroy');
+
+
+    Route::get('tripRoutes','TripRouteController@index')->name('tripRoute.index');
+    Route::post('tripRoutes','TripRouteController@store')->name('tripRoute.store');
+    Route::get('tripRoutes/edit','TripRouteController@edit')->name('tripRoute.edit');
+    Route::put('tripRoutes','TripRouteController@update')->name('tripRoute.update');
+    Route::delete('tripRoutes', 'TripRouteController@destroy')->name('tripRoute.destroy');
+
+
     /*--------------     Start Routes Routes    ----------------*/
-    Route::get('trips','TripController@index');
-    Route::post('trips','TripController@store');
-    Route::get('trips/{trip}','TripController@show');
-    Route::get('trips/{trip}/edit','TripController@edit');
-    Route::delete('trips/{tripItem}/deleteItem', 'TripController@deleteItem');
-    Route::put('trips/{trip}','TripController@update');
+    Route::get('trips','TripController@index')->name('trip.index');
+    Route::post('trips','TripController@store')->name('trip.store');
+    Route::get('trips/{trip}','TripController@show')->name('trip.show');
+    Route::get('trips/{trip}/edit','TripController@edit')->name('trip.edit');
+    Route::delete('trips/{tripItem}/deleteItem', 'TripController@deleteItem')->name('trip.deleteItem');
+    Route::delete('trips/{trip}', 'TripController@destroy')->name('trip.delete');
+    Route::put('trips/{trip}','TripController@update')->name('trip.update');
+
 
     Route::post('trips/getProject','TripController@getProjects')->name('trips.getProject');
     Route::post('trips/totalCost','TripController@totalCost');
-    Route::post('trips/{trip}/addTripItems','TripController@tripItem');
+    Route::post('trips/{trip}/addTripItems','TripController@tripItem')->name('trip.addItem');
+
     Route::post('trips/{trip}/save','TripController@saveTrip');
     Route::get('trips/print/{trip}','TripController@printTrip');
     Route::post('trips/{trip}/upload','TripController@uploadTripAttachment');
