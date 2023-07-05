@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('sandwich_panel_retrieve', function (Blueprint $table) {
             $table->increments('id');
-            $table->bigInteger('retrieve_id')->unsigned();
+            $table->integer('retrieve_id')->unsigned();
             $table->integer('item_id')->unsigned();
             $table->integer('retrieve_quantity');
             $table->integer('qc_status_id')->nullable()->default(null)->unsigned();

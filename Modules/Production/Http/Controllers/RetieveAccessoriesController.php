@@ -30,7 +30,7 @@ class RetieveAccessoriesController extends Controller
     public function store(Request $request, Retrieve $retrieve)
     {
 
-        if (!Auth::user()->hasPermission('Retrieve Accessory ', 'Create') ) {
+        if (!Auth::user()->hasPermission('Retrieve Accessory', 'Create') ) {
             abort(403);
         }
         $request->validate([
@@ -94,13 +94,13 @@ class RetieveAccessoriesController extends Controller
     public function destroy(Retrieve $retrieve, $id, $type)
     {
 
-        if (!Auth::user()->hasPermission('Retrieve Accessory ', 'Delete') ) {
+        if (!Auth::user()->hasPermission('Retrieve Accessory', 'Delete') ) {
             abort(403);
         }
         if ($retrieve->created_by != Auth()->id()) {
-            return back()->withErrors(['error' => ' you Cannot delete this item in this delivery']);
+            return back()->withErrors(['error' => 'You are not authorized to delete this item from this return.']);
         } else if ($retrieve->saved_at) {
-            return back()->withErrors(['error' => 'you Cannot remove items from saved delivery']);
+            return back()->withErrors(['error' => 'you Cannot remove items from saved return']);
         }
 
         if ($retrieve->metalItems()->detach($id) && ($type == 'Metal')) {

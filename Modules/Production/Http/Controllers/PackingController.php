@@ -33,8 +33,6 @@ class PackingController extends Controller
         $jobs        = Job::get();
         $packing     =  Packing::get();
         $qc_statuses = QcStatus::all();
-
-
         return view('production::packing.index' , compact('pageTitle' , 'packing' , 'jobs','qc_statuses'));
     }
 
@@ -165,7 +163,7 @@ class PackingController extends Controller
                 'packing_by'   => Auth()->id()
             ]);    // update query -> update colume packing_date and packing_by in pieces table with value of packing_date and packing_by in delivery table
 
-            //            foreach($request->piece_id as $piece)
+            //   foreach($request->piece_id as $piece)
 //            {
 //                $piece = Piece::where('id' , $piece)->first();
 //                $piecehistory                      = new Log();
@@ -496,15 +494,6 @@ class PackingController extends Controller
             $packing->is_storing = 1 ;
             $packing->in_store   = 1 ;
             $packing->save();
-//            if($piece->packing_qc_status_id!=2){
-//                $piece->update([
-//                    'packing_qc_status_id' => null,
-//                    'packing_qc_date'      => null,
-//                    'packing_qc_by'        => null,
-//                    'packing_qc_note'      => null
-//                ]);
-//            }
-
             foreach ($pieces as $piece)
             {
                 $piecehistory                      = new Log();
@@ -517,7 +506,6 @@ class PackingController extends Controller
                 $piecehistory ->user_id            = Auth::id();
                 $piecehistory ->save();
             }
-
             DB::commit();
             return back()->with(['success_msg'=>'Pieces have been successfully added to the store ']);
         } catch (\Exception $ex) {

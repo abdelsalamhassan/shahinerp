@@ -51,7 +51,7 @@ class RetrievesController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Return ', 'Create')) {
+        if (!Auth::user()->hasPermission('Return', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -150,7 +150,7 @@ class RetrievesController extends Controller
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
-     * @return Response
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(Request $request, Retrieve $retrieve)
     {
@@ -159,7 +159,7 @@ class RetrievesController extends Controller
         }
 
         if($retrieve->saved_at){
-            return back()->with(["error" => "Can't Update this Retrieve because This Retrieve has been already Saved"]);
+            return back()->with(["error" => "Can't update this Retrieve because it has already been saved."]);
         }
 
         if($retrieve->created_by!=Auth::id()){
@@ -254,7 +254,7 @@ class RetrievesController extends Controller
     public function completedSaved(Request $request, Retrieve $retrieve)
     {
 
-        if (!Auth::user()->hasPermission('Return ', 'Create')) {
+        if (!Auth::user()->hasPermission('Return', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -347,6 +347,10 @@ class RetrievesController extends Controller
 
     public function print(Retrieve $retrieve)
     {
+        if (!Auth::user()->hasPermission('Return', 'Read')) {
+            abort(403);
+        }
+
         if ($retrieve->created_by != Auth::id()) {
             return back()->with(["error" => "Can't print this Retrieve "]);
         }
@@ -367,6 +371,6 @@ class RetrievesController extends Controller
             return view('production::retrieves.print', compact('pageTitle','retrieve','pieces','sum_total_weight'));
         }
 
-        return back()->withErrors(["error" => "You Must Save This Retrieve First,Before Printting it"]);
+        return back()->withErrors(["error" => "You Must Save This Retrieve First,Before Printing it"]);
     }
 }

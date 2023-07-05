@@ -31,10 +31,9 @@ class PartListFileController extends Controller
      */
     public function index(Request $request)
     {
-
-//        if (!Auth::user()->hasPermission('Part List Files', 'Read') && !Auth::user()->hasPermission('Tekla Files', 'Create')) {
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Part List Files', 'Read') && !Auth::user()->hasPermission('Part List Files', 'Create')) {
+            abort(403);
+        }
         $pageTitle = __('production::production.all_ami_part_list_files');
         $dataFiles = PartListFile::with(['user', 'building.zone.job.contract']);
         $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
@@ -71,10 +70,9 @@ class PartListFileController extends Controller
      */
     public function store(PartListFileRequest $request)
     {
-        /*if (!Auth::user()->hasPermission('Part List Files', 'Create')) {
+        if (!Auth::user()->hasPermission('Part List Files', 'Create')) {
             abort(403);
-        }*/
-
+        }
         $contract = Contract::find($request->contract_id);
         $org_file_name = $request->file('part_list_file')->getClientOriginalName();
         $filePath = $request->file('part_list_file')->store('partList');
@@ -86,7 +84,6 @@ class PartListFileController extends Controller
                 'message' => __('production::production.Failed_To_Store_Data_File'),
             ], 500);
         }
-//      dd($request->file('part_list_file')->getMimeType(),$request->file('part_list_file')->getContent());
         $partList = [];
         $path = storage_path('app/' . $filePath);
         $counter = 1;
@@ -240,9 +237,9 @@ class PartListFileController extends Controller
      */
     public function show($id)
     {
-//        if (!Auth::user()->hasPermission('Part List Files', 'Read')) {
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Part List Files', 'Read')) {
+            abort(403);
+        }
         $file = PartListFile::findOrFail($id);
         $path = storage_path('app/' . $file->file_path);
 
@@ -256,13 +253,14 @@ class PartListFileController extends Controller
      */
     public function destroy(PartListFile $partList)
     {
+        if (!Auth::user()->hasPermission('Part List Files', 'Delete')) {
+            abort(403);
+        }
         try {
         if (!$partList->is_imported) {
                  BuildingPart::where([
                     'building_id' => $partList->building_id,
                 ])->delete();
-               // $partList->building->buildingPart()->delete();
-
                MarkPart::whereHas('mark',function($q)use($partList){
                    $q->where('building_id',$partList->building_id);
                })->delete();
