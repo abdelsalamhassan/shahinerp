@@ -74,6 +74,7 @@ class PackingController extends Controller
 
     public function show(Packing $packing)
     {
+
         if ((!Auth::user()->hasPermission('Packing Piece', 'Read')) || (!Auth::user()->hasPermission('Packing Piece', 'Create'))) {
             abort(403);
         }
@@ -552,5 +553,38 @@ class PackingController extends Controller
             DB::rollBack();
             return back()->withErrors(['error'=>'Failed to issued pieces  from store']);
         }
+    }
+
+    public function getAccessoryByDate(Request $request)
+    {
+        if ( !Auth::user()->hasPermission('Packing Piece', 'Read') ) {
+            abort(403);
+        }
+
+        $request->validate([
+            'from_date'    => 'nullable|date|before_or_equal:today',
+            'packingID'    => 'required|exists:packings,id',
+            'content_type' => 'Required|string|in:metal,nonMetal'
+        ]);
+        $packing = Packing::findOrFail($request->packingID);
+        $packing->load('job.zones','pieces.mark','job.contract');
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
+        $date = $request->from_date??Carbon::now()->subDays(7)->toDateString();
+
+       if ($request->content_type == "metal")
+       {
+           $showAccessories = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereBetween('entry_date' ,  [$date,Carbon::now()->toDateString()] )->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+
+       }elseif ($request->content_type == "nonMetal" )
+       {
+           $showAccessories = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereBetween('entry_date' ,  [$date,Carbon::now()->toDateString()]  )->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+       }
+
+        return response()->json([
+            'success' => true,
+            'data' => $showAccessories,
+
+        ]);
+
     }
 }
