@@ -183,7 +183,7 @@ class TeklaFilesController extends Controller
                 $isPainted      = !empty($row[7]);
                 $isGalvanized   = !empty($row[8]);
                 $isPreGalvanized = !empty($row[9]);
-                $isFitUp        = !empty($row[10]);
+                $isFitUp        = empty($row[10]);
 
 
                 $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
@@ -263,7 +263,7 @@ class TeklaFilesController extends Controller
 
     public function edit(Request $request)
     {
-       
+
     }
 
     /**
@@ -276,26 +276,26 @@ class TeklaFilesController extends Controller
         if (!Auth::user()->hasPermission('Tekla Files', 'Delete')) {
             abort(403);
         }
-        
+
         $file = TeklaFile::with('building.pieceMarks' ,'building.pieceMarks.pieces')->find($request->id); // Get tekala file will be deleted
         DB::beginTransaction();
         try{
             if($file && !$file->is_imported){
-                
+
                 Piece::whereHas('mark',function($q)use($file){            // Get pieaces that related with building in this tekala file and delete it
                    $q->where('building_id',$file->building_id);
                  })->delete();
-                 
+
                 $file->building->pieceMarks()->delete();                  // Get pieaces marks that related with building in this tekala file and delete it
-                
+
                 PartListFile::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it
                     $q->where('building_id',$file->building_id);
                 })->delete();
- 
+
                 $file->delete();
-                
+
                 DB::commit();
-                
+
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -320,6 +320,6 @@ class TeklaFilesController extends Controller
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
-       
+
     }
 }
