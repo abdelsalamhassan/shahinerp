@@ -135,6 +135,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/addPackingPieces/{packing}', 'PackingController@savePackingPiece')->name('packingPiece.savePackingPiece');
     Route::delete('/packingPiece/{packing}/destroy/{piece}', 'PackingController@deletePiece')->name('packingPiece.deletePiece');
 
+    Route::post('/accessory/getAccessoryByDate/', 'PackingController@getAccessoryByDate')->name('packing.accessoryByDate');
+
     Route::post('/addPackingAccessories/{packing}', 'PackingController@saveAccessory')->name('packingAccessories.saveAccessory');
     Route::delete('/packingAccessory/{packing}/destroy/{id}/{type}', 'PackingController@deleteAccessory')->name('packingAcessory.deleteAccessory');
     Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');

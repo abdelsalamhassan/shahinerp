@@ -19,7 +19,7 @@
                            <span>{{__('production::production.Add Material')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
-        
+
                     <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
@@ -115,7 +115,7 @@
                         </div>
                     </div>
                 </div>
-            
+
               </form>
             </div>
             <div class="modal-footer">
@@ -131,7 +131,7 @@
 
 @section('addCustomScripts')
     <script>
-       
+
         function resetForm(){
             $("#preparedForm")[0].reset();
             $('#job_id').trigger('change');
@@ -139,7 +139,7 @@
             $('#length_id').trigger('change');
             $('#grade_id').trigger('change');
         }
-        $(document).ready(function(){
+    $(document).ready(function(){
        //Yajra Table
        let preparedTbl = $('table#preparedTable').DataTable({
            dom: 'Blfrtip',
@@ -211,7 +211,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
         // Get Data For One Record To Update It
         $('table#preparedTable').on('click', ".edit_material_btn", function () {
@@ -251,7 +251,7 @@
                 });
             });
 
-            
+
                // Save Material
         $('#preparedForm').submit(function(e){
             e.preventDefault();
@@ -282,7 +282,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 
@@ -460,7 +460,7 @@
 
 
 
-       
+
       })
     </script>
 @endsection
