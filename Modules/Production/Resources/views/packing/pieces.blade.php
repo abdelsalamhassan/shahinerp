@@ -934,6 +934,43 @@
 
             $("input[name=content_type]:checked").trigger('change');
 
+            $('#from_date, input[name="content_type"]').change(function(e,extData) {
+                var from_date   = $('#from_date').val();
+                var packingID  = $('#packingID').val();
+
+               if ($("#metal_radio").is(':checked')) {
+                   var content_type = $("#metal_radio").val();
+                } else if ($("#non_metal_radio").is(':checked')) {
+                   var content_type = $("#non_metal_radio").val();
+                }
+                $("#from_date").empty();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('packing.accessoryByDate')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        from_date    : from_date,
+                        content_type : content_type,
+                        packingID    : packingID
+
+                    },
+                    success: function(res) {
+                        let element = $("#metal_radio").is(':checked')?'#item_metal_id':'#item_non_metal_id';
+                        $(element).empty();
+                        $(element).append($("<option/>"));
+                        $.each(res.data, function(key, value) {
+                            $(element).append($("<option/>", {
+                                value: value.id,
+                                text: value.product.description+' ('+value.count_of_pro+')',
+                            }));
+                        });
+                    },
+                });
+            });
+
         });
     </script>
 @endsection
