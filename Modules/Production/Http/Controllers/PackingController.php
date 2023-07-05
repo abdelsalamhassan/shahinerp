@@ -50,6 +50,12 @@ class PackingController extends Controller
             'notes'                 => 'nullable',
             'packing_attachment'    => 'required|file',
         ]);
+
+        $job = Job::with('contract')->find($request->job_id);
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $job->contract->Name))->first();
+        if(!$invProj){
+            return back()->withErrors(['error'=>'Project is not available on store projects']);
+        }
         $filePath = $request->file('packing_attachment')->store('production/packing');
         $nextID = Packing::max('id')+1;
         $packing = new Packing();

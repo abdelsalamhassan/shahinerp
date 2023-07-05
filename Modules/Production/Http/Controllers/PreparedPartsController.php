@@ -3,6 +3,7 @@
 namespace Modules\Production\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +12,7 @@ use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Grade;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Length;
+use Modules\Production\Entities\MarkPart;
 use Modules\Production\Entities\PreparedPart;
 use Modules\Production\Entities\ProfileSize;
 use Modules\Strumis\Entities\Contract;
@@ -45,7 +47,7 @@ class PreparedPartsController extends Controller
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>'
-                            
+
                         ;
                 })
                 ->rawColumns(['tbl_options'])
@@ -117,24 +119,46 @@ class PreparedPartsController extends Controller
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Renderable
+     * @return JsonResponse
      */
     public function store(PreparedPartsRequest $request)
     {
-        $part = BuildingPart::whereHas(
-            'building.zone.job',function ($q)use($request){
+        $markParts = MarkPart::whereHas('buildingPart',function($q)use($request){
+            $q->where([
+                ['profile_size_id',$request->profile_size_id],
+                ['length_id',$request->length_id],
+                ['grade_id',$request->grade_id]
+            ]);
+        })->whereHas('buildingPart.building.zone.job',function ($q)use($request){
             $q->where('id',$request->job_id);
-        })->where([
-            ['profile_size_id',$request->profile_size_id],
-            ['length_id',$request->length_id],
-            ['grade_id',$request->grade_id]
-        ])->first();
-        if(!$part){
+        })->with(['mark'=>function($q){
+            $q->withCount('pieces');
+        }])->get();
+        $partCount = $markParts->sum(function($markPart){
+            return $markPart->quantity*$markPart->mark->pieces_count;
+        });
+        if(!$partCount){
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
                 'message'   => 'There are no parts with specified parameter in specified job',
+            ],500);
+        }
+
+        $preparedCount= PreparedPart::where([
+            'job_id'            => $request->job_id,
+            'profile_size_id'   => $request->profile_size_id,
+            'length_id'         => $request->length_id,
+            'grade_id'          => $request->grade_id
+        ])->sum('quantity');
+
+        if(($preparedCount+$request->quantity) > $partCount){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Total Entered Quantity Is More Than Job Requirements',
             ],500);
         }
 
@@ -172,7 +196,7 @@ class PreparedPartsController extends Controller
                 'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
@@ -205,7 +229,7 @@ class PreparedPartsController extends Controller
         return response()->json($part);
        }
     }
-    
+
 
     /**
      * Update the specified resource in storage.
@@ -230,7 +254,7 @@ class PreparedPartsController extends Controller
         $part->grade_id        = $request->grade_id;
         $part->quantity        = $request->quantity;
         $part->remaining       = $request->quantity;
-        $part->updated_by      = Auth::id();        
+        $part->updated_by      = Auth::id();
         if($part->save()){
             return response()->json([
                 'success'   => true,
