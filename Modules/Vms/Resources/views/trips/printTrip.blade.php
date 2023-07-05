@@ -120,7 +120,7 @@
 </div>
 
 
-<div style="width:1024px;margin:auto;margin-top:-4px;" id="coil_sale_data">
+<div class="modal fade"  style="width:1024px;margin:auto;margin-top:-4px;" id="coil_sale_data">
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
         <thead>
         <tr>
@@ -170,20 +170,17 @@
         </thead>
         <tbody>
         <tr>
-            @forelse($tripIssue as $issue)
-                  <tr>
-                    <td class="tbl_td">{{$issue->vehicleDriver->employee_id}}</td>
-                    <td class="tbl_td">{{$issue->vehicleDriver->employee_name_ar}}</td>
-                    <td class="tbl_td">{{$issue->route->total_cost}} SAR</td>
-                    <td class="tbl_td">{{ ($issue->total_cost) - ($issue->route->total_cost) }} SAR</td>
-                     <td class="tbl_td">{{$issue->total_cost}} SAR</td>
-                     
-                     <td class="tbl_td">{{$issue->total_weight}} Ton</td>
-                     <td class="tbl_td">{{$issue->route->total_distance}} KM</td>
-                     <td class="tbl_td">{{$issue->trip_date}}</td>
-                  </tr>
-              @empty
-             @endforelse
+          <tr>
+            <td class="tbl_td">{{$trip->vehicleDriver->employee_id}}</td>
+            <td class="tbl_td">{{$trip->vehicleDriver->employee_name_ar}}</td>
+            <td class="tbl_td">{{$trip->route->total_cost}} SAR</td>
+            <td class="tbl_td">{{ ($trip->total_cost) - ($trip->route->total_cost) }} SAR</td>
+             <td class="tbl_td">{{$trip->total_cost}} SAR</td>
+
+             <td class="tbl_td">{{$trip->total_weight}} Ton</td>
+             <td class="tbl_td">{{$trip->route->total_distance}} KM</td>
+             <td class="tbl_td">{{$trip->trip_date}}</td>
+          </tr>
         </tr>
         </tbody>
     </table>
@@ -217,24 +214,20 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تكلفة المشروع</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
             </th>
-           
+
 
         </tr>
         </thead>
         <tbody>
-                    @forelse($tripIssue as $issue)
-                       @forelse($issue->tripItems as $detail)
-                            <tr>   
-                                    <td class="tbl_td">{{$issue->route->endLocation->location_name_en}}</td>
-                                    <td class="tbl_td">{{$detail->project->project_number}}</td>
-                                    <td class="tbl_td">{{$detail->cargo_weight}}</td>
-                                    <td class="tbl_td">{{$detail->cargo_cost}}</td>   
-                            </tr>
-                        @empty
-                        @endforelse
-                    @empty
-                    @endforelse
-
+           @forelse($trip->tripItems as $detail)
+                <tr>
+                    <td class="tbl_td">{{$trip->route->endLocation->location_name_en}}</td>
+                    <td class="tbl_td">{{$detail->project->project_number}}</td>
+                    <td class="tbl_td">{{$detail->cargo_weight}}</td>
+                    <td class="tbl_td">{{$detail->cargo_cost}}</td>
+                </tr>
+            @empty
+            @endforelse
         </tbody>
     </table>
         <div style=" width: 90%;padding-left: 90px; text-align: center;">
@@ -247,9 +240,14 @@
         </div>
 </div>
 
-<div id="footer" >
-</div>
+<div id="footer"></div>
+<script>
+    window.onload = function(){
+        window.print();
+    };
+</script>
 </body>
+
 </html>
 
 

@@ -107,6 +107,55 @@ return [
     'vehicle_ownership_status_en' => 'Vehicle Ownership Status EN',
 
 
+    //Locations
+    'locations' => 'Locations',
+    'city' => 'City',
+    'adding_location' => 'Adding Location',
+    'edit_location' => 'Edit Location',
+    'location_name_ar' => 'Location Name AR',
+    'location_name_en' => 'Location Name EN',
+
+    //Trips
+    'trips' => 'Trips',
+    'trip_date' => 'Trip Date',
+    'vehicle_number' => 'Vehicle Number',
+    'total_weight' => 'Total Weight',
+    'total_cost' => 'Total Cost',
+    'trip_route' => 'Trip Route',
+    'adding_trip' => 'Adding Trip',
+    'edit_trip' => 'Edit Trip',
+    'adding_trip_details_and_totalCostProject' => 'Adding Trip Details And TotalCostProject',
+    'trips_details' => 'Trips Details',
+    'project_number' => 'Project Number',
+    'cargo_weight' => 'Cargo Weight',
+    'cargo_cost' => 'Cargo Cost',
+    'attachment_trip' => 'Attachment Trip',
+    'add_attachment' => 'Add Attachment',
+    'adding_totalCostProject' => 'Adding TotalCostProject',
+    'saved_successfully' => 'Saved Successfully',
+    'save_failed' => 'Save Failed',
+    'file_uploaded_successfully'=> 'File Uploaded Successfully',
+    'file_upload_failed'=> 'File Upload Failed',
+
+    //TripsRoutes
+    'tripsRoutes' => 'TripsRoutes',
+    'startLocation' => 'StartLocation',
+    'endLocation' => 'EndLocation',
+    'going_distance' => 'Going Distance',
+    'incoming_distance' => 'Incoming Distance',
+    'total_distance' => 'Total Distance',
+    'price_for_liter' => 'Price For Liter',
+    'total_liter' => 'Total Liter',
+    'consumption_rate' => 'Consumption Rate',
+    'extra_cost' => 'Extra Cost',
+    'rounding_value' => 'Rounding Value',
+    'normal_trip_cost' => 'Normal Trip Cost',
+    'extra_trip_cost' => 'Extra Trip Cost',
+    'total_cost' => 'Total Cost',
+    'adding_tripRoute' => 'Adding TripRoute',
+    'edit_tripRoute' => 'Edit TripRoute',
+
+
     /////////////////////////////////////////////////////////////////
     ////////////////////////INVENTORY//////////////////////////////////
     'enter_material_quantity_for_inventory' => 'Enter Material Quantity For Inventory',

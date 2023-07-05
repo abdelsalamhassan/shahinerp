@@ -150,7 +150,7 @@
                         cache: false,
                         success: function (data) {
                             if (data.success) {
-                                $('#vehicleColorForm')[0].reset();
+                                 $('#vehicleColorForm')[0].reset();
                                 //this.reset();
                                 $('input#vehicleColor_id').val('');
                                 //this condition for hidding vacationForm after Updating data.

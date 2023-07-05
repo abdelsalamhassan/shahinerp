@@ -1,73 +1,6 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    {{--<!-- Form Row -->--}}
-    {{--<div class="row">--}}
-        {{--<div class="col-md-12">--}}
-            {{--<div class="panel panel-default card-view border-panel">--}}
-                {{--<div class="refresh-container">--}}
-                    {{--<div class="la-anim-1"></div>--}}
-                {{--</div>--}}
-                {{--<div class="panel-heading">--}}
-                    {{--<div class="pull-left">--}}
-                        {{--<h6 class="panel-title txt-dark">إضافة حالة مركبة</h6>--}}
-                    {{--</div>--}}
-                    {{--<div class="pull-right">--}}
-                        {{--<a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">--}}
-                            {{--<i class="zmdi zmdi-chevron-down"></i>--}}
-                            {{--<i class="zmdi zmdi-chevron-up"></i>--}}
-                        {{--</a>--}}
-                    {{--</div>--}}
-                    {{--<div class="clearfix"></div>--}}
-                {{--</div>--}}
-                {{--<div  id="collapse_1" class="panel-wrapper collapse in">--}}
-                    {{--<div  class="panel-body">--}}
-                        {{--<div class="form-wrap">--}}
-                            {{--<form action="{{url('/vms')}}/VehicleInsurancePolicies" method="post">--}}
-                                {{--@csrf--}}
-                                {{--<div class="form-group">--}}
-                                    {{--<label class="control-label mb-10 text-left">شركة التأمين</label>--}}
-                                    {{--<select name="insurance_company_id" id="insurance_company_id" class="select2" required>--}}
-                                        {{--@forelse($insuranceCompanies as $insuranceCompany)--}}
-                                            {{--<option value="{{$insuranceCompany->id}}" @if($insuranceCompany->id == old('insurance_company_id')) selected @endif>{{$insuranceCompany->vehicle_insurance_company_ar.' - '.$insuranceCompany->vehicle_insurance_company_en }}</option>--}}
-                                            {{--@empty--}}
-                                        {{--@endforelse--}}
-                                    {{--</select>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group">--}}
-                                    {{--<label class="control-label mb-10 text-left">رقم البوليصة</label>--}}
-                                    {{--<input name="policy_number" type="text" class="form-control input-sm" value="{{ old('policy_number') }}" required>--}}
-                                {{--</div>--}}
-
-                                {{--<div class="form-group">--}}
-                                    {{--<label class="control-label mb-10 text-left">مدة الفعالية</label>--}}
-                                    {{--<div class="input-group input-daterange">--}}
-                                        {{--<div class="input-group-addon">من</div>--}}
-                                        {{--<input type="text" name="start_date" id="start_date" class="form-control" value="{{ old('start_date') }}" required>--}}
-                                        {{--<div class="input-group-addon">إلى</div>--}}
-                                        {{--<input name="expiry_date" id="expiry_date" type="text" class="form-control" value="{{ old('expiry_date') }}" required>--}}
-                                    {{--</div>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group">--}}
-                                    {{--<label class="control-label mb-10 text-left">تاريخ البدء</label>--}}
-                                    {{--<input name="start_date" id="start_date" type="text" class="form-control input-sm" value="{{ old('start_date') }}" required>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group">--}}
-                                    {{--<label class="control-label mb-10 text-left">تاريخ الإنتهاء</label>--}}
-                                    {{--<input name="expiry_date" id="expiry_date" type="text" class="form-control input-sm" value="{{ old('expiry_date') }}" required>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group mb-0">--}}
-                                    {{--<button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>--}}
-                                {{--</div>--}}
-                            {{--</form>--}}
-                        {{--</div>--}}
-                    {{--</div>--}}
-                {{--</div>--}}
-            {{--</div>--}}
-        {{--</div>--}}
-    {{--</div>--}}
-    {{--<!-- /Form Row -->--}}
-
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -92,9 +25,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th>id</th>
-                                            <th>
-                                                {{__('vms::vehicle.insurance_company_ar')}}/{{__('vms::vehicle.insurance_company_en')}}
-                                            </th>
+                                            <th>{{__('vms::vehicle.insurance_company')}}</th>
                                             <th>{{__('vms::vehicle.policy_number')}}</th>
                                             <th>{{__('vms::vehicle.start_date')}}</th>
                                             <th>{{__('vms::vehicle.expiry_date')}}</th>
