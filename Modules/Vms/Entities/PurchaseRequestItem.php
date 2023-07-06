@@ -31,9 +31,14 @@ class PurchaseRequestItem extends Model
     public function vehicle(){
         return $this->belongsTo(Vehicle::class,'vehicle_id');
     }
-    public function items()
+    
+/*     public function items()
     {
         return $this->belongsTo(MaintenanceItem::class);
-    }
+    } */
+/* 
+    public function purchaseRequest(){
+        return $this->belongsTo(PurchaseRequest::class,'request_id');
+    } */
 
 }

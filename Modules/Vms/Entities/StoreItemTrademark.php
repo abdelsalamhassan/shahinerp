@@ -10,6 +10,7 @@ class StoreItemTrademark extends Model
 {
     use SoftDeletes;
     protected $fillable = ['item_trademark_ar', 'item_trademark_en', 'added_by'];
+    protected $appends = ['trademark_name'];
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');

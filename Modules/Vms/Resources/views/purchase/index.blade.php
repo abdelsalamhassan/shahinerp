@@ -302,7 +302,11 @@
             },
             success: function(data){
                   if (data.success) {
-                        showSuccess("Success", data.message);
+                        showSuccess("Success", data.message+', Page will redirect withen 3 seconds...');
+                        setTimeout(() => {
+                            window.location.href=data.data.redirect_url;
+                        }, 3000);
+
                     }
                     if ((!isNaN(purchaseRequestId)) && purchaseRequestId > 0) {
                         $('div#modal_purchase').modal('hide');

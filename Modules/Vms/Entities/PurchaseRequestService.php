@@ -24,10 +24,6 @@ class PurchaseRequestService extends Model
         return $this->belongsTo(User::class,'added_by');
     }
 
-    public function storeItem(){
-        return $this->belongsTo(StoreItem::class,'store_item_id');
-    }
-
     public function vehicle(){
         return $this->belongsTo(Vehicle::class,'vehicle_id');
     }
