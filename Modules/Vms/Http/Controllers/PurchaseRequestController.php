@@ -23,6 +23,8 @@ use function redirect;
 use function str_pad;
 use const STR_PAD_LEFT;
 use Elibyy\TCPDF\Facades\TCPDF as PDF;
+use Modules\Vms\Http\Requests\PurchaseRequestItemRequest;
+use Modules\Vms\Http\Requests\PurchaseRequestServiceRequest;
 use Yajra\DataTables\Facades\DataTables;
 
 use function strtotime;
@@ -360,7 +362,41 @@ class PurchaseRequestController extends Controller
                 ->addIndexColumn()
                 ->make(true);
             }else if($request->table && $request->table=="SERVICES"){
-                
+                $services = PurchaseRequestService::with('unit' , 'vehicle' , 'user');
+                return DataTables::of($services)
+                ->filterColumn('vehicle.plate_number', function($query, $keyword) {
+                    $query->whereHas('vehicle',function($q)use($keyword){
+                        $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                        ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                        ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                        ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                    });
+                })
+                ->addColumn('tbl_options' , function ($service){
+                     if(!$service->is_saved){
+                        return '
+                        <form class="inline-block frm_del_vClassification"   method="post"
+                                    action="'. url('/vms/PurchaseRequestItem').$service->id.'" >'
+                            .csrf_field()
+                            .method_field('delete').'
+                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseRequest">
+                                <i class="fa fa-trash"></i>
+                                </button>
+                                </form>'
+                            ;
+                        }
+                })
+                ->editColumn('vehicle.plate_number' , function($service){
+                    if($service->vehicle){
+                        return $service->vehicle->plate_number;
+                    }else{
+                        return __('vms::vehicle.workshop_inventory') ;
+                    }
+                })
+                ->rawColumns(['tbl_options' , 'vehicle.plate_number'])
+                ->addIndexColumn()
+                ->make(true);
+
             }
         }
         $pageTitle  = 'محتويات طلب الشراء';
@@ -424,17 +460,17 @@ class PurchaseRequestController extends Controller
     }
 
 
-    public function addPurchaseRequestItem(Request $request,PurchaseRequest $purchaseRequest)
+    public function addPurchaseRequestItem(PurchaseRequestItemRequest $request,PurchaseRequest $purchaseRequest)
     {
         if(!Auth::user()->hasPermission('Purchase Requests','Update')){
             abort(403);
         }
-        $request->validate([
-            'store_item_id' => 'required|integer|exists:store_items,id',
-            'vehicle_id'    => 'integer|nullable|exists:vehicles,id',
-            'quantity'      => 'required|numeric|min:1',
-            'item_notes'    => 'string|nullable'
-        ]);
+        // $request->validate([
+        //     'store_item_id' => 'required|integer|exists:store_items,id',
+        //     'vehicle_id'    => 'integer|nullable|exists:vehicles,id',
+        //     'quantity'      => 'required|numeric|min:1',
+        //     'item_notes'    => 'string|nullable'
+        // ]);
 
         $item_exists = $purchaseRequest->items()
             ->where('store_item_id','=',$request->store_item_id)
@@ -455,24 +491,36 @@ class PurchaseRequestController extends Controller
             'added_by'          => Auth::user()->id
         ]);
         if($item->save()){
-            return back()->with('success_msg','تمت عملية إضافة الصنف بنجاح');
+            //return back()->with('success_msg','تمت عملية إضافة الصنف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been added successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الصنف'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الصنف'])->withInput($request->input());
+           return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['فشلت عملية الاضافه'],
+            'message'   => __('vms::vehicle.Adding has been failed'),
+        ],500);
         }
     }
 
-    public function addPurchaseRequestService(Request $request,PurchaseRequest $purchaseRequest)
+    public function addPurchaseRequestService(PurchaseRequestServiceRequest $request,PurchaseRequest $purchaseRequest)
     {
         if(!Auth::user()->hasPermission('Purchase Requests','Update')){
             abort(403);
         }
-        $request->validate([
-            'service_description'   => 'required|string',
-            'unit_id'               => 'required|integer|exists:store_item_units,id',
-            'vehicle_id'            => 'integer|nullable|exists:vehicles,id',
-            'quantity'              => 'required|integer|min:1',
-            'service_notes'         => 'string|nullable'
-        ]);
+        // $request->validate([
+        //     'service_description'   => 'required|string',
+        //     'unit_id'               => 'required|integer|exists:store_item_units,id',
+        //     'vehicle_id'            => 'integer|nullable|exists:vehicles,id',
+        //     'quantity'              => 'required|integer|min:1',
+        //     'service_notes'         => 'string|nullable'
+        // ]);
 
         $item_exists = $purchaseRequest->services()
             ->where('service_description','=',$request->service_description)
@@ -493,9 +541,21 @@ class PurchaseRequestController extends Controller
             'added_by'              => Auth::user()->id
         ]);
         if($service->save()){
-            return back()->with('success_msg','تمت عملية إضافة الخدمة بنجاح');
+           // return back()->with('success_msg','تمت عملية إضافة الخدمة بنجاح');
+           return response()->json([
+            'success'   => true,
+            'status'    => 200,
+            'errors'    => [],
+            'message'   => __('vms::vehicle.Record has been added successfully'),
+        ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الخدمة'])->withInput($request->input());
+            //return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الخدمة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+            ],500);
         }
     }
 

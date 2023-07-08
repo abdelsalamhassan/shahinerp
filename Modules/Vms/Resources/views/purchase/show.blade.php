@@ -248,13 +248,14 @@
 
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table class="table table-condensed table-hover table-bordered display txt-center dataTable" >
+                                <table id="serviceRequestsItemTable" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
+                                        <th>Id</th>
                                         <th>{{__('vms::vehicle.item_description')}}</th>
                                         <th>{{__('vms::vehicle.unit')}}</th>
-                                        <th>{{__('vms::vehicle.required_quantity')}}</th>
+                                        {{-- <th>{{__('vms::vehicle.required_quantity')}}</th> --}}
                                         <th>{{__('vms::vehicle.stock_quantity')}}</th>
                                         <th>{{__('vms::vehicle.vehicle_no')}}</th>
                                         <th>{{__('vms::vehicle.notes')}}</th>
@@ -265,7 +266,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($purchaseRequest->services as $service)
+                                    {{-- @forelse($purchaseRequest->services as $service)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>
@@ -293,7 +294,7 @@
                                             </td>
                                         </tr>
                                     @empty
-                                    @endforelse
+                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -409,7 +410,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="purchaseRequestModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="purchaseRequestModal"  aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document" style="width: 50%;">
           <div class="modal-content">
             <div class="modal-header">
@@ -437,13 +438,15 @@
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/addItem" method="post" id="PurchaseRequestsItemForm">
+                                        {{-- <form action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/addItem" method="post" id="PurchaseRequestsItemForm"> --}}
+                                        <form action="" method="post" id="PurchaseRequestsItemForm">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
-                                                        <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
+                                                        <select name="store_item_id" id="store_item_id" required class="optional" style="direction: ltr">
+                                                            <option></option>
                                                             @forelse($storeItems as $storeItem)
                                                                 <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
                                                                     {{--{{ $storeItem->itemType->item_type_ar }} -
@@ -457,7 +460,7 @@
                                                     </div>
                                                     <div class="form-group col-md-3">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_purchase')}}</label>
-                                                        <select name="vehicle_id" id="vehicle_id" class="form-control select2optional">
+                                                        <select name="vehicle_id" id="vehicle_id" class="optional">
                                                             <option></option>
                                                             @forelse($vehicles as $vehicle)
                                                                 <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
@@ -487,21 +490,24 @@
                                                     <span>{{__('vms::vehicle.add_for_purchace')}}</span>
                                                     <i class="fa fa-plus"></i>
                                                 </button>
+                                                <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
                                             </div>
                                         </form>
                                     </div>
                                 </div>
                                 <div id="tab_add_request_service" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/addService" method="post" id="PurchaseRequestsServicesForm">
+                                        {{-- <form action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/addService" method="post" id="PurchaseRequestsServicesForm"> --}}
+                                        <form action="" method="post" id="PurchaseRequestsServicesForm">
+
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
-                                                    <div class="form-group col-md-4">
+                                                    <div class="form-group col-md-3">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>
                                                         <input type="text" name="service_description" id="service_description" required class="form-control input-sm" />
                                                     </div>
-                                                    <div class="form-group col-md-2">
+                                                    <div class="form-group col-md-3">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit')}}</label>
                                                         <select name="unit_id" id="unit_id" required class="select2" style="direction: ltr">
                                                             @forelse($units as $unit)
@@ -512,7 +518,7 @@
                                                             @endforelse
                                                         </select>
                                                     </div>
-                                                    <div class="form-group col-md-2">
+                                                    <div class="form-group col-md-3">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_purchase')}}</label>
                                                         <select name="vehicle_id" id="vehicle_id" class="form-control select2optional">
                                                             <option></option>
@@ -522,13 +528,13 @@
                                                             @endforelse
                                                         </select>
                                                     </div>
-                                                    <div class="form-group col-md-2">
+                                                    <div class="form-group col-md-3">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
                                                         <input name="quantity" id="quantity" type="number" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                 </div>
                                                 <div class="row">
-                                                    <div class="form-group col-md-4">
+                                                    <div class="form-group col-md-6">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                                         <textarea name="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
@@ -540,6 +546,8 @@
                                                     <span>{{__('vms::vehicle.add_for_purchace')}}</span>
                                                     <i class="fa fa-plus"></i>
                                                 </button>
+                                                <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+
                                             </div>
                                         </form>
                                     </div>
@@ -549,10 +557,10 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
+            {{-- <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
               <button id="vehicleTypesSave" type="submit" form="vehicleTypesForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
-            </div>
+            </div> --}}
           </div>
         </div>
       </div>
@@ -649,6 +657,148 @@
            ],
            order: [[1, "desc"]]
        }); 
+
+
+       //Services Requests Item Table
+       let serviceRequestsItemTbl = $('table#serviceRequestsItemTable').DataTable({
+            dom: 'Blfrtip',
+            buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+            stateSave: true,
+            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+            processing: true,
+            serverSide: true,
+            ajax: {
+                url:window.location.href,
+                data:{
+                    table:"SERVICES"
+                }
+            },
+            columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+               {data: 'service_description', name: 'service_description'},
+               {data: 'unit.item_unit_ar', name: 'unit.item_unit_ar'},
+               {data: 'quantity', name: 'quantity'},
+               {data: 'vehicle.plate_number', name: 'vehicle.plate_number'},
+               {data: 'service_notes', name: 'service_notes'},
+               {data: 'user.name', name: 'user.name'},
+               {data: 'created_at', name: 'created_at'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "desc"]]
+       }); 
+
+       // Save Purchase Requist Items
+       $('#PurchaseRequestsItemForm').submit(function(e){
+            e.preventDefault();
+            //let vehicleAttachmentTypesId = parseInt($('input#vehicleAttachmentTypesId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : '{{ url('vms/PurchaseRequests')}}/{{$purchaseRequest->id}}/addItem',
+            data: {
+                '_token'               : "{{csrf_token()}}" ,
+                'store_item_id'        : $("select[name = 'store_item_id']").val(),
+                'vehicle_id'           : $("select[name = 'vehicle_id']").val(),
+                'quantity'             : $("input[name = 'quantity']").val(),
+                'item_notes'           : $("textarea[name = 'item_notes']").val(),
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    resetForm();
+                    purchaseRequestsItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+
+         // Save Purchase Requist Services
+       $('#PurchaseRequestsServicesForm').submit(function(e){
+            e.preventDefault();
+            //let vehicleAttachmentTypesId = parseInt($('input#vehicleAttachmentTypesId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : '{{ url('vms/PurchaseRequests')}}/{{$purchaseRequest->id}}/addService',
+            data: {
+                '_token'               : "{{csrf_token()}}" ,
+                'service_description'  : $("input[name = 'service_description']").val(),
+                'unit_id'              : $("select[name = 'unit_id']").val(),
+                'vehicle_id'           : $("select[name = 'vehicle_id']").val(),
+                'quantity'             : $("input[name = 'quantity']").val(),
+                'service_notes'        : $("textarea[name = 'service_notes']").val(),
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    resetForm();
+                    serviceRequestsItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+
+
+        /////////Clear Form///////////////
+
+        $("#purchaseRequestModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
 
 
 
