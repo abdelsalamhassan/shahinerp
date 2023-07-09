@@ -72,6 +72,7 @@ class PreparedPartsController extends Controller
         return response()->json(['profiles'=>$profiles]);
     }
 
+
     public function getProjectProfileLengths(Request $request)
     {
         /*if (!Auth::user()->hasPermission('Zones', 'Read')) {
@@ -116,6 +117,21 @@ class PreparedPartsController extends Controller
         )->get();
         return response()->json(['grades'=>$grades]);
     }
+
+
+//    public function getBuildingProfiles(Request $request)
+//    {
+////        if (!Auth::user()->hasPermission('Buildings', 'Read')) {
+////            abort(403);
+////        }
+//        $request->validate([
+//            'id'=>'required|integer|exists:buildings'
+//        ]);
+//        $profiles = ProfileSize::whereHas('buildingParts.building',function ($q)use($request){
+//            $q->where('id',$request->id);
+//        })->get();
+//        return response()->json(['profiles'=>$profiles]);
+//    }
 
     /**
      * Store a newly created resource in storage.

@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('building_parts', function (Blueprint $table) {
             $table->id();
             $table->integer('building_id')->unsigned();
-            $table->bigInteger('part_file_id')->unsigned();
+            $table->bigInteger('part_file_id')->unsigned()->nullable();
             $table->integer('profile_size_id')->unsigned();
             $table->bigInteger('grade_id')->unsigned();
             $table->integer('length_id')->unsigned();
