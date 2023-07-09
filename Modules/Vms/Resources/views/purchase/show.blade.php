@@ -800,6 +800,86 @@
             resetForm();
         });
 
+        //Delete Purchase Request Item
+        $('body').on('click', '.deletePurchaseRequestItem', function (e) {
+                e.preventDefault();
+                var clickedButton = $(this);
+                swal({
+                    title: "{{__('vms::vehicle.Do You Want To Delete This Record?')}}", 
+                    text:  "{{__('vms::vehicle.The Record will be permanently deleted from the system')}}",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "{{__('vms::vehicle.Delete Record')}}",
+                    cancelButtonText: "{{__('vms::vehicle.Cancel')}}",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                          headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success', data.message);
+                                purchaseRequestsItemTbl.draw();
+                            },
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    } else {
+                        return false;
+                    }
+                });
+        });
+
+         //Delete Purchase Request Services
+         $('body').on('click', '.deletePurchaseServiceRequest', function (e) {
+                e.preventDefault();
+                var clickedButton = $(this);
+                swal({
+                    title: "{{__('vms::vehicle.Do You Want To Delete This Record?')}}", 
+                    text:  "{{__('vms::vehicle.The Record will be permanently deleted from the system')}}",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "{{__('vms::vehicle.Delete Record')}}",
+                    cancelButtonText: "{{__('vms::vehicle.Cancel')}}",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                          headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success', data.message);
+                                serviceRequestsItemTbl.draw();
+                            },
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    } else {
+                        return false;
+                    }
+                });
+        });
+
 
 
         var sel = $('select.select2optional').select2({

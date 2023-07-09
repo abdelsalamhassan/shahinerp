@@ -486,18 +486,21 @@ return [
 
 ////////////Messages/////////////////////////
 
-'Record has been deleted successfully'                 => 'تمت عملية الحذف بنجاح',
-'The deletion has been failed'                         => 'فشلت عملية الحذف',
-'Record has been updated successfully'                 => 'تمت عملية التعديل بنجاح',
-'Updating has been failed'                             => 'فشلت عملية التعديل',
-'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
-'Adding has been failed'                               => 'فشلت عملية الاضافه',
-'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
-'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
-'This Record Not Found'                                => 'هذا العنصر غير موجود',
-'Vehicle Model Data Has Been Previously Entered'       => 'بيانات طراز المركبة تم إدخالها سابقا',
-'This Record Not Found'                                => 'هذا الملف غير موجود',
-
+'Record has been deleted successfully'                   => 'تمت عملية الحذف بنجاح',
+'The deletion has been failed'                           => 'فشلت عملية الحذف',
+'Record has been updated successfully'                   => 'تمت عملية التعديل بنجاح',
+'Updating has been failed'                               => 'فشلت عملية التعديل',
+'Record has been added successfully'                     => 'تمت عملية الاضافه بنجاح',
+'Adding has been failed'                                 => 'فشلت عملية الاضافه',
+'Do you want to delete this record'                      => 'هل تريد حقا حذف العنصر ؟',
+'The item will be permanently deleted from the system'   => 'سيتم حذف العنصر نهائيا من النظام',
+'This Record Not Found'                                  => 'هذا العنصر غير موجود',
+'Vehicle Model Data Has Been Previously Entered'         => 'بيانات طراز المركبة تم إدخالها سابقا',
+'This Record Not Found'                                  => 'هذا الملف غير موجود',
+'Do You Want To Delete This Record?'                     => 'هل تريد حقا حذف العنصر ؟',
+'The Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+'Delete Record'                                          => 'حذف العنصر',
+'Cancel'                                                 => 'إلغاء'
 
 
 

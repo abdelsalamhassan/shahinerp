@@ -23,6 +23,7 @@ use function redirect;
 use function str_pad;
 use const STR_PAD_LEFT;
 use Elibyy\TCPDF\Facades\TCPDF as PDF;
+use Illuminate\Support\Facades\Log;
 use Modules\Vms\Http\Requests\PurchaseRequestItemRequest;
 use Modules\Vms\Http\Requests\PurchaseRequestServiceRequest;
 use Yajra\DataTables\Facades\DataTables;
@@ -46,7 +47,7 @@ class PurchaseRequestController extends Controller
             return DataTables::of($purchaseRequests)
                 ->addColumn('tbl_options' , function ($purchaseRequest){
                     $options = '
-                    <a href="'.url('/vms/PurchaseRequests/').$purchaseRequest->id.'" target="_blank">
+                    <a href="'.url('/vms/PurchaseRequests/').'/'.$purchaseRequest->id.'" target="_blank">
                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                             <i class="fa fa-folder-open"></i>
                         </button>
@@ -62,7 +63,7 @@ class PurchaseRequestController extends Controller
                      if(!$purchaseRequest->is_saved){
                         $options .='
                         <form class="inline-block frm_del_vClassification"   method="post"
-                                    action="'. url('/vms/PurchaseRequests').$purchaseRequest->id.'" >'
+                                    action="'. url('/vms/PurchaseRequests').'/'.$purchaseRequest->id.'" >'
                             .csrf_field()
                             .method_field('delete').'
                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseRequest">
@@ -335,10 +336,10 @@ class PurchaseRequestController extends Controller
                     if(!$purchaseRequest->is_saved){
                     return '
                     <form class="inline-block frm_del_vClassification"   method="post"
-                                action="'. url('/vms/PurchaseRequestItem').$item->id.'" >'
+                                action="'. url('/vms/PurchaseRequestItem').'/'.$item->id.'" >'
                         .csrf_field()
                         .method_field('delete').'
-                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseRequest">
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseRequestItem">
                             <i class="fa fa-trash"></i>
                             </button>
                             </form>'
@@ -376,10 +377,10 @@ class PurchaseRequestController extends Controller
                      if(!$service->is_saved){
                         return '
                         <form class="inline-block frm_del_vClassification"   method="post"
-                                    action="'. url('/vms/PurchaseRequestItem').$service->id.'" >'
+                                    action="'. url('/vms/PurchaseRequestService').'/'.$service->id.'" >'
                             .csrf_field()
                             .method_field('delete').'
-                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseRequest">
+                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseServiceRequest">
                                 <i class="fa fa-trash"></i>
                                 </button>
                                 </form>'
@@ -581,21 +582,67 @@ class PurchaseRequestController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requests','Update')){
             abort(403);
         }
-        if($purchaseRequestItem->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        try{
+             if($purchaseRequestItem->delete()){
+             //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+             return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been deleted successfully'),
+            ],200);
+           }else{
+            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الحذف'],
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
+            ],500);
+           }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
+            ],500);
         }
+       
     }
 
     public function deleteService(PurchaseRequestService $purchaseRequestService){
         if(!Auth::user()->hasPermission('Purchase Requests','Update')){
             abort(403);
         }
-        if($purchaseRequestService->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        try{
+            if($purchaseRequestService->delete()){
+               // return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
+            ],500);
         }
+        
     }
 }
