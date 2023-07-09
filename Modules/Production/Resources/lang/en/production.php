@@ -63,8 +63,8 @@
     'Select Building'       => 'Select Building',
     'Show'                  => 'Show',
     'Items of delivery'     => 'Items of delivery',
-    'for Job'               => 'for Job',              
-             
+    'for Job'               => 'for Job',
+
      //table of pieces
     'Code'                  => 'Code',
     'Mark Name'             => 'Mark Name',
@@ -201,6 +201,9 @@
       'need_painting'    => 'Need Painting',
       'need_galvanization'    => 'Need Galvanization',
       'need_fit-Up'    => 'Need Fit UP',
+      'painting'    => 'Paint',
+      'galvanization'    => 'Galvanize',
+      'fit-Up'    => 'Fit-UP',
 
 
     ////////////////////Grades///////////////////
@@ -242,7 +245,7 @@
 
 
      ////////////Messages/////////////////////////
-   
+
   'Record has been deleted successfully'                 => 'Record has been deleted successfully',
   'The deletion has been failed'                         => 'The deletion has been failed',
   'Record has been updated successfully'                 => 'Record has been updated successfully',
@@ -269,6 +272,7 @@
       'add_new_partListFile' => 'Add New PartListFile',
       'job_no.' => 'Job No.',
       'zone_name' => 'Zone Name',
+      'zone' => 'Zone',
       'import_status' => 'Import Status',
       'create_time' => 'Create Time',
       'job_number' => 'Job Number',
@@ -279,5 +283,6 @@
       'file_deleted_successfully' => 'File Deleted Successfully',
       'failed_to_delete_file' => 'Failed To Delete File',
       'can_not_delete_imported_file' => 'Can Not Delete Imported File',
-  'This Record Not Found'                                =>  'This Record Not Found',  
+      'This Record Not Found' =>  'This Record Not Found',
+      'count' =>  'Count',
 ];

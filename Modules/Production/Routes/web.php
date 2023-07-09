@@ -22,12 +22,18 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
 
     /*  Piece Marks */
+    Route::get('pieceMarks/getBuildingParts/{pieceMark}', 'PieceMarksController@getBuildingParts')->name('pieceMark.getBuildingParts');
     Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMark.index');
     Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMark.store');
     Route::get('pieceMarks/edit' ,'PieceMarksController@edit')->name('pieceMark.edit');
     Route::put('pieceMarks' ,'PieceMarksController@update')->name('pieceMark.update');
     Route::delete('pieceMarks' ,'PieceMarksController@destroy')->name('pieceMark.delete');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMark.byBuilding');
+
+    Route::post('pieceMarks/{pieceMark}/assignPart' ,'PieceMarksController@addNewPart')->name('pieceMarks.assignPart');
+    Route::post('partMarks/' ,'PieceMarksController@addNewPart')->name('partMarks.addNewPart');
+    Route::delete('partMarks/{partID}' ,'PieceMarksController@destroyPart')->name('partMarks.destroyPart');
+
 
     /*PartList Files*/
     Route::resource('partList', 'PartListFileController')->only(['index','store','show','destroy']);
