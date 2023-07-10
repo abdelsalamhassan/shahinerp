@@ -22,6 +22,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
 
     /*  Piece Marks */
+    Route::get('pieceMarks/getBuildingParts/{pieceMark}', 'PieceMarksController@getBuildingParts')->name('pieceMark.getBuildingParts');
     Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMark.index');
     Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMark.store');
     Route::get('pieceMarks/edit' ,'PieceMarksController@edit')->name('pieceMark.edit');
@@ -29,8 +30,20 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('pieceMarks' ,'PieceMarksController@destroy')->name('pieceMark.delete');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMark.byBuilding');
 
+    Route::post('pieceMarks/{pieceMark}/assignPart' ,'PieceMarksController@addNewPart')->name('pieceMarks.assignPart');
+    Route::post('partMarks/' ,'PieceMarksController@addNewPart')->name('partMarks.addNewPart');
+    Route::delete('partMarks/{partID}' ,'PieceMarksController@destroyPart')->name('partMarks.destroyPart');
+
+
     /*PartList Files*/
     Route::resource('partList', 'PartListFileController')->only(['index','store','show','destroy']);
+
+   /*       Building Parts       */
+    Route::get('/parts','BuildingPartController@index')->name('parts.index');
+    Route::post('/parts','BuildingPartController@store')->name('parts.store');
+    Route::get('/editParts' ,'PreparedPartsController@edit')->name('parts.edit');
+    Route::post('/updateParts', 'PreparedPartsController@update')->name('parts.update');
+    Route::delete('/parts/{partID}','BuildingPartController@destroy')->name('parts.destroy');
 
     /* Jobs */
     Route::get('jobs','JobsController@index')->name('jobs.index');
@@ -105,6 +118,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('/deletePreparation', 'PreparedPartsController@destroy')->name('preparation.delete');
 
     Route::get('getProjectProfiles', 'PreparedPartsController@getProjectProfiles')->name('getProjProf');
+//    Route::get('getBuildingProfiles', 'PreparedPartsController@getBuildingProfiles')->name('getBuildingProf');
     Route::get('getProjectProfileLengths', 'PreparedPartsController@getProjectProfileLengths')->name('getProjProfLength');
     Route::get('getProjectProfileLengthGrades', 'PreparedPartsController@getProjectProfileLengthGrades')->name('getProjProfLengthGrade');
 
