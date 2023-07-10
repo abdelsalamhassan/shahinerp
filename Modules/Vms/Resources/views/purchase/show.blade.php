@@ -307,11 +307,11 @@
                             </div>
                             <div class="col-sm-4 text-center">
                                 @if((!$purchaseRequest->is_saved) || ($purchaseRequest->is_saved && $purchaseRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/@if(!$purchaseRequest->is_saved){{'save'}}@elseif($purchaseRequest->is_saved && $purchaseRequest->is_approved===null){{'approve'}}@endif">
+                                    <form id="savePurchaseRequest" class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/@if(!$purchaseRequest->is_saved){{'save'}}@elseif($purchaseRequest->is_saved && $purchaseRequest->is_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
-                                            <textarea name="request_notes" class="form-control" rows="5" style="resize: none;" placeholder={{__('vms::vehicle.notes')}} @if($purchaseRequest->is_saved){{'disabled'}}@endif>{{$purchaseRequest->request_notes}}</textarea>
+                                            <textarea name="request_notes" id="request_notes" class="form-control" rows="5" style="resize: none;" placeholder={{__('vms::vehicle.notes')}} @if($purchaseRequest->is_saved){{'disabled'}}@endif>{{$purchaseRequest->request_notes}}</textarea>
                                         </div>
 
                                         @if(!$purchaseRequest->is_saved)
@@ -386,7 +386,7 @@
                     <h5 class="modal-title">{{__('vms::vehicle.purchace_request_attachments')}}</h5>
                 </div>
                 <div class="modal-body">
-                    <form id="frm_add_vehicle_attachment" method="post" action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/upload" enctype="multipart/form-data">
+                    <form id="frm_add_vehicle_attachment" method="post" action="" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="attachment_notes" class="control-label mb-10">:{{__('vms::vehicle.attachment')}}</label>
@@ -573,6 +573,8 @@
             $('input[type=hidden]').val('');
             $("#PurchaseRequestsItemForm")[0].reset();
             $("#PurchaseRequestsServicesForm")[0].reset();
+            $("#frm_add_vehicle_attachment")[0].reset();
+
 
         }
 
@@ -786,6 +788,58 @@
                     }
                     resetForm();
                     serviceRequestsItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+        
+        // Upload Attachment
+        $('#frm_add_vehicle_attachment').submit(function(e){
+            e.preventDefault();
+            var formData = new FormData($('#frm_add_vehicle_attachment')[0]);
+            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : '{{ url('vms/PurchaseRequests')}}/{{$purchaseRequest->id}}/upload',
+            data: formData ,
+            processData: false,
+            cache:false,
+            contentType: false,
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    resetForm();
+                    //serviceRequestsItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+
+                 // Save Purchase Requist 
+       $('#savePurchaseRequest').submit(function(e){
+            e.preventDefault();
+            let url = $(this).attr('action');
+            //let vehicleAttachmentTypesId = parseInt($('input#vehicleAttachmentTypesId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url,
+            data: {
+                '_token'               : "{{csrf_token()}}" ,
+                'request_notes'        : $("textarea[name = 'request_notes']").val(),
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    resetForm();
+                   // serviceRequestsItemTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }

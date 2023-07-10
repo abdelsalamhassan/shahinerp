@@ -249,6 +249,7 @@
                         id: currentID,
                     },
                     beforeSend: function () {
+                        //("#exampleModalLabel").html("{{__('vms::vehicle.Add Vehicle Classification')}}");
                         blockElement($('vehicleClassificationsForm'));
                     },
                     success: function (data) {

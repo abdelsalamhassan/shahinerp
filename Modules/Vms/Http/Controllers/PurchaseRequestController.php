@@ -168,24 +168,56 @@ class PurchaseRequestController extends Controller
             'request_notes' => 'string|nullable'
         ]);
         if(count($purchaseRequest->items) < 1 && count($purchaseRequest->services) < 1){
-            return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء']);
+           // return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء', 
+                ],500);
         }
         if(Auth::user()->id == $purchaseRequest->user->id){
             if($purchaseRequest->is_saved){
-                return back()->withErrors(['error_msg'=>'تم حفظ طلب الشراء مسبقا']);
+                //return back()->withErrors(['error_msg'=>'تم حفظ طلب الشراء مسبقا']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'تم حفظ طلب الشراء مسبقا', 
+                    ],500);
+                
             }
             $purchaseRequest->is_saved = true;
             $purchaseRequest->saved_at = date('Y-m-d H:i:s');
             $purchaseRequest->request_notes = $request->request_notes;
 
             if($purchaseRequest->save()){
-                return back()->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
+               // return back()->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
+                 return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   => __('vms::vehicle.Record has been added successfully'),
+                    ],200);
             }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
+                //return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'فشلت عملية حفظ طلب الشراء', 
+                    ],500);
             }
         }
         else{
-            return back()->withErrors(['error_msg'=>'طلب الشراء غير خاص بك']);
+            //return back()->withErrors(['error_msg'=>'طلب الشراء غير خاص بك']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'طلب الشراء غير خاص بك', 
+                ],500);
+            
         }
     }
 
@@ -272,22 +304,57 @@ class PurchaseRequestController extends Controller
         ]);
 
         if($purchaseRequest->request_attachment){
-            return back()->withErrors(['error_msg'=>'تمت إضافة المرفق مسبقا']);
+            //return back()->withErrors(['error_msg'=>'تمت إضافة المرفق مسبقا']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'تمت إضافة المرفق مسبقا ', 
+                ],500);
         }
 
         $filePath = $request->file('request_attachment')->store('public/purchase_attchments');
-        if($filePath){
+        try{
+            if($filePath){
 
-            $purchaseRequest->request_attachment = $filePath;
-
-            if($purchaseRequest->save()){
-                return back()->with('success_msg','تمت إضافة المرفق بنجاح');
+                $purchaseRequest->request_attachment = $filePath;
+               
+                if($purchaseRequest->save()){
+                  //  return back()->with('success_msg','تمت إضافة المرفق بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   => __('vms::vehicle.Record has been added successfully'),
+                    ],200);
+                }else{
+                   // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الاضافه'],
+                        'message'   => __('vms::vehicle.Adding has been failed'),
+                        ],500);
+                }
             }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                //return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.Adding has been failed'),
+                    ],500);
             }
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف']);
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+            ],500);
         }
+       
     }
 
     /**
