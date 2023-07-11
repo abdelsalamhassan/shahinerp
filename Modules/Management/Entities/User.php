@@ -60,7 +60,7 @@ class User extends Authenticatable
             })->get();
             if (count($groups) > 0) {
                 return true;
-            } elseif ($this->email == 'alisamy@alshahinmail.com' || $this->email == 'admin@admin.com' || $this->email == 'walidali@alshahinmail.com' || $this->email == 'alamir@alshahinmail.com') {
+            } elseif ($this->email == 'alisamy@alshahinmail.com' || $this->email == 'admin@admin.com' || $this->email == 'walidali@alshahinmail.com' || $this->email == 'alamir@alshahinmail.com' || $this->email == 'saber@alshahinmail.com') {
                 return true;
             }
         } else {

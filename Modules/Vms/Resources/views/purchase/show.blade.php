@@ -827,23 +827,31 @@
             let url = $(this).attr('action');
             //let vehicleAttachmentTypesId = parseInt($('input#vehicleAttachmentTypesId').val());
             console.log( $("input[name = 'name']").val());
+            data = {
+                '_token'           : "{{csrf_token()}}"
+            };
+
+            if($("input[name  = 'is_approved']:checked").length){
+                data.is_approved = parseInt($("input[name  = 'is_approved']:checked").val());
+            }else{
+                data.request_notes = $("textarea[name = 'request_notes']").val();
+            }
             $.ajax({
             type: 'post',
             url,
-            data: {
-                '_token'               : "{{csrf_token()}}" ,
-                'request_notes'        : $("textarea[name = 'request_notes']").val(),
-            },
+            data,
             success: function(data){
                   if (data.success) {
-                        showSuccess("Success", data.message);
+                        showSuccess("Success", data.message+', Page will redirect withen 3 seconds...');
+                        setTimeout(() => {
+                            window.location.href = "{{url('vms/PurchaseRequests')}}";
+                        }, 3000);
                     }
-                    resetForm();
+                    // resetForm();
                    // serviceRequestsItemTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
            })
         });
 

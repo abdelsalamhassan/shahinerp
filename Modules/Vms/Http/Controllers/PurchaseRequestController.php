@@ -245,7 +245,13 @@ class PurchaseRequestController extends Controller
 
         if(($purchaseRequest->is_stores_approved === null) && Auth::user()->hasPermission('Stores Approval','Update')){
             if($purchaseRequest->is_stores_approved){
-                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا']);
+               // return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا']);
+                 return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا', 
+                ],500);
             }
             $purchaseRequest->is_stores_approved = $request->is_approved;
             $purchaseRequest->stores_approved_at = date('Y-m-d H:i:s');
@@ -253,7 +259,13 @@ class PurchaseRequestController extends Controller
 
         }else if(($purchaseRequest->is_stores_approved && $purchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Purchases Approval','Update')){
             if($purchaseRequest->is_purchases_approved){
-                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا']);
+              //  return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا', 
+                    ],500);
             }
             $purchaseRequest->is_purchases_approved = $request->is_approved;
             $purchaseRequest->purchases_approved_at = date('Y-m-d H:i:s');
@@ -261,7 +273,13 @@ class PurchaseRequestController extends Controller
 
         }else if(($purchaseRequest->is_purchases_approved && $purchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Finance Approval','Update')){
             if($purchaseRequest->is_finance_approved){
-                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
+                //return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا', 
+                    ],500);
             }
             $purchaseRequest->is_finance_approved = $request->is_approved;
             $purchaseRequest->finance_approved_at = date('Y-m-d H:i:s');
@@ -270,7 +288,13 @@ class PurchaseRequestController extends Controller
         }
         else if(($purchaseRequest->is_finance_approved && $purchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('CFO Approval','Update')){
             if($purchaseRequest->is_cfo_approved){
-                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا']);
+                //return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا', 
+                    ],500);
             }
             $purchaseRequest->is_cfo_approved = $request->is_approved;
             $purchaseRequest->cfo_approved_at = date('Y-m-d H:i:s');
@@ -279,7 +303,13 @@ class PurchaseRequestController extends Controller
         }else if(($purchaseRequest->is_cfo_approved && $purchaseRequest->is_approved === null) && Auth::user()->hasPermission('Management Approval','Update')){
 
             if($purchaseRequest->is_approved){
-                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);
+               // return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا', 
+                    ],500);
             }
             $purchaseRequest->is_approved = $request->is_approved;
             $purchaseRequest->approved_at = date('Y-m-d H:i:s');
@@ -287,9 +317,22 @@ class PurchaseRequestController extends Controller
         }
 
         if($purchaseRequest->save()){
-            return back()->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
+            //return back()->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => 'تم تعديل حالة الموافقة على طلب الشراء',
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
+            //return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'فشلت عملية تعديل حالة الموافقة طلب الشراء', 
+                ],500);
+            
         }
     }
 
@@ -430,7 +473,8 @@ class PurchaseRequestController extends Controller
                 ->addIndexColumn()
                 ->make(true);
             }else if($request->table && $request->table=="SERVICES"){
-                $services = PurchaseRequestService::with('unit' , 'vehicle' , 'user');
+                $services = PurchaseRequestService::with('unit' , 'vehicle' , 'user')->where('request_id',$purchaseRequest->id);
+                //$services = $purchaseRequest->services()->with('unit' , 'vehicle' , 'user');
                 return DataTables::of($services)
                 ->filterColumn('vehicle.plate_number', function($query, $keyword) {
                     $query->whereHas('vehicle',function($q)use($keyword){
