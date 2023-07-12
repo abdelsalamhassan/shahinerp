@@ -29,7 +29,7 @@ class BuildingPartController extends Controller
     }
         $pageTitle    = __('Parts');
         $jobs         = Job::all();
-        $parts        = BuildingPart::with('building','profileSize', 'length','grade' , 'user');
+        $parts        = BuildingPart::with('building.zone.job.contract','profileSize', 'length','grade' , 'user')->select('building_parts.*');
         $profileSizes = ProfileSize::all();
         $lengths      = Length::all();
         $grades       = Grade::all();
@@ -160,11 +160,27 @@ class BuildingPartController extends Controller
     /**
      * Show the form for editing the specified resource.
      * @param int $id
-     * @return Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function edit($id)
+    public function edit(Request $request)
     {
-        dd('Not Yet');
+
+        if (!Auth::user()->hasPermission('Building Parts', 'Update')) {
+            abort(403);
+        }
+        $part = BuildingPart::findOrFail($request->id);
+        $part->load('building.zone.job.contract','profileSize', 'length','grade' , 'user');
+        if(!$part){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => __('production::production.You can not edit and update and delete this record'),
+            ],500);
+        }else{
+            return response()->json($part);
+        }
+
         return view('production::edit');
     }
 
@@ -172,20 +188,114 @@ class BuildingPartController extends Controller
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
-     * @return Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        dd('Not Yet');
+        if (!Auth::user()->hasPermission('Building Parts', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'building_id' => ['required', 'integer', 'exists:buildings,id'],
+            'profile_size_id' => ['required', 'integer', 'exists:profile_sizes,id'],
+            'length_id' => ['required', 'integer', 'exists:lengths,id',],
+            'grade_id' => ['required', 'integer', 'exists:grades,id'],
+            'name' => ['required','string'],  // Need More Validation
+            'weight' => ['required']
+        ]);
+                if(BuildingPart::where('name' , $request->name)->first())
+                {
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية التعديل'],
+                        'message'   => 'A part with same name or specifications already exists',
+                    ],500);
+                }
+                $part = BuildingPart::findOrFail($request->id);
+                $part->building_id     = $request->building_id;
+                $part->profile_size_id = $request->profile_size_id;
+                $part->length_id       = $request->length_id;
+                $part->grade_id        = $request->grade_id;
+                $part->name            = $request->name;
+                $part->weight          =$request->weight;
+                $part->updated_at      = Auth::id();
+
+
+        try{
+            if($part->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('Record has been updated successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('Failed To Update Part'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+                'message'   => __('Failed Edit Part'),
+            ],500);
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      * @param int $id
-     * @return Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy($id)
+    public function destroy(BuildingPart $partID)
     {
-        dd('Not Yet');
+        if (!Auth::user()->hasPermission('Building Parts', 'Delete')) {
+            abort(403);
+        }
+
+        $partID->load('building.zone.job.contract','profileSize' , 'grade' , 'length');
+
+        if ($partID->building->pieceMarks()->whereHas('pieces', function ($query) {
+            $query->whereNotNull('preparation_date');
+        })->count()) {
+            return response()->json([
+                'success' => false,
+                'status' => 500,
+                'message' => __('Some pieces have already passed preparation phase'),
+            ], 500);
+        }
+        try{
+            if($partID->delete()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('production::production.Record has been deleted successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('Can not delete this item it is already in use'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+                'message'   => __('Cannot delete this item '),
+            ],500);
+        }
+
     }
 }
