@@ -192,6 +192,12 @@ return [
     'yes' => 'نعم',
     'no' => 'لا',
     'order_qty' => 'الكمية المطلوبة',
+    'Purchase Requisition Contents' => 'محتويات طلب الشراء',
+    'Purchace Requests' => 'طلبات الشراء',
+    'Add Purchase Request' => 'اضافه طلب شراء',
+
+
+
 
 
     // waleeeeed

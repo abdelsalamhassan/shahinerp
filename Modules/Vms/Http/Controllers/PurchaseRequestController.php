@@ -41,7 +41,7 @@ class PurchaseRequestController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requests','Read') && !Auth::user()->hasPermission('Purchase Requests','Create')){
             abort(403);
         }
-        $pageTitle          = 'طلبات الشراء';
+        $pageTitle          = __('vms::vehicle.Purchace Requests');;
         $purchaseRequests   = PurchaseRequest::with(['user']);
         if(request()->ajax()){
             return DataTables::of($purchaseRequests)
@@ -443,7 +443,12 @@ class PurchaseRequestController extends Controller
                     //         </button>
                     //     </a>';
                     //  }
-                    if(!$purchaseRequest->is_saved){
+                    if(($purchaseRequest->is_saved)){
+                        return '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                    <i class="fa fa-ban"></i>
+                                </button>' ;
+                     }
+                    elseif(!$purchaseRequest->is_saved){
                     return '
                     <form class="inline-block frm_del_vClassification"   method="post"
                                 action="'. url('/vms/PurchaseRequestItem').'/'.$item->id.'" >'
@@ -484,8 +489,13 @@ class PurchaseRequestController extends Controller
                         ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
                     });
                 })
-                ->addColumn('tbl_options' , function ($service){
-                     if(!$service->is_saved){
+                ->addColumn('tbl_options' , function ($service)use($purchaseRequest){
+                    if($purchaseRequest->is_saved){
+                        return '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                        <i class="fa fa-ban"></i>
+                    </button>' ;
+                    }
+                     elseif(!$purchaseRequest->is_saved){
                         return '
                         <form class="inline-block frm_del_vClassification"   method="post"
                                     action="'. url('/vms/PurchaseRequestService').'/'.$service->id.'" >'
@@ -511,7 +521,7 @@ class PurchaseRequestController extends Controller
 
             }
         }
-        $pageTitle  = 'محتويات طلب الشراء';
+        $pageTitle  =  __('vms::vehicle.Purchase Requisition Contents');
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $vehicles   = Vehicle::where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $units      = StoreItemUnit::all();

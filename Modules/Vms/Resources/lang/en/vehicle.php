@@ -191,6 +191,9 @@ return [
     'no' => 'No',
     'order_qty' => 'Order Quantity',
     'issue_for' => 'Order Quantity',
+    'Purchase Requisition Contents' => 'Purchase Requisition Contents',
+    'Purchace Requests' => 'Purchace Requests',
+    'Add Purchase Request' => 'Add Purchase Request',
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////
