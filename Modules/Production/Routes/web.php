@@ -41,8 +41,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
    /*       Building Parts       */
     Route::get('/parts','BuildingPartController@index')->name('parts.index');
     Route::post('/parts','BuildingPartController@store')->name('parts.store');
-    Route::get('/editParts' ,'PreparedPartsController@edit')->name('parts.edit');
-    Route::post('/updateParts', 'PreparedPartsController@update')->name('parts.update');
+    Route::get('/editParts' ,'BuildingPartController@edit')->name('parts.edit');
+    Route::post('/updateParts', 'BuildingPartController@update')->name('parts.update');
     Route::delete('/parts/{partID}','BuildingPartController@destroy')->name('parts.destroy');
 
     /* Jobs */

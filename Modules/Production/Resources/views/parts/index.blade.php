@@ -28,6 +28,8 @@
                                     <tr>
                                         <th>#</th>
                                         <th>id</th>
+                                        <th>{{__('production::production.job_no.')}}</th>
+                                        <th>{{__('production::production.Zone Name')}}</th>
                                         <th>{{__('production::production.Building Name')}}</th>
                                         <th>{{__('production::production.Profile')}}</th>
                                         <th>{{__('production::production.Length')}}</th>
@@ -133,11 +135,11 @@
                                 </div>
                                 <div class="form-group col-md-4" >
                                     <label class="control-label mb-10 text-left">{{__('production::production.weight')}}</label>
-                                    <input type="number" name="weight" min="0.01" step="0.01" class="form-control" value="{{old('name')}}">
+                                    <input type="number" name="weight" id="weight" min="0.01" step="0.01" class="form-control" value="{{old('weight')}}">
                                 </div>
                                 <div class="form-group col-md-4" >
                                     <label class="control-label mb-10 text-left">{{__('production::production.Name')}}</label>
-                                    <input type="text" name="name" class="form-control" value="{{old('name')}}">
+                                    <input type="text" name="name" id="name" class="form-control" value="{{old('name')}}">
                                 </div>
 
                             </div>
@@ -236,127 +238,6 @@
                     }
                 });
             });
-
-            {{--$('#building_id').change(function(e,editData) {--}}
-            {{--    var building_id = $(this).val();--}}
-            {{--    if(isNaN(parseInt(building_id))){--}}
-            {{--        return false;--}}
-            {{--    }--}}
-            {{--    $("#profile_size_id").empty().append("<option><option/>");--}}
-            {{--    $.ajax({--}}
-            {{--        headers: {--}}
-            {{--            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
-            {{--        },--}}
-            {{--        url: "{{ route('getBuildingProf')}}",--}}
-            {{--        dataType: 'json',--}}
-            {{--        type: 'get',--}}
-            {{--        data: {--}}
-            {{--            id: building_id,--}}
-            {{--        },--}}
-            {{--        beforeSend: function() {--}}
-            {{--            blockElement($('#building_id').closest('form'));--}}
-            {{--        },--}}
-            {{--        success: function(res) {--}}
-            {{--            $.each(res.profiles, function(key, value) {--}}
-            {{--                $('#profile_size_id').append($("<option/>", {--}}
-            {{--                    value: value.id,--}}
-            {{--                    text: value.name,--}}
-            {{--                }));--}}
-            {{--            });--}}
-            {{--            if(typeof(editData)!=="undefined")--}}
-            {{--                $('#profile_size_id').val(editData.prof).trigger('change',editData)--}}
-            {{--        },--}}
-            {{--        error: function() {--}}
-            {{--            showError('error','Unexpected error occurred');--}}
-            {{--        },--}}
-            {{--        complete:function(){--}}
-            {{--            $('#building_id').closest('form').unblock();--}}
-            {{--        }--}}
-            {{--    });--}}
-            {{--});--}}
-
-            {{--$('#profile_size_id').change(function(e,editData) {--}}
-            {{--    var prof = $(this).val();--}}
-            {{--    if(isNaN(parseInt(prof))){--}}
-            {{--        return false;--}}
-            {{--    }--}}
-            {{--    var job = $('#job_id').val();--}}
-            {{--    $("#length_id").empty().append("<option><option/>");--}}
-            {{--    $.ajax({--}}
-            {{--        headers: {--}}
-            {{--            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
-            {{--        },--}}
-            {{--        url: "{{ route('getProjProfLength')}}",--}}
-            {{--        dataType: 'json',--}}
-            {{--        type: 'get',--}}
-            {{--        data: {--}}
-            {{--            job,--}}
-            {{--            prof--}}
-            {{--        },--}}
-            {{--        beforeSend: function() {--}}
-            {{--            blockElement($('#profile_size_id').closest('form'));--}}
-            {{--        },--}}
-            {{--        success: function(res) {--}}
-            {{--            $.each(res.lengths, function(key, value) {--}}
-            {{--                $('#length_id').append($("<option/>", {--}}
-            {{--                    value: value.id,--}}
-            {{--                    text: value.value,--}}
-            {{--                }));--}}
-            {{--            });--}}
-            {{--            if(typeof(editData)!=="undefined")--}}
-            {{--                $('#length_id').val(editData.len).trigger('change',editData);--}}
-            {{--        },--}}
-            {{--        error: function() {--}}
-            {{--            showError('error','Unexpected error occurred');--}}
-            {{--        },--}}
-            {{--        complete:function(){--}}
-            {{--            $('#profile_size_id').closest('form').unblock();--}}
-            {{--        }--}}
-            {{--    });--}}
-            {{--});--}}
-
-            {{--$('#length_id').change(function(e,editData) {--}}
-            {{--    var length  = $(this).val();--}}
-            {{--    if(isNaN(parseInt(length))){--}}
-            {{--        return false;--}}
-            {{--    }--}}
-            {{--    var prof    = $('#profile_size_id').val();--}}
-            {{--    var job     = $('#job_id').val();--}}
-            {{--    $("#grade_id").empty().append("<option><option/>");--}}
-            {{--    $.ajax({--}}
-            {{--        headers: {--}}
-            {{--            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
-            {{--        },--}}
-            {{--        url: "{{ route('getProjProfLengthGrade')}}",--}}
-            {{--        dataType: 'json',--}}
-            {{--        type: 'get',--}}
-            {{--        data: {--}}
-            {{--            job,--}}
-            {{--            prof,--}}
-            {{--            length--}}
-            {{--        },--}}
-            {{--        beforeSend: function() {--}}
-            {{--            blockElement($('#length_id').closest('form'));--}}
-            {{--        },--}}
-            {{--        success: function(res) {--}}
-            {{--            $.each(res.grades, function(key, value) {--}}
-            {{--                $('#grade_id').append($("<option/>", {--}}
-            {{--                    value: value.id,--}}
-            {{--                    text: value.name,--}}
-            {{--                }));--}}
-            {{--            });--}}
-            {{--            if(typeof(editData)!=="undefined")--}}
-            {{--                $('#grade_id').val(editData.grad).trigger('change');--}}
-            {{--        },--}}
-            {{--        error: function() {--}}
-            {{--            showError('error','Unexpected error occurred');--}}
-            {{--        },--}}
-            {{--        complete:function(){--}}
-            {{--            $('#length_id').closest('form').unblock();--}}
-            {{--        }--}}
-            {{--    });--}}
-            {{--});--}}
-
         });
 
         function resetForm(){
@@ -371,7 +252,7 @@
 
         $(document).ready(function(){
             //Yajra Table
-            let preparedTbl = $('table#partTable').DataTable({
+            let partTbl = $('table#partTable').DataTable({
                 dom: 'Blfrtip',
                 buttons: [
                     //Copy Table
@@ -430,6 +311,8 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},
+                    {data: 'building.zone.job.contract.Name', name: 'building.zone.job.contract.Name'},
+                    {data: 'building.zone.name', name: 'building.zone.name'},
                     {data: 'building.name', name: 'building.name'},
                     {data: 'profile_size.name', name: 'profileSize.name'},
                     {data: 'length.value' , name: 'length.value'},
@@ -445,7 +328,9 @@
 
             // Get Data For One Record To Update It
             $('table#partTable').on('click', ".edit_part_btn", function () {
+                // $('body').on('click', '.edit_part_btn', function (e) {
                 var currentID = partTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                console.log(currentID);
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -462,10 +347,10 @@
                     success: function (data) {
                         console.log(data);
                         $('input#partID').val(data.id);
-                        $('select#building').val(data.job_id).trigger('change',{prof:data.profile_size_id, len:data.length_id, grad:data.grade_id});
-                        $('select#profile_size_id').val(data.profile_size_id);
-                        $('select#length_id').val(data.length_id);
-                        $('select#grade_id').val(data.grade_id);
+                        $('select#job_id').val(data.building.zone.job_id).trigger('change',data.building);
+                        $('select#profile_size_id').val(data.profile_size_id).trigger('change');
+                        $('select#length_id').val(data.length_id).trigger('change');
+                        $('select#grade_id').val(data.grade_id).trigger('change');
                         $('input#name').val(data.name);
                         $('input#weight').val(data.weight);
                         $('div#partModal').modal();
@@ -499,7 +384,6 @@
                         'grade_id'       : $("select[name = 'grade_id']").val(),
                         'name'           : $("input[name  = 'name']").val(),
                         'weight'         : $("input[name  = 'weight']").val(),
-
                     },
                     success: function(data){
                         if (data.success) {
@@ -509,7 +393,7 @@
                             $('div#preparedModal').modal('hide');
                         }
                         resetForm();
-                        preparedTbl.draw();
+                        partTbl.draw();
                     }, error:function(reject){
                         showError('Error',reject.responseJSON.message)
                     }
@@ -548,7 +432,7 @@
                             success: function (data) {
                                 console.log(data);
                                 showSuccess('Success', data.message);
-                                preparedTbl.draw();
+                                partTbl.draw();
                             },
                             error: function (data) {
                                 //showError('error', data.message);
