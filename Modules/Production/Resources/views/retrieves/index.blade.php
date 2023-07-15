@@ -204,6 +204,11 @@
                     $("#company_select2").hide();
                 }
             });
+
+            // $('#diff_load_NoLoad').val('');
+            $(".diff_load").on("keyup", function () {
+                $('#diff_load_NoLoad').val  ( $('#weight_on_load').val()-$('#weight_no_load').val()   );
+            });
         });
 
     </script>

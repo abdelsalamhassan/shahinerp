@@ -84,17 +84,19 @@ class PackingController extends Controller
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
 
         // Check If Pieces Of This Packing Is Already Storing
-        $piece_storing_qc = Piece::whereHas('packing', function ($q) use ($packing) {
-            $q->where('packing_id',$packing->id);
-        })->where(function ($query){
-            $query->where('storing_qc_date', null)->orWhere('storing_qc_status_id' ,'!=', 1);
-        })->whereNotNull('storing_out_date')->count();
-        // Check If Pieces Of This Packing Is Not Shipping
-        $piece_shipping = Piece::whereHas('packing', function ($q) use ($packing) {
-            $q->where('packing_id',$packing->id);
-        })->whereNull('shipping_date')->count();
+//        $piece_storing_qc = Piece::whereHas('packing', function ($q) use ($packing) {
+//            $q->where('packing_id',$packing->id);
+//        })->where(function ($query){
+//            $query->where('storing_qc_date', null)->orWhere('storing_qc_status_id' ,'!=', 1);
+//        })->whereNotNull('storing_out_date')->count();
 
-        return view('production::packing.pieces' , compact('pageTitle' , 'packing','qc_statuses','metals','nonMetals','accesories','sandwiches','piece_storing_qc','piece_shipping'));
+
+        // Check If Pieces Of This Packing Is Not Shipping
+//        $piece_shipping = Piece::whereHas('packing', function ($q) use ($packing) {
+//            $q->where('packing_id',$packing->id);
+//        })->whereNull('shipping_date')->count();
+
+        return view('production::packing.pieces' , compact('pageTitle' , 'packing','qc_statuses','metals','nonMetals','accesories','sandwiches'/*,'piece_storing_qc','piece_shipping'*/));
     }
 
     public function showPieces(Request $request)
@@ -404,10 +406,11 @@ class PackingController extends Controller
         //check column value
         if($packing->saved_at){
             return back()->withErrors(['error'=>'Packing has been saved before']);
-        }else if(count($packing->pieces) == 0){
+        }
+        else if( count($packing->pieces)==0  && count($packing->metalItems )==0 && count($packing->nonMetalItems)==0   &&   count($packing->sandwichPanels)==0 ){
             return back()->withErrors(['error'=>'Cannot save empty packing']);
         }
-
+//dd(count($packing->pieces)  , count($packing->metalItems)  , count($packing->nonMetalItems)   ,   count($packing->sandwichPanels));
         if($packing->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'You cannot save this packing']);
         }
@@ -471,6 +474,7 @@ class PackingController extends Controller
 
     /*********     Start Working In Storing and Issue Packing    *********/
     public function insertPacking(Packing $packing){
+
         if (!Auth::user()->hasPermission('Packing Storing', 'Create')) {
             abort(403);
         }
@@ -480,6 +484,7 @@ class PackingController extends Controller
 
         DB::beginTransaction();
         try {
+
             foreach ($pieces as $piece){
                 $piece->storing_in_date =  Carbon::now()->toDateTimeString();
                 $piece->storing_in_by   = Auth()->id();
@@ -502,6 +507,7 @@ class PackingController extends Controller
                 $piecehistory ->save();
             }
             DB::commit();
+
             return back()->with(['success_msg'=>'Pieces have been successfully added to the store ']);
         } catch (\Exception $ex) {
             DB::rollBack();
@@ -510,12 +516,14 @@ class PackingController extends Controller
     }
 
     public function issuePacking(Packing $packing){
+
         if (!Auth::user()->hasPermission('Packing Issue', 'Create')) {
             abort(403);
         }
         $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
             $q->where('packing_id',$packing->id);
         })->whereNotNull('storing_in_date')->whereNull('storing_out_date')->get();
+
 
         if ($packing->is_storing == 0 || $packing->in_store == 0){
             return back()->withErrors(['error'=>'Can Not Issue Pieces  Not in The Store']);
@@ -529,6 +537,7 @@ class PackingController extends Controller
             }
             $packing->out_of_store   = 1 ;
             $packing->save();
+
             foreach ($pieces as $piece)
             {
                 $piecehistory                      = new Log();
@@ -541,6 +550,7 @@ class PackingController extends Controller
                 $piecehistory ->user_id            = Auth::id();
                 $piecehistory ->save();
             }
+//            dd('not yet');
             DB::commit();
             return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
         } catch (\Exception $ex) {
