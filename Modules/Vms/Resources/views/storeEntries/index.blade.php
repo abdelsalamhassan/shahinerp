@@ -18,10 +18,11 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="storeEntriesTable" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>Id</th>
                                             {{--<th>{{__('vms::vehicle.store_item_name')}}</th>--}}
                                             <th>{{__('vms::vehicle.item_code')}}</th>
                                             <th>{{__('vms::vehicle.item_type')}}</th>
@@ -44,14 +45,14 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($storeEntries as $entry)
+                                    {{-- @forelse($storeEntries as $entry)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $entry->storeItem->item_code}}</td>
                                             <td>{{ $entry->storeItem->itemType->item_type_name }}</td>
                                             <td>{{ $entry->storeItem->item_specifications }}</td>
                                             <td>@if($entry->storeItem->itemTrademark){{ $entry->storeItem->itemTrademark->trademark_name }}@endif</td>
-                                            {{--<td>{{ $entry->storeItem->item_description_ar }}</td>--}}
+                                            <td>{{ $entry->storeItem->item_description_ar }}</td>
                                             <td>{{$entry->quantity}}</td>
                                             <td>@if($entry->purchaseRequest){{$entry->purchaseRequest->request_number}}@else {{'--'}} @endif</td>
                                             <td>@if($entry->purchaseInvoice){{$entry->purchaseInvoice->invoice_number}}@endif</td>
@@ -94,22 +95,22 @@
                                                         <i class="fa fa-upload"></i>
                                                     </button>
                                                 @endif
-                                                {{--<a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
+                                                <a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
-                                                </a>--}}
-                                                {{--<form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemEntries/{{$entry->id}}">
+                                                </a>
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemEntries/{{$entry->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
-                                                </form>--}}
+                                                </form>
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse
+                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -160,6 +161,87 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
+            let storeEntriesTbl = $('table#storeEntriesTable').DataTable({
+           dom: 'Blfrtip',
+           buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+           stateSave: true,
+           lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+           processing: true,
+           serverSide: true,
+           ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+               {data: 'store_item.item_code', name: 'storeItem.item_code'},
+               {data: 'store_item.item_type.item_type_name', name: 'storeItem.itemType.item_type_name'},
+               {data: 'store_item.item_specifications', name: 'storeItem.item_specifications'},
+               {data: 'store_item.item_trademark.trademark_name', name: 'storeItem.itemTrademark.trademark_name'},
+               {data: 'quantity', name: 'quantity'},
+               {data: 'purchase_request.request_number', name: 'purchaseRequest.request_number'},
+               {data: 'purchase_invoice.invoice_number', name: 'purchaseInvoice.invoice_number'},
+               {data: 'purchase_invoice.supplier.supplier_name_ar', name: 'purchaseInvoice.supplier.supplier_name_ar'},
+               {data: 'unit_price', name: 'unit_price'},
+               {data: 'total_price', name: 'total_price'},
+               {data: 'vehicle.plate_number', name: 'vehicle.plate_number'},
+               {data: 'purchase_requester.purchase_requester_ar', name: 'purchaseRequester.purchase_requester_ar'},
+               {data: 'is_opening_balance', name: 'is_opening_balance'},
+               {data: 'user.name', name: 'user.name'},
+               {data: 'created_at', name: 'created_at'},
+               {data: 'entry_notes', name: 'entry_notes'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "desc"]]
+       }); 
+
+
             $('select#vehicle_id').select2({
                 placeholder: '{{__('vms::vehicle.workshop_inventory')}}',
                 allowClear:true

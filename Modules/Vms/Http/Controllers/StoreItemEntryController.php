@@ -27,7 +27,7 @@ use Modules\Vms\Entities\StorePurchaseRequest;
 use Modules\Vms\Entities\PurchaseInvoice;
 use Modules\Vms\Entities\StoreSupplier;
 use Modules\Vms\Entities\Vehicle;
-
+use Yajra\DataTables\Facades\DataTables;
 
 class StoreItemEntryController extends Controller
 {
@@ -45,8 +45,90 @@ class StoreItemEntryController extends Controller
         $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $invoices       = PurchaseInvoice::with('supplier')->where('is_saved','=',1)->latest()->get();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $storeEntries   = StoreItemEntry::with(['storeItem','vehicle','user','purchaseRequester','purchaseRequest','purchaseInvoice.supplier'])->latest()->get();
+        $storeEntries   = StoreItemEntry::with(['storeItem.itemType','storeItem.itemTrademark','vehicle','user','purchaseRequester','purchaseRequest','purchaseInvoice.supplier'])->latest();
         $pageTitle      = 'مدخلات المستودع';
+        if(request()->ajax()){
+            return DataTables::of($storeEntries)
+            ->filterColumn('storeItem.itemTrademark.trademark_name', function($query, $keyword){
+                $query->whereHas('storeItem.itemTrademark',function($q)use($keyword){
+                    $q->where('item_trademark_ar','like',"%$keyword%")
+                    ->orWhere('item_trademark_en','like',"%$keyword%");
+                });
+              }) ->filterColumn('vehicle.plate_number', function($query, $keyword) {
+                $query->whereHas('vehicle',function($q)use($keyword){
+                    $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                });
+            })->editColumn('purchase_request.request_number' , function($query, $keyword){
+                $query->whereHas('purchase_request',function(){
+                    
+                });
+            })->addColumn('tbl_options' , function ($storeEntry){
+                        if($storeEntry->entry_attachment){
+                            return 
+                               '<a href="'.url('/vms/StoreItemEntries').'/'.$storeEntry->id.'/download" target="_blank">
+                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                  <i class="fa fa-download"></i>
+                                 </button>
+                               </a>';
+                        }elseif($storeEntry->purchaseInvoice){
+                            return '<a href="'.url('/vms/PurchaseInvoices').'/'.$storeEntry->purchaseInvoice->id.'/download" target="_blank">
+                                       <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                         <i class="fa fa-download"></i>
+                                      </button>
+                                    </a>';
+                        }else{
+                           return  '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('.$storeEntry->id.')">
+                                      <i class="fa fa-upload"></i>
+                                    </button>';
+                        }
+                        return
+                        '
+                        <a href=" '.url('/vms/StoreItems').'/'.$storeEntry->id.'/edit">
+                          <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                            <i class="fa fa-pencil"></i>
+                          </button>
+                          '.'
+                        <form class="inline-block frm_del_vClassification"   method="post"
+                              action="'.url('/vms/StoreItemEntries').'/'.$storeEntry->id.'" >'
+                          .csrf_field()
+                          .method_field('delete').'
+                           <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
+                             <i class="fa fa-trash"></i>
+                           </button>
+                        </form>'
+                    ;
+                })->editColumn('vehicle.plate_number' , function($storeEntry){
+                    if($storeEntry->vehicle){
+                        return $storeEntry->vehicle->plate_number;
+                    }else{
+                        return __('vms::vehicle.workshop') ;
+                    }
+                })->editColumn('purchase_requester.purchase_requester_ar' , function($storeEntry){
+                    if($storeEntry->purchaseRequester){
+                        return $storeEntry->vehicle->plate_number;
+                    }else{
+                        return '--' ;
+                    }
+                })->editColumn('store_item.item_trademark.trademark_name' , function($storeEntry){
+                    if($storeEntry->storeItem->itemTrademark){
+                        return $storeEntry->storeItem->itemTrademark->trademark_name;
+                    }else{
+                        return '' ;
+                    }
+                })->editColumn('purchase_request.request_number' , function($storeEntry){
+                    if($storeEntry->purchaseRequest){
+                        return $storeEntry->purchaseRequest->request_number;
+                    }else{
+                        return '' ;
+                    }
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::storeEntries.index',compact(['pageTitle','storeEntries','storeItems','requesters','requests','invoices','vehicles']));//,'suppliers'
     }
 
