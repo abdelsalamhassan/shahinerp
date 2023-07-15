@@ -207,7 +207,12 @@
 
             // $('#diff_load_NoLoad').val('');
             $(".diff_load").on("keyup", function () {
-                $('#diff_load_NoLoad').val  ( $('#weight_on_load').val()-$('#weight_no_load').val()   );
+                let weight_on_load = parseInt($('#weight_on_load').val()) ;
+                let weight_no_load = parseInt($('#weight_no_load').val()) ;
+                if( !isNaN(weight_on_load) && !isNaN(weight_no_load))
+                {
+                    $('#diff_load_NoLoad').val  ( weight_on_load - weight_no_load);
+                }
             });
         });
 
