@@ -46,7 +46,7 @@ class StoreItemEntryController extends Controller
         $invoices       = PurchaseInvoice::with('supplier')->where('is_saved','=',1)->latest()->get();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $storeEntries   = StoreItemEntry::with(['storeItem.itemType','storeItem.itemTrademark','vehicle','user','purchaseRequester','purchaseRequest','purchaseInvoice.supplier'])->latest();
-        $pageTitle      = 'مدخلات المستودع';
+        $pageTitle      = __('vms::vehicle.inventory_entries');
         if(request()->ajax()){
             return DataTables::of($storeEntries)
             ->filterColumn('storeItem.itemTrademark.trademark_name', function($query, $keyword){
@@ -61,9 +61,14 @@ class StoreItemEntryController extends Controller
                     ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
                     ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
                 });
-            })->editColumn('purchase_request.request_number' , function($query, $keyword){
-                $query->whereHas('purchase_request',function(){
-                    
+            })->filterColumn('purchase_request.request_number' , function($query, $keyword){
+                $query->whereHas('purchase_request',function($q)use($keyword){
+                    $q->where('request_number','Like',"%$keyword%");
+                });
+            })->filterColumn('storeItem.itemType.item_type_name' , function($query, $keyword){
+                $query->whereHas('storeItem.itemType',function($q)use($keyword){
+                    $q->where('item_type_ar','Like',"%$keyword%")
+                    ->orWhere('item_type_en','Like',"%$keyword%");
                 });
             })->addColumn('tbl_options' , function ($storeEntry){
                         if($storeEntry->entry_attachment){
