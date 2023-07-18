@@ -45,7 +45,7 @@ class StoreItemEntryController extends Controller
         $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $invoices       = PurchaseInvoice::with('supplier')->where('is_saved','=',1)->latest()->get();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $storeEntries   = StoreItemEntry::with(['storeItem.itemType','storeItem.itemTrademark','vehicle','user','purchaseRequester','purchaseRequest','purchaseInvoice.supplier'])->latest();
+        $storeEntries   = StoreItemEntry::with(['storeItem.itemType','storeItem.itemTrademark','vehicle','user','purchaseRequester','purchaseRequest','purchaseInvoice.supplier'])->select('store_item_entries.*');
         $pageTitle      = __('vms::vehicle.inventory_entries');
         if(request()->ajax()){
             return DataTables::of($storeEntries)
