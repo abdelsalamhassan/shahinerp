@@ -168,15 +168,15 @@
                                                         <td></td>
                                                     </tr>
                                                     <tr>
-                                                        <th class="bg-primary txt-light">{{__('Storing In')}}</th>
+                                                        <th class="bg-primary txt-light">{{__('Shipping Storing In')}}</th>
                                                         <td></td>
                                                     </tr>
                                                     <tr>
-                                                        <th class="bg-primary txt-light">{{__('Storing Out')}}</th>
+                                                        <th class="bg-primary txt-light">{{__('Shipping Storing Out')}}</th>
                                                         <td></td>
                                                     </tr>
                                                     <tr>
-                                                        <th class="bg-primary txt-light">{{__('Storing Out QC')}}</th>
+                                                        <th class="bg-primary txt-light">{{__('Shipping Storing Out QC')}}</th>
                                                         <td></td>
                                                     </tr>
                                                     <tr>

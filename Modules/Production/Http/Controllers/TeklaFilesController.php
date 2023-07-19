@@ -33,7 +33,7 @@ class TeklaFilesController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -51,8 +51,6 @@ class TeklaFilesController extends Controller
                         <a href= "'.route('teklaFiles.download',$dataFile->id).'" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
                         <i class="fa fa-download"></i>
                          </a>
-                        '.
-                        ((!$dataFile->is_imported)?'
                         <form class="inline-block frm_del_vClassification"   method="post"
                                 action="'.route('teklaFile.delete',['id'=>$dataFile->id]).'" >'
                         .csrf_field()
@@ -60,7 +58,7 @@ class TeklaFilesController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteFile">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>':'')
+                            </form>'
                         ;
                 })
                ->editColumn('is_imported' , function($dataFile){
@@ -280,7 +278,8 @@ class TeklaFilesController extends Controller
         $file = TeklaFile::with('building.pieceMarks' ,'building.pieceMarks.pieces')->find($request->id); // Get tekala file will be deleted
         DB::beginTransaction();
         try{
-            if($file && !$file->is_imported){
+
+            if($file){
 
                 Piece::whereHas('mark',function($q)use($file){            // Get pieaces that related with building in this tekala file and delete it
                    $q->where('building_id',$file->building_id);
@@ -293,7 +292,6 @@ class TeklaFilesController extends Controller
                 })->delete();
 
                 $file->delete();
-
                 DB::commit();
 
                 return response()->json([
