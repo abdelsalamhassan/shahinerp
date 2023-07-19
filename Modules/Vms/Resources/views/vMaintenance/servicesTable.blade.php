@@ -13,10 +13,11 @@
                 <div class="panel-body">
                     <div class="table-wrap">
     <div class="table-responsive">
-        <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+        <table id="stormEntriesTable" class="table table-condensed table-hover table-bordered display txt-center" >
             <thead class="bg-primary txt-light">
             <tr>
                 <th>#</th>
+                <th>Id</th>
                 <th>وصف الخدمة</th>
                 <th>الكمية</th>
                 <th>رقم طلب الشراء</th>
@@ -34,7 +35,7 @@
             </thead>
 
             <tbody>
-            @forelse($maintenanceServices as $service)
+            {{-- @forelse($maintenanceServices as $service)
                 <tr>
                     <td>{{$loop->iteration}}</td>
                     <td>
@@ -47,11 +48,11 @@
                     <td>{{$service->unit_price}}</td>
                     <td>{{$service->total_price}}</td>
                     <td>
-                        {{--@if($service->vehicle)
+                        @if($service->vehicle)
 							{{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}
 						@else
 							{{'للورشة'}}
-						@endif--}}
+						@endif
 
                         @if($service->is_for)
                             @if($service->is_for->plate_number)
@@ -63,14 +64,14 @@
                             {{__('vms::vehicle.workshop')}}
                         @endif
                     </td>
-                    {{--<td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
+                    <td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
 					<td>
 						@if($entry->is_opening_balance)
 							{{'رصيد إفتتاحى'}}
 						@else
 							{{'إدخال مواد'}}
 						@endif
-					</td>--}}
+					</td>
                     <td>{{$service->user->name}}</td>
                     <td>{{$service->created_at}}</td>
                     <td>
@@ -91,22 +92,22 @@
                                 <i class="fa fa-upload"></i>
                             </button>
                         @endif
-                        {{--<a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
+                        <a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
 							<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
 								<i class="fa fa-pencil"></i>
 							</button>
-						</a>--}}
-                        {{--<form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/ExternalMaintenance/{{$service->id}}">
+						</a>
+                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/ExternalMaintenance/{{$service->id}}">
                             @csrf
                             @method('DELETE')
                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                 <i class="fa fa-trash"></i>
                             </button>
-                        </form>--}}
+                        </form>
                     </td>
                 </tr>
             @empty
-            @endforelse
+            @endforelse --}}
             </tbody>
         </table>
     </div>
@@ -151,3 +152,85 @@
         </div>
     </div>
 </div>
+
+
+@section('addCustomScripts')
+    <script>
+        $(document).ready(function(){
+            let stormEntriesTbl = $('table#stormEntriesTable').DataTable({
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend: 'copyHtml5',
+                        text: '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function (win) {
+                            $(win.document.body)
+                                .css('font-size', '10pt')
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function (e, dt, button, config) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob([JSON.stringify(data)]),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend: 'colvis',
+                        colvis: 'Change columns',
+                        columnText: function (dt, idx, title) {
+                            return (idx + 1) + ': ' + title;
+                        },
+                        text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                processing: true,
+                serverSide: true,
+                ajax: window.location.href,//sys_base_url+'/strumis/customers',
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+                    {data: 'id', name: 'id', visible: false},
+                    {data: 'purchase_invoice_service.service_description', name: 'purchaseInvoiceService.service_description'},
+                    {data: 'quantity', name: 'quantity'},
+                    {data: 'purchase_request.request_number', name: 'purchaseRequest.request_number'},
+                    {data: 'purchase_invoice_service.invoice.invoice_number' , name:'purchaseInvoiceService.invoice.invoice_number'},
+                    {data: 'purchase_invoice_service.invoice.supplier.supplier_name_ar' , name:'purchaseInvoiceService.invoice.supplier.supplier_name_ar'},
+                    {data: 'unit_price', name: 'unit_price'},
+                    {data: 'total_price', name: 'total_price'},
+                    {data: 'is_for.plate_number' , name: 'is_for.plate_number'},
+                    {data: 'user.name', name: 'user.name'},
+                    {data: 'created_at', name: 'created_at'},
+                    {data: 'tbl_options', name: 'tbl_options'},
+                ],
+                order: [[1, "desc"]]
+            });
+        });
+ </script>
+@endsection
+

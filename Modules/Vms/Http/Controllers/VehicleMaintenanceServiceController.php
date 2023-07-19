@@ -17,6 +17,7 @@ use Modules\Vms\Entities\PurchaseRequestService;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleMaintenanceService;
 use Modules\Management\Entities\User;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleMaintenanceServiceController extends Controller
 {
@@ -32,8 +33,61 @@ class VehicleMaintenanceServiceController extends Controller
         $invoices            = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
         $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->get();
+        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest();
         $pageTitle           = 'عمليات الصيانة الخارجية';
+        if(request()->ajax()){
+            return DataTables::of($maintenanceServices)
+            ->filterColumn('is_for.plate_number', function($query, $keyword) {
+                $query->whereHas('is_for',function($q)use($keyword){
+                    $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                });
+            })
+           ->addColumn('tbl_options' , function ($maintenanceService){
+                        if($maintenanceService->service_attachment){
+                            return 
+                               '<a href="'.url('/vms/ExternalMaintenance').'/'.$maintenanceService->id.'/download" target="_blank">
+                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                  <i class="fa fa-download"></i>
+                                 </button>
+                               </a>';
+                        }elseif($maintenanceService->purchaseInvoiceService->invoice){
+                            return '<a href="'.url('/vms/PurchaseInvoices').'/'.$maintenanceService->purchaseInvoiceService->invoice->id.'/download" target="_blank">
+                                       <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                         <i class="fa fa-download"></i>
+                                      </button>
+                                    </a>';
+                        }else{
+                           return  '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('.$maintenanceService->id.')">
+                                      <i class="fa fa-upload"></i>
+                                    </button>';
+                        }
+                    
+                })->editColumn('purchase_request.request_number' , function($maintenanceService){
+                    if($maintenanceService->purchaseRequester){
+                        
+                        return $maintenanceService->purchaseRequest->request_number;
+                    }else{
+                        return '--' ;
+                    }
+                })->editColumn('is_for.plate_number' , function($maintenanceService){
+                    if($maintenanceService->is_for){
+                        if($maintenanceService->is_for->plate_number){
+                            return $maintenanceService->is_for->plate_number;
+                        }elseif($maintenanceService->is_for->job_order_number){
+                            return $maintenanceService->is_for->vehicle->plate_number .'<br/>'. $maintenanceService->is_for->job_order_number ;
+                        }
+                       
+                    }else{
+                        return __('vms::vehicle.workshop') ;
+                    }
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices']));
     }
 
