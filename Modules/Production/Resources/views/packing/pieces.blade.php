@@ -461,9 +461,7 @@
                                         <div class="row">
                                             <div class="col-md-5"></div>
                                             <div class="col-md-2">
-                                                <button type="submit" class="btn btn-primary btn-icon-anim">Save
-                                                    Packing
-                                                </button>
+                                                <button type="submit" class="btn btn-primary btn-icon-anim">Save Packing</button>
                                             </div>
                                         </div>
                                     </form>
@@ -485,7 +483,7 @@
                                                 @csrf
                                                 <button
                                                     class="btn btn-primary btn-icon-anim frm_del_insert_vtype_submit"
-                                                    title="Insert Packing To The Store"> Store Packing
+                                                    title="Insert Packing To The Store"> Shipping Store Packing
                                                 </button>
                                             </form>
                                         @endif
@@ -501,10 +499,9 @@
                                                 </button>
                                             </form>
                                         @endif
-                                    @elseif( ($packing->out_qc_check == 0 || $packing->out_qc_check == 3 ) && $piece_storing_qc >= 1 )
+                                    @elseif( ($packing->out_qc_check == 0 || $packing->out_qc_check == 3 ) /*&& $piece_storing_qc >= 1 */)
                                         @if (Auth::user()->hasPermission('Storing Out Qc', 'Update'))
-
-                                                <button data-packing_id="{{$packing->id}}"
+                                                    <button data-packing_id="{{$packing->id}}"
                                                         class="btn btn-primary btn-icon-anim btn_storing_qc"
                                                         title="Qc Check For Issue Packing From The Store">
                                                     Issue Qc Check
