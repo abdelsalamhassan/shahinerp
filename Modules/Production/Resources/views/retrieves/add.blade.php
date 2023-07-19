@@ -37,19 +37,19 @@
     </div>
     <div class="row">
         <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('production::production.return_number')}}</label>
-            <input type="text" name="return_number" value="{{old('return_number')}}" class="form-control"
+            <label class="control-label mb-10 text-left">{{__('production::production.weight_on_load')}}</label>
+            <input type="text" name="weight_on_load" value="{{old('weight_on_load')}}"  id="weight_on_load" class="form-control diff_load"
                    placeholder=" ">
         </div>
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.weight_no_load')}}</label>
-            <input type="text" name="weight_no_load" value="{{old('weight_no_load')}}" class="form-control"
+            <input type="text" name="weight_no_load" value="{{old('weight_no_load')}}" id="weight_no_load" class="form-control diff_load"
                    placeholder=" ">
         </div>
         <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('production::production.weight_on_load')}}</label>
-            <input type="text" name="weight_on_load" value="{{old('weight_on_load')}}" class="form-control"
-                   placeholder=" ">
+            <label class="control-label mb-10 text-left">{{__('Diff')}}</label>
+            <input type="text" name="diff_load_noLoad" id="diff_load_NoLoad" value="{{old('return_number')}}" class="form-control"
+                   disabled>
         </div>
     </div>
     <div class="row">
@@ -137,6 +137,11 @@
         </div>
     </div>
     <div class="row">
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('production::production.return_number')}}</label>
+            <input type="text" name="return_number" value="{{old('return_number')}}" class="form-control"
+                   placeholder=" ">
+        </div>
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.return_reason')}}</label>
             <input type="text" name="return_reason" value="{{old('return_reason')}}" class="form-control">
