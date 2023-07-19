@@ -145,9 +145,9 @@
                                             <th>{{__('Paint QC')}}</th>
                                             <th>{{__('Packing')}}</th>
                                             <th>{{__('Packing QC')}}</th>
-                                            <th>{{__('Storing In')}}</th>
-                                            <th>{{__('Storing Out')}}</th>
-                                            <th>{{__('Storing Out QC')}}</th>
+                                            <th>{{__('Shipping Store In')}}</th>
+                                            <th>{{__('Shipping Store Out')}}</th>
+                                            <th>{{__('Shipping Store Out QC')}}</th>
                                             <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
                                             <th>{{__('Delivery QC')}}</th>

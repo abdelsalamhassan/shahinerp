@@ -437,7 +437,10 @@ class PiecesController extends Controller
                         throw new \Exception('Incorrect action performed',663);
 //                    break;
                 }
+                if (!$request->packing_id)
+                {
                     $piece->save();
+                }
                     DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
@@ -631,21 +634,23 @@ class PiecesController extends Controller
                     if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
                         abort(403);
                     }
-                    foreach ($pieces as $piece) {
-                        if ($piece->storing_out_date) {
-                            $piece->storing_qc_status_id = $request->inspection;
-                            $piece->storing_qc_date = Carbon::now()->toDateTimeString();
-                            $piece->storing_qc_by = Auth::id();
-                            $piece->storing_qc_note = $request->qc_status_notes;
-                            if ($request->inspection == 1) {
-                                $piece->status_id = Status::where('name', 'Shipping')->first()->id;
-                            } else if ($request->inspection == 4) {
-                                $piece->storing_out_date = null;
-                                $piece->storing_out_by = null;
-                            }
-                            $piece->save();
-                        }
-                    }
+               if (count($pieces)){
+                   foreach ($pieces as $piece) {
+                       if ($piece->storing_out_date) {
+                           $piece->storing_qc_status_id = $request->inspection;
+                           $piece->storing_qc_date = Carbon::now()->toDateTimeString();
+                           $piece->storing_qc_by = Auth::id();
+                           $piece->storing_qc_note = $request->qc_status_notes;
+                           if ($request->inspection == 1) {
+                               $piece->status_id = Status::where('name', 'Shipping')->first()->id;
+                           } else if ($request->inspection == 4) {
+                               $piece->storing_out_date = null;
+                               $piece->storing_out_by = null;
+                           }
+                           $piece->save();
+                       }
+                   }
+               }
                     if ($request->inspection == 1) {
                         $packing->update(['out_qc_check' => 1]);
                     } elseif ($request->inspection == 2) {
@@ -701,7 +706,7 @@ class PiecesController extends Controller
                     throw new \Exception('Incorrect action performed',663);
                     break;
             }
-            if ($data['success']) {
+            if ( (!$request->packing_id) &&  $data['success']) {
                 $data['success'] = $piece->save();
             }
             DB::commit();
