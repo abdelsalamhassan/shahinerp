@@ -3,6 +3,8 @@
 namespace Modules\Vms\Http\Controllers;
 
 use function dd;
+
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -17,6 +19,7 @@ use Modules\Vms\Entities\PurchaseRequestService;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleMaintenanceService;
 use Modules\Management\Entities\User;
+use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
 use Yajra\DataTables\Facades\DataTables;
 
 class VehicleMaintenanceServiceController extends Controller
@@ -34,16 +37,30 @@ class VehicleMaintenanceServiceController extends Controller
         $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest();
-        $pageTitle           = 'عمليات الصيانة الخارجية';
+        $pageTitle           = __('vms::vehicle.ext_maintenance');
+        // dd(VehicleMaintenanceService::first()->is_for);
         if(request()->ajax()){
             return DataTables::of($maintenanceServices)
             ->filterColumn('is_for.plate_number', function($query, $keyword) {
-                $query->whereHas('is_for',function($q)use($keyword){
-                    $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
-                    ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
-                    ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
-                    ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
-                });
+                $query->whereHasMorph(
+                    'is_for',
+                    [Vehicle::class, VehicleMaintenanceJobOrder::class],
+                    function (Builder $q, string $type) use($keyword){
+                        if($type===Vehicle::class){
+                            $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                            ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                            ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                            ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                        }else if($type===VehicleMaintenanceJobOrder::class){
+                            $q->whereHas('vehicle',function($qq)use($keyword){
+                                $qq->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                                ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                                ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                                ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                            });
+                        }
+                    }
+                );
             })
            ->addColumn('tbl_options' , function ($maintenanceService){
                         if($maintenanceService->service_attachment){

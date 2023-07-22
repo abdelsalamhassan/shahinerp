@@ -5,7 +5,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">مدخلات المستودع</h6>
+                    <h6 class="panel-title txt-dark"> {{__('vms::vehicle.Store Entry')}}</h6>
                 </div>
                 <div class="clearfix"></div>
             </div>
@@ -18,8 +18,8 @@
             <tr>
                 <th>#</th>
                 <th>Id</th>
-                <th>وصف الخدمة</th>
-                <th>الكمية</th>
+                <th>{{__('vms::vehicle.service_description')}}</th>
+                <th>{{__('vms::vehicle.Amount')}}</th>
                 <th>رقم طلب الشراء</th>
                 <th>رقم الفاتورة</th>
                 <th>المورد</th>
@@ -223,7 +223,7 @@
                     {data: 'purchase_invoice_service.invoice.supplier.supplier_name_ar' , name:'purchaseInvoiceService.invoice.supplier.supplier_name_ar'},
                     {data: 'unit_price', name: 'unit_price'},
                     {data: 'total_price', name: 'total_price'},
-                    {data: 'is_for.plate_number' , name: 'is_for.plate_number'},
+                    {data: 'is_for.plate_number' , name: 'is_for.plate_number',orderable:false},
                     {data: 'user.name', name: 'user.name'},
                     {data: 'created_at', name: 'created_at'},
                     {data: 'tbl_options', name: 'tbl_options'},

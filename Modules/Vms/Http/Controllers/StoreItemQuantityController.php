@@ -40,16 +40,23 @@ class StoreItemQuantityController extends Controller
                     $q->where('item_trademark_ar','like',"%$keyword%")
                     ->orWhere('item_trademark_en','like',"%$keyword%");
                 });
+            })->orderColumn('itemTrademark.trademark_name', function ($query, $order) {
+                $query->orderBy('store_item_trademarks.item_trademark_en',$order);
             })->filterColumn('itemType.item_type_name' , function($query, $keyword){
                 $query->whereHas('itemType',function($q)use($keyword){
                     $q->where('item_type_ar','Like',"%$keyword%")
                     ->orWhere('item_type_en','Like',"%$keyword%");
                 });
-            })->filterColumn('itemUnit.item_unit_name' , function($query, $keyword){
+            })->orderColumn('itemType.item_type_name', function ($query, $order) {
+                $query->orderBy('store_item_types.item_type_en',$order);
+            })
+            ->filterColumn('itemUnit.item_unit_name' , function($query, $keyword){
                 $query->whereHas('itemUnit',function($q)use($keyword){
                     $q->where('item_unit_ar','Like',"%$keyword%")
                     ->orWhere('item_unit_en','Like',"%$keyword%");
                 });
+            })->orderColumn('itemUnit.item_unit_name', function ($query, $order) {
+                $query->orderBy('store_item_units.item_unit_en',$order);
             })->addColumn('available_quantity' , function ($freeQuantity){
                 return $freeQuantity->itemFreeQuantity();
             })->addColumn('tbl_options' , function ($freeQuantity){
@@ -81,22 +88,30 @@ class StoreItemQuantityController extends Controller
                         ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
                         ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
                     });
+                })->orderColumn('vehicle.plate_number', function ($query, $order) {
+                    $query->orderBy('vehicles.vehicle_plate_char_en',$order);
                 })
                 ->filterColumn('storeItem.itemType.item_type_name' , function($query, $keyword){
                     $query->whereHas('storeItem.itemType',function($q)use($keyword){
                         $q->where('item_type_ar','Like',"%$keyword%")
                         ->orWhere('item_type_en','Like',"%$keyword%");
                     });
+                })->orderColumn('storeItem.itemType.item_type_name', function ($query, $order) {
+                    $query->orderBy('store_item_types.item_type_en',$order);
                 })->filterColumn('storeItem.itemTrademark.trademark_name', function($query, $keyword){
                     $query->whereHas('storeItem.itemTrademark',function($q)use($keyword){
                         $q->where('item_trademark_ar','like',"%$keyword%")
                         ->orWhere('item_trademark_en','like',"%$keyword%");
                     });
+                })->orderColumn('storeItem.itemTrademark.trademark_name', function ($query, $order) {
+                    $query->orderBy('store_item_trademarks.item_trademark_en',$order);
                 })->filterColumn('storeItem.itemUnit.item_unit_name' , function($query, $keyword){
                     $query->whereHas('storeItem.itemUnit',function($q)use($keyword){
                         $q->where('item_unit_ar','Like',"%$keyword%")
                         ->orWhere('item_unit_en','Like',"%$keyword%");
                     });
+                })->orderColumn('storeItem.itemUnit.item_unit_name', function ($query, $order) {
+                    $query->orderBy('store_item_units.item_unit_en',$order);
                 })->addColumn('tbl_options' , function ($reservedQuantity){
                     if( $reservedQuantity->available_quantity){
                         return '<form onsubmit="return false" class="inline-block">
