@@ -6,6 +6,7 @@ use function compact;
 use function date;
 use function PHPUnit\Framework\returnSelf;
 
+use Doctrine\ORM\Query\AST\Join;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -30,12 +31,33 @@ class AuthorizationController extends Controller
         }
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers        = VehicleDriver::all();
-        $authorizations = Authorization::with(['vehicle','driver','user'])->get();
+        $authorizations = Authorization::Join('vehicles','vehicles.id','=','authorizations.vehicle_id')->with(['vehicle','driver','user'])->
+        select('authorizations.*');
         $pageTitle              = __('vms::vehicle.Vehicle Authorizations');
         $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($authorizations)
-                ->addColumn('tbl_options' , function ($authorization){
+            ->filterColumn('vehicle_plate', function($query, $keyword) {
+                $query->whereHas('vehicle',function($qq)use($keyword){
+                    $qq->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                    ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                });
+            })
+            ->orderColumn('vehicle_plate', function ($query, $order) {
+                $query->orderBy('vehicles.vehicle_plate_no_en',$order);
+            })
+            ->filterColumn('driver.employee_name', function($query, $keyword){
+                $query->whereHas('driver',function($q)use($keyword){
+                    $q->where('employee_name_en','like',"%$keyword%")
+                    ->orWhere('employee_name_ar','like',"%$keyword%");
+                });
+              })  
+            ->orderColumn('driver.employee_name', function ($query, $order) {
+                $query->orderBy('vehicle_drivers.employee_id',$order);
+            }) 
+            ->addColumn('tbl_options' , function ($authorization){
                     return'
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_auth_btn" >
                               <i class="fa fa-pencil"></i> </button>
@@ -58,13 +80,13 @@ class AuthorizationController extends Controller
                         
                 })
                 
-                ->editColumn('is_international' , function($authorization){
+            ->editColumn('is_international' , function($authorization){
                 return ($authorization->is_international)?'<span class="label label-success font-15 bold">'.__('vms::vehicle.International').'</span>
                 ':'<span class="label label-success font-15 bold">'.__('vms::vehicle.Local').'</span>';
                  })
 
                      
-                ->editColumn('is_cancelled' , function($authorization){
+            ->editColumn('is_cancelled' , function($authorization){
                     if($authorization->is_cancelled){
                       return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.Canceled').'</span>' ;
                     }else if(date('Y-m-d') >= $authorization->start_date && date('Y-m-d') <= $authorization->end_date){
@@ -75,9 +97,9 @@ class AuthorizationController extends Controller
                         return '<span class="label label-warning font-15 bold">'.__('vms::vehicle.Does not Exixt').' </span>';
                     }
                 })
-                ->rawColumns(['tbl_options' , 'is_international' , 'is_cancelled'])
-                ->addIndexColumn()
-                ->make(true);
+            ->rawColumns(['tbl_options' , 'is_international' , 'is_cancelled'])
+            ->addIndexColumn()
+            ->make(true);
         }
         return view('vms::vAuthorizations.index',compact(['pageTitle','vehicles','drivers','authorizations' , 'lang']));
     }

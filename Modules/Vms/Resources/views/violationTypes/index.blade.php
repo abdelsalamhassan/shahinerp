@@ -221,7 +221,7 @@
            columns: [
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                {data: 'id', name: 'id', visible: false},
-               {data: 'violation_type_name_ar', name: 'driver.violation_type_name_ar'},
+               {data: 'violation_type_name_ar', name: 'violation_type_name_ar'},
                {data: 'violation_type_name_en', name: 'violation_type_name_en'},
                {data: 'user.name', name: 'user.name'},
                {data: 'created_at', name: 'created_at'},

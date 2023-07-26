@@ -54,23 +54,36 @@ class StoreItemEntryController extends Controller
                     $q->where('item_trademark_ar','like',"%$keyword%")
                     ->orWhere('item_trademark_en','like',"%$keyword%");
                 });
-              }) ->filterColumn('vehicle.plate_number', function($query, $keyword) {
+              })
+            ->orderColumn('storeItem.itemTrademark.trademark_name', function ($query, $order) {
+                $query->orderBy('store_item_trademarks.item_trademark_en',$order);
+              }) 
+            ->filterColumn('vehicle.plate_number', function($query, $keyword) {
                 $query->whereHas('vehicle',function($q)use($keyword){
                     $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
                     ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
                     ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
                     ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
                 });
-            })->filterColumn('purchase_request.request_number' , function($query, $keyword){
+              })
+            ->orderColumn('vehicle.plate_number', function ($query, $order) {
+                $query->orderBy('vehicles.vehicle_plate_char_en',$order);
+              })
+            ->filterColumn('purchase_request.request_number' , function($query, $keyword){
                 $query->whereHas('purchase_request',function($q)use($keyword){
                     $q->where('request_number','Like',"%$keyword%");
                 });
-            })->filterColumn('storeItem.itemType.item_type_name' , function($query, $keyword){
+              })
+            ->filterColumn('storeItem.itemType.item_type_name' , function($query, $keyword){
                 $query->whereHas('storeItem.itemType',function($q)use($keyword){
                     $q->where('item_type_ar','Like',"%$keyword%")
                     ->orWhere('item_type_en','Like',"%$keyword%");
                 });
-            })->addColumn('tbl_options' , function ($storeEntry){
+              })
+            ->orderColumn('storeItem.itemType.item_type_name', function ($query, $order) {
+                $query->orderBy('store_item_types.item_type_en',$order);
+              })
+            ->addColumn('tbl_options' , function ($storeEntry){
                         if($storeEntry->entry_attachment){
                             return 
                                '<a href="'.url('/vms/StoreItemEntries').'/'.$storeEntry->id.'/download" target="_blank">
@@ -105,34 +118,38 @@ class StoreItemEntryController extends Controller
                            </button>
                         </form>'
                     ;
-                })->editColumn('vehicle.plate_number' , function($storeEntry){
+                })
+            ->editColumn('vehicle.plate_number' , function($storeEntry){
                     if($storeEntry->vehicle){
                         return $storeEntry->vehicle->plate_number;
                     }else{
                         return __('vms::vehicle.workshop') ;
                     }
-                })->editColumn('purchase_requester.purchase_requester_ar' , function($storeEntry){
+                })
+            ->editColumn('purchase_requester.purchase_requester_ar' , function($storeEntry){
                     if($storeEntry->purchaseRequester){
                         return $storeEntry->vehicle->plate_number;
                     }else{
                         return '--' ;
                     }
-                })->editColumn('store_item.item_trademark.trademark_name' , function($storeEntry){
+                })
+            ->editColumn('store_item.item_trademark.trademark_name' , function($storeEntry){
                     if($storeEntry->storeItem->itemTrademark){
                         return $storeEntry->storeItem->itemTrademark->trademark_name;
                     }else{
                         return '' ;
                     }
-                })->editColumn('purchase_request.request_number' , function($storeEntry){
+                })
+            ->editColumn('purchase_request.request_number' , function($storeEntry){
                     if($storeEntry->purchaseRequest){
                         return $storeEntry->purchaseRequest->request_number;
                     }else{
                         return '' ;
                     }
                 })
-                ->rawColumns(['tbl_options'])
-                ->addIndexColumn()
-                ->make(true);
+            ->rawColumns(['tbl_options'])
+            ->addIndexColumn()
+            ->make(true);
         }
         return view('vms::storeEntries.index',compact(['pageTitle','storeEntries','storeItems','requesters','requests','invoices','vehicles']));//,'suppliers'
     }

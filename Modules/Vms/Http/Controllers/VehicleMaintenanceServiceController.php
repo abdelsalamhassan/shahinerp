@@ -36,7 +36,7 @@ class VehicleMaintenanceServiceController extends Controller
         $invoices            = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
         $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest();
+        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest()->select('store_suppliers.supplier_name_ar,vehicle_maintenance_services.*');
         $pageTitle           = __('vms::vehicle.ext_maintenance');
         // dd(VehicleMaintenanceService::first()->is_for);
         if(request()->ajax()){
@@ -61,35 +61,47 @@ class VehicleMaintenanceServiceController extends Controller
                         }
                     }
                 );
-            })
-           ->addColumn('tbl_options' , function ($maintenanceService){
-                        if($maintenanceService->service_attachment){
-                            return 
-                               '<a href="'.url('/vms/ExternalMaintenance').'/'.$maintenanceService->id.'/download" target="_blank">
-                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                  <i class="fa fa-download"></i>
-                                 </button>
-                               </a>';
-                        }elseif($maintenanceService->purchaseInvoiceService->invoice){
-                            return '<a href="'.url('/vms/PurchaseInvoices').'/'.$maintenanceService->purchaseInvoiceService->invoice->id.'/download" target="_blank">
-                                       <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                         <i class="fa fa-download"></i>
-                                      </button>
-                                    </a>';
-                        }else{
-                           return  '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('.$maintenanceService->id.')">
-                                      <i class="fa fa-upload"></i>
-                                    </button>';
-                        }
+              })
+            /* ->orderColumn('purchaseInvoiceService.service_description', function ($query, $order) {
+                $query->orderBy('purchase_invoice_services.service_description',$order);
+              })  */
+            ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
+                $query->orderBy('purchase_requests.request_number',$order);
+              })
+            /* ->orderColumn('purchaseInvoiceService.invoice.supplier.supplier_name_ar', function ($query, $order) {
+                $query->orderBy('store_suppliers.supplier_name_ar',$order);
+              }) */
+            
+            ->addColumn('tbl_options' , function ($maintenanceService){
+                    if($maintenanceService->service_attachment){
+                        return 
+                            '<a href="'.url('/vms/ExternalMaintenance').'/'.$maintenanceService->id.'/download" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                <i class="fa fa-download"></i>
+                                </button>
+                            </a>';
+                    }elseif($maintenanceService->purchaseInvoiceService->invoice){
+                        return '<a href="'.url('/vms/PurchaseInvoices').'/'.$maintenanceService->purchaseInvoiceService->invoice->id.'/download" target="_blank">
+                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                        <i class="fa fa-download"></i>
+                                    </button>
+                                </a>';
+                    }else{
+                        return  '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('.$maintenanceService->id.')">
+                                    <i class="fa fa-upload"></i>
+                                </button>';
+                    }
                     
-                })->editColumn('purchase_request.request_number' , function($maintenanceService){
+                })
+            ->editColumn('purchase_request.request_number' , function($maintenanceService){
                     if($maintenanceService->purchaseRequester){
                         
                         return $maintenanceService->purchaseRequest->request_number;
                     }else{
                         return '--' ;
                     }
-                })->editColumn('is_for.plate_number' , function($maintenanceService){
+                })
+            ->editColumn('is_for.plate_number' , function($maintenanceService){
                     if($maintenanceService->is_for){
                         if($maintenanceService->is_for->plate_number){
                             return $maintenanceService->is_for->plate_number;
@@ -101,9 +113,9 @@ class VehicleMaintenanceServiceController extends Controller
                         return __('vms::vehicle.workshop') ;
                     }
                 })
-                ->rawColumns(['tbl_options'])
-                ->addIndexColumn()
-                ->make(true);
+            ->rawColumns(['tbl_options'])
+            ->addIndexColumn()
+            ->make(true);
         }
         return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices']));
     }

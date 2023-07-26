@@ -22,7 +22,8 @@ class StoreItemClassificationController extends Controller
         }
         $itemClassifications    = StoreItemClassification::with('user')->get();
         $pageTitle              = 'تصنيفات المواد';
-        return view('vms::itemClassifications.index',compact(['pageTitle','itemClassifications']));
+        $lang      = app()->getLocale();
+        return view('vms::itemClassifications.index',compact(['pageTitle','itemClassifications' , 'lang']));
     }
 
     /**
