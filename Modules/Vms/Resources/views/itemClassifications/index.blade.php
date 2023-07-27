@@ -64,10 +64,11 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="itemClassificationTable" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>Id</th>
                                             <th>{{__('vms::vehicle.ItemClassificationAR')}}</th>
                                             <th>{{__('vms::vehicle.ItemClassificationEN')}}</th>
                                             <th>{{__('vms::vehicle.added_by')}}</th>
@@ -77,7 +78,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($itemClassifications as $itemClassification)
+                                    {{-- @forelse($itemClassifications as $itemClassification)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$itemClassification->item_classification_ar}}</td>
@@ -100,7 +101,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse
+                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -130,15 +131,16 @@
               </table>
             </div>
             <div class="modal-body">
-                <form id="itemClassificationForm" action="{{url('/vms')}}/StoreItemClassifications" method="post">
+                <form id="itemClassificationForm" action="" method="post">
                     @csrf
+                    <input type="hidden" name="itemClassificationId" id="itemClassificationId" class="form-control" value="0">
                     <div class="form-group">
                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.ItemClassificationAR')}}</label>
-                        <input name="item_classification_ar" type="text" class="form-control input-sm" value="{{ old('item_classification_ar') }}" required>
+                        <input name="item_classification_ar" id="item_classification_ar" type="text" class="form-control input-sm" value="{{ old('item_classification_ar') }}" required>
                     </div>
                     <div class="form-group">
                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.ItemClassificationEN')}}</label>
-                        <input name="item_classification_en" type="text" class="form-control input-sm" value="{{ old('item_classification_en') }}" required>
+                        <input name="item_classification_en" id="item_classification_en" type="text" class="form-control input-sm" value="{{ old('item_classification_en') }}" required>
                     </div>
                     {{-- <div class="form-group mb-0">
                         <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
@@ -160,28 +162,209 @@
          function resetForm(){
             $('input[type=hidden]').val('');
             $("#itemClassificationForm")[0].reset();
-
         }
+
         $(document).ready(function(){
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: "{{__('vms::vehicle.delete_query')}}",
-                    text: "{{__('vms::vehicle.delete_body')}}",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
-                    cancelButtonText: "{{__('vms::vehicle.cancel')}}",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
+
+        let itemClassificationTbl = $('table#itemClassificationTable').DataTable({
+        dom: 'Blfrtip',
+        buttons: [
+        //Copy Table
+        {
+            extend: 'copyHtml5',
+            text: '<i class="fa fa-copy"></i>',
+            titleAttr: 'Copy'
+        },
+        //EXCEl Sheet
+        {
+            extend: 'excelHtml5',
+            text: '<i class="fa fa-file-excel-o"></i>',
+            titleAttr: 'Excel'
+        },
+        {
+            extend: 'print',
+            text: '<i class="fa fa-print"></i>',
+            exportOptions: {
+                columns: ':visible'
+            },
+            customize: function (win) {
+                $(win.document.body)
+                    .css('font-size', '10pt')
+            }
+        },
+        //JSON Collection
+        {
+            text: '<i class="fa fa-file-code-o"></i>',
+            titleAttr: 'JSON Collection',
+            action: function (e, dt, button, config) {
+                var data = dt.buttons.exportData();
+
+                $.fn.dataTable.fileSave(
+                    new Blob([JSON.stringify(data)]),
+                    'Export.json'
+                );
+            }
+        },
+        //HIDE Colmuns
+        {
+            extend: 'colvis',
+            colvis: 'Change columns',
+            columnText: function (dt, idx, title) {
+                return (idx + 1) + ': ' + title;
+            },
+            text: '<i class="fa fa-spin fa-eye-slash"></i>',
+            titleAttr: 'Column visibility'
+        },
+
+        ],
+        stateSave: true,
+        lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+        processing: true,
+        serverSide: true,
+        ajax: window.location.href,//sys_base_url+'/strumis/customers',
+        columns: [
+        {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+        {data: 'id', name: 'id', visible: false},
+        {data: 'item_classification_ar', name: 'item_classification_ar'},
+        {data: 'item_classification_en', name: 'item_classification_en'},
+        {data: 'user.name', name: 'user.name'},
+        {data: 'created_at', name: 'created_at'},
+        {data: 'tbl_options', name: 'tbl_options'},
+        ],
+        order: [[1, "desc"]]
+        }); 
+
+        // Get Data For One Record To Update It
+        $('table#itemClassificationTable').on('click', ".edit_itemClassification_btn", function () {
+            var currentID = itemClassificationTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{ url('vms/StoreItemClassifications')}}/'+currentID+'/edit',
+                dataType: 'json',
+                type: 'GET',
+                beforeSend: function () {
+                    blockElement($('itemClassificationForm'));
+                },
+                success: function (data) {
+                    $('input#itemClassificationId').val(data.id);
+                    $('input#item_classification_ar').val(data.item_classification_ar);
+                    $('input#item_classification_en').val(data.item_classification_en);
+                    $('div#itemClassificationModal').modal();
+                },
+                error: function () {
+                    showError('error', 'Unexpected error occurred');
+                },
+                complete: function () {
+                    $('itemClassificationForm').unblock();
+                }
             });
+
+        });
+
+
+
+        // Save 
+        $('#itemClassificationForm').submit(function(e){
+        e.preventDefault();
+        let itemClassificationId = parseInt($('input#itemClassificationId').val());
+        console.log( $("input[name = 'name']").val());
+        $.ajax({
+        type: 'post',
+        url : (!isNaN(itemClassificationId)) && itemClassificationId > 0 ? '{{ url('vms/StoreItemClassifications')}}/'+itemClassificationId : "{{ route('StoreItemClassifications.store')}}" ,
+        data: {
+            '_token'                    : "{{csrf_token()}}" ,
+            'id'                        : $("input[name = 'itemClassificationId']").val(),
+            'item_classification_ar'    : $("input[name  = 'item_classification_ar']").val(),
+            'item_classification_en'    : $("input[name  = 'item_classification_en']").val(),
+            '_method'                   : (!isNaN(itemClassificationId) && itemClassificationId > 0)?"PUT":"POST"
+        },
+        success: function(data){
+            if (data.success) {
+                    showSuccess("Success", data.message);
+                }
+                if ((!isNaN(itemClassificationId)) && itemClassificationId > 0) {
+                    $('div#itemClassificationModal').modal('hide');
+                }
+                resetForm();
+                itemClassificationTbl.draw();
+        }, error:function(reject){
+        showError('Error',reject.responseJSON.message)
+        }
+
+        })
+        });
+
+        /////////Clear Form///////////////
+
+        $("#vehicleAuthorizationsModal").on("hidden.bs.modal", function(){
+        resetForm();
+        });
+
+
+
+        //Delete Record
+        $('body').on('click', '.deleteItemClassification', function (e) {
+            e.preventDefault();
+            var clickedButton = $(this);
+            swal({
+                title: "{{__('vms::vehicle.delete_query')}}",
+                text: "{{__('vms::vehicle.delete_body')}}",
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+                closeOnConfirm: false
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                    headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            itemClassificationTbl.draw();
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
+                } else {
+                    return false;
+                }
+            });
+        });
+
+                // $(document).ready(function(){
+                //     $('button.frm_del_vClassification_submit').click(function(){
+                //         var clickedButton = $(this);
+                //         swal({
+                //             title: "{{__('vms::vehicle.delete_query')}}",
+                //             text: "{{__('vms::vehicle.delete_body')}}",
+                //             type: "warning",
+                //             showCancelButton: true,
+                //             dangerMode: true,
+                //             confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                //             cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+                //             closeOnConfirm: false
+                //         }, function(isConfirmed){
+                //             if(isConfirmed){
+                //                 clickedButton.closest('form').submit();
+                //             }else{
+                //                 return false;
+                //             }
+                //         });
+                //     });
+                // });
         });
     </script>
 @endsection

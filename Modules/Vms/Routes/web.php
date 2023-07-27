@@ -215,10 +215,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Store Items Classifications */
     //<editor-fold>
     Route::get('StoreItemClassifications','StoreItemClassificationController@index');
-    Route::post('StoreItemClassifications','StoreItemClassificationController@store');
+    Route::post('StoreItemClassifications','StoreItemClassificationController@store')->name('StoreItemClassifications.store');
     Route::get('StoreItemClassifications/{storeItemClassification}/edit','StoreItemClassificationController@edit');
     Route::put('StoreItemClassifications/{storeItemClassification}','StoreItemClassificationController@update');
-    Route::delete('StoreItemClassifications/{storeItemClassification}','StoreItemClassificationController@destroy');
+    Route::delete('StoreItemClassifications/{storeItemClassification}','StoreItemClassificationController@destroy')->name('StoreItemClassifications.delete');
     //</editor-fold>
 
     /* Store Items Trademarks */
@@ -233,7 +233,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Store Items Units */
     //<editor-fold>
     Route::get('StoreItemUnits','StoreItemUnitController@index');
-    Route::post('StoreItemUnits','StoreItemUnitController@store');
+    Route::post('StoreItemUnits','StoreItemUnitController@store')->name('StoreItemUnits.store');
     Route::get('StoreItemUnits/{storeItemUnit}/edit','StoreItemUnitController@edit');
     Route::put('StoreItemUnits/{storeItemUnit}','StoreItemUnitController@update');
     Route::delete('StoreItemUnits/{storeItemUnit}','StoreItemUnitController@destroy');
@@ -242,7 +242,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Store Items Types */
     //<editor-fold>
     Route::get('StoreItemTypes','StoreItemTypeController@index');
-    Route::post('StoreItemTypes','StoreItemTypeController@store');
+    Route::post('StoreItemTypes','StoreItemTypeController@store')->name('StoreItemTypes.store');
     Route::get('StoreItemTypes/{storeItemType}/edit','StoreItemTypeController@edit');
     Route::put('StoreItemTypes/{storeItemType}','StoreItemTypeController@update');
     Route::delete('StoreItemTypes/{storeItemType}','StoreItemTypeController@destroy');

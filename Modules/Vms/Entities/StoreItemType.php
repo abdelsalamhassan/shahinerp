@@ -5,12 +5,18 @@ namespace Modules\Vms\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class StoreItemType extends Model
 {
     use SoftDeletes;
     protected $fillable = ['item_classification_id', 'item_type_ar', 'item_type_en', 'added_by'];
     protected $appends = ['item_type_name'];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');

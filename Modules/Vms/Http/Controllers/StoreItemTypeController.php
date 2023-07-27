@@ -9,6 +9,7 @@ use Modules\Vms\Entities\StoreItemType;
 use Modules\Vms\Entities\StoreItemClassification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Yajra\DataTables\Facades\DataTables;
 
 class StoreItemTypeController extends Controller
 {
@@ -21,10 +22,41 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Read') && !Auth::user()->hasPermission('Items Types','Create')){
             abort(403);
         }
-        $itemTypes          = StoreItemType::with(['itemClassification','user'])->get();
+        $itemTypes          = StoreItemType::with(['itemClassification','user']);
         $itemClassifications= StoreItemClassification::all();
         $pageTitle          = 'تصنيفات المواد';
-        return view('vms::itemTypes.index',compact(['pageTitle','itemTypes','itemClassifications']));
+        $lang      = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($itemTypes)
+                ->filterColumn('itemClassification.item_class_name', function($query, $keyword){
+                    $query->whereHas('itemClassification',function($q)use($keyword){
+                        $q->where('item_classification_ar','like',"%$keyword%")
+                        ->orWhere('item_classification_en','like',"%$keyword%");
+                    });
+                })
+                ->orderColumn('itemClassification.item_class_name', function ($query, $order) {
+                    $query->orderBy('store_item_classifications.id',$order);
+                  })
+                ->addColumn('tbl_options' , function ($itemType){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_itemClassification_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification "   method="post"
+                                  action="'.route('StoreItemClassifications.delete',['storeItemClassification' =>  $itemType->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteItemClassification">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('vms::itemTypes.index',compact(['pageTitle','itemTypes','itemClassifications' , 'lang']));
     }
 
     /**
@@ -51,9 +83,22 @@ class StoreItemTypeController extends Controller
         ]);
 
         if($itemType->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+          //  return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+             return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.Record has been added successfully'),
+    
+                ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+            //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
         }
     }
     /**

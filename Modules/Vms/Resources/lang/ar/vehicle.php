@@ -507,7 +507,7 @@ return [
 'Vehicle Model Data Has Been Previously Entered'         => 'بيانات طراز المركبة تم إدخالها سابقا',
 'This Record Not Found'                                  => 'هذا الملف غير موجود',
 'Do You Want To Delete This Record?'                     => 'هل تريد حقا حذف العنصر ؟',
-'The Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+'This Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
 'Delete Record'                                          => 'حذف العنصر',
 'Cancel'                                                 => 'إلغاء'
 

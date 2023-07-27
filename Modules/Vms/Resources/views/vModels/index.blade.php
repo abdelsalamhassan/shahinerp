@@ -265,7 +265,7 @@
 
 
 
-        // Save Trade Mark
+        // Save 
         $('#vehicleModelsForm').submit(function(e){
             e.preventDefault();
             let vehicleModelsId = parseInt($('input#vehicleModelsId').val());

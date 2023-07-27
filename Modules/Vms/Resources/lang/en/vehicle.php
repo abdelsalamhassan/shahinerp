@@ -499,7 +499,7 @@ return [
 'Vehicle Model Data Has Been Previously Entered'         => 'Vehicle Model Data Has Been Previously Entered',
 'This Record Not Found'                                  => 'This Record Not Found',
 'Do You Want To Delete This Record?'                     => 'Do You Want To Delete This Record?',
-'The Record will be permanently deleted from the system' => 'The Record will be permanently deleted from the system',
+'This Record will be permanently deleted from the system' => 'The Record will be permanently deleted from the system',
 'Delete Record'                                          => 'Delete Record',
 'Cancel'                                                 => 'Cancel'
 
