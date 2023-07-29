@@ -330,7 +330,7 @@ return [
     'addItemType' => 'إضافة نوع مواد',
     'ItemTypes' => 'انواع المواد',
     'ItemTypeAR' => 'نوع المادة - عربي',
-    'ItemTypeEN' => 'نوع المادة - عربي',
+    'ItemTypeEN' => 'نوع المادة - انجليزى',
     'ext_maintenance' => 'عمليات الصيانة الخارجية',
     'Store Entry'     => 'مدخلات المستودع',
     'Amount'                => 'الكميه',

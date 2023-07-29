@@ -245,7 +245,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('StoreItemTypes','StoreItemTypeController@store')->name('StoreItemTypes.store');
     Route::get('StoreItemTypes/{storeItemType}/edit','StoreItemTypeController@edit');
     Route::put('StoreItemTypes/{storeItemType}','StoreItemTypeController@update');
-    Route::delete('StoreItemTypes/{storeItemType}','StoreItemTypeController@destroy');
+    Route::delete('StoreItemTypes/{storeItemType}','StoreItemTypeController@destroy')->name('StoreItemTypes.delete');
     //</editor-fold>
 
     /* Store Purchase Requesters */

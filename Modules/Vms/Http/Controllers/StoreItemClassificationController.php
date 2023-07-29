@@ -138,6 +138,8 @@ class StoreItemClassificationController extends Controller
         // ]);
         $storeItemClassification->item_classification_ar = $request->item_classification_ar;
         $storeItemClassification->item_classification_en = $request->item_classification_en;
+        $storeItemClassification->updated_by             = Auth::id();
+
 
         try{
             if($storeItemClassification->save()){

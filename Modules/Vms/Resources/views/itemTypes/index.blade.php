@@ -234,6 +234,36 @@
            order: [[1, "desc"]]
        }); 
 
+        // Get Data For One Record To Update It
+        $('table#itemTypeTable').on('click', ".edit_itemType_btn", function () {
+                var currentID = itemTypeTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: '{{ url('vms/StoreItemTypes')}}/'+currentID+'/edit',
+                    dataType: 'json',
+                    type: 'GET',
+                    beforeSend: function () {
+                        blockElement($('itemTypeForm'));
+                    },
+                    success: function (data) {
+                        $('input#itemTypeId').val(data.id);
+                        $('select#item_classification_id').val(data.item_classification_id).trigger('change',{item_classification_id:data.item_classification_id});
+                        $('input#item_type_ar').val(data.item_type_ar);
+                        $('input#item_type_en').val(data.item_type_en);
+                        $('div#itemTypeModal').modal();
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('itemTypeForm').unblock();
+                    }
+                });
+
+        });
+
 
        // Save
        $('#itemTypeForm').submit(function(e){
@@ -267,26 +297,74 @@
            })
         });
 
+        
+        /////////Clear Form///////////////
 
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: "{{__('vms::vehicle.delete_query')}}",
-                    text: "{{__('vms::vehicle.delete_body')}}",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
-                    cancelButtonText: "{{__('vms::vehicle.cancel')}}",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
+        $("#itemTypeModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
+         //Delete Record
+         $('body').on('click', '.deleteItemtype', function (e) {
+            e.preventDefault();
+            var clickedButton = $(this);
+            swal({
+                title: "{{__('vms::vehicle.delete_query')}}",
+                text: "{{__('vms::vehicle.delete_body')}}",
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+                closeOnConfirm: false
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                    headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            itemTypeTbl.draw();
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
+                } else {
+                    return false;
+                }
             });
+        });
+
+
+
+            // $('button.frm_del_vClassification_submit').click(function(){
+            //     var clickedButton = $(this);
+            //     swal({
+            //         title: "{{__('vms::vehicle.delete_query')}}",
+            //         text: "{{__('vms::vehicle.delete_body')}}",
+            //         type: "warning",
+            //         showCancelButton: true,
+            //         dangerMode: true,
+            //         confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+            //         cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+            //         closeOnConfirm: false
+            //     }, function(isConfirmed){
+            //         if(isConfirmed){
+            //             clickedButton.closest('form').submit();
+            //         }else{
+            //             return false;
+            //         }
+            //     });
+            // });
         });
     </script>
 @endsection

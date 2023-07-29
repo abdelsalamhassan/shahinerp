@@ -8,7 +8,10 @@ use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\StoreItemType;
 use Modules\Vms\Entities\StoreItemClassification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Http\Requests\StoreItemTypeRequest;
+use NumberToWords\Legacy\Numbers\Words\Locale\Tr;
 use Yajra\DataTables\Facades\DataTables;
 
 class StoreItemTypeController extends Controller
@@ -39,14 +42,14 @@ class StoreItemTypeController extends Controller
                   })
                 ->addColumn('tbl_options' , function ($itemType){
                     return'
-                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_itemClassification_btn" >
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_itemType_btn" >
                               <i class="fa fa-pencil"></i> </button>
                               '.'
                             <form class="inline-block frm_del_vClassification "   method="post"
-                                  action="'.route('StoreItemClassifications.delete',['storeItemClassification' =>  $itemType->id]).'" >'
+                                  action="'.route('StoreItemTypes.delete',['storeItemType' =>  $itemType->id]).'" >'
                         .csrf_field()
                         .method_field('delete').'
-                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteItemClassification">
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteItemtype">
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>'
@@ -64,42 +67,52 @@ class StoreItemTypeController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(StoreItemTypeRequest $request)
     {
         if(!Auth::user()->hasPermission('Items Types','Create')){
             abort(403);
         }
-        $request->validate([
-            'item_classification_id'        =>'required|integer|exists:store_item_classifications,id',
-            'item_type_ar'                  =>'required|unique:store_item_types|max:190',
-            'item_type_en'                  =>'required|unique:store_item_types|max:190'
-        ]);
-
-        $itemType = new StoreItemType([
-            'item_classification_id'=>$request->item_classification_id,
-            'item_type_ar'          =>$request->item_type_ar,
-            'item_type_en'          =>$request->item_type_en,
-            'added_by'              =>Auth::user()->id
-        ]);
-
-        if($itemType->save()){
-          //  return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-             return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'errors'    => [],
-                    'message'   => __('vms::vehicle.Record has been added successfully'),
+        // $request->validate([
+        //     'item_classification_id'        =>'required|integer|exists:store_item_classifications,id',
+        //     'item_type_ar'                  =>'required|unique:store_item_types|max:190',
+        //     'item_type_en'                  =>'required|unique:store_item_types|max:190'
+        // ]);
+        try{
+            $itemType = new StoreItemType([
+                'item_classification_id'=>$request->item_classification_id,
+                'item_type_ar'          =>$request->item_type_ar,
+                'item_type_en'          =>$request->item_type_en,
+                'added_by'              =>Auth::user()->id
+            ]);
     
-                ],200);
-        }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+            if($itemType->save()){
+              //  return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+                 return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   => __('vms::vehicle.Record has been added successfully'),
+        
+                    ],200);
+            }else{
+                //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.Adding has been failed'),
+                    ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
                 'message'   => __('vms::vehicle.Adding has been failed'),
-                ],500);
+            ],500);
         }
+        
     }
     /**
      * Show the form for editing the specified resource.
@@ -110,9 +123,9 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Update')){
             abort(403);
         }
-        $pageTitle          = 'تعديل تصنيف مواد';
-        $itemClassifications= StoreItemClassification::all();
-        return view('vms::itemTypes.edit',compact(['pageTitle','storeItemType','itemClassifications']));
+       // $pageTitle          = 'تعديل تصنيف مواد';
+        return response()->json($storeItemType);
+       // return view('vms::itemTypes.edit',compact(['pageTitle','storeItemType','itemClassifications']));
     }
 
     /**
@@ -125,29 +138,53 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Update')){
             abort(403);
         }
-        $request->validate([
-            'item_classification_id'=>'required|integer|exists:store_item_classifications,id',
-            'item_type_ar'          => [
-                'required',
-                'max:190',
-                Rule::unique('store_item_types')->ignore($storeItemType->id),
-            ],
-            'item_type_en'          => [
-                'required',
-                'max:190',
-                Rule::unique('store_item_types')->ignore($storeItemType->id),
-            ]
-        ]);
-        $storeItemType->item_classification_id  = $request->item_classification_id;
-        $storeItemType->item_type_ar            = $request->item_type_ar;
-        $storeItemType->item_type_en            = $request->item_type_en;
+        // $request->validate([
+        //     'item_classification_id'=>'required|integer|exists:store_item_classifications,id',
+        //     'item_type_ar'          => [
+        //         'required',
+        //         'max:190',
+        //         Rule::unique('store_item_types')->ignore($storeItemType->id),
+        //     ],
+        //     'item_type_en'          => [
+        //         'required',
+        //         'max:190',
+        //         Rule::unique('store_item_types')->ignore($storeItemType->id),
+        //     ]
+        // ]);
+            $storeItemType->item_classification_id  = $request->item_classification_id;
+            $storeItemType->item_type_ar            = $request->item_type_ar;
+            $storeItemType->item_type_en            = $request->item_type_en;
+            $storeItemType->updated_by              = Auth::id();
 
-
-        if($storeItemType->save()){
-            return redirect(url('/vms/StoreItemTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-        }
+    
+            try{
+                if($storeItemType->save()){
+                    // return redirect(url('/vms/StoreItemTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
+                     return response()->json([
+                         'success'   => true,
+                         'status'    => 200,
+                         'errors'    => [],
+                         'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                     ],200);
+                 }else{
+                     //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                     return response()->json([
+                         'success'   => false,
+                         'status'    => 500,
+                         'errors'    => ['فشلت عملية التعديل'],
+                         'message'   => __('vms::vehicle.Updating has been failed'),
+                     ],500);
+                 }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'message'   => __('vms::vehicle.Updating has been failed'),
+                ],500);
+            }
+       
     }
 
     /**
@@ -159,10 +196,30 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Delete')){
             abort(403);
         }
-        if($storeItemType->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        try{
+            if($storeItemType->delete()){
+                // return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                 return response()->json([
+                     'success'   => true,
+                     'status'    => 200,
+                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                 ],200);
+             }else{
+                 //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                 return response()->json([
+                     'success'   => false,
+                     'status'    => 500,
+                     'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                 ],500);
+             }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
+            ],500);
         }
+        
     }
 }

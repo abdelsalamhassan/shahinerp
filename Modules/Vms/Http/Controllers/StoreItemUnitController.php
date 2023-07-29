@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\StoreItemUnit;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Yajra\DataTables\Facades\DataTables;
 
 class StoreItemUnitController extends Controller
 {
@@ -22,7 +23,30 @@ class StoreItemUnitController extends Controller
         }
         $itemUnits  = StoreItemUnit::with('user')->get();
         $pageTitle  = 'وحدات المواد';
-        return view('vms::itemUnits.index',compact(['pageTitle','itemUnits']));
+        $lang      = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($itemUnits)
+                ->addColumn('tbl_options' , function ($itemUnit){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_itemClassification_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification "   method="post"
+                                  action="'.route('StoreItemClassifications.delete',['storeItemClassification' =>  $itemUnit->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteItemClassification">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+
+        return view('vms::itemUnits.index',compact(['pageTitle','itemUnits' , 'lang']));
     }
 
     /**
