@@ -70,7 +70,7 @@
                                             <th>#</th>
                                             <th>ID</th>
                                             <th>{{__('vms::vehicle.arabic_material_unit')}}</th>
-                                            <th>{{__('vms::vehicle.arabic_material_unit')}}</th>
+                                            <th>{{__('vms::vehicle.english_material_unit')}}</th>
                                             <th>{{__('vms::vehicle.added_by')}}</th>
                                             <th>{{__('vms::vehicle.added_date')}}</th>
                                             <th>{{__('vms::vehicle.options')}}</th>
@@ -133,14 +133,14 @@
             <div class="modal-body">
                 <form id="itemUnitForm" action="" method="post">
                     @csrf
-                    <input type="hidden" name="itemClassificationId" id="itemClassificationId" class="form-control" value="0">
+                    <input type="hidden" name="itemUnitId" id="itemUnitId" class="form-control" value="0">
                     <div class="form-group">
                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.arabic_material_unit')}}</label>
-                        <input name="item_unit_ar" type="text" class="form-control input-sm" value="{{ old('item_unit_ar') }}" required>
+                        <input name="item_unit_ar" id="item_unit_ar" type="text" class="form-control input-sm" value="{{ old('item_unit_ar') }}" required>
                     </div>
                     <div class="form-group">
                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.english_material_unit')}}</label>
-                        <input name="item_unit_en" type="text" class="form-control input-sm" value="{{ old('item_unit_en') }}" required>
+                        <input name="item_unit_en" id="item_unit_en" type="text" class="form-control input-sm" value="{{ old('item_unit_en') }}" required>
                     </div>
                     {{-- <div class="form-group mb-0">
                         <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
@@ -162,7 +162,7 @@
 
 function resetForm(){
             $('input[type=hidden]').val('');
-            $("#itemClassificationForm")[0].reset();
+            $("#itemUnitForm")[0].reset();
         }
 
 
@@ -238,25 +238,134 @@ function resetForm(){
 
 
 
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
+        // Get Data For One Record To Update It
+        $('table#itemUnitTable').on('click', ".edit_itemUnit_btn", function () {
+            var currentID = itemUnitTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{ url('vms/StoreItemUnits')}}/'+currentID+'/edit',
+                dataType: 'json',
+                type: 'GET',
+                beforeSend: function () {
+                    blockElement($('itemUnitForm'));
+                },
+                success: function (data) {
+                    $('input#itemUnitId').val(data.id);
+                    $('input#item_unit_ar').val(data.item_unit_ar);
+                    $('input#item_unit_en').val(data.item_unit_en);
+                    $('div#itemUnitModal').modal();
+                },
+                error: function () {
+                    showError('error', 'Unexpected error occurred');
+                },
+                complete: function () {
+                    $('itemUnitForm').unblock();
+                }
             });
+
+        });
+
+
+        // Save 
+        $('#itemUnitForm').submit(function(e){
+        e.preventDefault();
+        let itemUnitId = parseInt($('input#itemUnitId').val());
+        console.log( $("input[name = 'name']").val());
+        $.ajax({
+        type: 'post',
+        url : (!isNaN(itemUnitId)) && itemUnitId > 0 ? '{{ url('vms/StoreItemUnits')}}/'+itemUnitId : "{{ route('StoreItemUnits.store')}}" ,
+        data: {
+            '_token'          : "{{csrf_token()}}" ,
+            'id'              : $("input[name = 'itemUnitId']").val(),
+            'item_unit_ar'    : $("input[name  = 'item_unit_ar']").val(),
+            'item_unit_en'    : $("input[name  = 'item_unit_en']").val(),
+            '_method'         : (!isNaN(itemUnitId) && itemUnitId > 0)?"PUT":"POST"
+        },
+        success: function(data){
+            if (data.success) {
+                    showSuccess("Success", data.message);
+                }
+                if ((!isNaN(itemUnitId)) && itemUnitId > 0) {
+                    $('div#itemUnitModal').modal('hide');
+                }
+                resetForm();
+                itemUnitTbl.draw();
+        }, error:function(reject){
+        showError('Error',reject.responseJSON.message)
+        }
+
+        })
+        });
+
+       /////////Clear Form/////////////
+        $("#itemUnitModal").on("hidden.bs.modal", function(){
+           resetForm();
+        });
+
+
+         //Delete Record
+         $('body').on('click', '.deleteItemUnit', function (e) {
+            e.preventDefault();
+            var clickedButton = $(this);
+            swal({
+                title: "{{__('vms::vehicle.delete_query')}}",
+                text: "{{__('vms::vehicle.delete_body')}}",
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+                closeOnConfirm: false
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                    headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            itemUnitTbl.draw();
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
+                } else {
+                    return false;
+                }
+            });
+        });
+
+
+
+            // $('button.frm_del_vClassification_submit').click(function(){
+            //     var clickedButton = $(this);
+            //     swal({
+            //         title: "هل تريد حقا حذف العنصر ؟",
+            //         text: "سيتم حذف العنصر نهائيا من النظام",
+            //         type: "warning",
+            //         showCancelButton: true,
+            //         dangerMode: true,
+            //         confirmButtonText: "حذف العنصر",
+            //         cancelButtonText: "إلغاء",
+            //         closeOnConfirm: false
+            //     }, function(isConfirmed){
+            //         if(isConfirmed){
+            //             clickedButton.closest('form').submit();
+            //         }else{
+            //             return false;
+            //         }
+            //     });
+            // });
         });
     </script>
 @endsection

@@ -298,8 +298,8 @@
 
         /////////Clear Form///////////////
 
-        $("#vehicleAuthorizationsModal").on("hidden.bs.modal", function(){
-        resetForm();
+        $("#itemClassificationModal").on("hidden.bs.modal", function(){
+            resetForm();
         });
 
 

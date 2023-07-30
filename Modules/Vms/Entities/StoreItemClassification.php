@@ -24,6 +24,10 @@ class StoreItemClassification extends Model
         return $this->belongsTo(User::class,'added_by');
     }
 
+    public function itemType(){
+        return $this->hasMany(StoreItemType::class,'item_classification_id');
+    }
+
     /* Defineing accessors */
     public function getItemClassNameAttribute(){
         if(app()->getLocale() == 'en'){

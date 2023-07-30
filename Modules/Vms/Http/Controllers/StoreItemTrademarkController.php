@@ -21,8 +21,10 @@ class StoreItemTrademarkController extends Controller
             abort(403);
         }
         $itemTrademarks    = StoreItemTrademark::with('user')->get();
-        $pageTitle              = 'تصنيفات المواد';
-        return view('vms::itemTrademarks.index',compact(['pageTitle','itemTrademarks']));
+        $pageTitle              = __('vms::vehicle.material_units');
+        $lang      = app()->getLocale();
+
+        return view('vms::itemTrademarks.index',compact(['pageTitle','itemTrademarks' ,'lang']));
     }
 
     /**

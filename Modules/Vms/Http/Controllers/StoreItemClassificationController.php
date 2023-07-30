@@ -140,33 +140,40 @@ class StoreItemClassificationController extends Controller
         $storeItemClassification->item_classification_en = $request->item_classification_en;
         $storeItemClassification->updated_by             = Auth::id();
 
-
-        try{
-            if($storeItemClassification->save()){
-                // return redirect(url('/vms/StoreItemClassifications'))->with('success_msg','تمت عملية التعديل بنجاح');
-                 return response()->json([
-                     'success'   => true,
-                     'status'    => 200,
-                     'errors'    => [],
-                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
-                 ],200);
-             }else{
-                 //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-                 return response()->json([
-                     'success'   => false,
-                     'status'    => 500,
-                     'errors'    => ['فشلت عملية التعديل'],
-                     'message'   => __('vms::vehicle.Updating has been failed'),
-                 ],500);
-             }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
+        if($storeItemClassification->itemType->count()){
             return response()->json([
-                'success'   => false,
+                'success'   => true,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('vms::vehicle.Updating has been failed'),
+                'message'   => "You Can not update This Record",                
             ],500);
+        }else{
+            try{
+                if($storeItemClassification->save()){
+                    // return redirect(url('/vms/StoreItemClassifications'))->with('success_msg','تمت عملية التعديل بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                    ],200);
+                }else{
+                    //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية التعديل'],
+                        'message'   => __('vms::vehicle.Updating has been failed'),
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'message'   => __('vms::vehicle.Updating has been failed'),
+                ],500);
+            }
         }
         
     }
@@ -180,30 +187,38 @@ class StoreItemClassificationController extends Controller
         if(!Auth::user()->hasPermission('Items Classifications','Delete')){
             abort(403);
         }
-        try{
-            if($storeItemClassification->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'message'   => __('vms::vehicle.Record has been deleted successfully'),
-                ],200);
-            }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        if($storeItemClassification->itemType->count()){
+            return response()->json([
+                'success'   => true,
+                'status'    => 500,
+                'message'   => "You Can not delete This Record",                
+            ],500);
+        }else{
+            try{
+                if($storeItemClassification->delete()){
+                    //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                    ],200);
+                }else{
+                // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'message'   =>  __('vms::vehicle.The deletion has been failed'),
                 ],500);
             }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
-            return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'message'   =>  __('vms::vehicle.The deletion has been failed'),
-            ],500);
-        }
        
+        }
     }
 }

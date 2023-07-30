@@ -53,6 +53,11 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.material_units')}}</h6>
                     </div>
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#itemClassificationModal" >
+                       <span>{{__('vms::vehicle.add_material_brands')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        </button>
+                    </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
