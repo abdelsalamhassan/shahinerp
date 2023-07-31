@@ -15,6 +15,7 @@ use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\PiecePart;
 use Modules\Production\Entities\PreparedPart;
+use Modules\Production\Entities\QcLog;
 use Modules\Production\Entities\Zone;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\status;
@@ -706,9 +707,58 @@ class PiecesController extends Controller
                     throw new \Exception('Incorrect action performed',663);
                     break;
             }
+
             if ( (!$request->packing_id) &&  $data['success']) {
                 $data['success'] = $piece->save();
             }
+            if ($request->action != 'storing' &&  $request->action != 'delivery') {
+                QcLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => $request->action,
+                    'qc_status_id' => $request->inspection,
+                    'qc_by_id' => Auth::id(),
+                ]);
+            } elseif ($request->action == 'storing' || $request->action == 'delivery'){
+                $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
+               if (count($packing->pieces))
+               {
+                   foreach ($packing->pieces as $piece) {
+                       QcLog::create([
+                           'item_id' => $piece->id,
+                           'item_type' => 'Piece',
+                           'status' => $request->action,
+                           'qc_status_id' => $request->inspection,
+                           'qc_by_id' => Auth::id(),
+                       ]);
+                   }
+               }
+                if (count($accesories)) {
+                    foreach ($accesories as $accessory) {
+                        QcLog::create([
+                            'item_id' => $accessory->id,
+                            'item_type' => 'Accessory',
+                            'status' => $request->action,
+                            'qc_status_id' => $request->inspection,
+                            'qc_by_id' => Auth::id(),
+                        ]);
+                    }
+
+
+                }
+                if (count($packing->sandwichPanels)) {
+                    foreach ($packing->sandwichPanels as $sandwichPanel) {
+                        QcLog::create([
+                            'item_id' => $sandwichPanel->id,
+                            'item_type' => 'Sandwich',
+                            'status' => 'Delivery',
+                            'qc_status_id' => $request->inspection,
+                            'qc_by_id' => Auth::id(),
+                        ]);
+                    }
+                }
+            }
+
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
@@ -756,7 +806,6 @@ class PiecesController extends Controller
                                  ->where('accessory_id',$request->packing_item_id)->first();
         $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)
                                   ->where('accessory_id',$request->retrieve_item_id)->first();
-
         if ($packing_item){
             if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
                 abort(403);
@@ -768,6 +817,14 @@ class PiecesController extends Controller
                    'qc_status_id'           => $request->inspection,
                    'accessory_qc_check_by'  => Auth()->id()
                ]);
+
+                QcLog::create([
+                    'item_id' =>$packing_item->accessory_id,
+                    'item_type' => 'Accessory'.'-'.$packing_item->item_type,
+                    'status' =>'Packing',
+                    'qc_status_id' =>$request->inspection,
+                    'qc_by_id' =>  Auth::id(),
+                ]);
                 DB::commit();
                 return response()->json($data);
             } catch (\Exception $ex) { DB::rollBack(); }
@@ -783,6 +840,13 @@ class PiecesController extends Controller
                  ->update([
                     'qc_status_id'          => $request->inspection,
                     'accessory_qc_check_by'     => Auth()->id()
+                ]);
+                QcLog::create([
+                    'item_id' =>$retrieve_item->accessory_id,
+                    'item_type' => 'Accessory'.'-'.$retrieve_item->item_type,
+                    'status' =>'Retrieve',
+                    'qc_status_id' =>$request->inspection,
+                    'qc_by_id' =>  Auth::id(),
                 ]);
                 DB::commit();
                     return response()->json($data);
@@ -828,6 +892,13 @@ class PiecesController extends Controller
                    'qc_status_id'       => $request->inspection,
                    'item_qc_check_by'   => Auth()->id()
                ]);
+                QcLog::create([
+                    'item_id' =>$packing_item->item_id,
+                    'item_type' => 'Sandwich',
+                    'status' =>'Packing',
+                    'qc_status_id' =>$request->inspection,
+                    'qc_by_id' =>  Auth::id(),
+                ]);
                 DB::commit();
                 return response()->json($data);
             } catch (\Exception $ex) {
@@ -846,6 +917,13 @@ class PiecesController extends Controller
                         'qc_status_id'       => $request->inspection,
                         'item_qc_check_by'   => Auth()->id()
                     ]);
+                QcLog::create([
+                    'item_id' =>$sandwich_retrieve->item_id,
+                    'item_type' => 'Sandwich',
+                    'status' =>'Retrieve',
+                    'qc_status_id' =>$request->inspection,
+                    'qc_by_id' =>  Auth::id(),
+                ]);
                 DB::commit();
                 return response()->json($data);
             } catch (\Exception $ex) {
