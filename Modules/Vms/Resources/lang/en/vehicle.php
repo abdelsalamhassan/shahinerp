@@ -194,6 +194,8 @@ return [
     'Purchase Requisition Contents' => 'Purchase Requisition Contents',
     'Purchace Requests' => 'Purchace Requests',
     'Add Purchase Request' => 'Add Purchase Request',
+    'Purchace Requester' => 'Purchace Requester',
+
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////
@@ -299,7 +301,7 @@ return [
     'free_amount' => 'Free amount',
     'assigned_amount' => 'Assigned amount',
     'edit_material_type' => 'Edit material type',
-
+    'Resource Supplier' => 'Resource Supplier',
 //////////////////////////////////StoreItemClassifications//////////////////////////////////
     'ItemClassificationEN' => 'Item Classification EN',
     'ItemClassificationAR' => 'Item Classification AR',

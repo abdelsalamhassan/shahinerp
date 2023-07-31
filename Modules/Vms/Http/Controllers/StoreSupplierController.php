@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\StoreSupplier;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Yajra\DataTables\Facades\DataTables;
 
 class StoreSupplierController extends Controller
 {
@@ -20,9 +21,32 @@ class StoreSupplierController extends Controller
         if(!Auth::user()->hasPermission('Store Suppliers','Read') && !Auth::user()->hasPermission('Store Suppliers','Create')){
             abort(403);
         }
-        $storeSuppliers    = StoreSupplier::with('user')->get();
-        $pageTitle              = 'تصنيفات المواد';
-        return view('vms::storeSuppliers.index',compact(['pageTitle','storeSuppliers']));
+        $storeSuppliers    = StoreSupplier::with('user')->latest();
+        $pageTitle         = __('vms::vehicle.Resource Supplier');
+        $lang              = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($storeSuppliers)
+                ->addColumn('tbl_options' , function ($storeSupplier){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_storePurchaseRequester_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification "   method="post"
+                                  action="'.route('StorePurchaseRequesters.delete',['storePurchaseRequester' =>  $storeSupplier->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deletePurchaseRequester">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+
+        return view('vms::storeSuppliers.index',compact(['pageTitle','storeSuppliers' , 'lang']));
     }
 
     /**

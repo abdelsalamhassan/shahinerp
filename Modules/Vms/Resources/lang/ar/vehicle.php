@@ -195,6 +195,8 @@ return [
     'Purchase Requisition Contents' => 'محتويات طلب الشراء',
     'Purchace Requests' => 'طلبات الشراء',
     'Add Purchase Request' => 'اضافه طلب شراء',
+    'Purchace Requester' => 'جهات الشراء',
+
 
 
 
@@ -228,6 +230,8 @@ return [
     'total_amount' => 'الكميه الكليه',
     'assigned_amount' => 'الكميه المخصصه',
     'edit_material_type' => 'تعديل نوع المواد',
+    'Resource Supplier' => 'موارد الموردين',
+
 
 
     //////////////////////////////////////////////////////////////////

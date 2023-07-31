@@ -224,10 +224,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Store Items Trademarks */
     //<editor-fold>
     Route::get('StoreItemTrademarks','StoreItemTrademarkController@index');
-    Route::post('StoreItemTrademarks','StoreItemTrademarkController@store');
+    Route::post('StoreItemTrademarks','StoreItemTrademarkController@store')->name('StoreItemTrademarks.store');
     Route::get('StoreItemTrademarks/{storeItemTrademark}/edit','StoreItemTrademarkController@edit');
     Route::put('StoreItemTrademarks/{storeItemTrademark}','StoreItemTrademarkController@update');
-    Route::delete('StoreItemTrademarks/{storeItemTrademark}','StoreItemTrademarkController@destroy');
+    Route::delete('StoreItemTrademarks/{storeItemTrademark}','StoreItemTrademarkController@destroy')->name('StoreItemTrademarks.delete');;
     //</editor-fold>
 
     /* Store Items Units */
@@ -251,10 +251,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Store Purchase Requesters */
     //<editor-fold>
     Route::get('StorePurchaseRequesters','StorePurchaseRequesterController@index');
-    Route::post('StorePurchaseRequesters','StorePurchaseRequesterController@store');
+    Route::post('StorePurchaseRequesters','StorePurchaseRequesterController@store')->name('StorePurchaseRequesters.store');
     Route::get('StorePurchaseRequesters/{storePurchaseRequester}/edit','StorePurchaseRequesterController@edit');
     Route::put('StorePurchaseRequesters/{storePurchaseRequester}','StorePurchaseRequesterController@update');
-    Route::delete('StorePurchaseRequesters/{storePurchaseRequester}','StorePurchaseRequesterController@destroy');
+    Route::delete('StorePurchaseRequesters/{storePurchaseRequester}','StorePurchaseRequesterController@destroy')->name('StorePurchaseRequesters.delete');
     //</editor-fold>
 
     /* Store Suppliers */
