@@ -33,7 +33,8 @@ class StoreItemController extends Controller
         $units                  = StoreItemUnit::all();
         $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->get();
         $pageTitle              = 'مواد المستودع';
-        return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','units','storeItems','itemClassifications']));
+        $lang      = app()->getLocale();
+        return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','units','storeItems','itemClassifications' , 'lang']));
     }
 
     /**

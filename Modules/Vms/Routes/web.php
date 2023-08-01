@@ -260,10 +260,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Store Suppliers */
     //<editor-fold>
     Route::get('StoreSuppliers','StoreSupplierController@index');
-    Route::post('StoreSuppliers','StoreSupplierController@store');
+    Route::post('StoreSuppliers','StoreSupplierController@store')->name('StoreSuppliers.store');
     Route::get('StoreSuppliers/{storeSupplier}/edit','StoreSupplierController@edit');
     Route::put('StoreSuppliers/{storeSupplier}','StoreSupplierController@update');
-    Route::delete('StoreSuppliers/{storeSupplier}','StoreSupplierController@destroy');
+    Route::delete('StoreSuppliers/{storeSupplier}','StoreSupplierController@destroy')->name('StoreSupplier.delete');
     //</editor-fold>
 
     /* Store Items */

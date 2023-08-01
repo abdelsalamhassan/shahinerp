@@ -150,15 +150,19 @@
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="storeSupplierSave" type="submit" form="storeSupplierModal" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button id="storeSupplierSave" type="submit" form="storeSupplierForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
       </div>
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
+         function resetForm(){
+            $('input[type=hidden]').val('');
+            $("#storeSupplierForm")[0].reset();
+        }
         $(document).ready(function(){
 
            let storeSupplierTbl = $('table#storeSupplierTable').DataTable({
@@ -231,25 +235,135 @@
            order: [[1, "desc"]]
        }); 
 
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: '{{__('vms::vehicle.delete_query')}}',
-                    text: '{{__('vms::vehicle.delete_body')}}',
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
+
+       $('table#storeSupplierTable').on('click', ".edit_storeSupplier_btn", function () {
+            var currentID = storeSupplierTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{ url('vms/StoreSuppliers')}}/'+currentID+'/edit',
+                dataType: 'json',
+                type: 'GET',
+                beforeSend: function () {
+                    blockElement($('storeSupplierForm'));
+                },
+                success: function (data) {
+                    $('input#storeSupplierId').val(data.id);
+                    $('input#supplier_name_ar').val(data.supplier_name_ar);
+                    $('input#supplier_name_en').val(data.supplier_name_en);
+                    $('input#supplier_address').val(data.supplier_address);
+                    $('input#supplier_phone').val(data.supplier_phone);
+                    $('div#storeSupplierModal').modal();
+                },
+                error: function () {
+                    showError('error', 'Unexpected error occurred');
+                },
+                complete: function () {
+                    $('storeSupplierForm').unblock();
+                }
             });
+
+        });
+
+       // Save 
+       $('#storeSupplierForm').submit(function(e){
+            e.preventDefault();
+            let storeSupplierId = parseInt($('input#storeSupplierId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : (!isNaN(storeSupplierId)) && storeSupplierId > 0 ? '{{ url('vms/StoreSuppliers')}}/'+ storeSupplierId : "{{ route('StoreSuppliers.store')}}" ,
+            data: {
+                '_token'                   : "{{csrf_token()}}" ,
+                'id'                       : $("input[name  = 'storeSupplierId']").val(),
+                'supplier_name_ar'         : $("input[name  = 'supplier_name_ar']").val(),
+                'supplier_name_en'         : $("input[name  = 'supplier_name_en']").val(),
+                'supplier_address'         : $("input[name  = 'supplier_address']").val(),
+                'supplier_phone'           : $("input[name  = 'supplier_phone']").val(),
+                '_method'                  : (!isNaN(storeSupplierId) && storeSupplierId > 0)?"PUT":"POST"
+            },
+            success: function(data){
+                if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    if ((!isNaN(storeSupplierId)) && storeSupplierId > 0) {
+                        $('div#storeSupplierModal').modal('hide');
+                    }
+                    resetForm();
+                    storeSupplierTbl.draw();
+            }, error:function(reject){
+            showError('Error',reject.responseJSON.message)
+            }
+
+            })
+        });
+
+         /////////Clear Form///////////////
+
+         $("#storeSupplierModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
+
+        $('body').on('click', '.deleteStoreSupplier', function (e) {
+            e.preventDefault();
+            var clickedButton = $(this);
+            swal({
+                title: "{{__('vms::vehicle.delete_query')}}",
+                text: "{{__('vms::vehicle.delete_body')}}",
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+                closeOnConfirm: false
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                    headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            storeSupplierTbl.draw();
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
+                } else {
+                    return false;
+                }
+            });
+        });
+
+            // $('button.frm_del_vClassification_submit').click(function(){
+            //     var clickedButton = $(this);
+            //     swal({
+            //         title: '{{__('vms::vehicle.delete_query')}}',
+            //         text: '{{__('vms::vehicle.delete_body')}}',
+            //         type: "warning",
+            //         showCancelButton: true,
+            //         dangerMode: true,
+            //         confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+            //         cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+            //         closeOnConfirm: false
+            //     }, function(isConfirmed){
+            //         if(isConfirmed){
+            //             clickedButton.closest('form').submit();
+            //         }else{
+            //             return false;
+            //         }
+            //     });
+            // });
         });
     </script>
 @endsection

@@ -44,6 +44,11 @@
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.item_unit')}}</h6>
 
                     </div>
+                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#storeItemModal" >
+                       <span>{{__('vms::vehicle.addItemType')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        </button>
+                    </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
@@ -151,6 +156,104 @@
     </div>
 
     @include('vms::storeItems.barcodeModal')
+
+
+    <div class="modal fade" id="storeItemModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <table style="width:100%">
+                  <tr>
+                      <td>
+                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.addItemType')}}</h5>
+                      </td>
+                      <td>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                      </td>
+                  </tr>
+              </table>
+            </div>
+            <div class="modal-body">
+                <form id="itemTypeForm" action="" method="post">
+                    @csrf
+                    <input type="hidden" name="itemTypeId" id="itemTypeId" class="form-control" value="0">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                
+                            <label class="control-label mb-10 text-left">
+                                {{__('vms::vehicle.item_type')}}
+                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Item Type" id="add_item_type_modal_btn"></i>
+                            </label>
+                
+                            <select name="item_type_id" id="item_type_id" class="select2 form-control" >
+                                @forelse($itemTypes as $itemType)
+                                    <option value="{{$itemType->id}}" @if($itemType->id == old('item_type_id')) selected @endif>{{$itemType->item_type_name }}</option>
+                                @empty
+                                @endforelse
+                            </select>
+                        </div>
+                        {{--<div class="form-group col-md-2">
+                
+                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.trade_mark')}}</label>
+                
+                            <select name="item_trademark_id" id="item_trademark_id" class="select2 form-control" >
+                                @forelse($itemTrademarks as $itemTrademark)
+                                    <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == old('item_trademark_id')) selected @endif>{{$itemTrademark->trademark_name }}</option>
+                                @empty
+                                @endforelse
+                            </select>
+                        </div>
+                        <div class="form-group col-md-2">
+                
+                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_descriptions')}}</label>
+                
+                            <input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ old('item_specifications') }}">
+                        </div>--}}
+                        <div class="form-group col-md-6">
+                
+                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_code')}}</label>
+                
+                            <input name="item_code" id="item_code" type="text" class="form-control input-sm" value="{{ old('item_code') }}" required >
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                
+                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_description')}}</label>
+                            <input name="item_desc" id="item_desc" type="text" class="form-control input-sm" value="{{ old('item_desc') }}" readonly required >
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_unit')}}</label>
+                
+                            <select name="item_unit_id" name="item_unit_id" class="select2 form-control" >
+                                @forelse($units as $itemUnit)
+                                    <option value="{{$itemUnit->id}}" @if($itemUnit->id == old('item_unit_id')) selected @endif>{{$itemUnit->item_unit_name }}</option>
+                                @empty
+                                @endforelse
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                
+                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.maxQuantity')}}</label>
+                
+                            <input name="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
+                        </div>
+                        {{-- <div class="form-group pt-30 col-md-2">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
+                        </div> --}}
+                    </div>
+                </form>
+                
+            </div>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="itemTypeSave" type="submit" form="itemTypeForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
 
 @endsection
 
