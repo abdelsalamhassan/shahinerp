@@ -33,21 +33,6 @@ class ReportController extends Controller
         $start_date = Carbon::parse($request->start_date);
         $end_date = Carbon::parse($request->end_date)->endOfDay();
 
-        //        $startTime = microtime(true);
-//        $date_array = [
-//            'preparation_qc_date',
-//            'fit_up_qc_date',
-//            'welding_qc_date',
-//            'galvanize_send_qc_date',
-//            'galvanize_receive_qc_date',
-//            'paint_qc_date',
-//            'paint_qc_date',
-//            'packing_qc_date',
-//            'storing_qc_date',
-//            'delivery_qc_date',
-//            'return_qc_date'
-//        ];
-
         $prepPiece = Piece::with('mark','preparationQcInspector')
             ->whereBetween('preparation_qc_date', [$start_date, $end_date])
             ->get();
@@ -79,12 +64,6 @@ class ReportController extends Controller
         $returnPiece = Piece::with('mark','returnQcInspector')
             ->whereBetween('return_qc_date', [$start_date, $end_date])
             ->get();
-
-
-//        $endTime = microtime(true);
-//        $executionTime = $endTime - $startTime;
-//        dd("Query took " . $executionTime . " seconds to execute.");
-
         if ($request->qc_engineer_id != 'all' )
         {
             $prepPiece          = $prepPiece->where('preparation_qc_by', $request->qc_engineer_id);
@@ -101,7 +80,6 @@ class ReportController extends Controller
             $returnPiece        = $returnPiece->where('return_qc_by', $request->qc_engineer_id);
 
         }
-
         switch ($request->status_id) {
             case 'all':
                 $pieces = $prepPiece->concat($fitUpPiece)
@@ -126,20 +104,91 @@ class ReportController extends Controller
             case 'return': $pieces = $returnPiece; break;
             default: return back()->withErrors(['error_msg' => 'Invalid status ID']);
         }
-
         $totalWeight = collect($pieces)->sum(function ($piece) {
             return $piece['mark']['weight'];
         });
-
         return view('production::reports.qc',compact('start_date','end_date','pieces','totalWeight'));
     }
 
 
     public function foremenReport(Request $request)
     {
-        $start_date = $request->start_date;
-        $end_date = $request->end_date;
-        dd($request->all());
+        $start_date = Carbon::parse($request->start_date);
+        $end_date = Carbon::parse($request->end_date)->endOfDay();
+
+        $prepPiece = Piece::with('mark','preparationUser','preparationArea')
+            ->whereBetween('preparation_date', [$start_date, $end_date])
+            ->get();
+
+        $fitUpPiece = Piece::with('mark','fitUpUser','fitUpArea')
+            ->whereBetween('fit_up_date', [$start_date, $end_date])
+            ->get();
+        $weldingPiece = Piece::with('mark','weldingUser','weldingArea')
+            ->whereBetween('welding_date', [$start_date, $end_date])
+            ->get();
+        $galvanizationPiece= Piece::with('mark','galvanizeSendUser','galvanizeReceiveUser')
+            ->whereBetween('galvanize_send_date', [$start_date, $end_date])
+            ->orWhereBetween('galvanize_receive_date', [$start_date, $end_date])
+            ->get();
+        $paintingPiece = Piece::with('mark','paintUser')
+            ->whereBetween('paint_date', [$start_date, $end_date])
+            ->get();
+
+        $packingPiece = Piece::with('mark','packingUser')
+            ->whereBetween('packing_date', [$start_date, $end_date])
+            ->get();
+
+        $storingInPiece = Piece::with('mark','storingInUser')
+            ->whereBetween('storing_in_date', [$start_date, $end_date])
+            ->get();
+        $storingOutPiece = Piece::with('mark','storingOutUser')
+            ->whereBetween('storing_out_date', [$start_date, $end_date])
+            ->get();
+        $shippingPiece = Piece::with('mark','shippingUser')
+            ->whereBetween('shipping_date', [$start_date, $end_date])
+            ->get();
+        $deliverygPiece = Piece::with('mark','deliveryUser')
+            ->whereBetween('delivery_date', [$start_date, $end_date])
+            ->get();
+        $returnPiece = Piece::with('mark','returnUser')
+            ->whereBetween('return_date', [$start_date, $end_date])
+            ->get();
+
+        if ($request->foremen_id != 'all' )
+        {
+            $prepPiece          = $prepPiece->where('preparation_by', $request->foremen_id);
+            $fitUpPiece         = $fitUpPiece->where('fit_up_by', $request->foremen_id);
+            $weldingPiece       = $weldingPiece->where('welding_by', $request->foremen_id);
+            $galvanizationPiece = $galvanizationPiece->where(function($query) use ($request) {
+                $query->where('galvanize_send_by', $request->foremen_id)
+                    ->orWhere('galvanize_receive_by', $request->foremen_id);
+            });
+            $paintingPiece      = $paintingPiece->where('paint_by', $request->foremen_id);
+            $packingPiece       = $packingPiece->where('packing_by', $request->foremen_id);
+            $storingInPiece     = $storingInPiece->where('storing_by', $request->foremen_id);
+            $storingOutPiece    = $storingOutPiece->where('storing_by', $request->foremen_id);
+            $shippingPiece      = $shippingPiece->where('shipping_by', $request->foremen_id);
+            $deliverygPiece     = $deliverygPiece->where('delivery_by', $request->foremen_id);
+            $returnPiece        = $returnPiece->where('return_by', $request->foremen_id);
+
+
+        }
+            $pieces = $prepPiece->concat($fitUpPiece)
+                ->concat($weldingPiece)
+                ->concat($galvanizationPiece)
+                ->concat($paintingPiece)
+                ->concat($packingPiece)
+                ->concat($storingInPiece)
+                ->concat($storingOutPiece)
+                ->concat($shippingPiece)
+                ->concat($deliverygPiece)
+                ->concat($returnPiece);
+
+        $totalWeight = collect($pieces)->sum(function ($piece) {
+            return $piece['mark']['weight'];
+        });
+
+        return view('production::reports.foremen',compact('start_date','end_date','pieces','totalWeight'));
     }
 
     /**
