@@ -14,6 +14,8 @@ use Modules\Vms\Entities\StoreItemTrademark;
 use Modules\Vms\Entities\StoreItemUnit;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Yajra\DataTables\Facades\DataTables;
+
 use function trim;
 
 class StoreItemController extends Controller
@@ -31,9 +33,60 @@ class StoreItemController extends Controller
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
         $units                  = StoreItemUnit::all();
-        $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->get();
+        $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest();
         $pageTitle              = 'مواد المستودع';
-        $lang      = app()->getLocale();
+        $lang                   = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($storeItems)
+                // ->filterColumn('itemClassification.item_class_name', function($query, $keyword){
+                //     $query->whereHas('itemClassification',function($q)use($keyword){
+                //         $q->where('item_classification_ar','like',"%$keyword%")
+                //         ->orWhere('item_classification_en','like',"%$keyword%");
+                //     });
+                // })
+                // ->orderColumn('itemClassification.item_class_name', function ($query, $order) {
+                //     $query->orderBy('store_item_classifications.id',$order);
+                //   })
+                ->editColumn('item_trademark.trademark_name' , function($storeItem){
+                    if($storeItem->itemTrademark){
+                        return $storeItem->itemTrademark->trademark_name;
+                    }
+                    return '';
+                })
+                ->editColumn('itemTotalQuantity' , function($storeItem){
+                    return $storeItem->itemTotalQuantity();
+                })
+                ->editColumn('itemFreeQuantity' , function($storeItem){
+                    return $storeItem->itemFreeQuantity();
+                })
+                ->editColumn('itemReservedQuantity' , function($storeItem){
+                    return $storeItem->itemReservedQuantity();
+                })
+                ->addColumn('tbl_options' , function ($storeItem){
+                    return 
+                           '<a href="'.url('/vms/StoreItemQuantities').'/'.$storeItem->id.'newEntry" target="_blank" title="'.__('vms::vehicle.add_quantity').'">
+                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                             </a>'
+                            .
+                            '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_itemType_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification "   method="post"
+                                  action="'.route('StoreItemTypes.delete',['storeItemType' =>  $storeItem->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteItemtype">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','units','storeItems','itemClassifications' , 'lang']));
     }
 

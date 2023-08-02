@@ -2,7 +2,7 @@
 
 @section('pageContent')
     <!-- Form Row  -->
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -31,7 +31,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- /Form Row -->
 
     <!-- DataTable Row -->
@@ -55,11 +55,11 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="storeItemTable" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-
+                                            <th>Id</th>
                                             <th>{{__('vms::vehicle.item_classification')}}</th>
                                             <th>{{__('vms::vehicle.item_code')}}</th>
                                             <th>{{__('vms::vehicle.item_type')}}</th>
@@ -79,7 +79,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($storeItems as $storeItem)
+                                    {{-- @forelse($storeItems as $storeItem)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$storeItem->itemType->itemClassification->item_class_name}}</td>
@@ -87,7 +87,7 @@
                                             <td>{{$storeItem->itemType->item_type_name}}</td>
                                             <td>{{$storeItem->item_specifications}}</td>
                                             <td>@if($storeItem->itemTrademark){{$storeItem->itemTrademark->trademark_name}}@endif</td>
-                                            {{--<td>{{$storeItem->item_description }}</td>--}}
+                                            <td>{{$storeItem->item_description }}</td>
                                             <td>{{$storeItem->itemUnit->item_unit_name }}</td>
                                             <td>@if(!is_null($storeItem->maximum_quantity)){{$storeItem->maximum_quantity}}@else{{'--'}}@endif</td>
                                             <td>{{$storeItem->itemTotalQuantity()}}</td>
@@ -96,11 +96,11 @@
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
                                             <td>
-                                                {{--<a href="{{url('/vms')}}/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
+                                                <a href="{{url('/vms')}}/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
-                                                </a>--}}
+                                                </a>
                                                 @if(!(empty($storeItem->item_code) || empty($storeItem->item_description)))
                                                 <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode('{{$storeItem->item_code}}','{{$storeItem->item_description}}')">
                                                     <i class="fa fa-barcode"></i>
@@ -121,7 +121,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse
+                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -257,11 +257,88 @@
 
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
     <script>
         $(document).ready(function(){
+        //Yajra Table
+       let storeItemTbl = $('table#storeItemTable').DataTable({
+           dom: 'Blfrtip',
+           buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+           stateSave: true,
+           lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+           processing: true,
+           serverSide: true,
+           ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+               {data: 'item_type.item_classification.item_class_name', name: 'itemType.itemClassification.item_class_name'},
+               {data: 'item_code', name: 'item_code'},
+               {data: 'item_type.item_type_name', name: 'itemType.item_type_name'},
+               {data: 'item_specifications', name: 'item_specifications'},
+               {data: 'item_trademark.trademark_name', name: 'itemTrademark.trademark_name'},
+               {data: 'item_unit.item_unit_name', name: 'itemUnit.item_unit_name'},
+               {data: 'maximum_quantity', name: 'maximum_quantity'},
+               {data: 'itemTotalQuantity', name: 'itemTotalQuantity'},
+               {data: 'itemFreeQuantity', name: 'itemFreeQuantity'},
+               {data: 'itemReservedQuantity', name: 'itemReservedQuantity'},
+               {data: 'user.name', name: 'user.name'},
+               {data: 'created_at', name: 'created_at'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "desc"]]
+       }); 
+
             $('select#item_type_id,select#item_trademark_id,input#item_specifications').change(function(){
                 var type        = $('select#item_type_id option:selected').text();
                 var trademark   = $('select#item_trademark_id option:selected').text();
