@@ -129,7 +129,7 @@ class NoticesController extends Controller
         $request->validate([
             'invoice_id'            => 'sometimes|integer|exists:invoices,id',
             'credit_type_id'        => 'required|integer|exists:credit_types,id',
-            'alpha_serial_number'   => "nullable|string|max:190|unique:notices,alpha_serial_number,NULL,id,company_id".($request->company_id?','.$request->company_id:Invoice::findOrFail($request->invoice_id)->company_id),//required
+            'alpha_serial_number'   => "nullable|string|max:190|unique:notices,alpha_serial_number,NULL,id,company_id,".($request->company_id?','.$request->company_id:Invoice::findOrFail($request->invoice_id)->company_id),//required
             'issue_date'            => 'required|date',
             'supply_date'           => 'nullable|date',
             'notice_payment_types'           => [
