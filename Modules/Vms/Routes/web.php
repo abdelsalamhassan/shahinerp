@@ -269,10 +269,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Store Items */
     //<editor-fold>
     Route::get('StoreItems','StoreItemController@index');
-    Route::post('StoreItems','StoreItemController@store');
+    Route::post('StoreItems','StoreItemController@store')->name('StoreItems.store');
     Route::get('StoreItems/{storeItem}/edit','StoreItemController@edit');
     Route::put('StoreItems/{storeItem}','StoreItemController@update');
-    Route::delete('StoreItems/{storeItem}','StoreItemController@destroy');
+    Route::delete('StoreItems/{storeItem}','StoreItemController@destroy')->name('StoreItems.delete');
     //</editor-fold>
 
     /* Purchase Request */

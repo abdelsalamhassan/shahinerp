@@ -155,37 +155,36 @@ class StoreItemTypeController extends Controller
             $storeItemType->item_type_ar            = $request->item_type_ar;
             $storeItemType->item_type_en            = $request->item_type_en;
             $storeItemType->updated_by              = Auth::id();
-            
-    
-                    try
-                    {
-                        if($storeItemType->save()){
-                        // return redirect(url('/vms/StoreItemTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
-                            return response()->json([
-                                'success'   => true,
-                                'status'    => 200,
-                                'errors'    => [],
-                                'message'   =>__('vms::vehicle.Record has been updated successfully'),
-                            ],200);
-                        }else{
-                            //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-                            return response()->json([
-                                'success'   => false,
-                                'status'    => 500,
-                                'errors'    => ['فشلت عملية التعديل'],
-                                'message'   => __('vms::vehicle.Updating has been failed'),
-                            ],500);
-                        }
-                    }catch(\Throwable $e){
-                        Log::error($e->getMessage());
-                        return response()->json([
+     
+            try
+            {
+                if($storeItemType->save()){
+                // return redirect(url('/vms/StoreItemTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                    ],200);
+                }else{
+                    //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                    return response()->json([
                         'success'   => false,
                         'status'    => 500,
-                        'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                        'errors'    => ['فشلت عملية التعديل'],
                         'message'   => __('vms::vehicle.Updating has been failed'),
-                        ],500);
-                    }
-            
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+                ],500);
+            }
+        
        
     }
 

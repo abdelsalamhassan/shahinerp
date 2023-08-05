@@ -38,20 +38,41 @@ class StoreItemController extends Controller
         $lang                   = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($storeItems)
-                // ->filterColumn('itemClassification.item_class_name', function($query, $keyword){
-                //     $query->whereHas('itemClassification',function($q)use($keyword){
-                //         $q->where('item_classification_ar','like',"%$keyword%")
-                //         ->orWhere('item_classification_en','like',"%$keyword%");
-                //     });
-                // })
-                // ->orderColumn('itemClassification.item_class_name', function ($query, $order) {
-                //     $query->orderBy('store_item_classifications.id',$order);
-                //   })
+                ->filterColumn('itemType.itemClassification.item_class_name', function($query, $keyword){
+                    $query->whereHas('itemType.itemClassification',function($q)use($keyword){
+                        $q->where('item_classification_ar','like',"%$keyword%")
+                        ->orWhere('item_classification_en','like',"%$keyword%");
+                    });
+                })
+                ->orderColumn('itemClassification.item_class_name', function ($query, $order) {
+                    $query->orderBy('store_item_classifications.id',$order);
+                  })
                 ->editColumn('item_trademark.trademark_name' , function($storeItem){
                     if($storeItem->itemTrademark){
                         return $storeItem->itemTrademark->trademark_name;
                     }
                     return '';
+                })
+                ->filterColumn('itemTrademark.trademark_name', function($query, $keyword){
+                    $query->whereHas('itemTrademark',function($q)use($keyword){
+                        $q->where('item_trademark_ar','like',"%$keyword%")
+                        ->orWhere('item_trademark_en','like',"%$keyword%");
+                    });
+                })
+                ->orderColumn('itemTrademark.trademark_name', function ($query, $order) {
+                    $query->orderBy('store_item_trademarks.item_trademark_en',$order);
+                })
+                ->filterColumn('itemType.item_type_name' , function($query , $keyword){
+                    $query->whereHas('itemType' , function($q) use($keyword){
+                        $q->where('item_type_ar','like',"%$keyword%")
+                        ->orWhere('item_type_en','like',"%$keyword%");
+                    });
+                })
+                ->filterColumn('itemUnit.item_unit_name' , function($query , $keyword){
+                    $query->whereHas('itemUnit' , function($q)use($keyword){
+                        $q->where('item_unit_ar' , 'like' , "%$keyword%")
+                        ->orWhere('item_unit_en' , 'like' , "%$keyword%");
+                    });
                 })
                 ->editColumn('itemTotalQuantity' , function($storeItem){
                     return $storeItem->itemTotalQuantity();
@@ -63,25 +84,25 @@ class StoreItemController extends Controller
                     return $storeItem->itemReservedQuantity();
                 })
                 ->addColumn('tbl_options' , function ($storeItem){
-                    return 
-                           '<a href="'.url('/vms/StoreItemQuantities').'/'.$storeItem->id.'newEntry" target="_blank" title="'.__('vms::vehicle.add_quantity').'">
-                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                    <i class="fa fa-plus"></i>
-                                </button>
-                             </a>'
-                            .
-                            '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_itemType_btn" >
-                              <i class="fa fa-pencil"></i> </button>
-                              '.'
-                            <form class="inline-block frm_del_vClassification "   method="post"
-                                  action="'.route('StoreItemTypes.delete',['storeItemType' =>  $storeItem->id]).'" >'
+                    $options = ''; 
+                    if(!(empty($storeItem->item_code) || empty($storeItem->item_description))){
+                    $options.= '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode('.$storeItem->item_code.','.$storeItem->item_description.')">
+                                <i class="fa fa-barcode"></i>
+                            </button>' ;
+                    }
+                    
+                    $options.= '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_storeItem_btn" >
+                        <i class="fa fa-pencil"></i> </button>
+                        '.'
+                    <form class="inline-block frm_del_vClassification " method="post"
+                            action="'.route('StoreItems.delete',['storeItem' =>  $storeItem->id]).'" >'
                         .csrf_field()
                         .method_field('delete').'
-                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteItemtype">
-                             <i class="fa fa-trash"></i>
-                            </button>
-                            </form>'
-                        ;
+                        <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteStoreItem">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>';
+                    return $options;
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -116,7 +137,13 @@ class StoreItemController extends Controller
         ])->get();
 
         if(count($item_exists)){
-            return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
+          //  return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'بيانات الصنف تم إدخالها سابقا',
+                ],500);
         }
         $item_type      = StoreItemType::findOrFail($request->item_type_id);
         $item_trademark = StoreItemTrademark::find($request->item_trademark_id);
@@ -137,9 +164,22 @@ class StoreItemController extends Controller
         ]);
 
         if($storeItem->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been added successfully'),
+
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+           // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
         }
     }
     /**
@@ -151,11 +191,12 @@ class StoreItemController extends Controller
         if(!Auth::user()->hasPermission('Store Items','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل مادة';
+        //$pageTitle = 'تعديل مادة';
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
         $itemUnits              = StoreItemUnit::all();
-        return view('vms::storeItems.edit',compact(['pageTitle','storeItem','itemTypes','itemTrademarks','itemUnits']));
+        return response()->json($storeItem);
+       // return view('vms::storeItems.edit',compact(['pageTitle','storeItem','itemTypes','itemTrademarks','itemUnits']));
     }
 
     /**
@@ -187,7 +228,13 @@ class StoreItemController extends Controller
         ])->get();
 
         if(count($item_exists)){
-            return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
+            //return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'بيانات الصنف تم إدخالها سابقا',
+                ],500);
         }
 
         $item_type      = StoreItemType::findOrFail($request->item_type_id);
@@ -207,10 +254,23 @@ class StoreItemController extends Controller
 
 
         if($storeItem->save()){
-            return redirect(url('/vms/StoreItems'))->with('success_msg','تمت عملية التعديل بنجاح');
+            //return redirect(url('/vms/StoreItems'))->with('success_msg','تمت عملية التعديل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   =>__('vms::vehicle.Record has been updated successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-        }
+           // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+             //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+            return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['فشلت عملية التعديل'],
+            'message'   => __('vms::vehicle.Updating has been failed'),
+        ],500);
+      }
     }
 
     /**
@@ -223,9 +283,19 @@ class StoreItemController extends Controller
             abort(403);
         }
         if($storeItem->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+           // return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => __('vms::vehicle.Record has been deleted successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
+            ],500);
         }
     }
 }

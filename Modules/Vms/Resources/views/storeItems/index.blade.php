@@ -176,9 +176,9 @@
               </table>
             </div>
             <div class="modal-body">
-                <form id="itemTypeForm" action="" method="post">
+                <form id="storeItemForm" action="" method="post">
                     @csrf
-                    <input type="hidden" name="itemTypeId" id="itemTypeId" class="form-control" value="0">
+                    <input type="hidden" name="storeItemId" id="storeItemId" class="form-control" value="0">
                     <div class="row">
                         <div class="form-group col-md-6">
                 
@@ -187,7 +187,8 @@
                                 <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Item Type" id="add_item_type_modal_btn"></i>
                             </label>
                 
-                            <select name="item_type_id" id="item_type_id" class="select2 form-control" >
+                            <select name="item_type_id" id="item_type_id" class="optional form-control" >
+                                <option></option>
                                 @forelse($itemTypes as $itemType)
                                     <option value="{{$itemType->id}}" @if($itemType->id == old('item_type_id')) selected @endif>{{$itemType->item_type_name }}</option>
                                 @empty
@@ -227,7 +228,8 @@
                         <div class="form-group col-md-4">
                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_unit')}}</label>
                 
-                            <select name="item_unit_id" name="item_unit_id" class="select2 form-control" >
+                            <select name="item_unit_id" id="item_unit_id" class="optional form-control" >
+                                <option></option>
                                 @forelse($units as $itemUnit)
                                     <option value="{{$itemUnit->id}}" @if($itemUnit->id == old('item_unit_id')) selected @endif>{{$itemUnit->item_unit_name }}</option>
                                 @empty
@@ -238,7 +240,7 @@
                 
                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.maxQuantity')}}</label>
                 
-                            <input name="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
+                            <input name="maximum_quantity" id="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
                         </div>
                         {{-- <div class="form-group pt-30 col-md-2">
                             <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
@@ -249,7 +251,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="itemTypeSave" type="submit" form="itemTypeForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button id="storeItemSave" type="submit" form="storeItemForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
@@ -261,6 +263,13 @@
     <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
     <script>
+        function resetForm(){
+            $('input[type=hidden]').val('');
+            $("#storeItemForm")[0].reset();
+            $('#item_type_id').trigger('change');
+            $('#item_unit_id').trigger('change');
+
+        }
         $(document).ready(function(){
         //Yajra Table
        let storeItemTbl = $('table#storeItemTable').DataTable({
@@ -339,33 +348,147 @@
            order: [[1, "desc"]]
        }); 
 
-            $('select#item_type_id,select#item_trademark_id,input#item_specifications').change(function(){
-                var type        = $('select#item_type_id option:selected').text();
-                var trademark   = $('select#item_trademark_id option:selected').text();
-                var specs       = $.trim($('input#item_specifications').val());
-
-                var desc = [type,trademark,specs].join(' ');
-                $('input#item_desc').val(desc);
-            });
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: '{{__('vms::vehicle.delete_query')}}',
-                    text: '{{__('vms::vehicle.delete_body')}}',
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
+        // Get Data For One Record To Update It
+        $('table#storeItemTable').on('click', ".edit_storeItem_btn", function () {
+                var currentID = storeItemTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: '{{ url('vms/StoreItems')}}/'+currentID+'/edit',
+                    dataType: 'json',
+                    type: 'GET',
+                    beforeSend: function () {
+                        blockElement($('storeItemForm'));
+                    },
+                    success: function (data) {
+                        $('input#storeItemId').val(data.id);
+                        $('select#item_type_id').val(data.item_type_id).trigger('change',{item_type_id:data.item_type_id});
+                        $('input#item_code').val(data.item_code);
+                        $('input#item_desc').val(data.item_desc);
+                        // $('input#item_desc').val(desc);
+                        $('select#item_unit_id').val(data.item_unit_id).trigger('change',{item_unit_id:data.item_unit_id});
+                        $('input#maximum_quantity').val(data.maximum_quantity);
+                        $('div#storeItemModal').modal();
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('storeItemForm').unblock();
                     }
                 });
-            });
+
+        });
+
+
+        // Save
+        $('#storeItemForm').submit(function(e){
+            e.preventDefault();
+            let storeItemId = parseInt($('input#storeItemId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : (!isNaN(storeItemId)) && storeItemId > 0 ? '{{ url('vms/StoreItems')}}/'+storeItemId : "{{ route('StoreItems.store') }}" ,
+            data: {
+                '_token'                  : "{{csrf_token()}}" ,
+                'id'                      : $("input[name = 'storeItemId']").val(),
+                'item_type_id'            : $("select[name = 'item_type_id']").val(),
+                'item_code'               : $("input[name = 'item_code']").val(),
+                'item_desc'               : $("input[name = 'item_desc']").val(),
+                'item_unit_id'            : $("select[name = 'item_unit_id']").val(),
+                'maximum_quantity'        : $("input[name = 'maximum_quantity']").val(),
+                '_method'                 : (!isNaN(storeItemId) && storeItemId > 0)?"PUT":"POST"
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    if ((!isNaN(storeItemId)) && storeItemId > 0) {
+                        $('div#storeItemModal').modal('hide');
+                    }
+                    resetForm();
+                    storeItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+
+         /////////Clear Form///////////////
+
+         $("#storeItemModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
+        $('select#item_type_id,select#item_trademark_id,input#item_specifications').change(function(){
+            var type        = $('select#item_type_id option:selected').text();
+            var trademark   = $('select#item_trademark_id option:selected').text();
+            var specs       = $.trim($('input#item_specifications').val());
+
+            var desc = [type,trademark,specs].join(' ');
+            $('input#item_desc').val(desc);
+        });
+
+        //Delete Record
+        $('body').on('click', '.deleteStoreItem', function (e) {
+        e.preventDefault();
+        var clickedButton = $(this);
+        swal({
+            title: "{{__('vms::vehicle.delete_query')}}",
+            text: "{{__('vms::vehicle.delete_body')}}",
+            type: "warning",
+            showCancelButton: true,
+            dangerMode: true,
+            confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+            cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+            closeOnConfirm: false
+        }, function (isConfirmed) {
+            if (isConfirmed) {
+                let actionUrl = clickedButton.closest('form').attr('action');
+                $.ajax({
+                headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: actionUrl,
+                    dataType: 'json',
+                    type: 'delete',
+                    success: function (data) {
+                        showSuccess('Success', data.message);
+                        storeItemTbl.draw();
+                    },
+                    error: function (data) {
+                        showError('error', data.responseJSON.message);
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
+            } else {
+                return false;
+            }
+          });
+       });
+            // $('button.frm_del_vClassification_submit').click(function(){
+            //     var clickedButton = $(this);
+            //     swal({
+            //         title: '{{__('vms::vehicle.delete_query')}}',
+            //         text: '{{__('vms::vehicle.delete_body')}}',
+            //         type: "warning",
+            //         showCancelButton: true,
+            //         dangerMode: true,
+            //         confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+            //         cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+            //         closeOnConfirm: false
+            //     }, function(isConfirmed){
+            //         if(isConfirmed){
+            //             clickedButton.closest('form').submit();
+            //         }else{
+            //             return false;
+            //         }
+            //     });
+            // });
             $('select').trigger('change');
 
             $('i#add_item_type_modal_btn').click(function () {
