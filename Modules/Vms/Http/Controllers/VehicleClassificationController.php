@@ -30,19 +30,7 @@ class VehicleClassificationController extends Controller
         if(request()->ajax()){
             return DataTables::of($vClassifications)
                 ->addColumn('tbl_options' , function ($vClassification){
-                    return'
-                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn" >
-                              <i class="fa fa-pencil"></i> </button>
-                              '.'
-                            <form class="inline-block frm_del_vClassification"   method="post"
-                                  action="'.route('VehicleClassifications.delete',['id' =>  $vClassification->id]).'" >'
-                        .csrf_field()
-                        .method_field('delete').'
-                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
-                             <i class="fa fa-trash"></i>
-                            </button>
-                            </form>'
-                        ;
+                    return 
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()

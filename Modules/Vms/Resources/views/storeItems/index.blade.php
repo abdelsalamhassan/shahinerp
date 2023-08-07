@@ -133,28 +133,6 @@
     </div>
     <!-- /DataTable Row -->
 
-
-    <!-- Add Item Type Modal -->
-    <div id="modal_add_item_type" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-         aria-hidden="true" style="display: none;">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">{{__('vms::vehicle.item_classification')}}</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="form-wrap">
-                        @include('vms::itemTypes.addForm')
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     @include('vms::storeItems.barcodeModal')
 
 
@@ -184,7 +162,6 @@
                 
                             <label class="control-label mb-10 text-left">
                                 {{__('vms::vehicle.item_type')}}
-                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Item Type" id="add_item_type_modal_btn"></i>
                             </label>
                 
                             <select name="item_type_id" id="item_type_id" class="optional form-control" >
@@ -363,13 +340,13 @@
                     },
                     success: function (data) {
                         $('input#storeItemId').val(data.id);
-                        $('select#item_type_id').val(data.item_type_id).trigger('change',{item_type_id:data.item_type_id});
                         $('input#item_code').val(data.item_code);
                         $('input#item_desc').val(data.item_desc);
                         // $('input#item_desc').val(desc);
-                        $('select#item_unit_id').val(data.item_unit_id).trigger('change',{item_unit_id:data.item_unit_id});
+                        $('select#item_unit_id').val(data.item_unit_id).trigger('change');
                         $('input#maximum_quantity').val(data.maximum_quantity);
                         $('div#storeItemModal').modal();
+                        $('select#item_type_id').val(data.item_type_id).trigger('change');
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
@@ -422,7 +399,7 @@
             resetForm();
         });
 
-        $('select#item_type_id,select#item_trademark_id,input#item_specifications').change(function(){
+        $('select#item_type_id,select#item_trademark_id,input#item_specifications').on('change',function(){
             var type        = $('select#item_type_id option:selected').text();
             var trademark   = $('select#item_trademark_id option:selected').text();
             var specs       = $.trim($('input#item_specifications').val());
@@ -489,11 +466,6 @@
             //         }
             //     });
             // });
-            $('select').trigger('change');
-
-            $('i#add_item_type_modal_btn').click(function () {
-                $('div#modal_add_item_type').modal();
-            });
         });
     </script>
 @endsection
