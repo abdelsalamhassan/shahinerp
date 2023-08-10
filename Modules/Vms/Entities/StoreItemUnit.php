@@ -23,6 +23,10 @@ class StoreItemUnit extends Model
         return $this->belongsTo(User::class,'added_by');
     }
 
+    public function storeItem(){
+        return $this->hasMany(StoreItem::class,'item_unit_id');
+    }
+
     /* Defineing accessors */
     public function getItemUnitNameAttribute(){
         if(app()->getLocale() == 'en'){

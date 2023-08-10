@@ -133,7 +133,7 @@ class StoreItemTypeController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, StoreItemType $storeItemType)
+    public function update(StoreItemTypeRequest $request, StoreItemType $storeItemType)
     {
         if(!Auth::user()->hasPermission('Items Types','Update')){
             abort(403);
@@ -155,35 +155,46 @@ class StoreItemTypeController extends Controller
             $storeItemType->item_type_ar            = $request->item_type_ar;
             $storeItemType->item_type_en            = $request->item_type_en;
             $storeItemType->updated_by              = Auth::id();
-     
-            try
+
+            if($storeItemType->storeItem->count())
             {
-                if($storeItemType->save()){
-                // return redirect(url('/vms/StoreItemTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
-                    return response()->json([
-                        'success'   => true,
-                        'status'    => 200,
-                        'errors'    => [],
-                        'message'   =>__('vms::vehicle.Record has been updated successfully'),
-                    ],200);
-                }else{
-                    //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-                    return response()->json([
-                        'success'   => false,
-                        'status'    => 500,
-                        'errors'    => ['فشلت عملية التعديل'],
-                        'message'   => __('vms::vehicle.Updating has been failed'),
-                    ],500);
-                }
-            }catch(\Throwable $e){
-                Log::error($e->getMessage());
                 return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('vms::vehicle.Updating has been failed'),
+                    'success'   => true,
+                    'status'    => 500,
+                    'message'   => "You Can not update This Record",                
                 ],500);
             }
+            else{
+                try
+                {
+                    if($storeItemType->save()){
+                    // return redirect(url('/vms/StoreItemTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
+                        return response()->json([
+                            'success'   => true,
+                            'status'    => 200,
+                            'errors'    => [],
+                            'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                        ],200);
+                    }else{
+                        //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                        return response()->json([
+                            'success'   => false,
+                            'status'    => 500,
+                            'errors'    => ['فشلت عملية التعديل'],
+                            'message'   => __('vms::vehicle.Updating has been failed'),
+                        ],500);
+                    }
+                }catch(\Throwable $e){
+                    Log::error($e->getMessage());
+                    return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'message'   => __('vms::vehicle.Updating has been failed'),
+                    ],500);
+                }
+            }
+           
         
        
     }
@@ -198,31 +209,41 @@ class StoreItemTypeController extends Controller
             abort(403);
         }
          
-
-        try{
-            if($storeItemType->delete()){
-                // return back()->with('success_msg','تمت عملية الحذف بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'message'   => __('vms::vehicle.Record has been deleted successfully'),
-                ],200);
-            }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        if($storeItemType->storeItem->count())
+        {
+            return response()->json([
+                'success'   => true,
+                'status'    => 500,
+                'message'   => "You Can not Delete This Record",                
+            ],500);
+        }
+        else{
+            try{
+                if($storeItemType->delete()){
+                    // return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                    ],200);
+                }else{
+                    //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'message'   =>  __('vms::vehicle.The deletion has been failed'),
                 ],500);
             }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
-            return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'message'   =>  __('vms::vehicle.The deletion has been failed'),
-            ],500);
         }
+      
         
         
     }

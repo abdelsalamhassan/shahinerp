@@ -67,7 +67,7 @@ class StoreItem extends Model
 
     public function itemTotalQuantity(){
 //        return StoreItemQuantity::where('store_item_id',$this->id)->whereNull('vehicle_id')->sum('quantity');
-        return intval($this->itemQuantities()->sum('available_quantity'));
+        return doubleval($this->itemQuantities()->sum('available_quantity'));
     }
 
     public function itemFreeQuantity(){
@@ -76,7 +76,7 @@ class StoreItem extends Model
     }
 
     public function itemReservedQuantity(){
-        return intval($this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity'));
+        return doubleval($this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity'));
     }
 
     /* Defineing accessors */

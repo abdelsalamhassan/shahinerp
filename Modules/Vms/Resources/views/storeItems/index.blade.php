@@ -315,9 +315,9 @@
                {data: 'item_trademark.trademark_name', name: 'itemTrademark.trademark_name'},
                {data: 'item_unit.item_unit_name', name: 'itemUnit.item_unit_name'},
                {data: 'maximum_quantity', name: 'maximum_quantity'},
-               {data: 'itemTotalQuantity', name: 'itemTotalQuantity'},
-               {data: 'itemFreeQuantity', name: 'itemFreeQuantity'},
-               {data: 'itemReservedQuantity', name: 'itemReservedQuantity'},
+               {data: 'itemTotalQuantity', name: 'itemTotalQuantity' , sortable: false},
+               {data: 'itemFreeQuantity', name: 'itemFreeQuantity' ,  sortable: false},
+               {data: 'itemReservedQuantity', name: 'itemReservedQuantity' , sortable: false},
                {data: 'user.name', name: 'user.name'},
                {data: 'created_at', name: 'created_at'},
                {data: 'tbl_options', name: 'tbl_options'}

@@ -26,6 +26,10 @@ class StoreItemType extends Model
         return $this->belongsTo(StoreItemClassification::class,'item_classification_id');
     }
 
+    public function storeItem(){
+        return $this->hasMany(StoreItem::class,'item_type_id');
+    }
+
     /* Defineing accessors */
     public function getItemTypeNameAttribute(){
         if(app()->getLocale() == 'en'){

@@ -24,7 +24,7 @@ class StoreItemUnitController extends Controller
             abort(403);
         }
         $itemUnits  = StoreItemUnit::with('user')->latest();
-        $pageTitle  = 'وحدات المواد';
+        $pageTitle  = __('vms::vehicle.material_units');
         $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($itemUnits)
@@ -120,7 +120,7 @@ class StoreItemUnitController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, StoreItemUnit $storeItemUnit)
+    public function update(StoreItemUnitRequest $request, StoreItemUnit $storeItemUnit)
     {
         if(!Auth::user()->hasPermission('Items Units','Update')){
             abort(403);
@@ -140,35 +140,45 @@ class StoreItemUnitController extends Controller
         $storeItemUnit->item_unit_ar = $request->item_unit_ar;
         $storeItemUnit->item_unit_en = $request->item_unit_en;
         $storeItemUnit->updated_by   = Auth::id();
-
-
-        try{
-            if($storeItemUnit->save()){
-                //return redirect(url('/vms/StoreItemUnits'))->with('success_msg','تمت عملية التعديل بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'errors'    => [],
-                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
-                ],200);
-            }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+     
+        if($storeItemUnit->storeItem->count())
+        {
+            return response()->json([
+                'success'   => true,
+                'status'    => 500,
+                'message'   => "You Can not Update This Record",                
+            ],500);
+        }
+        else{
+            try{
+                if($storeItemUnit->save()){
+                    //return redirect(url('/vms/StoreItemUnits'))->with('success_msg','تمت عملية التعديل بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                    ],200);
+                }else{
+                    //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية التعديل'],
+                        'message'   => __('vms::vehicle.Updating has been failed'),
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية التعديل'],
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
                     'message'   => __('vms::vehicle.Updating has been failed'),
                 ],500);
             }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
-            return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('vms::vehicle.Updating has been failed'),
-            ],500);
         }
+       
         
     }
 
@@ -181,30 +191,41 @@ class StoreItemUnitController extends Controller
         if(!Auth::user()->hasPermission('Items Units','Delete')){
             abort(403);
         }
-        try{
-            if($storeItemUnit->delete()){
-               // return back()->with('success_msg','تمت عملية الحذف بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'message'   => __('vms::vehicle.Record has been deleted successfully'),
-                ],200);
-            }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        if($storeItemUnit->storeItem->count())
+        {
+            return response()->json([
+                'success'   => true,
+                'status'    => 500,
+                'message'   => "You Can not Delete This Record",                
+            ],500);
+        }
+        else{
+            try{
+                if($storeItemUnit->delete()){
+                   // return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                    ],200);
+                }else{
+                   // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'message'   =>  __('vms::vehicle.The deletion has been failed'),
                 ],500);
             }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
-            return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'message'   =>  __('vms::vehicle.The deletion has been failed'),
-            ],500);
         }
+        
         
     }
 }

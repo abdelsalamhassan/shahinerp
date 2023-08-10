@@ -35,7 +35,7 @@ class StoreItemController extends Controller
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
         $units                  = StoreItemUnit::all();
-        $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest();
+        $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->select('store_items.*');
         $pageTitle              = 'مواد المستودع';
         $lang                   = app()->getLocale();
         if(request()->ajax()){
@@ -46,8 +46,8 @@ class StoreItemController extends Controller
                         ->orWhere('item_classification_en','like',"%$keyword%");
                     });
                 })
-                ->orderColumn('itemClassification.item_class_name', function ($query, $order) {
-                    $query->orderBy('store_item_classifications.id',$order);
+                ->orderColumn('itemType.itemClassification.item_class_name', function ($query, $order) {
+                    $query->orderBy('store_item_classifications.item_classification_en',$order);
                   })
                 ->editColumn('item_trademark.trademark_name' , function($storeItem){
                     if($storeItem->itemTrademark){
@@ -70,40 +70,61 @@ class StoreItemController extends Controller
                         ->orWhere('item_type_en','like',"%$keyword%");
                     });
                 })
+                ->orderColumn('itemType.item_type_name', function ($query, $order) {
+                    $query->orderBy('store_item_types.item_type_en',$order);
+                })
                 ->filterColumn('itemUnit.item_unit_name' , function($query , $keyword){
                     $query->whereHas('itemUnit' , function($q)use($keyword){
                         $q->where('item_unit_ar' , 'like' , "%$keyword%")
                         ->orWhere('item_unit_en' , 'like' , "%$keyword%");
                     });
                 })
+                ->orderColumn('itemUnit.item_unit_name', function ($query, $order) {
+                    $query->orderBy('store_item_units.item_unit_en',$order);
+                })
                 ->editColumn('itemTotalQuantity' , function($storeItem){
                     return $storeItem->itemTotalQuantity();
+                })
+                ->filterColumn('itemTotalQuantity' ,function($query , $keyword){
+                    $query->whereHas('itemQuantities' , function($q)use($keyword){
+                        $q->where('available_quantity' , 'like' , "%$keyword%");
+                    });
                 })
                 ->editColumn('itemFreeQuantity' , function($storeItem){
                     return $storeItem->itemFreeQuantity();
                 })
+                ->filterColumn('itemFreeQuantity' ,function($query , $keyword){
+                    $query->whereHas('itemFreeQuantities' , function($q)use($keyword){
+                        $q->where('available_quantity' , 'like' , "%$keyword%");
+                    });
+                })
                 ->editColumn('itemReservedQuantity' , function($storeItem){
                     return $storeItem->itemReservedQuantity();
+                })
+                ->filterColumn('itemReservedQuantity' ,function($query , $keyword){
+                    $query->whereHas('itemReservedQuantities' , function($q)use($keyword){
+                        $q->where('available_quantity' , 'like' , "%$keyword%");
+                    });
                 })
                 ->addColumn('tbl_options' , function ($storeItem){
                     $options = ''; 
                     if(!(empty($storeItem->item_code) || empty($storeItem->item_description))){
                     $options.= '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode(\''.$storeItem->item_code.'\',\''.$storeItem->item_description.'\')">
-                                <i class="fa fa-barcode"></i>
-                            </button>' ;
+                                   <i class="fa fa-barcode"></i>
+                                </button>' ;
                     }
                     
                     $options.= '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_storeItem_btn" >
                         <i class="fa fa-pencil"></i> </button>
                         '.'
-                    <form class="inline-block frm_del_vClassification " method="post"
+                        <form class="inline-block frm_del_vClassification " method="post"
                             action="'.route('StoreItems.delete',['storeItem' =>  $storeItem->id]).'" >'
-                        .csrf_field()
-                        .method_field('delete').'
-                        <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteStoreItem">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>';
+                            .csrf_field()
+                            .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteStoreItem">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>';
                     return $options;
                 })
                 ->rawColumns(['tbl_options'])
