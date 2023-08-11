@@ -328,6 +328,18 @@ class RetrievesController extends Controller
                 $pr->piece->paint_date                      = null;
                 $pr->piece->paint_by                        = null;
                 $pr->piece->paint_qc_status_id              = null;
+
+                $pr->piece->packing_date                    = null;
+                $pr->piece->packing_by                      = null;
+                $pr->piece->packing_qc_status_id            = null;
+
+                $pr->piece->storing_in_date                  = null;
+                $pr->piece->storing_in_by                    = null;
+
+                $pr->piece->storing_out_date                 = null;
+                $pr->piece->storing_out_by                   = null;
+                $pr->piece->storing_qc_status_id             = null;
+
                 $pr->piece->shipping_date                   = null;
                 $pr->piece->shipping_by                     = null;
                 $pr->piece->delivery_date                   = null;
