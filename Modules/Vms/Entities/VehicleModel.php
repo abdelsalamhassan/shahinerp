@@ -11,7 +11,7 @@ use DateTimeInterface;
 class VehicleModel extends Model
 {
     use SoftDeletes;
-    protected $fillable = ['vehicle_trademark_id','vehicle_model_ar','vehicle_model_en','added_by'];
+    protected $fillable = ['vehicle_trademark_id','vehicle_model_ar','vehicle_model_en','vehicle_id','added_by'];
 
     protected function serializeDate(DateTimeInterface $date)
     {
@@ -25,6 +25,10 @@ class VehicleModel extends Model
 
     public function tradeMark(){
         return $this->belongsTo(VehicleTrademark::class,'vehicle_trademark_id');
+    }
+
+    public function vehicles(){
+        return $this->hasMany(Vehicle::class);
     }
 
     /* Defineing accessors */

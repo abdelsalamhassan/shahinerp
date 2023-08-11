@@ -249,7 +249,8 @@
                         id: currentID,
                     },
                     beforeSend: function () {
-                        blockElement($('body'));
+                        //("#exampleModalLabel").html("{{__('vms::vehicle.Add Vehicle Classification')}}");
+                        blockElement($('vehicleClassificationsForm'));
                     },
                     success: function (data) {
                         $('input#vehicleClassificationsId').val(data.id);
@@ -261,7 +262,7 @@
                         showError('error', 'Unexpected error occurred');
                     },
                     complete: function () {
-                        $('body').unblock();
+                        $('vehicleClassificationsForm').unblock();
                     }
                 });
 

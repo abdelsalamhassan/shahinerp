@@ -12,6 +12,8 @@
 */
 
 Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
+    
+    Route::post('A7A','VehicleController@getDataTable')->name('vehicles.datatable');
     Route::get('/', 'VmsController@index')->name('vmsHome');
 
 	/*Vehicles Types*/
@@ -213,70 +215,70 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /* Store Items Classifications */
     //<editor-fold>
     Route::get('StoreItemClassifications','StoreItemClassificationController@index');
-    Route::post('StoreItemClassifications','StoreItemClassificationController@store');
+    Route::post('StoreItemClassifications','StoreItemClassificationController@store')->name('StoreItemClassifications.store');
     Route::get('StoreItemClassifications/{storeItemClassification}/edit','StoreItemClassificationController@edit');
     Route::put('StoreItemClassifications/{storeItemClassification}','StoreItemClassificationController@update');
-    Route::delete('StoreItemClassifications/{storeItemClassification}','StoreItemClassificationController@destroy');
+    Route::delete('StoreItemClassifications/{storeItemClassification}','StoreItemClassificationController@destroy')->name('StoreItemClassifications.delete');
     //</editor-fold>
 
     /* Store Items Trademarks */
     //<editor-fold>
     Route::get('StoreItemTrademarks','StoreItemTrademarkController@index');
-    Route::post('StoreItemTrademarks','StoreItemTrademarkController@store');
+    Route::post('StoreItemTrademarks','StoreItemTrademarkController@store')->name('StoreItemTrademarks.store');
     Route::get('StoreItemTrademarks/{storeItemTrademark}/edit','StoreItemTrademarkController@edit');
     Route::put('StoreItemTrademarks/{storeItemTrademark}','StoreItemTrademarkController@update');
-    Route::delete('StoreItemTrademarks/{storeItemTrademark}','StoreItemTrademarkController@destroy');
+    Route::delete('StoreItemTrademarks/{storeItemTrademark}','StoreItemTrademarkController@destroy')->name('StoreItemTrademarks.delete');;
     //</editor-fold>
 
     /* Store Items Units */
     //<editor-fold>
     Route::get('StoreItemUnits','StoreItemUnitController@index');
-    Route::post('StoreItemUnits','StoreItemUnitController@store');
+    Route::post('StoreItemUnits','StoreItemUnitController@store')->name('StoreItemUnits.store');
     Route::get('StoreItemUnits/{storeItemUnit}/edit','StoreItemUnitController@edit');
     Route::put('StoreItemUnits/{storeItemUnit}','StoreItemUnitController@update');
-    Route::delete('StoreItemUnits/{storeItemUnit}','StoreItemUnitController@destroy');
+    Route::delete('StoreItemUnits/{storeItemUnit}','StoreItemUnitController@destroy')->name('StoreItemUnits.delete');
     //</editor-fold>
 
     /* Store Items Types */
     //<editor-fold>
     Route::get('StoreItemTypes','StoreItemTypeController@index');
-    Route::post('StoreItemTypes','StoreItemTypeController@store');
+    Route::post('StoreItemTypes','StoreItemTypeController@store')->name('StoreItemTypes.store');
     Route::get('StoreItemTypes/{storeItemType}/edit','StoreItemTypeController@edit');
     Route::put('StoreItemTypes/{storeItemType}','StoreItemTypeController@update');
-    Route::delete('StoreItemTypes/{storeItemType}','StoreItemTypeController@destroy');
+    Route::delete('StoreItemTypes/{storeItemType}','StoreItemTypeController@destroy')->name('StoreItemTypes.delete');
     //</editor-fold>
 
     /* Store Purchase Requesters */
     //<editor-fold>
     Route::get('StorePurchaseRequesters','StorePurchaseRequesterController@index');
-    Route::post('StorePurchaseRequesters','StorePurchaseRequesterController@store');
+    Route::post('StorePurchaseRequesters','StorePurchaseRequesterController@store')->name('StorePurchaseRequesters.store');
     Route::get('StorePurchaseRequesters/{storePurchaseRequester}/edit','StorePurchaseRequesterController@edit');
     Route::put('StorePurchaseRequesters/{storePurchaseRequester}','StorePurchaseRequesterController@update');
-    Route::delete('StorePurchaseRequesters/{storePurchaseRequester}','StorePurchaseRequesterController@destroy');
+    Route::delete('StorePurchaseRequesters/{storePurchaseRequester}','StorePurchaseRequesterController@destroy')->name('StorePurchaseRequesters.delete');
     //</editor-fold>
 
     /* Store Suppliers */
     //<editor-fold>
     Route::get('StoreSuppliers','StoreSupplierController@index');
-    Route::post('StoreSuppliers','StoreSupplierController@store');
+    Route::post('StoreSuppliers','StoreSupplierController@store')->name('StoreSuppliers.store');
     Route::get('StoreSuppliers/{storeSupplier}/edit','StoreSupplierController@edit');
     Route::put('StoreSuppliers/{storeSupplier}','StoreSupplierController@update');
-    Route::delete('StoreSuppliers/{storeSupplier}','StoreSupplierController@destroy');
+    Route::delete('StoreSuppliers/{storeSupplier}','StoreSupplierController@destroy')->name('StoreSupplier.delete');
     //</editor-fold>
 
     /* Store Items */
     //<editor-fold>
     Route::get('StoreItems','StoreItemController@index');
-    Route::post('StoreItems','StoreItemController@store');
+    Route::post('StoreItems','StoreItemController@store')->name('StoreItems.store');
     Route::get('StoreItems/{storeItem}/edit','StoreItemController@edit');
     Route::put('StoreItems/{storeItem}','StoreItemController@update');
-    Route::delete('StoreItems/{storeItem}','StoreItemController@destroy');
+    Route::delete('StoreItems/{storeItem}','StoreItemController@destroy')->name('StoreItems.delete');
     //</editor-fold>
 
     /* Purchase Request */
     //<editor-fold>
     Route::get('PurchaseRequests','PurchaseRequestController@index');
-    Route::post('PurchaseRequests','PurchaseRequestController@store');
+    Route::post('PurchaseRequests','PurchaseRequestController@store')->name('PurchaseRequests.store');
     Route::post('PurchaseRequests/{purchaseRequest}/addItem','PurchaseRequestController@addPurchaseRequestItem');
     Route::post('PurchaseRequests/{purchaseRequest}/addService','PurchaseRequestController@addPurchaseRequestService');
     Route::post('PurchaseRequests/{purchaseRequest}/save','PurchaseRequestController@savePurchaseRequest');

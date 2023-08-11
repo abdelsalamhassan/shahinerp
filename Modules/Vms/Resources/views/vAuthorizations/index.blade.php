@@ -366,16 +366,19 @@
                {data: 'id', name: 'id', visible: false},
             //    {data: 'vehicle.plate_number', name: 'vehicle.plate_number'},
                {
+                    name:'vehicle_plate',
                     render: function ( data, type, row ) {
                         return `${row.vehicle.vehicle_plate_char_ar} - ${row.vehicle.vehicle_plate_no_ar}`;
                     } 
                },
-               {
-                    render: function ( data, type, row ) {
-                        return `${row.driver.employee_id} - ${row.driver.employee_name_ar}`;
-                    } 
-               },
+            //    {
+            //         name : 'employee',
+            //         render: function ( data, type, row ) {
+            //             return `${row.driver.employee_id} - ${row.driver.employee_name_ar}`;
+            //         } 
+            //    },
               // {data: 'driver.employee_name_ar', name: 'driver.employee_name_ar'},
+               {data: 'driver.employee_name', name: 'driver.employee_name'},
                {data: 'start_date', name: 'start_date'},
                {data: 'end_date', name: 'end_date'},
                {data: 'is_international', name: 'is_international'},
