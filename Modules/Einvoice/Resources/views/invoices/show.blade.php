@@ -233,7 +233,7 @@
                                                 </button>
                                             </div>
                                         </form>
-                                        <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
+                                        <a href="{{ url('/einvoice') }}/notices/create/{{ $invoice->id }}"
                                            target="_blank" style="float: right;margin-right: 15px;">
                                             <button class="btn btn-default btn-icon btn-icon-anim">
                                                 <span>{{__('إنشاء إشعار جديد')}} @if($invoice->notices->count())({{$invoice->notices->count()}})@endif</span>
