@@ -32,12 +32,83 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Read') && !Auth::user()->hasPermission('Job Orders','Create')){
             abort(403);
         }
-        $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->latest()->get();
+        $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->latest();//->get()
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
-        $pageTitle = 'أوامر العمل';
+        $pageTitle  = 'أوامر العمل';
+        $lang       = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($cards)
+                ->filterColumn('vehicle.plate_number', function($query, $keyword){
+                    $query->whereHas('vehicle',function($q)use($keyword){
+                        $q->where('vehicle_plate_no_en','like',"%$keyword%")
+                        ->orWhere('vehicle_plate_char_en','like',"%$keyword%")
+                        ->orWhere('vehicle_plate_char_ar','like',"%$keyword%")
+                        ->orWhere('vehicle_plate_no_ar','like',"%$keyword%");
+                    });
+                })
+                ->filterColumn('driver.employee_name', function($query, $keyword){
+                    $query->whereHas('driver',function($q)use($keyword){
+                        $q->where('employee_name_en','like',"%$keyword%")
+                        ->orWhere('employee_name_ar','like',"%$keyword%");
+                    });
+                })
+               ->editColumn('is_closed' , function($card){
+                if($card->is_closed){
+                    return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.vjob_closed').'</span>';
+                }else{
+                    return'<span class="label label-success font-15 bold">'.__('vms::vehicle.vjob_open').'</span>';
+                }
+               })
+                ->addColumn('tbl_options' , function ($card){
+                    $option =  ' <a href="'.url('/vms/JobOrders/').'/'.$card->id.'" target="_blank">
+                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                            <i class="fa fa-folder-open"></i>
+                                        </button>
+                                </a>' 
+                                    . 
+                                ' <a href="' .url('/vms/JobOrders').'/'.$card->id.'/' . 'edit">
+                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                                </a>' 
+                                   . 
+                                '<form class="inline-block frm_del_vClassification"   method="post"
+                                            action="'. url('/vms/JobOrders').'/'.$card->id.'" >'
+                                    .csrf_field()
+                                    .method_field('delete').'
+                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseRequest">
+                                        <i class="fa fa-trash"></i>
+                                        </button>
+                                    </form>' ;
+                                if($card->job_order_attachment){
+                                    return $option.= '<a href="'.url('/vms/JobOrders/').$card->id.'/download" target="_blank">
+                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-download"></i>
+                                                        </button>
+                                                      </a>';
+                                }else{
+                                    return $option .= '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadJobOrderAttachment($card->id)">
+                                                          <i class="fa fa-upload"></i>
+                                                       </button>';
+                                } 
+                     
+                  
+                    return $option;
+                      
+                })
+                // ->addColumn('vehicle_profile_pic', function ($vType) { 
+                //     return !is_null($vType->vehicle_profile_pic) ? '<img src= "'.url(Storage::url($vType->vehicle_profile_pic)).'" class="preview-xs" alt="Vehicle Profile" />': '--'; 
+                // })
+                // ->editColumn('vehicle_classification.vehicle_classification_ar', function($vType)use($lang){
+                //     return $lang=='en'?$vType->vehicleClassification->vehicle_classification_en:$vType->vehicleClassification->vehicle_classification_ar;
+                // })
+                ->rawColumns(['tbl_options', 'is_closed'])
+                ->addIndexColumn()
+                ->make(true);
+        }
 
-        return view('vms::JobOrders.index', compact(['pageTitle', 'cards', 'vehicles', 'drivers']));
+        return view('vms::JobOrders.index', compact(['pageTitle', 'cards', 'vehicles', 'drivers' , 'lang']));
     }
 
     /**
