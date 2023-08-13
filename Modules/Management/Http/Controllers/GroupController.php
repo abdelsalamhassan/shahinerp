@@ -36,7 +36,7 @@ class GroupController extends Controller
         if(!Auth::user()->hasPermission('Groups','Read') && !Auth::user()->hasPermission('Groups','Create')){
             abort(403);
         }
-        $groups = Group::all();
+        $groups = Group::withCount('users')->get();
         $pageTitle = "User Groups";
         return view('management::groups.index',compact(['groups','pageTitle']));
         //
