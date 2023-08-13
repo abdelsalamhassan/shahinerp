@@ -743,8 +743,6 @@ class PiecesController extends Controller
                             'qc_by_id' => Auth::id(),
                         ]);
                     }
-
-
                 }
                 if (count($packing->sandwichPanels)) {
                     foreach ($packing->sandwichPanels as $sandwichPanel) {
