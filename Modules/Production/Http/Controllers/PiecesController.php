@@ -9,6 +9,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Length;
 use Modules\Production\Entities\Log;
@@ -427,6 +428,13 @@ class PiecesController extends Controller
                                     $piece->shipping_by = Auth::id();
                                     $piece->status_id = Status::where('name', 'Delivery')->first()->id;
                                     $piece->save();
+
+                                    ForemenLog::create([
+                                        'item_id' => $piece->id,
+                                        'item_type' => 'Piece',
+                                        'status' => 'storingOut',
+                                        'foremen_id' => Auth::id(),
+                                    ]);
                                 }
                             }
                         }
@@ -442,7 +450,25 @@ class PiecesController extends Controller
                 {
                     $piece->save();
                 }
-                    DB::commit();
+                if ($request->action == 'preparation' || $request->action == 'fitup' || $request->action == 'welding' )
+                {
+                    ForemenLog::create([
+                        'item_id'    => $piece->id,
+                        'item_type'  => 'Piece',
+                        'status'     => $request->action,
+                        'foremen_id' => Auth::id(),
+                        'area_id'    => Auth::user()->foreman->area->id
+                    ]);
+                } elseif ($request->action == 'galvanization_send' || $request->action == 'galvanization_receive' || $request->action == 'paint')
+                {
+                    ForemenLog::create([
+                        'item_id'    => $piece->id,
+                        'item_type'  => 'Piece',
+                        'status'     => $request->action,
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+                DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
                 $data['success']= false;
