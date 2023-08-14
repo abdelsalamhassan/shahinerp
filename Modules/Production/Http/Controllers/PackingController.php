@@ -126,9 +126,9 @@ class PackingController extends Controller
             ->where(function($qq){
                 $qq->whereDoesntHave('packing',function($query){
                     $query->whereNull('saved_at');
-                })->orWhereHas('piecesRetrieves.retrieve' , function($query){
+                })/*->orWhereHas('piecesRetrieves.retrieve' , function($query){
                     $query->whereNotNull('saved_at');
-                });
+                })*/;
             })->get();
         return response()->json( $showPieace );
     }
@@ -573,13 +573,6 @@ class PackingController extends Controller
                 $piecehistory ->additional_data    = json_encode( $piece);
                 $piecehistory ->user_id            = Auth::id();
                 $piecehistory ->save();
-
-                ForemenLog::create([
-                    'item_id' => $piece->id,
-                    'item_type' => 'Piece',
-                    'status' => 'storingOut',
-                    'foremen_id' => Auth::id(),
-                ]);
             }
             DB::commit();
             return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
