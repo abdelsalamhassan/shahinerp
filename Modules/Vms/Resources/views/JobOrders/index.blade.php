@@ -249,7 +249,7 @@
             <div class="modal-body">
               <form id="jobOrderForm" method="POST" role="form">
                   @csrf
-                  <input type="hidden" name="vehicleTypesId" id="vehicleTypesId" class="form-control" value="0">
+                  <input type="hidden" name="jobOrderId" id="jobOrderId" class="form-control" value="0">
                   <div class="form-body">
                     <div class="row">
                         <div class="form-group col-md-6">
@@ -290,7 +290,7 @@
                             <div class="fileinput fileinput-new input-group " data-provides="fileinput" style="display: inline-block;">
                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                 <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.Change')}}</span>
-                                    <input type="file" name="vehicle_profile_pic" id="vehicle_profile_pic" class="upload">
+                                    <input type="file" name="job_order_attachment" id="job_order_attachment" class="upload">
                                 </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.Remove')}}</span></a>
                             </div>
                         </div>
@@ -309,7 +309,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="vehicleTypesSave" type="submit" form="vehicleTypesForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button id="jobOrderSave" type="submit" form="jobOrderForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
@@ -322,9 +322,7 @@
         function resetForm(){
             $('input[type=hidden]').val('');
             $("#jobOrderForm")[0].reset();
-            
-            $('img#img_vehicle_profile_preview').attr('src','http://shahinerp.test/img/user.png');
-            $('#vehicle_classification_id').trigger('change');
+            $('#vehicle_id').trigger('change');
         }
         $(document).ready(function(){
 
@@ -404,6 +402,131 @@
            ],
            order: [[1, "desc"]]
        }); 
+
+        // Get Data For One Record To Update It
+        $('table#jobOrderTable').on('click', ".edit_jobOrder_btn", function () {
+                var currentID = jobOrderTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: '{{ url('vms/JobOrders')}}/'+currentID +'/edit',
+                    dataType: 'json',
+                    type: 'GET',
+                    // data: {
+                    //     id: currentID,
+                    // },
+                    beforeSend: function () {
+                        blockElement($('jobOrderForm'));
+                    },
+                    success: function (data) {
+                        $('input#jobOrderId').val(data.id);
+                        $('select#vehicle_id').val(data.vehicle_id).trigger('change',{vehicle_id:data.vehicle_id});
+                        $('select#driver_id').val(data.driver_id).trigger('change',{driver_id:data.driver_id});
+                        $('input#km_reading').val(data.km_reading);
+                        var formData = new FormData($('#jobOrderForm')[0]);
+                        $('div#jobOrderModal').modal();
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('jobOrderForm').unblock();
+                    }
+                });
+
+        });
+
+
+
+
+       //////////Save /////////////////
+       $('#jobOrderForm').submit(function(e){
+            e.preventDefault();
+            var formData = new FormData($('#jobOrderForm')[0]);
+            let jobOrderId = parseInt($('input#jobOrderId').val());
+            
+            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+            if(!isNaN(jobOrderId) && jobOrderId > 0){
+                formData.append('_method','PUT');
+            }
+            $.ajax({
+            type: 'post',
+            enctype: 'multipart/form-data',
+            url : (!isNaN(jobOrderId)) && jobOrderId > 0 ? '{{ url('vms/JobOrders')}}/'+jobOrderId : "{{ route('JobOrders.store') }}" ,
+            data: formData,
+            processData: false,
+            cache:false,
+            contentType: false,
+            beforeSend: function () {
+            blockElement($('#jobOrderForm'));
+             },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    if ((!isNaN(jobOrderId)) && jobOrderId > 0) {
+                        $('div#jobOrderModal').modal('hide');
+                    }
+                    resetForm();
+                    jobOrderTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            },
+            complete: function () {
+            $('#jobOrderForm').unblock();
+         }
+        
+           })
+        });
+
+         /////////Clear Form///////////////
+
+         $("#jobOrderModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
+
+                //Delete Record
+         $('body').on('click', '.deleteJobOrders', function (e) {
+            e.preventDefault();
+            var clickedButton = $(this);
+            swal({
+                title: "هل تريد حقا حذف العنصر ؟",
+                text: "سيتم حذف العنصر نهائيا من النظام",
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: "حذف العنصر",
+                cancelButtonText: "إلغاء",
+                closeOnConfirm: false
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            jobOrderTbl.draw();
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
+                } else {
+                    return false;
+                }
+            });
+        });
+
 
 
             $('a.btn_canthel_auth').click(function(e){

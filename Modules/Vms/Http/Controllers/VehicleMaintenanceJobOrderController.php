@@ -20,6 +20,7 @@ use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
+use Modules\Vms\Http\Requests\VehicleMaintenanceJobOrderRequest;
 
 class VehicleMaintenanceJobOrderController extends Controller
 {
@@ -32,7 +33,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Read') && !Auth::user()->hasPermission('Job Orders','Create')){
             abort(403);
         }
-        $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->latest();//->get()
+        $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->latest()->select('vehicle_maintenance_job_orders.*');//->get()
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
         $pageTitle  = 'أوامر العمل';
@@ -47,13 +48,19 @@ class VehicleMaintenanceJobOrderController extends Controller
                         ->orWhere('vehicle_plate_no_ar','like',"%$keyword%");
                     });
                 })
+                ->orderColumn('vehicle.plate_number', function ($query, $order) {
+                    $query->orderBy('vehicles.vehicle_plate_no_en',$order);
+                })
                 ->filterColumn('driver.employee_name', function($query, $keyword){
                     $query->whereHas('driver',function($q)use($keyword){
                         $q->where('employee_name_en','like',"%$keyword%")
                         ->orWhere('employee_name_ar','like',"%$keyword%");
                     });
                 })
-               ->editColumn('is_closed' , function($card){
+                ->orderColumn('driver.employee_name', function ($query, $order) {
+                    $query->orderBy('vehicle_drivers.employee_id',$order);
+                })
+                ->editColumn('is_closed' , function($card){
                 if($card->is_closed){
                     return '<span class="label label-danger font-15 bold">'.__('vms::vehicle.vjob_closed').'</span>';
                 }else{
@@ -67,20 +74,18 @@ class VehicleMaintenanceJobOrderController extends Controller
                                         </button>
                                 </a>' 
                                     . 
-                                ' <a href="' .url('/vms/JobOrders').'/'.$card->id.'/' . 'edit">
-                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                    <i class="fa fa-pencil"></i>
-                                </button>
-                                </a>' 
+                                ' <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_jobOrder_btn" >
+                                      <i class="fa fa-pencil"></i> 
+                                 </button>   '
                                    . 
                                 '<form class="inline-block frm_del_vClassification"   method="post"
                                             action="'. url('/vms/JobOrders').'/'.$card->id.'" >'
                                     .csrf_field()
                                     .method_field('delete').'
-                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deletePurchaseRequest">
+                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deleteJobOrders">
                                         <i class="fa fa-trash"></i>
                                         </button>
-                                    </form>' ;
+                                    </form>  ' ;
                                 if($card->job_order_attachment){
                                     return $option.= '<a href="'.url('/vms/JobOrders/').$card->id.'/download" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
@@ -97,12 +102,6 @@ class VehicleMaintenanceJobOrderController extends Controller
                     return $option;
                       
                 })
-                // ->addColumn('vehicle_profile_pic', function ($vType) { 
-                //     return !is_null($vType->vehicle_profile_pic) ? '<img src= "'.url(Storage::url($vType->vehicle_profile_pic)).'" class="preview-xs" alt="Vehicle Profile" />': '--'; 
-                // })
-                // ->editColumn('vehicle_classification.vehicle_classification_ar', function($vType)use($lang){
-                //     return $lang=='en'?$vType->vehicleClassification->vehicle_classification_en:$vType->vehicleClassification->vehicle_classification_ar;
-                // })
                 ->rawColumns(['tbl_options', 'is_closed'])
                 ->addIndexColumn()
                 ->make(true);
@@ -116,25 +115,31 @@ class VehicleMaintenanceJobOrderController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleMaintenanceJobOrderRequest $request)
     {
         if(!Auth::user()->hasPermission('Job Orders','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_id'            => 'required|integer|exists:vehicles,id',
-            'km_reading'            => 'required|integer|min:1',
-            'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
-            'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
-//            'job_order_notes'       => 'string|nullable'
-        ]);
+//         $request->validate([
+//             'vehicle_id'            => 'required|integer|exists:vehicles,id',
+//             'km_reading'            => 'required|integer|min:1',
+//             'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
+//             'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
+// //            'job_order_notes'       => 'string|nullable'
+//         ]);
         $vehicleOpenCard = VehicleMaintenanceJobOrder::where([
             'is_closed' => false,
             'vehicle_id'=>$request->vehicle_id/*,
             'driver_id' =>$request->driver_id*/
         ])->get();
         if(count($vehicleOpenCard)){
-            return back()->withErrors(['error_msg'=>'المركبة لديها أمر عمل مفتوح']);
+           // return back()->withErrors(['error_msg'=>'المركبة لديها أمر عمل مفتوح']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'المركبة لديها أمر عمل مفتوح',
+            ],500);
         }
         $cardCode = 'JO-'.str_pad(1+VehicleMaintenanceJobOrder::withTrashed()->where('job_order_date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT).'-'.date('m').'-'.date('y');
         $card = new VehicleMaintenanceJobOrder([
@@ -151,13 +156,32 @@ class VehicleMaintenanceJobOrderController extends Controller
             if($filePath){
                 $card->job_order_attachment = $filePath;
             }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+               // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'فشلت عملية إضافة المرفق',
+                ],500);
             }
         }
         if($card->save()){
-            return redirect(url('/vms/JobOrders/'.$card->id))->with('success_msg','تم إنشاء أمر العمل بنجاح');
+          //  return redirect(url('/vms/JobOrders/'.$card->id))->with('success_msg','تم إنشاء أمر العمل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been added successfully'),
+
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء أمر العمل']);
+           // return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء أمر العمل']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
         }
     }
 
@@ -239,11 +263,11 @@ class VehicleMaintenanceJobOrderController extends Controller
                         ).'
                         '.(!$card->is_closed?'
                             <form class="inline-block frm_del_vClassification" method="post"
-                                  action="'.route('StoreItemIssues.destroy',$storeIssue->id).'">'
-                        .csrf_field()
-                        .method_field('Delete').'
-                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit"> <i class="fa fa-trash"></i>
-                                </button>
+                                  action="'.route('JobOrders.delete',$card->id).'">'
+                                    .csrf_field()
+                                    .method_field('Delete').'
+                                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit "> <i class="fa fa-trash"></i>
+                                    </button>
                             </form>':'') ;
                 })
                 ->rawColumns(['tbl_options'])
@@ -282,7 +306,8 @@ class VehicleMaintenanceJobOrderController extends Controller
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
         $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user']);
-        return view('vms::JobOrders.edit', compact(['pageTitle', 'card', 'vehicles', 'drivers']));
+        return response()->json($card);
+       // return view('vms::JobOrders.edit', compact(['pageTitle', 'card', 'vehicles', 'drivers']));
     }
 
     /**
@@ -291,21 +316,27 @@ class VehicleMaintenanceJobOrderController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, VehicleMaintenanceJobOrder $card)
+    public function update(VehicleMaintenanceJobOrderRequest $request, VehicleMaintenanceJobOrder $card)
     {
         if(!Auth::user()->hasPermission('Job Orders','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_id'            => 'required|integer|exists:vehicles,id',
-            'km_reading'            => 'required|integer|min:1',
-            'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
-            'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
-//            'job_order_notes'       => 'string|nullable'
-        ]);
+//         $request->validate([
+//             'vehicle_id'            => 'required|integer|exists:vehicles,id',
+//             'km_reading'            => 'required|integer|min:1',
+//             'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
+//             'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
+// //            'job_order_notes'       => 'string|nullable'
+//         ]);
 
         if($card->is_closed){
             return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Cannot edit a closed Job Order',
+                ],500);
         }
 
         $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
@@ -321,7 +352,13 @@ class VehicleMaintenanceJobOrderController extends Controller
             'driver_id' =>$request->driver_id*/
         ])->where('id','!=',$card->id)->get();
         if(count($vehicleOpenCard)){
-            return back()->withErrors(['error_msg'=>'المركبة لديها أمر عمل مفتوح']);
+          //  return back()->withErrors(['error_msg'=>'المركبة لديها أمر عمل مفتوح']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'المركبة لديها أمر عمل مفتوح',
+                ],500);
         }
 
         if($request->hasFile('job_order_attachment')){
@@ -329,18 +366,39 @@ class VehicleMaintenanceJobOrderController extends Controller
             if($filePath){
                 $card->card_attachment = $filePath;
             }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                //return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'فشلت عملية إضافة المرفق',
+                    ],500);
             }
         }
         $card->vehicle_id        = $request->vehicle_id;
         $card->km_reading        = $request->km_reading;
         $card->driver_id         = $request->driver_id;
+        $card->updated_by        = Auth::id();
+
 //        $card->job_order_notes   = $request->card_notes;
 
         if($card->save()){
-            return back()->with('success_msg','تمت عملية تعديل أمر العمل بنجاح');
+           // return back()->with('success_msg','تمت عملية تعديل أمر العمل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been updated successfully'),
+
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل أمر العمل']);
+            //return back()->withErrors(['error_msg'=>'فشلت عملية تعديل أمر العمل']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
         }
     }
 
@@ -441,12 +499,27 @@ class VehicleMaintenanceJobOrderController extends Controller
             $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
             $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->get();
             if(count($storeIssues) || count($maintenanceServices)){
-                return back()->withErrors(['error_msg'=>'Cannot delete Job Order with issues or services']);
+                //return back()->withErrors(['error_msg'=>'Cannot delete Job Order with issues or services']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'message'   =>  'Cannot delete Job Order with issues or services',
+                ],500);
             }else{
                 if($card->delete()){
-                    return back()->with('success_msg','تمت عملية حذف أمر العمل بنجاح');
+                    //return back()->with('success_msg','تمت عملية حذف أمر العمل بنجاح');
+                     return response()->json([
+                     'success'   => true,
+                     'status'    => 200,
+                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                 ],200);
                 }else{
-                    return back()->withErrors(['error_msg'=>'فشلت عملية حذف أمر العمل']);
+                    //return back()->withErrors(['error_msg'=>'فشلت عملية حذف أمر العمل']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                    ],500);
                 }
             }
         }
