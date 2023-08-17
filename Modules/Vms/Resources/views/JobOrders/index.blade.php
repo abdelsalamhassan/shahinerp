@@ -421,8 +421,8 @@
                     },
                     success: function (data) {
                         $('input#jobOrderId').val(data.id);
-                        $('select#vehicle_id').val(data.vehicle_id).trigger('change',{vehicle_id:data.vehicle_id});
-                        $('select#driver_id').val(data.driver_id).trigger('change',{driver_id:data.driver_id});
+                        $('select#vehicle_id').val(data.vehicle_id).trigger('change');
+                        $('select#driver_id').val(data.driver_id).trigger('change');
                         $('input#km_reading').val(data.km_reading);
                         var formData = new FormData($('#jobOrderForm')[0]);
                         $('div#jobOrderModal').modal();

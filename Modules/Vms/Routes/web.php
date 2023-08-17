@@ -324,7 +324,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
     /* Store Items Quantities */
     //<editor-fold>
-    Route::get('StoreItemQuantities','StoreItemQuantityController@index');
+    Route::get('StoreItemQuantities','StoreItemQuantityController@index')->name('getVehiclesStoreQuantities');
 //    Route::post('StoreItemEntries','StoreItemEntryController@store');
     /*Route::get('StoreItemQuantities/{storeItem}/newEntry','StoreItemQuantityController@addNewQuantity');*///This Route Is Disabled Permanently
     Route::get('StoreItemQuantities/{storeItem}/newIssue','StoreItemQuantityController@issueFreeQuantity');

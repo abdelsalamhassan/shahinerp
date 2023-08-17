@@ -181,7 +181,7 @@
            serverSide: true,
         //    ajax: window.location.href,//sys_base_url+'/strumis/customers',
             ajax: {
-                    url:window.location.href,
+                    url:'{{route('getVehiclesStoreQuantities')}}',
                     data:{
                         table:"ItemsFreeQuantities"
                     }
@@ -256,7 +256,7 @@
             processing: true,
             serverSide: true,
             ajax: {
-                url:window.location.href,
+                url:'{{route('getVehiclesStoreQuantities')}}',
                 data:{
                     table:"ItemsVehicleQuantities"
                 }
