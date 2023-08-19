@@ -45,17 +45,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="password" class="control-label mb-10 text-left">{{ __('Password') }}</label>
-                                    <input id="password" type="password" class="form-control" name="password" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="password-confirm" class="control-label mb-10 text-left">{{ __('Confirm Password') }}</label>
-                                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="password-confirm" class="control-label mb-10 text-left">{{ __('User Group') }}</label>
+                                    <label for="user_groups" class="control-label mb-10 text-left">{{ __('User Group') }}</label>
                                     <select class="form-control select2" id="user_groups" name="user_groups[]" multiple>
                                     @foreach($groups as $group)
                                         <option value="{{$group->id}}" @if(is_array(old('user_groups'))&& in_array($group->id,old('user_groups'))) selected @endif>{{$group->group_name}}</option>
@@ -132,7 +122,7 @@
                                             <td>{{$user->created_at}}</td>
                                             <td>
                                                 <a href="{{url('/management')}}/users/{{$user->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm" title="Edit user info">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
@@ -140,18 +130,26 @@
                                                     @if($user->is_active)
                                                     <form class="inline-block" method="post" action="{{url('/management')}}/users/{{$user->id}}/deactivate">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-deactivate-user">
+                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-deactivate-user" title="Deactivate User">
                                                             <i class="fa fa-ban"></i>
                                                         </button>
                                                     </form>
                                                     @else
                                                     <form class="inline-block" method="post" action="{{url('/management')}}/users/{{$user->id}}/activate">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm btn-activate-user">
+                                                        <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm btn-activate-user" title="Activate User">
                                                             <i class="fa fa-check"></i>
                                                         </button>
                                                     </form>
                                                     @endif
+                                                @endif
+                                                @if($user->is_active)
+                                                    <form class="inline-block" method="post" action="{{url('/management')}}/users/{{$user->id}}/resetPassword">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn-reset-user-pass" title="Reset Password">
+                                                            <i class="fa fa-key"></i>
+                                                        </button>
+                                                    </form>
                                                 @endif
                                             </td>
                                         </tr>
@@ -181,6 +179,11 @@
             $('button.btn-deactivate-user').click(function (e) {
                 e.preventDefault();
                 confirm($(this), 'Are you sure you want to deactivate user ?', '');
+            });
+
+            $('button.btn-reset-user-pass').click(function (e) {
+                e.preventDefault();
+                confirm($(this), 'Are you sure you want to reset user password ?', '');
             });
         });
     </script>
