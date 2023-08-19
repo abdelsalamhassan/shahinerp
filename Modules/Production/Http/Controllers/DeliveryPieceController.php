@@ -35,6 +35,7 @@ class DeliveryPieceController extends Controller
      */
     public function index(Delivery $delivery)
     {
+        dd('Delivery Piece Controller');
         if ((!Auth::user()->hasPermission('Delivery Piece', 'Read')) || (!Auth::user()->hasPermission('Delivery Piece', 'Create'))) {
             abort(403);
         }
@@ -73,6 +74,7 @@ class DeliveryPieceController extends Controller
      */
     public function showPieces(Request $request)
     {
+        dd('Doing Nothing');
         if ((!Auth::user()->hasPermission('Delivery Piece', 'Read')) || (!Auth::user()->hasPermission('Delivery Piece', 'Create'))) {
             abort(403);
         }
@@ -105,6 +107,7 @@ class DeliveryPieceController extends Controller
      */
     public function store(Request $request, Delivery $delivery)
     {
+        dd('Nothing Here Also');
         if ( !Auth::user()->hasPermission('Delivery Piece', 'Create')) {
             abort(403);
         }
@@ -152,6 +155,8 @@ class DeliveryPieceController extends Controller
      */
     public function destroy(Delivery $delivery,Piece $piece)
     {
+
+        dd('Destroy Delivery Piece');
         if ( !Auth::user()->hasPermission('Delivery Piece', 'Delete')) {
             abort(403);
         }
