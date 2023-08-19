@@ -37,20 +37,12 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="password-confirm" class="control-label mb-10 text-left">{{ __('User Group') }}</label>
+                                    <label for="user_groups" class="control-label mb-10 text-left">{{ __('User Group') }}</label>
                                     <select class="form-control select2" id="user_groups" name="user_groups[]" multiple>
                                         @foreach($groups as $group)
                                             <option value="{{$group->id}}" @if(is_array($user->groupsIds())&& in_array($group->id,$user->groupsIds())) selected @endif>{{$group->group_name}}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10" for="new_password_fld">New Password</label>
-                                    <input type="password" class="form-control" id="new_password_fld" name="new_password" />
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10" for="new_password_conf_fld">Retype New Password</label>
-                                    <input type="password" class="form-control" id="new_password_conf_fld" name="new_password_confirmation" />
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
