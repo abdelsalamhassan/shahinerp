@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\QcStatus;
@@ -426,6 +427,16 @@ class DeliveryController extends Controller
                 }) ;
             })->update(['status_id' => Status::where('name','Delivered')->first()->id]);
 
+            foreach ($dvPieces as $piece)
+            {
+                ForemenLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => 'delivery',
+                    'foremen_id' => Auth::id(),
+                    'area_id' => Auth::user()->foreman->area->id
+                ]);
+            }
             DB::commit();
             return back()->with(['success_msg'=>'Delivery has been saved successfully']);
         } catch (Exception $e) {

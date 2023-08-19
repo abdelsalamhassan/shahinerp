@@ -33,6 +33,7 @@ class DeliveryAccessoriesController extends Controller
 
     public function store(Request $request, Delivery $delivery)
     {
+        dd('Delivery Accessory Nothing Here');
         if ( !Auth::user()->hasPermission('Delivery Accessory', 'Create')) {
             abort(403);
         }
@@ -98,6 +99,7 @@ class DeliveryAccessoriesController extends Controller
 
     public function destroy(Delivery $delivery, $id, $type)
     {
+        dd('Delivery Accessory Delete, Nothing Here');
 
         if ( !Auth::user()->hasPermission('Delivery Accessory', 'Delete')) {
             abort(403);

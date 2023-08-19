@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
@@ -125,9 +126,9 @@ class PackingController extends Controller
             ->where(function($qq){
                 $qq->whereDoesntHave('packing',function($query){
                     $query->whereNull('saved_at');
-                })->orWhereHas('piecesRetrieves.retrieve' , function($query){
+                })/*->orWhereHas('piecesRetrieves.retrieve' , function($query){
                     $query->whereNotNull('saved_at');
-                });
+                })*/;
             })->get();
         return response()->json( $showPieace );
     }
@@ -456,6 +457,15 @@ class PackingController extends Controller
 
             $packing->pieces()->update(['status_id' => Status::where('name','Storing')->first()->id]);
 
+            foreach ($dvPieces as $piece)
+            {
+                ForemenLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => 'packing',
+                    'foremen_id' => Auth::id(),
+                ]);
+            }
             DB::commit();
             return back()->with(['success_msg'=>'Packing has been saved successfully']);
         } catch (Exception $e) {
@@ -511,7 +521,15 @@ class PackingController extends Controller
                 $piecehistory ->additional_data    = json_encode( $piece);
                 $piecehistory ->user_id            = Auth::id();
                 $piecehistory ->save();
+
+                ForemenLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => 'storingIn',
+                    'foremen_id' => Auth::id(),
+                ]);
             }
+
             DB::commit();
 
             return back()->with(['success_msg'=>'Pieces have been successfully added to the store ']);
@@ -555,8 +573,14 @@ class PackingController extends Controller
                 $piecehistory ->additional_data    = json_encode( $piece);
                 $piecehistory ->user_id            = Auth::id();
                 $piecehistory ->save();
+
+                ForemenLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => 'storingOut',
+                    'foremen_id' => Auth::id(),
+                ]);
             }
-//            dd('not yet');
             DB::commit();
             return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
         } catch (\Exception $ex) {
