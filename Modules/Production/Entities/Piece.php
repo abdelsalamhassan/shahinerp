@@ -35,6 +35,10 @@ class Piece extends Model
         return $this->belongsTo(User::class,'created_by');
     }
 
+    public function qcLog(){
+        return $this->hasMany(QcLog::class , 'item_id');
+    }
+
     /******** Preparation Actions ********/
     public function preparationUser()
     {
