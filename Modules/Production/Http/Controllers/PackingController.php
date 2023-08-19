@@ -573,6 +573,13 @@ class PackingController extends Controller
                 $piecehistory ->additional_data    = json_encode( $piece);
                 $piecehistory ->user_id            = Auth::id();
                 $piecehistory ->save();
+
+                ForemenLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => 'storingOut',
+                    'foremen_id' => Auth::id(),
+                ]);
             }
             DB::commit();
             return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
