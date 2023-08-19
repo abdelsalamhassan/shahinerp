@@ -308,7 +308,7 @@
                                     </div>
                                 </form>
                                     @else
-                                    <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/print" method="post" name="frm_save_job_data" id="frm_save_job_data">
+                                    <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/print" method="post" name="frm_print_job_data" id="frm_print_job_data">
                                         @csrf
                                         <div class="form-group mb-0 text-center">
                                             <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
@@ -345,11 +345,9 @@
 @endsection
 
 @section('addCustomScripts')
+@parent
     <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
-    @include('vms::quantities.jscript')
-    @include('vms::storeIssues.jscript')
-    @include('vms::vMaintenance.jscript')
     <script>
         $(document).ready(function(){
             $('#item_quantity,#item_unit_price').change(function(){
@@ -459,6 +457,42 @@
                     $('input#total_price').val(totalPrice);
                 }
             });*/
+
+        // Save
+        $('form#frm_save_job_data').submit(function(e){
+            e.preventDefault();
+            //let storeItemId = parseInt($('input#storeItemId').val());
+            let url = $(this).attr('action');
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url ,
+            data: {
+                '_token'                  : "{{csrf_token()}}" ,
+                //'id'                      : $("input[name = 'storeItemId']").val(),
+                'job_order_problem'       : $("textarea[name = 'job_order_problem']").val(),
+                'inspection_before_work'  : $("textarea[name = 'inspection_before_work']").val(),
+                'work_performed'          : $("textarea[name = 'work_performed']").val(),
+                'inspection_after_work'   : $("textarea[name = 'inspection_after_work']").val(),
+              //  '_method'                 : (!isNaN(storeItemId) && storeItemId > 0)?"PUT":"POST"
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    // if ((!isNaN(storeItemId)) && storeItemId > 0) {
+                    //     $('div#storeItemModal').modal('hide');
+                    // }
+                    // resetForm();
+                    // storeItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+         });
+
+
         });
         $('button.frm_del_vClassification_submit').click(function(){
             var clickedButton = $(this);
@@ -481,5 +515,8 @@
             });
         });
     </script>
+    @include('vms::quantities.jscript')
+    @include('vms::storeIssues.jscript')
+    @include('vms::vMaintenance.jscript')
 @endsection
 

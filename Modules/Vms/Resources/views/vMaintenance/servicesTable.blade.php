@@ -155,6 +155,7 @@
 
 
 @section('addCustomScripts')
+@parent
     <script>
         $(document).ready(function(){
             let stormEntriesTbl = $('table#stormEntriesTable').DataTable({

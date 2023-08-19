@@ -330,7 +330,7 @@ class VehicleMaintenanceJobOrderController extends Controller
 //         ]);
 
         if($card->is_closed){
-            return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
+           // return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -415,7 +415,13 @@ class VehicleMaintenanceJobOrderController extends Controller
         ]);
 
         if($card->is_closed){
-            return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
+            //return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Cannot edit a closed Job Order',
+                ],500);
         }
         $card->job_order_problem        = $request->job_order_problem;
         $card->inspection_before_work   = $request->inspection_before_work;
@@ -423,9 +429,22 @@ class VehicleMaintenanceJobOrderController extends Controller
         $card->inspection_after_work    = $request->inspection_after_work;
 
         if($card->save()){
-            return back()->with('success_msg','تم حفظ بيانات أمر العمل بنجاح');
+           // return back()->with('success_msg','تم حفظ بيانات أمر العمل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been added successfully'),
+
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حفظ بيانات أمر العمل']);
+           // return back()->withErrors(['error_msg'=>'فشلت عملية حفظ بيانات أمر العمل']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
         }
     }
 
