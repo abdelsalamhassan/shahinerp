@@ -38,7 +38,7 @@ class PackingController extends Controller
 
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Packing Piece', 'Create')) {
+        if (!Auth::user()->hasPermission('Packing', 'Create')) {
             abort(403);
         }
         $request->validate([

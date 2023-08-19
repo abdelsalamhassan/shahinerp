@@ -632,7 +632,7 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'storing':
-                    if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
+                    if (!Auth::user()->hasPermission('Storing Out QC', 'Update')) {
                         abort(403);
                     }
                if (count($pieces)){
