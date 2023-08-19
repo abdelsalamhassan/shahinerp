@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\Production\Entities\Building;
+use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\length;
 use Modules\Production\Entities\Piece;
@@ -74,7 +75,7 @@ class TeklaFilesController extends Controller
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function store(TeklaFileRequest $request)
     {
@@ -267,7 +268,7 @@ class TeklaFilesController extends Controller
     /**
      * Remove the specified resource from storage.
      * @param TeklaFile $file
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function destroy(Request $request)
     {
@@ -278,18 +279,27 @@ class TeklaFilesController extends Controller
         $file = TeklaFile::with('building.pieceMarks' ,'building.pieceMarks.pieces')->find($request->id); // Get tekala file will be deleted
         DB::beginTransaction();
         try{
-
             if($file){
-
                 Piece::whereHas('mark',function($q)use($file){            // Get pieaces that related with building in this tekala file and delete it
                    $q->where('building_id',$file->building_id);
-                 })->delete();
-
+                 })->forceDelete();
                 $file->building->pieceMarks()->delete();                  // Get pieaces marks that related with building in this tekala file and delete it
 
                 PartListFile::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it
                     $q->where('building_id',$file->building_id);
                 })->delete();
+
+                PieceMark::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it
+                    $q->where('building_id',$file->building_id);
+                })->delete();
+
+                // Delete the MarkParts associated with the deleted PieceMarks
+                MarkPart::whereHas('mark', function ($q) use ($file) {
+                    $q->where('building_id', $file->building_id);
+                })->delete();
+
+                // Delete the BuildingParts associated with the deleted MarkParts
+                BuildingPart::where('building_id', $file->building_id)->delete();
 
                 $file->delete();
                 DB::commit();
@@ -314,7 +324,7 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
