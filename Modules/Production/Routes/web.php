@@ -219,4 +219,10 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     /*        Production Dashboard       */
     //    Route::get('/{jobId?}', 'ProductionController@index');
     Route::get('/', 'ProductionController@index')->name('pieces.completed.byBuilding');
+
+    /*        Reports        */
+    Route::get('/reports','ReportController@index')->name('production.report');
+    Route::post('/reports/qc','ReportController@QcReport')->name('report.qc');
+    Route::post('/reports/foremen','ReportController@foremenReport')->name('report.foremen');
+
 });

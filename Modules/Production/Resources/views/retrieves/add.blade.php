@@ -48,7 +48,7 @@
         </div>
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('Diff')}}</label>
-            <input type="text" name="diff_load_noLoad" id="diff_load_NoLoad" value="{{old('return_number')}}" class="form-control"
+            <input type="text" name="diff_load_noLoad" id="diff_load_NoLoad" value="{{old('diff_load_noLoad')}}" class="form-control"
                    disabled>
         </div>
     </div>
