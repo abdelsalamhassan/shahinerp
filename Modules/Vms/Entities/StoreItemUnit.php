@@ -10,6 +10,7 @@ class StoreItemUnit extends Model
 {
     use SoftDeletes;
     protected $fillable = ['item_unit_ar', 'item_unit_en', 'added_by'];
+    protected $appends = ['item_unit_name'];
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');

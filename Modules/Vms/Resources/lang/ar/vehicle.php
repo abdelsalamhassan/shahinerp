@@ -202,6 +202,8 @@ return [
     ////////////////////////PURCHASE REQUESTS//////////////////////////////////
     'purchase_requester_ar' => 'جهة الشراء - عربي',
     'purchase_requester_en' => 'جهة الشراء - إنجليزي',
+    'adding_invoice' => 'اضافة فاتورة',
+    'show_purchaseInvoice' => 'محتويات فاتورة المشتريات',
     'save' => 'حفظ',
     'edit_purchase_requester' => 'تعديل جهة شراء',
     'add_purchase_requester' => 'إضافة جهة شراء',
@@ -276,6 +278,10 @@ return [
     ////////////////////////INVOICE//////////////////////////////////
     'agree' => 'موافقة',
     'add_invoice_elements' => 'إضافة عناصر الفاتورة',
+    'adding_invoice_item' => 'اضافة أصناف الفاتورة',
+    'adding_invoiceItem' => 'اضافة أصناف الفاتورة',
+    'adding_invoice_service' => 'اضافة خدمات الفاتورة',
+    'edit_invoice' => 'تعديل فاتورة',
     'item_name' => 'إسم الصنف',
     'required_quantity' => 'الكمية المطلوبة',
     'item_price' => 'سعر الوحدة',
@@ -322,7 +328,16 @@ return [
     'add_discount_val' => 'إضافة خصم',
     'rmv_discount_val' => 'إلغاء الخصم',
     'rmv_discount_conf' => 'هل تريد حقا إلغاء الخصم؟ ',
-  //////////////////////////////////////////////////////////////////////////////
+
+    //Purchases Invoices
+    'this_invoice_has_been_added_before' => 'تم اضافة هذة الفاتورة مسبقا',
+    'this_item_has_been_added_before_to_invoice' => 'تم اضافة هذا العنصر الى الفاتورة مسبقا',
+    'please_remove_discount_before_adding_item' => 'الرجاء ازالة الخصم قبل اضافة الصنف',
+    'please_remove_discount_before_adding_service' => 'الرجاء ازالة الخصم قبل اضافة الصنف',
+    'service_added_before' => 'تمت إضافة هذة الخدمة مسبقا للفاتورة',
+    'purchaseInvoice_does_not_belongs_to_you' => 'الفاتورة غير خاصة بك',
+
+    //////////////////////////////////////////////////////////////////////////////
 
 
   ////////////////////////StoreItemQuantities//////////////////////////////////
