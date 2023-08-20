@@ -190,7 +190,7 @@ class VehicleMaintenanceJobOrderController extends Controller
      * @param int $id
      * @return \Illuminate\Http\JsonResponse
      */
-    public function show(VehicleMaintenanceJobOrder $card)
+    public function show(VehicleMaintenanceJobOrder $card , Request $request)
     {
         if(!Auth::user()->hasPermission('Job Orders','Read')){
             abort(403);
@@ -204,7 +204,15 @@ class VehicleMaintenanceJobOrderController extends Controller
         })->with('supplier')->where('is_finance_approved','=',1)->latest()->get();
         $issued_for_type     = 'JobOrder';
         $storeIssues         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
+        $works = $card->works()->with(['employee','user'])->latest();
+
         if(request()->ajax()){
+            if($request->table && $request->table=="orderWork")
+            {
+                return DataTables::of($works)
+                ->addIndexColumn()
+                ->make(true);
+            }
             return DataTables::of($storeIssues)
                 ->editColumn('storeItem.item_code', function($storeIssue ){
                     if($storeIssue->storeItem){
@@ -285,7 +293,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             'current_state' => 1,
             'emp_on_job'    => true
         ])->orderBy('employee_number','ASC')->get();
-        $works = $card->works()->with(['employee','user'])->get();
+      //  $works = $card->works()->with(['employee','user'])->get();
 //        $employee = Employee::with('workLocation')->where('employee_number','like','%1622')->first();
 //        dd($employee->total_salary);
 //        dd(compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices']));
@@ -462,18 +470,42 @@ class VehicleMaintenanceJobOrderController extends Controller
         ]);
 
         if($card->is_closed){
-            return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
+           // return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Cannot edit a closed Job Order',
+                ],500);
         }
         if(0 >= ($request->work_hours+$request->work_minutes)){
-            return back()->withErrors(['error_msg'=>'Invalid work time']);
+           // return back()->withErrors(['error_msg'=>'Invalid work time']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Invalid work time',
+                ],500);
         }
         $employee   = Employee::with('workLocation')->findOrFail($request->employee_id);
         if(!$employee || !$employee->workLocation){
-            return back()->withErrors(['error_msg'=>'Employee is not assigned to a work location']);
+           // return back()->withErrors(['error_msg'=>'Employee is not assigned to a work location']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Employee is not assigned to a work location',
+                ],500);
         }
         $shift = $employee->workLocation->workShifts()->where('active', '=', '1')->first();
         if(!$shift || ! $shift->shift_time){
-            return back()->withErrors(['error_msg'=>'Employee is not assigned to an active shift or invalid shift time']);
+           // return back()->withErrors(['error_msg'=>'Employee is not assigned to an active shift or invalid shift time']);
+             return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Employee is not assigned to an active shift or invalid shift time',
+                ],500);
         }
         $duty_hours = doubleval($shift->shift_time)+1.00;//add break time
         $tot_salary = $employee->total_salary;
@@ -482,8 +514,8 @@ class VehicleMaintenanceJobOrderController extends Controller
         $total_cost = $tot_hours * $hour_cost;
 
         $job_work = new JobOrderWork([
-            'type_id'      => $card->id,
-            'type'      => 'vehicleJO',
+            'type_id'           => $card->id,
+            'type'              => 'vehicleJO',
             'employee_id'       => $request->employee_id,
             'work_description'  => $request->work_description,
             'work_hours'        => $request->work_hours,
@@ -496,9 +528,22 @@ class VehicleMaintenanceJobOrderController extends Controller
         ]);
 
         if($job_work->save()){
-            return back()->with('success_msg','تمت إضافة العمل بنجاح');
+           // return back()->with('success_msg','تمت إضافة العمل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been added successfully'),
+
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العمل']);
+           // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العمل']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
         }
     }
 

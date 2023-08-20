@@ -11,10 +11,16 @@ class JobOrderWork extends Model
 {
     use SoftDeletes;
     protected $guarded = [];
+    protected $appends = ['work_duration'];
 
     public function employee()
     {
         return $this->belongsTo(Employee::class,'employee_id');
+    }
+
+    public function getWorkDurationAttribute(){
+
+        return str_pad($this->work_hours,2,'0', STR_PAD_LEFT).':'.str_pad($this->work_minutes,2,'0', STR_PAD_LEFT);
     }
 
     public function jobOrder()

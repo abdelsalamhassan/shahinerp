@@ -169,12 +169,13 @@
                                     @endif
                                     <div id="add_human_work_table_tab" class="tab-pane fade" role="tabpanel">
                                         <div class="form-wrap">
-                                            <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/addHumanWork" method="post"{{-- enctype="multipart/form-data"--}}>
+                                            <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/addHumanWork" method="post"{{-- enctype="multipart/form-data"--}} id="addHumanWork">
                                                 @csrf
                                                 <div class="row">
                                                     <div class="form-group col-md-4 form-inline">
                                                         <label class="control-label mb-10 text-left">إسم الموظف</label>
-                                                        <select name="employee_id" id="job_work_employee_id" class="form-control select2" required>
+                                                        <select name="employee_id" id="job_work_employee_id" class="form-control optional" required>
+                                                            <option></option>
                                                             @forelse($employees as $employee)
                                                                 <option value="{{$employee->id}}" {{--@if($invoice->id == old('purchase_invoice_id')) selected @endif--}}>{{$employee->employee_number }} - {{$employee->employee_name }}</option>
                                                             @empty
@@ -225,10 +226,11 @@
                                     <div id="human_work_table_table_tab" class="tab-pane fade" role="tabpanel">
                                         <div class="table-wrap">
                                             <div class="table-responsive">
-                                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                                <table id="orderWork" class="table table-condensed table-hover table-bordered display txt-center" >
                                                     <thead class="bg-primary txt-light">
                                                     <tr>
                                                         <th>#</th>
+                                                        <th>Id</th>
                                                         <th>{{--__('vms::vehicle.arabic_material_unit')--}}بيانات الموظف</th>
                                                         <th>{{--__('vms::vehicle.arabic_material_unit')--}}العمل المنجز</th>
                                                         <th>{{--__('vms::vehicle.arabic_material_unit')--}}مدة العمل</th>
@@ -241,7 +243,7 @@
                                                     </thead>
 
                                                     <tbody>
-                                                    @forelse($works as $work)
+                                                    {{-- @forelse($works as $work)
                                                         <tr>
                                                             <td>{{$loop->iteration}}</td>
                                                             <td>{{$work->employee->employee_number}} - {{$work->employee->employee_name}}</td>
@@ -262,7 +264,7 @@
                                                             </td>
                                                         </tr>
                                                     @empty
-                                                    @endforelse
+                                                    @endforelse --}}
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -458,7 +460,7 @@
                 }
             });*/
 
-        // Save
+        // Save Job Data
         $('form#frm_save_job_data').submit(function(e){
             e.preventDefault();
             //let storeItemId = parseInt($('input#storeItemId').val());
@@ -474,6 +476,119 @@
                 'inspection_before_work'  : $("textarea[name = 'inspection_before_work']").val(),
                 'work_performed'          : $("textarea[name = 'work_performed']").val(),
                 'inspection_after_work'   : $("textarea[name = 'inspection_after_work']").val(),
+              //  '_method'                 : (!isNaN(storeItemId) && storeItemId > 0)?"PUT":"POST"
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                    // if ((!isNaN(storeItemId)) && storeItemId > 0) {
+                    //     $('div#storeItemModal').modal('hide');
+                    // }
+                    // resetForm();
+                    // storeItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+         });
+
+
+         let orderWorkTbl = $('table#orderWork').DataTable({
+           dom: 'Blfrtip',
+           buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+           stateSave: true,
+           lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+           processing: true,
+           serverSide: true,
+           //ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           ajax: {
+                url:'{{ url('vms/JobOrders')}}/'+$card->id,
+                data:{
+                    table:"orderWork"
+                }
+            },
+           columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+               {data: 'employee.employee_name', name: 'employee.employee_name'},
+               {data: 'work_description', name: 'work_description'},
+               {data: 'work_duration', name: 'work_duration'},
+               {data: 'hour_salary', name: 'hour_salary'},
+               {data: 'total_work_cost', name: 'total_work_cost'},
+               {data: 'user.name', name: 'user.name'},
+               {data: 'created_at', name: 'created_at'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "desc"]]
+       }); 
+
+         
+        // Save Job Data
+        $('form#addHumanWork').submit(function(e){
+            e.preventDefault();
+            //let storeItemId = parseInt($('input#storeItemId').val());
+            let url = $(this).attr('action');
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url ,
+            data: {
+                '_token'                  : "{{csrf_token()}}" ,
+                //'id'                      : $("input[name = 'storeItemId']").val(),
+                'employee_id'             : $("select[name   = 'employee_id']").val(),
+                'work_hours'              : $("input[name    = 'work_hours']").val(),
+                'work_minutes'            : $("input[name    = 'work_minutes']").val(),
+                'work_description'        : $("textarea[name = 'work_description']").val(),
               //  '_method'                 : (!isNaN(storeItemId) && storeItemId > 0)?"PUT":"POST"
             },
             success: function(data){
