@@ -1,5 +1,5 @@
 
-<form action="{{route('packingAccessories.saveAccessory',$packing->id)}}" method="post" id="frmGetDvPieces">
+<form action="{{route('packingAccessories.saveAccessory',$packing->id)}}" method="post" id="frmGetDvAccessory">
     @csrf
     <div class="row">
         <div class="form-group col-md-2">
@@ -14,15 +14,15 @@
                 <label for="">Non Metal</label>
             </p>
         </div>
+        <div class="col-md-2">
+            <label for="start_date"  class="control-label mb-10 text-left">From Date</label>
+            <input name="from_date" id="from_date" type="date" class="form-control txt_date_input" value="{{old('from_date')}}" required>
+            <input type="hidden" name="packingID" id= "packingID" value="{{$packing->id}}" >
+        </div>
         <div id="metal_select" style="display: none" class="col-md-5">
             <label for="item_metal_id" class="control-label mb-10 text-left">{{__('Select Item')}}</label><br>
             <select name="item_metal_id"  id="item_metal_id" class="select2 item_metal_id " >
-                @foreach($metals as $metal)
-                    <option value="{{$metal->id}}"
-                            @if($metal->id == old('item_metal_id'))selected @endif >
-                        {{ $metal->product?->description }} -- Issue Qt : ( {{$metal->count_of_pro}} )
-                    </option>
-                @endforeach
+
             </select>
         </div>
 
@@ -30,15 +30,12 @@
             <label for="non_metal_select"
                    class="control-label mb-10 text-left">{{__('Select Item')}}</label><br>
             <select name="item_non_metal_id"  id="item_non_metal_id" class="select2 item_non_metal_id "  >
-                @foreach($nonMetals as $nonMetal)
-                    <option value="{{$nonMetal->id}}"
-                            @if($nonMetal->id == old('item_non_metal_id'))selected @endif > {{ $nonMetal->product?->description }} -- Issue Qt : ( {{$nonMetal->count_of_pro}} )
-                    </option>
-                @endforeach
+
             </select>
         </div>
+
         <div class="form-group pt-30 col-md-2">
-            <button type="submit" id = "save_quantity" class="btn btn-primary btn-icon-anim">إضافة</button>
+            <button type="submit" id = "save_quantity" class="btn btn-primary btn-icon-anim">Add Accessory</button>
         </div>
     </div>
 

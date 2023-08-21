@@ -7,10 +7,16 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Building;
+use Modules\Production\Entities\BuildingPart;
+use Modules\Production\Entities\Grade;
+use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Length;
+use Modules\Production\Entities\MarkPart;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
@@ -28,22 +34,19 @@ class PieceMarksController extends Controller
      */
     public function index(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Read') && !Auth::user()->hasPermission('Piece Marks', 'Create')) {
             abort(403);
         }
-
-        $pageTitle= __('production::production.all_pieceMarks');
-        $buildings     = Building::all();
-        $profileNames  = ProfileName::all();
-        $profileSizes  = ProfileSize::all();
-        $lengths  = Length::all();
-        // $pieceMarks = PieceMark::all();
-        $pieceMarks = PieceMark::with('profileName','profileSize','user','building','length','parts')->select('piece_marks.*');
+        $pieceMarks = PieceMark::with('profileName','profileSize','user','building.zone.job.contract','length','parts')->withCount('pieces')/*->select('piece_marks.*')*/;
         if($request->ajax()){
             return DataTables::of($pieceMarks)
+                ->filterColumn('pieces_count',function($query,$keyword){
+
+                })
                 ->addColumn('options',function ($row){
                     return '
+                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_add_mark_part" data-url="'.route('pieceMarks.assignPart',$row->id).'"  data-id="'.$row->id.'">
+                              <i class="fa fa-plus"></i> </button>
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_pieceMark_btn" >
                               <i class="fa fa-pencil"></i> </button>
                               ' . '
@@ -66,7 +69,13 @@ class PieceMarksController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('production::pieceMarks.index',compact('pageTitle','lengths','pieceMarks','buildings','profileNames','profileSizes'));
+        $pageTitle= __('production::production.all_pieceMarks');
+        $profileNames  = ProfileName::all();
+        $profileSizes  = ProfileSize::all();
+        $lengths    = Length::all();
+        $grades     = Grade::all();
+        $jobs       = Job::with('contract')->get();
+        return view('production::pieceMarks.index',compact('pageTitle','lengths','pieceMarks','profileNames','profileSizes','grades','jobs'));
     }
 
     /**
@@ -76,48 +85,46 @@ class PieceMarksController extends Controller
      */
     public function store(PieceMarkRequest $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Create')) {
             abort(403);
         }
-
         $piecemark = new PieceMark();
-        $piecemark ->building_id       = $request->building_id;
-        $piecemark ->profile_name_id   = $request->profile_name_id;
-        $piecemark ->profile_size_id   = $request->profile_size_id;
-        $piecemark -> name             = $request->name;
-        $piecemark -> length_id        = $request->length_id;
-        $piecemark -> area             = $request->area;
-        $piecemark -> weight           = $request->weight;
-        $piecemark -> is_painted       = $request->is_painted;
-        $piecemark -> is_galvanized    = $request->is_galvanized;
-        $piecemark -> is_fitup         = $request->is_fitup;
-        $piecemark -> created_by       = Auth::id();
+        $piecemark->building_id = $request->building_id;
+        $piecemark->profile_name_id = $request->profile_name_id;
+        $piecemark->profile_size_id = $request->profile_size_id;
+        $piecemark->name = $request->name;
+        $piecemark->length_id = $request->length_id;
+        $piecemark->area = $request->area;
+        $piecemark->weight = $request->weight;
+        $piecemark->is_painted = $request->is_painted;
+        $piecemark->is_galvanized = $request->is_galvanized;
+        $piecemark->is_fitup = $request->is_fitup;
+        $piecemark->created_by = Auth::id();
         try {
             if ($piecemark->save()) {
-                        return response()->json([
-                            'success'   => true,
-                            'status'    => 200,
-                            'errors'    => [],
-                            'message'   => __('production::production.added_successfully'),
-                        ],200);
-                    } else {
-                        return response()->json([
-                            'success'   => false,
-                            'status'    => 500,
-                            'errors'    => ['فشلت عملية الاضافه'],
-                            'message'   => __('production::production.add_failed'),
-                        ],500);
-                    }
-                }catch (\Throwable $e){
-                    Log::error($e->getMessage());
-                    return response()->json([
-                        'success'   => false,
-                        'status'    => 500,
-                        'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                    ],500);
-                }
+                return response()->json([
+                    'success' => true,
+                    'status' => 200,
+                    'errors' => [],
+                    'message' => __('production::production.added_successfully'),
+                ], 200);
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'status' => 500,
+                    'errors' => ['فشلت عملية الاضافه'],
+                    'message' => __('production::production.add_failed'),
+                ], 500);
             }
+        } catch (\Throwable $e) {
+            Log::error($e->getMessage());
+            return response()->json([
+                'success' => false,
+                'status' => 500,
+                'errors' => ['Unexpected error occured, kindly contact system admin'],
+            ], 500);
+        }
+    }
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -125,13 +132,11 @@ class PieceMarksController extends Controller
      */
     public function edit(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
-
-        $pieceMark  = PieceMark::with('profileName','profileSize','user','building','length')->find($request->id);
-            return response()->json($pieceMark);
+        $pieceMark  = PieceMark::with('profileName','profileSize','user','building.zone.job','length')->find($request->id);
+        return response()->json($pieceMark);
     }
 
     /**
@@ -142,7 +147,6 @@ class PieceMarksController extends Controller
      */
     public function update(UpdatePieceMarkRequest $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
@@ -192,7 +196,6 @@ class PieceMarksController extends Controller
      */
     public function destroy(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Piece Marks', 'Delete')) {
             abort(403);
         }
@@ -243,11 +246,102 @@ class PieceMarksController extends Controller
            }
        }
     }
+
     public function getPieceMarksByBuilding(PieceMarksByBuildingRequest $request){
 
         if (!Auth::user()->hasPermission('Piece Marks', 'Read')) {
             abort(403);
         }
         return Building::find($request->id)->pieceMarks;
+    }
+
+    public function addNewPart (Request $request)
+    {
+        $request->validate([
+            'part_mark_id'  => 'required|integer|exists:piece_marks,id',
+            'part_id'       => 'required|integer|exists:building_parts,id',
+            'part_quantity' => 'required|integer|min:1',
+        ]);
+        $pieceMark = PieceMark::find($request->part_mark_id);
+
+        if ($pieceMark->pieces()->whereNotNull('preparation_date')->count()) {
+            return response()->json([
+                'success' => false,
+                'status' => 500,
+//                'errors' => ['Unexpected error occurred, kindly contact system admin'],
+                'message' => __('Some pieces have already passed preparation phase'),
+            ], 500);
+        }
+        if ($pieceMark->parts->where('part_id',$request->part_id)->count()) {
+            return response()->json([
+                'success' => false,
+                'status' => 500,
+//                'errors' => ['Unexpected error occurred, kindly contact system admin'],
+                'message' => __('Part already exists on mark number'),
+            ], 500);
+        }
+        $save = $pieceMark->parts()->save(new MarkPart([
+            'part_id' => $request->part_id,
+            'quantity' => $request->part_quantity,
+            'created_by' => Auth::id(),
+        ]));
+        if ($save) {
+            $pieceMark->refresh();
+            $markParts = $pieceMark->parts->load('buildingPart.profileSize','buildingPart.grade','buildingPart.length')->sortByDesc('id')->values()->all();
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'data'      => ['markParts'=> $markParts],
+                'message'   => __('Quantity Part Added Successfully'),
+            ],200);
+        }
+
+        return response()->json([
+            'success' => false,
+            'status' => 500,
+//                'errors' => ['Unexpected error occurred, kindly contact system admin'],
+            'message' => __('Failed to add mark part'),
+        ], 500);
+    }
+
+    public function getBuildingParts(PieceMark $pieceMark)
+    {
+        $buildingParts  = $pieceMark->building->buildingParts;
+        $markParts      = $pieceMark->parts->load('buildingPart.profileSize','buildingPart.grade','buildingPart.length')->sortByDesc('id')->values()->all();
+        return response()->json(['buildingParts'=> $buildingParts,'markParts'=> $markParts]);
+    }
+
+    public function destroyPart(MarkPart $partID , Request $request)
+    {
+
+        $pieceMark = PieceMark::find($partID->mark_id);
+        if ($pieceMark->pieces()->whereNotNull('preparation_date')->count()) {
+            return response()->json([
+                'success' => false,
+                'status' => 500,
+                'message' => __('Some pieces have already passed preparation phase'),
+            ], 500);
+        }
+
+        $deletePart = $pieceMark->parts()->where('id' , $partID->id)->delete();
+
+        if ($deletePart) {
+            $pieceMark->refresh();
+            $markParts = $pieceMark->parts->load('buildingPart.profileSize','buildingPart.grade','buildingPart.length')->sortByDesc('id')->values()->all();
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'data'      => ['markParts'=> $markParts],
+                'message'   => __('Quantity Part Deleted Successfully'),
+            ],200);
+        }
+        return response()->json([
+            'success' => false,
+            'status' => 500,
+            'message' => __('Failed to delete mark part'),
+        ], 500);
+
     }
 }

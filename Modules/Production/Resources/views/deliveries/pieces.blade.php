@@ -153,7 +153,7 @@
                                                     <td>
                                                         @if(!$delivery->saved_at)
                                                             <form class="inline-block frm_del_vtype" method="post"
-                                                                  action="{{route('deliveryAcessory.destroy',[$delivery->id,$accesory->id,$accesory->pivot->item_type])}}">
+                                                                  action="{{route('deliveryAccessory.destroy',[$delivery->id,$accesory->id,$accesory->pivot->item_type])}}">
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button type="button"

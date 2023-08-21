@@ -58,7 +58,7 @@
      'Select Building'       => 'اختر المبنى',
      'Show'                  => 'اعرض',
      'Items of delivery'     => 'القطعه المسلمه',
-     'for Job'               => 'للمشروع',              
+     'for Job'               => 'للمشروع',
 
 
     //table of pieces
@@ -70,7 +70,7 @@
     'Area'                  => 'المساحه',
     'Qc Action'             => 'فحص الجوده',
     'Save Deliveries'       => 'حفظ التسليم',
-    
+
     //edit deliveries
     'Select Job'            => 'اختر المشروع',
     'Select Vechile'        => 'اختر المركبه',
@@ -193,7 +193,10 @@
       'weight (KG/Piece)'    => 'وزن القطعه',
       'need_painting'    => 'محتاجه دهان',
       'need_galvanization'    => 'محتاجه جلفنه',
-      'need_fit-Up'    => 'محتاجه تنسيق',
+      'need_fit-Up'    => 'محتاجه تصنيع',
+      'painting'    => 'دهان',
+      'galvanization'    => 'جلفنه',
+      'fit-Up'    => 'تصنيع',
 
 
         ////////////////////Grades///////////////////
@@ -260,6 +263,7 @@
       'add_new_partListFile' => 'اضافة ملف',
       'job_no.' => 'رقم المشروع',
       'zone_name' => 'اسم المنطقه',
+      'zone' => 'المنطقه',
       'import_status' => 'توريد البيانات',
       'create_time' => 'تاريخ الانشاء',
       'job_number' => 'رقم المشروع',
@@ -270,7 +274,5 @@
       'file_deleted_successfully' => 'تم حذف الملف بنجاح',
       'failed_to_delete_file' => 'فشلت عملية حذف الملف',
       'can_not_delete_imported_file' => 'لا يمكن حذف الملف المورد',
-
-
-
+      'count' =>  'العدد',
   ];

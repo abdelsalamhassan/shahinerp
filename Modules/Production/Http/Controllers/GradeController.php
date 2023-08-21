@@ -18,6 +18,9 @@ class GradeController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Grade', 'Read') && !Auth::user()->hasPermission('Grade', 'Create')) {
+            abort(403);
+        }
         $pageTitle = __('production::production.All Grades');
         $grades = Grade::with('user');
         $lang      = app()->getLocale();
@@ -61,6 +64,9 @@ class GradeController extends Controller
      */
     public function store(GradeRequest $request)
     {
+        if (!Auth::user()->hasPermission('Grade', 'Create')) {
+            abort(403);
+        }
        try{
         $grade = Grade::create([
             'name'       => $request->name ,
@@ -109,7 +115,17 @@ class GradeController extends Controller
      */
     public function edit(Request $request)
     {
-        $grade = Grade::findorFail($request->id);
+        if (!Auth::user()->hasPermission('Grade', 'Update')) {
+            abort(403);
+        }
+        $grade = Grade::find($request->id);
+        if(!$grade){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => __('production::production.This Record Not Found'),
+            ],404);
+        }
         return response()->json($grade);
     }
 
@@ -121,6 +137,9 @@ class GradeController extends Controller
      */
     public function update(GradeRequest $request)
     {
+        if (!Auth::user()->hasPermission('Grade', 'Update')) {
+            abort(403);
+        }
         $grade = Grade::find($request->id);
         if(!$grade){
             return response()->json([
@@ -165,6 +184,9 @@ class GradeController extends Controller
      */
     public function destroy(Request $request)
     {
+        if (!Auth::user()->hasPermission('Grade', 'Delete')) {
+            abort(403);
+        }
         $grade = Grade::find($request->id);
         if(!$grade){
             return response()->json([

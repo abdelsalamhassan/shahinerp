@@ -9,11 +9,14 @@ use Illuminate\Validation\Rule;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Length;
 use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\PiecePart;
 use Modules\Production\Entities\PreparedPart;
+use Modules\Production\Entities\QcLog;
 use Modules\Production\Entities\Zone;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\status;
@@ -23,6 +26,7 @@ use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
 use Modules\Production\Entities\ProfileSize;
 use Illuminate\Support\Facades\Log as ErrorLog;
+use Yajra\DataTables\Facades\DataTables;
 
 class PiecesController extends Controller
 {
@@ -30,42 +34,59 @@ class PiecesController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index()
+    public function index(Request $request)
     {
         if (!Auth::user()->hasPermission('Pieces', 'Read')) {
             abort(403);
         }
-        $pageTitle  = "Pieces";
-        $jobs       = Job::with('zones.buildings','contract')->latest()->get();
-        $statuses   = Status::all();
-        $qc_statuses   = QcStatus::all();
-        $dataFiles = [];
-        return view('production::pieces.index',compact('jobs','pageTitle','dataFiles','statuses','qc_statuses'));
-    }
+        if($request->ajax()){
+            $badgeColors = [
+                'label-default',
+                'label-primary',
+                'label-warning',
+                'label-danger',
+                'label-success',
+                'label-info',
+                'label-primary'
+            ];
+            $qbuilder = Piece::with(['mark.building.zone.job.contract','mark.building.zone.job','mark.building.zone','mark.building','mark.profileName','mark.profileSize','mark.length','mark.parts.buildingPart.profileSize','mark.parts.buildingPart.grade','mark.parts.buildingPart.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        if (!Auth::user()->hasPermission('Pieces', 'Create')) {
-            abort(403);
+            if($request->building_id) {
+                $qbuilder->whereHas('mark.building',function($query)use($request){
+                    $query->where('id', $request->building_id);
+                });
+            }else if($request->zone_id) {
+                $qbuilder->whereHas('mark.building.zone',function($query)use($request){
+                    $query->where('id', $request->zone_id);
+                });
+            }else if($request->job_id) {
+                $qbuilder->whereHas('mark.building.zone.job',function($query)use($request){
+                    $query->where('id', $request->job_id);
+                });
+            }
+
+            if($request->status_id){
+                $qbuilder->where('status_id',$request->status_id);
+            }
+            $qbuilder->select('*');
+            return DataTables::of($qbuilder)
+                ->addIndexColumn()
+                ->make(true);
+        }else{
+            $pageTitle  = "Pieces";
+            $jobs       = Job::with('zones.buildings','contract')->latest()->get();
+            $statuses   = Status::all();
+            $qc_statuses   = QcStatus::all();
+            $dataFiles = [];
+
+            return view('production::pieces.index',compact('jobs','pageTitle','dataFiles','statuses','qc_statuses'));
         }
-        $pageTitle    = "Add Single Piece" ;
-        $jobs         = Job::with('contract')->get();
-        $profileNames = ProfileName::all();
-        $profileSizes = ProfileSize::all();
-        $pieceMarks   = PieceMark::all();
-        $buildings    = Building::all();
-        $zones        = Zone::all();
-        return view('production::pieces.singlePiece',compact('pageTitle','jobs','profileNames','profileSizes','pieceMarks','buildings','zones'));
     }
 
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function store(Request $request)
     {
@@ -80,7 +101,7 @@ class PiecesController extends Controller
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
             'quantity'         => 'required|integer|min:1'
         ]);
-        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_mark_exist = PieceMark::find($request->piece_mark_id);
 
         DB::beginTransaction();
         try {
@@ -96,21 +117,21 @@ class PiecesController extends Controller
             }
             $piece->save();
             DB::commit();
-            return redirect('/production/pieces/')->with(['success_msg' => 'Piece Added Successfully']);
+
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'Piece Added Successfully',
+            ],200);
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error_msg' => 'Failed to import data']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Failed to add piece',
+            ],500);
         }
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
     }
 
     /**
@@ -123,15 +144,20 @@ class PiecesController extends Controller
         if (!Auth::user()->hasPermission('Pieces', 'Update')) {
             abort(403);
         }
-        $pageTitle = "Edit Piece";
-        $piece         = Piece::findOrFail($piece);
-        $jobs         = Job::with('contract')->get();
-        $profileNames = ProfileName::all();
-        $profileSizes = ProfileSize::all();
-        $pieceMarks   = PieceMark::all();
-        $buildings    = Building::all();
-        $zones        = Zone::all();
-        return view('production::pieces.edit',compact('pageTitle','piece','jobs','profileNames','profileSizes','pieceMarks','buildings','zones'));
+        $piece         = Piece::with('mark.building.zone.job')->find($piece);
+        if(!$piece){
+
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => 'Piece Not Found',
+            ],404);
+        }
+        return response()->json([
+            'success'   => true,
+            'status'    => 200,
+            'data'      => ['piece'=>$piece]
+        ],200);
     }
 
     /**
@@ -152,7 +178,7 @@ class PiecesController extends Controller
             'building_id' => 'required|integer|exists:buildings,id',
             'piece_mark_id' => 'required|integer|exists:piece_marks,id',
         ]);
-        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_mark_exist = PieceMark::find($request->piece_mark_id);
 
         $piece->mark_id = $piece_mark_exist->id;
         $piece->revision = $request->revision_num;
@@ -161,11 +187,18 @@ class PiecesController extends Controller
         $piece->updated_by = auth()->id();
         $updated = empty($diffs) ?: $piece->save();
         if ($updated) {
-            return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'Piece Updated Successfully',
+            ],200);
         } else {
-            return back()->withErrors(['error_msg' => 'Failed To Edit Piece']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => 'Failed To Update Piece',
+            ],500);
         }
-
     }
 
     /**
@@ -192,31 +225,24 @@ class PiecesController extends Controller
             abort(403);
         }
         $request->validate([
-            'building_id'   => 'required_without:piece_barcode|integer|exists:buildings,id',
-            'piece_barcode' => 'required_without:building_id|exists:pieces,barcode',
-            'status_id'     => 'nullable|sometimes|integer|exists:statuses,id'
+            'piece_id'   => 'required_without:piece_barcode|integer|exists:pieces,id',
+            'piece_barcode' => 'required_without:building_id|exists:pieces,barcode'
         ]);
         $data = [
             'success'   => true,
             'message'   => "Data Has been retrieved successfully",
         ];
-        $data['building'] = $request->has('building_id')?Building::with('zone.job.contract.customer')->find($request->building_id):null;
-        $eqBuilder = $request->has('building_id')?Piece::whereHas('mark.building',function($query) use ($request){
-            $query->where('id' ,$request->building_id);
-        }):Piece::where('barcode',$request->piece_barcode);
+        $eqBuilder = $request->has('piece_id')?
+            Piece::where('id',$request->piece_id)
+            :
+            Piece::where('barcode',$request->piece_barcode);
         $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize','mark.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
-        if($request->has('status_id')&& !empty($request->status_id)){
-            $eqBuilder->where('status_id' ,$request->status_id);
-        }
-        $data['pieces'] = $eqBuilder->get();
-        $data['status'] = $request->has('status_id')&& !empty($request->status_id)?Status::find($request->status_id)->name:'All';
-
+        $data['piece'] = $eqBuilder->first();
         return response()->json($data);
     }
 
     public function completeAction(Request $request)
     {
-
         $request->validate([
             'id'           => 'required_without:packing_id|integer|exists:pieces',
             'packing_id'   => 'required_without:id|integer|exists:packings,id',
@@ -248,55 +274,59 @@ class PiecesController extends Controller
                             abort(403);
                         }
                         if (empty($piece->preparation_date)) {
-                            foreach ($piece->mark->parts as $part) {
-                                $prepared = PreparedPart::where([
-                                    'job_id' => $piece->mark->building->zone->job->id,
-                                    'profile_size_id' => $part->buildingPart->profile_size_id,
-                                    'length_id' => $part->buildingPart->length_id,
-                                    'grade_id' => $part->buildingPart->grade_id,
-                                    ['remaining', '>', 0],
-                                ])->oldest()->get();
-                                $remain = $prepared->sum('remaining');
-                                if ($remain < $part->quantity) {
-                                    throw new \Exception("Available prepared quantity is not enough", 663);
-                                } else {
-                                    $qty = $part->quantity;
-                                    foreach ($prepared as $prepItem) {
-                                        if ($qty > 0) {
-                                            if ($prepItem->remaining >= $qty) {
-                                                $prepItem->remaining -= $qty;
-                                                for($i=1;$i<=$qty;$i++){
-                                                    PiecePart::create([
-                                                        'piece_id'          => $piece->id,
-                                                        'part_id'           => $part->part_id,
-                                                        'prepared_part_id'  => $prepItem->id,
-                                                        'created_by'        => Auth::id()
-                                                    ]);
+                            if (count($piece->mark->parts)) {
+                                foreach ($piece->mark->parts as $part) {
+                                    $prepared = PreparedPart::where([
+                                        'job_id' => $piece->mark->building->zone->job->id,
+                                        'profile_size_id' => $part->buildingPart->profile_size_id,
+                                        'length_id' => $part->buildingPart->length_id,
+                                        'grade_id' => $part->buildingPart->grade_id,
+                                        ['remaining', '>', 0],
+                                    ])->oldest()->get();
+                                    $remain = $prepared->sum('remaining');
+                                    if ($remain < $part->quantity) {
+                                        throw new \Exception("Available prepared quantity is not enough", 663);
+                                    } else {
+                                        $qty = $part->quantity;
+                                        foreach ($prepared as $prepItem) {
+                                            if ($qty > 0) {
+                                                if ($prepItem->remaining >= $qty) {
+                                                    $prepItem->remaining -= $qty;
+                                                    for ($i = 1; $i <= $qty; $i++) {
+                                                        PiecePart::create([
+                                                            'piece_id' => $piece->id,
+                                                            'part_id' => $part->part_id,
+                                                            'prepared_part_id' => $prepItem->id,
+                                                            'created_by' => Auth::id()
+                                                        ]);
+                                                    }
+                                                    $prepItem->save();
+                                                    break;
+                                                } else {
+                                                    for ($i = 1; $i <= $prepItem->remaining; $i++) {
+                                                        PiecePart::create([
+                                                            'piece_id' => $piece->id,
+                                                            'part_id' => $part->part_id,
+                                                            'prepared_part_id' => $prepItem->id,
+                                                            'created_by' => Auth::id()
+                                                        ]);
+                                                    }
+                                                    $qty -= $prepItem->remaining;
+                                                    $prepItem->remaining = 0;
+                                                    $prepItem->save();
                                                 }
-                                                $prepItem->save();
-                                                break;
                                             } else {
-                                                for($i=1;$i<=$prepItem->remaining;$i++){
-                                                    PiecePart::create([
-                                                        'piece_id'          => $piece->id,
-                                                        'part_id'           => $part->part_id,
-                                                        'prepared_part_id'  => $prepItem->id,
-                                                        'created_by'        => Auth::id()
-                                                    ]);
-                                                }
-                                                $qty -= $prepItem->remaining;
-                                                $prepItem->remaining = 0;
-                                                $prepItem->save();
+                                                break;
                                             }
-                                        } else {
-                                            break;
                                         }
                                     }
                                 }
+                                $piece->preparation_date = Carbon::now()->toDateTimeString();
+                                $piece->preparation_by = Auth::id();
+                                $piece->preparation_area_id = Auth::user()->foreman->area->id;
+                            } else {
+                                throw new \Exception('No parts assigned to selected piece mark',663);
                             }
-                            $piece->preparation_date = Carbon::now()->toDateTimeString();
-                            $piece->preparation_by = Auth::id();
-                            $piece->preparation_area_id = Auth::user()->foreman->area->id;
                         } else {
                             throw new \Exception('Preparation operation is already complete or incorrect action performed',663);
                         }
@@ -377,26 +407,7 @@ class PiecesController extends Controller
                             throw new \Exception('Packing operation is already complete or incorrect action performed',663);
                         }
                         break;
-                    case 'storing':
-                        //                    if (!Auth::user()->hasPermission('Storing', 'Update')) {
-                        //                        abort(403);
-                        //                    }
-                        //                    if(empty($piece->storing_date) && (
-                        //                        (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->mark->is_painted && $piece->paint_qc_status_id == 1)  )
-                        //                        || ($piece->welding_qc_status_id==1 && $piece->packing_qc_status_id==1 && !$piece->mark->is_galvanized && $piece->mark->is_painted)
-                        //                        )
-                        //                        ){
-                        //                        $piece->packing_date  = Carbon::now()->toDateTimeString();
-                        //                        $piece->packing_by    = Auth::id();
-                        //                    }else{
-                        //                        $data=[
-                        //                            'success'   => false,
-                        //                            'message'   => 'Storing operation is already complete or incorrect action performed'
-                        //                        ];
-                        //                    }
-                        break;
                     case 'shipping':
-                        //                    dd($request->all());
                         if (!Auth::user()->hasPermission('Shipping', 'Update')) {
                             abort(403);
                         }
@@ -417,6 +428,13 @@ class PiecesController extends Controller
                                     $piece->shipping_by = Auth::id();
                                     $piece->status_id = Status::where('name', 'Delivery')->first()->id;
                                     $piece->save();
+
+                                    ForemenLog::create([
+                                        'item_id' => $piece->id,
+                                        'item_type' => 'Piece',
+                                        'status' => 'storingOut',
+                                        'foremen_id' => Auth::id(),
+                                    ]);
                                 }
                             }
                         }
@@ -424,50 +442,33 @@ class PiecesController extends Controller
                             'is_shipping' => 1,
                         ]);
                         break;
-                    /* case 'delivery':
-                        if (!Auth::user()->hasPermission('Delivery', 'Update')) {
-                            abort(403);
-                        }
-                        if(empty($piece->delivery_date) && $piece->shipping_date){
-                            $piece->delivery_date   = Carbon::now()->toDateTimeString();
-                            $piece->delivery_by     = Auth::id();
-                        }else{
-                            $data=[
-                                'success'   => false,
-                                'message'   => 'Delivery operation is already complete or incorrect action performed'
-                            ];
-                        }
-                        break;
-                    case 'return':
-                        if (!Auth::user()->hasPermission('Return', 'Update')) {
-                            abort(403);
-                        }
-                        if(empty($piece->return_by) && $piece->delivery_qc_status_id==1){
-                            $piece->return_date  = Carbon::now()->toDateTimeString();
-                            $piece->return_by    = Auth::id();
-                        }else{
-                            $data=[
-                                'success'   => false,
-                                'message'   => 'Return operation is already complete or incorrect action performed'
-                            ];
-                        }
-                        break; */
                     default:
                         throw new \Exception('Incorrect action performed',663);
 //                    break;
                 }
+                if (!$request->packing_id)
+                {
                     $piece->save();
-                    $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
-                    $eqBuilder = $request->has('status_id') ? Piece::whereHas('mark.building', function ($query) use ($request, $data) {
-                        $query->where('id', $data['building']->id);
-                    }) : Piece::where('id', $request->id);
-                    $eqBuilder->with(['mark.building.zone.job.contract.customer', 'mark.profileName', 'mark.profileSize', 'mark.length', 'status', 'user', 'preparationUser', 'preparationArea', 'preparationQcInspector', 'fitUpUser', 'fitUpArea', 'fitUpQcInspector', 'weldingUser', 'weldingArea', 'weldingQcInspector', 'galvanizeSendUser', 'galvanizeSendQcInspector', 'galvanizeReceiveUser', 'galvanizeReceiveQcInspector', 'paintUser', 'paintQcInspector', 'packingUser', 'packingQcInspector', 'storingInUser', 'storingOutUser', 'storingQcInspector', 'shippingUser', 'deliveryUser', 'deliveryQcInspector', 'returnUser', 'returnQcInspector']);
-                    if ($request->has('status_id') && !empty($request->status_id)) {
-                        $eqBuilder->where('status_id', $request->status_id);
-                    }
-                    $data['pieces'] = $eqBuilder->get();
-                    $data['status'] = $request->status_id ? Status::find($request->status_id)->name : 'All';
-                    DB::commit();
+                }
+                if ($request->action == 'preparation' || $request->action == 'fitup' || $request->action == 'welding' )
+                {
+                    ForemenLog::create([
+                        'item_id'    => $piece->id,
+                        'item_type'  => 'Piece',
+                        'status'     => $request->action,
+                        'foremen_id' => Auth::id(),
+                        'area_id'    => Auth::user()->foreman->area->id
+                    ]);
+                } elseif ($request->action == 'galvanization_send' || $request->action == 'galvanization_receive' || $request->action == 'paint')
+                {
+                    ForemenLog::create([
+                        'item_id'    => $piece->id,
+                        'item_type'  => 'Piece',
+                        'status'     => $request->action,
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+                DB::commit();
             } catch (\Exception $e) {
                 DB::rollBack();
                 $data['success']= false;
@@ -506,7 +507,6 @@ class PiecesController extends Controller
         $pieces = Piece::whereHas('packing', function ($q) use ($request) {
             $q->where('packing_id',$request->packing_id);
         })->get();
-//        dd($request->all() , $request->packing_id);
         try {
             switch ($request->action) {
                 case 'preparation':
@@ -571,7 +571,6 @@ class PiecesController extends Controller
                             } else if ($piece->mark->is_painted) {
                                 $piece->status_id = Status::where('name', 'Painting')->first()->id;
                             } else {
-//                                $piece->status_id = Status::where('name', 'Shipping')->first()->id;
                                 $piece->status_id = Status::where('name', 'Packing')->first()->id;
                             }
                         } else if ($request->inspection == 4) {
@@ -650,9 +649,6 @@ class PiecesController extends Controller
                         $piece->packing_qc_date = Carbon::now()->toDateTimeString();
                         $piece->packing_qc_by = Auth::id();
                         $piece->packing_qc_note = $request->qc_status_notes;
-                        /*                    if ($request->inspection==1){
-                                                $piece->status_id = Status::where('name','Storing')->first()->id;
-                                            }else*/
                         if ($request->inspection == 4) {
                             $piece->packing_date = null;
                             $piece->packing_by = null;
@@ -662,24 +658,26 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'storing':
-                    if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
+                    if (!Auth::user()->hasPermission('Storing Out QC', 'Update')) {
                         abort(403);
                     }
-                    foreach ($pieces as $piece) {
-                        if ($piece->storing_out_date) {
-                            $piece->storing_qc_status_id = $request->inspection;
-                            $piece->storing_qc_date = Carbon::now()->toDateTimeString();
-                            $piece->storing_qc_by = Auth::id();
-                            $piece->storing_qc_note = $request->qc_status_notes;
-                            if ($request->inspection == 1) {
-                                $piece->status_id = Status::where('name', 'Shipping')->first()->id;
-                            } else if ($request->inspection == 4) {
-                                $piece->storing_out_date = null;
-                                $piece->storing_out_by = null;
-                            }
-                            $piece->save();
-                        }
-                    }
+               if (count($pieces)){
+                   foreach ($pieces as $piece) {
+                       if ($piece->storing_out_date) {
+                           $piece->storing_qc_status_id = $request->inspection;
+                           $piece->storing_qc_date = Carbon::now()->toDateTimeString();
+                           $piece->storing_qc_by = Auth::id();
+                           $piece->storing_qc_note = $request->qc_status_notes;
+                           if ($request->inspection == 1) {
+                               $piece->status_id = Status::where('name', 'Shipping')->first()->id;
+                           } else if ($request->inspection == 4) {
+                               $piece->storing_out_date = null;
+                               $piece->storing_out_by = null;
+                           }
+                           $piece->save();
+                       }
+                   }
+               }
                     if ($request->inspection == 1) {
                         $packing->update(['out_qc_check' => 1]);
                     } elseif ($request->inspection == 2) {
@@ -689,7 +687,6 @@ class PiecesController extends Controller
                     } elseif ($request->inspection == 4) {
                         $packing->update(['out_of_store' => 0, 'out_qc_check' => 4]);
                     }
-//                    throw new \Exception('Storing operation is already complete or incorrect action performed',663);
 
                     break;
                 case 'delivery':
@@ -702,9 +699,6 @@ class PiecesController extends Controller
                             $piece->delivery_qc_date = Carbon::now()->toDateTimeString();
                             $piece->delivery_qc_by = Auth::id();
                             $piece->delivery_qc_note = $request->qc_status_notes;
-                            /*   if ($request->inspection == 1) {
-                                   $piece->status_id = Status::where('name', 'Delivered')->first()->id;
-                               } else */
                             if ($request->inspection == 4) {
                                 $piece->delivery_date = null;
                                 $piece->delivery_by = null;
@@ -717,7 +711,6 @@ class PiecesController extends Controller
                     } else {
                         $packing->update(['delivery_qc_status_id' => $request->inspection]);
                     }
-                    /*throw new \Exception('Delivery operation is already complete or incorrect action performed',663);*/
                     break;
                 case 'return':
                     if (!Auth::user()->hasPermission('Return QC', 'Update')) {
@@ -739,22 +732,57 @@ class PiecesController extends Controller
                 default:
                     throw new \Exception('Incorrect action performed',663);
                     break;
-            }// dd($request->inspection,$piece->fit_up_qc_inspect_status ,$piece->fit_up_complete_date);
-            if ($data['success']) {
-                $data['success'] = $piece->save();
-                $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
-
-                $eqBuilder = $request->has('status_id') ? Piece::whereHas('mark.building', function ($query) use ($request, $data) {
-                    $query->where('id', $data['building']->id);
-                }) : Piece::where('id', $request->id);
-                $eqBuilder->with(['mark.building.zone.job.contract.customer', 'mark.profileName', 'mark.profileSize', 'mark.length', 'status', 'user', 'preparationUser', 'preparationArea', 'preparationQcInspector', 'fitUpUser', 'fitUpArea', 'fitUpQcInspector', 'weldingUser', 'weldingArea', 'weldingQcInspector', 'galvanizeSendUser', 'galvanizeSendQcInspector', 'galvanizeReceiveUser', 'galvanizeReceiveQcInspector', 'paintUser', 'paintQcInspector', 'packingUser', 'packingQcInspector', 'storingInUser', 'storingOutUser', 'storingQcInspector', 'shippingUser', 'deliveryUser', 'deliveryQcInspector', 'returnUser', 'returnQcInspector']);
-                if ($request->has('status_id') && !empty($request->status_id)) {
-                    $eqBuilder->where('status_id', $request->status_id);
-                }
-                $data['pieces'] = $eqBuilder->get();
-
-                $data['status'] = $request->status_id ? Status::find($request->status_id)->name : 'All';
             }
+
+            if ( (!$request->packing_id) &&  $data['success']) {
+                $data['success'] = $piece->save();
+            }
+            if ($request->action != 'storing' &&  $request->action != 'delivery') {
+                QcLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => $request->action,
+                    'qc_status_id' => $request->inspection,
+                    'qc_by_id' => Auth::id(),
+                ]);
+            } elseif ($request->action == 'storing' || $request->action == 'delivery'){
+                $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
+               if (count($packing->pieces))
+               {
+                   foreach ($packing->pieces as $piece) {
+                       QcLog::create([
+                           'item_id' => $piece->id,
+                           'item_type' => 'Piece',
+                           'status' => $request->action,
+                           'qc_status_id' => $request->inspection,
+                           'qc_by_id' => Auth::id(),
+                       ]);
+                   }
+               }
+                if (count($accesories)) {
+                    foreach ($accesories as $accessory) {
+                        QcLog::create([
+                            'item_id' => $accessory->id,
+                            'item_type' => 'Accessory',
+                            'status' => $request->action,
+                            'qc_status_id' => $request->inspection,
+                            'qc_by_id' => Auth::id(),
+                        ]);
+                    }
+                }
+                if (count($packing->sandwichPanels)) {
+                    foreach ($packing->sandwichPanels as $sandwichPanel) {
+                        QcLog::create([
+                            'item_id' => $sandwichPanel->id,
+                            'item_type' => 'Sandwich',
+                            'status' => 'Delivery',
+                            'qc_status_id' => $request->inspection,
+                            'qc_by_id' => Auth::id(),
+                        ]);
+                    }
+                }
+            }
+
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
@@ -797,9 +825,11 @@ class PiecesController extends Controller
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
-        $packing_item      = DB::table('accessory_packing')->where('packing_id' ,$request->packing_id)->where('accessory_id',$request->packing_item_id)->first();
-        $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->packing_id)->where('accessory_id',$request->retrieve_item_id)->first();
 
+        $packing_item      = DB::table('accessory_packing')->where('packing_id' ,$request->packing_id)
+                                 ->where('accessory_id',$request->packing_item_id)->first();
+        $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)
+                                  ->where('accessory_id',$request->retrieve_item_id)->first();
         if ($packing_item){
             if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
                 abort(403);
@@ -811,6 +841,14 @@ class PiecesController extends Controller
                    'qc_status_id'           => $request->inspection,
                    'accessory_qc_check_by'  => Auth()->id()
                ]);
+
+                QcLog::create([
+                    'item_id' =>$packing_item->accessory_id,
+                    'item_type' => 'Accessory'.'-'.$packing_item->item_type,
+                    'status' =>'Packing',
+                    'qc_status_id' =>$request->inspection,
+                    'qc_by_id' =>  Auth::id(),
+                ]);
                 DB::commit();
                 return response()->json($data);
             } catch (\Exception $ex) { DB::rollBack(); }
@@ -821,10 +859,18 @@ class PiecesController extends Controller
             }
             DB::beginTransaction();
             try {
-             DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)
+             DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)
+                 ->where('accessory_id',$request->retrieve_item_id)
                  ->update([
                     'qc_status_id'          => $request->inspection,
                     'accessory_qc_check_by'     => Auth()->id()
+                ]);
+                QcLog::create([
+                    'item_id' =>$retrieve_item->accessory_id,
+                    'item_type' => 'Accessory'.'-'.$retrieve_item->item_type,
+                    'status' =>'Retrieve',
+                    'qc_status_id' =>$request->inspection,
+                    'qc_by_id' =>  Auth::id(),
                 ]);
                 DB::commit();
                     return response()->json($data);
@@ -842,12 +888,7 @@ class PiecesController extends Controller
                     Rule::requiredIf($request->get('retrieve_item_id') == null),
                     'exists:sandwich_panel_packing,item_id'
                 ],
-            'packing_id' =>'required_with:packing_item_id|exists:packings,id'/*,
-            'retrieve_item_id' =>
-                [
-                    Rule::requiredIf($request->get('packing_item_id') == null),
-                    'exists:accessory_retrieves,accessory_id'
-                ]*/,
+            'packing_id' =>'required_with:packing_item_id|exists:packings,id',
             'status_id' => 'nullable|integer|exists:statuses,id',
             'action' => [
                 'required',
@@ -862,7 +903,7 @@ class PiecesController extends Controller
             'message'   => 'Action completed successfully'
         ];
         $packing_item      = DB::table('sandwich_panel_packing')->where('packing_id' ,$request->packing_id)->where('item_id',$request->packing_item_id)->first();
-//        $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)->first();
+        $sandwich_retrieve = DB::table('sandwich_panel_retrieve')->where('retrieve_id' ,$request->accessory_status_id)->where('item_id',$request->retrieve_item_id)->first();
 
         if ($packing_item){
             if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
@@ -875,27 +916,44 @@ class PiecesController extends Controller
                    'qc_status_id'       => $request->inspection,
                    'item_qc_check_by'   => Auth()->id()
                ]);
+                QcLog::create([
+                    'item_id' =>$packing_item->item_id,
+                    'item_type' => 'Sandwich',
+                    'status' =>'Packing',
+                    'qc_status_id' =>$request->inspection,
+                    'qc_by_id' =>  Auth::id(),
+                ]);
                 DB::commit();
                 return response()->json($data);
             } catch (\Exception $ex) {
                 DB::rollBack();
             }
         }
-        /*elseif ($retrieve_item){
-            if (!Auth::user()->hasPermission('Return QC', 'Update')) {
+        elseif ($sandwich_retrieve)
+        {
+            if (!Auth::user()->hasPermission('Retrieve QC', 'Update')) {
                 abort(403);
             }
             DB::beginTransaction();
             try {
-             DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)
-                 ->update([
-                    'qc_status_id'          => $request->inspection,
-                    'accessory_qc_check_by'     => Auth()->id()
+                DB::table('sandwich_panel_retrieve')->where('retrieve_id' ,$request->accessory_status_id)->where('item_id',$request->retrieve_item_id)
+                    ->update([
+                        'qc_status_id'       => $request->inspection,
+                        'item_qc_check_by'   => Auth()->id()
+                    ]);
+                QcLog::create([
+                    'item_id' =>$sandwich_retrieve->item_id,
+                    'item_type' => 'Sandwich',
+                    'status' =>'Retrieve',
+                    'qc_status_id' =>$request->inspection,
+                    'qc_by_id' =>  Auth::id(),
                 ]);
                 DB::commit();
-                    return response()->json($data);
-            } catch (\Exception $ex) {  DB::rollBack();  }
-        }*/
+                return response()->json($data);
+            } catch (\Exception $ex) {
+                DB::rollBack();
+            }
+        }
     }
 
     public function trackPiece()

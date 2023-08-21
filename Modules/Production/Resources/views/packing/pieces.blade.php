@@ -461,9 +461,7 @@
                                         <div class="row">
                                             <div class="col-md-5"></div>
                                             <div class="col-md-2">
-                                                <button type="submit" class="btn btn-primary btn-icon-anim">Save
-                                                    Packing
-                                                </button>
+                                                <button type="submit" class="btn btn-primary btn-icon-anim">Save Packing</button>
                                             </div>
                                         </div>
                                     </form>
@@ -479,18 +477,18 @@
                                         <div class="col-md-12 text-center">
                                     {{--    Insert Packing From The Store --}}
                                     @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )
-                                        @if ((!Auth::user()->hasPermission('Packing Storing ', 'Update')))
+                                        @if (Auth::user()->hasPermission('Packing Storing ', 'Update'))
                                             <form class="inline-block frm_del_insert_vtype_submit" method="post"
                                                   action="{{route('storing.insertPacking',$packing->id)}}">
                                                 @csrf
                                                 <button
                                                     class="btn btn-primary btn-icon-anim frm_del_insert_vtype_submit"
-                                                    title="Insert Packing To The Store"> Store Packing
+                                                    title="Insert Packing To The Store"> Shipping Store Packing
                                                 </button>
                                             </form>
                                         @endif
                                     @elseif($packing->saved_at && $packing->in_store == 1 && $packing->is_storing == 1 && $packing->out_of_store == 0)
-                                        @if ((!Auth::user()->hasPermission('Packing Issue ', 'Update')))
+                                        @if (Auth::user()->hasPermission('Packing Issue ', 'Update'))
                                             <form class="inline-block frm_del_vtype" method="post"
                                                   action="{{route('storing.issuePacking',$packing->id)}}">
                                                 @csrf
@@ -501,17 +499,16 @@
                                                 </button>
                                             </form>
                                         @endif
-                                    @elseif( ($packing->out_qc_check == 0 || $packing->out_qc_check == 3 ) && $piece_storing_qc >= 1 )
-                                        @if ((!Auth::user()->hasPermission('Storing Out Qc', 'Update')))
-
-                                                <button data-packing_id="{{$packing->id}}"
+                                    @elseif( ($packing->out_qc_check == 0 || $packing->out_qc_check == 3 ) /*&& $piece_storing_qc >= 1 */)
+                                        @if (Auth::user()->hasPermission('Storing Out Qc', 'Update'))
+                                                    <button data-packing_id="{{$packing->id}}"
                                                         class="btn btn-primary btn-icon-anim btn_storing_qc"
                                                         title="Qc Check For Issue Packing From The Store">
                                                     Issue Qc Check
                                                 </button>
                                         @endif
                                     @elseif($packing->saved_at && $packing->out_of_store == 1 && $packing->out_qc_check == 1 && $packing->is_shipping == 0)
-                                        @if (!Auth::user()->hasPermission('Shipping', 'Update'))
+                                        @if (Auth::user()->hasPermission('Shipping', 'Update'))
 
                                                 <button data-packing_id="{{$packing->id}}"
                                                         class="btn btn-primary btn-icon-anim btn_shipping_received"
@@ -933,6 +930,43 @@
             });
 
             $("input[name=content_type]:checked").trigger('change');
+
+            $('#from_date, input[name="content_type"]').change(function(e,extData) {
+                var from_date   = $('#from_date').val();
+                var packingID  = $('#packingID').val();
+
+               if ($("#metal_radio").is(':checked')) {
+                   var content_type = $("#metal_radio").val();
+                } else if ($("#non_metal_radio").is(':checked')) {
+                   var content_type = $("#non_metal_radio").val();
+                }
+                $("#from_date").empty();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('packing.accessoryByDate')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        from_date    : from_date,
+                        content_type : content_type,
+                        packingID    : packingID
+
+                    },
+                    success: function(res) {
+                        let element = $("#metal_radio").is(':checked')?'#item_metal_id':'#item_non_metal_id';
+                        $(element).empty();
+                        $(element).append($("<option/>"));
+                        $.each(res.data, function(key, value) {
+                            $(element).append($("<option/>", {
+                                value: value.id,
+                                text: value.product.description+' ('+value.count_of_pro+')',
+                            }));
+                        });
+                    },
+                });
+            });
 
         });
     </script>

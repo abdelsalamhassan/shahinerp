@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\Production\Entities\Building;
+use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\length;
 use Modules\Production\Entities\Piece;
@@ -33,7 +34,7 @@ class TeklaFilesController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -51,8 +52,6 @@ class TeklaFilesController extends Controller
                         <a href= "'.route('teklaFiles.download',$dataFile->id).'" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
                         <i class="fa fa-download"></i>
                          </a>
-                        '.
-                        ((!$dataFile->is_imported)?'
                         <form class="inline-block frm_del_vClassification"   method="post"
                                 action="'.route('teklaFile.delete',['id'=>$dataFile->id]).'" >'
                         .csrf_field()
@@ -60,7 +59,7 @@ class TeklaFilesController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteFile">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>':'')
+                            </form>'
                         ;
                 })
                ->editColumn('is_imported' , function($dataFile){
@@ -76,7 +75,7 @@ class TeklaFilesController extends Controller
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function store(TeklaFileRequest $request)
     {
@@ -183,7 +182,7 @@ class TeklaFilesController extends Controller
                 $isPainted      = !empty($row[7]);
                 $isGalvanized   = !empty($row[8]);
                 $isPreGalvanized = !empty($row[9]);
-                $isFitUp        = !empty($row[10]);
+                $isFitUp        = empty($row[10]);
 
 
                 $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
@@ -263,39 +262,48 @@ class TeklaFilesController extends Controller
 
     public function edit(Request $request)
     {
-       
+
     }
 
     /**
      * Remove the specified resource from storage.
      * @param TeklaFile $file
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function destroy(Request $request)
     {
         if (!Auth::user()->hasPermission('Tekla Files', 'Delete')) {
             abort(403);
         }
-        
+
         $file = TeklaFile::with('building.pieceMarks' ,'building.pieceMarks.pieces')->find($request->id); // Get tekala file will be deleted
         DB::beginTransaction();
         try{
-            if($file && !$file->is_imported){
-                
+            if($file){
                 Piece::whereHas('mark',function($q)use($file){            // Get pieaces that related with building in this tekala file and delete it
                    $q->where('building_id',$file->building_id);
-                 })->delete();
-                 
+                 })->forceDelete();
                 $file->building->pieceMarks()->delete();                  // Get pieaces marks that related with building in this tekala file and delete it
-                
+
                 PartListFile::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it
                     $q->where('building_id',$file->building_id);
                 })->delete();
- 
+
+                PieceMark::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it
+                    $q->where('building_id',$file->building_id);
+                })->delete();
+
+                // Delete the MarkParts associated with the deleted PieceMarks
+                MarkPart::whereHas('mark', function ($q) use ($file) {
+                    $q->where('building_id', $file->building_id);
+                })->delete();
+
+                // Delete the BuildingParts associated with the deleted MarkParts
+                BuildingPart::where('building_id', $file->building_id)->delete();
+
                 $file->delete();
-                
                 DB::commit();
-                
+
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -316,10 +324,10 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
-       
+
     }
 }

@@ -1,0 +1,232 @@
+<?php
+
+namespace Modules\Production\Http\Controllers;
+
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Modules\Management\Entities\User;
+use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\QcLog;
+use Modules\Production\Entities\Status;
+
+class ReportController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function index()
+    {
+        $pageTitle = 'Reports';
+        $qc_engineers = User::whereHas('groups',function ($q){
+            $q->where('group_name' , 'QC Manager')->orWhere('group_name','QC Engineer');
+        })->get();
+        $users = User::where('is_active',1)->get();
+        $statuses = Status::all();
+        return view('production::reports.index', compact('pageTitle','qc_engineers','users','statuses'));
+    }
+
+    public function QcReport(Request $request)
+    {
+        $start_date = Carbon::parse($request->start_date);
+        $end_date = Carbon::parse($request->end_date)->endOfDay();
+
+        $pieces = QcLog::where('item_type' , 'Piece')->whereBetween('created_at', [$start_date, $end_date])->with('qcBy','pieces.mark','qcStatus')->get();
+
+      if ($request->qc_engineer_id != 'all' && $request->status_id == 'all')
+        {
+            $pieces = $pieces->where('qc_by_id',$request->qc_engineer_id);
+
+        }elseif ($request->qc_engineer_id == 'all' && $request->status_id != 'all')
+        {
+            switch ($request->status_id) {
+                case 'all': $pieces ;break;
+                case 1: $pieces =  $pieces->where('status','preparation'); break;
+                case 2: $pieces =  $pieces->where('status','fitup'); break;
+                case 3: $pieces =  $pieces->where('status','welding'); break;
+                case 4: $pieces = $pieces->where(function ($query) {$query->where('status', 'galvanization_send')->orWhere('status', 'galvanization_receive'); }) ;break;
+                case 5: $pieces =  $pieces->where('status','paint'); break;
+                case 6: $pieces =  $pieces->where('status','packing'); break;
+                case 7: $pieces =  $pieces->where('status','storing'); break;
+                case 8: $pieces =  $pieces->where('status','shipping'); break;
+                case 9:
+                case 10: $pieces =  $pieces->where('status','delivery'); break;
+                case 'return':  $pieces->where('status','return'); break;
+                default: return back()->withErrors(['error_msg' => 'Invalid status ID']);
+            }
+        }elseif ($request->qc_engineer_id != 'all' && $request->status_id != 'all')
+        {
+            switch ($request->status_id) {
+                case 'all': $pieces->where('qc_by_id',$request->qc_engineer_id) ;break;
+                case 1: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','preparation'); break;
+                case 2: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','fitup'); break;
+                case 3: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','welding'); break;
+                case 4: $pieces = $pieces->where('qc_by_id',$request->qc_engineer_id)
+                    ->where(function ($query) {
+                        $query->where('status', 'galvanization_send')
+                            ->orWhere('status', 'galvanization_receive');
+                    }) ;break;
+                case 5: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','paint'); break;
+                case 6: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','packing'); break;
+                case 7: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','storing'); break;
+                case 8: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','shipping'); break;
+                case 9:
+                case 10: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','delivery'); break;
+                case 'return':  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','return'); break;
+                default: return back()->withErrors(['error_msg' => 'Invalid status ID']);
+            }
+        }
+
+
+        $totalWeight = collect($pieces)->sum(function ($piece) {
+            return $piece['pieces']['mark']['weight'];
+        });
+
+
+        return view('production::reports.qc',compact('start_date','end_date','pieces','totalWeight'));
+    }
+
+
+    public function foremenReport(Request $request)
+    {
+        $start_date = Carbon::parse($request->start_date);
+        $end_date = Carbon::parse($request->end_date)->endOfDay();
+
+        $prepPiece = Piece::with('mark','preparationUser','preparationArea')
+            ->whereBetween('preparation_date', [$start_date, $end_date])
+            ->get();
+
+        $fitUpPiece = Piece::with('mark','fitUpUser','fitUpArea')
+            ->whereBetween('fit_up_date', [$start_date, $end_date])
+            ->get();
+        $weldingPiece = Piece::with('mark','weldingUser','weldingArea')
+            ->whereBetween('welding_date', [$start_date, $end_date])
+            ->get();
+        $galvanizationPiece= Piece::with('mark','galvanizeSendUser','galvanizeReceiveUser')
+            ->whereBetween('galvanize_send_date', [$start_date, $end_date])
+            ->orWhereBetween('galvanize_receive_date', [$start_date, $end_date])
+            ->get();
+        $paintingPiece = Piece::with('mark','paintUser')
+            ->whereBetween('paint_date', [$start_date, $end_date])
+            ->get();
+
+        $packingPiece = Piece::with('mark','packingUser')
+            ->whereBetween('packing_date', [$start_date, $end_date])
+            ->get();
+
+        $storingInPiece = Piece::with('mark','storingInUser')
+            ->whereBetween('storing_in_date', [$start_date, $end_date])
+            ->get();
+        $storingOutPiece = Piece::with('mark','storingOutUser')
+            ->whereBetween('storing_out_date', [$start_date, $end_date])
+            ->get();
+        $shippingPiece = Piece::with('mark','shippingUser')
+            ->whereBetween('shipping_date', [$start_date, $end_date])
+            ->get();
+        $deliverygPiece = Piece::with('mark','deliveryUser')
+            ->whereBetween('delivery_date', [$start_date, $end_date])
+            ->get();
+        $returnPiece = Piece::with('mark','returnUser')
+            ->whereBetween('return_date', [$start_date, $end_date])
+            ->get();
+
+        if ($request->foremen_id != 'all' )
+        {
+            $prepPiece          = $prepPiece->where('preparation_by', $request->foremen_id);
+            $fitUpPiece         = $fitUpPiece->where('fit_up_by', $request->foremen_id);
+            $weldingPiece       = $weldingPiece->where('welding_by', $request->foremen_id);
+            $galvanizationPiece = $galvanizationPiece->where(function($query) use ($request) {
+                $query->where('galvanize_send_by', $request->foremen_id)
+                    ->orWhere('galvanize_receive_by', $request->foremen_id);
+            });
+            $paintingPiece      = $paintingPiece->where('paint_by', $request->foremen_id);
+            $packingPiece       = $packingPiece->where('packing_by', $request->foremen_id);
+            $storingInPiece     = $storingInPiece->where('storing_by', $request->foremen_id);
+            $storingOutPiece    = $storingOutPiece->where('storing_by', $request->foremen_id);
+            $shippingPiece      = $shippingPiece->where('shipping_by', $request->foremen_id);
+            $deliverygPiece     = $deliverygPiece->where('delivery_by', $request->foremen_id);
+            $returnPiece        = $returnPiece->where('return_by', $request->foremen_id);
+
+
+        }
+            $pieces = $prepPiece->concat($fitUpPiece)
+                ->concat($weldingPiece)
+                ->concat($galvanizationPiece)
+                ->concat($paintingPiece)
+                ->concat($packingPiece)
+                ->concat($storingInPiece)
+                ->concat($storingOutPiece)
+                ->concat($shippingPiece)
+                ->concat($deliverygPiece)
+                ->concat($returnPiece);
+
+        $totalWeight = collect($pieces)->sum(function ($piece) {
+            return $piece['mark']['weight'];
+        });
+
+        return view('production::reports.foremen',compact('start_date','end_date','pieces','totalWeight'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     * @return Renderable
+     */
+    public function create()
+    {
+        return view('production::create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Renderable
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Show the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function show($id)
+    {
+        return view('production::show');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     * @param int $id
+     * @return Renderable
+     */
+    public function edit($id)
+    {
+        return view('production::edit');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     * @param Request $request
+     * @param int $id
+     * @return Renderable
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @param int $id
+     * @return Renderable
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

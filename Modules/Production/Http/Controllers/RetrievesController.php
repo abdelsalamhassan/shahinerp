@@ -51,7 +51,7 @@ class RetrievesController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Return ', 'Create')) {
+        if (!Auth::user()->hasPermission('Return', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -150,7 +150,7 @@ class RetrievesController extends Controller
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
-     * @return Response
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(Request $request, Retrieve $retrieve)
     {
@@ -159,7 +159,7 @@ class RetrievesController extends Controller
         }
 
         if($retrieve->saved_at){
-            return back()->with(["error" => "Can't Update this Retrieve because This Retrieve has been already Saved"]);
+            return back()->with(["error" => "Can't update this Retrieve because it has already been saved."]);
         }
 
         if($retrieve->created_by!=Auth::id()){
@@ -254,7 +254,7 @@ class RetrievesController extends Controller
     public function completedSaved(Request $request, Retrieve $retrieve)
     {
 
-        if (!Auth::user()->hasPermission('Return ', 'Create')) {
+        if (!Auth::user()->hasPermission('Return', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -262,7 +262,7 @@ class RetrievesController extends Controller
         ]);
 
         if($retrieve->created_by!=Auth::id()){
-            return back()->with(["error" => "Can't Save this Retrieve "]);
+            return back()->with(["error" => "You cannot delete an item that you did not create."]);
         }
 
         if($retrieve->saved_at){
@@ -275,12 +275,21 @@ class RetrievesController extends Controller
         {
             return back()->withErrors(['error'=>'Accessory Items must be accepted by QC to save retrieve']);
         }
+
         if($retrieve->nonMetalItems()->where(function($query){
             $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
         })->count())  //check column return_qc_status_id and get the count
         {
             return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save retrieve']);
         }
+
+        if($retrieve->sandwichPanels()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('item_qc_check_by');
+        })->count())  //check column sandwich panel qc status and get the count
+        {
+            return back()->withErrors(['error'=>'Sandwich Panel  must be accepted by QC to save retrieve']);
+        }
+
         $retrieve->load('piecesRetrieves.piece.mark');
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 
@@ -319,6 +328,18 @@ class RetrievesController extends Controller
                 $pr->piece->paint_date                      = null;
                 $pr->piece->paint_by                        = null;
                 $pr->piece->paint_qc_status_id              = null;
+
+                $pr->piece->packing_date                    = null;
+                $pr->piece->packing_by                      = null;
+                $pr->piece->packing_qc_status_id            = null;
+
+                $pr->piece->storing_in_date                  = null;
+                $pr->piece->storing_in_by                    = null;
+
+                $pr->piece->storing_out_date                 = null;
+                $pr->piece->storing_out_by                   = null;
+                $pr->piece->storing_qc_status_id             = null;
+
                 $pr->piece->shipping_date                   = null;
                 $pr->piece->shipping_by                     = null;
                 $pr->piece->delivery_date                   = null;
@@ -338,6 +359,10 @@ class RetrievesController extends Controller
 
     public function print(Retrieve $retrieve)
     {
+        if (!Auth::user()->hasPermission('Return', 'Read')) {
+            abort(403);
+        }
+
         if ($retrieve->created_by != Auth::id()) {
             return back()->with(["error" => "Can't print this Retrieve "]);
         }
@@ -358,6 +383,6 @@ class RetrievesController extends Controller
             return view('production::retrieves.print', compact('pageTitle','retrieve','pieces','sum_total_weight'));
         }
 
-        return back()->withErrors(["error" => "You Must Save This Retrieve First,Before Printting it"]);
+        return back()->withErrors(["error" => "You Must Save This Retrieve First,Before Printing it"]);
     }
 }

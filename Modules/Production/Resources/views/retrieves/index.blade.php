@@ -91,8 +91,6 @@
                                             <td>{{$retrieve->arrival_km}}</td>
                                             <td>{{$retrieve->departure_date}}</td>
                                             <td>{{$retrieve->arrival_date}}</td>
-
-
                                             <td>
                                             @if(!$retrieve->saved_at)
                                                 <span class="label label-success">
@@ -204,6 +202,16 @@
                     $("#customer_input_text2").show();
                     $("#customer_input_text3").show();
                     $("#company_select2").hide();
+                }
+            });
+
+            // $('#diff_load_NoLoad').val('');
+            $(".diff_load").on("keyup", function () {
+                let weight_on_load = parseInt($('#weight_on_load').val()) ;
+                let weight_no_load = parseInt($('#weight_no_load').val()) ;
+                if( !isNaN(weight_on_load) && !isNaN(weight_no_load))
+                {
+                    $('#diff_load_NoLoad').val  ( weight_on_load - weight_no_load);
                 }
             });
         });

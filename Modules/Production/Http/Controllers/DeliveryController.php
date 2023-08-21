@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\QcStatus;
@@ -51,8 +52,10 @@ class DeliveryController extends Controller
             'delivery_date'        => 'required|date|before_or_equal:today',
             'delivery_note_number' => 'required|integer',
             'job_id'               => 'required|integer|exists:jobs,id',
-            'vehicle_id'           => 'required|integer|exists:vehicles,id',
-            'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
+            'vehicle_id'           => 'nullable|required_without:vehicle_name|integer|exists:vehicles,id',
+            'vehicle_name'         => 'nullable|required_without:vehicle_id|string',
+            'driver_id'            => 'nullable|required_without:driver_name|integer|exists:vehicle_drivers,id',
+            'driver_name'          => 'nullable|required_without:driver_id|string',
             'departure_date'       => 'required|date|before_or_equal:now',
             'departure_km'         => 'required|integer',
             'delivery_note_file'   => 'required|file',
@@ -60,7 +63,6 @@ class DeliveryController extends Controller
             'weight_noload'        => 'required|numeric|min:1' ,
             'weight_onload'        => 'required|numeric|min:1|gt:weight_noload'
         ]);
-
         $filePath = $request->file('delivery_note_file')->store('production/deliveries/delivery_note_file');
 
         if(!$filePath){
@@ -79,6 +81,8 @@ class DeliveryController extends Controller
             'notes'                => $request->notes,
             'weight_onload'        => $request->weight_onload,
             'weight_noload'        => $request->weight_noload,
+            'vehicle_name'       =>  $request->vehicle_name,
+            'driver_name'        => $request->driver_name,
             'created_by'           => Auth::id()
         ]);
 
@@ -112,6 +116,9 @@ class DeliveryController extends Controller
 
     public function show(Delivery $delivery)
     {
+        if ((!Auth::user()->hasPermission('Delivery Items', 'Read')) || (!Auth::user()->hasPermission('Delivery Items', 'Create'))) {
+            abort(403);
+        }
         $pageTitle = 'Delivery Items';
         $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems','sandwichPanels')->get();
         $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems','packing.nonMetalItems');
@@ -120,6 +127,9 @@ class DeliveryController extends Controller
 
     public function addPackingDelivery(Request $request , Delivery $delivery)
     {
+        if ((!Auth::user()->hasPermission('Delivery Packing', 'Read')) || (!Auth::user()->hasPermission('Delivery Packing', 'Create'))) {
+            abort(403);
+        }
         $request->validate([
             'packing_id'           => 'required|integer|exists:packings,id',
         ]);
@@ -140,8 +150,7 @@ class DeliveryController extends Controller
 
         if($packing_exists) {
             return back()->withErrors(['error'=>'Packing Already Exist']);
-        }else
-        {
+        }else{
             DB::beginTransaction();
             try {
                 foreach ($packingPieces as $piece)
@@ -157,15 +166,15 @@ class DeliveryController extends Controller
                 DB::rollBack();
                 return back()->withErrors(['error'=>'Failed To Add Packing For This Delivery'])->withInput();
             }
-
         }
-
     }
 
     // delete packing from delivery
     public function deletePacking(Delivery $delivery ,Packing $packing )
     {
-
+        if ((!Auth::user()->hasPermission('Delivery Packing', 'Delete'))) {
+            abort(403);
+        }
         if($delivery->saved_at){
             return redirect(route('deliveries.packingItems'))->withErrors(['error'=>'Cannot delete saved delivery']);
         }
@@ -215,8 +224,11 @@ class DeliveryController extends Controller
     // Show Packing Details Pieces and Accessories and SandwichPanel
     public function packingItems(Delivery $delivery ,Packing $packing)
     {
+        if (!Auth::user()->hasPermission('Delivery Packing ', 'Update')) {
+            abort(403);
+        }
         $pageTitle = 'Packing Items';
-        $packing->load('pieces','metalItems','nonMetalItems');
+        $packing->load('pieces','metalItems.product','nonMetalItems.product','sandwichPanels.product');
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
         $qc_statuses = QcStatus::all();
         return view('production::deliveries.packingItems',compact('pageTitle' ,'packing','delivery','accesories','qc_statuses'));
@@ -337,6 +349,9 @@ class DeliveryController extends Controller
     //////////////////////////////////////////////////////////////////////
     public function printDelivery(Delivery $delivery)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Read')) {
+            abort(403);
+        }
        $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->get();
        $pieces = Piece::whereHas('deliveries', function ($q) use ($delivery) {
        $q->where('delivery_id', $delivery->id);
@@ -412,6 +427,16 @@ class DeliveryController extends Controller
                 }) ;
             })->update(['status_id' => Status::where('name','Delivered')->first()->id]);
 
+            foreach ($dvPieces as $piece)
+            {
+                ForemenLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => 'delivery',
+                    'foremen_id' => Auth::id(),
+                    'area_id' => Auth::user()->foreman->area->id
+                ]);
+            }
             DB::commit();
             return back()->with(['success_msg'=>'Delivery has been saved successfully']);
         } catch (Exception $e) {

@@ -41,8 +41,8 @@ class Building extends Model
         return $this->hasMany(PieceMark::class);
     }
 
-    public function buildingPart()
+    public function buildingParts()
     {
-        return $this->belongsTo(BuildingPart::class,'part_id');
+        return $this->hasMany(BuildingPart::class,'building_id');
     }
 }
