@@ -205,11 +205,25 @@ class VehicleMaintenanceJobOrderController extends Controller
         $issued_for_type     = 'JobOrder';
         $storeIssues         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
         $works = $card->works()->with(['employee','user'])->latest();
+        $lang      = app()->getLocale();
+
 
         if(request()->ajax()){
             if($request->table && $request->table=="orderWork")
             {
                 return DataTables::of($works)
+                ->addColumn('tbl_options' , function ($work){
+                    return  '<form class="inline-block frm_del_vClassification" method="post" action="'.url('/vms/JobWork').'/'.$work->id.'">'
+                              .csrf_field()
+                              
+                               .method_field('delete').
+                              
+                               '<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                 <i class="fa fa-trash"></i>
+                               </button>
+                            </form>';
+                })
+                ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
             }
@@ -297,7 +311,7 @@ class VehicleMaintenanceJobOrderController extends Controller
 //        $employee = Employee::with('workLocation')->where('employee_number','like','%1622')->first();
 //        dd($employee->total_salary);
 //        dd(compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices']));
-        return view('vms::JobOrders.show', compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices','maintenanceServices','employees','works']));
+        return view('vms::JobOrders.show', compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices','maintenanceServices','employees','works' , 'lang',]));
     }
 
     /**

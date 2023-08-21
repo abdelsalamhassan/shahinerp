@@ -38,6 +38,8 @@ class VehicleMaintenanceServiceController extends Controller
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest()->select('store_suppliers.supplier_name_ar,vehicle_maintenance_services.*');
         $pageTitle           = __('vms::vehicle.ext_maintenance');
+        $lang      = app()->getLocale();
+
         // dd(VehicleMaintenanceService::first()->is_for);
         if(request()->ajax()){
             return DataTables::of($maintenanceServices)
@@ -117,7 +119,7 @@ class VehicleMaintenanceServiceController extends Controller
             ->addIndexColumn()
             ->make(true);
         }
-        return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices']));
+        return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices' , 'lang']));
     }
 
     public function getPurchaseInvoiceServices(Request $request)

@@ -94,7 +94,7 @@
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobOrderModal" >
-                       <span>{{__('vms::vehicle.Add Job Order')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                             <span>{{__('vms::vehicle.Add Job Order')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>

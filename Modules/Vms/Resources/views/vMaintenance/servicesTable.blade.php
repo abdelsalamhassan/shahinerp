@@ -13,7 +13,7 @@
                 <div class="panel-body">
                     <div class="table-wrap">
     <div class="table-responsive">
-        <table id="stormEntriesTable" class="table table-condensed table-hover table-bordered display txt-center" >
+        <table id="storeEntriesTable" class="table table-condensed table-hover table-bordered display txt-center" >
             <thead class="bg-primary txt-light">
             <tr>
                 <th>#</th>
@@ -158,7 +158,7 @@
 @parent
     <script>
         $(document).ready(function(){
-            let stormEntriesTbl = $('table#stormEntriesTable').DataTable({
+            let storeEntriesTbl = $('table#storeEntriesTable').DataTable({
                 dom: 'Blfrtip',
                 buttons: [
                     //Copy Table
