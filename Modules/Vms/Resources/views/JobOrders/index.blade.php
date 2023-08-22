@@ -321,8 +321,11 @@
     <script>
         function resetForm(){
             $('input[type=hidden]').val('');
+            $('input[type=number]').val('');
             $("#jobOrderForm")[0].reset();
             $('#vehicle_id').trigger('change');
+            $('#driver_id').trigger('change');
+
         }
         $(document).ready(function(){
 

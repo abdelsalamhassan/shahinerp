@@ -31,7 +31,7 @@
                             <div class="form-group">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_data')}}</label>
                             </div>
-                            <div class="table-wrap">
+                            {{-- <div class="table-wrap">
                                 <div class="table-responsive">
                                     <table class="table table-condensed table-hover table-bordered display txt-center" >
                                         <tbody>
@@ -62,6 +62,50 @@
                                         </tbody>
                                     </table>
                                 </div>
+                            </div> --}}
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table id="orderWork" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
+                                        <thead class="bg-primary txt-light">
+                                        <tr>
+                                            <th>{{__('vms::vehicle.vjob_number')}}</th>
+                                            <th>{{__('vms::vehicle.plate_number')}}</th>
+                                            <th>{{__('vms::vehicle.vehicle_type_id')}}</th>
+                                            <th>{{__('vms::vehicle.vehicle_model_id')}}</th>
+                                            <th>{{__('vms::vehicle.vehicle_manufacturing_year')}}</th>
+                                            <th>{{__('vms::vehicle.vehicle_service_location_id')}}</th>
+                                            <th>{{__('vms::vehicle.vjob_km_read')}}</th>
+                                            <th>{{__('vms::vehicle.driver_name')}}</th>
+                                            <th   class="bg-primary txt-light">{{__('vms::vehicle.driver_id')}}</th>
+                                            <th>{{__('vms::vehicle.job_order_problem')}}</th>
+                                            <th>{{__('vms::vehicle.inspection_before_work')}}</th>
+                                            <th>العمل المنجز</th>
+                                            <th>الفحص والمعاينة النهائية</th>
+
+                                        </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <tr>
+                                                {{-- <td>{{$card->id}}</td> --}}
+                                                <td>{{$card->job_order_number}}</td>
+                                                <td>{{$card->vehicle->plate_number}}</td>
+                                                <td>{{$card->vehicle->vehicleType->type_name}}</td>
+                                                <td>{{$card->vehicle->vehicleModel->model_name}}</td>
+                                                <td>{{$card->vehicle->vehicle_manufacturing_year}}</td>
+                                                <td>{{$card->vehicle->serviceLocation->location_name}}</td>
+                                                <td>{{$card->km_reading}}</td>
+                                                <td>{{$card->driver->employee_name}}</td>
+                                                <td>{{$card->driver->employee_id}}</td>
+                                                <td>{{$card->job_order_problem}}</td>
+                                                <td>{{$card->inspection_before_work}}</td>  
+                                                <td>{{$card->work_performed}}</td>           
+                                                <td>{{$card->inspection_after_work}}</td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                             <div class="seprator-block"></div>
                             <div class="form-wrap">
@@ -81,13 +125,13 @@
                                             <textarea name="inspection_before_work" id="inspection_before_work" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
                                         </div> --}}
                                         {{-- <div style="text-align:{{($lang=='ar')?'left':'right'}};"> --}}
-                                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionBeforeWork" >
+                                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionBeforeWorkModal" >
                                                  <span>{{__('vms::vehicle.inspection_before_work')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                                             </button>
-                                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#workDoneModal" >
+                                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#workPerformedModal" >
                                                 <span>العمل المنجز</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                                            </button>
-                                           <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#finalExaminationInspection" >
+                                           <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionAfterWorkModal" >
                                             <span> الفحص والمعاينة النهائية</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                                            </button>
                                         {{-- </div> --}}
@@ -305,7 +349,7 @@
                                 <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/save" method="post" name="frm_save_job_data" id="frm_save_job_data">
                                     @csrf
                                 @endif
-                                    <div class="form-body">
+                                    {{-- <div class="form-body">
                                         <div class="row">
                                             <div class="form-group col-md-6">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.work_performed')}}</label>
@@ -316,7 +360,7 @@
                                                 <textarea name="inspection_after_work" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($card->is_closed) disabled @endif>{{$card->inspection_after_work}}</textarea>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                 @if(!$card->is_closed)
                                     <div class="form-group mb-0 text-center">
                                         <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
@@ -370,9 +414,10 @@
                 </div>
                 <div class="modal-body">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.job_order_problem')}}</label>
-                    <textarea name="inspection_before_work" id="inspection_before_work" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
+                    <textarea name="job_order_problem" id="job_order_problem" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
                 </div>
                 <div class="modal-footer">
+                    <button id="jobOrderProblemSave" type="submit" form="frm_save_job_data" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 </div>
             </div>
@@ -380,7 +425,7 @@
     </div>
     
     
-    <div id="inspectionBeforeWork" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="inspectionBeforeWorkModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -392,13 +437,14 @@
                     <textarea name="inspection_before_work" id="inspection_before_work" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
                 </div>
                 <div class="modal-footer">
+                    <button id="inspectionBeforeWorkSave" type="submit" form="frm_save_job_data" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
     </div>
     
-    <div id="workDoneModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="workPerformedModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -410,13 +456,14 @@
                     <textarea name="work_performed" id="work_performed" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
                 </div>
                 <div class="modal-footer">
+                    <button id="workPerformedSave" type="submit" form="frm_save_job_data" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="finalExaminationInspection" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="inspectionAfterWorkModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -428,6 +475,7 @@
                     <textarea name="inspection_after_work" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
                 </div>
                 <div class="modal-footer">
+                    <button id="inspectionAfterWorkSave" type="submit" form="frm_save_job_data" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 </div>
             </div>
@@ -443,6 +491,12 @@
     <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     <script>
+
+function resetForm(){
+            $('input[type=hidden]').val('');
+            $("#frm_save_job_data")[0].reset();
+        }
+
         $(document).ready(function(){
             $('#item_quantity,#item_unit_price').change(function(){
                 var quantity    = parseInt($('#item_quantity').val());
@@ -577,7 +631,7 @@
                     // if ((!isNaN(storeItemId)) && storeItemId > 0) {
                     //     $('div#storeItemModal').modal('hide');
                     // }
-                    // resetForm();
+                     resetForm();
                     // storeItemTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
