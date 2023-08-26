@@ -242,9 +242,12 @@ return [
     'issue_for' => 'Order Quantity',
 
     //////////////////////////////////////////////////////////////////
-    ////////////////////////INVOICE//////////////////////////////////
+    ////////////////////////Purchases Invoices//////////////////////////////////
     'agree' => 'Agree',
+    'purchaseInvoices' => 'PurchaseInvoices',
+    'adding_invoice' => 'Adding Invoice',
     'add_invoice_elements' => 'Add Invoice Elements',
+    'show_purchaseInvoice' => 'Show PurchaseInvoice',
     'item_name' => 'Item Name',
     'required_quantity' => 'Required Quantity',
     'item_price' => 'Item Price',
@@ -289,6 +292,7 @@ return [
     'add_discount_val' => 'Add Discount',
     'rmv_discount_val' => 'Remove Discount',
     'rmv_discount_conf' => 'Are you sure to delete discount?',
+    'updated_accepting_purchaseInvoice' => 'Updated Accepting PurchaseInvoice',
 ////////////////////////////////////////////////////////////////////////////////
 
 

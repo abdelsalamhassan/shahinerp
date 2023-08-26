@@ -201,6 +201,7 @@ return [
     //////////////////////////////////////////////////////////////////
     ////////////////////////PURCHASE REQUESTS//////////////////////////////////
     'purchase_requester_ar' => 'جهة الشراء - عربي',
+    'purchaseInvoices' => 'فواتير المشتريات',
     'purchase_requester_en' => 'جهة الشراء - إنجليزي',
     'adding_invoice' => 'اضافة فاتورة',
     'show_purchaseInvoice' => 'محتويات فاتورة المشتريات',
@@ -275,12 +276,13 @@ return [
 
 
     //////////////////////////////////////////////////////////////////
-    ////////////////////////INVOICE//////////////////////////////////
+    ////////////////////////Purchases Invoices//////////////////////////////////
     'agree' => 'موافقة',
     'add_invoice_elements' => 'إضافة عناصر الفاتورة',
     'adding_invoice_item' => 'اضافة أصناف الفاتورة',
     'adding_invoiceItem' => 'اضافة أصناف الفاتورة',
     'adding_invoice_service' => 'اضافة خدمات الفاتورة',
+    'show_purchaseInvoice' => 'محتويات فاتورة المشتريات',
     'edit_invoice' => 'تعديل فاتورة',
     'item_name' => 'إسم الصنف',
     'required_quantity' => 'الكمية المطلوبة',
@@ -336,6 +338,9 @@ return [
     'please_remove_discount_before_adding_service' => 'الرجاء ازالة الخصم قبل اضافة الصنف',
     'service_added_before' => 'تمت إضافة هذة الخدمة مسبقا للفاتورة',
     'purchaseInvoice_does_not_belongs_to_you' => 'الفاتورة غير خاصة بك',
+    'updated_accepting_purchaseInvoice' => 'تم تعديل حالة الموافقة على فاتورة الشراء',
+    'failed_update_accepting_purchaseInvoice' => 'فشلت عملية تعديل حالة الموافقة على فاتورة الشراء',
+
 
     //////////////////////////////////////////////////////////////////////////////
 

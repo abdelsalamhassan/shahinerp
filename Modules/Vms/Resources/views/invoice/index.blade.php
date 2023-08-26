@@ -83,7 +83,7 @@
                 </div>
                 <!-- /Form Row -->
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn1" form="invoiceForm" class="btn btn-primary fa fa-plus" style="height: 40px;"></button>
+                    <button type="submit" id="saveBtn1" form="invoiceForm" class="btn btn-primary fa fa-plus" style="height: 40px;width: 150px;"></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal" style="width: 150px;">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
