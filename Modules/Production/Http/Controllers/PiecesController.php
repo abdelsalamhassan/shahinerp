@@ -71,6 +71,11 @@ class PiecesController extends Controller
             $qbuilder->select('*');
             return DataTables::of($qbuilder)
                 ->addIndexColumn()
+                ->setRowAttr([
+                    'title' => function($piece) {
+                        return $piece->mark->name.' - '.$piece->barcode.' - '.$piece->status->name;
+                    },
+                ])
                 ->make(true);
         }else{
             $pageTitle  = "Pieces";
@@ -259,7 +264,9 @@ class PiecesController extends Controller
             'message'   => 'Action completed successfully'
         ];
 
-        $piece = Piece::with('mark.parts.buildingPart','mark.building.zone.job')->find($request->id);
+        $piece      = Piece::with('mark.parts.buildingPart','mark.building.zone.job','parts')->find($request->id);
+
+//        dd($piece->parts,$piece->parts->groupBy('part_id'),$piece->mark->parts);
         if((!Auth::user()->foreman) || (!Auth::user()->foreman->area)){
             $data=[
                 'success'   => false,
@@ -273,9 +280,13 @@ class PiecesController extends Controller
                         if (!Auth::user()->hasPermission('Preparation', 'Update')) {
                             abort(403);
                         }
+                        $pieceParts = $piece->parts->groupBy('part_id')->all();
                         if (empty($piece->preparation_date)) {
                             if (count($piece->mark->parts)) {
                                 foreach ($piece->mark->parts as $part) {
+                                    if(isset($pieceParts[$part->part_id]) && count($pieceParts[$part->part_id])==$part->quantity){
+                                        continue;
+                                    }
                                     $prepared = PreparedPart::where([
                                         'job_id' => $piece->mark->building->zone->job->id,
                                         'profile_size_id' => $part->buildingPart->profile_size_id,
@@ -284,10 +295,13 @@ class PiecesController extends Controller
                                         ['remaining', '>', 0],
                                     ])->oldest()->get();
                                     $remain = $prepared->sum('remaining');
-                                    if ($remain < $part->quantity) {
+                                    $qty = $part->quantity;
+                                    if(isset($pieceParts[$part->part_id]) && $part->quantity > count($pieceParts[$part->part_id])){
+                                        $qty = $part->quantity - count($pieceParts[$part->part_id]);
+                                    }
+                                    if ($remain < $qty) {
                                         throw new \Exception("Available prepared quantity is not enough", 663);
                                     } else {
-                                        $qty = $part->quantity;
                                         foreach ($prepared as $prepItem) {
                                             if ($qty > 0) {
                                                 if ($prepItem->remaining >= $qty) {
@@ -711,6 +725,9 @@ class PiecesController extends Controller
                     } else {
                         $packing->update(['delivery_qc_status_id' => $request->inspection]);
                     }
+
+                    $open_delivery = $packing->deliveries()->whereNull('saved_at')->first();
+                    $data['redirect_url'] = route('deliveries.show',$open_delivery->id);
                     break;
                 case 'return':
                     if (!Auth::user()->hasPermission('Return QC', 'Update')) {
