@@ -105,8 +105,10 @@ class ReportController extends Controller
         $weldingPiece = Piece::with('mark','weldingUser','weldingArea')
             ->whereBetween('welding_date', [$start_date, $end_date])
             ->get();
-        $galvanizationPiece= Piece::with('mark','galvanizeSendUser','galvanizeReceiveUser')
+        $galvanizationSendPiece= Piece::with('mark','galvanizeSendUser')
             ->whereBetween('galvanize_send_date', [$start_date, $end_date])
+            ->get();
+        $galvanizationReceivePiece= Piece::with('mark','galvanizeReceiveUser')
             ->orWhereBetween('galvanize_receive_date', [$start_date, $end_date])
             ->get();
         $paintingPiece = Piece::with('mark','paintUser')
@@ -126,7 +128,7 @@ class ReportController extends Controller
         $shippingPiece = Piece::with('mark','shippingUser')
             ->whereBetween('shipping_date', [$start_date, $end_date])
             ->get();
-        $deliverygPiece = Piece::with('mark','deliveryUser')
+        $deliveryPiece = Piece::with('mark','deliveryUser')
             ->whereBetween('delivery_date', [$start_date, $end_date])
             ->get();
         $returnPiece = Piece::with('mark','returnUser')
@@ -138,29 +140,30 @@ class ReportController extends Controller
             $prepPiece          = $prepPiece->where('preparation_by', $request->foremen_id);
             $fitUpPiece         = $fitUpPiece->where('fit_up_by', $request->foremen_id);
             $weldingPiece       = $weldingPiece->where('welding_by', $request->foremen_id);
-            $galvanizationPiece = $galvanizationPiece->where(function($query) use ($request) {
-                $query->where('galvanize_send_by', $request->foremen_id)
-                    ->orWhere('galvanize_receive_by', $request->foremen_id);
+            $galvanizationSendPiece = $galvanizationSendPiece->where(function($query) use ($request) {
+                $query->where('galvanize_send_by', $request->foremen_id);
+            });
+            $galvanizationReceivePiece = $galvanizationReceivePiece->where(function($query) use ($request) {
+                $query->where('galvanize_receive_by', $request->foremen_id);
             });
             $paintingPiece      = $paintingPiece->where('paint_by', $request->foremen_id);
             $packingPiece       = $packingPiece->where('packing_by', $request->foremen_id);
             $storingInPiece     = $storingInPiece->where('storing_by', $request->foremen_id);
             $storingOutPiece    = $storingOutPiece->where('storing_by', $request->foremen_id);
             $shippingPiece      = $shippingPiece->where('shipping_by', $request->foremen_id);
-            $deliverygPiece     = $deliverygPiece->where('delivery_by', $request->foremen_id);
+            $deliveryPiece     = $deliveryPiece->where('delivery_by', $request->foremen_id);
             $returnPiece        = $returnPiece->where('return_by', $request->foremen_id);
-
-
         }
             $pieces = $prepPiece->concat($fitUpPiece)
                 ->concat($weldingPiece)
-                ->concat($galvanizationPiece)
+                ->concat($galvanizationSendPiece)
+                ->concat($galvanizationReceivePiece)
                 ->concat($paintingPiece)
                 ->concat($packingPiece)
                 ->concat($storingInPiece)
                 ->concat($storingOutPiece)
                 ->concat($shippingPiece)
-                ->concat($deliverygPiece)
+                ->concat($deliveryPiece)
                 ->concat($returnPiece);
 
         $totalWeight = collect($pieces)->sum(function ($piece) {

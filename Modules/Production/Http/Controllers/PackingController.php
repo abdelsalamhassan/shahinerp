@@ -457,15 +457,52 @@ class PackingController extends Controller
 
             $packing->pieces()->update(['status_id' => Status::where('name','Storing')->first()->id]);
 
-            foreach ($dvPieces as $piece)
-            {
-                ForemenLog::create([
-                    'item_id' => $piece->id,
-                    'item_type' => 'Piece',
-                    'status' => 'packing',
-                    'foremen_id' => Auth::id(),
-                ]);
+           if (count($packing->pieces) > 0 )
+           {
+               foreach ($dvPieces as $piece)
+               {
+                   ForemenLog::create([
+                       'item_id' => $piece->id,
+                       'item_type' => 'Piece',
+                       'status' => 'packing',
+                       'foremen_id' => Auth::id(),
+                   ]);
+               }
+           }
+            if (count($packing->metalItems) > 0 ) {
+                foreach ($packing->metalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
             }
+            if (count($packing->nonMetalItems) > 0 ) {
+                foreach ($packing->nonMetalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->sandwichPanels) > 0 ) {
+                foreach ($packing->sandwichPanels as $sandwich)
+                {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+
             DB::commit();
             return back()->with(['success_msg'=>'Packing has been saved successfully']);
         } catch (Exception $e) {
