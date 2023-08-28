@@ -118,8 +118,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn" form="foremanForm" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                    <button type="submit" id="saveBtn" form="foremanForm" class="btn btn-primary fa fa-plus" style="height: 40px; width: 130px;"></button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" style="width: 130px;">{{__('production::production.close')}}</button>
                 </div>
             </div>
         </div>
@@ -154,7 +154,7 @@
                 if (!isNaN(foreman_id) && foreman_id > 0) {
                     formData.append('_method', 'PUT');
                 }
-                console.log(foreman_id);
+                //console.log(foreman_id);
 
                 $.ajax({
                     data:formData, //get all values from Form and then pass this Form to URL.
@@ -166,18 +166,18 @@
                     cache: false,
                     success: function (data) {
                         if (data.success) {
-                            showSuccess("Success", data.message);
-                        }
-                        $('#foremanForm').each(function () {
-                            $('input#foreman_id').val('');
-                            this.reset();
+                            $('#foremanForm')[0].reset();
+                            // $('input#foreman_id').val('');
+                            $('select#user_id').trigger('change');
+                            $('select#area_id').trigger('change');
                             //this condition for hidding Form after Updating data.
                             if(!isNaN(foreman_id) && foreman_id >0)
                             {
                                 $('#foremanModel').modal('hide');
                             }
-                        });
-                        foremanTbl.draw();
+                            showSuccess("Success", data.message);
+                            foremanTbl.draw();
+                        }
                     },
                     error: function (error) {
                         var err = JSON.parse(error.responseText);
