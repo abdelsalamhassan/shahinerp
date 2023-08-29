@@ -2,6 +2,10 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\InventoryProject;
+use App\Models\Store3\BoardOut;
+use App\Models\Store4\MetalOut;
+use App\Models\Store4\NonMetalOut;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -258,14 +262,11 @@ class PiecesController extends Controller
                 Rule::in(['preparation','fitup', 'welding', 'galvanization_send', 'galvanization_receive', 'shipping', 'paint','packing','storing', 'delivery', 'return'])
             ]
         ]);
-
         $data=[
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
-
         $piece      = Piece::with('mark.parts.buildingPart','mark.building.zone.job','parts')->find($request->id);
-
 //        dd($piece->parts,$piece->parts->groupBy('part_id'),$piece->mark->parts);
         if((!Auth::user()->foreman) || (!Auth::user()->foreman->area)){
             $data=[
@@ -429,6 +430,7 @@ class PiecesController extends Controller
                             $q->where('packing_id', $request->packing_id)->whereNotNull('saved_at')->where('out_qc_check', 1);
                         })->get();
                         $packing = Packing::where('id', $request->packing_id)->first();
+
                         foreach ($pieces as $piece) {
                             if (empty($piece->shipping_date) &&
                                 (
@@ -446,7 +448,7 @@ class PiecesController extends Controller
                                     ForemenLog::create([
                                         'item_id' => $piece->id,
                                         'item_type' => 'Piece',
-                                        'status' => 'storingOut',
+                                        'status' => 'Shipping',
                                         'foremen_id' => Auth::id(),
                                     ]);
                                 }
@@ -455,6 +457,45 @@ class PiecesController extends Controller
                         $packing->update([
                             'is_shipping' => 1,
                         ]);
+
+                        // Get Project and there accessory and sandwich panel to add log for them
+                        $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
+                        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+                            $query->where('packing_id' , $request->packing_id);
+                        })->has('product')->with(['product'])->latest()->get();
+                        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+                            $query->where('packing_id' , $request->packing_id);
+                        })->has('product')->with(['product'])->latest()->get();
+                        $sandwiches = BoardOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+                            $query->where('packing_id' , $request->packing_id);
+                        })->has('product')->with(['product'])->latest()->get();
+                        foreach ($metals as $metal)
+                        {
+                            ForemenLog::create([
+                                'item_id' => $metal->id,
+                                'item_type' => 'Accessory Metal',
+                                'status' => 'Shipping Receive',
+                                'foremen_id' => Auth::id(),
+                            ]);
+                        }
+                        foreach ($nonMetals as $nonMetal)
+                        {
+                            ForemenLog::create([
+                                'item_id' => $nonMetal->id,
+                                'item_type' => 'Accessory Non Metal',
+                                'status' => 'Shipping Receive',
+                                'foremen_id' => Auth::id(),
+                            ]);
+                        }
+                        foreach ($sandwiches as $sandwich)
+                        {
+                            ForemenLog::create([
+                                'item_id' => $sandwich->id,
+                                'item_type' => 'SandwichPanel',
+                                'status' => 'Shipping Receive',
+                                'foremen_id' => Auth::id(),
+                            ]);
+                        }
                         break;
                     default:
                         throw new \Exception('Incorrect action performed',663);
@@ -516,9 +557,9 @@ class PiecesController extends Controller
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
-        $piece = Piece::with('mark','parts.preparedPart')->find($request->id);
+        $piece   = Piece::with('mark','parts.preparedPart')->find($request->id);
         $packing = Packing::where('id' , $request->packing_id)->first();
-        $pieces = Piece::whereHas('packing', function ($q) use ($request) {
+        $pieces  = Piece::whereHas('packing', function ($q) use ($request) {
             $q->where('packing_id',$request->packing_id);
         })->get();
         try {

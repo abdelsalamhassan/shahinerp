@@ -2,6 +2,8 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\InventoryProject;
+use App\Models\Store3\BoardOut;
 use App\Models\Store4\MetalOut;
 use App\Models\Store4\NonMetalOut;
 use Carbon\Carbon;
@@ -148,6 +150,17 @@ class DeliveryController extends Controller
             $query->where('packing_id' , $request->packing_id);
         })->where('status_id' , 9)->get();
 
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
+        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+               $query->where('packing_id' , $request->packing_id);
+        })->has('product')->with(['product'])->latest()->get();
+        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+            $query->where('packing_id' , $request->packing_id);
+        })->has('product')->with(['product'])->latest()->get();
+        $sandwiches = BoardOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+            $query->where('packing_id' , $request->packing_id);
+        })->has('product')->with(['product'])->latest()->get();
+
         if($packing_exists) {
             return back()->withErrors(['error'=>'Packing Already Exist']);
         }else{
@@ -160,6 +173,46 @@ class DeliveryController extends Controller
                     $piece->save();
                 }
                 $delivery->packing()->attach($request->packing_id);
+//                    foreach ($packingPieces as $piece)
+//                    {
+//                        ForemenLog::create([
+//                            'item_id' => $piece->id,
+//                            'item_type' => 'Piece',
+//                            'status' => 'Delivery',
+//                            'foremen_id' => Auth::id(),
+//                        ]);
+//                    }
+
+                    foreach ($metals as $metal)
+                    {
+                        ForemenLog::create([
+                            'item_id' => $metal->id,
+                            'item_type' => 'Accessory Metal',
+                            'status' => 'Delivery',
+                            'foremen_id' => Auth::id(),
+                        ]);
+                    }
+
+                    foreach ($nonMetals as $nonMetal)
+                    {
+                        ForemenLog::create([
+                            'item_id' => $nonMetal->id,
+                            'item_type' => 'Accessory Non Metal',
+                            'status' => 'Delivery',
+                            'foremen_id' => Auth::id(),
+                        ]);
+                    }
+
+                    foreach ($sandwiches as $sandwich)
+                    {
+                        ForemenLog::create([
+                            'item_id' => $sandwich->id,
+                            'item_type' => 'SandwichPanel',
+                            'status' => 'Delivery',
+                            'foremen_id' => Auth::id(),
+                        ]);
+                    }
+
                 DB::commit();
                 return back()->with(['success_msg'=>'Packing have been added to delivery successfully']);
             } catch (Exception $e) {
