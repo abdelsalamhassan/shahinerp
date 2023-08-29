@@ -89,7 +89,6 @@ class ReportController extends Controller
         return view('production::reports.qc',compact('start_date','end_date','pieces','totalWeight'));
     }
 
-
     public function foremenReport(Request $request)
     {
         $start_date = Carbon::parse($request->start_date);
@@ -148,10 +147,10 @@ class ReportController extends Controller
             });
             $paintingPiece      = $paintingPiece->where('paint_by', $request->foremen_id);
             $packingPiece       = $packingPiece->where('packing_by', $request->foremen_id);
-            $storingInPiece     = $storingInPiece->where('storing_by', $request->foremen_id);
-            $storingOutPiece    = $storingOutPiece->where('storing_by', $request->foremen_id);
+            $storingInPiece     = $storingInPiece->where('storing_in_by', $request->foremen_id);
+            $storingOutPiece    = $storingOutPiece->where('storing_out_by', $request->foremen_id);
             $shippingPiece      = $shippingPiece->where('shipping_by', $request->foremen_id);
-            $deliveryPiece     = $deliveryPiece->where('delivery_by', $request->foremen_id);
+            $deliveryPiece      = $deliveryPiece->where('delivery_by', $request->foremen_id);
             $returnPiece        = $returnPiece->where('return_by', $request->foremen_id);
         }
             $pieces = $prepPiece->concat($fitUpPiece)
