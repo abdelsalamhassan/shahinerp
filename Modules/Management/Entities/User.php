@@ -49,15 +49,22 @@ class User extends Authenticatable
 
     public function hasPermission($section, $action)
     {
-
         $actionData = Action::where('action_name', '=', $action)->first();
 
         if (!is_null($actionData)) {
             $actionId = $actionData->id;
-            $groups = $this->groups()->whereHas('sections', function ($query) use ($section,$actionId) {
-                $query->where('action_id', '=', $actionId);
+            $groups = $this->groups()->with('sections',function ($query) use ($section,$actionId) {
+                $query->whereHas('actions',function ($q)use($actionId){
+                    $q->where('action_id', '=', $actionId);
+                });
+                $query->where('section_name', '=', $section);
+            })->whereHas('sections', function ($query) use ($section,$actionId) {
+                $query->whereHas('actions',function ($q)use($actionId){
+                    $q->where('action_id', '=', $actionId);
+                });
                 $query->where('section_name', '=', $section);
             })->get();
+
             if (count($groups) > 0) {
                 return true;
             } elseif ($this->email == 'alisamy@alshahinmail.com' || $this->email == 'admin@admin.com' || $this->email == 'walidali@alshahinmail.com' || $this->email == 'alamir@alshahinmail.com') {
