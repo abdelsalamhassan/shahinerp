@@ -448,7 +448,7 @@ class PiecesController extends Controller
                                     ForemenLog::create([
                                         'item_id' => $piece->id,
                                         'item_type' => 'Piece',
-                                        'status' => 'Shipping',
+                                        'status' => 'Shipping Receive',
                                         'foremen_id' => Auth::id(),
                                     ]);
                                 }
