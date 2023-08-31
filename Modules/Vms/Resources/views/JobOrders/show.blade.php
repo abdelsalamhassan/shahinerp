@@ -65,7 +65,7 @@
                             </div> --}}
                             <div class="table-wrap">
                                 <div class="table-responsive">
-                                    <table id="orderWork" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
+                                    <table id="job_order_details" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
                                         <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>{{__('vms::vehicle.vjob_number')}}</th>
@@ -97,50 +97,41 @@
                                                 <td>{{$card->km_reading}}</td>
                                                 <td>{{$card->driver->employee_name}}</td>
                                                 <td>{{$card->driver->employee_id}}</td>
-                                                <td>{{$card->job_order_problem}}</td>
-                                                <td>{{$card->inspection_before_work}}</td>  
-                                                <td>{{$card->work_performed}}</td>           
-                                                <td>{{$card->inspection_after_work}}</td>
+                                                <td id="td_job_order_problem">{{$card->job_order_problem}}</td>
+                                                <td id="td_inspection_before_work">{{$card->inspection_before_work}}</td>  
+                                                <td id="td_work_performed">{{$card->work_performed}}</td>           
+                                                <td id="td_inspection_after_work">{{$card->inspection_after_work}}</td>
 
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
-                            <div class="seprator-block"></div>
                             <div class="form-wrap">
                                 <div class="form-body">
                                     <div class="row">
-                                        {{-- <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.job_order_problem')}}</label>
-                                            <textarea name="job_order_problem" id="job_order_problem" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->job_order_problem}}</textarea>
-                                        </div> --}}
-                                        {{-- <div style="text-align:{{($lang=='ar')?'left':'right'}};"> --}}
-                                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobOrderProblemModal" >
-                                                 <span>{{__('vms::vehicle.job_order_problem')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                                            </button>
-                                        {{-- </div> --}}
-                                        {{-- <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_before_work')}}</label>
-                                            <textarea name="inspection_before_work" id="inspection_before_work" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
-                                        </div> --}}
-                                        {{-- <div style="text-align:{{($lang=='ar')?'left':'right'}};"> --}}
-                                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionBeforeWorkModal" >
-                                                 <span>{{__('vms::vehicle.inspection_before_work')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                                            </button>
-                                            <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#workPerformedModal" >
-                                                <span>العمل المنجز</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                                           </button>
-                                           <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionAfterWorkModal" >
-                                            <span> الفحص والمعاينة النهائية</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                                           </button>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>
                             @if(!$card->is_closed)
                             <div class="seprator-block"></div>
-                            <h6>{{__('إضافة قطع الغيار والخدمات')}}</h6>
+                            <div>
+                                <h6 style="float:right;">{{__('إضافة قطع الغيار والخدمات')}}</h6>
+                                <div style="float:left">
+                                    <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobOrderProblemModal" >
+                                        <span>{{__('vms::vehicle.job_order_problem')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionBeforeWorkModal" >
+                                        <span>{{__('vms::vehicle.inspection_before_work')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#workPerformedModal" >
+                                    <span>العمل المنجز</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionAfterWorkModal" >
+                                <span> الفحص والمعاينة النهائية</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                                </button>
+                                </div>
+                            </div>
                             <hr class="light-grey-hr" />
                             <div  class="pills-struct">
                                 <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_add_work_menu">
@@ -172,7 +163,7 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">رقم المركبة</label>
-                                                        <select name="vehicle_id" readonly id="vehicle_id" class="form-control select2" >
+                                                        <select name="service_vehicle_id" readonly id="service_vehicle_id" class="form-control select2" >
                                                             @forelse($vehicles as $vehicle)
                                                                 <option value="{{$vehicle->id}}" {{--@if($vehicle->id == old('vehicle_id')) selected @endif --}}>{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
                                                             @empty
@@ -348,8 +339,8 @@
                                 @if(!$card->is_closed)
                                 <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/save" method="post" name="frm_save_job_data" id="frm_save_job_data">
                                     @csrf
-                                @endif
-                                    {{-- <div class="form-body">
+                                {{-- @endif
+                                    <div class="form-body">
                                         <div class="row">
                                             <div class="form-group col-md-6">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.work_performed')}}</label>
@@ -360,14 +351,14 @@
                                                 <textarea name="inspection_after_work" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($card->is_closed) disabled @endif>{{$card->inspection_after_work}}</textarea>
                                             </div>
                                         </div>
-                                    </div> --}}
+                                    </div>
                                 @if(!$card->is_closed)
                                     <div class="form-group mb-0 text-center">
                                         <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
                                             <span>{{__('vms::vehicle.save')}}</span>
                                             <i class="fa fa-save"></i>
                                         </button>
-                                    </div>
+                                    </div> --}}
                                 </form>
                                     @else
                                     <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/print" method="post" name="frm_print_job_data" id="frm_print_job_data">
@@ -414,10 +405,10 @@
                 </div>
                 <div class="modal-body">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.job_order_problem')}}</label>
-                    <textarea name="job_order_problem" id="job_order_problem" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
+                    <textarea name="job_order_problem" id="job_order_problem" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->job_order_problem}}</textarea>
                 </div>
                 <div class="modal-footer">
-                    <button id="jobOrderProblemSave" type="submit" form="frm_save_job_data" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+                    <button id="jobOrderProblemSave"   class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 </div>
             </div>
@@ -437,7 +428,7 @@
                     <textarea name="inspection_before_work" id="inspection_before_work" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
                 </div>
                 <div class="modal-footer">
-                    <button id="inspectionBeforeWorkSave" type="submit" form="frm_save_job_data" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+                    <button id="inspectionBeforeWorkSave"  class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 </div>
             </div>
@@ -453,10 +444,10 @@
                 </div>
                 <div class="modal-body">
                     <label class="control-label mb-10 text-left">العمل المنجز</label>
-                    <textarea name="work_performed" id="work_performed" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
+                    <textarea name="work_performed" id="work_performed" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->work_performed}}</textarea>
                 </div>
                 <div class="modal-footer">
-                    <button id="workPerformedSave" type="submit" form="frm_save_job_data" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+                    <button id="workPerformedSave" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 </div>
             </div>
@@ -472,10 +463,10 @@
                 </div>
                 <div class="modal-body">
                     <label class="control-label mb-10 text-left">الفحص والمعاينه النهائيه</label>
-                    <textarea name="inspection_after_work" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_before_work}}</textarea>
+                    <textarea name="inspection_after_work" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif>{{$card->inspection_after_work}}</textarea>
                 </div>
                 <div class="modal-footer">
-                    <button id="inspectionAfterWorkSave" type="submit" form="frm_save_job_data" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+                    <button id="inspectionAfterWorkSave"  class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 </div>
             </div>
@@ -493,8 +484,8 @@
     <script>
 
 function resetForm(){
-            $('input[type=hidden]').val('');
-            $("#frm_save_job_data")[0].reset();
+            // $('input[type=hidden]').val('');
+            // $("#frm_save_job_data")[0].reset();
         }
 
         $(document).ready(function(){
@@ -529,22 +520,25 @@ function resetForm(){
             });
 
             $('select#purchase_invoice_id').off('change').on('change',function(){
-                var invoiceID   = $(this).val();
-                var vehicleId   = $('#vehicle_id').val();
-                var csrf        = $('meta[name="csrf-token"]').attr('content');
+                var invoiceID   = parseInt($(this).val());
+                var vehicleId   = parseInt($('#service_vehicle_id').val());
                 // var quantity    = parseInt($('input#quantity').val());
                 $('select#invoice_service_id').empty();
                 $('input#service_unit').val('');
                 $('input#service_unit_price').val('');
                 $('input#service_total_price').val('');
-                invoiceItems = null;
-                if(invoiceID.length>0){
+                if(isNaN(invoiceID) || isNaN(vehicleId)){
+                    return false;
+                }else{
+                    invoiceItems = null;
                     $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
                         url : sys_base_url+'/vms/ExternalMaintenance/GetServiceItems',
                         type: 'POST',
                         dataType: 'json',
                         data: {
-                            _token      : csrf,
                             invoice_id  : invoiceID,
                             vehicle_id  : vehicleId
                         },
@@ -591,47 +585,29 @@ function resetForm(){
                     $('input#service_unit_price').val(parseFloat(invoiceItems[serviceIndex].unit_price));
                     $('input#service_quantity').val(parseFloat(invoiceItems[serviceIndex].quantity));
                     $('input#service_total_price').val(parseFloat(invoiceItems[serviceIndex].total_price));
-                    /*if(!isNaN(quantity)){
-                        $('input#total_price').val(quantity * parseFloat(invoiceItems[serviceIndex].unit_price));
-                    }*/
                 }
             });
 
-            /*$('input#quantity').change(function () {
-                var quantity    = parseInt($(this).val());
-                var unitPrice   = parseFloat($('input#unit_price').val());
-                if(!isNaN(quantity) && !isNaN(unitPrice)){
-                    var totalPrice = unitPrice*quantity;
-                    $('input#total_price').val(totalPrice);
-                }
-            });*/
 
-        // Save Job Data
-        $('form#frm_save_job_data').submit(function(e){
+        // Save Job Order Problem
+        $('button#jobOrderProblemSave').click(function(e){
             e.preventDefault();
-            //let storeItemId = parseInt($('input#storeItemId').val());
-            let url = $(this).attr('action');
-            console.log( $("input[name = 'name']").val());
+            let txt = $("textarea[name = 'job_order_problem']").val();
             $.ajax({
             type: 'post',
-            url ,
+            url : '{{ url('vms/JobOrders')}}/'+'{{$card->id}}/'+'save',
             data: {
                 '_token'                  : "{{csrf_token()}}" ,
-                //'id'                      : $("input[name = 'storeItemId']").val(),
-                'job_order_problem'       : $("textarea[name = 'job_order_problem']").val(),
-                'inspection_before_work'  : $("textarea[name = 'inspection_before_work']").val(),
-                'work_performed'          : $("textarea[name = 'work_performed']").val(),
-                'inspection_after_work'   : $("textarea[name = 'inspection_after_work']").val(),
-              //  '_method'                 : (!isNaN(storeItemId) && storeItemId > 0)?"PUT":"POST"
+                'job_order_problem'       : txt
             },
             success: function(data){
                   if (data.success) {
+                        $('td#td_job_order_problem').text(txt);
+                        $('div#jobOrderProblemModal').modal('hide');
                         showSuccess("Success", data.message);
+                        //$("#job_order_problem").val('');
                     }
-                    // if ((!isNaN(storeItemId)) && storeItemId > 0) {
-                    //     $('div#storeItemModal').modal('hide');
-                    // }
-                     resetForm();
+                   //  resetForm();
                     // storeItemTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
@@ -639,6 +615,100 @@ function resetForm(){
         
            })
          });
+
+        // Save Inspection Before Work
+         $('button#inspectionBeforeWorkSave').click(function(e){
+            e.preventDefault();
+            //let storeItemId = parseInt($('input#storeItemId').val());
+            // let url = "{{url('/vms/JobOrders')}}/{{$card->id}}/save"
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : '{{ url('vms/JobOrders')}}/'+'{{$card->id}}/'+'save',
+            data: {
+                '_token'                  : "{{csrf_token()}}" ,
+                'inspection_before_work'  : $("textarea[name = 'inspection_before_work']").val(),
+            },
+            success: function(data){
+                  if (data.success) {
+                        $('td#td_inspection_before_work').text($("textarea[name = 'inspection_before_work']").val());
+                        showSuccess("Success", data.message);
+                        $('div#inspectionBeforeWorkModal').modal('hide');
+
+                    }
+
+                   //  resetForm();
+                  // storeItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+         });
+
+         // Save Work Performed
+         $('button#workPerformedSave').click(function(e){
+            e.preventDefault();
+            //let storeItemId = parseInt($('input#storeItemId').val());
+            // let url = "{{url('/vms/JobOrders')}}/{{$card->id}}/save"
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : '{{ url('vms/JobOrders')}}/'+'{{$card->id}}/'+'save',
+            data: {
+                '_token'          : "{{csrf_token()}}" ,
+                'work_performed'  : $("textarea[name = 'work_performed']").val(),
+            },
+            success: function(data){
+                  if (data.success) {
+                        $('td#td_work_performed').text($("textarea[name = 'work_performed']").val());
+                        showSuccess("Success", data.message);
+                        $('div#workPerformedModal').modal('hide');
+                        //$("#work_performed").val('');
+
+                    }
+                    
+                   //  resetForm();
+                  // storeItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+         });
+
+          // Save inspection After Work
+          $('button#inspectionAfterWorkSave').click(function(e){
+            e.preventDefault();
+            //let storeItemId = parseInt($('input#storeItemId').val());
+            // let url = "{{url('/vms/JobOrders')}}/{{$card->id}}/save"
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : '{{ url('vms/JobOrders')}}/'+'{{$card->id}}/'+'save',
+            data: {
+                '_token'                 : "{{csrf_token()}}" ,
+                'inspection_after_work'  : $("textarea[name = 'inspection_after_work']").val(),
+            },
+            success: function(data){
+                  if (data.success) {
+                        $('td#td_inspection_after_work').text($("textarea[name = 'inspection_after_work']").val());
+                        showSuccess("Success", data.message);
+                        $('div#inspectionAfterWorkModal').modal('hide');
+                       // $("#inspection_after_work").val('');
+                   }
+
+                   //  resetForm();
+                  // storeItemTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+         });
+
+
+
 
 
          let orderWorkTbl = $('table#orderWork').DataTable({
@@ -752,6 +822,48 @@ function resetForm(){
         
            })
          });
+
+
+        //    //Delete Record
+        //    $('body').on('click', '.deleteJobOrders', function (e) {
+        //     e.preventDefault();
+        //     var clickedButton = $(this);
+        //     swal({
+        //         title: "هل تريد حقا حذف العنصر ؟",
+        //         text: "سيتم حذف العنصر نهائيا من النظام",
+        //         type: "warning",
+        //         showCancelButton: true,
+        //         dangerMode: true,
+        //         confirmButtonText: "حذف العنصر",
+        //         cancelButtonText: "إلغاء",
+        //         closeOnConfirm: false
+        //     }, function (isConfirmed) {
+        //         if (isConfirmed) {
+        //             let actionUrl = clickedButton.closest('form').attr('action');
+        //             $.ajax({
+        //                 headers: {
+        //                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        //                 },
+        //                 url: actionUrl,
+        //                 dataType: 'json',
+        //                 type: 'delete',
+        //                 success: function (data) {
+        //                     showSuccess('Success', data.message);
+        //                     jobOrderTbl.draw();
+        //                 },
+        //                 error: function (data) {
+        //                     showError('error', data.responseJSON.message);
+        //                 },
+        //                 complete: function () {
+        //                     $('body').unblock();
+        //                 }
+        //             });
+        //         } else {
+        //             return false;
+        //         }
+        //     });
+        // });
+
 
 
         });

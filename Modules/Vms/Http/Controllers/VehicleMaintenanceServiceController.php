@@ -36,7 +36,7 @@ class VehicleMaintenanceServiceController extends Controller
         $invoices            = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
         $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest()->select('store_suppliers.supplier_name_ar,vehicle_maintenance_services.*');
+        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest()->select('vehicle_maintenance_services.*');
         $pageTitle           = __('vms::vehicle.ext_maintenance');
         $lang      = app()->getLocale();
 
@@ -67,9 +67,9 @@ class VehicleMaintenanceServiceController extends Controller
             /* ->orderColumn('purchaseInvoiceService.service_description', function ($query, $order) {
                 $query->orderBy('purchase_invoice_services.service_description',$order);
               })  */
-            ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
-                $query->orderBy('purchase_requests.request_number',$order);
-              })
+            // ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
+            //     $query->orderBy('purchase_requests.request_number',$order);
+            //   })
             /* ->orderColumn('purchaseInvoiceService.invoice.supplier.supplier_name_ar', function ($query, $order) {
                 $query->orderBy('store_suppliers.supplier_name_ar',$order);
               }) */

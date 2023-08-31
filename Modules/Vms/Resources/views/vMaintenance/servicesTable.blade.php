@@ -13,7 +13,7 @@
                 <div class="panel-body">
                     <div class="table-wrap">
     <div class="table-responsive">
-        <table id="storeEntriesTable" class="table table-condensed table-hover table-bordered display txt-center" >
+        <table id="externalMaintenanceTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;">
             <thead class="bg-primary txt-light">
             <tr>
                 <th>#</th>
@@ -158,7 +158,7 @@
 @parent
     <script>
         $(document).ready(function(){
-            let storeEntriesTbl = $('table#storeEntriesTable').DataTable({
+            let storeEntriesTbl = $('table#externalMaintenanceTable').DataTable({
                 dom: 'Blfrtip',
                 buttons: [
                     //Copy Table
@@ -213,7 +213,12 @@
                 lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
                 processing: true,
                 serverSide: true,
-                ajax: window.location.href,//sys_base_url+'/strumis/customers',
+                ajax: {
+                    url:window.location.href,
+                    data : {
+                        table:'maintenance'
+                    }
+                },//sys_base_url+'/strumis/customers',
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},

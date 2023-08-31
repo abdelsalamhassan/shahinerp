@@ -490,7 +490,7 @@
         });
 
 
-                //Delete Record
+        //Delete Record
          $('body').on('click', '.deleteJobOrders', function (e) {
             e.preventDefault();
             var clickedButton = $(this);

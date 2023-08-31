@@ -36,7 +36,7 @@ class StoreItemIssueController extends Controller
         if(!Auth::user()->hasPermission('Store Issues','Read') && !Auth::user()->hasPermission('Store Issues','Create')){
             abort(403);
         }
-        $storeIssues    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
+        $storeIssues    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest()->select(['store_item_issues.*']);
         $pageTitle      = 'مخرجات المستودع';
         if(request()->ajax()){
             return DataTables::of($storeIssues)
@@ -44,17 +44,26 @@ class StoreItemIssueController extends Controller
                     if($storeIssue->storeItem){
                         return $storeIssue->storeItem->item_code;
                     }
-                    return '';
+                  //  return 'xxxxxxx';
                 })
                 ->editColumn('storeItem.itemType.item_type_en', function($storeIssue){
                     if($storeIssue->storeItem->itemType){
-                        return $storeIssue->storeItem->itemType->item_type_en;
+                        if(app()->getLocale() == 'en'){
+                            return $storeIssue->storeItem->itemType->item_type_en;
+                        }else{
+                            return  $storeIssue->storeItem->itemType->item_type_ar;
+                        }
+                        
                     }
                     return '';
                 })
                 ->editColumn('storeItem.itemUnit.item_unit_ar', function($storeIssue){
                     if($storeIssue->storeItem->itemUnit){
-                        return $storeIssue->storeItem->itemUnit->item_unit_ar;
+                        if(app()->getLocale() == 'en'){
+                            return $storeIssue->storeItem->itemUnit->item_unit_en;
+                        }else{
+                            return $storeIssue->storeItem->itemUnit->item_unit_ar;
+                        }
                     }
                     return '';
                 })
@@ -77,12 +86,12 @@ class StoreItemIssueController extends Controller
                     }
                     return '';
                 })
-                ->editColumn('created_at', function($storeIssue){
-                    if($storeIssue->created_at){
-                        return $storeIssue->created_at->format('Y-m-d H:i:s');
-                    }
-                    return '';
-                })
+                // ->editColumn('created_at', function($storeIssue){
+                //     if($storeIssue->created_at){
+                //         return $storeIssue->created_at->format('Y-m-d H:i:s');
+                //     }
+                //     return '';
+                // })
                 ->addColumn('tbl_options' , function ($storeIssue){
                     return '
                             '.($storeIssue->issue_attachment?'
