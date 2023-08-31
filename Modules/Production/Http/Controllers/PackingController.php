@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
-use Modules\Production\Entities\Log;
+use Modules\Production\Entities\PieceLog;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\QcStatus;
@@ -214,7 +214,7 @@ class PackingController extends Controller
                     'packing_qc_note'      => null
                 ]);
             }
-            $piecehistory                      = new Log();
+            $piecehistory                      = new PieceLog();
             $piecehistory ->loggable_id        = $piece->id;
             $piecehistory ->loggable_type      = 'Piece';
             $piecehistory ->action_type        = "Piece Deleted From Packing List";
@@ -549,7 +549,7 @@ class PackingController extends Controller
             $packing->save();
             foreach ($pieces as $piece)
             {
-                $piecehistory                      = new Log();
+                $piecehistory                      = new PieceLog();
                 $piecehistory ->loggable_id        = $piece->id;
                 $piecehistory ->loggable_type      = 'Piece';
                 $piecehistory ->action_type        = "Storing In";
@@ -634,7 +634,7 @@ class PackingController extends Controller
 
             foreach ($pieces as $piece)
             {
-                $piecehistory                      = new Log();
+                $piecehistory                      = new PieceLog();
                 $piecehistory ->loggable_id        = $piece->id;
                 $piecehistory ->loggable_type      = 'Piece';
                 $piecehistory ->action_type        = "Storing Out";

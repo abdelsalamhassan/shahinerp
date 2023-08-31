@@ -13,7 +13,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\ForemenLog;
-use Modules\Production\Entities\Log;
+use Modules\Production\Entities\PieceLog;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\QcStatus;
 use Modules\Vms\Entities\Vehicle;
@@ -242,7 +242,7 @@ class DeliveryController extends Controller
             try {
                 foreach ($packing->pieces as $piece)
                 {
-                    $piecehistory                      = new Log();
+                    $piecehistory                      = new PieceLog();
                     $piecehistory ->loggable_id        = $piece->id;
                     $piecehistory ->loggable_type      = 'Piece';
                     $piecehistory ->action_type        = "Piece Deleted From Delivery List ";

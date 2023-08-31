@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Auth;
 use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Length;
-use Modules\Production\Entities\Log;
+use Modules\Production\Entities\PieceLog;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\PiecePart;
 use Modules\Production\Entities\PreparedPart;
