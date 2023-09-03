@@ -18,6 +18,8 @@ class VehicleDriver extends Model
 {
     use SoftDeletes;
     protected $fillable = ['employee_id','employee_name_ar','employee_name_en','employee_mobile_number','employee_identity','added_by'];
+    protected $appends = ['employee_name'];
+
 
     protected function serializeDate(DateTimeInterface $date)
     {
@@ -38,10 +40,13 @@ class VehicleDriver extends Model
     /* Defineing accessors */
     public function getEmployeeNameAttribute(){
         if(app()->getLocale() == 'en'){
-            return $this->employee_name_en;
+            //return $this->employee_name_en;
+            return $this->employee_name_en.'-'.$this->employee_id;
         }else{
-            return $this->employee_name_ar;
+            //return $this->employee_name_ar;
+            return $this->employee_id.'-'. $this->employee_name_ar;
         }
+       // return $this->employee_name_en.' '.$this->employee_id .' - '. $this->employee_name_ar.' '.$this->employee_id;
     }
     /* End Of Defineing accessors */
 

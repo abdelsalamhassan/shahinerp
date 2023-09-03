@@ -242,6 +242,14 @@ return [
     'yes' => 'نعم',
     'no' => 'لا',
     'order_qty' => 'الكمية المطلوبة',
+    'Purchase Requisition Contents' => 'محتويات طلب الشراء',
+    'Purchace Requests' => 'طلبات الشراء',
+    'Add Purchase Request' => 'اضافه طلب شراء',
+    'Purchace Requester' => 'جهات الشراء',
+
+
+
+
 
 
     // waleeeeed
@@ -272,6 +280,8 @@ return [
     'total_amount' => 'الكميه الكليه',
     'assigned_amount' => 'الكميه المخصصه',
     'edit_material_type' => 'تعديل نوع المواد',
+    'Resource Supplier' => 'موارد الموردين',
+
 
 
     //////////////////////////////////////////////////////////////////
@@ -408,8 +418,11 @@ return [
     'addItemType' => 'إضافة نوع مواد',
     'ItemTypes' => 'انواع المواد',
     'ItemTypeAR' => 'نوع المادة - عربي',
-    'ItemTypeEN' => 'نوع المادة - عربي',
+    'ItemTypeEN' => 'نوع المادة - انجليزى',
     'ext_maintenance' => 'عمليات الصيانة الخارجية',
+    'Store Entry'     => 'مدخلات المستودع',
+    'Amount'                => 'الكميه',
+
 
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -570,18 +583,21 @@ return [
 
 ////////////Messages/////////////////////////
 
-'Record has been deleted successfully'                 => 'تمت عملية الحذف بنجاح',
-'The deletion has been failed'                         => 'فشلت عملية الحذف',
-'Record has been updated successfully'                 => 'تمت عملية التعديل بنجاح',
-'Updating has been failed'                             => 'فشلت عملية التعديل',
-'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
-'Adding has been failed'                               => 'فشلت عملية الاضافه',
-'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
-'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
-'This Record Not Found'                                => 'هذا العنصر غير موجود',
-'Vehicle Model Data Has Been Previously Entered'       => 'بيانات طراز المركبة تم إدخالها سابقا',
-'This Record Not Found'                                => 'هذا الملف غير موجود',
-
+'Record has been deleted successfully'                   => 'تمت عملية الحذف بنجاح',
+'The deletion has been failed'                           => 'فشلت عملية الحذف',
+'Record has been updated successfully'                   => 'تمت عملية التعديل بنجاح',
+'Updating has been failed'                               => 'فشلت عملية التعديل',
+'Record has been added successfully'                     => 'تمت عملية الاضافه بنجاح',
+'Adding has been failed'                                 => 'فشلت عملية الاضافه',
+'Do you want to delete this record'                      => 'هل تريد حقا حذف العنصر ؟',
+'The item will be permanently deleted from the system'   => 'سيتم حذف العنصر نهائيا من النظام',
+'This Record Not Found'                                  => 'هذا العنصر غير موجود',
+'Vehicle Model Data Has Been Previously Entered'         => 'بيانات طراز المركبة تم إدخالها سابقا',
+'This Record Not Found'                                  => 'هذا الملف غير موجود',
+'Do You Want To Delete This Record?'                     => 'هل تريد حقا حذف العنصر ؟',
+'This Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+'Delete Record'                                          => 'حذف العنصر',
+'Cancel'                                                 => 'إلغاء'
 
 
 

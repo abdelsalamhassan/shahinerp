@@ -7,6 +7,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\VehicleModel;
 use Modules\Vms\Entities\VehicleTrademark;
+use Modules\Vms\Entities\Vehicle;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
@@ -189,39 +190,46 @@ class VehicleModelController extends Controller
             'message'   => __('vms::vehicle.Vehicle Model Data Has Been Previously Entered'),
         ],500);
         }
-
-
-        $vehicleModel->vehicle_trademark_id = $request->vehicle_trademark_id;
-        $vehicleModel->vehicle_model_ar     = $request->vehicle_model_ar;
-        $vehicleModel->vehicle_model_en     = $request->vehicle_model_en;
-        $vehicleModel->updated_by           = Auth::id();
-        try{
-            if($vehicleModel->save()){
-                //return redirect(url('/vms/VehicleModels'))->with('success_msg','تمت عملية التعديل بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'errors'    => [],
-                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
-                ],200);
-            }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
-                return response()->json([
-                    'success'   => false,
-                    'status'    => 500,
-                    'errors'    => ['فشلت عملية التعديل'],
-                    'message'   => __('vms::vehicle.Updating has been failed'),
-                ],500);
-            }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
+        if($vehicleModel->vehicles->count()){
             return response()->json([
-                'success'   => false,
+                'success'   => true,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('vms::vehicle.Updating has been failed'),
+                'message'   => "You Can not Update This Record",                
             ],500);
-        }
+        }else{
+
+                $vehicleModel->vehicle_trademark_id = $request->vehicle_trademark_id;
+                $vehicleModel->vehicle_model_ar     = $request->vehicle_model_ar;
+                $vehicleModel->vehicle_model_en     = $request->vehicle_model_en;
+                $vehicleModel->updated_by           = Auth::id();
+                try{
+                    if($vehicleModel->save()){
+                        //return redirect(url('/vms/VehicleModels'))->with('success_msg','تمت عملية التعديل بنجاح');
+                        return response()->json([
+                            'success'   => true,
+                            'status'    => 200,
+                            'errors'    => [],
+                            'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                        ],200);
+                    }else{
+                        //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+                        return response()->json([
+                            'success'   => false,
+                            'status'    => 500,
+                            'errors'    => ['فشلت عملية التعديل'],
+                            'message'   => __('vms::vehicle.Updating has been failed'),
+                        ],500);
+                    }
+                }catch(\Throwable $e){
+                    Log::error($e->getMessage());
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                        'message'   => __('vms::vehicle.Updating has been failed'),
+                    ],500);
+                }
+           }
         
     }
 
@@ -242,30 +250,37 @@ class VehicleModelController extends Controller
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-        try{
-            if($vModel->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'message'   => __('vms::vehicle.Record has been deleted successfully'),                
-                ],200);
-            }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        if($vModel->vehicles->count()){
+            return response()->json([
+                'success'   => true,
+                'status'    => 500,
+                'message'   => "You Can not Delete This Record",                
+            ],500);
+        }else{
+            try{
+                if($vModel->delete()){
+                    //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'message'   => __('vms::vehicle.Record has been deleted successfully'),                
+                    ],200);
+                }else{
+                    //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'message'   =>  __('vms::vehicle.The deletion has been failed'),
                 ],500);
             }
-        }catch(\Throwable $e){
-            Log::error($e->getMessage());
-            return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'message'   =>  __('vms::vehicle.The deletion has been failed'),
-            ],500);
-        }
-        
+       }
     }
 }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use function intval;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class StoreItem extends Model
 {
@@ -22,6 +23,11 @@ class StoreItem extends Model
         'avg_unit_price',
         'added_by'
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');
@@ -61,7 +67,7 @@ class StoreItem extends Model
 
     public function itemTotalQuantity(){
 //        return StoreItemQuantity::where('store_item_id',$this->id)->whereNull('vehicle_id')->sum('quantity');
-        return intval($this->itemQuantities()->sum('available_quantity'));
+        return doubleval($this->itemQuantities()->sum('available_quantity'));
     }
 
     public function itemFreeQuantity(){
@@ -70,7 +76,7 @@ class StoreItem extends Model
     }
 
     public function itemReservedQuantity(){
-        return intval($this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity'));
+        return doubleval($this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity'));
     }
 
     /* Defineing accessors */

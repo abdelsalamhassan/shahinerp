@@ -240,6 +240,11 @@ return [
     'no' => 'No',
     'order_qty' => 'Order Quantity',
     'issue_for' => 'Order Quantity',
+    'Purchase Requisition Contents' => 'Purchase Requisition Contents',
+    'Purchace Requests' => 'Purchace Requests',
+    'Add Purchase Request' => 'Add Purchase Request',
+    'Purchace Requester' => 'Purchace Requester',
+
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////Purchases Invoices//////////////////////////////////
@@ -376,7 +381,7 @@ return [
     'free_amount' => 'Free amount',
     'assigned_amount' => 'Assigned amount',
     'edit_material_type' => 'Edit material type',
-
+    'Resource Supplier' => 'Resource Supplier',
 //////////////////////////////////StoreItemClassifications//////////////////////////////////
     'ItemClassificationEN' => 'Item Classification EN',
     'ItemClassificationAR' => 'Item Classification AR',
@@ -395,6 +400,9 @@ return [
     'ItemTypeAR' => 'Item Type AR',
     'ItemTypeEN' => 'Item Type EN',
     'ext_maintenance' => 'External Maintenance',
+    'Store Entry'     => 'Store Entry',
+    'Amount'          => 'Amount',
+
 
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -562,16 +570,21 @@ return [
 
 ////////////Messages/////////////////////////
 
-'Record has been deleted successfully'                 => 'Record has been deleted successfully',
-'The deletion has been failed'                         => 'The deletion has been failed',
-'Record has been updated successfully'                 => 'Record has been updated successfully',
-'Updating has been failed'                             => 'Updating has been failed',
-'Record has been added successfully'                   => 'Record has been added successfully',
-'Adding has been failed'                               => 'Adding has been failed',
-'Do you want to delete this record'                    => 'Do you want to delete this record',
-'The item will be permanently deleted from the system' => 'The item will be permanently deleted from the system',
-'Vehicle Model Data Has Been Previously Entered'       => 'Vehicle Model Data Has Been Previously Entered',
-'This Record Not Found'                                => 'This Record Not Found'
+'Record has been deleted successfully'                   => 'Record has been deleted successfully',
+'The deletion has been failed'                           => 'The deletion has been failed',
+'Record has been updated successfully'                   => 'Record has been updated successfully',
+'Updating has been failed'                               => 'Updating has been failed',
+'Record has been added successfully'                     => 'Record has been added successfully',
+'Adding has been failed'                                 => 'Adding has been failed',
+'Do you want to delete this record'                      => 'Do you want to delete this record',
+'The item will be permanently deleted from the system'   => 'The item will be permanently deleted from the system',
+'Vehicle Model Data Has Been Previously Entered'         => 'Vehicle Model Data Has Been Previously Entered',
+'This Record Not Found'                                  => 'This Record Not Found',
+'Do You Want To Delete This Record?'                     => 'Do You Want To Delete This Record?',
+'This Record will be permanently deleted from the system' => 'The Record will be permanently deleted from the system',
+'Delete Record'                                          => 'Delete Record',
+'Cancel'                                                 => 'Cancel'
+
 
    
 
