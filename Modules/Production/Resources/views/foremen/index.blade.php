@@ -53,7 +53,7 @@
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>
                 </div>
-                <!--  <div class="modal-body" > --!>
+                <!--  <div class="modal-body" > -->
                       <!-- Form Row -->
                 <div class="row" style="margin: auto;">
                     <div class="col-md-12">
@@ -94,7 +94,7 @@
                                                     <div class="form-group col-md-4" style="width: 500px !important;">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.select_area')}}</label>
 
-                                                        <select name="area_id" id="area_id" class="optional" required>
+                                                        <select name="area_id[]" id="area_id" class="optional" multiple required>
                                                             <option value=""></option>
 
                                                             @forelse($areas as $area)
@@ -250,7 +250,7 @@
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data:'id',name:'id',visible:false},
                     {data:'user.name',name:'user.name'},
-                    {data:'area.ar_name',name:'area.ar_name'},
+                    {data:'areas',name:'areas'},
                     {data:'creator.name',name:'creator.name'},
                     {data:'created_at',name:'created_at'},
                     {data:'options',name:'options'},
@@ -277,9 +277,9 @@
                         blockElement($('body'));
                     },
                     success: function (data) {
-                        $('input#foreman_id').val(data.id);
-                        $('select#area_id').val(data.area_id).trigger('change');
-                        $('select#user_id').val(data.user_id).trigger('change');
+                        $('input#foreman_id').val(data.foreman.id);
+                        $('select#area_id').val(data.areas).trigger('change');
+                        $('select#user_id').val(data.foreman.user_id).trigger('change');
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Modules\Management\Entities\Area;
 use Modules\Management\Entities\Foreman;
@@ -30,7 +31,7 @@ class FormenController extends Controller
         $pageTitle= __('production::production.all_foremen');
         $users= User::where('is_active',true)->latest()->get();
         $areas= Area::all();
-        $foremen= Foreman::with('area','user','creator');
+        $foremen= Foreman::with('areas','user','creator');
 
         if($request->ajax()){
             return DataTables::of($foremen)
@@ -47,7 +48,11 @@ class FormenController extends Controller
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>';
-                })
+                })->editColumn('areas',function($foreman){
+                    return implode(', ',$foreman->areas->pluck('ar_name')->toArray());
+                })/*->filterColumn('areas',function($foreman){
+                    return implode(', ',$foreman->areas->pluck('ar_name')->toArray());
+                })*/
                 ->rawColumns(['options'])
                 ->addIndexColumn()
                 ->make(true);
@@ -78,34 +83,38 @@ class FormenController extends Controller
             ],500);
         }
 
+        DB::beginTransaction();
         try {
         $foreman= Foreman::create([
-            'area_id'=> request('area_id'),
             'user_id'=> request('user_id'),
             'created_by'=> auth()->user()->id
         ]);
-        if ($foreman) {
-            return response()->json([
-                'success'   => true,
-                'status'    => 200,
-                'errors'    => [],
-                'message'   => __('production::production.added_successfully'),
-            ],200);
+        $foreman->areas()->sync($request->area_id);
+        DB::commit();
+        return response()->json([
+            'success'   => true,
+            'status'    => 200,
+            'errors'    => [],
+            'message'   => __('production::production.added_successfully'),
+        ],200);
+        /*if ($foreman) {
         } else {
+
+        }*/
+    }catch (\Throwable $e){
+            DB::rollBack();
+            Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
                 'message'   => __('production::production.add_failed'),
             ],500);
-        }
-    }catch (\Throwable $e){
-        Log::error($e->getMessage());
-        return response()->json([
+        /*return response()->json([
         'success'   => false,
         'status'    => 500,
         'errors'    => ['Unexpected error occured, kindly contact system admin'],
-        ],500);
+        ],500);*/
         }
     }
 
@@ -120,8 +129,10 @@ class FormenController extends Controller
             abort(403);
         }
         //$users= User::where('is_active',true)->latest()->get();
-        $foreman= Foreman::with('area','user','creator')->find($request->id);
-        return response()->json($foreman);
+        $foreman= Foreman::with('areas','user','creator')->find($request->id);
+        $areas  = $foreman->areas->pluck('id')->toArray();
+        $data = compact('foreman','areas');
+        return response()->json($data);
     }
 
     /**
@@ -136,9 +147,11 @@ class FormenController extends Controller
             abort(403);
         }
 
-        $foreman= Foreman::find($request->foreman_id);
-
-        if($foreman->area_id == $request->area_id && $foreman->user_id == $request->user_id)
+        $foreman= Foreman::with('areas')->find($request->foreman_id);
+        $foreman_areas = $foreman->areas->pluck('id')->toArray();
+        $new_areas = $request->area_id;
+        $areas_diff = array_merge(array_diff($new_areas,$foreman_areas),array_diff($foreman_areas,$new_areas));
+        if($foreman->user_id == $request->user_id  && !count($areas_diff))
         {
             return response()->json([
                 'success'   => false,
@@ -148,7 +161,7 @@ class FormenController extends Controller
             ],500);
         }
 
-        $duplicateForeman= Foreman::where('user_id',$request->user_id)->first();
+        $duplicateForeman= Foreman::where('user_id',$request->user_id)->where('id','!=',$request->foreman_id)->first();
         if($duplicateForeman)
         {
             return response()->json([
@@ -158,31 +171,31 @@ class FormenController extends Controller
                 'message'   => __('you already added that Foreman before'),
             ],500);
         }
-        $foreman->area_id= $request->area_id;
-        $foreman->user_id= $request->user_id;
-        $foreman->updated_by= auth()->user()->id;
+        DB::beginTransaction();
         try {
-            if ($foreman->save()) {
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'errors'    => [],
-                    'message'   => __('production::production.updated_successfully'),
-                ],200);
-            }else {
-                return response()->json([
-                    'success'   => false,
-                    'status'    => 500,
-                    'errors'    => ['فشلت عملية التعديل'],
-                    'message'   =>  __('production::production.update_failed'),
-                ],500);
+
+            $foreman->user_id= $request->user_id;
+            $foreman->updated_by= auth()->user()->id;
+            $foreman->save();
+            if(count($areas_diff)){
+                $foreman->areas()->sync($request->area_id);
             }
+            DB::commit();
+
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('production::production.updated_successfully'),
+            ],200);
         }catch (\Throwable $e){
+            DB::rollBack();
             Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   =>  __('production::production.update_failed'),
             ],500);
         }
 

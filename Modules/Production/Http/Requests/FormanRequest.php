@@ -17,7 +17,7 @@ class FormanRequest extends FormRequest
     public function rules()
     {
         return [
-            'area_id'=>'bail|required|exists:areas,id',
+            'area_id'=>'bail|required|array|exists:areas,id',
             'user_id'=>'required|exists:users,id'
         ];
     }
