@@ -299,12 +299,13 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('PurchaseInvoices/{purchaseInvoice}/addService','PurchaseInvoiceController@addPurchaseInvoiceService')->name('PurchaseInvoice.addPurchaseInvoiceService');
     Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice')->name('PurchaseInvoice.savePurchaseInvoice');
 
+    Route::get('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@show')->name('PurchaseInvoice.show');
+
     Route::post('PurchaseInvoices/{purchaseInvoice}', function() {
         if(Input::get('PurchaseInvoices/{purchaseInvoice}/save')) { 		$action = 'savePurchaseInvoice';}
         elseif(Input::get('PurchaseInvoices/{purchaseInvoice}/approve')) { 		$action = 'approvePurchaseInvoice'; 	}
         return App::make('PurchaseInvoiceController')->$action(); });
 
-    Route::get('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@show')->name('PurchaseInvoice.show');
 
     Route::put('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@update')->name('PurchaseInvoice.update');
     Route::get('PurchaseInvoices/{purchaseInvoice}/download','PurchaseInvoiceController@downloadInvoiceAttachment')->name('PurchaseInvoice.downloadInvoiceAttachment');

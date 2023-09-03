@@ -18,7 +18,6 @@
                             <h5 class="modal-title" id="modalHeading"></h5>
                         </div>
 
-
                         <div class="modal-body">
                             <div class="form-wrap">
                                 <form id="invoiceItemForm" action="" method="post">
@@ -31,7 +30,7 @@
                                                     {{__('vms::vehicle.item_name')}}
                                                     <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Store Item" id="add_store_item_modal_btn"></i>
                                                 </label>
-                                                <select name="store_item_id" id="store_item_id" required class="select2 optional" style="direction: ltr">
+                                                <select name="store_item_id" id="store_item_id" tabindex="1" required class="select2 optional" style="direction: ltr">
                                                     <option></option>
                                                     @forelse($storeItems as $storeItem)
                                                         <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
@@ -46,29 +45,29 @@
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
-                                                <input name="quantity" id="item_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                <input name="quantity" id="item_quantity" tabindex="1" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
-                                                <input name="unit_price_without_vat" id="item_unit_price_without_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
+                                                <input name="unit_price_without_vat" id="item_unit_price_without_vat" tabindex="1" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                <input name="vat_percentage" id="item_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
+                                                <input name="vat_percentage" id="item_vat_percentage" tabindex="1" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
-                                                <input name="unit_price_vat_amount" readonly id="item_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
+                                                <input name="unit_price_vat_amount" tabindex="1" readonly id="item_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price_with_vat')}}</label>
-                                                <input name="unit_price" readonly id="item_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
+                                                <input name="unit_price" tabindex="1" readonly id="item_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
                                             </div>
                                         </div>
                                         <div class="row"  >
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester')}}</label>
-                                                <select name="purchase_requester_id" id="item_purchase_requester_id" class="select2 optional form-control" >
+                                                <select name="purchase_requester_id" tabindex="1" id="item_purchase_requester_id" class="select2 optional form-control" >
                                                     <option></option>
                                                     @forelse($requesters as $requester)
                                                         <option value="{{$requester->id}}" @if($requester->id == old('purchase_requester_id')) selected @endif>{{$requester->purchase_requester_ar }}</option>
@@ -78,7 +77,7 @@
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
-                                                <select name="purchase_request_id" id="item_purchase_request_id" class="select2 optional form-control" {{--required--}}>
+                                                <select name="purchase_request_id" tabindex="1" id="item_purchase_request_id" class="select2 optional form-control" {{--required--}}>
                                                     <option></option>
                                                     @forelse($requests as $request)
                                                         <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
@@ -88,7 +87,7 @@
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_no')}}</label>
-                                                <select name="vehicle_id" id="item_vehicle_id" class="select2 optional form-control" >
+                                                <select name="vehicle_id" id="item_vehicle_id" tabindex="1" class="select2 optional form-control" >
                                                     <option></option>
                                                     @forelse($vehicles as $vehicle)
                                                         <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
@@ -98,17 +97,17 @@
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_no_vat')}}</label>
-                                                <input name="total_price_without_vat" readonly id="item_total_price_without_vat" class="form-control" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price_without_vat')){{ old('total_price_without_vat') }}@else{{'1.00'}}@endif" >
+                                                <input name="total_price_without_vat" tabindex="1" readonly id="item_total_price_without_vat" class="form-control" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price_without_vat')){{ old('total_price_without_vat') }}@else{{'1.00'}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
-                                                <input name="total_price" class="form-control" readonly id="item_total_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
+                                                <input name="total_price" tabindex="1" class="form-control" readonly id="item_total_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="form-group col-md-4">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
-                                                <textarea name="item_notes" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                                <textarea name="item_notes" tabindex="1" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -138,14 +137,14 @@
                                         <div class="row">
                                             <div class="form-group col-md-2" style="margin-top: -20px;">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>
-                                                <input type="text" name="service_description" id="service_description" required class="form-control input-sm" value="@if(old('service_description')){{ old('service_description') }}@endif"/>
+                                                <input type="text" tabindex="1" name="service_description" id="service_description" required class="form-control input-sm" value="@if(old('service_description')){{ old('service_description') }}@endif"/>
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit')}}</label>
-                                                <select name="unit_id" id="unit_id" required class="select2" style="direction: ltr">
-                                                    <option></option>
+                                                <select name="unit_id" tabindex="2" id="unit_id" required class="select2" style="direction: ltr">
+                                                    <option ></option>
                                                     @forelse($units as $unit)
-                                                        <option value="{{$unit->id}}" @if($unit->id == old('unit_id')) selected @endif>
+                                                        <option  value="{{$unit->id}}" @if($unit->id == old('unit_id')) selected @endif>
                                                             {{ $unit->item_unit_name }}
                                                         </option>
                                                     @empty
@@ -154,25 +153,25 @@
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
-                                                <input name="quantity" id="service_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                <input name="quantity" tabindex="3" id="service_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
-                                                <input name="unit_price_without_vat" id="service_unit_price_without_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
+                                                <input name="unit_price_without_vat" tabindex="3" id="service_unit_price_without_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                <input name="vat_percentage" id="service_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
+                                                <input name="vat_percentage" tabindex="4" id="service_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
-                                                <input name="unit_price_vat_amount" readonly id="service_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
+                                                <input name="unit_price_vat_amount" tabindex="5" readonly id="service_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester')}}</label>
-                                                <select name="purchase_requester_id" id="service_purchase_requester_id" class="select2 optional form-control" >
+                                                <select name="purchase_requester_id" tabindex="6" id="service_purchase_requester_id" class="select2 optional form-control" >
                                                     <option></option>
                                                     @forelse($requesters as $requester)
                                                         <option value="{{$requester->id}}" @if($requester->id == old('purchase_requester_id')) selected @endif>{{$requester->purchase_requester_ar }}</option>
@@ -180,9 +179,9 @@
                                                     @endforelse
                                                 </select>
                                             </div>
-                                            <div class="form-group col-md-2"  >
+                                            <div class="form-group col-md-2" >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
-                                                <select name="purchase_request_id" name="service_purchase_request_id" class="select2 optional form-control" {{--required--}}>
+                                                <select name="purchase_request_id" tabindex="7" name="service_purchase_request_id" class="select2 optional form-control" {{--required--}}>
                                                     <option></option>
                                                     @forelse($requests as $request)
                                                         <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
@@ -192,7 +191,7 @@
                                             </div>
                                             <div class="form-group col-md-2"  >
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_no')}}</label>
-                                                <select name="vehicle_id" id="service_vehicle_id" class="select2 optional form-control" >
+                                                <select name="vehicle_id" tabindex="8" id="service_vehicle_id" class="select2 optional form-control" >
                                                     <option></option>
                                                     @forelse($vehicles as $vehicle)
                                                         <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
@@ -202,22 +201,22 @@
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price_with_vat')}}</label>
-                                                <input name="unit_price" readonly id="service_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1'}}@endif" >
+                                                <input name="unit_price" tabindex="9" readonly id="service_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1'}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_no_vat')}}</label>
-                                                <input name="total_price_without_vat" id="service_total_price_without_vat" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price_without_vat')){{ old('total_price_without_vat') }}@else{{'1'}}@endif" >
+                                                <input name="total_price_without_vat" tabindex="10" id="service_total_price_without_vat" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price_without_vat')){{ old('total_price_without_vat') }}@else{{'1'}}@endif" >
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
-                                                <input name="total_price" id="service_total_price" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1'}}@endif" >
+                                                <input name="total_price" tabindex="11" id="service_total_price" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1'}}@endif" >
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="form-group col-md-4">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
-                                                <textarea name="service_notes" id="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                                <textarea name="service_notes" tabindex="12" id="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -453,49 +452,49 @@
                             <div class="panel-wrapper collapse in">
                                 <div class="panel-body">
                                     <hr class="light-grey-hr" />
-                                    <table class="table table-condensed table-bordered align-center" style="width: 30%;">
+                                    <table id="tbl_addDiscount" class="table table-condensed table-bordered align-center" style="width: 30%;">
                                         @if($purchaseInvoice->total_discount > 0)
                                             <tr>
                                                 <td style="width: 40%">{{__('vms::vehicle.total_amount')}}</td>
-                                                <td style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_before_discount)}}</td>
+                                                <td id="total_amount_before_discount" style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_before_discount)}}</td>
                                                 <td>{{__('vms::vehicle.sar')}}</td>
                                             </tr>
                                             <tr>
                                                 <td>{{__('vms::vehicle.discount_val')}}</td>
-                                                <td class="text-center">{{floatval($purchaseInvoice->total_discount)}}</td>
+                                                <td id="total_discount" class="text-center">{{floatval($purchaseInvoice->total_discount)}}</td>
                                                 <td>{{__('vms::vehicle.sar')}}</td>
                                             </tr>
                                             @else
                                             <tr>
                                                 <td style="width: 40%">{{__('vms::vehicle.total_amount')}}</td>
-                                                <td style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_without_vat)}}</td>
+                                                <td id="total_amount_without_vat" style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_without_vat)}}</td>
                                                 <td>{{__('vms::vehicle.sar')}}</td>
                                             </tr>
                                             <tr>
                                                 <td>{{__('vms::vehicle.discount_val')}}</td>
-                                                <td class="text-center">{{floatval($purchaseInvoice->total_discount)}}</td>
+                                                <td id="total_discount"  class="text-center">{{floatval($purchaseInvoice->total_discount)}}</td>
                                                 <td>{{__('vms::vehicle.sar')}}</td>
                                             </tr>
 
                                         @endif
                                         <tr>
                                             <td style="width: 40%">{{__('vms::vehicle.total_no_vat')}}</td>
-                                            <td style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_without_vat)}}</td>
+                                            <td id="total_amount_without_vat" style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_without_vat)}}</td>
                                             <td>{{__('vms::vehicle.sar')}}</td>
                                         </tr>
                                         <tr>
                                             <td>{{__('vms::vehicle.vat_percentage')}}</td>
-                                            <td class="text-center">{{floatval($purchaseInvoice->vat_percentage)}}</td>
+                                            <td id="vat_percentage" class="text-center">{{floatval($purchaseInvoice->vat_percentage)}}</td>
                                             <td>{{__('vms::vehicle.sar')}}</td>
                                         </tr>
                                         <tr>
                                             <td>{{__('vms::vehicle.vat_amount')}}</td>
-                                            <td class="text-center">{{floatval($purchaseInvoice->vat_amount)}}</td>
+                                            <td id="vat_amount" class="text-center">{{floatval($purchaseInvoice->vat_amount)}}</td>
                                             <td>{{__('vms::vehicle.sar')}}</td>
                                         </tr>
                                         <tr>
                                             <td>{{__('vms::vehicle.total_with_vat')}}</td>
-                                            <td class="text-center">{{floatval($purchaseInvoice->total_amount)}}</td>
+                                            <td id="total_amount" class="text-center">{{floatval($purchaseInvoice->total_amount)}}</td>
                                             <td>{{__('vms::vehicle.sar')}}</td>
                                         </tr>
                                     </table>
@@ -513,7 +512,7 @@
                                                     </div>
 
                                                     @if(!$purchaseInvoice->is_saved)
-                                                        <div class="form-group">
+                                                        <div class="form-group" id="div_form_actions">
                                                             <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
                                                                 <span>{{__('vms::vehicle.save_invoice_data')}}</span>
                                                                 <i class="fa fa-save"></i>
@@ -524,10 +523,10 @@
                                                                     <i class="fa fa-times"></i>
                                                                 </a>
                                                             @else
-                                                            <button type="button" id="btn_add_discount" class="btn btn-primary btn-icon btn-icon-anim">
-                                                                <span>{{__('vms::vehicle.add_discount_val')}}</span>
-                                                                <i class="fa fa-scissors"></i>
-                                                            </button>
+                                                                <button type="button" id="btn_add_discount" class="btn btn-primary btn-icon btn-icon-anim">
+                                                                    <span>{{__('vms::vehicle.add_discount_val')}}</span>
+                                                                    <i class="fa fa-scissors"></i>
+                                                                </button>
                                                             @endif
                                                         </div>
                                                     @endif
@@ -600,8 +599,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" id="addDiscountBtn" form="addDiscountForm" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                    <button type="submit" id="addDiscountBtn" form="addDiscountForm" class="btn btn-primary btn-icon-anim" style="width: 100px"> </button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" style="width: 100px;">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -700,18 +699,20 @@
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
                 }
             });
-            $('button#btn_add_discount').click(function(){
+            $('body').on('click','button#btn_add_discount',function(){
                 $("#addDiscountForm")[0].reset();
                 $('input#total_discount').val('');
 
                 $("#modalHeading").html("{{__('vms::vehicle.add_discount_val')}}");
-                $("#addDiscountBtn").html(" {{__('vms::vehicle.discount_val')}}");
+                $("#addDiscountBtn").html(" {{__('vms::vehicle.add')}}");
                 $('div#modal_add_discount').modal();
             });
 
             $('#addDiscountForm').submit(function (e) {
                 e.preventDefault();
                 var formData = new FormData($('#addDiscountForm')[0]);
+                // $('a#del_discount_lnk').hide();
+                // $('button#btn_add_discount').show();
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -728,6 +729,23 @@
                             $('#addDiscountForm')[0].reset();
                             $('input#total_discount').val('');
 
+                            $('#total_amount_before_discount').text(data.data.total_amount_before_discount);
+                            $('#total_discount').text(data.data.total_discount);
+                            $('#total_amount_without_vat').text(data.data.total_amount_without_vat);
+                            $('#vat_percentage').text(data.data.vat_percentage);
+                            $('#vat_amount').text(data.data.vat_amount);
+                            $('#total_amount').text(data.data.total_amount);
+                             if(data.data.total_discount > 0){
+                                 if($('button#btn_add_discount').length){
+                                     $('button#btn_add_discount').remove();
+                                 }
+                                 if(!$('a#del_discount_lnk').length){
+                                     $('div#div_form_actions').append(`<a href="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/removeDiscount" id="del_discount_lnk" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
+                                        <span>{{__('vms::vehicle.rmv_discount_val')}}</span>
+                                        <i class="fa fa-times"></i>
+                                    </a>`);
+                                 }
+                             }
                             showSuccess("Success", data.message);
                         }
                     },
@@ -738,72 +756,15 @@
                         else
                             showError('error', err.message);
                     },
+                    complete: function() {
+                        $('a#del_discount_lnk').show(); // show the button again
+                        $('button#btn_add_discount').hide(); // hide the loading spinner
+                    }
                 });
             });
 
-            $('#saveInvoiceForm').submit(function (e) {
-                e.preventDefault();
-                let url = $(this).attr('action');
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url,
-                    {{--url: Input::get('save') ? '{{ url('vms/PurchaseInvoices')}}/'+invoice_id +'save' :--}}
-                        {{--'{{ url('vms/PurchaseInvoices')}}/'+invoice_id +'approve',--}}
 
-                    type:"POST",
-                    dataType:'json',
-                    success: function (data) {
-                        if (data.success) {
-                            showSuccess("Success", data.message);
-                            window.location.reload();
-                            //$('.frm_del_vClassification').remove();
-                            $('#saveInvoiceForm').remove();
-                            $('input#rad_req_app').val('');
-                            $('input#rad_req_rej').val('');
-                        }
-                    },
-                    error: function (error) {
-                        var err = JSON.parse(error.responseText);
-                        if (typeof err.errors[0] !== "undefined")
-                            showError('error', err.errors[0]);
-                        else
-                            showError('error', err.message);
-                    },
-                });
-            });
-
-            // $('#saveInvoiceBtn2').submit(function (e) {
-            //     let url = $(this).attr('action');
-            //       e.preventDefault();
-            //     $.ajax({
-            //         headers: {
-            //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            //         },
-            //         url,
-            //         type:"POST",
-            //         dataType:'json',
-            //         success: function (data) {
-            //             if (data.success) {
-            //                 showSuccess("Success", data.message);
-            //                 $('.frm_del_vClassification').remove();
-            //                 $('#saveInvoiceBtn2').remove();
-            //             }
-            //         },
-            //         error: function (error) {
-            //             var err = JSON.parse(error.responseText);
-            //             if (typeof err.errors[0] !== "undefined")
-            //                 showError('error', err.errors[0]);
-            //             else
-            //                 showError('error', err.message);
-            //         },
-            //     });
-            // });
-
-
-
-            $('a#del_discount_lnk').click(function(event){
+            $('body').on('click','a#del_discount_lnk',function(event){
                 event.preventDefault();
                 var del_discount_lnk=$(this).attr('href');
                 swal({
@@ -818,7 +779,51 @@
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
-                       window.location.href=del_discount_lnk;
+                            $.ajax({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                url: del_discount_lnk,
+                                dataType: 'json',
+                                type: 'get',
+                                success: function (data) {
+                                    $('#total_amount_before_discount').text(data.data.total_amount_before_discount);
+                                    $('#total_discount').text(data.data.total_discount);
+                                    $('#total_amount_without_vat').text(data.data.total_amount_without_vat);
+                                    $('#vat_percentage').text(data.data.vat_percentage);
+                                    $('#vat_amount').text(data.data.vat_amount);
+                                    $('#total_amount').text(data.data.total_amount);
+
+                                     if(data.success){
+                                         if(data.data.total_discount == 0){
+                                             if($('a#del_discount_lnk').length){
+                                                 $('a#del_discount_lnk').remove();
+                                             }
+                                             if(!$('button#btn_add_discount').length){
+                                                 $('div#div_form_actions').append(`<button type="button" id="btn_add_discount" class="btn btn-primary btn-icon btn-icon-anim">
+                                                        <span>{{__('vms::vehicle.add_discount_val')}}</span>
+                                                        <i class="fa fa-scissors"></i>
+                                                    </button>`);
+                                             }
+                                         }
+                                     } else {
+                                         alert("Removing Discount Failed");
+                                     }
+                                    showSuccess('Success',data.message);
+                                },
+                                error: function (error) {
+                                    if(typeof error.responseJSON.message !== "undefined"){
+                                        showError('error', error.responseJSON.message);
+                                    }else{
+                                        showError('error', 'Unexpected error occurred');
+                                    }
+                                },
+                                complete: function () {
+                                    $('body').unblock();
+                                        // $('a#del_discount_lnk').hide(); // show the button again
+                                        // $('button#btn_add_discount').show(); // hide the loading spinner
+                                }
+                            });
                     }else{
                         return false;
                     }
@@ -1171,6 +1176,67 @@
                     {data:'options',name:'options'},
                 ],
                 order: [[ 1, "desc" ]],
+            });
+
+
+            $('#saveInvoiceForm').submit(function (e) {
+                e.preventDefault();
+                let url = $(this).attr('action');
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url,
+                    type: "POST",
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.success) {
+                            //window.location.reload();
+                            $('#saveInvoiceForm').reset();
+                            showSuccess("Success", data.message);
+                        }
+                    },
+                    error: function (error) {
+                        var err = JSON.parse(error.responseText);
+                        if (typeof err.errors[0] !== "undefined")
+                            showError('error', err.errors[0]);
+                        else
+                            showError('error', err.message);
+                    },
+                });
+                var is_approved = parseInt($('input[name="is_approved"]:checked').val());
+                // if any checked radio when document ready
+                if ((!isNaN(is_approved)) && (is_approved === 0 || is_approved === 1)) {
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        data:{
+                            is_approved
+                        },
+                        url,
+                        {{--url: Input::get('PurchaseInvoices/{purchaseInvoice}/save') ? '{{ url('vms/PurchaseInvoices')}}/'+invoice_id +'save' :--}}
+                                {{--'{{ url('vms/PurchaseInvoices')}}/'+invoice_id +'approve',--}}
+                        type: "POST",
+                        dataType: 'json',
+                        success: function (data) {
+                            if (data.success) {
+                                $('.frm_del_vClassification').remove();
+                                $('#saveInvoiceForm').remove();
+                                $('input#rad_req_app').val('');
+                                $('input#rad_req_rej').val('');
+                                showSuccess("Success", data.message);
+                            }
+                        },
+                        error: function (error) {
+                            var err = JSON.parse(error.responseText);
+                            if (typeof err.errors[0] !== "undefined")
+                                showError('error', err.errors[0]);
+                            else
+                                showError('error', err.message);
+                        },
+                    });
+                }
             });
 
                 $('body').on('click', 'button.frm_del_vClassification_submit', function () {

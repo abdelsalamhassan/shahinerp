@@ -53,7 +53,6 @@ class PurchaseInvoiceController extends Controller
         $purchaseInvoices   = PurchaseInvoice::with(['supplier','user'])->orderByDesc('invoice_date');
         $suppliers          = StoreSupplier::all();
         $pageTitle          = __('vms::vehicle.purchaseInvoices');
-        //$pageTitle          = 'فواتير المشتريات';
         if($request->ajax()){
             return DataTables::of($purchaseInvoices)
                 ->filterColumn('supplier.supplier_name', function($query, $keyword) {
@@ -126,14 +125,6 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Create')){
             abort(403);
         }
-//        $request->validate([
-//            'invoice_number'        => 'required|string',
-//            'invoice_date'          => 'required|date|before:tomorrow',
-//            'supplier_id'           => 'required|integer|exists:store_suppliers,id',
-//            'invoice_attachment'    => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
-//            'invoice_notes'         => 'string|nullable'
-//        ]);
-
         $invoice_exists = PurchaseInvoice::where([
             'invoice_number' => $request->invoice_number,
             'supplier_id'   => $request->supplier_id
@@ -145,7 +136,6 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => ['تمت إضافة هذة الفاتورة مسبقا'],
                 'message'   => __('vms::vehicle.this_invoice_has_been_added_before'),
             ],500);
-           // return back()->withErrors(['error_msg'=>'تمت إضافة هذة الفاتورة مسبقا']);
         }
         $filePath = $request->file('invoice_attachment')->store('public/invoice_attchments');
         if($filePath){
@@ -173,16 +163,14 @@ class PurchaseInvoiceController extends Controller
                     'errors'    => ['فشلت عملية الاضافه'],
                     'message'   => __('vms::vehicle.add_failed'),
                 ],500);
-              //  return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الفاتورة']);
             }
         }else{
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('vms::vehicle.Failed To Upload File'),
+                'message'   => __('vms::vehicle.failed_to_upload_file'),
             ],500);
-           // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
         }
     }
 
@@ -191,58 +179,6 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
         }
-//        $request->validate([
-//            'store_item_id'             => 'required|integer|exists:store_items,id',
-//            'purchase_requester_id'     => 'nullable|integer|exists:store_purchase_requesters,id',
-//            'purchase_request_id'       => 'nullable|integer|exists:purchase_requests,id',//required
-//            'vehicle_id'                => 'nullable|integer|exists:vehicles,id',
-//            'quantity'                  => 'required|numeric|min:0.01',
-//            'unit_price_without_vat'    => 'required|numeric|min:0.01',
-//            'vat_percentage'            => 'required|numeric|min:0',
-//            'unit_price_vat_amount'     => [
-//                'required',
-//                'numeric',
-//                'required_with:vat_percentage,unit_price_without_vat',
-//               /* function ($attribute, $value, $fail) use ($request) {
-//                    if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,4)) {
-//                        $fail($attribute.' is not correct');
-//                    }
-//                }*/
-//            ],
-//            'unit_price'                => [
-//                'required',
-//                'numeric',
-//                'min:0.01',
-//                'required_with:unit_price_without_vat,unit_price_vat_amount',
-//                /*function ($attribute, $value, $fail) use ($request) {
-//                    if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,4)) {
-//                        $fail($attribute.' is not correct');
-//                    }
-//                }*/
-//            ],
-//            'total_price_without_vat'   => [
-//                'required',
-//                'numeric',
-//                'required_with:quantity,unit_price_without_vat',
-//                /*function ($attribute, $value, $fail) use ($request) {
-//                    if ($value != round($request->quantity*$request->unit_price_without_vat,4)) {
-//                        $fail($attribute.' is not correct');
-//                    }
-//                }*/
-//            ],
-//            'total_price'               => [
-//                'required',
-//                'numeric',
-//                'required_with:quantity,unit_price',
-//                /*function ($attribute, $value, $fail) use ($request) {
-//                    if ($value != round($request->quantity*$request->unit_price,4)) {
-//                        $fail($attribute.' is not correct');
-//                    }
-//                }*/
-//            ],
-//            'item_notes'                => 'string|nullable'
-//        ]);
-
         if($request->purchase_request_id){
             $purchaseItemExists = PurchaseRequestItem::where('store_item_id','=',$request->store_item_id)->where('vehicle_id','=',$request->vehicle_id)->get();
             if(!count($purchaseItemExists)){
@@ -250,9 +186,8 @@ class PurchaseInvoiceController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['الصنف غير موجود بطلب الشراء المختار'],
-                    'message'   => __('vms::vehicle.item_not_found'),
+                    'message'   => __('vms::vehicle.item_not_found_in_PurchaseRequestItem'),
                 ],404);
-               // return back()->withErrors(['error_msg'=>'الصنف غير موجود بطلب الشراء المختار'])->withInput($request->input());
             }
         }
         $item_exists = $purchaseInvoice->items()
@@ -267,7 +202,6 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => ['تمت إضافة الصنف مسبقا للفاتورة'],
                 'message'   => __('vms::vehicle.this_item_has_been_added_before_to_invoice'),
             ],500);
-           // return back()->withErrors(['error_msg'=>'تمت إضافة الصنف مسبقا للفاتورة'])->withInput($request->input());
         }
         if($purchaseInvoice->total_discount > 0){
             return response()->json([
@@ -276,7 +210,6 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => ['فضلا إزالة الخصم قبل إضافة الصنف'],
                 'message'   => __('vms::vehicle.please_remove_discount_before_adding_item'),
             ],500);
-            //return back()->withErrors(['error_msg'=>'فضلا إزالة الخصم قبل إضافة الصنف'])->withInput($request->input());
         }
 //        $item_store_quantity = intval(StoreItem::find($request->store_item_id)->itemQuantities()->sum('available_quantity'));
         $item = new PurchaseInvoiceItem([
@@ -313,7 +246,6 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => [],
                 'message'   => __('vms::vehicle.added_successfully'),
             ],200);
-            //return back()->with('success_msg','تمت عملية إضافة الصنف بنجاح');
         }catch (Exception $e){
             DB::rollBack();
             Log::error($e->getMessage());
@@ -323,7 +255,6 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => ['فشلت عملية الاضافه'],
                 'message'   => __('vms::vehicle.add_failed'),
             ],500);
-           // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الصنف'])->withInput($request->input());
         }
     }
 
@@ -332,59 +263,6 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
         }
-//        $request->validate([
-//            'service_description'       => 'required|string',
-//            'unit_id'                   => 'required|integer|exists:store_item_units,id',
-//            'purchase_requester_id'     => 'nullable|integer|exists:store_purchase_requesters,id',
-//            'purchase_request_id'       => 'nullable|integer|exists:purchase_requests,id',//required
-//            'vehicle_id'                => 'nullable|integer|exists:vehicles,id',
-//            'quantity'                  => 'required|integer|min:1',
-//            'unit_price_without_vat'    => 'required|numeric|min:0.01',
-//            'vat_percentage'            => 'required|numeric|min:0',
-//            'unit_price_vat_amount'     => [
-//                'required',
-//                'numeric',
-//                'required_with:vat_percentage,unit_price_without_vat',
-//                function ($attribute, $value, $fail) use ($request) {
-//                    if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,4)) {
-//                        $fail($attribute.' is not correct');
-//                    }
-//                }
-//            ],
-//            'unit_price'                => [
-//                'required',
-//                'numeric',
-//                'min:0.01',
-//                'required_with:unit_price_without_vat,unit_price_vat_amount',
-//                function ($attribute, $value, $fail) use ($request) {
-//                    if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,4)) {
-//                        $fail($attribute.' is not correct');
-//                    }
-//                }
-//            ],
-//            'total_price_without_vat'   => [
-//                'required',
-//                'numeric',
-//                'required_with:quantity,unit_price_without_vat',
-//                function ($attribute, $value, $fail) use ($request) {
-//                    if ($value != round($request->quantity*$request->unit_price_without_vat,4)) {
-//                        $fail($attribute.' is not correct');
-//                    }
-//                }
-//            ],
-//            'total_price'               => [
-//                'required',
-//                'numeric',
-//                'required_with:quantity,unit_price',
-//                function ($attribute, $value, $fail) use ($request) {
-//                    if ($value != round($request->quantity*$request->unit_price,4)) {
-//                        $fail($attribute.' is not correct');
-//                    }
-//                }
-//            ],
-//            'service_notes'             => 'string|nullable'
-//        ]);
-
         if($request->purchase_request_id){
             $purchaseServiceExists = PurchaseRequestService::where('service_description','=',$request->service_description)->where('vehicle_id','=',$request->vehicle_id)->get();
             if(!count($purchaseServiceExists)){
@@ -392,9 +270,8 @@ class PurchaseInvoiceController extends Controller
                     'success'   => false,
                     'status'    => 404,
                     'errors'    => ['الخدمة غير موجود'],
-                    'message'   =>  __('vms::vehicle.الخدمة غير موجود بطلب الشراء المختار'),
+                    'message'   =>  __('vms::vehicle.service_not_found_in_PurchaseRequestItem'),
                 ],404);
-              //  return back()->withErrors(['error_msg'=>'الصنف غير موجود بطلب الشراء المختار'])->withInput($request->input());
             }
         }
         $item_exists = $purchaseInvoice->services()
@@ -409,7 +286,6 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => ['تمت إضافة هذة الخدمة مسبقا للفاتورة'],
                 'message'   => __('vms::vehicle.service_added_before'),
             ],500);
-           // return back()->withErrors(['error_msg'=>'تمت إضافة الخدمة مسبقا للفاتورة'])->withInput($request->input());
         }
 
         if($purchaseInvoice->total_discount > 0){
@@ -419,7 +295,6 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => ['فضلا إزالة الخصم قبل إضافة الخدمة'],
                 'message'   => __('vms::vehicle.please_remove_discount_before_adding_service'),
             ],500);
-           // return back()->withErrors(['error_msg'=>'فضلا إزالة الخصم قبل إضافة الخدمة'])->withInput($request->input());
         }
 
         $service = new PurchaseInvoiceService([
@@ -444,7 +319,6 @@ class PurchaseInvoiceController extends Controller
         $purchaseInvoice->total_amount              =  $purchaseInvoice->total_amount + $request->total_price;
         $purchaseInvoice->vat_amount                =  $purchaseInvoice->total_amount - $purchaseInvoice->total_amount_without_vat;
         $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,4):0;
-
         try{
             DB::beginTransaction();
             $service->save();
@@ -474,15 +348,13 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
         }
-//        $request->validate([
-//            'invoice_notes' => 'string|nullable'
-//        ]);
+
         if(count($purchaseInvoice->items) < 1 && count($purchaseInvoice->services) < 1){
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   =>  __('vms::vehicle.لم تتم إضافة أى أصناف أو خدمات للفاتورة'),
+                'message'   =>  __('vms::vehicle.did_not_adding_any_item_or_service_to_invoice'),
             ],500);
 
         }
@@ -492,7 +364,7 @@ class PurchaseInvoiceController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [],
-                    'message'   =>  __('vms::vehicle.تم حفظ الفاتورة مسبقا'),
+                    'message'   =>  __('vms::vehicle.this_invoice_saved_before'),
                 ],500);
             }
             $purchaseInvoice->is_saved = true;
@@ -640,8 +512,6 @@ class PurchaseInvoiceController extends Controller
                     ->make(true);
             }
         }
-
-        $pageTitle = 'Show PurchaseInvoice';
         $pageTitle = __('vms::vehicle.show_purchaseInvoice');
 
         return view('vms::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems','vehicles','requesters','requests','units','itemTypes','itemClassifications']));
@@ -669,6 +539,7 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         $pageTitle  = 'تعديل بيانات فاتورة مشتريات';
+        $pageTitle  = __('vms::vehicle.edit_data_of_purchase_Invoice');
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $suppliers  = StoreSupplier::all();
        // $purchaseInvoice= PurchaseInvoice::with('')->find($id);
@@ -707,7 +578,7 @@ class PurchaseInvoiceController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   =>  __('vms::vehicle.تمت تعديل هذة الفاتورة مسبقا'),
+                'message'   =>  __('vms::vehicle.this_invoice_has_been_updated_before'),
             ],500);
         }
 
@@ -720,7 +591,7 @@ class PurchaseInvoiceController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [],
-                    'message'   =>  __('vms::vehicle.فشلت عملية إضافة المرفق'),
+                    'message'   =>  __('vms::vehicle.add_invoice_attachment_failed'),
                 ],500);
             }
         }
@@ -731,7 +602,6 @@ class PurchaseInvoiceController extends Controller
 
         try {
             if ($purchaseInvoice->save()) {
-                //return redirect(url('/vms/PurchaseInvoices'))->with('success_msg','تمت عملية تعديل الفاتورة بنجاح');
                 return response()->json([
                     'success' => true,
                     'status' => 200,
@@ -739,7 +609,6 @@ class PurchaseInvoiceController extends Controller
                     'message' => __('vms::vehicle.updated_successfully'),
                 ], 200);
             } else {
-                //return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الفاتورة']);
                 return response()->json([
                     'success' => false,
                     'status' => 500,
@@ -768,7 +637,6 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         if (!$purchaseInvoice->is_saved){
-           // if($purchaseInvoice->delete()){
                 try {
                     if ($purchaseInvoice->delete()) {
                         return response()->json([
@@ -793,10 +661,6 @@ class PurchaseInvoiceController extends Controller
                         'errors'    => ['Unexpected error occured, kindly contact system admin'],
                     ],500);
                 }
-//                return back()->with('success_msg','تمت عملية حذف الفاتورة بنجاح');
-//            }else{
-//                return back()->withErrors(['error_msg'=>'فشلت عملية حذف الفاتورة']);
-//            }
         }else{
             return response()->json([
                 'success'   => false,
@@ -804,7 +668,6 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => ['لا يمكن حذف الفاتورة'],
                 'message'   => __('vms::vehicle.can_not_delete_invoice'),
             ],500);
-          //  return back()->withErrors(['error_msg'=>'لا يمكن حذف الفاتورة']);
         }
     }
 
@@ -819,9 +682,8 @@ class PurchaseInvoiceController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [],
-                    'message'   =>  __('vms::vehicle.فضلا إزالة الخصم قبل حذف الخدمة'),
+                    'message'   =>  __('vms::vehicle.please_remove_discount_before_delete_invoice_service'),
                 ],500);
-               // return back()->withErrors(['error_msg'=>'فضلا إزالة الخصم قبل حذف الخدمة']);
             }
 
 //        $purchaseInvoiceItem->invoice->total_amount -= $purchaseInvoiceItem->total_price;
@@ -842,8 +704,6 @@ class PurchaseInvoiceController extends Controller
                     'errors'    => [],
                     'message'   =>  __('vms::vehicle.deleted_successfully'),
                 ],200);
-
-               // return back()->with('success_msg','تمت عملية الحذف بنجاح');
             }catch (Exception $e){
                 DB::rollBack();
                 return response()->json([
@@ -852,16 +712,14 @@ class PurchaseInvoiceController extends Controller
                     'errors'    => ['فشلت عملية الحذف'],
                     'message'   => __('vms::vehicle.delete_failed'),
                 ],500);
-               // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
             }
         }else{
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __(['error_msg'=>'لا يمكن حذف العنصر']),
+                'message'   => __('vms::vehicle.can_not_delete_item'),
             ],500);
-           // return back()->withErrors(['error_msg'=>'لا يمكن حذف العنصر']);
         }
     }
 
@@ -870,15 +728,13 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         if (!$purchaseInvoiceService->invoice->is_saved){
-
             if($purchaseInvoiceService->invoice->total_discount > 0){
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [],
-                    'message'   =>  __('vms::vehicle.فضلا إزالة الخصم قبل حذف الخدمة'),
+                    'message'   =>  __('vms::vehicle.please_remove_discount_before_delete_invoice_service'),
                 ],500);
-               // return back()->withErrors(['error_msg'=>'فضلا إزالة الخصم قبل حذف الخدمة']);
             }
 
 //        $purchaseInvoiceService->invoice->total_amount -=  $purchaseInvoiceService->total_price;
@@ -886,7 +742,6 @@ class PurchaseInvoiceController extends Controller
             $purchaseInvoiceService->invoice->total_amount              =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->total_price;
             $purchaseInvoiceService->invoice->vat_amount                =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->invoice->total_amount_without_vat;
             $purchaseInvoiceService->invoice->vat_percentage            =  ($purchaseInvoiceService->invoice->total_amount_without_vat > 0 )?round($purchaseInvoiceService->invoice->vat_amount / $purchaseInvoiceService->invoice->total_amount_without_vat * 100.00,4):0;
-
             try{
                 DB::beginTransaction();
                 $purchaseInvoiceService->invoice->save();
@@ -898,8 +753,6 @@ class PurchaseInvoiceController extends Controller
                     'errors'    => [],
                     'message'   =>  __('vms::vehicle.deleted_successfully'),
                 ],200);
-
-               // return back()->with('success_msg','تمت عملية الحذف بنجاح');
             }catch (Exception $e){
                 DB::rollBack();
                 return response()->json([
@@ -908,16 +761,14 @@ class PurchaseInvoiceController extends Controller
                     'errors'    => ['فشلت عملية الحذف'],
                     'message'   => __('vms::vehicle.delete_failed'),
                 ],500);
-               // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
             }
         }else{
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __(['error_msg'=>'لا يمكن حذف العنصر']),
+                'message'   => __('vms::vehicle.can_not_delete_service'),
             ],500);
-            //return back()->withErrors(['error_msg'=>'لا يمكن حذف العنصر']);
         }
     }
 
@@ -934,9 +785,6 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
 
-//        $request->validate([
-//            'is_approved' => 'required|boolean',
-//        ]);
         try {
             DB::beginTransaction();
             if ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update')) {
@@ -1003,17 +851,15 @@ class PurchaseInvoiceController extends Controller
                 'errors'    => [],
                 'message'   => __('vms::vehicle.updated_accepting_purchaseInvoice'),
             ],200);
-           // return back()->with('success_msg', 'تم تعديل حالة الموافقة على فاتورة الشراء');
         } catch (Exception $e) {
             DB::rollBack();
 
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الحذف'],
+                'errors'    => ['Failed Update Accepting PurchaseInvoice'],
                 'message'   => __('vms::vehicle.failed_update_accepting_purchaseInvoice'),
             ],500);
-           // return back()->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة على فاتورة الشراء'])->withInput($request->input());
         }
     }
 
@@ -1034,15 +880,12 @@ class PurchaseInvoiceController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [],
-                    'message'   => __('vms::vehicle.فضلا إزالة الخصم الموجود أولا'),
+                    'message'   => __('vms::vehicle.please_remove_discount_first'),
                 ],500);
-               // return back()->withErrors(['error_msg' => 'يرجى حذف الخصم الموجود أولا'])->withInput($request->input());
             }
             try {
                 DB::beginTransaction();
-
                 $total = $purchaseInvoice->total_amount_without_vat;
-
                 foreach ($items as $item){
                     $invoice_percent                    = round($item->total_price_without_vat / $total,2);
                     $item_total_discount                = round($invoice_percent*$request->total_discount, 2);
@@ -1089,28 +932,33 @@ class PurchaseInvoiceController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  __('vms::vehicle.تمت إضافة الخصم على فاتورة الشراء'),
+                    'data'      => [
+                        'total_amount_before_discount'=>$purchaseInvoice->total_amount_before_discount,
+                        'total_discount'=>$purchaseInvoice->total_discount,
+                        'total_amount_without_vat'=>$purchaseInvoice->total_amount_without_vat,
+                        'vat_percentage'=>$purchaseInvoice->vat_percentage,
+                        'vat_amount'=>$purchaseInvoice->vat_amount,
+                        'total_amount'=>$purchaseInvoice->total_amount
+                    ],
+                    'message'   =>  __('vms::vehicle.discount_added_on_purchaseInvoice'),
                 ],200);
-                //return back()->with('success_msg', 'تمت إضافة الخصم على فاتورة الشراء');
             } catch (Exception $e) {
                 DB::rollBack();
 
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
-                    'message'   =>  __('vms::vehicle.فشلت عملية إضافة الخصم على فاتورة الشراء'),
+                    'errors'    => ['فشلت عملية اضافة الخصم على الفاتورة'],
+                    'message'   =>  __('vms::vehicle.failed_adding_discount_on_purchaseInvoice'),
                 ],500);
-               // return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الخصم على فاتورة الشراء'])->withInput($request->input());
             }
         }else{
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الحذف'],
-                'message'   =>  __('vms::vehicle.لا يمكن إضافة خصم على فاتورة بدون محتوى'),
+                'errors'    => ['لايمكن اضافة خصم على فاتورة بدون محتوى'],
+                'message'   =>  __('vms::vehicle.can_not_adding_discount_on_invoice_without_content'),
             ],500);
-            //return back()->withErrors(['error_msg' => 'لا يمكن إضافة خصم على فاتورة بدون محتوى'])->withInput($request->input());
         }
     }
 
@@ -1159,37 +1007,41 @@ class PurchaseInvoiceController extends Controller
                         'success'   => true,
                         'status'    => 200,
                         'errors'    => [],
-                        'message'   =>  __('vms::vehicle.تم إلغاء الخصم على فاتورة الشراء'),
+                        'data'      => [
+                            'total_amount_before_discount'=>$purchaseInvoice->total_amount_before_discount,
+                            'total_discount'=>$purchaseInvoice->total_discount,
+                            'total_amount_without_vat'=>$purchaseInvoice->total_amount_without_vat,
+                            'vat_percentage'=>$purchaseInvoice->vat_percentage,
+                            'vat_amount'=>$purchaseInvoice->vat_amount,
+                            'total_amount'=>$purchaseInvoice->total_amount
+                        ],
+                        'message'   =>  __('vms::vehicle.cancelled_discount_on_purchaseInvoice'),
                     ],200);
-                   // return back()->with('success_msg', 'تم إلغاء الخصم على فاتورة الشراء');
                 } catch (Exception $e) {
                     DB::rollBack();
 
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
-                        'errors'    => ['فشلت عملية الحذف'],
-                        'message'   =>  __('vms::vehicle.فشلت عملية إلغاء الخصم على فاتورة الشراء'),
+                        'errors'    => ['فشلت عملية الغاء الخصم على الفاتورة'],
+                        'message'   =>  __('vms::vehicle.failed_cancelling_discount_on_purchaseInvoice'),
                     ],500);
-                    //return back()->withErrors(['error_msg' => 'فشلت عملية إلغاء الخصم على فاتورة الشراء'])->withInput($request->input());
                 }
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
-                    'message'   =>  __('vms::vehicle.لا يمكن إضافة خصم على فاتورة بدون محتوى'),
+                    'errors'    => ['لا يمكن إضافة خصم على فاتورة بدون محتوى'],
+                    'message'   =>  __('vms::vehicle.can_not_adding_discount_on_invoice_without_content'),
                 ],500);
-               // return back()->withErrors(['error_msg' => 'لا يمكن إضافة خصم على فاتورة بدون محتوى'])->withInput($request->input());
             }
         }else{
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الحذف'],
-                'message'   =>  __('vms::vehicle.لا يوجد خصم على الفاتورة'),
+                'errors'    => ['لا يوجد خصم على الفاتورة'],
+                'message'   =>  __('vms::vehicle.there_is_no_discount_on_invoice'),
             ],500);
-            //return back()->withErrors(['error_msg' => 'لا يوجد خصم على الفاتورة'])->withInput($request->input());
         }
     }
 }

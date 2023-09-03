@@ -292,7 +292,34 @@ return [
     'add_discount_val' => 'Add Discount',
     'rmv_discount_val' => 'Remove Discount',
     'rmv_discount_conf' => 'Are you sure to delete discount?',
+
+    //Purchases Invoices
+    'this_invoice_has_been_added_before' => 'This Invoice Has Been Added Before',
+    'this_invoice_has_been_updated_before' => 'This Invoice Has Been Updated Before',
+    'add_invoice_attachment_failed' => 'Add Invoice Attachment Failed',
+    'failed_to_upload_file' => 'Failed TO Upload File',
+    'item_not_found_in_PurchaseRequestItem' => 'Item Not Found IN PurchaseRequestItem',
+    'service_not_found_in_PurchaseRequestItem' => 'Service Not Found IN PurchaseRequestItem',
+    'did_not_adding_any_item_or_service_to_invoice' => 'Did not Adding Any Item Or Service To Invoice',
+    'this_invoice_saved_before' => 'This Invoice Has Been Saved Before',
+    'can_not_delete_item' => 'Can Not Delete Item',
+    'can_not_delete_service' => 'Can Not Delete Service',
+    'can_not_adding_discount_on_invoice_without_content' => 'Can Not Adding Discount ON Invoice Without Content',
+    'there_is_no_discount_on_invoice' => 'There IS No Discount ON This Invoice',
+    'please_remove_discount_before_delete_invoice_service' => 'Please Remove Discount Before Delete Invoice Service',
+    'please_remove_discount_first' => 'Please Remove Discount First',
+    'discount_added_on_purchaseInvoice' => 'Discount Added ON PurchaseInvoice',
+    'failed_adding_discount_on_purchaseInvoice' => 'Failed Adding Discount ON PurchaseInvoice',
+    'cancelled_discount_on_purchaseInvoice' => 'Cancelled Discount ON PurchaseInvoice',
+    'failed_cancelling_discount_on_purchaseInvoice' => 'Failed Cancelling Discount ON PurchaseInvoice',
+    'this_item_has_been_added_before_to_invoice' => 'This Item Has Been Added Before TO Invoice',
+    'please_remove_discount_before_adding_item' => 'Please Remove Discount Before Adding Item',
+    'please_remove_discount_before_adding_service' => 'Please Remove Discount Before Adding Service',
+    'service_added_before' => 'Service Added Before',
+    'purchaseInvoice_does_not_belongs_to_you' => 'PurchaseInvoice Does NOT Belongs TO You',
     'updated_accepting_purchaseInvoice' => 'Updated Accepting PurchaseInvoice',
+    'failed_update_accepting_purchaseInvoice' => 'Failed Update Accepting PurchaseInvoice',
+
 ////////////////////////////////////////////////////////////////////////////////
 
 
