@@ -320,14 +320,14 @@ class RetrievesController extends Controller
 
 
 
-//        foreach ($retrieve->piecesRetrieves as $piece) {
-//            ForemenLog::create([
-//                'item_id' => $piece->id,
-//                'item_type' => 'Piece',
-//                'status' => 'Retrieve',
-//                'foremen_id' => Auth::id(),
-//            ]);
-//        }
+        foreach ($retrieve->piecesRetrieves as $piece) {
+            ForemenLog::create([
+                'item_id' => $piece->id,
+                'item_type' => 'Piece',
+                'status' => 'Retrieve',
+                'foremen_id' => Auth::id(),
+            ]);
+        }
 
         foreach ($retrieve->metalItems as $metal)
         {
@@ -397,12 +397,6 @@ class RetrievesController extends Controller
                 $pr->piece->delivery_by                     = null;
                 $pr->piece->delivery_qc_status_id           = null;
 
-            ForemenLog::create([
-                'item_id' => $pr->id,
-                'item_type' => 'Piece',
-                'status' => 'Retrieve',
-                'foremen_id' => Auth::id(),
-            ]);
         }
         if(!$retrieve->push())
         {
