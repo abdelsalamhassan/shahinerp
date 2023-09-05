@@ -44,12 +44,12 @@ class PiecesRetrievesController extends Controller
         $metals = MetalContent::whereIn('project_number',[$invProj->id,1001])->where('count_of_pro','>',0)
             ->where('id' , 5)
             ->doesntHave('retrieves')->has('product')->with(['product'])
-//            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())
+            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())
             ->get();
 
         $nonMetals = NonMetalContent::whereIn('project_number',[$invProj->id,1001])->where('count_of_pro','>',0)
             ->doesntHave('retrieves')->has('product')->with(['product'])
-//            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())
+            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())
             ->get();
         $accesories =  $retrieve->metalItems->merge($retrieve->nonMetalItems);
 
