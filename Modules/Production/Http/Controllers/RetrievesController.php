@@ -2,6 +2,10 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\InventoryProject;
+use App\Models\Store3\BoardContent;
+use App\Models\Store4\MetalContent;
+use App\Models\Store4\NonMetalContent;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -9,10 +13,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Maatwebsite\Excel\Facades\Excel as Excel;
+use Modules\Production\Entities\ForemenLog;
 use Modules\production\Entities\Job;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Retrieve;
-use Modules\Production\Entities\PieceRetrieve;
 use Modules\Management\Entities\User;
 use Modules\Production\Entities\Status;
 use Modules\Vms\Entities\Vehicle;
@@ -307,6 +311,53 @@ class RetrievesController extends Controller
         $retrieve->saved_by         = auth()->user()->id;
         $retrieve->saved_at         = date('Y-m-d H:i:s');
         $retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
+        $retrieve->load('piecesRetrieves.piece','metalItems','nonMetalItems','sandwichPanels');
+
+//        $invProj = InventoryProject::where('project_number',str_replace(' ','', $retrieve->job->contract->Name))->first();
+//        $metals = NonMetalContent::where('project_number' , $invProj->project_number)->whereHas('retrieves' , function ($query) use($retrieve){
+//            $query->where('retrieve_id' , $retrieve->id);
+//        })->get();
+
+
+
+//        foreach ($retrieve->piecesRetrieves as $piece) {
+//            ForemenLog::create([
+//                'item_id' => $piece->id,
+//                'item_type' => 'Piece',
+//                'status' => 'Retrieve',
+//                'foremen_id' => Auth::id(),
+//            ]);
+//        }
+
+        foreach ($retrieve->metalItems as $metal)
+        {
+            ForemenLog::create([
+                'item_id' => $metal->id,
+                'item_type' => 'Accessory Metal',
+                'status' => 'Retrieve',
+                'foremen_id' => Auth::id(),
+            ]);
+        }
+
+        foreach ( $retrieve->nonMetalItems as $nonMetal)
+        {
+            ForemenLog::create([
+                'item_id' => $nonMetal->id,
+                'item_type' => 'Accessory Non Metal',
+                'status' => 'Retrieve',
+                'foremen_id' => Auth::id(),
+            ]);
+        }
+
+        foreach ( $retrieve->sandwichPanels as $sandwich)
+        {
+            ForemenLog::create([
+                'item_id' => $sandwich->id,
+                'item_type' => 'SandwichPanel',
+                'status' => 'Retrieve',
+                'foremen_id' => Auth::id(),
+            ]);
+        }
 
         foreach ($retrieve->piecesRetrieves as $pr) {
                 $pr->piece->status_id                       = Status::where('name','Preparation')->first()->id;
@@ -345,8 +396,14 @@ class RetrievesController extends Controller
                 $pr->piece->delivery_date                   = null;
                 $pr->piece->delivery_by                     = null;
                 $pr->piece->delivery_qc_status_id           = null;
-        }
 
+            ForemenLog::create([
+                'item_id' => $pr->id,
+                'item_type' => 'Piece',
+                'status' => 'Retrieve',
+                'foremen_id' => Auth::id(),
+            ]);
+        }
         if(!$retrieve->push())
         {
             return back()->withErrors(["error"=>"Failed To Save Retrieve"])->withInput();
