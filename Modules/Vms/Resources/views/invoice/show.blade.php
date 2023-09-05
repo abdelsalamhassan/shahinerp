@@ -507,6 +507,7 @@
                                                 <form id="saveInvoiceForm" class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved){{'approve'}}@endif">
                                                     @csrf
                                             @endif
+                                                    <input type="hidden" name="is_approved" id="is_approved" class="form-control">
                                                     <div class="form-group">
                                                         <textarea name="invoice_notes" class="form-control" rows="5" style="resize: none;" placeholder="{{__('vms::vehicle.notes')}}" @if($purchaseInvoice->is_saved){{'disabled'}}@endif>{{$purchaseInvoice->invoice_notes}}</textarea>
                                                     </div>
@@ -1182,31 +1183,15 @@
             $('#saveInvoiceForm').submit(function (e) {
                 e.preventDefault();
                 let url = $(this).attr('action');
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url,
-                    type: "POST",
-                    dataType: 'json',
-                    success: function (data) {
-                        if (data.success) {
-                            //window.location.reload();
-                            $('#saveInvoiceForm').reset();
-                            showSuccess("Success", data.message);
-                        }
-                    },
-                    error: function (error) {
-                        var err = JSON.parse(error.responseText);
-                        if (typeof err.errors[0] !== "undefined")
-                            showError('error', err.errors[0]);
-                        else
-                            showError('error', err.message);
-                    },
-                });
                 var is_approved = parseInt($('input[name="is_approved"]:checked').val());
+
                 // if any checked radio when document ready
                 if ((!isNaN(is_approved)) && (is_approved === 0 || is_approved === 1)) {
+                    // console.log(is_approved);
+                    data = {
+                        is_approved
+                    }
+                }
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -1223,9 +1208,14 @@
                             if (data.success) {
                                 $('.frm_del_vClassification').remove();
                                 $('#saveInvoiceForm').remove();
-                                $('input#rad_req_app').val('');
-                                $('input#rad_req_rej').val('');
+                                if ((!isNaN(is_approved)) && (is_approved === 0 || is_approved === 1)) {
+                                    $('input#rad_req_app').val('');
+                                    $('input#rad_req_rej').val('');
+                                }
                                 showSuccess("Success", data.message);
+                                setTimeout(()=>{
+                                    window.location.href="{{url('vms/PurchaseInvoices/')}}"
+                                },3000);
                             }
                         },
                         error: function (error) {
@@ -1236,7 +1226,34 @@
                                 showError('error', err.message);
                         },
                     });
-                }
+               // }
+
+                {{--$.ajax({--}}
+                    {{--headers: {--}}
+                        {{--'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
+                    {{--},--}}
+                    {{--url,--}}
+                    {{--type: "POST",--}}
+                    {{--dataType: 'json',--}}
+                    {{--success: function (data) {--}}
+                        {{--if (data.success) {--}}
+                           {{--// $('#saveInvoiceForm').remove();--}}
+                           {{--// $('#saveInvoiceForm')[0].reset();--}}
+                            {{--showSuccess("Success", data.message);--}}
+                           {{--setTimeout(()=>{--}}
+                               {{--window.location.href="{{url('vms/PurchaseInvoices/')}}"--}}
+                           {{--},3000);--}}
+                        {{--}--}}
+                    {{--},--}}
+                    {{--error: function (error) {--}}
+                        {{--var err = JSON.parse(error.responseText);--}}
+                        {{--if (typeof err.errors[0] !== "undefined")--}}
+                            {{--showError('error', err.errors[0]);--}}
+                        {{--else--}}
+                            {{--showError('error', err.message);--}}
+                    {{--},--}}
+                {{--});--}}
+
             });
 
                 $('body').on('click', 'button.frm_del_vClassification_submit', function () {

@@ -308,6 +308,9 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
         elseif(Input::get('PurchaseInvoices/{purchaseInvoice}/approve')) { 		$action = 'approvePurchaseInvoice'; 	}
         return App::make('PurchaseInvoiceController')->$action(); });
 
+//    Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice')->name('PurchaseInvoice.save');
+//    Route::post('PurchaseInvoices/{purchaseInvoice}/approve','PurchaseInvoiceController@approvePurchaseInvoice')->name('PurchaseInvoice.approve');
+
 
     Route::put('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@update')->name('PurchaseInvoice.update');
     Route::get('PurchaseInvoices/{purchaseInvoice}/download','PurchaseInvoiceController@downloadInvoiceAttachment')->name('PurchaseInvoice.downloadInvoiceAttachment');

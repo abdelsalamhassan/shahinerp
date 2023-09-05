@@ -319,7 +319,7 @@
                 if (!isNaN(invoice_id) && invoice_id > 0) {
                     formData.append('_method', 'PUT');
                 }
-                console.log(invoice_id);
+               // console.log(invoice_id);
 
                 $.ajax({
                     headers: {
