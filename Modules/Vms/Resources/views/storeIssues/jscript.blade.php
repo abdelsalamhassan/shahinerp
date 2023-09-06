@@ -2,7 +2,7 @@
     $(document).ready(function () {
 
 
-        $('table#tblStoreItemIssues').dataTable( {
+        let storeItemIssuesTbl = $('table#tblStoreItemIssues').DataTable( {
             dom: 'Blfrtip',
             buttons: [
                 //Copy Table
@@ -57,7 +57,13 @@
             lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
             processing: true,
             serverSide: true,
-            ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           // ajax: window.location.href,//sys_base_url+'/strumis/customers',
+            ajax: {
+                    url:window.location.href,
+                    data : {
+                        table:'storeItemIssues'
+                    }
+                },
             columns: [
                 {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData:1, searchable:false },
                 {data: 'id', name: 'id',visible:false},
@@ -100,25 +106,71 @@
             }
         });
 
-        $('body').on('click','button.frm_del_vClassification_submit',function(){
+          //Delete Record
+        $('body').on('click', '.deleteItemIssues', function (e) {
+            e.preventDefault();
             var clickedButton = $(this);
             swal({
-                title: '{{__('vms::vehicle.delete_query')}}',
-                text: '{{__('vms::vehicle.delete_body')}}',
+                title: "{{__('vms::vehicle.delete_query')}}",
+                text: "{{__('vms::vehicle.delete_body')}}",
                 type: "warning",
                 showCancelButton: true,
                 dangerMode: true,
-                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                cancelButtonText: "{{__('vms::vehicle.cancel')}}",
                 closeOnConfirm: false
-            }, function(isConfirmed){
-                if(isConfirmed){
-                    clickedButton.closest('form').submit();
-                }else{
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                    headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            storeItemIssuesTbl.draw();
+                            if($('table#itemsFreeQuantitiesTable').length){
+                                $('table#itemsFreeQuantitiesTable').DataTable().draw();
+                            }
+                            if($('table#itemsVehicleQuantitiesTable').length){
+                                $('table#itemsVehicleQuantitiesTable').DataTable().draw();
+                            }
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
+                } else {
                     return false;
                 }
             });
         });
+
+        // $('body').on('click','button.frm_del_vClassification_submit',function(){
+        //     var clickedButton = $(this);
+        //     swal({
+        //         title: '{{__('vms::vehicle.delete_query')}}',
+        //         text: '{{__('vms::vehicle.delete_body')}}',
+        //         type: "warning",
+        //         showCancelButton: true,
+        //         dangerMode: true,
+        //         confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+        //         cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+        //         closeOnConfirm: false
+        //     }, function(isConfirmed){
+        //         if(isConfirmed){
+        //             clickedButton.closest('form').submit();
+        //         }else{
+        //             return false;
+        //         }
+        //     });
+        // });
 
         @if(isset($issued_for_type) && $issued_for_type == 'Vehicle')
         $('select.select2optionalv').select2({

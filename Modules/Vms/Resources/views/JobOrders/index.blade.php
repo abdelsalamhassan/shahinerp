@@ -443,7 +443,7 @@
 
 
 
-       //////////Save /////////////////
+       //////////Save job Order/////////////////
        $('#jobOrderForm').submit(function(e){
             e.preventDefault();
             var formData = new FormData($('#jobOrderForm')[0]);

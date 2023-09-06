@@ -8,7 +8,7 @@
             </div>
             <div class="modal-body">
                 <div class="form-wrap">
-                    <form action="{{url('/vms')}}/StoreItemIssues/IssueReservedMaterial" method="post" enctype="multipart/form-data">
+                    <form action="{{url('/vms')}}/StoreItemIssues/IssueReservedMaterial" method="post" enctype="multipart/form-data" id="issueReservedMaterialForm">
                         @csrf
                         <input type="hidden" name="issued_for_type" value="{{$issued_for_type}}" />
                         <input type="hidden" name="quantity_id" id="hid_issue_qty_id" required >
@@ -86,3 +86,54 @@
         </div>
     </div>
 </div>
+
+
+@section('addCustomScripts')
+@parent
+
+<script>
+        function resetForm(){
+            $('input[type=hidden]').val('');
+            $("#issueReservedMaterialForm")[0].reset();
+        }
+      //////////Save Issue Reserved Material/////////////////
+      $('form#issueReservedMaterialForm').submit(function(e){
+            e.preventDefault();
+            let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable();
+            let storeItemIssuesTbl = $('table#tblStoreItemIssues').DataTable();
+            var formData = new FormData($('#issueReservedMaterialForm')[0]);            
+            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+            let url = $(this).attr('action');
+            $.ajax({
+            type: 'post',
+            enctype: 'multipart/form-data',
+            url ,
+            data: formData,
+            processData: false,
+            cache:false,
+            contentType: false,
+            // beforeSend: function () {
+            // blockElement($('#jobOrderForm'));
+            //  },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                        itemsVehicleQuantitiesTable.draw();
+                        storeItemIssuesTbl.draw();
+                        resetForm();
+                    }
+                    
+                   // jobOrderTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            },
+        //     complete: function () {
+        //     $('#jobOrderForm').unblock();
+        //  }
+        
+           })
+        });
+
+</script>
+@endsection
+

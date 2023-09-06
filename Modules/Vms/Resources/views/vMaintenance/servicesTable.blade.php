@@ -158,7 +158,7 @@
 @parent
     <script>
         $(document).ready(function(){
-            let storeEntriesTbl = $('table#externalMaintenanceTable').DataTable({
+            let externalMaintenanceTbl = $('table#externalMaintenanceTable').DataTable({
                 dom: 'Blfrtip',
                 buttons: [
                     //Copy Table

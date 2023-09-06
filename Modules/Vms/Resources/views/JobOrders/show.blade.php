@@ -10,59 +10,12 @@
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
-                {{--<div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_invoice_elements')}}</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>--}}
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_data')}}</label>
                             </div>
-                            {{-- <div class="table-wrap">
-                                <div class="table-responsive">
-                                    <table class="table table-condensed table-hover table-bordered display txt-center" >
-                                        <tbody>
-                                            <tr>
-                                                <th style="width:11%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
-                                                <td style="width:22%;">{{ $card->job_order_number }}</td>
-                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.plate_number')}}</th>
-                                                <td style="width:22%;direction: ltr !important;" >{{ $card->vehicle->plate_number }}</td>
-                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_type_id')}}</th>
-                                                <td>{{ $card->vehicle->vehicleType->type_name }}</td>
-                                            </tr>
-                                            <tr>
-                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_model_id')}}</th>
-                                                <td style="width:22%;">{{ $card->vehicle->vehicleModel->model_name }}</td>
-                                                <th style="width:11%;" class="bg-primary txt-light">{{__('vms::vehicle.vehicle_manufacturing_year')}}</th>
-                                                <td style="width:22%;">{{ $card->vehicle->vehicle_manufacturing_year }}</td>
-                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_service_location_id')}}</th>
-                                                <td>{{ $card->vehicle->serviceLocation->location_name }}</td>
-                                            </tr>
-                                            <tr>
-                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vjob_km_read')}}</th>
-                                                <td>{{ $card->km_reading }}</td>
-                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.driver_name')}}</th>
-                                                <td>{{ $card->driver->employee_name }}</td>
-                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.driver_id')}}</th>
-                                                <td>{{ $card->driver->employee_id }}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div> --}}
                             <div class="table-wrap">
                                 <div class="table-responsive">
                                     <table id="job_order_details" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
@@ -76,7 +29,7 @@
                                             <th>{{__('vms::vehicle.vehicle_service_location_id')}}</th>
                                             <th>{{__('vms::vehicle.vjob_km_read')}}</th>
                                             <th>{{__('vms::vehicle.driver_name')}}</th>
-                                            <th   class="bg-primary txt-light">{{__('vms::vehicle.driver_id')}}</th>
+                                            <th class="bg-primary txt-light">{{__('vms::vehicle.driver_id')}}</th>
                                             <th>{{__('vms::vehicle.job_order_problem')}}</th>
                                             <th>{{__('vms::vehicle.inspection_before_work')}}</th>
                                             <th>العمل المنجز</th>
@@ -116,23 +69,24 @@
                             @if(!$card->is_closed)
                             <div class="seprator-block"></div>
                             <div>
-                                <h6 style="float:right;">{{__('إضافة قطع الغيار والخدمات')}}</h6>
-                                <div style="float:left">
+                                <h5 style="text-align:{{($lang=='ar')?'right':'left'}};">{{__('vms::vehicle.Add Spare Parts and Services')}}</h5>
+                                <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                                     <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobOrderProblemModal" >
                                         <span>{{__('vms::vehicle.job_order_problem')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                                </button>
-                                <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionBeforeWorkModal" >
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionBeforeWorkModal" >
                                         <span>{{__('vms::vehicle.inspection_before_work')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                                </button>
-                                <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#workPerformedModal" >
-                                    <span>العمل المنجز</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                                </button>
-                                <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionAfterWorkModal" >
-                                <span> الفحص والمعاينة النهائية</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                                </button>
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#workPerformedModal" >
+                                       <span>{{__('vms::vehicle.Work Performed')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                                    </button>
+                                   <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#inspectionAfterWorkModal" >
+                                      <span>{{__('vms::vehicle.Final examination and inspection')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                                   </button>
                                 </div>
                             </div>
-                            <hr class="light-grey-hr" />
+                            <br />
+                            <br />
                             <div  class="pills-struct">
                                 <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_add_work_menu">
                                     <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('صرف المواد و قطع الغيار')}}{{--'vms::vehicle.StoreQuantities'--}}</a></li>
@@ -146,14 +100,14 @@
                                     @if(count($invoices))
                                     <div id="add_external_maintenance_table_tab" class="tab-pane fade" role="tabpanel">
                                         <div class="form-wrap">
-                                            <form action="{{url('/vms')}}/ExternalMaintenance" method="post" enctype="multipart/form-data">
+                                            <form action="{{url('/vms')}}/ExternalMaintenance" method="post" enctype="multipart/form-data" id="externalMaintenanceForm">
                                                 @csrf
                                                 @method('PUT')
                                                 <input type="hidden" name="job_order_id" value="{{$card->id}}">
                                                 <div class="row">
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">رقم فاتورة الشراء</label>
-                                                        <select name="purchase_invoice_id" id="purchase_invoice_id" class="form-control" >
+                                                        <select name="purchase_invoice_id" id="purchase_invoice_id" class="form-control optional" >
                                                             <option></option>
                                                             @forelse($invoices as $invoice)
                                                                 <option value="{{$invoice->id}}" {{--@if($invoice->id == old('purchase_invoice_id')) selected @endif--}}>{{$invoice->invoice_number }} - {{$invoice->supplier->supplier_name_ar }}</option>
@@ -172,7 +126,7 @@
                                                     </div>
                                                     <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">عنصر الصيانة</label>
-                                                        <select name="invoice_service_id" id="invoice_service_id" class="select2 form-control" >
+                                                        <select name="invoice_service_id" id="invoice_service_id" class="optional form-control" >
                                                         </select>
                                                     </div>
                                                 </div>
@@ -483,10 +437,7 @@
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     <script>
 
-function resetForm(){
-            // $('input[type=hidden]').val('');
-            // $("#frm_save_job_data")[0].reset();
-        }
+
 
         $(document).ready(function(){
             $('#item_quantity,#item_unit_price').change(function(){
@@ -511,8 +462,6 @@ function resetForm(){
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
                 }
             });
-
-
 
             $('select#purchase_invoice_id').select2({
                 placeholder: 'إختر الفاتورة',
@@ -822,6 +771,111 @@ function resetForm(){
         
            })
          });
+
+
+           //////////Save External Maintenance /////////////////
+       $('form#externalMaintenanceForm').submit(function(e){
+            e.preventDefault();
+            let externalMaintenanceTbl = $('table#externalMaintenanceTable').DataTable();
+            var formData = new FormData($('#externalMaintenanceForm')[0]);
+            let url = $(this).attr('action');
+            $.ajax({
+            type: 'POST',
+            enctype: 'multipart/form-data',
+            url ,
+            data: formData,
+            processData: false,
+            cache:false,
+            contentType: false,
+            // beforeSend: function () {
+            // blockElement($('form#externalMaintenanceForm'));
+            // },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                        externalMaintenanceTbl.draw();
+                    }
+                   // resetForm();
+                   
+            }, error:function(reject){
+                showError('Error',reject.responseJSON.message)
+            },
+        
+           })
+        });
+
+
+         //////////Save Issue Free Material/////////////////
+      /* $('form#issueFreeMaterialForm').submit(function(e){
+            e.preventDefault();
+            let itemsFreeQuantitiesTbl = $('table#itemsFreeQuantitiesTable').DataTable();
+            var formData = new FormData($('#issueFreeMaterialForm')[0]);            
+            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+            let url = $(this).attr('action');
+            $.ajax({
+            type: 'post',
+            enctype: 'multipart/form-data',
+            url ,
+            data: formData,
+            processData: false,
+            cache:false,
+            contentType: false,
+            // beforeSend: function () {
+            // blockElement($('#jobOrderForm'));
+            //  },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                        itemsFreeQuantitiesTbl.draw();
+                        resetForm();
+                    }
+                   // jobOrderTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            },
+        //     complete: function () {
+        //     $('#jobOrderForm').unblock();
+        //  }
+        
+           })
+        }); */
+
+
+         //////////Save Issue Reserved Material/////////////////
+
+       /*  $('form#issueReservedMaterialForm').submit(function(e){
+            e.preventDefault();
+            let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable();
+            var formData = new FormData($('#issueReservedMaterialForm')[0]);            
+            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+            let url = $(this).attr('action');
+            $.ajax({
+            type: 'post',
+            enctype: 'multipart/form-data',
+            url ,
+            data: formData,
+            processData: false,
+            cache:false,
+            contentType: false,
+            // beforeSend: function () {
+            // blockElement($('#jobOrderForm'));
+            //  },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                        itemsVehicleQuantitiesTable.draw();
+                        resetForm();
+                    }
+                   // jobOrderTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            },
+        //     complete: function () {
+        //     $('#jobOrderForm').unblock();
+        //  }
+        
+           })
+        }); */
 
 
         //    //Delete Record

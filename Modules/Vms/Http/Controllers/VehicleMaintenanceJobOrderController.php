@@ -252,78 +252,76 @@ class VehicleMaintenanceJobOrderController extends Controller
                 //$maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->select('vehicle_maintenance_services.*');
                 
                 return DataTables::of($maintenanceServices)
-                
-                
-            ->filterColumn('is_for.plate_number', function($query, $keyword) {
-                $query->whereHasMorph(
-                    'is_for',
-                    [Vehicle::class, VehicleMaintenanceJobOrder::class],
-                    function (Builder $q, string $type) use($keyword){
-                        if($type===Vehicle::class){
-                            $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
-                        }else if($type===VehicleMaintenanceJobOrder::class){
-                            $q->whereHas('vehicle',function($qq)use($keyword){
-                                $qq->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                ->filterColumn('is_for.plate_number', function($query, $keyword) {
+                    $query->whereHasMorph(
+                        'is_for',
+                        [Vehicle::class, VehicleMaintenanceJobOrder::class],
+                        function (Builder $q, string $type) use($keyword){
+                            if($type===Vehicle::class){
+                                $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
                                 ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
                                 ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
                                 ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
-                            });
+                            }else if($type===VehicleMaintenanceJobOrder::class){
+                                $q->whereHas('vehicle',function($qq)use($keyword){
+                                    $qq->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                                    ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                                    ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                                    ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                                });
+                            }
                         }
-                    }
-                );
-              })
-            // ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
-            //     $query->orderBy('purchase_requests.request_number',$order);
-            //   })
-              ->addColumn('tbl_options' , function ($maintenanceService){
-                if($maintenanceService->service_attachment){
-                    return 
-                        '<a href="'.url('/vms/ExternalMaintenance').'/'.$maintenanceService->id.'/download" target="_blank">
-                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                            <i class="fa fa-download"></i>
-                            </button>
-                        </a>';
-                }elseif($maintenanceService->purchaseInvoiceService->invoice){
-                    return '<a href="'.url('/vms/PurchaseInvoices').'/'.$maintenanceService->purchaseInvoiceService->invoice->id.'/download" target="_blank">
+                    );
+                })
+                // ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
+                //     $query->orderBy('purchase_requests.request_number',$order);
+                //   })
+                ->addColumn('tbl_options' , function ($maintenanceService){
+                    if($maintenanceService->service_attachment){
+                        return 
+                            '<a href="'.url('/vms/ExternalMaintenance').'/'.$maintenanceService->id.'/download" target="_blank">
                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                    <i class="fa fa-download"></i>
+                                <i class="fa fa-download"></i>
                                 </button>
                             </a>';
-                }else{
-                    return  '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('.$maintenanceService->id.')">
-                                <i class="fa fa-upload"></i>
-                            </button>';
-                }
-                      
-             })
-              ->editColumn('purchase_request.request_number' , function($maintenanceService){
-                      if($maintenanceService->purchaseRequester){
-                          
-                          return $maintenanceService->purchaseRequest->request_number;
-                      }else{
-                          return '--' ;
-                      }
-                  })
-              ->editColumn('is_for.plate_number' , function($maintenanceService){
-                      if($maintenanceService->is_for){
-                          if($maintenanceService->is_for->plate_number){
-                              return $maintenanceService->is_for->plate_number;
-                          }elseif($maintenanceService->is_for->job_order_number){
-                              return $maintenanceService->is_for->vehicle->plate_number .'<br/>'. $maintenanceService->is_for->job_order_number ;
-                          }
-                         
-                      }else{
-                          return __('vms::vehicle.workshop') ;
-                      }
-                  })
-              ->rawColumns(['tbl_options'])
-            ->addIndexColumn()
-                ->make(true);
+                    }elseif($maintenanceService->purchaseInvoiceService->invoice){
+                        return '<a href="'.url('/vms/PurchaseInvoices').'/'.$maintenanceService->purchaseInvoiceService->invoice->id.'/download" target="_blank">
+                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                        <i class="fa fa-download"></i>
+                                    </button>
+                                </a>';
+                    }else{
+                        return  '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('.$maintenanceService->id.')">
+                                    <i class="fa fa-upload"></i>
+                                </button>';
+                    }
+                        
+                })
+                ->editColumn('purchase_request.request_number' , function($maintenanceService){
+                        if($maintenanceService->purchaseRequester){
+                            
+                            return $maintenanceService->purchaseRequest->request_number;
+                        }else{
+                            return '--' ;
+                        }
+                    })
+                ->editColumn('is_for.plate_number' , function($maintenanceService){
+                        if($maintenanceService->is_for){
+                            if($maintenanceService->is_for->plate_number){
+                                return $maintenanceService->is_for->plate_number;
+                            }elseif($maintenanceService->is_for->job_order_number){
+                                return $maintenanceService->is_for->vehicle->plate_number .'<br/>'. $maintenanceService->is_for->job_order_number ;
+                            }
+                            
+                        }else{
+                            return __('vms::vehicle.workshop') ;
+                        }
+                    })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                    ->make(true);
             }
-            else{
+            elseif($request->table && $request->table=='storeItemIssues'){
                 return DataTables::of($storeIssues)
                     ->editColumn('storeItem.item_code', function($storeIssue ){
                         if($storeIssue->storeItem){
@@ -390,10 +388,10 @@ class VehicleMaintenanceJobOrderController extends Controller
                             ).'
                             '.(!$card->is_closed?'
                                 <form class="inline-block frm_del_vClassification" method="post"
-                                        action="'.route('JobOrders.delete',$card->id).'">'
+                                        action="'.route('StoreItemIssues.destroy',$storeIssue->id).'">'
                                         .csrf_field()
                                         .method_field('Delete').'
-                                        <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit "> <i class="fa fa-trash"></i>
+                                        <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deleteItemIssues "> <i class="fa fa-trash"></i>
                                         </button>
                                 </form>':'') ;
                     })

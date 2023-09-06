@@ -349,6 +349,12 @@ return [
     'inspection_before_work'     => 'Initial Inspection',
     'work_performed'     => 'Work Performed',
     'inspection_after_work'     => 'Final Inspection',
+    'Add Job Order' => 'Add Job Order',
+    'Final examination and inspection' => 'Final examination and inspection',
+    'Work Performed' => 'Work Performed',
+    'Add Spare Parts and Services' => 'Add Spare Parts and Services',
+
+
 
 /////////////////////////////////////////////////////////////////////////////////
 

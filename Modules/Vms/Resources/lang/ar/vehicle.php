@@ -365,6 +365,14 @@ return [
 'inspection_before_work'     => 'نتيجة الفحص والمعاينة',
 'work_performed'     => 'العمل المنجز',
 'inspection_after_work'     => 'الفحص والمعاينة النهائية',
+'Add Job Order' => 'اضافه امر عمل',
+'Final examination and inspection' => 'الفحص والمعاينه النهائيه',
+'Work Performed' => 'العمل المنجز',
+'Add Spare Parts and Services' => 'إضافة قطع الغيار والخدمات',
+
+
+
+
 
 /////////////////////////////////////////////////////////////////////////////////
 
