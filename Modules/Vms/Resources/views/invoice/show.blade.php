@@ -1185,23 +1185,22 @@
                 let url = $(this).attr('action');
                 var is_approved = parseInt($('input[name="is_approved"]:checked').val());
 
-                // if any checked radio when document ready
-                if ((!isNaN(is_approved)) && (is_approved === 0 || is_approved === 1)) {
-                    // console.log(is_approved);
-                    data = {
-                        is_approved
-                    }
-                }
+                //////// if any checked radio when document ready
+                 if ((!isNaN(is_approved)) && (is_approved === 0 || is_approved === 1)) {
+                     // console.log(is_approved);
+                     $data = {is_approved};
+                 }else {
+                     $data= $(this).serialize();
+                 }
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        data:{
-                            is_approved
-                        },
+                        // data:{
+                        //     is_approved
+                        // },
+                        data: $data,
                         url,
-                        {{--url: Input::get('PurchaseInvoices/{purchaseInvoice}/save') ? '{{ url('vms/PurchaseInvoices')}}/'+invoice_id +'save' :--}}
-                                {{--'{{ url('vms/PurchaseInvoices')}}/'+invoice_id +'approve',--}}
                         type: "POST",
                         dataType: 'json',
                         success: function (data) {
