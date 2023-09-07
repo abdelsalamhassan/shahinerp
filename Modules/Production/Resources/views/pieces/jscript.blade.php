@@ -616,40 +616,44 @@
             } else if ($(this).hasClass('btn_return_complete')) {
                 actionType = 'return';
             }
-            let dataObject = {
-                id      : piece_id,
-                action  : actionType
-            }
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ route('pieces.completeAction')}}",
-                dataType: 'json',
-                type: 'POST',
-                data: dataObject,
-                beforeSend: function () {
-                    blockElement($('body'));
-                },
-                success: function (data) {
-                    if (data.success) {
-                        showSuccess("Success", data.message);
-                        if($('#pieces_table').length===1){
-                            reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
-                        }else if($('#piece_table').length===1){
-                            $('input#piece_barcode').trigger('change');
+            if(actionType == 'preparation' || actionType == 'fitup' || actionType == 'welding'){
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('foreman.areas')}}",
+                    dataType: 'json',
+                    beforeSend: function () {
+                        $('select#sel_action_area').empty();
+                        blockElement($('body'));
+                    },
+                    success: function (data) {
+                        if (data.success && data.areas.length>0) {
+                            if (data.success && data.areas.length==1) {
+                                perform_piece_action(piece_id,actionType);
+                            }else{
+                                data.areas.forEach(function(area){
+                                    $('select#sel_action_area').append(`<option value="${area.id}">${area.en_name}</option>`)
+                                });
+                                $('select#sel_action_area').select2().trigger('change');
+                                $('input#foreman_action_area_piece_id').val(piece_id);
+                                $('input#foreman_area_action').val(actionType);
+                                $('div#foreman_action_area_modal').modal();
+                            }
+                        } else {
+                            showError("Error", data.message);
                         }
-                    } else {
-                        showError("Error", data.message);
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('body').unblock();
                     }
-                },
-                error: function () {
-                    showError('error', 'Unexpected error occurred');
-                },
-                complete: function () {
-                    $('body').unblock();
-                }
-            });
+                });
+            }else{
+                perform_piece_action(piece_id,actionType);
+            }
         })
 
         $('body').on('click', 'button.btn_preparation_qc,button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,button.btn_packing_qc,button.btn_storing_qc,button.btn_delivery_qc,button.btn_return_qc', function () {
@@ -729,10 +733,62 @@
             });
         });
 
+        $('button#btn_submit_foreman_action').click(function () {
+                let piece_id    = parseInt($('input#foreman_action_area_piece_id').val());
+                let action_type = $('input#foreman_area_action').val();
+                let area_id     = parseInt($('select#sel_action_area').val());
+                if(isNaN(piece_id) || action_type.length < 1 || isNaN(area_id)){
+                    showError('Error', "Invalid action data");
+                }else{
+                    perform_piece_action(piece_id,action_type,area_id);
+                    $('div#foreman_action_area_modal').modal('hide');
+                }
+        });
+
         $('body').on('click', function (e) {
             if((!$(e.target).hasClass('btn_options_popover')) &&(!$(e.target).parents('.btn_options_popover').length) && !$(e.target).hasClass('popover-content')){
                 $('button.btn_options_popover').popover('hide');
             }
         });
     });
+
+    function perform_piece_action(piece_id,actionType,area_id = null){
+        let dataObject = {
+            id: piece_id,
+            action: actionType
+        }
+        if(area_id!==null){
+            dataObject.area = area_id;
+        }
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: "{{ route('pieces.completeAction')}}",
+            dataType: 'json',
+            type: 'POST',
+            data: dataObject,
+            beforeSend: function () {
+                blockElement($('body'));
+            },
+            success: function (data) {
+                if (data.success) {
+                    showSuccess("Success", data.message);
+                    if ($('#pieces_table').length === 1) {
+                        reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
+                    } else if ($('#piece_table').length === 1) {
+                        $('input#piece_barcode').trigger('change');
+                    }
+                } else {
+                    showError("Error", data.message);
+                }
+            },
+            error: function () {
+                showError('error', 'Unexpected error occurred');
+            },
+            complete: function () {
+                $('body').unblock();
+            }
+        });
+    }
 </script>

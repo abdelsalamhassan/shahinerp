@@ -24,6 +24,7 @@ class FormenController extends Controller
      */
     public function index(Request $request)
     {
+        $auth_user =Auth::user()->with('groups')->get();
         if (!Auth::user()->hasPermission('Foremen', 'Read') && !Auth::user()->hasPermission('Foremen', 'Create')) {
             abort(403);
         }
@@ -33,26 +34,49 @@ class FormenController extends Controller
         $areas= Area::all();
         $foremen= Foreman::with('areas','user','creator');
 
+        $isSystemAdmin = Auth::user()->isSystemAdmin();
+        if($isSystemAdmin){
+            $foremen->withTrashed();
+        }
+        $foremen->select('foremen.*');
         if($request->ajax()){
             return DataTables::of($foremen)
-                ->addColumn('options',function ($row){
-                    return '
+                ->filterColumn('areas', function($query, $keyword) {
+                    $query->whereHas('areas', function($q)use($keyword){
+                        $q->where('ar_name','like',"%{$keyword}%")
+                        ->orWhere('en_name','like',"%{$keyword}%");
+                    });
+                })
+                ->addColumn('options',function ($row)use($isSystemAdmin){
+                    if($row->trashed()){
+                        return '
+                        <form class="inline-block frm_restore_item" method="post" action="'.route('foreman.restore', ['id' => $row->id]).'" >'
+                            . csrf_field()
+                            . method_field('put') . '
+                            <button type="button"  class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_restore_item" title="Restore Record">
+                             <i class="fa fa-refresh"></i>
+                            </button>
+                        </form>';
+                    }else {
+                        return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_foreman_btn" >
                               <i class="fa fa-pencil"></i> </button>
                               ' . '
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('foreman.delete', ['id' => $row->id]) . '" >'
-                        . csrf_field()
-                        . method_field('delete') . '
+                            . csrf_field()
+                            . method_field('delete') . '
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>';
+                    }
                 })->editColumn('areas',function($foreman){
                     return implode(', ',$foreman->areas->pluck('ar_name')->toArray());
-                })/*->filterColumn('areas',function($foreman){
-                    return implode(', ',$foreman->areas->pluck('ar_name')->toArray());
-                })*/
+                })
+                ->setRowClass(function ($foreman) {
+                    return $foreman->trashed()? 'trashed' : '';
+                })
                 ->rawColumns(['options'])
                 ->addIndexColumn()
                 ->make(true);
@@ -70,7 +94,7 @@ class FormenController extends Controller
         if (!Auth::user()->hasPermission('Foremen', 'Create')) {
             abort(403);
         }
-        $duplicate= Foreman::where([
+        $duplicate= Foreman::withTrashed()->where([
             ['user_id',$request->user_id]
             ])->first();
         if($duplicate)
@@ -79,7 +103,7 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('you already added this Foreman before'),
+                'message'   => $duplicate->trashed()?__('Cannot re add a removed foreman kindly contact system admin'):__('you already added this Foreman before'),
             ],500);
         }
 
@@ -244,5 +268,67 @@ class FormenController extends Controller
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
             ],500);
         }
+    }
+
+    public function restore(Request $request,$id)
+    {
+        if (!Auth::user()->isSystemAdmin()) {
+            abort(403);
+        }
+        $foreman = Foreman::onlyTrashed()->find($id);
+        if (!$foreman) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                 'errors'    => [],
+                'message'   => __('Deleted foreman not found'),
+            ],500);
+        }
+        try {
+            if ($foreman->restore()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __(' Deleted foreman has been restored successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('Failed to restore deleted foreman'),
+                ],400);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
+        }
+    }
+
+    public function getForemanAreas()
+    {
+        $foreman = Auth::user()->foreman()->with('areas')->first();
+        if((!$foreman) || !count($foreman->areas)){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'errors'    => ['Error'],
+                'message'   => __('User is not a foreman or has no assigned areas'),
+            ],404);
+        }
+
+
+        return response()->json([
+            'success'   => true,
+            'status'    => 200,
+            'errors'    => [],
+            'message'   =>  '',
+            'areas'     => $foreman->areas
+        ],200);
     }
 }

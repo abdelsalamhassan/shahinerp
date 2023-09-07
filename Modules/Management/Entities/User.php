@@ -39,7 +39,7 @@ class User extends Authenticatable
 
     public function groups()
     {
-        return $this->belongsToMany(Group::class)->withTimestamps();
+        return $this->belongsToMany(Group::class)->wherePivotNull('deleted_at')->withTimestamps();
     }
 
     public function groupsIds()
@@ -97,5 +97,11 @@ class User extends Authenticatable
 
     public function foreman(){
         return $this->hasOne(Foreman::class);
+    }
+
+    public function isSystemAdmin()
+    {
+        return $this->groups()->where('group_id',1)->count()>0;
+
     }
 }

@@ -342,6 +342,7 @@
         </div>
 
         @include('production::pieces.qcInspectionModal')
+        @include('production::pieces.foremanAreasModal')
         @include('production::pieces.barcodeModal')
     @endif
 @endsection

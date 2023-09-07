@@ -88,6 +88,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('editForemen/edit','FormenController@edit')->name('foreman.edit');
     Route::put('foremen','FormenController@update')->name('foreman.update');
     Route::delete('delForemen','FormenController@destroy')->name('foreman.delete');
+    Route::get('foremen/areas','FormenController@getForemanAreas')->name('foreman.areas');
+    Route::put('foremen/restore/{id}','FormenController@restore')->name('foreman.restore');
 
     /* QcStatuses */
     Route::get('/qcstatuses','QcStatusesController@index')->name('qcstatuses.index');

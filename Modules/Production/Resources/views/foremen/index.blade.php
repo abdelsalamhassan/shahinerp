@@ -22,7 +22,7 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="tbl_foreman" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="tbl_foreman" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;">
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
@@ -313,6 +313,55 @@
                             url: actionUrl,
                             dataType: 'json',
                             type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success',data.message);
+                                foremanTbl.draw(); //Make automatic refresh for yajra table in index page after
+                                // deleting record to show remaining values.
+                            },
+                            error: function (error) {
+                                if(typeof error.responseJSON.message !== "undefined"){
+                                    showError('error', error.responseJSON.message);
+                                }else{
+                                    showError('error', 'Unexpected error occurred');
+                                }
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    }else{
+                        return false;
+                    }
+                });
+            });
+
+
+
+
+            $('body').on('click', 'button.btn_restore_item', function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "{{__('Restore deleted record')}}",
+                    text: "{{__('Are you sure to restore this record')}}",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "{{__('Yes')}}",
+                    cancelButtonText: "{{__('No')}}",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'POST',
+                            data: {
+                                _method:'PUT'
+                            },
                             success: function (data) {
                                 showSuccess('Success',data.message);
                                 foremanTbl.draw(); //Make automatic refresh for yajra table in index page after
