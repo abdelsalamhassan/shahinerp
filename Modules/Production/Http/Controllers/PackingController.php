@@ -237,8 +237,8 @@ class PackingController extends Controller
             abort(403);
         }
         $request->validate([
-            'item_metal_id' => Rule::exists(MetalOut::class, 'id'),
-            'item_non_metal_id' => Rule::exists(NonMetalOut::class, 'id'),
+            'item_metal_id' => ['nullable', Rule::exists(MetalOut::class, 'id')],
+            'item_non_metal_id' => ['nullable', Rule::exists(NonMetalOut::class, 'id')],
             'content_type'      => 'Required|string|in:metal,nonMetal'
         ]);
 
@@ -248,7 +248,7 @@ class PackingController extends Controller
 
         if ($request->content_type == 'metal') {
 
-            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_metal_id)->where('item_type','Metal')->first();
+            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_metal_id)->where('item_type','Metal')->where('deleted_at',null)->first();
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
             }
@@ -263,7 +263,7 @@ class PackingController extends Controller
 
         } elseif ($request->content_type == 'nonMetal') {
 
-            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_non_metal_id)->where('item_type','Non Metal')->first();
+            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_non_metal_id)->where('item_type','Non Metal')->where('deleted_at',null)->first();
 
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
