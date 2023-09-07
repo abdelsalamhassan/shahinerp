@@ -11,6 +11,7 @@ class StoreSupplier extends Model
 {
     use SoftDeletes;
     protected $fillable = ['supplier_name_ar', 'supplier_name_en', 'supplier_address', 'supplier_phone', 'added_by'];
+    protected $appends = ['supplier_name'];
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');

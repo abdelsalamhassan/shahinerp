@@ -294,21 +294,33 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
     /* Purchase Invoices */
     //<editor-fold>
-    Route::get('PurchaseInvoices','PurchaseInvoiceController@index');
-    Route::post('PurchaseInvoices','PurchaseInvoiceController@store');
-    Route::get('PurchaseInvoices/{purchaseInvoice}/edit','PurchaseInvoiceController@edit');
-    Route::post('PurchaseInvoices/{purchaseInvoice}/addItem','PurchaseInvoiceController@addPurchaseInvoiceItem');
-    Route::post('PurchaseInvoices/{purchaseInvoice}/addService','PurchaseInvoiceController@addPurchaseInvoiceService');
-    Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice');
-    Route::get('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@show');
-    Route::put('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@update');
-    Route::get('PurchaseInvoices/{purchaseInvoice}/download','PurchaseInvoiceController@downloadInvoiceAttachment');
-    Route::delete('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@destroy');
-    Route::delete('PurchaseInvoiceItem/{purchaseInvoiceItem}','PurchaseInvoiceController@deleteItem');
-    Route::delete('PurchaseInvoiceService/{purchaseInvoiceService}','PurchaseInvoiceController@deleteService');
-    Route::post('PurchaseInvoices/{purchaseInvoice}/approve', 'PurchaseInvoiceController@approvePurchaseInvoice');
-    Route::post('PurchaseInvoices/{purchaseInvoice}/addDiscount', 'PurchaseInvoiceController@addInvoiceDiscount');
-    Route::get('PurchaseInvoices/{purchaseInvoice}/removeDiscount', 'PurchaseInvoiceController@removeInvoiceDiscount');
+    Route::get('PurchaseInvoices','PurchaseInvoiceController@index')->name('PurchaseInvoice.index');
+    Route::post('PurchaseInvoices','PurchaseInvoiceController@store')->name('PurchaseInvoice.store');
+    Route::get('PurchaseInvoices/{purchaseInvoice}/edit','PurchaseInvoiceController@edit')->name('PurchaseInvoice.edit');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/addItem','PurchaseInvoiceController@addPurchaseInvoiceItem')->name('PurchaseInvoice.addPurchaseInvoiceItem');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/addService','PurchaseInvoiceController@addPurchaseInvoiceService')->name('PurchaseInvoice.addPurchaseInvoiceService');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice')->name('PurchaseInvoice.savePurchaseInvoice');
+
+    Route::get('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@show')->name('PurchaseInvoice.show');
+
+    Route::post('PurchaseInvoices/{purchaseInvoice}', function() {
+        if(Input::get('PurchaseInvoices/{purchaseInvoice}/save')) { 		$action = 'savePurchaseInvoice';}
+        elseif(Input::get('PurchaseInvoices/{purchaseInvoice}/approve')) { 		$action = 'approvePurchaseInvoice'; 	}
+        return App::make('PurchaseInvoiceController')->$action(); });
+
+//    Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice')->name('PurchaseInvoice.save');
+//    Route::post('PurchaseInvoices/{purchaseInvoice}/approve','PurchaseInvoiceController@approvePurchaseInvoice')->name('PurchaseInvoice.approve');
+
+
+    Route::put('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@update')->name('PurchaseInvoice.update');
+    Route::get('PurchaseInvoices/{purchaseInvoice}/download','PurchaseInvoiceController@downloadInvoiceAttachment')->name('PurchaseInvoice.downloadInvoiceAttachment');
+    Route::delete('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@destroy')->name('PurchaseInvoice.destroy');
+    Route::delete('PurchaseInvoiceItem/{purchaseInvoiceItem}','PurchaseInvoiceController@deleteItem')->name('PurchaseInvoice.deleteItem');
+
+    Route::delete('PurchaseInvoiceService/{purchaseInvoiceService}','PurchaseInvoiceController@deleteService')->name('PurchaseInvoice.deleteService');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/approve', 'PurchaseInvoiceController@approvePurchaseInvoice')->name('PurchaseInvoice.approvePurchaseInvoice');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/addDiscount', 'PurchaseInvoiceController@addInvoiceDiscount')->name('PurchaseInvoice.addInvoiceDiscount');
+    Route::get('PurchaseInvoices/{purchaseInvoice}/removeDiscount', 'PurchaseInvoiceController@removeInvoiceDiscount')->name('PurchaseInvoice.removeInvoiceDiscount');
     //</editor-fold>
 
     /* Store Items Entries */

@@ -385,12 +385,6 @@ class TripController extends Controller
 
            // return back()->withErrors(['error_msg' => ' قيمة الأوزان أو التكلفة غير صحيحة ']);
         }
-
-//        if ($tripItem->save()) {
-//            return back()->with('success_msg', 'تمت عملية الإضافة بنجاح');
-//        } else {
-//            return back()->withErrors(['error_msg' => 'فشلت عملية الإضافة ']);
-//        }
         try {
             if($tripItem->save()){
                 return response()->json([
@@ -440,12 +434,6 @@ class TripController extends Controller
             $trip->saved_by = Auth::user()->id;
             $trip->saved_at = date('Y-m-d H:i:s');
         }
-
-//        if ($trip->save()) {
-//            return redirect(url('vms/trips'))->with('success_msg', 'تمت عملية الحفظ بنجاح');
-//        } else {
-//            return back()->withErrors(['error_msg' => 'فشلت عملية الحفظ ']);
-//        }
         try {
             if($trip->save()){
                 return response()->json([
@@ -483,7 +471,7 @@ class TripController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('TripItem not Found'),
+                'message'   => __('Can not Delete Saved TripItem '),
             ],500);
         } else {
             try {

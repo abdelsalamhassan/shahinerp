@@ -201,7 +201,9 @@ return [
     //////////////////////////////////////////////////////////////////
     ////////////////////////PURCHASE REQUESTS//////////////////////////////////
     'purchase_requester_ar' => 'جهة الشراء - عربي',
+    'purchaseInvoices' => 'فواتير المشتريات',
     'purchase_requester_en' => 'جهة الشراء - إنجليزي',
+    'adding_invoice' => 'اضافة فاتورة',
     'save' => 'حفظ',
     'edit_purchase_requester' => 'تعديل جهة شراء',
     'add_purchase_requester' => 'إضافة جهة شراء',
@@ -283,9 +285,14 @@ return [
 
 
     //////////////////////////////////////////////////////////////////
-    ////////////////////////INVOICE//////////////////////////////////
+    ////////////////////////Purchases Invoices//////////////////////////////////
     'agree' => 'موافقة',
     'add_invoice_elements' => 'إضافة عناصر الفاتورة',
+    'adding_invoice_item' => 'اضافة أصناف الفاتورة',
+    'adding_invoiceItem' => 'اضافة أصناف الفاتورة',
+    'adding_invoice_service' => 'اضافة خدمات الفاتورة',
+    'show_purchaseInvoice' => 'محتويات فاتورة المشتريات',
+    'edit_invoice' => 'تعديل فاتورة',
     'item_name' => 'إسم الصنف',
     'required_quantity' => 'الكمية المطلوبة',
     'item_price' => 'سعر الوحدة',
@@ -332,7 +339,36 @@ return [
     'add_discount_val' => 'إضافة خصم',
     'rmv_discount_val' => 'إلغاء الخصم',
     'rmv_discount_conf' => 'هل تريد حقا إلغاء الخصم؟ ',
-  //////////////////////////////////////////////////////////////////////////////
+
+    //Purchases Invoices
+    'this_invoice_has_been_added_before' => 'تم اضافة هذة الفاتورة مسبقا',
+    'this_invoice_has_been_updated_before' => 'تمت تعديل هذة الفاتورة مسبقا',
+    'add_invoice_attachment_failed' => 'فشلت عملية إضافة المرفق',
+    'failed_to_upload_file' => 'فشلت عملية تحميل الملف',
+    'item_not_found_in_PurchaseRequestItem' => 'الصنف غير موجود بطلب الشراء المختار',
+    'service_not_found_in_PurchaseRequestItem' => 'الخدمة غير موجود بطلب الشراء المختار',
+    'did_not_adding_any_item_or_service_to_invoice' => 'لم تتم اضافة اى صنف أو خدمة للفاتورة',
+    'this_invoice_saved_before' => 'تم حفظ هذه الفاتورة مسبقا',
+    'can_not_delete_item' => 'لا يمكن حذف العنصر',
+    'can_not_delete_service' => 'لا يمكن حذف الخدمة',
+    'can_not_adding_discount_on_invoice_without_content' => 'لا يمكن إضافة خصم على فاتورة بدون محتوى',
+    'there_is_no_discount_on_invoice' => 'لا يوجد خصم على الفاتورة',
+    'please_remove_discount_before_delete_invoice_service' => 'فضلا إزالة الخصم قبل حذف الخدمة',
+    'please_remove_discount_first' => 'فضلا إزالة الخصم أولا',
+    'discount_added_on_purchaseInvoice' => 'تمت إضافة الخصم على فاتورة الشراء',
+    'failed_adding_discount_on_purchaseInvoice' => 'فشلت عملية إضافة الخصم على فاتورة الشراء',
+    'cancelled_discount_on_purchaseInvoice' => 'تم إلغاء الخصم على فاتورة الشراء',
+    'failed_cancelling_discount_on_purchaseInvoice' => 'فشلت عملية إلغاء الخصم على فاتورة الشراء',
+    'this_item_has_been_added_before_to_invoice' => 'تم اضافة هذا العنصر الى الفاتورة مسبقا',
+    'please_remove_discount_before_adding_item' => 'الرجاء ازالة الخصم قبل اضافة الصنف',
+    'please_remove_discount_before_adding_service' => 'الرجاء ازالة الخصم قبل اضافة الصنف',
+    'service_added_before' => 'تمت إضافة هذة الخدمة مسبقا للفاتورة',
+    'purchaseInvoice_does_not_belongs_to_you' => 'الفاتورة غير خاصة بك',
+    'updated_accepting_purchaseInvoice' => 'تمت الموافقة على فاتورة الشراء من قبل الادارة المالية',
+    'failed_update_accepting_purchaseInvoice' => 'فشلت عملية تعديل حالة الموافقة على فاتورة الشراء',
+
+
+    //////////////////////////////////////////////////////////////////////////////
 
 
   ////////////////////////StoreItemQuantities//////////////////////////////////
