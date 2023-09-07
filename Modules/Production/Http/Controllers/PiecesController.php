@@ -245,7 +245,7 @@ class PiecesController extends Controller
             Piece::where('id',$request->piece_id)
             :
             Piece::where('barcode',$request->piece_barcode);
-        $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize','mark.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+        $eqBuilder->with(['mark.building.zone.job.contract','mark.building.zone.job','mark.building.zone','mark.building','mark.profileName','mark.profileSize','mark.length','mark.parts.buildingPart.profileSize','mark.parts.buildingPart.grade','mark.parts.buildingPart.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
         $data['piece'] = $eqBuilder->first();
         return response()->json($data);
     }
@@ -1022,7 +1022,9 @@ class PiecesController extends Controller
         }
         $pageTitle      = "Track Piece";
         $qc_statuses    = QcStatus::all();
-        return view('production::pieces.track',compact('pageTitle','qc_statuses'));
+        $jobs           = Job::with('zones.buildings','contract')->latest()->get();
+        $statuses       = Status::all();
+        return view('production::pieces.track',compact('pageTitle','qc_statuses','jobs','statuses'));
     }
 
     public function getPieceLogs(Request $request)
