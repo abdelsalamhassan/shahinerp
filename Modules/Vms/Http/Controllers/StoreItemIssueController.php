@@ -37,7 +37,7 @@ class StoreItemIssueController extends Controller
             abort(403);
         }
         $storeIssues    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest()->select(['store_item_issues.*']);
-        $pageTitle      = 'مخرجات المستودع';
+        $pageTitle      = __('vms::vehicle.store_issues');
         if(request()->ajax()){
             return DataTables::of($storeIssues)
                 ->editColumn('storeItem.item_code', function($storeIssue){

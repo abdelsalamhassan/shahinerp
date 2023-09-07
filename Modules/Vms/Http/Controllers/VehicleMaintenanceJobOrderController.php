@@ -197,7 +197,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Read')){
             abort(403);
         }
-        $pageTitle = 'تفاصيل أمر العمل';
+        $pageTitle = __('vms::vehicle.Job order details');
         $storeItems          = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
         $itemsFreeQuantities = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $vehicles            = Collection::make([$card->vehicle]);

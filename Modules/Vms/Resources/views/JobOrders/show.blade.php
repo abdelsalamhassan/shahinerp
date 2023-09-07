@@ -32,8 +32,8 @@
                                             <th class="bg-primary txt-light">{{__('vms::vehicle.driver_id')}}</th>
                                             <th>{{__('vms::vehicle.job_order_problem')}}</th>
                                             <th>{{__('vms::vehicle.inspection_before_work')}}</th>
-                                            <th>العمل المنجز</th>
-                                            <th>الفحص والمعاينة النهائية</th>
+                                            <th>{{__('vms::vehicle.Work Performed')}}</th>
+                                            <th>{{__('vms::vehicle.inspection_after_work')}}</th>
 
                                         </tr>
                                         </thead>
@@ -89,9 +89,9 @@
                             <br />
                             <div  class="pills-struct">
                                 <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_add_work_menu">
-                                    <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('صرف المواد و قطع الغيار')}}{{--'vms::vehicle.StoreQuantities'--}}</a></li>
-                                    @if(count($invoices))<li role="presentation"><a  data-toggle="tab" id="add_external_maintenance_table_lnk" role="tab" href="#add_external_maintenance_table_tab" aria-expanded="false">{{__('صيانة خارجية لقطع الغيار')}}</a></li>@endif
-                                    <li role="presentation"><a  data-toggle="tab" id="add_human_work_table_lnk" role="tab" href="#add_human_work_table_tab" aria-expanded="false">{{__('الكادر البشرى')}}</a></li>
+                                    <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('vms::vehicle.Exchange of materials and spare parts')}}</a></li>
+                                    @if(count($invoices))<li role="presentation"><a  data-toggle="tab" id="add_external_maintenance_table_lnk" role="tab" href="#add_external_maintenance_table_tab" aria-expanded="false">{{__('vms::vehicle.External maintenance of spare parts')}}</a></li>@endif
+                                    <li role="presentation"><a  data-toggle="tab" id="add_human_work_table_lnk" role="tab" href="#add_human_work_table_tab" aria-expanded="false">{{__('vms::vehicle.Human staff')}}</a></li>
                                 </ul>
                                 <div class="tab-content" id="job_order_add_work_tab">
                                     <div id="issue_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
@@ -106,7 +106,7 @@
                                                 <input type="hidden" name="job_order_id" value="{{$card->id}}">
                                                 <div class="row">
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">رقم فاتورة الشراء</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_invoice_number')}}</label>
                                                         <select name="purchase_invoice_id" id="purchase_invoice_id" class="form-control optional" >
                                                             <option></option>
                                                             @forelse($invoices as $invoice)
@@ -116,7 +116,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">رقم المركبة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Vehicle Number')}}</label>
                                                         <select name="service_vehicle_id" readonly id="service_vehicle_id" class="form-control select2" >
                                                             @forelse($vehicles as $vehicle)
                                                                 <option value="{{$vehicle->id}}" {{--@if($vehicle->id == old('vehicle_id')) selected @endif --}}>{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
@@ -125,48 +125,48 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">عنصر الصيانة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.maintenance_component')}}</label>
                                                         <select name="invoice_service_id" id="invoice_service_id" class="optional form-control" >
                                                         </select>
                                                     </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
                                                         <input name="quantity" id="service_quantity" readonly type="number" min="1" class="form-control input-sm" >
                                                     </div>
                                                     <div class="form-group col-md-1">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الوحدة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit')}}</label>
                                                         <input name="service_unit" id="service_unit" type="text" class="form-control input-sm" readonly >
                                                     </div>
                                                     <div class="form-group col-md-1">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}سعر الوحدة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
                                                         <input name="unit_price" id="service_unit_price" type="text" class="form-control input-sm" readonly >
                                                     </div>
                                                     <div class="form-group col-md-1">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الإجمالى</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.total')}}</label>
                                                         <input name="total_price" id="service_total_price" type="text" class="form-control input-sm" readonly >
                                                     </div>
                                                     <div class="form-group col-md-3">
-                                                        <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                                                        <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
                                                         <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                             <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                                            <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                                            <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                                                 <input type="file" name="service_attachment" id="service_attachment" class="upload" required >
                                                             </span>
-                                                            <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                                                            <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}الملاحظات</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                                         <textarea name="service_notes" id="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                                     </div>
                                                 </div>
                                                 <div class="form-group pt-30 col-md-2">
-                                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                                 </div>
                                             </form>
                                         </div>
@@ -178,7 +178,7 @@
                                                 @csrf
                                                 <div class="row">
                                                     <div class="form-group col-md-4 form-inline">
-                                                        <label class="control-label mb-10 text-left">إسم الموظف</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.employee_name')}}</label>
                                                         <select name="employee_id" id="job_work_employee_id" class="form-control optional" required>
                                                             <option></option>
                                                             @forelse($employees as $employee)
@@ -188,7 +188,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الوقت المستغرق</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.duration_time')}}</label>
                                                         <div class="form-inline">
                                                             <input name="work_hours" id="work_hours" type="number" min="0"  class="form-control input-sm float-left" placeholder="HH" required >
                                                             <span class="bold">:</span>
@@ -198,12 +198,12 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}العمل المنجز</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.Work Performed')}}</label>
                                                         <textarea name="work_description" id="work_description" class="form-control" rows="3" style="resize: none;" required></textarea>
                                                     </div>
                                                 </div>
                                                 <div class="form-group pt-30 col-md-2">
-                                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                                 </div>
                                             </form>
                                         </div>
@@ -213,13 +213,13 @@
                             <div class="clearfix"></div>
                             @endif
                             <div class="seprator-block"></div>
-                            <h6>{{__('قطع الغيار والخدمات')}}</h6>
+                            <h6>{{__('vms::vehicle.Spare parts and services')}}</h6>
                             <hr class="light-grey-hr" />
                             <div  class="pills-struct">
                                 <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_work_menu">
                                     <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="issued_quantities_tab_lnk" href="#issued_quantities_table_tab">{{__('vms::vehicle.StoreQuantities')}}</a></li>
-                                    <li role="presentation"><a  data-toggle="tab" id="external_maintenance_table_lnk" role="tab" href="#external_maintenance_table_tab" aria-expanded="false">{{--__('vms::vehicle.VehicleItems')--}}الصيانة الخارجية</a></li>
-                                    <li role="presentation"><a  data-toggle="tab" id="human_work_table_lnk" role="tab" href="#human_work_table_table_tab" aria-expanded="false">{{--__('vms::vehicle.VehicleItems')--}}الأعمال المنجزة</a></li>
+                                    <li role="presentation"><a  data-toggle="tab" id="external_maintenance_table_lnk" role="tab" href="#external_maintenance_table_tab" aria-expanded="false">{{__('vms::vehicle.ext_maintenance')}} </a></li>
+                                    <li role="presentation"><a  data-toggle="tab" id="human_work_table_lnk" role="tab" href="#human_work_table_table_tab" aria-expanded="false">{{__('vms::vehicle.Work Performed')}}</a></li>
                                 </ul>
                                 <div class="tab-content" id="job_order_work_tab">
                                     <div id="issued_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
@@ -236,11 +236,11 @@
                                                     <tr>
                                                         <th>#</th>
                                                         <th>Id</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}بيانات الموظف</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}العمل المنجز</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}مدة العمل</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}تكلفة ساعة العمل</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}إجمالى التكلفة</th>
+                                                        <th>{{__('vms::vehicle.employee_details')}}</th>
+                                                        <th>{{__('vms::vehicle.Work Performed')}}</th>
+                                                        <th>{{__('vms::vehicle.duration_of_work')}}</th>
+                                                        <th>{{__('vms::vehicle.cost_per_hour_of_work')}}</th>
+                                                        <th>{{__('vms::vehicle.total_cost')}}</th>
                                                         <th>{{__('vms::vehicle.added_by')}}</th>
                                                         <th>{{__('vms::vehicle.added_date')}}</th>
                                                         <th>{{__('vms::vehicle.options')}}</th>

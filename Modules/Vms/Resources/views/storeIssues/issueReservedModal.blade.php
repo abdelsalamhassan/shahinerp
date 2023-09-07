@@ -92,7 +92,7 @@
 @parent
 
 <script>
-        function resetForm(){
+        function resetIssueReservedMaterialForm(){
             $('input[type=hidden]').val('');
             $("#issueReservedMaterialForm")[0].reset();
         }
@@ -120,7 +120,7 @@
                         showSuccess("Success", data.message);
                         itemsVehicleQuantitiesTable.draw();
                         storeItemIssuesTbl.draw();
-                        resetForm();
+                        resetIssueReservedMaterialForm();
                     }
                     
                    // jobOrderTbl.draw();

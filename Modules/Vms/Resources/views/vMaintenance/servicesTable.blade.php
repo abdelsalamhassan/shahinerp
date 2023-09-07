@@ -20,17 +20,17 @@
                 <th>Id</th>
                 <th>{{__('vms::vehicle.service_description')}}</th>
                 <th>{{__('vms::vehicle.Amount')}}</th>
-                <th>رقم طلب الشراء</th>
-                <th>رقم الفاتورة</th>
-                <th>المورد</th>
-                <th>سعر الحبة</th>
-                <th>إجمالى السعر</th>
-                <th>المركبة</th>
+                <th>{{__('vms::vehicle.purchase_request_number')}}</th>
+                <th>{{__('vms::vehicle.invoice_number')}}</th>
+                <th>{{__('vms::vehicle.supplier')}}</th>
+                <th>{{__('vms::vehicle.piece_price')}}</th>
+                <th>{{__('vms::vehicle.total_price')}}</th>
+                <th>{{__('vms::vehicle.vehicle')}}</th>
                 {{--<th>جهة الشراء</th>
 				<th>نوع الحركة</th>--}}
-                <th>أضيف بواسطة</th>
-                <th>أضيف بتاريخ</th>
-                <th>الخيارات</th>
+                <th>{{__('vms::vehicle.added_by')}}</th>
+                <th>{{__('vms::vehicle.added_date')}}</th>
+                <th>{{__('vms::vehicle.options')}}</th>
             </tr>
             </thead>
 

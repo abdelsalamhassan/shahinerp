@@ -104,7 +104,7 @@
 @parent
 
 <script>
-        function resetForm(){
+        function resetFreeMaterialForm(){
             $('input[type=hidden]').val('');
             $("#issueFreeMaterialForm")[0].reset();
         }
@@ -135,7 +135,7 @@
                         // }
                         itemsFreeQuantitiesTbl.draw();
                         storeItemIssuesTbl.draw();
-                        resetForm();
+                        resetFreeMaterialForm();
                     }
                    // jobOrderTbl.draw();
             }, error:function(reject){
