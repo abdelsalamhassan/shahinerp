@@ -39,6 +39,8 @@ return [
     'update_failed'                         => 'Update Failed',
     'deleted_successfully'                  => 'Deleted Successfully',
     'delete_failed'                         => 'Deleted Failed',
+    'vehicle'                               => 'Vehicle',
+
 
 
 
@@ -336,10 +338,12 @@ return [
     'itemFor' => 'Item For',
     'issueStoreItems' => 'Issue Store Items',
     'issueFor' => 'Issue For',
+    'store_issues' => 'Store Issues',
     ////////////////////////////////////////////////////////////////////////////////
 
 //////////////////////////StoreItemQuantities//////////////////////////////////
     'edit_element' => 'Edit Item',
+    'item_code'    => 'Item Code',
     'item_type' => 'Item Type',
     'item_descriptions' => 'Item Descriptions',
     'item_unit' => 'Item Unit',
@@ -429,6 +433,25 @@ return [
     'inspection_before_work'     => 'Initial Inspection',
     'work_performed'     => 'Work Performed',
     'inspection_after_work'     => 'Final Inspection',
+    'Add Job Order' => 'Add Job Order',
+    'Final examination and inspection' => 'Final examination and inspection',
+    'Work Performed' => 'Work Performed',
+    'Add Spare Parts and Services' => 'Add Spare Parts and Services',
+    'Job order details' => 'Job order details',
+    'purchase_invoice_number' => 'Purchase Invoice Number',
+    'total'         => 'Total',
+    'employee_name' => 'Employee Name',
+    'duration_time' => 'Duration Time',
+    'Exchange of materials and spare parts' => 'Exchange of materials and spare parts',
+    'External maintenance of spare parts'   => 'External maintenance of spare parts',
+    'Human staff'                           => 'Human staff' ,
+    'Spare parts and services'              => 'Spare parts and services',
+    'employee_details'                      => 'Employee details',
+    'duration_of_work'                      => 'Duration of Work',
+    'cost_per_hour_of_work'                 => 'Cost per Hour of Work',
+    'total_cost'                            => 'Total Cost',
+    'purchase_request_number'               => 'Purchase Request Number',
+
 
 /////////////////////////////////////////////////////////////////////////////////
 
@@ -532,6 +555,7 @@ return [
 'Expired'                => 'Expired',
 'Active'                 => 'Active',
 'Does not Exixt'         => 'Does not Exixt',
+'maintenance_component'  => 'Maintenance Component',
 
 
 

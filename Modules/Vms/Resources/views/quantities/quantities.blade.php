@@ -23,37 +23,6 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {{-- @forelse($itemsFreeQuantities as $freeQuantity)
-                            <tr>
-                                <td>{{$loop->iteration}}</td>
-                                <td>{{ $freeQuantity->item_code }}</td>
-                                <td>{{ $freeQuantity->itemType->item_type_name }}</td>
-                                <td>{{ $freeQuantity->item_specifications }}</td>
-                                <td>@if($freeQuantity->itemTrademark){{ $freeQuantity->itemTrademark->trademark_name }}@endif</td>
-                                <td>{{ $freeQuantity->item_description }}</td>
-                                <td>{{ $freeQuantity->itemUnit->item_unit_name }}</td>
-                                <td>{{ doubleval($freeQuantity->itemFreeQuantity())}}</td>
-                                <td>
-                                    <a href="{{url('/vms')}}/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
-										<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-											<i class="fa fa-plus"></i>
-										</button>
-									</a>
-                                    @if($issued_for_type == 'JobOrder')
-                                        @if( $freeQuantity->itemFreeQuantity() )
-                                            <form onsubmit="return false" class="inline-block">
-                                                <input type="hidden" class="hid_store_item_id" value="{{ $freeQuantity->id }}">
-                                                <input type="hidden" class="hid_free_qty" value="{{ intval($freeQuantity->itemFreeQuantity())}}">
-                                                <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_free_qty">
-                                                    <i class="fa fa-minus"></i>
-                                                </button>
-                                            </form>
-                                        @endif
-                                    @endif
-                                </td>
-                            </tr>
-                        @empty
-                        @endforelse --}}
                         </tbody>
                     </table>
                 </div>
@@ -79,38 +48,6 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {{-- @forelse($itemsReservations as $reservation)
-                            @foreach($reservation->itemReservedQuantities as $reservedQuantity)
-                                <tr>
-                                    <td>{{$loop->iteration}}</td>
-                                    <td>{{ $reservation->item_code }}</td>
-                                    <td>{{ $reservation->itemType->item_type_name }}</td>
-                                    <td>{{ $reservation->item_specifications }}</td>
-                                    <td>@if($reservation->itemTrademark){{ $reservation->itemTrademark->trademark_name }}@endif</td>
-                                    <td>{{ $reservation->item_description }}</td>
-                                    <td>{{ $reservation->itemUnit->item_unit_name }}</td>
-                                    <td>{{ floatval($reservedQuantity->available_quantity) }}</td>
-                                    <td>
-                                        {{ $reservedQuantity->vehicle->plate_number }}</td>
-                                    <td>
-                                        @if($issued_for_type == 'JobOrder')
-                                            @if( $reservedQuantity->available_quantity )
-                                                <form onsubmit="return false" class="inline-block">
-                                                    <input type="hidden" class="hid_item_id" value="{{ $reservation->id }}">
-                                                    <input type="hidden" class="hid_vehicle_id" value="{{ $reservedQuantity->vehicle->id }}">
-                                                    <input type="hidden" class="hid_qty_id" value="{{ $reservedQuantity->id }}">
-                                                    <input type="hidden" class="hid_qty" value="{{ $reservedQuantity->available_quantity}}">
-                                                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_reserved_qty">
-                                                        <i class="fa fa-minus"></i>
-                                                    </button>
-                                                </form>
-                                            @endif
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforeach
-                        @empty
-                        @endforelse --}}
                         </tbody>
                     </table>
                 </div>
@@ -181,7 +118,7 @@
            serverSide: true,
         //    ajax: window.location.href,//sys_base_url+'/strumis/customers',
             ajax: {
-                    url:window.location.href,
+                    url:'{{route('getVehiclesStoreQuantities')}}',
                     data:{
                         table:"ItemsFreeQuantities"
                     }
@@ -256,7 +193,7 @@
             processing: true,
             serverSide: true,
             ajax: {
-                url:window.location.href,
+                url:'{{route('getVehiclesStoreQuantities')}}',
                 data:{
                     table:"ItemsVehicleQuantities"
                 }

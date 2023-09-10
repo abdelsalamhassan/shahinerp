@@ -36,8 +36,10 @@ class VehicleMaintenanceServiceController extends Controller
         $invoices            = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
         $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest()->select('store_suppliers.supplier_name_ar,vehicle_maintenance_services.*');
+        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest()->select('vehicle_maintenance_services.*');
         $pageTitle           = __('vms::vehicle.ext_maintenance');
+        $lang                = app()->getLocale();
+
         // dd(VehicleMaintenanceService::first()->is_for);
         if(request()->ajax()){
             return DataTables::of($maintenanceServices)
@@ -65,9 +67,9 @@ class VehicleMaintenanceServiceController extends Controller
             /* ->orderColumn('purchaseInvoiceService.service_description', function ($query, $order) {
                 $query->orderBy('purchase_invoice_services.service_description',$order);
               })  */
-            ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
-                $query->orderBy('purchase_requests.request_number',$order);
-              })
+            // ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
+            //     $query->orderBy('purchase_requests.request_number',$order);
+            //   })
             /* ->orderColumn('purchaseInvoiceService.invoice.supplier.supplier_name_ar', function ($query, $order) {
                 $query->orderBy('store_suppliers.supplier_name_ar',$order);
               }) */
@@ -117,7 +119,7 @@ class VehicleMaintenanceServiceController extends Controller
             ->addIndexColumn()
             ->make(true);
         }
-        return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices']));
+        return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices' , 'lang']));
     }
 
     public function getPurchaseInvoiceServices(Request $request)
@@ -232,20 +234,25 @@ class VehicleMaintenanceServiceController extends Controller
             'purchase_invoice_id'   => 'required|integer|exists:purchase_invoices,id',
             'invoice_service_id'    => 'required|integer|exists:purchase_invoice_services,id',
             'job_order_id'          => 'required|integer|exists:vehicle_maintenance_job_orders,id',
-            'vehicle_id'            => 'integer|exists:vehicles,id',
+            'service_vehicle_id'    => 'Required|integer|exists:vehicles,id',
             'service_attachment'    => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
             'service_notes'         => 'string|nullable'
         ]);
 
-
         $serviceItems    = VehicleMaintenanceService::whereHas('purchaseInvoiceService',function($query) use ($request){
             $query->where('invoice_id'  , '=' , $request->purchase_invoice_id)
             ->where('id' , '=' , $request->invoice_service_id)
-            ->where('vehicle_id' , '=' , $request->vehicle_id);
-        })->where('is_for_id' , '=' , $request->vehicle_id)->where('is_for_type','=','Vehicle')->get();
+            ->where('vehicle_id' , '=' , $request->service_vehicle_id);
+        })->where('is_for_id' , '=' , $request->service_vehicle_id)->where('is_for_type','=','Vehicle')->get();
 //        dd($serviceItems);
         if(count($serviceItems) != 1){
-            return back()->withErrors(['error_msg'=>'لا يمكن إيجاد خدمة الصيانة الخارجية']);
+            //return back()->withErrors(['error_msg'=>'لا يمكن إيجاد خدمة الصيانة الخارجية']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'لا يمكن إيجاد خدمة الصيانة الخارجية',
+                ],500);
         }
 
         $serviceItem = $serviceItems[0];
@@ -254,7 +261,13 @@ class VehicleMaintenanceServiceController extends Controller
             if($filePath){
                 $serviceItem->service_attachment = $filePath;
             }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                //return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'فشلت عملية إضافة المرفق',
+                    ],500);
             }
         }
         $serviceItem->is_for_id     = $request->job_order_id;
@@ -262,9 +275,22 @@ class VehicleMaintenanceServiceController extends Controller
         $serviceItem->service_notes = $request->service_notes;
 
         if($serviceItem->save()){
-            return back()->with('success_msg','تمت عملية تعديل الخدمة بنجاح');
+            //return back()->with('success_msg','تمت عملية تعديل الخدمة بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been updated successfully'),
+
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل الخدمة']);
+           // return back()->withErrors(['error_msg'=>'فشلت عملية تعديل الخدمة']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'لا يمكن إيجاد خدمة الصيانة الخارجية',
+                ],500);
         }
     }
 
