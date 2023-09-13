@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Production\Entities\Delivery;
 
 use Illuminate\Database\Eloquent\SoftDeletes;
+use DateTimeInterface;
+
 
 class Vehicle extends Model
 {
@@ -49,6 +51,11 @@ class Vehicle extends Model
         'is_external_vehicle',
         'vehicle_added_by'
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function vehicleType(){
         return $this->belongsTo(VehicleType::class);
