@@ -51,6 +51,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('editJob','JobsController@edit')->name('jobs.edit');
     Route::post('updateJob','JobsController@update')->name('jobs.update');
     Route::delete('deleteJob','JobsController@delete')->name('jobs.delete');
+    Route::put('jobs/restore/{id}','JobsController@restore')->name('jobs.restore');
 
     /* Zones */
     Route::get('zones','ZonesController@index')->name('zone.index');
@@ -59,6 +60,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('zones','ZonesController@update')->name('zone.update');
     Route::delete('zones','ZonesController@delete')->name('zone.delete');
     Route::post('/zones/getByJobId/', 'ZonesController@getZonesByJob')->name('zones.byJob');
+    Route::put('zones/restore/{id}','ZonesController@restore')->name('zone.restore');
 
     /* Buildings */
     Route::get('/buildings','BuildingsController@index')->name('buildings.index');
@@ -67,6 +69,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/building/edit', 'BuildingsController@edit')->name('building.edit');
     Route::delete('/building/destroy', 'BuildingsController@destroy')->name('building.destroy');
     Route::post('/building/update', 'BuildingsController@update')->name('building.update');
+    Route::put('building/restore/{id}','BuildingsController@restore')->name('building.restore');
 
     /* ProfileNames */
     Route::get('profileNames','ProfileNamesController@index')->name('profileName.index');
