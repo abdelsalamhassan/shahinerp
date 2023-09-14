@@ -163,13 +163,15 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Vehicles*/
     //<editor-fold>
     Route::get('Vehicles','VehicleController@index');
-    Route::post('Vehicles','VehicleController@store');
-    Route::post('ExternalVehicles','VehicleController@storeExternal');
+    Route::post('Vehicles','VehicleController@store')->name('Vehicle.store');
+
+    Route::post('ExternalVehicles','VehicleController@storeExternal')->name('ExternalVehicle.storeExternal');
     Route::post('Vehicles/TrademarkModels','VehicleController@getVehicleTrademarkModels');
     Route::get('Vehicles/{vehicle}/edit','VehicleController@edit');
-    Route::get('Vehicles/{vehicle}/editExternal','VehicleController@editExternal');
+
+    Route::get('Vehicles/{vehicle}/editExternal','VehicleController@editExternal')->name('ExternalVehicle.editExternal');
     Route::put('Vehicles/{vehicle}','VehicleController@update');
-    Route::put('Vehicles/{vehicle}/external','VehicleController@updateExternal');
+    Route::put('Vehicles/{vehicle}/external','VehicleController@updateExternal')->name('ExternalVehicle.updateExternal');
 
     Route::post('Vehicles/VehicleAttachments','VehicleController@getVehicleAttachments');
     Route::post('Vehicles/AddVehicleAttachment','VehicleController@addVehicleAttachment');
