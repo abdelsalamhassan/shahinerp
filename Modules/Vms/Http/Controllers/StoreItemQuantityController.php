@@ -140,7 +140,7 @@ class StoreItemQuantityController extends Controller
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $storeIssues         = StoreItemIssue::with(['storeItem','issued_for','user'])->latest()->get();
         $issued_for_type     = 'Vehicle';
-        $pageTitle           = 'مدخلات المستودع';
+        $pageTitle           = __('vms::vehicle.StoreQuantities');
         return view('vms::quantities.index',compact(['pageTitle','storeItems','vehicles','storeIssues','issued_for_type']));
     }
 

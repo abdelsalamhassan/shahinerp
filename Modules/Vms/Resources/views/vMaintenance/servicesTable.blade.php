@@ -13,24 +13,24 @@
                 <div class="panel-body">
                     <div class="table-wrap">
     <div class="table-responsive">
-        <table id="stormEntriesTable" class="table table-condensed table-hover table-bordered display txt-center" >
+        <table id="externalMaintenanceTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;">
             <thead class="bg-primary txt-light">
             <tr>
                 <th>#</th>
                 <th>Id</th>
                 <th>{{__('vms::vehicle.service_description')}}</th>
                 <th>{{__('vms::vehicle.Amount')}}</th>
-                <th>رقم طلب الشراء</th>
-                <th>رقم الفاتورة</th>
-                <th>المورد</th>
-                <th>سعر الحبة</th>
-                <th>إجمالى السعر</th>
-                <th>المركبة</th>
+                <th>{{__('vms::vehicle.purchase_request_number')}}</th>
+                <th>{{__('vms::vehicle.invoice_number')}}</th>
+                <th>{{__('vms::vehicle.supplier')}}</th>
+                <th>{{__('vms::vehicle.piece_price')}}</th>
+                <th>{{__('vms::vehicle.total_price')}}</th>
+                <th>{{__('vms::vehicle.vehicle')}}</th>
                 {{--<th>جهة الشراء</th>
 				<th>نوع الحركة</th>--}}
-                <th>أضيف بواسطة</th>
-                <th>أضيف بتاريخ</th>
-                <th>الخيارات</th>
+                <th>{{__('vms::vehicle.added_by')}}</th>
+                <th>{{__('vms::vehicle.added_date')}}</th>
+                <th>{{__('vms::vehicle.options')}}</th>
             </tr>
             </thead>
 
@@ -155,9 +155,10 @@
 
 
 @section('addCustomScripts')
+@parent
     <script>
         $(document).ready(function(){
-            let stormEntriesTbl = $('table#stormEntriesTable').DataTable({
+            let externalMaintenanceTbl = $('table#externalMaintenanceTable').DataTable({
                 dom: 'Blfrtip',
                 buttons: [
                     //Copy Table
@@ -212,7 +213,12 @@
                 lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
                 processing: true,
                 serverSide: true,
-                ajax: window.location.href,//sys_base_url+'/strumis/customers',
+                ajax: {
+                    url:window.location.href,
+                    data : {
+                        table:'maintenance'
+                    }
+                },//sys_base_url+'/strumis/customers',
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},

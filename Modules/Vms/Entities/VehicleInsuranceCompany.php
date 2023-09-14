@@ -11,6 +11,7 @@ class VehicleInsuranceCompany extends Model
 {
     use SoftDeletes;
     protected $fillable = ['vehicle_insurance_company_ar', 'vehicle_insurance_company_en', 'added_by','updated_by'];
+    protected $appends  =['company_name'];
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');

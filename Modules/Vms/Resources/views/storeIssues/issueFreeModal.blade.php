@@ -8,7 +8,7 @@
             </div>
             <div class="modal-body">
                 <div class="form-wrap">
-                    <form action="{{url('/vms')}}/StoreItemIssues/IssueFreeMaterial" method="post" enctype="multipart/form-data">
+                    <form action="{{url('/vms')}}/StoreItemIssues/IssueFreeMaterial" method="post" enctype="multipart/form-data" id="issueFreeMaterialForm">
                         @csrf
                         <input type="hidden" name="issued_for_type" value="{{$issued_for_type}}" />
                         <div class="row">
@@ -98,3 +98,55 @@
         </div>
     </div>
 </div>
+
+
+@section('addCustomScripts')
+@parent
+
+<script>
+        function resetFreeMaterialForm(){
+            $('input[type=hidden]').val('');
+            $("#issueFreeMaterialForm")[0].reset();
+        }
+      //////////Save Issue Free Material/////////////////
+      $('form#issueFreeMaterialForm').submit(function(e){
+            e.preventDefault();
+            let itemsFreeQuantitiesTbl = $('table#itemsFreeQuantitiesTable').DataTable();
+            let storeItemIssuesTbl = $('table#tblStoreItemIssues').DataTable();
+            var formData = new FormData($('#issueFreeMaterialForm')[0]);            
+            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+            let url = $(this).attr('action');
+            $.ajax({
+            type: 'post',
+            enctype: 'multipart/form-data',
+            url ,
+            data: formData,
+            processData: false,
+            cache:false,
+            contentType: false,
+            // beforeSend: function () {
+            // blockElement($('#jobOrderForm'));
+            //  },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                        // if($('table#itemsFreeQuantitiesTable').length){
+                        //     $('table#itemsFreeQuantitiesTable').DataTable().draw();
+                        // }
+                        itemsFreeQuantitiesTbl.draw();
+                        storeItemIssuesTbl.draw();
+                        resetFreeMaterialForm();
+                    }
+                   // jobOrderTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            },
+        //     complete: function () {
+        //     $('#jobOrderForm').unblock();
+        //  }
+        
+           })
+        });
+
+</script>
+@endsection

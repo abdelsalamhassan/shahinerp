@@ -52,6 +52,7 @@ return [
     'update_failed'                     => 'فشلت عملية التعديل',
     'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
     'delete_failed'                     => 'فشلت عملية الحذف',
+    'vehicle'                           => 'المركبه',
 
     //Vehicles Colors
     'adding_vehicleColor' => 'إضافة لون للمركبة',
@@ -432,7 +433,8 @@ return [
     'ItemTypeEN' => 'نوع المادة - انجليزى',
     'ext_maintenance' => 'عمليات الصيانة الخارجية',
     'Store Entry'     => 'مدخلات المستودع',
-    'Amount'                => 'الكميه',
+    'Amount'           => 'الكميه',
+    'store_issues'     => 'مخرجات المستودع' ,
 
 
 
@@ -460,6 +462,42 @@ return [
 'inspection_before_work'     => 'نتيجة الفحص والمعاينة',
 'work_performed'     => 'العمل المنجز',
 'inspection_after_work'     => 'الفحص والمعاينة النهائية',
+'Add Job Order' => 'اضافه امر عمل',
+'Final examination and inspection' => 'الفحص والمعاينه النهائيه',
+'Work Performed' => 'العمل المنجز',
+'Add Spare Parts and Services' => 'إضافة قطع الغيار والخدمات',
+'Job order details' => 'تفاصيل أمر العمل',
+'purchase_invoice_number' => 'رقم فاتورة الشراء',
+'maintenance_component'  => 'عنصر الصيانة',
+'total'         => 'الاجمالى',
+'employee_name' => 'إسم الموظف',
+'duration_time' => 'الوقت المستغرق',
+'Exchange of materials and spare parts' => 'صرف المواد و قطع الغيار',
+'External maintenance of spare parts'   => 'صيانه خارجيه لقطع الغيار',
+'Human staff'                           => 'الكادر البشرى' ,
+'Spare parts and services'              =>  'قطع الغيار والخدمات',
+'employee_details'                      => 'بيانات الموظف',
+'duration_of_work'                      => 'مده العمل',
+'cost_per_hour_of_work'                 => 'تكلفه ساعه العمل',
+'total_cost'                            => 'اجمالى التكلفه',
+'purchase_request_number'               => 'رقم طلب الشراء',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /////////////////////////////////////////////////////////////////////////////////
 

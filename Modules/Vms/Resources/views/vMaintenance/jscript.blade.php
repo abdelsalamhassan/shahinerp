@@ -6,7 +6,7 @@
             allowClear:true
         });
 
-        $('select#purchase_invoice_id').change(function(){
+        /* $('select#purchase_invoice_id').change(function(){
             var invoiceID   = $(this).val();
             var csrf        = $('meta[name="csrf-token"]').attr('content');
             var quantity    = parseInt($('input#quantity').val());
@@ -53,7 +53,7 @@
                     }
                 });
             }
-        });
+        }); */
 
         $('select#invoice_service_id').change(function(){
             var serviceIndex = $(this).find('option:selected').index();
