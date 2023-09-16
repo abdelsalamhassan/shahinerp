@@ -280,9 +280,11 @@ class TeklaFilesController extends Controller
         DB::beginTransaction();
         try{
             if($file){
-                Piece::whereHas('mark',function($q)use($file){            // Get pieaces that related with building in this tekala file and delete it
-                   $q->where('building_id',$file->building_id);
-                 })->forceDelete();
+                Piece::whereHas('mark', function ($q) use ($file) {
+                   $q->where('building_id', $file->building_id);
+               })->forceDelete();
+//                dd('dlknsd');
+
                 $file->building->pieceMarks()->delete();                  // Get pieaces marks that related with building in this tekala file and delete it
 
                 PartListFile::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it

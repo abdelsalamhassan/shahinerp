@@ -374,7 +374,11 @@
                             $('select#sel_packing_inspect_status').val('1').trigger('change');
                             $('div#packing_qc_inspection_modal').modal('hide');
 
-                            window.location.reload();
+                            if(data.redirect_url){
+                                window.location.href = data.redirect_url;
+                            }else{
+                                window.location.reload();
+                            }
                         }
                     },
                     error: function () {

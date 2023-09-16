@@ -26,9 +26,9 @@ class Foreman extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function area()
+    public function areas()
     {
-        return $this->belongsTo(Area::class, 'area_id');
+        return $this->belongsToMany(Area::class)->withTimestamps();
     }
 
     public function creator(){
