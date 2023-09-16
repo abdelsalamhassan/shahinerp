@@ -9,7 +9,7 @@
                 <th colspan="8" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;"> Daily QC Report -- تقرير يومى مهندسين الجودة</p>
                     <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
-                        {{$end_date}}/ تاريخ بداية التقرير/{{ $start_date}}---   تاريخ نهاية التقرير
+                        {{$end_date->format('Y-m-d')}}/ تاريخ بداية التقرير/{{ $start_date->format('Y-m-d')}}---   تاريخ نهاية التقرير
                     </p>
 {{--                    @if($is_total_report != 'all')  <p style="font-size:16px;margin-top:-5px; color: #6d300e">{{$user->name}}</p> @endif--}}
                 </th>

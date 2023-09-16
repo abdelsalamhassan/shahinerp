@@ -147,6 +147,11 @@
             background: none !important;
         }
 
+        tr.trashed{
+            background-color: red !important;
+            color: white;
+        }
+
 </style>
 @yield('addCustomCss')
 

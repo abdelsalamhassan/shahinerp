@@ -3,7 +3,7 @@
 namespace Modules\Production\Providers;
 
 use Illuminate\Support\Facades\Auth;
-use Modules\Production\Entities\Log;
+use Modules\Production\Entities\PieceLog;
 use Modules\Production\Entities\Piece;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
@@ -34,7 +34,7 @@ class ProductionServiceProvider extends ServiceProvider
 
         Piece::Created(function ($piece) {
 
-            $piecehistory                       = new Log();
+            $piecehistory                       = new PieceLog();
             $inspection                         = $this->app->request->inspection;
             $piecehistory ->loggable_id         = $piece->id;
             $piecehistory ->loggable_type       = 'Piece';
@@ -48,7 +48,7 @@ class ProductionServiceProvider extends ServiceProvider
 
         });
         Piece::Updated(function ($piece) {
-            $piecehistory                    = new Log();
+            $piecehistory                    = new PieceLog();
             $inspection                      = $this->app->request->inspection;
             $piecehistory ->loggable_id      = $piece->id;
             $piecehistory ->loggable_type    = 'Piece';
@@ -381,7 +381,7 @@ class ProductionServiceProvider extends ServiceProvider
         });
 
         Piece::deleted(function ($piece){
-            $piecehistory  = new Log();
+            $piecehistory  = new PieceLog();
             $piecehistory ->loggable_id        = $piece->id;
             $piecehistory ->loggable_type      = 'Piece';
             $piecehistory ->action_type        = "Piece Deleted";
