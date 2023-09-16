@@ -199,6 +199,10 @@
                                                         <th class="bg-primary txt-light">{{__('Return QC')}}</th>
                                                         <td></td>
                                                     </tr>
+                                                    <tr>
+                                                        <th class="bg-primary txt-light">{{__('Options')}}</th>
+                                                        <td></td>
+                                                    </tr>
                                                 </tbody>
                                             </table>
                                         </div>
@@ -231,12 +235,16 @@
             </div>
         </div>
 
+        @include('production::pieces.extraOptionsModal')
         @include('production::pieces.qcInspectionModal')
+        @include('production::pieces.foremanAreasModal')
+        @include('production::pieces.barcodeModal')
     @endif
 @endsection
 
 @section('addCustomScripts')
     <script src="{{asset('dist/js/html5-qrcode.min.js')}}"></script>
+    <script src="{{asset('dist/js/qrcode.min.js')}}"></script>
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     <script>
         let badgeColors = [
@@ -425,6 +433,9 @@
             $('table#piece_table tbody tr:eq(32) td').html(returnArray[0]);
             $('table#piece_table tbody tr:eq(33) td').html(returnArray[1]);
 
+            //Options
+            let options = getPieceOptions(piece);
+            $('table#piece_table tbody tr:eq(34) td').html(options);
             $('table#piece_table').removeClass('hide').slideDown('slow');
         }
     </script>

@@ -17,9 +17,9 @@ class UpdateFormanRequest extends FormRequest
     public function rules()
     {
         return [
-            'foreman_id'        => "bail|required|integer|exists:foremen,id",
-            'area_id'=>'bail|required|exists:areas,id',
-            'user_id'=>'required|exists:users,id',
+            'foreman_id'    => "bail|required|integer|exists:foremen,id",
+            'area_id'       => 'bail|required|array|exists:areas,id',
+            'user_id'       => 'required|exists:users,id',
             Rule::unique('foremen')->where(function ($query){
                 return $query->where('user_id', $this->user_id);
             })->ignore($this->foremen_id),

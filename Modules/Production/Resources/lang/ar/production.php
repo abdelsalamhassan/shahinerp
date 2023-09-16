@@ -96,7 +96,7 @@
     'opened' => 'تحت الانشاء',
     'closed' => 'مغلق',
     'edit_retrieve' =>'تعديل المرتجع',
-    'update' => 'تعديل',
+    'update' => '  تعديل',
     'delivery_number' => 'رقم التسليم',
     'completedSave' => 'حفظ نهائى',
     'cancel' => 'الغاء',

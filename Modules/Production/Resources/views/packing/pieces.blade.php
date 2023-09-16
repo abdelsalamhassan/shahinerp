@@ -171,6 +171,10 @@
                                                                 <td>{{$item->mark->area}}</td>
                                                                 <td>{{$item->mark->weight}}</td>
                                                                 <td>
+                                                                    @if($packing->saved_at)
+                                                                        <i class="fa fa-check-circle fa-2x text-success"
+                                                                           title="QC Accepted at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>
+                                                                    @else
                                                                     @if ($item->packing_qc_status_id === null )
                                                                         @if($item->packing_date && $item->status_id == 6)
                                                                             <button data-piece_id="{{$item->id}}"
@@ -204,6 +208,9 @@
                                                                             <i class="fa fa-repeat"></i>
                                                                         </button>
                                                                     @endif
+
+
+                                                                        @endif
                                                                 </td>
                                                                 <td>
                                                                     @if(!$packing->saved_at)

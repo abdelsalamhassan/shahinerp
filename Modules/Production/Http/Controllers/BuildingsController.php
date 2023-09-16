@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -19,7 +20,7 @@ class BuildingsController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse
      */
     public function index()
     {
@@ -31,22 +32,40 @@ class BuildingsController extends Controller
         $zones     = Job::latest()->first()->zones??[];
         $jobs      = Job::latest()->get();
         $lang      = app()->getLocale();
+        $isSystemAdmin = Auth::user()->isSystemAdmin();
+        if($isSystemAdmin){
+            $buildings->withTrashed();
+        }
         if(request()->ajax()){
             return DataTables::of($buildings)
                 ->addColumn('tbl_options' , function ($building){
-                    return'
+                    if ($building->trashed()) {
+                        return '
+                        <form class="inline-block frm_restore_item" method="post" action="'.route('building.restore', $building->id).'" >'
+                            . csrf_field()
+                            . method_field('put') . '
+                            <button type="button"  class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_restore_item" title="Restore Record">
+                             <i class="fa fa-refresh"></i>
+                            </button>
+                        </form>';
+                    } else {
+                        return'
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_building_btn" >
                               <i class="fa fa-pencil"></i> </button>
                               '.'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="'.route('building.destroy',['id' =>  $building->id]).'" >'
-                        .csrf_field()
-                        .method_field('delete').'
+                            .csrf_field()
+                            .method_field('delete').'
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteBuilding">
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>'
-                        ;
+                            ;
+                    }
+                })
+                ->setRowClass(function ($building) {
+                    return $building->trashed()? 'trashed' : '';
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -54,7 +73,6 @@ class BuildingsController extends Controller
             }
         return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' , 'lang' ));
     }
-
 
     /**
      * Store a newly created resource in storage.
@@ -67,7 +85,7 @@ class BuildingsController extends Controller
             abort(403);
         }
 
-        $exists = Building::where([
+        $exists = Building::withTrashed()->where([
             ['zone_id',$request->zone_id],
             ['name',$request->name]
         ])->first();
@@ -76,8 +94,8 @@ class BuildingsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Building already exists',
+                'errors'    => [],
+                'message'   => $exists->trashed()?'Cannot re add a removed Building, kindly contact system admin':'Building already exists',
             ],500);
         }
         $building = Building::create([
@@ -242,7 +260,6 @@ class BuildingsController extends Controller
 
     }
 
-
     public function getBuildingsByZone(Request $request){
         if (!Auth::user()->hasPermission('Buildings', 'Read')) {
             abort(403);
@@ -252,5 +269,45 @@ class BuildingsController extends Controller
         ]);
 
         return Zone::find($request->id)->buildings;
+    }
+
+    public function restore(Request $request,$id)
+    {
+        if (!Auth::user()->isSystemAdmin()) {
+            abort(403);
+        }
+        $building = Building::onlyTrashed()->find($id);
+        if (!$building) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Deleted job not found'),
+            ],500);
+        }
+        try {
+            if ($building->restore()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __(' Deleted job has been restored successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [],
+                    'message'   => __('Failed to restore deleted job'),
+                ],400);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+            ],500);
+        }
     }
 }

@@ -22,7 +22,7 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="tbl_foreman" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="tbl_foreman" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;">
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
@@ -53,7 +53,7 @@
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>
                 </div>
-                <!--  <div class="modal-body" > --!>
+                <!--  <div class="modal-body" > -->
                       <!-- Form Row -->
                 <div class="row" style="margin: auto;">
                     <div class="col-md-12">
@@ -94,7 +94,7 @@
                                                     <div class="form-group col-md-4" style="width: 500px !important;">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.select_area')}}</label>
 
-                                                        <select name="area_id" id="area_id" class="optional" required>
+                                                        <select name="area_id[]" id="area_id" class="optional" multiple required>
                                                             <option value=""></option>
 
                                                             @forelse($areas as $area)
@@ -118,8 +118,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn" form="foremanForm" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                    <button type="submit" id="saveBtn" form="foremanForm" class="btn btn-primary fa fa-plus" style="height: 40px; width: 130px;"></button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" style="width: 130px;">{{__('production::production.close')}}</button>
                 </div>
             </div>
         </div>
@@ -154,7 +154,7 @@
                 if (!isNaN(foreman_id) && foreman_id > 0) {
                     formData.append('_method', 'PUT');
                 }
-                console.log(foreman_id);
+                //console.log(foreman_id);
 
                 $.ajax({
                     data:formData, //get all values from Form and then pass this Form to URL.
@@ -166,18 +166,18 @@
                     cache: false,
                     success: function (data) {
                         if (data.success) {
-                            showSuccess("Success", data.message);
-                        }
-                        $('#foremanForm').each(function () {
-                            $('input#foreman_id').val('');
-                            this.reset();
+                            $('#foremanForm')[0].reset();
+                            // $('input#foreman_id').val('');
+                            $('select#user_id').trigger('change');
+                            $('select#area_id').trigger('change');
                             //this condition for hidding Form after Updating data.
                             if(!isNaN(foreman_id) && foreman_id >0)
                             {
                                 $('#foremanModel').modal('hide');
                             }
-                        });
-                        foremanTbl.draw();
+                            showSuccess("Success", data.message);
+                            foremanTbl.draw();
+                        }
                     },
                     error: function (error) {
                         var err = JSON.parse(error.responseText);
@@ -250,7 +250,7 @@
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data:'id',name:'id',visible:false},
                     {data:'user.name',name:'user.name'},
-                    {data:'area.ar_name',name:'area.ar_name'},
+                    {data:'areas',name:'areas'},
                     {data:'creator.name',name:'creator.name'},
                     {data:'created_at',name:'created_at'},
                     {data:'options',name:'options'},
@@ -277,9 +277,9 @@
                         blockElement($('body'));
                     },
                     success: function (data) {
-                        $('input#foreman_id').val(data.id);
-                        $('select#area_id').val(data.area_id).trigger('change');
-                        $('select#user_id').val(data.user_id).trigger('change');
+                        $('input#foreman_id').val(data.foreman.id);
+                        $('select#area_id').val(data.areas).trigger('change');
+                        $('select#user_id').val(data.foreman.user_id).trigger('change');
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
@@ -313,6 +313,55 @@
                             url: actionUrl,
                             dataType: 'json',
                             type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success',data.message);
+                                foremanTbl.draw(); //Make automatic refresh for yajra table in index page after
+                                // deleting record to show remaining values.
+                            },
+                            error: function (error) {
+                                if(typeof error.responseJSON.message !== "undefined"){
+                                    showError('error', error.responseJSON.message);
+                                }else{
+                                    showError('error', 'Unexpected error occurred');
+                                }
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    }else{
+                        return false;
+                    }
+                });
+            });
+
+
+
+
+            $('body').on('click', 'button.btn_restore_item', function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "{{__('Restore deleted record')}}",
+                    text: "{{__('Are you sure to restore this record')}}",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "{{__('Yes')}}",
+                    cancelButtonText: "{{__('No')}}",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'POST',
+                            data: {
+                                _method:'PUT'
+                            },
                             success: function (data) {
                                 showSuccess('Success',data.message);
                                 foremanTbl.draw(); //Make automatic refresh for yajra table in index page after
