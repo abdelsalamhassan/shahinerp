@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-  
+
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -13,7 +13,7 @@
                     <div style="text-align:{{($lang == 'ar')?'left':'right'}};">
                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#buildingModal" >
                             <span>{{__('production::production.Add Building')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                        </button>  
+                        </button>
                     </div>
                 <div class="clearfix"></div>
                 </div>
@@ -36,7 +36,7 @@
                                     </thead>
 
                                     <tbody>
-                                       
+
                                     </tbody>
                                 </table>
                             </div>
@@ -96,7 +96,7 @@
                         <input type="text" name="name" id="name" class="form-control" style="width: 100% !important;"/>
                     </div>
                 </div>
-            
+
               </form>
             </div>
             <div class="modal-footer">
@@ -110,17 +110,15 @@
 
 @section('addCustomScripts')
     <script>
-    
-    
-    function resetForm(){
+        function resetForm(){
             $("#buildingForm")[0].reset();
             $('#job_id') .val('') .trigger('change');
             $('#zone_id').val('').trigger('change');
         }
-               
-      $(document).ready(function(){
-       //Yajra Table
-       let buildingTbl = $('table#buildingTable').DataTable({
+
+        $(document).ready(function(){
+        //Yajra Table
+        let buildingTbl = $('table#buildingTable').DataTable({
            dom: 'Blfrtip',
            buttons: [
                //Copy Table
@@ -187,7 +185,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+        });
 
         // Get Data For One Record To Update It
         $('table#buildingTable').on('click', ".edit_building_btn", function () {
@@ -223,96 +221,87 @@
                 $('div#buildingModal').modal();
             });
 
-
-
-               // Save Building
+        // Save Building
         $('#buildingForm').submit(function(e){
             e.preventDefault();
             let buildingId = parseInt($('input#buildingId').val());
-            console.log( $("input[name = 'name']").val());
             $.ajax({
-            type: 'post',
-            url : (!isNaN(buildingId)) && buildingId > 0 ? '{{ route('building.update')}}' : "{{ route('building.store') }}" ,
-            data: {
-                '_token'        : "{{csrf_token()}}" ,
-                'id'            : $("input[name  = 'buildingId']").val(),
-                'job_id'        : $("select[name = 'job_id']").val(),
-                'zone_id'       : $("select[name = 'zone_id']").val(),
-                'name'          : $("input[name  = 'name']").val(),
-
-            },
-            beforeSend: function () {
-            blockElement($('#buildingForm'));
-            },
-            success: function(data){
-                  if (data.success) {
-                        showSuccess("Success", data.message);
-                    }
-                    if ((!isNaN(buildingId)) && buildingId > 0) {
-                        $('div#buildingModal').modal('hide');
-                    }
-                    resetForm();
-                    buildingTbl.draw();
-            }, error:function(reject){
-              showError('Error',reject.responseJSON.message)
-            },
-            complete: function () {
-            $('#buildingForm').unblock();
-            }
-           })
+                type: 'post',
+                url : (!isNaN(buildingId)) && buildingId > 0 ? '{{ route('building.update')}}' : "{{ route('building.store') }}" ,
+                data: {
+                    '_token'        : "{{csrf_token()}}" ,
+                    'id'            : $("input[name  = 'buildingId']").val(),
+                    'job_id'        : $("select[name = 'job_id']").val(),
+                    'zone_id'       : $("select[name = 'zone_id']").val(),
+                    'name'          : $("input[name  = 'name']").val(),
+                },
+                beforeSend: function () {
+                blockElement($('#buildingForm'));
+                },
+                success: function(data){
+                      if (data.success) {
+                          showSuccess("Success", data.message);
+                      }
+                      if ((!isNaN(buildingId)) && buildingId > 0) {
+                          $('div#buildingModal').modal('hide');
+                      }
+                      resetForm();
+                      buildingTbl.draw();
+                }, error:function(reject){
+                    showError('Error',reject.responseJSON.message)
+                },
+                complete: function () {
+                    $('#buildingForm').unblock();
+                }
+            });
         });
 
         /////////Clear Form///////////////
-
         $("#buildingModal").on("hidden.bs.modal", function(){
             resetForm();
         });
 
-
-
-         //Delete Record
-         $('body').on('click', '.deleteBuilding', function (e) {
-                e.preventDefault();
-                var clickedButton = $(this);
-                swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function (isConfirmed) {
-                    if (isConfirmed) {
-                        let actionUrl = clickedButton.closest('form').attr('action');
-                        $.ajax({
-                          headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                            url: actionUrl,
-                            dataType: 'json',
-                            type: 'delete',
-                            success: function (data) {
-                                showSuccess('Success', data.message);
-                                buildingTbl.draw();
-                            },
-                            error: function (data) {
-                                showError('error', data.responseJSON.message);
-                            },
-                            complete: function () {
-                                $('body').unblock();
-                            }
-                        });
-                    } else {
-                        return false;
-                    }
-                });
+        //Delete Record
+        $('body').on('click', '.deleteBuilding', function (e) {
+            e.preventDefault();
+            var clickedButton = $(this);
+            swal({
+                title: "هل تريد حقا حذف العنصر ؟",
+                text: "سيتم حذف العنصر نهائيا من النظام",
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: "حذف العنصر",
+                cancelButtonText: "إلغاء",
+                closeOnConfirm: false
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                      headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            buildingTbl.draw();
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
+                } else {
+                    return false;
+                }
             });
+        });
 
-
-
-            $('#job_id').change(function(e,extData) {
+        $('#job_id').change(function(e,extData) {
                 var job_id = parseInt($(this).val());
                 if(isNaN(job_id) || job_id<=0){
                     return false;
@@ -341,7 +330,7 @@
                             }));
                         });
                         if(typeof(extData)!=="undefined" && typeof(extData.zoneID)!=="undefined"){
-                        
+
                             $('select#zone_id').val(extData.zoneID).trigger('change');
                         }
                     },
@@ -354,10 +343,56 @@
                 });
             });
 
-       
-      })
+        $('body').on('click', 'button.btn_restore_item', function () {
+              var clickedButton = $(this);
+              swal({
+                  title: "{{__('Restore deleted record')}}",
+                  text: "{{__('Are you sure to restore this record')}}",
+                  type: "warning",
+                  showCancelButton: true,
+                  dangerMode: true,
+                  confirmButtonText: "{{__('Yes')}}",
+                  cancelButtonText: "{{__('No')}}",
+                  closeOnConfirm: false
+              }, function(isConfirmed){
+                  if(isConfirmed){
+                      let actionUrl = clickedButton.closest('form').attr('action');
+                      $.ajax({
+                          headers: {
+                              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                          },
+                          url: actionUrl,
+                          dataType: 'json',
+                          type: 'POST',
+                          data: {
+                              _method:'PUT'
+                          },
+                          success: function (data) {
+                              showSuccess('Success',data.message);
+                              buildingTbl.draw(); //Make automatic refresh for yajra table in index page after
+                              // deleting record to show remaining values.
+                          },
+                          error: function (error) {
+                              if(typeof error.responseJSON.message !== "undefined"){
+                                  showError('error', error.responseJSON.message);
+                              }else{
+                                  showError('error', 'Unexpected error occurred');
+                              }
+                          },
+                          complete: function () {
+                              $('body').unblock();
+                          }
+                      });
+                  }else{
+                      return false;
+                  }
+              });
+          });
 
-
+            $('.modal-dialog').draggable({
+                handle: ".modal-header"
+            });
+      });
    </script>
 @endsection
 

@@ -30,21 +30,39 @@ class ZonesController extends Controller
         $pageTitle= __('production::production.all_zones');
         $jobs  = Job::all();
         $zones = Zone::with('user','buildings','job.contract.customer');
+        $isSystemAdmin = Auth::user()->isSystemAdmin();
+        if($isSystemAdmin){
+            $zones->withTrashed();
+        }
         if($request->ajax()){
             return DataTables::of($zones)
                 ->addColumn('options',function ($row){
-                    return '
+                    if ($row->trashed()) {
+                        return '
+                        <form class="inline-block frm_restore_item" method="post" action="'.route('zone.restore', $row->id).'" >'
+                            . csrf_field()
+                            . method_field('put') . '
+                            <button type="button"  class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_restore_item" title="Restore Record">
+                             <i class="fa fa-refresh"></i>
+                            </button>
+                        </form>';
+                    } else {
+                        return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_zone_btn" >
                               <i class="fa fa-pencil"></i> </button>
                               ' . '
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('zone.delete', ['id' => $row->id]) . '" >'
-                        . csrf_field()
-                        . method_field('delete') . '
+                            . csrf_field()
+                            . method_field('delete') . '
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>';
+                    }
+                })
+                ->setRowClass(function ($job) {
+                    return $job->trashed()? 'trashed' : '';
                 })
                 ->rawColumns(['options'])
                 ->addIndexColumn()
@@ -65,7 +83,7 @@ class ZonesController extends Controller
             abort(403);
         }
 
-        $duplicate = Zone::where([
+        $duplicate = Zone::withTrashed()->where([
             ['job_id', $request->job_id],
             ['name', $request->name]])->first();
 
@@ -73,7 +91,7 @@ class ZonesController extends Controller
            return response()->json([
                'success'   => false,
                'status'    => 500,
-               'message'   =>  __('You already added this zone before, for this Job.'),
+               'message'   =>  $duplicate->trashed()?__('Cannot re add a removed zone, kindly contact system admin'):'You already added this zone before, for this Job',
            ],500);
         }
         try {
@@ -250,5 +268,45 @@ class ZonesController extends Controller
             abort(403);
         }
         return Job::find($request->id)->zones;
+    }
+
+    public function restore(Request $request,$id)
+    {
+        if (!Auth::user()->isSystemAdmin()) {
+            abort(403);
+        }
+        $zone = Zone::onlyTrashed()->find($id);
+        if (!$zone) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Deleted job not found'),
+            ],500);
+        }
+        try {
+            if ($zone->restore()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __(' Deleted job has been restored successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [],
+                    'message'   => __('Failed to restore deleted job'),
+                ],400);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+            ],500);
+        }
     }
 }

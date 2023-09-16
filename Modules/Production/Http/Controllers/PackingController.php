@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
-use Modules\Production\Entities\Log;
+use Modules\Production\Entities\PieceLog;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\QcStatus;
@@ -39,7 +39,7 @@ class PackingController extends Controller
 
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Packing Piece', 'Create')) {
+        if (!Auth::user()->hasPermission('Packing', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -214,7 +214,7 @@ class PackingController extends Controller
                     'packing_qc_note'      => null
                 ]);
             }
-            $piecehistory                      = new Log();
+            $piecehistory                      = new PieceLog();
             $piecehistory ->loggable_id        = $piece->id;
             $piecehistory ->loggable_type      = 'Piece';
             $piecehistory ->action_type        = "Piece Deleted From Packing List";
@@ -237,8 +237,8 @@ class PackingController extends Controller
             abort(403);
         }
         $request->validate([
-            'item_metal_id' => Rule::exists(MetalOut::class, 'id'),
-            'item_non_metal_id' => Rule::exists(NonMetalOut::class, 'id'),
+            'item_metal_id' => ['nullable', Rule::exists(MetalOut::class, 'id')],
+            'item_non_metal_id' => ['nullable', Rule::exists(NonMetalOut::class, 'id')],
             'content_type'      => 'Required|string|in:metal,nonMetal'
         ]);
 
@@ -248,7 +248,7 @@ class PackingController extends Controller
 
         if ($request->content_type == 'metal') {
 
-            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_metal_id)->where('item_type','Metal')->first();
+            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_metal_id)->where('item_type','Metal')->where('deleted_at',null)->first();
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
             }
@@ -263,7 +263,7 @@ class PackingController extends Controller
 
         } elseif ($request->content_type == 'nonMetal') {
 
-            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_non_metal_id)->where('item_type','Non Metal')->first();
+            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_non_metal_id)->where('item_type','Non Metal')->where('deleted_at',null)->first();
 
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
@@ -457,15 +457,52 @@ class PackingController extends Controller
 
             $packing->pieces()->update(['status_id' => Status::where('name','Storing')->first()->id]);
 
-            foreach ($dvPieces as $piece)
-            {
-                ForemenLog::create([
-                    'item_id' => $piece->id,
-                    'item_type' => 'Piece',
-                    'status' => 'packing',
-                    'foremen_id' => Auth::id(),
-                ]);
+           if (count($packing->pieces) > 0 )
+           {
+               foreach ($dvPieces as $piece)
+               {
+                   ForemenLog::create([
+                       'item_id' => $piece->id,
+                       'item_type' => 'Piece',
+                       'status' => 'packing',
+                       'foremen_id' => Auth::id(),
+                   ]);
+               }
+           }
+            if (count($packing->metalItems) > 0 ) {
+                foreach ($packing->metalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
             }
+            if (count($packing->nonMetalItems) > 0 ) {
+                foreach ($packing->nonMetalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->sandwichPanels) > 0 ) {
+                foreach ($packing->sandwichPanels as $sandwich)
+                {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+
             DB::commit();
             return back()->with(['success_msg'=>'Packing has been saved successfully']);
         } catch (Exception $e) {
@@ -512,7 +549,7 @@ class PackingController extends Controller
             $packing->save();
             foreach ($pieces as $piece)
             {
-                $piecehistory                      = new Log();
+                $piecehistory                      = new PieceLog();
                 $piecehistory ->loggable_id        = $piece->id;
                 $piecehistory ->loggable_type      = 'Piece';
                 $piecehistory ->action_type        = "Storing In";
@@ -528,6 +565,39 @@ class PackingController extends Controller
                     'status' => 'storingIn',
                     'foremen_id' => Auth::id(),
                 ]);
+            }
+            if (count($packing->metalItems) > 0 ) {
+                foreach ($packing->metalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'storingIn Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->nonMetalItems) > 0 ) {
+                foreach ($packing->nonMetalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'storingIn Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->sandwichPanels) > 0 ) {
+                foreach ($packing->sandwichPanels as $sandwich)
+                {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'storingIn Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
             }
 
             DB::commit();
@@ -564,7 +634,7 @@ class PackingController extends Controller
 
             foreach ($pieces as $piece)
             {
-                $piecehistory                      = new Log();
+                $piecehistory                      = new PieceLog();
                 $piecehistory ->loggable_id        = $piece->id;
                 $piecehistory ->loggable_type      = 'Piece';
                 $piecehistory ->action_type        = "Storing Out";
@@ -580,6 +650,39 @@ class PackingController extends Controller
                     'status' => 'storingOut',
                     'foremen_id' => Auth::id(),
                 ]);
+            }
+            if (count($packing->metalItems) > 0 ) {
+                foreach ($packing->metalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'storingOut Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->nonMetalItems) > 0 ) {
+                foreach ($packing->nonMetalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'storingOut Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->sandwichPanels) > 0 ) {
+                foreach ($packing->sandwichPanels as $sandwich)
+                {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'storingOut Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
             }
             DB::commit();
             return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);

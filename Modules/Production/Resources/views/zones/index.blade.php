@@ -52,7 +52,6 @@
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>
                 </div>
-                <!--  <div class="modal-body" > --!>
                       <!-- Form Row -->
                 <div class="row" style="margin: auto;">
                     <div class="col-md-12">
@@ -167,8 +166,9 @@
                         zoneTbl.draw();
                     },
                     error: function (error) {
+                        console.log(error)
                         var err = JSON.parse(error.responseText);
-                        if (typeof err.errors[0] !== "undefined")
+                        if (typeof err.errors !== "undefined" && typeof err.errors[0] !== "undefined")
                             showError('error', err.errors[0]);
                         else
                             showError('error', err.message);
@@ -322,6 +322,54 @@
                     }
                 });
             });
+
+
+            $('body').on('click', 'button.btn_restore_item', function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "{{__('Restore deleted record')}}",
+                    text: "{{__('Are you sure to restore this record')}}",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "{{__('Yes')}}",
+                    cancelButtonText: "{{__('No')}}",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'POST',
+                            data: {
+                                _method:'PUT'
+                            },
+                            success: function (data) {
+                                showSuccess('Success',data.message);
+                                zoneTbl.draw(); //Make automatic refresh for yajra table in index page after
+                                // deleting record to show remaining values.
+                            },
+                            error: function (error) {
+                                if(typeof error.responseJSON.message !== "undefined"){
+                                    showError('error', error.responseJSON.message);
+                                }else{
+                                    showError('error', 'Unexpected error occurred');
+                                }
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    }else{
+                        return false;
+                    }
+                });
+            });
+
         });
     </script>
 @endsection

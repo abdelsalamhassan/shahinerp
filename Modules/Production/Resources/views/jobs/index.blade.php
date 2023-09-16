@@ -15,7 +15,7 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                
+
 
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
@@ -71,22 +71,22 @@
                   <div style="width: 500px !important;" class="form-group col-md-4">
 
                     <label class="control-label mb-10 text-left">{{__('production::production.Select Project')}}</label>
-        
+
                     <select name="project_id" id="project_id" class="optional" required style="width: 100% !important;">
                         <option value=""></option>
                         @forelse($contracts as $contract)
-        
+
                             <option value="{{$contract->ContractID}}"
-        
+
                                     @if($contract->ContractID == old('contract_id'))
-        
+
                                         selected
                                     @endif>
-        
+
                                 {{ $contract->Name }}
-        
+
                                 @if($contract->customer)
-        
+
                                     - {{$contract->customer->Name}}
                                 @endif
                             </option>
@@ -103,17 +103,17 @@
           </div>
         </div>
       </div>
-      
+
 @endsection
 
 @section('addCustomScripts')
     <script>
-    
+
     function resetForm(){
             $("#jobForm")[0].reset();
             $('#project_id').trigger('change');
         }
-               
+
       $(document).ready(function(){
        //Yajra Table
        let jobTbl = $('table#jobTable').DataTable({
@@ -182,7 +182,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
         // Get Data For One Record To Update It
         $('table#jobTable').on('click', ".edit_job_btn", function () {
@@ -242,7 +242,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
         $('#project_id').on('select2:close', function (e){
@@ -297,7 +297,54 @@
                 });
             });
 
-       
+
+          $('body').on('click', 'button.btn_restore_item', function () {
+              var clickedButton = $(this);
+              swal({
+                  title: "{{__('Restore deleted record')}}",
+                  text: "{{__('Are you sure to restore this record')}}",
+                  type: "warning",
+                  showCancelButton: true,
+                  dangerMode: true,
+                  confirmButtonText: "{{__('Yes')}}",
+                  cancelButtonText: "{{__('No')}}",
+                  closeOnConfirm: false
+              }, function(isConfirmed){
+                  if(isConfirmed){
+                      let actionUrl = clickedButton.closest('form').attr('action');
+                      $.ajax({
+                          headers: {
+                              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                          },
+                          url: actionUrl,
+                          dataType: 'json',
+                          type: 'POST',
+                          data: {
+                              _method:'PUT'
+                          },
+                          success: function (data) {
+                              showSuccess('Success',data.message);
+                              jobTbl.draw(); //Make automatic refresh for yajra table in index page after
+                              // deleting record to show remaining values.
+                          },
+                          error: function (error) {
+                              if(typeof error.responseJSON.message !== "undefined"){
+                                  showError('error', error.responseJSON.message);
+                              }else{
+                                  showError('error', 'Unexpected error occurred');
+                              }
+                          },
+                          complete: function () {
+                              $('body').unblock();
+                          }
+                      });
+                  }else{
+                      return false;
+                  }
+              });
+          });
+
+
       })
 
 

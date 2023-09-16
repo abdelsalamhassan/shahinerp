@@ -30,22 +30,39 @@ class JobsController extends Controller
         $jobs       = Job::with('zones.buildings','contract.customer' , 'user');
         $pageTitle  = __('production::production.All Jobs');
         $lang       = app()->getLocale();
+        $isSystemAdmin = Auth::user()->isSystemAdmin();
+        if($isSystemAdmin){
+            $jobs->withTrashed();
+        }
         if(request()->ajax()){
             return DataTables::of($jobs)
                 ->addColumn('tbl_options' , function ($job){
-                    return'
-                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_job_btn" >
-                              <i class="fa fa-pencil"></i> </button>
-                              '.'
-                            <form class="inline-block frm_del_vClassification"   method="post"
-                                  action="'.route('jobs.delete',['id' =>  $job->id]).'" >'
-                        .csrf_field()
-                        .method_field('delete').'
-                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteJob">
-                             <i class="fa fa-trash"></i>
+                    if ($job->trashed()) {
+                        return '
+                        <form class="inline-block frm_restore_item" method="post" action="'.route('jobs.restore', $job->id).'" >'
+                            . csrf_field()
+                            . method_field('put') . '
+                            <button type="button"  class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_restore_item" title="Restore Record">
+                             <i class="fa fa-refresh"></i>
                             </button>
-                            </form>'
-                        ;
+                        </form>';
+                    } else {
+                        return '
+                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_job_btn" >
+                                  <i class="fa fa-pencil"></i> </button>
+                                  ' . '
+                                <form class="inline-block frm_del_vClassification"   method="post"
+                                      action="' . route('jobs.delete', ['id' => $job->id]) . '" >'
+                            . csrf_field()
+                            . method_field('delete') . '
+                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteJob">
+                                 <i class="fa fa-trash"></i>
+                                </button>
+                                </form>';
+                    }
+                })
+                ->setRowClass(function ($job) {
+                    return $job->trashed()? 'trashed' : '';
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -65,13 +82,13 @@ class JobsController extends Controller
             abort(403);
         }
 
-        $target = Job::where('project_id', $request->project_id)->first();
+        $target = Job::withTrashed()->where('project_id', $request->project_id)->first();
         if($target){
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'You already added this job before',
+                'errors'    => [],
+                'message'   => $target->trashed()?'Cannot re add a removed job, kindly contact system admin':'You already added this job before',
             ],500);
         }
         try{
@@ -220,4 +237,45 @@ class JobsController extends Controller
         }
 
     }
+
+    public function restore(Request $request,$id)
+    {
+        if (!Auth::user()->isSystemAdmin()) {
+            abort(403);
+        }
+        $job = Job::onlyTrashed()->find($id);
+        if (!$job) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Deleted job not found'),
+            ],500);
+        }
+        try {
+            if ($job->restore()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __(' Deleted job has been restored successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [],
+                    'message'   => __('Failed to restore deleted job'),
+                ],400);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
+        }
+    }
+
 }
