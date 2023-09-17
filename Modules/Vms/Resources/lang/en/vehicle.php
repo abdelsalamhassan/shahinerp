@@ -1,9 +1,17 @@
 <?php
 
 return [
+    ////////////////////vehicle////////////////////////////
     'add_new_vehicle'                       => 'Add new vehicle',
+    'adding_vehicle'                        => 'Adding Vehicle',
     'add_external_vehicle'                  => 'Add external vehicle',
+    'adding_external_vehicle'               => 'Add Vehicle External Driver',
+    'this_vehiclePlate_has_been_added_before' => 'This VehiclePlate Has Been Added Before',
+    'this_externalVehiclePlate_has_been_added_before' => 'This External Vehicle Plate Has Been Added Before',
     'add_new_vehicle_details'               => 'Add new vehicle details',
+    'editing_vehicle_data'                  => 'Editing Data of Vehicle',
+    'editing_external_vehicle_data'         => 'Editing Data of External Vehicle',
+    'this_vehiclePlate_not_external_vehicle' => 'This VehiclePlate Not External Vehicle',
     'vehicle_type_id'                       => 'Vehicle type',
     'vehicle_trademark_id'                  => 'Vehicle Trademark',
     'vehicle_model_id'                      => 'Vehicle model',
@@ -33,15 +41,17 @@ return [
     'vehicle_serial_number'                 => 'Serial number',
     'vehicle_notes'                         => 'Vehicle notes',
     'add_data'                              => 'Add Data',
-    'added_successfully'                    => 'Added Successfully',
-    'add_failed'                            => 'Add Failed',
+    'vehicle_added_successfully'                => 'Vehicle Added Successfully',
+    'external_vehicle_added_successfully'                => 'External Vehicle Added Successfully',
+    'vehicle_add_failed'                        => 'Vehicle Adding Failed',
+    'external_vehicle_add_failed'                        => 'External Vehicle Adding Failed',
+    'external_vehicle_updated_successfully'                        => 'External Vehicle Updated Successfully',
+    'external_vehicle_updating_failed'                        => 'External Vehicle Updating Failed',
     'updated_successfully'                  => 'Update Successfully',
     'update_failed'                         => 'Update Failed',
     'deleted_successfully'                  => 'Deleted Successfully',
     'delete_failed'                         => 'Deleted Failed',
     'vehicle'                               => 'Vehicle',
-
-
 
 
     //Vehicles Colors

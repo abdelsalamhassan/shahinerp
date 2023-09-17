@@ -59,36 +59,38 @@ $(document).ready(function(){
     });
 
     $('select#vehicle_trademark_id:not([multiple])').change(function(){
-        var trademark   = $(this).val();
+        var trademark   = parseInt($(this).val());
         var csrf        = $('meta[name="csrf-token"]').attr('content');
         $('select#vehicle_model_id').empty();
-        $.ajax({
-            url : sys_base_url+'/vms/Vehicles/TrademarkModels',
-            type: 'POST',
-            dataType: 'json',
-            data: {
-                _token      : csrf,
-                trademark_id   : trademark
-            },
-            beforeSend: function() {
-                blockElement($('div#add_vehicle_panel'));
-            },
-            success: function(result){
-                if(result.status){
-                    for(idx in result.models){
-                        $('select#vehicle_model_id').append('<option value="'+result.models[idx].id+'">'+result.models[idx].vehicle_model_ar+'</option>');
+        if (!isNaN(trademark) && trademark>0) {
+            $.ajax({
+                url: sys_base_url + '/vms/Vehicles/TrademarkModels',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    _token: csrf,
+                    trademark_id: trademark
+                },
+                beforeSend: function () {
+                    blockElement($('div#add_vehicle_panel'));
+                },
+                success: function (result) {
+                    if (result.status) {
+                        for (idx in result.models) {
+                            $('select#vehicle_model_id').append('<option value="' + result.models[idx].id + '">' + result.models[idx].vehicle_model_ar + '</option>');
+                        }
+                    } else {
+                        showError('Error', result.message);
                     }
-                }else{
-                    showError('Error',result.message);
+                },
+                error: function (reqObject, errStatus, errThrown) {
+                    showError('Unexpected Error', 'Code(' + errStatus + ') : ' + errThrown + ', Please Contact System Admin.');
+                },
+                complete: function () {
+                    $('div#add_vehicle_panel').unblock();
                 }
-            },
-            error:function(reqObject,errStatus,errThrown){
-                showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
-            },
-            complete:function(){
-                $('div#add_vehicle_panel').unblock();
-            }
-        });
+            });
+        }
     });
 
     $('input#vehicle_plate_char_en,input#ex_vehicle_plate_char_en').keypress(function(event){

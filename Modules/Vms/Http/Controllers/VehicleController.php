@@ -58,6 +58,10 @@ use Modules\Vms\Entities\VehicleUpdate;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
+use Modules\Vms\Http\Requests\ExternalVehicleRequest;
+use Modules\Vms\Http\Requests\UpdateExternalVehicleRequest;
+use Modules\Vms\Http\Requests\UpdateVehicleRequest;
+use Modules\Vms\Http\Requests\VehicleRequest;
 use function old;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -266,9 +270,8 @@ class VehicleController extends Controller
                                 </button>'
                                 .
                                 ' <div class="tbl_options_div hidden">'
-                                   .'<input type="hidden" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />
-                                     '.'
-                                    <a href="'.url('/vms/Vehicles').'/'.$vehicle->id.'/edit">
+                                    .'
+                                    <a href="'.url('vms/Vehicles/'.$vehicle->id.'/edit').'" class="edit_vehicle_btn">
                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
                                            <i class="fa fa-pencil"></i>
                                         </button>
@@ -596,7 +599,7 @@ class VehicleController extends Controller
                                 ' <div class="tbl_options_div hidden">'
                                    .'<input type="hidden" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />
                                      '.'
-                                    <a href="'.url('/vms/Vehicles').'/'.$vehicle->id.'/edit">
+                                    <a href="'.url('/vms/Vehicles').'/'.$vehicle->id.'/edit" class="edit_externalVehicle_btn">
                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
                                            <i class="fa fa-pencil"></i>
                                         </button>
@@ -824,116 +827,121 @@ class VehicleController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Data','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
-            'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
-            'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
-            'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-            'vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y', strtotime('+1 year')),
-            'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
-            'vehicle_plate_char_en'                 => [
-                'required',
-                'string',
-                'alpha',
-                'size:3',
-                function ($attribute, $value, $fail) {
-                    $value  = strtoupper($value);
-
-                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
-                    if (!$is_valid_chars) {
-                        $fail($attribute.' has invalid Alphabets');
-                    }
-                }
-            ],
-            'vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
-            'vehicle_plate_char_ar'                 => [
-                'required',
-                'string',
-                'required_with:vehicle_plate_char_en',
-                function ($attribute, $value, $fail) {
-                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
-                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-
-                    $en_letters = strtoupper(request('vehicle_plate_char_en'));
-                    $en_letters_split = str_split($en_letters);
-
-                    $text_ar = '';
-                    for($i=count($en_letters_split)-1;$i>=0;$i--){
-                        $char = $en_letters_split[$i];
-                        $index = array_search($char,$en_letters_arr);
-                        if(false !== $index){
-                            if($index >= 0 && $index < count($ar_letters_arr)){
-                                $ar_key = $ar_letters_arr[$index];
-                                if(strlen($text_ar) ==0){
-                                    $text_ar .= $ar_key;
-                                }else{
-                                    $text_ar .= ' '.$ar_key;
-                                }
-                            }else{
-                                $text_ar = $en_letters;
-                                break;
-                            }
-                        }
-                    }
-                    if($text_ar!==$value) {
-                        $fail($attribute.' Arabic plate alphabits does not match english one');
-                    }
-                }
-            ],
-            'vehicle_plate_no_ar'                   => [
-                'required',
-                'string',
-                'required_with:vehicle_plate_no_en',
-                'min:1',
-                'max:4',
-                function ($attribute, $value, $fail) {
-                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
-                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-
-                    $en_letters = request('vehicle_plate_no_en');
-                    $en_letters_split = str_split($en_letters);
-
-                    $text_ar = '';
-                    for($i=0;$i<count($en_letters_split);$i++){
-                        $char = $en_letters_split[$i];
-                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
-                        $text_ar .= $ar_key;
-                    }
-                    if($text_ar!==$value) {
-                        $fail($attribute.' Arabic plate number does not match english one');
-                    }
-                }
-            ],
-            'vehicle_GPS_serial'                    => 'string|nullable|max:190',
-            'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
-            'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
-            'vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
-            'vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
-            'vehicle_working_status'                => 'boolean|nullable',
-            'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
-            'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
-            'vehicle_chassis_number'                => 'string|nullable|unique:vehicles|max:190',
-            'vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
-            'vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
-            'vehicle_weight'                        => 'integer|nullable|min:1',
-            'vehicle_serial_number'                 => 'string|nullable|digits_between:1,15|unique:vehicles',
-            'vehicle_license_end_date'              => 'date|nullable',
-            'vehicle_periodic_inspection_end_date'  => 'date|nullable',
-            'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
-            'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date',
-            'vehicle_current_price'                 => 'numeric|nullable|min:1',
-            'vehicle_notes'                         => 'string|nullable'
-        ]);
+//        $request->validate([
+//            'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
+//            'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
+//            'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
+//            'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
+//            'vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y', strtotime('+1 year')),
+//            'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
+//            'vehicle_plate_char_en'                 => [
+//                'required',
+//                'string',
+//                'alpha',
+//                'size:3',
+//                function ($attribute, $value, $fail) {
+//                    $value  = strtoupper($value);
+//
+//                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
+//                    if (!$is_valid_chars) {
+//                        $fail($attribute.' has invalid Alphabets');
+//                    }
+//                }
+//            ],
+//            'vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
+//            'vehicle_plate_char_ar'                 => [
+//                'required',
+//                'string',
+//                'required_with:vehicle_plate_char_en',
+//                function ($attribute, $value, $fail) {
+//                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
+//                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
+//
+//                    $en_letters = strtoupper(request('vehicle_plate_char_en'));
+//                    $en_letters_split = str_split($en_letters);
+//
+//                    $text_ar = '';
+//                    for($i=count($en_letters_split)-1;$i>=0;$i--){
+//                        $char = $en_letters_split[$i];
+//                        $index = array_search($char,$en_letters_arr);
+//                        if(false !== $index){
+//                            if($index >= 0 && $index < count($ar_letters_arr)){
+//                                $ar_key = $ar_letters_arr[$index];
+//                                if(strlen($text_ar) ==0){
+//                                    $text_ar .= $ar_key;
+//                                }else{
+//                                    $text_ar .= ' '.$ar_key;
+//                                }
+//                            }else{
+//                                $text_ar = $en_letters;
+//                                break;
+//                            }
+//                        }
+//                    }
+//                    if($text_ar!==$value) {
+//                        $fail($attribute.' Arabic plate alphabits does not match english one');
+//                    }
+//                }
+//            ],
+//            'vehicle_plate_no_ar'                   => [
+//                'required',
+//                'string',
+//                'required_with:vehicle_plate_no_en',
+//                'min:1',
+//                'max:4',
+//                function ($attribute, $value, $fail) {
+//                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
+//                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+//
+//                    $en_letters = request('vehicle_plate_no_en');
+//                    $en_letters_split = str_split($en_letters);
+//
+//                    $text_ar = '';
+//                    for($i=0;$i<count($en_letters_split);$i++){
+//                        $char = $en_letters_split[$i];
+//                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
+//                        $text_ar .= $ar_key;
+//                    }
+//                    if($text_ar!==$value) {
+//                        $fail($attribute.' Arabic plate number does not match english one');
+//                    }
+//                }
+//            ],
+//            'vehicle_GPS_serial'                    => 'string|nullable|max:190',
+//            'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
+//            'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
+//            'vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
+//            'vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
+//            'vehicle_working_status'                => 'boolean|nullable',
+//            'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
+//            'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
+//            'vehicle_chassis_number'                => 'string|nullable|unique:vehicles|max:190',
+//            'vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
+//            'vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
+//            'vehicle_weight'                        => 'integer|nullable|min:1',
+//            'vehicle_serial_number'                 => 'string|nullable|digits_between:1,15|unique:vehicles',
+//            'vehicle_license_end_date'              => 'date|nullable',
+//            'vehicle_periodic_inspection_end_date'  => 'date|nullable',
+//            'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
+//            'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date',
+//            'vehicle_current_price'                 => 'numeric|nullable|min:1',
+//            'vehicle_notes'                         => 'string|nullable'
+//        ]);
 
         $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
             ->where('vehicle_plate_no_en',$request->vehicle_plate_no_en)->get();
         if(count($vehicle_plate_exist)){
-            return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['تمت إضافة هذه المركبة مسبقا'],
+                'message'   => __('vms::vehicle.this_vehiclePlate_has_been_added_before'),
+            ],500);
         }
         $vehicle = new Vehicle([
             'vehicle_type_id'                       => $request->vehicle_type_id,
@@ -968,9 +976,21 @@ class VehicleController extends Controller
             'vehicle_added_by'                      => Auth::user()->id
         ]);
         if($vehicle->save()){
-            return back()->with('success_msg','تمت عملية إضافة المركبة بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.vehicle_added_successfully'),
+            ],200);
+//            return back()->with('success_msg','تمت عملية إضافة المركبة بنجاح');
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المركبة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية إضافة المركبة'],
+                'message'   => __('vms::vehicle.vehicle_add_failed'),
+            ],500);
+//            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المركبة'])->withInput($request->input());
         }
     }
 
@@ -979,117 +999,122 @@ class VehicleController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function storeExternal(Request $request)
+    public function storeExternal(ExternalVehicleRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Data','Create')){
             abort(403);
         }
-        $request->validate([
-            'ex_vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
-            'ex_vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
-            'ex_vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
-            'ex_vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-//            'ex_vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y', strtotime('+1 year')),
-//            'ex_vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
-            'ex_vehicle_plate_char_en'                 => [
-                'required',
-                'string',
-                'alpha',
-                'size:3',
-                function ($attribute, $value, $fail) {
-                    $value  = strtoupper($value);
-
-                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
-                    if (!$is_valid_chars) {
-                        $fail($attribute.' has invalid Alphabets');
-                    }
-                }
-            ],
-            'ex_vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
-            'ex_vehicle_plate_char_ar'                 => [
-                'required',
-                'string',
-                'required_with:ex_vehicle_plate_char_en',
-                function ($attribute, $value, $fail) {
-                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
-                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-
-                    $en_letters = strtoupper(request('ex_vehicle_plate_char_en'));
-                    $en_letters_split = str_split($en_letters);
-
-                    $text_ar = '';
-                    for($i=count($en_letters_split)-1;$i>=0;$i--){
-                        $char = $en_letters_split[$i];
-                        $index = array_search($char,$en_letters_arr);
-                        if(false !== $index){
-                            if($index >= 0 && $index < count($ar_letters_arr)){
-                                $ar_key = $ar_letters_arr[$index];
-                                if(strlen($text_ar) ==0){
-                                    $text_ar .= $ar_key;
-                                }else{
-                                    $text_ar .= ' '.$ar_key;
-                                }
-                            }else{
-                                $text_ar = $en_letters;
-                                break;
-                            }
-                        }
-                    }
-                    if($text_ar!==$value) {
-                        $fail($attribute.' Arabic plate alphabits does not match english one');
-                    }
-                }
-            ],
-            'ex_vehicle_plate_no_ar'                   => [
-                'required',
-                'string',
-                'required_with:ex_vehicle_plate_no_en',
-                'min:1',
-                'max:4',
-                function ($attribute, $value, $fail) {
-                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
-                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-
-                    $en_letters = request('ex_vehicle_plate_no_en');
-                    $en_letters_split = str_split($en_letters);
-
-                    $text_ar = '';
-                    for($i=0;$i<count($en_letters_split);$i++){
-                        $char = $en_letters_split[$i];
-                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
-                        $text_ar .= $ar_key;
-                    }
-                    if($text_ar!==$value) {
-                        $fail($attribute.' Arabic plate number does not match english one');
-                    }
-                }
-            ],
-//            'ex_vehicle_GPS_serial'                    => 'string|nullable|max:190',
-            'ex_vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
-//            'ex_vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
-//            'ex_vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
-//            'ex_vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
-//            'ex_vehicle_working_status'                => 'boolean|nullable',
-//            'ex_vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
-//            'ex_vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
-//            'ex_vehicle_chassis_number'                => 'string|nullable|unique:vehicles|max:190',
-//            'ex_vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
-//            'ex_vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
-//            'ex_vehicle_weight'                        => 'integer|nullable|min:1',
-//            'vehicle_license_number'                => 'string|nullable|unique:vehicles|max:190',
-//            'ex_vehicle_serial_number'                 => 'string|nullable|digits_between:1,15|unique:vehicles',
-//            'ex_vehicle_license_end_date'              => 'date|nullable',
-//            'ex_vehicle_periodic_inspection_end_date'  => 'date|nullable',
-//            'ex_vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
-//            'ex_vehicle_balance_card_end_date'         => 'date|nullable|required_with:ex_vehicle_balance_card_start_date|after:ex_vehicle_balance_card_start_date',
-//            'ex_vehicle_current_price'                 => 'numeric|nullable|min:1',
-            'ex_vehicle_notes'                         => 'string|nullable'
-        ]);
+//        $request->validate([
+//            'ex_vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
+//            'ex_vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
+//            'ex_vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
+//            'ex_vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
+////            'ex_vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y', strtotime('+1 year')),
+////            'ex_vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
+//            'ex_vehicle_plate_char_en'                 => [
+//                'required',
+//                'string',
+//                'alpha',
+//                'size:3',
+//                function ($attribute, $value, $fail) {
+//                    $value  = strtoupper($value);
+//
+//                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
+//                    if (!$is_valid_chars) {
+//                        $fail($attribute.' has invalid Alphabets');
+//                    }
+//                }
+//            ],
+//            'ex_vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
+//            'ex_vehicle_plate_char_ar'                 => [
+//                'required',
+//                'string',
+//                'required_with:ex_vehicle_plate_char_en',
+//                function ($attribute, $value, $fail) {
+//                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
+//                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
+//
+//                    $en_letters = strtoupper(request('ex_vehicle_plate_char_en'));
+//                    $en_letters_split = str_split($en_letters);
+//
+//                    $text_ar = '';
+//                    for($i=count($en_letters_split)-1;$i>=0;$i--){
+//                        $char = $en_letters_split[$i];
+//                        $index = array_search($char,$en_letters_arr);
+//                        if(false !== $index){
+//                            if($index >= 0 && $index < count($ar_letters_arr)){
+//                                $ar_key = $ar_letters_arr[$index];
+//                                if(strlen($text_ar) ==0){
+//                                    $text_ar .= $ar_key;
+//                                }else{
+//                                    $text_ar .= ' '.$ar_key;
+//                                }
+//                            }else{
+//                                $text_ar = $en_letters;
+//                                break;
+//                            }
+//                        }
+//                    }
+//                    if($text_ar!==$value) {
+//                        $fail($attribute.' Arabic plate alphabits does not match english one');
+//                    }
+//                }
+//            ],
+//            'ex_vehicle_plate_no_ar'                   => [
+//                'required',
+//                'string',
+//                'required_with:ex_vehicle_plate_no_en',
+//                'min:1',
+//                'max:4',
+//                function ($attribute, $value, $fail) {
+//                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
+//                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+//
+//                    $en_letters = request('ex_vehicle_plate_no_en');
+//                    $en_letters_split = str_split($en_letters);
+//
+//                    $text_ar = '';
+//                    for($i=0;$i<count($en_letters_split);$i++){
+//                        $char = $en_letters_split[$i];
+//                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
+//                        $text_ar .= $ar_key;
+//                    }
+//                    if($text_ar!==$value) {
+//                        $fail($attribute.' Arabic plate number does not match english one');
+//                    }
+//                }
+//            ],
+////            'ex_vehicle_GPS_serial'                    => 'string|nullable|max:190',
+//            'ex_vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
+////            'ex_vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
+////            'ex_vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
+////            'ex_vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
+////            'ex_vehicle_working_status'                => 'boolean|nullable',
+////            'ex_vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
+////            'ex_vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
+////            'ex_vehicle_chassis_number'                => 'string|nullable|unique:vehicles|max:190',
+////            'ex_vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
+////            'ex_vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
+////            'ex_vehicle_weight'                        => 'integer|nullable|min:1',
+////            'vehicle_license_number'                => 'string|nullable|unique:vehicles|max:190',
+////            'ex_vehicle_serial_number'                 => 'string|nullable|digits_between:1,15|unique:vehicles',
+////            'ex_vehicle_license_end_date'              => 'date|nullable',
+////            'ex_vehicle_periodic_inspection_end_date'  => 'date|nullable',
+////            'ex_vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
+////            'ex_vehicle_balance_card_end_date'         => 'date|nullable|required_with:ex_vehicle_balance_card_start_date|after:ex_vehicle_balance_card_start_date',
+////            'ex_vehicle_current_price'                 => 'numeric|nullable|min:1',
+//            'ex_vehicle_notes'                         => 'string|nullable'
+//        ]);
 
         $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
             ->where('vehicle_plate_no_en',$request->vehicle_plate_no_en)->get();
         if(count($vehicle_plate_exist)){
-            return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['تمت إضافة هذه المركبة الخارجية مسبقا'],
+                'message'   => __('vms::vehicle.this_externalVehiclePlate_has_been_added_before'),
+            ],500);
         }
         /**/
         /*try{
@@ -1099,7 +1124,7 @@ class VehicleController extends Controller
             'vehicle_trademark_id'                  => $request->ex_vehicle_trademark_id,
             'vehicle_model_id'                      => $request->ex_vehicle_model_id,
             'vehicle_color_id'                      => $request->ex_vehicle_color_id,
-//            'vehicle_manufacturing_year'            => $request->ex_vehicle_manufacturing_year,
+//          'vehicle_manufacturing_year'            => $request->ex_vehicle_manufacturing_year,
             'vehicle_plate_char_ar'                 => $request->ex_vehicle_plate_char_ar,
             'vehicle_plate_no_ar'                   => $request->ex_vehicle_plate_no_ar,
             'vehicle_plate_char_en'                 => $request->ex_vehicle_plate_char_en,
@@ -1129,9 +1154,19 @@ class VehicleController extends Controller
             'vehicle_added_by'                      => Auth::user()->id
         ]);
         if($vehicle->save()){
-            return back()->with('success_msg','تمت عملية إضافة المركبة بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.external_vehicle_added_successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المركبة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية إضافة المركبة'],
+                'message'   => __('vms::vehicle.external_vehicle_add_failed'),
+            ],500);
         }
             /*if(!empty($request->vehicle_driver_id)){
                 $driver = VehiclePreviousDriver::create([
@@ -1174,7 +1209,11 @@ class VehicleController extends Controller
         $vehicleKeyTypes            = VehicleKeyType::all();
         $vehicleAccessoryTypes      = VehicleAccessoryType::all();
         $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
-        $pageTitle = 'تعديل بيانات مركبة';
+        if($vehicle){
+            return response()->json($vehicle);
+        }
+       // $pageTitle = 'تعديل بيانات مركبة';
+        $pageTitle = __('vms::vehicle.editing_vehicle_data');
         return view('vms::vehicles.edit',compact(['pageTitle','vehicle','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
             'vehicleInsurancePolicies','vehicleInsuranceTypes','vehicleStatuses','vehicleServiceLocations','vehicleOwnershipStatuses']));
     }
@@ -1185,7 +1224,12 @@ class VehicleController extends Controller
             abort(403);
         }
         if(!$vehicle->is_external_vehicle){
-            return back()->withErrors(['error_msg'=>'عفوا : هذة المركبة ليست مركبة خارجية']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['عفوا : هذة المركبة ليست مركبة خارجية'],
+                'message'   => __('vms::vehicle.this_vehiclePlate_not_external_vehicle'),
+            ],500);
         }
         $vehicleClassifications     = VehicleClassification::all();
         $vehicleTypes               = VehicleType::all();
@@ -1203,7 +1247,7 @@ class VehicleController extends Controller
 //        $vehicleKeyTypes            = VehicleKeyType::all();
 //        $vehicleAccessoryTypes      = VehicleAccessoryType::all();
 //        $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
-        $pageTitle = 'تعديل بيانات مركبة';
+        $pageTitle = __('vms::vehicle.editing_external_vehicle_data');
         return view('vms::vehicles.editExternal',compact(['pageTitle','vehicle','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers']));
     }
 
@@ -1212,159 +1256,166 @@ class VehicleController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, Vehicle $vehicle)
+    public function update(UpdateVehicleRequest $request, Vehicle $vehicle)
     {
         if(!(Auth::user()->hasPermission('Vehicles Data','Update') || Auth::user()->hasPermission('Edit Vehicles Dates','Update'))){
             abort(403);
         }
 
         if(Auth::user()->hasPermission('Vehicles Data','Update')){
-            $request->validate([
-                'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
-                'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
-                'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
-                'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-                'vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y'),
-                'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
-                'vehicle_plate_char_en'                 => [
-                    'required',
-                    'string',
-                    'alpha',
-                    'size:3',
-                    function ($attribute, $value, $fail) {
-                        $value  = strtoupper($value);
-
-                        $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
-                        if (!$is_valid_chars) {
-                            $fail($attribute.' has invalid Alphabets');
-                        }
-                    }
-                ],
-                'vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
-                'vehicle_plate_char_ar'                 => [
-                    'required',
-                    'string',
-                    'required_with:vehicle_plate_char_en',
-                    function ($attribute, $value, $fail) {
-                        $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
-                        $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-
-                        $en_letters = strtoupper(request('vehicle_plate_char_en'));
-                        $en_letters_split = str_split($en_letters);
-
-                        $text_ar = '';
-                        for($i=count($en_letters_split)-1;$i>=0;$i--){
-                            $char = $en_letters_split[$i];
-                            /* $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
-							 if(strlen($text_ar) ==0){
-								 $text_ar .= $ar_key;
-							 }else{
-								 $text_ar .= ' '.$ar_key;
-							 }*/
-                            $index = array_search($char,$en_letters_arr);
-                            if(false !== $index){
-                                if($index >= 0 && $index < count($ar_letters_arr)){
-                                    $ar_key = $ar_letters_arr[$index];
-                                    if(strlen($text_ar) ==0){
-                                        $text_ar .= $ar_key;
-                                    }else{
-                                        $text_ar .= ' '.$ar_key;
-                                    }
-                                }else{
-                                    $text_ar = $en_letters;
-                                    break;
-                                }
-                            }
-                        }
-                        if($text_ar!==$value) {
-                            $fail($attribute.' Arabic plate alphabits does not match english one');
-                        }
-                    }
-                ],
-                'vehicle_plate_no_ar'                   => [
-                    'required',
-                    'string',
-                    'required_with:vehicle_plate_no_en',
-                    'min:1',
-                    'max:4',
-                    function ($attribute, $value, $fail) {
-                        $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
-                        $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-
-                        $en_letters = request('vehicle_plate_no_en');
-                        $en_letters_split = str_split($en_letters);
-
-                        $text_ar = '';
-                        for($i=0;$i<count($en_letters_split);$i++){
-                            $char = $en_letters_split[$i];
-                            $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
-                            $text_ar .= $ar_key;
-                        }
-                        if($text_ar!==$value) {
-                            $fail($attribute.' Arabic plate number does not match english one');
-                        }
-                    }
-                ],
-                'vehicle_GPS_serial'                    => 'string|nullable|max:190',
-                'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
-                'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
-                'vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
-                'vehicle_insurance_type_id'             => 'integer|nullable|exists:vehicle_insurance_types,id',
-                'vehicle_working_status'                => 'boolean|nullable',
-                'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
-                'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
-                'vehicle_chassis_number'                => [
-                    'string',
-                    'nullable',
-                    'max:190',
-                    Rule::unique('vehicles')->ignore($vehicle->id)
-                ],
-                'vehicle_engine_number'                 => [
-                    'string',
-                    'nullable',
-                    'max:190',
-                    Rule::unique('vehicles')->ignore($vehicle->id)
-                ],
-                'vehicle_gear_number'                   => [
-                    'string',
-                    'nullable',
-                    'max:190',
-                    Rule::unique('vehicles')->ignore($vehicle->id)
-                ],
-                /*'vehicle_license_number'                => [
-					'string',
-					'nullable',
-					'max:190',
-					Rule::unique('vehicles')->ignore($vehicle->id)
-				],*/
-                'vehicle_weight'                        => 'integer|nullable|min:1',
-                'vehicle_serial_number'                => [
-                    'string',
-                    'nullable',
-                    'digits_between:1,15',
-                    Rule::unique('vehicles')->ignore($vehicle->id)
-                ],
-                'vehicle_license_end_date'              => 'date|nullable',
-                'vehicle_periodic_inspection_end_date'  => 'date|nullable',
-                'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
-                'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date',
-                'vehicle_current_price'                 => 'numeric|nullable|min:0',
-                'vehicle_notes'                         => 'string|nullable'
-            ]);
+//            $request->validate([
+//                'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
+//                'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
+//                'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
+//                'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
+//                'vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y'),
+//                'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
+//                'vehicle_plate_char_en'                 => [
+//                    'required',
+//                    'string',
+//                    'alpha',
+//                    'size:3',
+//                    function ($attribute, $value, $fail) {
+//                        $value  = strtoupper($value);
+//
+//                        $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
+//                        if (!$is_valid_chars) {
+//                            $fail($attribute.' has invalid Alphabets');
+//                        }
+//                    }
+//                ],
+//                'vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
+//                'vehicle_plate_char_ar'                 => [
+//                    'required',
+//                    'string',
+//                    'required_with:vehicle_plate_char_en',
+//                    function ($attribute, $value, $fail) {
+//                        $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
+//                        $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
+//
+//                        $en_letters = strtoupper(request('vehicle_plate_char_en'));
+//                        $en_letters_split = str_split($en_letters);
+//
+//                        $text_ar = '';
+//                        for($i=count($en_letters_split)-1;$i>=0;$i--){
+//                            $char = $en_letters_split[$i];
+//                            /* $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
+//							 if(strlen($text_ar) ==0){
+//								 $text_ar .= $ar_key;
+//							 }else{
+//								 $text_ar .= ' '.$ar_key;
+//							 }*/
+//                            $index = array_search($char,$en_letters_arr);
+//                            if(false !== $index){
+//                                if($index >= 0 && $index < count($ar_letters_arr)){
+//                                    $ar_key = $ar_letters_arr[$index];
+//                                    if(strlen($text_ar) ==0){
+//                                        $text_ar .= $ar_key;
+//                                    }else{
+//                                        $text_ar .= ' '.$ar_key;
+//                                    }
+//                                }else{
+//                                    $text_ar = $en_letters;
+//                                    break;
+//                                }
+//                            }
+//                        }
+//                        if($text_ar!==$value) {
+//                            $fail($attribute.' Arabic plate alphabits does not match english one');
+//                        }
+//                    }
+//                ],
+//                'vehicle_plate_no_ar'                   => [
+//                    'required',
+//                    'string',
+//                    'required_with:vehicle_plate_no_en',
+//                    'min:1',
+//                    'max:4',
+//                    function ($attribute, $value, $fail) {
+//                        $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
+//                        $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+//
+//                        $en_letters = request('vehicle_plate_no_en');
+//                        $en_letters_split = str_split($en_letters);
+//
+//                        $text_ar = '';
+//                        for($i=0;$i<count($en_letters_split);$i++){
+//                            $char = $en_letters_split[$i];
+//                            $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
+//                            $text_ar .= $ar_key;
+//                        }
+//                        if($text_ar!==$value) {
+//                            $fail($attribute.' Arabic plate number does not match english one');
+//                        }
+//                    }
+//                ],
+//                'vehicle_GPS_serial'                    => 'string|nullable|max:190',
+//                'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
+//                'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
+//                'vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
+//                'vehicle_insurance_type_id'             => 'integer|nullable|exists:vehicle_insurance_types,id',
+//                'vehicle_working_status'                => 'boolean|nullable',
+//                'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
+//                'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
+//                'vehicle_chassis_number'                => [
+//                    'string',
+//                    'nullable',
+//                    'max:190',
+//                    Rule::unique('vehicles')->ignore($vehicle->id)
+//                ],
+//                'vehicle_engine_number'                 => [
+//                    'string',
+//                    'nullable',
+//                    'max:190',
+//                    Rule::unique('vehicles')->ignore($vehicle->id)
+//                ],
+//                'vehicle_gear_number'                   => [
+//                    'string',
+//                    'nullable',
+//                    'max:190',
+//                    Rule::unique('vehicles')->ignore($vehicle->id)
+//                ],
+//                /*'vehicle_license_number'                => [
+//					'string',
+//					'nullable',
+//					'max:190',
+//					Rule::unique('vehicles')->ignore($vehicle->id)
+//				],*/
+//                'vehicle_weight'                        => 'integer|nullable|min:1',
+//                'vehicle_serial_number'                => [
+//                    'string',
+//                    'nullable',
+//                    'digits_between:1,15',
+//                    Rule::unique('vehicles')->ignore($vehicle->id)
+//                ],
+//                'vehicle_license_end_date'              => 'date|nullable',
+//                'vehicle_periodic_inspection_end_date'  => 'date|nullable',
+//                'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
+//                'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date',
+//                'vehicle_current_price'                 => 'numeric|nullable|min:0',
+//                'vehicle_notes'                         => 'string|nullable'
+//            ]);
             $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
                 ->where('vehicle_plate_no_en',$request->vehicle_plate_no_en)->where('id','<>',$vehicle->id)->get();
             if(count($vehicle_plate_exist)){
-                return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['لوحة المركبة تم تسجيلها من قبل'],
+                    'message'   => __('vms::vehicle.this_vehiclePlate_has_been_added_before'),
+                ],500);
+               // return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
             }
-        }else if(Auth::user()->hasPermission('Edit Vehicles Dates','Update')){
-
-            $request->validate([
-                'vehicle_license_end_date'              => 'date|nullable',
-                'vehicle_periodic_inspection_end_date'  => 'date|nullable',
-                'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
-                'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date'
-            ]);
         }
+//        else if(Auth::user()->hasPermission('Edit Vehicles Dates','Update')){
+//
+//            $request->validate([
+//                'vehicle_license_end_date'              => 'date|nullable',
+//                'vehicle_periodic_inspection_end_date'  => 'date|nullable',
+//                'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
+//                'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date'
+//            ]);
+//        }
         /**/
         try{
             $vehicl_array_org = $vehicle->toArray();
@@ -1491,114 +1542,136 @@ class VehicleController extends Controller
             /*DB::rollBack();
             dd($vehicle_modifications);*/
             DB::commit();
-            return redirect(url('/vms/Vehicles'))->with('success_msg','تمت عملية التعديل بنجاح');
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.vehicle_updated_successfully'),
+                ],200);
+            //return redirect(url('/vms/Vehicles'))->with('success_msg','تمت عملية التعديل بنجاح');
         }catch (Exception $e){
             DB::rollBack();
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية تعديل المركبة'],
+                'message'   => __('vms::vehicle.vehicle_updating_failed'),
+            ],500);
+           // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
     }
 
-    public function updateExternal(Request $request, Vehicle $vehicle)
+    public function updateExternal(UpdateExternalVehicleRequest $request, Vehicle $vehicle)
     {
         if(!Auth::user()->hasPermission('Vehicles Data','Update')){
             abort(403);
         }
         if(!$vehicle->is_external_vehicle){
-            return back()->withErrors(['error_msg'=>'عفوا : هذة المركبة ليست مركبة خارجية']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['عفوا : هذة المركبة ليست مركبة خارجية'],
+                    'message'   => __('vms::vehicle.this_vehiclePlate_not_external_vehicle'),
+                ],500);
         }
-        $request->validate([
-            'ex_vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
-            'ex_vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
-            'ex_vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
-            'ex_vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-            'ex_vehicle_plate_char_en'                 => [
-                'required',
-                'string',
-                'alpha',
-                'size:3',
-                function ($attribute, $value, $fail) {
-                    $value  = strtoupper($value);
+//        $request->validate([
+//            'ex_vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
+//            'ex_vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
+//            'ex_vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
+//            'ex_vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
+//            'ex_vehicle_plate_char_en'                 => [
+//                'required',
+//                'string',
+//                'alpha',
+//                'size:3',
+//                function ($attribute, $value, $fail) {
+//                    $value  = strtoupper($value);
+//
+//                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
+//                    if (!$is_valid_chars) {
+//                        $fail($attribute.' has invalid Alphabets');
+//                    }
+//                }
+//            ],
+//            'ex_vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
+//            'ex_vehicle_plate_char_ar'                 => [
+//                'required',
+//                'string',
+//                'required_with:ex_vehicle_plate_char_en',
+//                function ($attribute, $value, $fail) {
+//                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
+//                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
+//
+//                    $en_letters = strtoupper(request('ex_vehicle_plate_char_en'));
+//                    $en_letters_split = str_split($en_letters);
+//
+//                    $text_ar = '';
+//                    for($i=count($en_letters_split)-1;$i>=0;$i--){
+//                        $char = $en_letters_split[$i];
+//                       /* $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
+//                        if(strlen($text_ar) ==0){
+//                            $text_ar .= $ar_key;
+//                        }else{
+//                            $text_ar .= ' '.$ar_key;
+//                        }*/
+//                        $index = array_search($char,$en_letters_arr);
+//                        if(false !== $index){
+//                            if($index >= 0 && $index < count($ar_letters_arr)){
+//                                $ar_key = $ar_letters_arr[$index];
+//                                if(strlen($text_ar) ==0){
+//                                    $text_ar .= $ar_key;
+//                                }else{
+//                                    $text_ar .= ' '.$ar_key;
+//                                }
+//                            }else{
+//                                $text_ar = $en_letters;
+//                                break;
+//                            }
+//                        }
+//                    }
+//                    if($text_ar!==$value) {
+//                        $fail($attribute.' Arabic plate alphabits does not match english one');
+//                    }
+//                }
+//            ],
+//            'ex_vehicle_plate_no_ar'                   => [
+//                'required',
+//                'string',
+//                'required_with:ex_vehicle_plate_no_en',
+//                'min:1',
+//                'max:4',
+//                function ($attribute, $value, $fail) {
+//                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
+//                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+//
+//                    $en_letters = request('ex_vehicle_plate_no_en');
+//                    $en_letters_split = str_split($en_letters);
+//
+//                    $text_ar = '';
+//                    for($i=0;$i<count($en_letters_split);$i++){
+//                        $char = $en_letters_split[$i];
+//                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
+//                        $text_ar .= $ar_key;
+//                    }
+//                    if($text_ar!==$value) {
+//                        $fail($attribute.' Arabic plate number does not match english one');
+//                    }
+//                }
+//            ],
+//            'ex_vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
+//            'ex_vehicle_notes'                         => 'string|nullable'
+//        ]);
 
-                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
-                    if (!$is_valid_chars) {
-                        $fail($attribute.' has invalid Alphabets');
-                    }
-                }
-            ],
-            'ex_vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
-            'ex_vehicle_plate_char_ar'                 => [
-                'required',
-                'string',
-                'required_with:ex_vehicle_plate_char_en',
-                function ($attribute, $value, $fail) {
-                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
-                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-
-                    $en_letters = strtoupper(request('ex_vehicle_plate_char_en'));
-                    $en_letters_split = str_split($en_letters);
-
-                    $text_ar = '';
-                    for($i=count($en_letters_split)-1;$i>=0;$i--){
-                        $char = $en_letters_split[$i];
-                       /* $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
-                        if(strlen($text_ar) ==0){
-                            $text_ar .= $ar_key;
-                        }else{
-                            $text_ar .= ' '.$ar_key;
-                        }*/
-                        $index = array_search($char,$en_letters_arr);
-                        if(false !== $index){
-                            if($index >= 0 && $index < count($ar_letters_arr)){
-                                $ar_key = $ar_letters_arr[$index];
-                                if(strlen($text_ar) ==0){
-                                    $text_ar .= $ar_key;
-                                }else{
-                                    $text_ar .= ' '.$ar_key;
-                                }
-                            }else{
-                                $text_ar = $en_letters;
-                                break;
-                            }
-                        }
-                    }
-                    if($text_ar!==$value) {
-                        $fail($attribute.' Arabic plate alphabits does not match english one');
-                    }
-                }
-            ],
-            'ex_vehicle_plate_no_ar'                   => [
-                'required',
-                'string',
-                'required_with:ex_vehicle_plate_no_en',
-                'min:1',
-                'max:4',
-                function ($attribute, $value, $fail) {
-                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
-                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-
-                    $en_letters = request('ex_vehicle_plate_no_en');
-                    $en_letters_split = str_split($en_letters);
-
-                    $text_ar = '';
-                    for($i=0;$i<count($en_letters_split);$i++){
-                        $char = $en_letters_split[$i];
-                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
-                        $text_ar .= $ar_key;
-                    }
-                    if($text_ar!==$value) {
-                        $fail($attribute.' Arabic plate number does not match english one');
-                    }
-                }
-            ],
-            'ex_vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
-            'ex_vehicle_notes'                         => 'string|nullable'
-        ]);
         $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
             ->where('vehicle_plate_no_en',$request->vehicle_plate_no_en)->where('id','<>',$vehicle->id)->get();
         if(count($vehicle_plate_exist)){
-            return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['لوحة هذه المركبة الخارجية تم تسجيلها من قبل'],
+                'message'   => __('vms::vehicle.this_externalVehiclePlate_has_been_added_before'),
+            ],500);
         }
-
         try{
             $vehicl_array_org = $vehicle->toArray();
             DB::beginTransaction();
@@ -1724,10 +1797,22 @@ class VehicleController extends Controller
             /*DB::rollBack();
             dd($vehicle_modifications);*/
             DB::commit();
-            return redirect(url('/vms/Vehicles'))->with('success_msg','تمت عملية التعديل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.external_vehicle_updated_successfully'),
+            ],200);
+            //return redirect(url('/vms/Vehicles'))->with('success_msg','تمت عملية التعديل بنجاح');
         }catch (Exception $e){
             DB::rollBack();
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية تعديل المركبةالخارجية'],
+                'message'   => __('vms::vehicle.external_vehicle_updating_failed'),
+            ],500);
+            // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
     }
 
