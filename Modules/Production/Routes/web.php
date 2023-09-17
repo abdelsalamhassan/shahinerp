@@ -35,6 +35,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('partMarks/{partID}' ,'PieceMarksController@destroyPart')->name('partMarks.destroyPart');
 
 
+
+
     /*PartList Files*/
     Route::resource('partList', 'PartListFileController')->only(['index','store','show','destroy']);
 
