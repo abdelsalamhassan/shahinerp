@@ -157,7 +157,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); x
+       });
 
         // Get Data For One Record To Update It
         $('table#profileSizeTable').on('click', ".edit_profileSize_btn", function () {

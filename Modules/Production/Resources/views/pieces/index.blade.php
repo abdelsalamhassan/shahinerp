@@ -381,7 +381,7 @@
                 ajax: {
                     url:window.location.href,
                     data:function(d){
-                        d.mark_by_building_id   = $("#mark_by_building_id").val();
+                        d.mark_id   = $("#mark_by_building_id").val();
                         d.building_id           = $("#building_id").val();
                         d.zone_id               = $("#zone_id").val();
                         d.job_id                = $("#job_id").val();
