@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-   
+
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -71,7 +71,7 @@
                     <label class="control-label mb-10 text-left">{{__('production::production.Profile Size')}}</label>
                     <input type="text" name="name" id="name" class="form-control"  placeholder='{{__('production::production.Enter your ProfileSize Here!')}}' required style="width: 100% !important;">
                 </div>
-        
+
               </form>
             </div>
             <div class="modal-footer">
@@ -85,11 +85,11 @@
 
 @section('addCustomScripts')
     <script>
-     
+
      function resetForm(){
             $("#profileSizeForm")[0].reset();
         }
-               
+
       $(document).ready(function(){
        //Yajra Table
        let profileSizeTbl = $('#profileSizeTable').DataTable({
@@ -157,7 +157,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       }); x
 
         // Get Data For One Record To Update It
         $('table#profileSizeTable').on('click', ".edit_profileSize_btn", function () {
@@ -217,7 +217,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 
@@ -268,7 +268,7 @@
                 });
             });
 
-       
+
       })
 
 
