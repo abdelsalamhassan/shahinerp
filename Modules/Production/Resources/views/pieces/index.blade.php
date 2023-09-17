@@ -406,6 +406,8 @@
                     return false;
                 }
                 $("#zone_id").empty().append("<option><option/>");
+                $("#building_id").empty().append("<option><option/>");
+                $("#mark_by_building_id").empty().append("<option><option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -442,6 +444,7 @@
                     return false;
                 }
                 $("#building_id").empty().append("<option><option/>");
+                $("#mark_by_building_id").empty().append("<option><option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
