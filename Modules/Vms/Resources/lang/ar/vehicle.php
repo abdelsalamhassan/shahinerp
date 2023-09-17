@@ -46,6 +46,9 @@ return [
     'external_vehicle_added_successfully'                => 'تمت عملية اضافة المركبة الخارجية بنجاح',
     'vehicle_add_failed'                        => 'فشلت عملية اضافة المركبة',
     'external_vehicle_add_failed'                        => 'فشلت عملية اضافة المركبة الخارجية',
+
+    'vehicle_updated_successfully'                        => 'تمت عملية تعديل المركبة بنجاح',
+    'vehicle_updating_failed'                        => 'فشلت عملية تعديل المركبة',
     'external_vehicle_updated_successfully'                        => 'تمت عملية تعديل المركبة الخارجية بنجاح',
     'external_vehicle_updating_failed'                        => 'فشلت عملية تعديل المركبة الخارجية',
     'updated_successfully'              => 'تمت عملية التعديل بنجاح',
