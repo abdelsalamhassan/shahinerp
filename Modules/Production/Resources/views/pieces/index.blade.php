@@ -92,6 +92,12 @@
                                                 </select>
                                             </div>
                                             <div class="form-group  col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Mark Name')}}</label>
+                                                <select name="mark_by_building_id" id="mark_by_building_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group  col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('Status')}}</label>
                                                 <select name="status_id" id="status_id" class="select2">
                                                     <option value="">All</option>
@@ -207,10 +213,11 @@
                 ajax: {
                     url:window.location.href,
                     data:function(d){
-                        d.building_id = $("#building_id").val();
-                        d.zone_id     = $("#zone_id").val();
-                        d.job_id      = $("#job_id").val();
-                        d.status_id   = $("#status_id").val();
+                        d.mark_id   = $("#mark_by_building_id").val();
+                        d.building_id           = $("#building_id").val();
+                        d.zone_id               = $("#zone_id").val();
+                        d.job_id                = $("#job_id").val();
+                        d.status_id             = $("#status_id").val();
                     }
                 },
                 columns: [
@@ -464,6 +471,43 @@
                     }
                 });
             });
+
+            $('#building_id').change(function(e,data) {
+                var building_id = parseInt($(this).val());
+                if(isNaN(building_id) || building_id<1){
+                    return false;
+                }
+                $("#mark_by_building_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieceMark.byBuilding')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: building_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#mark_by_building_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+
 
             $('#get_pieces_btn').click(function() {
                 var status_id = $("#status_id").val();
