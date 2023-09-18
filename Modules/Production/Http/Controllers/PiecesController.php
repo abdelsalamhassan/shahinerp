@@ -272,7 +272,6 @@ class PiecesController extends Controller
             'message'   => 'Action completed successfully'
         ];
         $piece      = Piece::with('mark.parts.buildingPart','mark.building.zone.job','parts')->find($request->id);
-//        dd($piece->parts,$piece->parts->groupBy('part_id'),$piece->mark->parts);
         if((!Auth::user()->foreman) || !count(Auth::user()->foreman->areas)){
             $data=[
                 'success'   => false,
@@ -517,7 +516,7 @@ class PiecesController extends Controller
                         'item_type'  => 'Piece',
                         'status'     => $request->action,
                         'foremen_id' => Auth::id(),
-                        'area_id'    => Auth::user()->foreman->area->id
+                        'area_id'    => $request->area??Auth::user()->foreman->area[0]->id
                     ]);
                 } elseif ($request->action == 'galvanization_send' || $request->action == 'galvanization_receive' || $request->action == 'paint')
                 {
