@@ -44,7 +44,7 @@ class PartListFileController extends Controller
                     $pieces = Piece::whereHas('parts', function ($q) use ($partList) {
                         $q->where('part_id', $partList->id);
                     })->get();
-                    return ((!$pieces) ? '
+                    return (!count(($pieces)) ? '
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('partList.destroy', $partList->id) . '" >'
                             . csrf_field()
@@ -264,7 +264,7 @@ class PartListFileController extends Controller
             $pieces = Piece::whereHas('parts', function ($q) use ($partList) {
                 $q->where('part_id', $partList->id);
             })->get();
-        if (!$pieces) {
+        if (!count(($pieces))) {
                  BuildingPart::where([
                     'building_id' => $partList->building_id,
                 ])->delete();
