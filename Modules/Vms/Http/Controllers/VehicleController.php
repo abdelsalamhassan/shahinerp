@@ -305,7 +305,8 @@ class VehicleController extends Controller
                     ->rawColumns(['tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
                     ->addIndexColumn()
                     ->make(true);
-            }elseif($request->table && $request->table=="soldVehiclesTable"){
+            }
+            elseif($request->table && $request->table=="soldVehiclesTable"){
                 $soldVehicles       = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insuranceType','insurancePolicy','insurancePolicy.insuranceCompany','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
                           ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','=',3)->latest()->select('vehicles.*');
                      return DataTables::of($soldVehicles)
@@ -469,7 +470,8 @@ class VehicleController extends Controller
                     ->rawColumns(['tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
                     ->addIndexColumn()
                     ->make(true);
-            }elseif($request->table && $request->table=="externalVehiclesTable"){
+            }
+            elseif($request->table && $request->table=="externalVehiclesTable"){
                 $externalVehicles   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insuranceType','insurancePolicy','insurancePolicy.insuranceCompany','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
                  ->where('is_external_vehicle','=',true)->latest()->select('vehicles.*');
                 return DataTables::of($externalVehicles)
@@ -492,9 +494,16 @@ class VehicleController extends Controller
                     ->orderColumn('vehicleOwner.vehicle_owner', function ($query, $order) {
                     $query->orderBy('vehicle_owners.vehicle_owner_identity',$order);
                     })
+                    ->editColumn('vehicle_owner.vehicle_owner', function ($vehicle) {
+                        if($vehicle->vehicleOwner){
+                            return $vehicle->vehicleOwner->vehicle_owner;
+                        }else{
+                            return '';
+                        }
+                    })
                     ->editColumn('vehicle_type.vehicle_profile_pic' , function($vehicle){
                         if(!is_null($vehicle->vehicleType->vehicle_profile_pic)){
-                            return 
+                            return
                             '<img src="'.url(Storage::url($vehicle->vehicleType->vehicle_profile_pic)).'" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />';
                         }
                     })
@@ -507,7 +516,7 @@ class VehicleController extends Controller
                                 return $vehicle->vehicleDriver->employee_name_ar;
                             } else{
                                 return $vehicle->vehicleDriver->employee_name_en;
-                            }                       
+                            }
                         }else{
                             return '';
                         }
@@ -540,13 +549,17 @@ class VehicleController extends Controller
                         }else{
                             return '';
                         }
-                    
+
                     })
                     ->editColumn('service_location.vehicle_service_location_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->serviceLocation->vehicle_service_location_ar;
+                        if ($vehicle->serviceLocation) {
+                            if (app()->getLocale() == 'ar') {
+                                return $vehicle->serviceLocation->vehicle_service_location_ar;
+                            } else {
+                                return $vehicle->serviceLocation->vehicle_service_location_en;
+                            }
                         }else{
-                            return $vehicle->serviceLocation->vehicle_service_location_en;
+                            return '';
                         }
                     })
                     ->editColumn('vehicle_trademark.vehicle_trademark_ar' , function($vehicle){
@@ -564,17 +577,25 @@ class VehicleController extends Controller
                         }
                     })
                     ->editColumn('vehicle_status.vehicle_status_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleStatus->vehicle_status_ar;
+                        if ($vehicle->vehicleStatus) {
+                            if(app()->getLocale() == 'ar'){
+                                return $vehicle->vehicleStatus->vehicle_status_ar;
+                            }else{
+                                return $vehicle->vehicleStatus->vehicle_status_en;
+                            }
                         }else{
-                            return $vehicle->vehicleStatus->vehicle_status_en;
+                            return '';
                         }
                     })
                     ->editColumn('vehicle_ownership_status.vehicle_ownership_status_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
+                        if ($vehicle->vehicleOwnershipStatus) {
+                            if(app()->getLocale() == 'ar'){
+                                return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
+                            }else{
+                                return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
+                            }
                         }else{
-                            return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
+                            return '';
                         }
                     })
                     ->editColumn('vehicle_type.vehicle_classification.vehicle_classification_ar' , function($vehicle){
@@ -633,7 +654,8 @@ class VehicleController extends Controller
                 ->rawColumns(['tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
                 ->addIndexColumn()
                 ->make(true);
-           }elseif($request->table && $request->table=="stolenVehiclesTable"){
+           }
+            elseif($request->table && $request->table=="stolenVehiclesTable"){
                 $stolenVehicles     = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','insuranceType','insurancePolicy.insuranceCompany','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
                  ->where('is_external_vehicle','=',false)->where('vehicle_status_id','=',5)->latest()->select('vehicles.*');
                  return  DataTables::of($stolenVehicles)
@@ -799,27 +821,6 @@ class VehicleController extends Controller
                 ->make(true);
            }
         }
-        /* $vehicles  = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','!=',3);
-        return DataTables::of($vehicles)
-        ->addColumn('tbl_options' , function ($vehicle){
-            return'
-                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicle_btn" >
-                      <i class="fa fa-pencil"></i> </button>
-                      '.'
-                    <form class="inline-block frm_del_vClassification"   method="post"
-                          action="'.route('VehicleDrivers.delete',['id' =>  $vehicle->id]).'" >'
-                .csrf_field()
-                .method_field('delete').'
-                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleDrivers">
-                     <i class="fa fa-trash"></i>
-                    </button>
-                    </form>'
-                ;
-        })
-        ->rawColumns(['tbl_options'])
-        ->addIndexColumn()
-        ->make(true); */
     }
 
     /**
@@ -1247,6 +1248,9 @@ class VehicleController extends Controller
 //        $vehicleKeyTypes            = VehicleKeyType::all();
 //        $vehicleAccessoryTypes      = VehicleAccessoryType::all();
 //        $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
+        if($vehicle){
+            return response()->json($vehicle);
+        }
         $pageTitle = __('vms::vehicle.editing_external_vehicle_data');
         return view('vms::vehicles.editExternal',compact(['pageTitle','vehicle','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers']));
     }

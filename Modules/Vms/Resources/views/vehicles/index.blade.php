@@ -199,7 +199,6 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
-                                                    <th>Id</th>
                                                     <th>م</th>
                                                     <th>التصنيف</th>
                                                     <th>النوع</th>
@@ -1348,7 +1347,7 @@
               e.preventDefault();
 
               var formData = new FormData($('#externalVehicleForm')[0]);
-              let externalVehicle_id = parseInt($('input#vehicle_id').val());
+              let externalVehicle_id = parseInt($('input#externalVehicle_id').val());
               // check if had value assign to method PUT ( update route )
               if (!isNaN(externalVehicle_id) && externalVehicle_id > 0) {
                   formData.append('_method', 'PUT');
