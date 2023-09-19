@@ -17,6 +17,7 @@ use Modules\Production\Entities\Grade;
 use Modules\Production\Entities\Length;
 use Modules\Production\Entities\MarkPart;
 use Modules\Production\Entities\PartListFile;
+use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\ProfileSize;
 use Modules\Production\Entities\TeklaFile;
 use Modules\Production\Http\Requests\PartListFileRequest;
@@ -40,12 +41,15 @@ class PartListFileController extends Controller
         if ($request->ajax()) {
             return DataTables::of($dataFiles)
                 ->addColumn('options', function ($partList) {
-                    return ((!$partList->is_imported) ? '
+                    $pieces = Piece::whereHas('parts', function ($q) use ($partList) {
+                        $q->where('part_id', $partList->id);
+                    })->get();
+                    return (!count(($pieces)) ? '
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('partList.destroy', $partList->id) . '" >'
                             . csrf_field()
                             . method_field('delete') . '
-                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit" style="margin-left: 10px;">
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>' : '') .
@@ -249,7 +253,7 @@ class PartListFileController extends Controller
     /**
      * Remove the specified resource from storage.
      * @param int $id
-     * @return Renderable
+     * @return JsonResponse
      */
     public function destroy(PartListFile $partList)
     {
@@ -257,7 +261,10 @@ class PartListFileController extends Controller
             abort(403);
         }
         try {
-        if (!$partList->is_imported) {
+            $pieces = Piece::whereHas('parts', function ($q) use ($partList) {
+                $q->where('part_id', $partList->id);
+            })->get();
+        if (!count(($pieces))) {
                  BuildingPart::where([
                     'building_id' => $partList->building_id,
                 ])->delete();
