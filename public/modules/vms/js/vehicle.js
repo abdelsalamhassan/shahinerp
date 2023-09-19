@@ -202,47 +202,48 @@ $(document).ready(function(){
     }); */
 
     function format ( d ) {
+        console.log(d)
         // `d` is the original data object for the row
         var html= '\
             <div class="datatable_div_slider">\
                 <table cellpadding="5" cellspacing="0" border="0" class="table table-bordered table_vehicle_details" style="padding-left:50px;">\
                     <tr>\
                         <th class="bg-primary">سيريال جهاز التعقب</th>\
-                        <td>'+d.vehicle_GPS_serial+'</td>\
+                        <td>'+(d.vehicle_GPS_serial??'')+'</td>\
                         <th class="bg-primary">بوليصة التأمين</th>\
-                        <td>'+d.vehicle_insurance_policy+'</td>\
+                        <td>'+((typeof(d.insurance_policy)!=="undefined" && typeof(d.insurance_policy.insurance_company)!=="undefined")?d.insurance_policy.insurance_company.vehicle_insurance_company_ar:'')+'</td>\
                         <th class="bg-primary">حالة المركبة</th>\
-                        <td>'+d.vehicle_status+'</td>\
+                        <td>'+(typeof(d.vehicle_status)!=="undefined"?d.vehicle_status.vehicle_status_ar:'')+'</td>\
                         <th class="bg-primary">حالة الملكية</th>\
-                        <td>'+d.vehicle_ownership_status+'</td>\
+                        <td>'+(typeof(d.vehicle_ownership_status)!=="undefined"?d.vehicle_ownership_status.vehicle_ownership_status_ar:'')+'</td>\
                     </tr>\
                     <tr>\
                         <th class="bg-primary">رقم الشاص</th>\
-                        <td>'+d.vehicle_chassis_number+'</td>\
+                        <td>'+(d.vehicle_chassis_number??'')+'</td>\
                         <th class="bg-primary">رقم المحرك</th>\
-                        <td>'+d.vehicle_engine_number+'</td>\
+                        <td>'+(d.vehicle_engine_number??'')+'</td>\
                         <th class="bg-primary">رقم الجير</th>\
-                        <td>'+d.vehicle_gear_number+'</td>\
+                        <td>'+(d.vehicle_gear_number??'')+'</td>\
                         <th class="bg-primary">نوع التأمين</th>\
-                        <td>'+d.vehicle_insurance_type+'</td>\
+                        <td>'+(typeof(d.insurance_type)!=="undefined"?d.insurance_type.vehicle_insurance_type_ar:'')+'</td>\
                     </tr>\
                     <tr>\
                         <th class="bg-primary">تاريخ بداية كارت الميزان</th>\
-                        <td>'+d.vehicle_balance_card_start_date+'</td>\
+                        <td>'+(d.vehicle_balance_card_start_date??'')+'</td>\
                         <th class="bg-primary">تاريخ إنتهاء كارت الميزان</th>\
-                        <td>'+d.vehicle_balance_card_end_date+'</td>\
+                        <td>'+(d.vehicle_balance_card_end_date??'')+'</td>\
                         <th class="bg-primary">قيمة المركبة</th>\
-                        <td>'+d.vehicle_current_price+'</td>\
+                        <td>'+(d.vehicle_current_price??'')+'</td>\
                         <th class="bg-primary">أضيف بواسطة</th>\
-                        <td>'+d.user_name+'</td>\
+                        <td>'+(d.user.name??'')+'</td>\
                     </tr>\
                     <tr>\
                         <th class="bg-primary">الرقم التسلسلي</th>\
-                        <td>'+d.vehicle_serial_number+'</td>\
+                        <td>'+(d.vehicle_serial_number??'')+'</td>\
                         <th class="bg-primary">الملاحظات</th>\
-                        <td colspan="3">'+d.vehicle_notes+'</td>\
+                        <td colspan="3">'+(d.vehicle_notes??'')+'</td>\
                         <th class="bg-primary">أضيف بتاريخ</th>\
-                        <td>'+d.vehicle_added_at+'</td>\
+                        <td>'+(d.created_at??'')+'</td>\
                     </tr>\
                 </table>\
             </div>';
@@ -250,9 +251,9 @@ $(document).ready(function(){
     }
 
     // Add event listener for opening and closing details
-    $('table.vehicles_data_table tbody').on('click', 'td.details-control', function () {
+    $('table.extra-details-table tbody').on('click', 'td.details-control', function () {
         var tr = $(this).closest('tr');
-        var row = /*vehiclesTable*/$(this).closest('table.vehicles_data_table').DataTable().row( tr );
+        var row = /*vehiclesTable*/$(this).closest('table.extra-details-table').DataTable().row( tr );
 
         if ( row.child.isShown() ) {
             // This row is already open - close it

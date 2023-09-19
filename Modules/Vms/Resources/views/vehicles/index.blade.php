@@ -17,15 +17,11 @@
                         <h6 class="panel-title">{{__('vms::vehicle.add_new_vehicle')}}</h6>
                     </div>
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                        {{--<a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div id="collapse_1" class="panel-wrapper collapse in">
-                    <div class="panel-body">
+                        </a>--}}
+
                         @if(Auth::user()->hasPermission('Vehicles Data','Create'))
                             <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                                 <button type="button" id="addVehicle" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#" >
@@ -36,6 +32,11 @@
                                 </button>
                             </div>
                         @endif
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div id="collapse_1" class="panel-wrapper collapse in">
+                    <div class="panel-body">
                         <div  class="pills-struct">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="vehicles_tables_tab_menu">
                                 <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="vehicles_table_tab_lnk" href="#vehicles_table_tab">بيانات المركبات</a></li>
@@ -47,11 +48,12 @@
                                 <div id="vehicles_table_tab" class="tab-pane fade active in" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="vehicles_table" class="table striped table-hover table-bordered display txt-center" >
+                                            <table id="vehicles_table" class="table striped table-hover table-bordered display txt-center extra-details-table" style="width:100%;" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
                                                     <th>م</th>
+                                                    <th>ID</th>
                                                     <th>التصنيف</th>
                                                     <th>النوع</th>
                                                     <th>بروفايل</th>
@@ -60,7 +62,6 @@
                                                     <th>اللون</th>
                                                     <th>رقم اللوحة</th>
                                                     <th>سنة الصنع</th>
-                                                    {{--<th>رقم الإستمارة</th>--}}
                                                     <th>وزن المركبة(كجم)</th>
                                                     <th>إنتهاء الإستمارة</th>
                                                     <th>إنتهاء الفحص</th>
@@ -96,11 +97,12 @@
                                 <div id="sold_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="sold_vehicles_table" class="table striped table-hover table-bordered display txt-center" >
+                                            <table id="sold_vehicles_table" class="table striped table-hover table-bordered display txt-center extra-details-table" style="width:100%;" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
                                                     <th>م</th>
+                                                    <th>ID</th>
                                                     <th>التصنيف</th>
                                                     <th>النوع</th>
                                                     <th>بروفايل</th>
@@ -109,7 +111,6 @@
                                                     <th>اللون</th>
                                                     <th>رقم اللوحة</th>
                                                     <th>سنة الصنع</th>
-                                                    {{--<th>رقم الإستمارة</th>--}}
                                                     <th>وزن المركبة(كجم)</th>
                                                     <th>إنتهاء الإستمارة</th>
                                                     <th>إنتهاء الفحص</th>
@@ -146,11 +147,12 @@
                                 <div id="stolen_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="stolen_vehicles_table" class="table striped table-hover table-bordered display txt-center" >
+                                            <table id="stolen_vehicles_table" class="table striped table-hover table-bordered display txt-center extra-details-table" style="width:100%;" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
                                                     <th>م</th>
+                                                    <th>ID</th>
                                                     <th>التصنيف</th>
                                                     <th>النوع</th>
                                                     <th>بروفايل</th>
@@ -159,7 +161,6 @@
                                                     <th>اللون</th>
                                                     <th>رقم اللوحة</th>
                                                     <th>سنة الصنع</th>
-                                                    {{--<th>رقم الإستمارة</th>--}}
                                                     <th>وزن المركبة(كجم)</th>
                                                     <th>إنتهاء الإستمارة</th>
                                                     <th>إنتهاء الفحص</th>
@@ -195,11 +196,12 @@
                                 <div id="external_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="external_vehicles_table" class="table striped table-hover table-bordered display txt-center" >
+                                            <table id="external_vehicles_table" class="table striped table-hover table-bordered display txt-center extra-details-table" style="width:100%;" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
                                                     <th>م</th>
+                                                    <th>ID</th>
                                                     <th>التصنيف</th>
                                                     <th>النوع</th>
                                                     <th>بروفايل</th>
@@ -208,7 +210,6 @@
                                                     <th>اللون</th>
                                                     <th>رقم اللوحة</th>
                                                     <th>سنة الصنع</th>
-                                                    {{--<th>رقم الإستمارة</th>--}}
                                                     <th>وزن المركبة(كجم)</th>
                                                     <th>إنتهاء الإستمارة</th>
                                                     <th>إنتهاء الفحص</th>
@@ -1003,6 +1004,161 @@
 
     <script>
       $(document).ready(function(){
+
+
+          //Yajra Table
+          let vehicleTbl = initiaizeVehicleDataTable('table#vehicles_table','vehiclesTable');
+
+          let externalVehiclesTbl = initiaizeVehicleDataTable('table#external_vehicles_table','externalVehiclesTable');
+
+          let soldVehiclesTbl = initiaizeVehicleDataTable('table#sold_vehicles_table','soldVehiclesTable');
+
+          let stolenVehiclesTbl = initiaizeVehicleDataTable('table#stolen_vehicles_table','stolenVehiclesTable');
+
+          function initiaizeVehicleDataTable($selector,$type){
+              if($($selector).length) {
+                  return $($selector).DataTable({
+                      dom: 'Blfrtip',
+                      buttons: [
+                          //Copy Table
+                          {
+                              extend: 'copyHtml5',
+                              text: '<i class="fa fa-copy"></i>',
+                              titleAttr: 'Copy'
+                          },
+                          //EXCEl Sheet
+                          {
+                              extend: 'excelHtml5',
+                              text: '<i class="fa fa-file-excel-o"></i>',
+                              titleAttr: 'Excel'
+                          },
+                          {
+                              extend: 'print',
+                              text: '<i class="fa fa-print"></i>',
+                              exportOptions: {
+                                  columns: ':visible'
+                              },
+                              customize: function (win) {
+                                  $(win.document.body)
+                                      .css('font-size', '10pt')
+                              }
+                          },
+                          //JSON Collection
+                          {
+                              text: '<i class="fa fa-file-code-o"></i>',
+                              titleAttr: 'JSON Collection',
+                              action: function (e, dt, button, config) {
+                                  var data = dt.buttons.exportData();
+
+                                  $.fn.dataTable.fileSave(
+                                      new Blob([JSON.stringify(data)]),
+                                      'Export.json'
+                                  );
+                              }
+                          },
+                          //HIDE Colmuns
+                          {
+                              extend: 'colvis',
+                              colvis: 'Change columns',
+                              columnText: function (dt, idx, title) {
+                                  return (idx + 1) + ': ' + title;
+                              },
+                              text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                              titleAttr: 'Column visibility'
+                          },
+
+                      ],
+                      // stateSave: true,
+                      lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                      processing: true,
+                      serverSide: true,
+                      ajax: {
+                          url: '{{ route("vehicles.datatable")}}',
+                          type: 'POST',
+                          data: {
+                              table: $type,
+                              _token: "{{csrf_token()}}"
+                          }
+                      },
+                      columns: [
+                          {
+                              "class": "details-control",
+                              "orderable": false,
+                              "data": null,
+                              "defaultContent": ""
+                          },
+                          {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 2, searchable: false},
+                          {data: 'id', name: 'id', visible: false},
+                          {
+                              data: 'vehicle_type.vehicle_classification.vehicle_classification_ar',
+                              name: 'vehicleType.vehicleClassification.vehicle_classification_ar'
+                          },
+                          {data: 'vehicle_type.vehicle_type_ar', name: 'vehicleType.vehicle_type_ar'},
+                          {data: 'vehicle_type.vehicle_profile_pic', name: 'vehicleType.vehicle_profile_pic'},
+                          {
+                              data: 'vehicle_trademark.vehicle_trademark_ar',
+                              name: 'vehicleTrademark.vehicle_trademark_ar'
+                          },
+                          {data: 'vehicle_model.vehicle_model_ar', name: 'vehicleModel.vehicle_model_ar'},
+                          {data: 'vehicle_color.vehicle_color_hex', name: 'vehicleColor.vehicle_color_hex'},
+                          {data: 'plate_number', name: 'plate_number'},
+                          {data: 'vehicle_manufacturing_year', name: 'vehicle_manufacturing_year'},
+                          {data: 'vehicle_weight', name: 'vehicle_weight'},
+                          {data: 'vehicle_license_end_date', name: 'vehicle_license_end_date'},
+                          {data: 'vehicle_periodic_inspection_end_date', name: 'vehicle_periodic_inspection_end_date'},
+                          {data: 'vehicle_driver.employee_name_ar', name: 'vehicleDriver.employee_name_ar'},
+                          {data: 'vehicle_owner.vehicle_owner', name: 'vehicleOwner.vehicle_owner'},
+                          {
+                              data: 'service_location.vehicle_service_location_ar',
+                              name: 'serviceLocation.vehicle_service_location_ar'
+                          },
+                          {data: 'vehicle_working_status', name: 'vehicle_working_status'},
+                          {data: 'vehicle_GPS_serial', name: 'vehicle_GPS_serial', visible: false},
+                          {
+                              data: 'insurance_policy.insurance_company.vehicle_insurance_company_ar',
+                              name: 'insurancePolicy.insuranceCompany.vehicle_insurance_company_ar',
+                              visible: false
+                          },
+                          {
+                              data: 'vehicle_status.vehicle_status_ar',
+                              name: 'vehicleStatus.vehicle_status_ar',
+                              visible: false
+                          },
+                          {
+                              data: 'vehicle_ownership_status.vehicle_ownership_status_ar',
+                              name: 'vehicleOwnershipStatus.vehicle_ownership_status_ar',
+                              visible: false
+                          },
+                          {data: 'vehicle_chassis_number', name: 'vehicle_chassis_number', visible: false},
+                          {data: 'vehicle_engine_number', name: 'vehicle_engine_number', visible: false},
+                          {data: 'vehicle_gear_number', name: 'vehicle_gear_number', visible: false},
+                          {
+                              data: 'vehicle_balance_card_start_date',
+                              name: 'vehicle_balance_card_start_date',
+                              visible: false
+                          },
+                          {
+                              data: 'vehicle_balance_card_end_date',
+                              name: 'vehicle_balance_card_end_date',
+                              visible: false
+                          },
+                          {
+                              data: 'insurance_type.vehicle_insurance_type_ar',
+                              name: 'insuranceType.vehicle_insurance_type_ar',
+                              visible: false
+                          },
+                          {data: 'vehicle_current_price', name: 'vehicle_current_price', visible: false},
+                          {data: 'vehicle_serial_number', name: 'vehicle_serial_number', visible: false},
+                          {data: 'vehicle_notes', name: 'vehicle_notes', visible: false},
+                          {data: 'user.name', name: 'user.name', visible: false},
+                          {data: 'created_at', name: 'created_at', visible: false},
+                          {data: 'tbl_options', name: 'tbl_options'}
+                      ],
+                      order: [[1, "desc"]]
+                  });
+              }
+              return null;
+          }
           $('#addVehicle').click(function (e) {
               e.preventDefault();
               $("#vehicleForm")[0].reset();
@@ -1120,130 +1276,6 @@
                   },
               });
           });
-
-          //Yajra Table
-          let vehicleTbl = $('table#vehicles_table').DataTable({
-              dom: 'Blfrtip',
-              buttons: [
-                  //Copy Table
-                  {
-                      extend: 'copyHtml5',
-                      text: '<i class="fa fa-copy"></i>',
-                      titleAttr: 'Copy'
-                  },
-                  //EXCEl Sheet
-                  {
-                      extend: 'excelHtml5',
-                      text: '<i class="fa fa-file-excel-o"></i>',
-                      titleAttr: 'Excel'
-                  },
-                  {
-                      extend: 'print',
-                      text: '<i class="fa fa-print"></i>',
-                      exportOptions: {
-                          columns: ':visible'
-                      },
-                      customize: function (win) {
-                          $(win.document.body)
-                              .css('font-size', '10pt')
-                      }
-                  },
-                  //JSON Collection
-                  {
-                      text: '<i class="fa fa-file-code-o"></i>',
-                      titleAttr: 'JSON Collection',
-                      action: function (e, dt, button, config) {
-                          var data = dt.buttons.exportData();
-
-                          $.fn.dataTable.fileSave(
-                              new Blob([JSON.stringify(data)]),
-                              'Export.json'
-                          );
-                      }
-                  },
-                  //HIDE Colmuns
-                  {
-                      extend: 'colvis',
-                      colvis: 'Change columns',
-                      columnText: function (dt, idx, title) {
-                          return (idx + 1) + ': ' + title;
-                      },
-                      text: '<i class="fa fa-spin fa-eye-slash"></i>',
-                      titleAttr: 'Column visibility'
-                  },
-
-              ],
-              stateSave: true,
-              lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
-              processing: true,
-              serverSide: true,
-              ajax: {
-                  url: '{{ route("vehicles.datatable")}}',
-                  type: 'POST',
-                  data:{
-                      table:"vehiclesTable",
-                      _token:"{{csrf_token()}}"
-                  }
-              },
-              columns: [
-                  {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
-                  {data: 'id', name: 'id', visible: false},
-                  {data: 'vehicle_type.vehicle_classification.vehicle_classification_ar', name: 'vehicleType.vehicleClassification.vehicle_classification_ar'},
-                  {data: 'vehicle_type.vehicle_type_ar', name: 'vehicleType.vehicle_type_ar'},
-                  {data: 'vehicle_type.vehicle_profile_pic', name: 'vehicleType.vehicle_profile_pic'},
-                  {data: 'vehicle_trademark.vehicle_trademark_ar', name: 'vehicleTrademark.vehicle_trademark_ar'},
-                  {data: 'vehicle_model.vehicle_model_ar', name: 'vehicleModel.vehicle_model_ar'},
-                  {data: 'vehicle_color.vehicle_color_hex', name: 'vehicleColor.vehicle_color_hex'},
-                  {data: 'plate_number', name: 'plate_number'},
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicle_plate_char_ar} - ${row.vehicle_plate_no_ar}`;
-                  //         } ,
-
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicle_plate_char_en} - ${row.vehicle_plate_no_en}`;
-                  //         }
-                  // },
-                  {data: 'vehicle_manufacturing_year', name: 'vehicle_manufacturing_year'},
-                  {data: 'vehicle_weight', name: 'vehicle_weight'},
-                  {data: 'vehicle_license_end_date', name: 'vehicle_license_end_date'},
-                  {data: 'vehicle_periodic_inspection_end_date', name: 'vehicle_periodic_inspection_end_date'},
-                  {data: 'vehicle_driver.employee_name_ar', name: 'vehicleDriver.employee_name_ar'},
-                  {data: 'vehicle_owner.vehicle_owner', name: 'vehicleOwner.vehicle_owner'},
-
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicleOwner.vehicle_owner_name_ar} - ${row.vehicleOwner.vehicle_owner_identity}`;
-                  //         }
-                  // },
-                  {data: 'service_location.vehicle_service_location_ar', name: 'serviceLocation.vehicle_service_location_ar'},
-                  {data: 'vehicle_working_status', name: 'vehicle_working_status'},
-                  {data: 'vehicle_GPS_serial', name: 'vehicle_GPS_serial'},
-                  {data: 'insurance_policy.insurance_company.vehicle_insurance_company_ar', name: 'insurancePolicy.insuranceCompany.vehicle_insurance_company_ar'},
-
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.insurancePolicy.insuranceCompany.vehicle_insurance_company_ar} - ${row.insurancePolicy.expiry_date}`;
-                  //         }
-                  // },
-                  {data: 'vehicle_status.vehicle_status_ar', name: 'vehicleStatus.vehicle_status_ar'},
-                  {data: 'vehicle_ownership_status.vehicle_ownership_status_ar', name: 'vehicleOwnershipStatus.vehicle_ownership_status_ar'},
-                  {data: 'vehicle_chassis_number',     name: 'vehicle_chassis_number'},
-                  {data: 'vehicle_engine_number', name: 'vehicle_engine_number'},
-                  {data: 'vehicle_gear_number',   name: 'vehicle_gear_number'},
-                  {data: 'vehicle_balance_card_start_date', name: 'vehicle_balance_card_start_date'},
-                  {data: 'vehicle_balance_card_end_date', name: 'vehicle_balance_card_end_date'},
-                  {data: 'insurance_type.vehicle_insurance_type_ar', name: 'insuranceType.vehicle_insurance_type_ar'},
-                  {data: 'vehicle_current_price', name: 'vehicle_current_price'},
-                  {data: 'vehicle_serial_number', name: 'vehicle_serial_number'},
-                  {data: 'vehicle_notes', name: 'vehicle_notes'},
-                  {data: 'user.name', name: 'user.name'},
-                  {data: 'created_at', name: 'created_at'},
-                  {data: 'tbl_options', name: 'tbl_options'}
-              ],
-              order: [[1, "desc"]]
-          });
-
 
           // Get Data For One Record To Update It
           $('table#vehicles_table').on('click', ".edit_vehicle_btn", function (e) {
@@ -1402,130 +1434,6 @@
               });
           });
 
-          let externalVehiclesTbl = $('table#external_vehicles_table').DataTable({
-              dom: 'Blfrtip',
-              buttons: [
-                  //Copy Table
-                  {
-                      extend: 'copyHtml5',
-                      text: '<i class="fa fa-copy"></i>',
-                      titleAttr: 'Copy'
-                  },
-                  //EXCEl Sheet
-                  {
-                      extend: 'excelHtml5',
-                      text: '<i class="fa fa-file-excel-o"></i>',
-                      titleAttr: 'Excel'
-                  },
-                  {
-                      extend: 'print',
-                      text: '<i class="fa fa-print"></i>',
-                      exportOptions: {
-                          columns: ':visible'
-                      },
-                      customize: function (win) {
-                          $(win.document.body)
-                              .css('font-size', '10pt')
-                      }
-                  },
-                  //JSON Collection
-                  {
-                      text: '<i class="fa fa-file-code-o"></i>',
-                      titleAttr: 'JSON Collection',
-                      action: function (e, dt, button, config) {
-                          var data = dt.buttons.exportData();
-
-                          $.fn.dataTable.fileSave(
-                              new Blob([JSON.stringify(data)]),
-                              'Export.json'
-                          );
-                      }
-                  },
-                  //HIDE Colmuns
-                  {
-                      extend: 'colvis',
-                      colvis: 'Change columns',
-                      columnText: function (dt, idx, title) {
-                          return (idx + 1) + ': ' + title;
-                      },
-                      text: '<i class="fa fa-spin fa-eye-slash"></i>',
-                      titleAttr: 'Column visibility'
-                  },
-
-              ],
-              stateSave: true,
-              lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
-              processing: true,
-              serverSide: true,
-              ajax: {
-                  url: '{{ route("vehicles.datatable")}}',
-                  type: 'POST',
-                  data:{
-                      table:"externalVehiclesTable",
-                      _token:"{{csrf_token()}}"
-                  }
-              },
-              columns: [
-                  {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
-                  {data: 'id', name: 'id', visible: false},
-                  {data: 'vehicle_type.vehicle_classification.vehicle_classification_ar', name: 'vehicleType.vehicleClassification.vehicle_classification_ar'},
-                  {data: 'vehicle_type.vehicle_type_ar', name: 'vehicleType.vehicle_type_ar'},
-                  {data: 'vehicle_type.vehicle_profile_pic', name: 'vehicleType.vehicle_profile_pic'},
-                  {data: 'vehicle_trademark.vehicle_trademark_ar', name: 'vehicleTrademark.vehicle_trademark_ar'},
-                  {data: 'vehicle_model.vehicle_model_ar', name: 'vehicleModel.vehicle_model_ar'},
-                  {data: 'vehicle_color.vehicle_color_hex', name: 'vehicleColor.vehicle_color_hex'},
-                  {data: 'plate_number', name: 'plate_number'},
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicle_plate_char_ar} - ${row.vehicle_plate_no_ar}`;
-                  //         } ,
-
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicle_plate_char_en} - ${row.vehicle_plate_no_en}`;
-                  //         }
-                  // },
-                  {data: 'vehicle_manufacturing_year', name: 'vehicle_manufacturing_year'},
-                  {data: 'vehicle_weight', name: 'vehicle_weight'},
-                  {data: 'vehicle_license_end_date', name: 'vehicle_license_end_date'},
-                  {data: 'vehicle_periodic_inspection_end_date', name: 'vehicle_periodic_inspection_end_date'},
-                  {data: 'vehicle_driver.employee_name_ar', name: 'vehicleDriver.employee_name_ar'},
-                  {data: 'vehicle_owner.vehicle_owner', name: 'vehicleOwner.vehicle_owner'},
-
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicleOwner.vehicle_owner_name_ar} - ${row.vehicleOwner.vehicle_owner_identity}`;
-                  //         }
-                  // },
-                  {data: 'service_location.vehicle_service_location_ar', name: 'serviceLocation.vehicle_service_location_ar'},
-                  {data: 'vehicle_working_status', name: 'vehicle_working_status'},
-                  {data: 'vehicle_GPS_serial', name: 'vehicle_GPS_serial'},
-                  {data: 'insurance_policy.insurance_company.vehicle_insurance_company_ar', name: 'insurancePolicy.insuranceCompany.vehicle_insurance_company_ar'},
-
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.insurancePolicy.insuranceCompany.vehicle_insurance_company_ar} - ${row.insurancePolicy.expiry_date}`;
-                  //         }
-                  // },
-                  {data: 'vehicle_status.vehicle_status_ar', name: 'vehicleStatus.vehicle_status_ar'},
-                  {data: 'vehicle_ownership_status.vehicle_ownership_status_ar', name: 'vehicleOwnershipStatus.vehicle_ownership_status_ar'},
-                  {data: 'vehicle_chassis_number',     name: 'vehicle_chassis_number'},
-                  {data: 'vehicle_engine_number', name: 'vehicle_engine_number'},
-                  {data: 'vehicle_gear_number',   name: 'vehicle_gear_number'},
-                  {data: 'vehicle_balance_card_start_date', name: 'vehicle_balance_card_start_date'},
-                  {data: 'vehicle_balance_card_end_date', name: 'vehicle_balance_card_end_date'},
-                  {data: 'insurance_type.vehicle_insurance_type_ar', name: 'insuranceType.vehicle_insurance_type_ar'},
-                  {data: 'vehicle_current_price', name: 'vehicle_current_price'},
-                  {data: 'vehicle_serial_number', name: 'vehicle_serial_number'},
-                  {data: 'vehicle_notes', name: 'vehicle_notes'},
-                  {data: 'user.name', name: 'user.name'},
-                  {data: 'created_at', name: 'created_at'},
-                  {data: 'tbl_options', name: 'tbl_options'}
-              ],
-              order: [[1, "desc"]]
-          });
-
-
-
           // Get Data For One Record To Update It
           $('table#external_vehicles_table').on('click', ".edit_externalVehicle_btn", function (e) {
               e.preventDefault();
@@ -1570,253 +1478,6 @@
               });
               $('div#externalVehicleModal').modal();
           });
-
-          let soldVehiclesTbl = $('table#sold_vehicles_table').DataTable({
-              dom: 'Blfrtip',
-              buttons: [
-                  //Copy Table
-                  {
-                      extend: 'copyHtml5',
-                      text: '<i class="fa fa-copy"></i>',
-                      titleAttr: 'Copy'
-                  },
-                  //EXCEl Sheet
-                  {
-                      extend: 'excelHtml5',
-                      text: '<i class="fa fa-file-excel-o"></i>',
-                      titleAttr: 'Excel'
-                  },
-                  {
-                      extend: 'print',
-                      text: '<i class="fa fa-print"></i>',
-                      exportOptions: {
-                          columns: ':visible'
-                      },
-                      customize: function (win) {
-                          $(win.document.body)
-                              .css('font-size', '10pt')
-                      }
-                  },
-                  //JSON Collection
-                  {
-                      text: '<i class="fa fa-file-code-o"></i>',
-                      titleAttr: 'JSON Collection',
-                      action: function (e, dt, button, config) {
-                          var data = dt.buttons.exportData();
-
-                          $.fn.dataTable.fileSave(
-                              new Blob([JSON.stringify(data)]),
-                              'Export.json'
-                          );
-                      }
-                  },
-                  //HIDE Colmuns
-                  {
-                      extend: 'colvis',
-                      colvis: 'Change columns',
-                      columnText: function (dt, idx, title) {
-                          return (idx + 1) + ': ' + title;
-                      },
-                      text: '<i class="fa fa-spin fa-eye-slash"></i>',
-                      titleAttr: 'Column visibility'
-                  },
-
-              ],
-              stateSave: true,
-              lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
-              processing: true,
-              serverSide: true,
-              ajax: {
-                  url: '{{ route("vehicles.datatable")}}',
-                  type: 'POST',
-                  data:{
-                      table:"soldVehiclesTable",
-                      _token:"{{csrf_token()}}"
-                  }
-              },
-              columns: [
-                  {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
-                  {data: 'id', name: 'id', visible: false},
-                  {data: 'vehicle_type.vehicle_classification.vehicle_classification_ar', name: 'vehicleType.vehicleClassification.vehicle_classification_ar'},
-                  {data: 'vehicle_type.vehicle_type_ar', name: 'vehicleType.vehicle_type_ar'},
-                  {data: 'vehicle_type.vehicle_profile_pic', name: 'vehicleType.vehicle_profile_pic'},
-                  {data: 'vehicle_trademark.vehicle_trademark_ar', name: 'vehicleTrademark.vehicle_trademark_ar'},
-                  {data: 'vehicle_model.vehicle_model_ar', name: 'vehicleModel.vehicle_model_ar'},
-                  {data: 'vehicle_color.vehicle_color_hex', name: 'vehicleColor.vehicle_color_hex'},
-                  {data: 'plate_number', name: 'plate_number'},
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicle_plate_char_ar} - ${row.vehicle_plate_no_ar}`;
-                  //         } ,
-
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicle_plate_char_en} - ${row.vehicle_plate_no_en}`;
-                  //         }
-                  // },
-                  {data: 'vehicle_manufacturing_year', name: 'vehicle_manufacturing_year'},
-                  {data: 'vehicle_weight', name: 'vehicle_weight'},
-                  {data: 'vehicle_license_end_date', name: 'vehicle_license_end_date'},
-                  {data: 'vehicle_periodic_inspection_end_date', name: 'vehicle_periodic_inspection_end_date'},
-                  {data: 'vehicle_driver.employee_name_ar', name: 'vehicleDriver.employee_name_ar'},
-                  {data: 'vehicle_owner.vehicle_owner', name: 'vehicleOwner.vehicle_owner'},
-
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicleOwner.vehicle_owner_name_ar} - ${row.vehicleOwner.vehicle_owner_identity}`;
-                  //         }
-                  // },
-                  {data: 'service_location.vehicle_service_location_ar', name: 'serviceLocation.vehicle_service_location_ar'},
-                  {data: 'vehicle_working_status', name: 'vehicle_working_status'},
-                  {data: 'vehicle_GPS_serial', name: 'vehicle_GPS_serial'},
-                  {data: 'insurance_policy.insurance_company.vehicle_insurance_company_ar', name: 'insurancePolicy.insuranceCompany.vehicle_insurance_company_ar'},
-
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.insurancePolicy.insuranceCompany.vehicle_insurance_company_ar} - ${row.insurancePolicy.expiry_date}`;
-                  //         }
-                  // },
-                  {data: 'vehicle_status.vehicle_status_ar', name: 'vehicleStatus.vehicle_status_ar'},
-                  {data: 'vehicle_ownership_status.vehicle_ownership_status_ar', name: 'vehicleOwnershipStatus.vehicle_ownership_status_ar'},
-                  {data: 'vehicle_chassis_number',     name: 'vehicle_chassis_number'},
-                  {data: 'vehicle_engine_number', name: 'vehicle_engine_number'},
-                  {data: 'vehicle_gear_number',   name: 'vehicle_gear_number'},
-                  {data: 'vehicle_balance_card_start_date', name: 'vehicle_balance_card_start_date'},
-                  {data: 'vehicle_balance_card_end_date', name: 'vehicle_balance_card_end_date'},
-                  {data: 'insurance_type.vehicle_insurance_type_ar', name: 'insuranceType.vehicle_insurance_type_ar'},
-                  {data: 'vehicle_current_price', name: 'vehicle_current_price'},
-                  {data: 'vehicle_serial_number', name: 'vehicle_serial_number'},
-                  {data: 'vehicle_notes', name: 'vehicle_notes'},
-                  {data: 'user.name', name: 'user.name'},
-                  {data: 'created_at', name: 'created_at'},
-                  {data: 'tbl_options', name: 'tbl_options'}
-              ],
-              order: [[1, "desc"]]
-          });
-
-
-          let stolenVehiclesTbl = $('table#stolen_vehicles_table').DataTable({
-              dom: 'Blfrtip',
-              buttons: [
-                  //Copy Table
-                  {
-                      extend: 'copyHtml5',
-                      text: '<i class="fa fa-copy"></i>',
-                      titleAttr: 'Copy'
-                  },
-                  //EXCEl Sheet
-                  {
-                      extend: 'excelHtml5',
-                      text: '<i class="fa fa-file-excel-o"></i>',
-                      titleAttr: 'Excel'
-                  },
-                  {
-                      extend: 'print',
-                      text: '<i class="fa fa-print"></i>',
-                      exportOptions: {
-                          columns: ':visible'
-                      },
-                      customize: function (win) {
-                          $(win.document.body)
-                              .css('font-size', '10pt')
-                      }
-                  },
-                  //JSON Collection
-                  {
-                      text: '<i class="fa fa-file-code-o"></i>',
-                      titleAttr: 'JSON Collection',
-                      action: function (e, dt, button, config) {
-                          var data = dt.buttons.exportData();
-
-                          $.fn.dataTable.fileSave(
-                              new Blob([JSON.stringify(data)]),
-                              'Export.json'
-                          );
-                      }
-                  },
-                  //HIDE Colmuns
-                  {
-                      extend: 'colvis',
-                      colvis: 'Change columns',
-                      columnText: function (dt, idx, title) {
-                          return (idx + 1) + ': ' + title;
-                      },
-                      text: '<i class="fa fa-spin fa-eye-slash"></i>',
-                      titleAttr: 'Column visibility'
-                  },
-
-              ],
-              stateSave: true,
-              lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
-              processing: true,
-              serverSide: true,
-              ajax: {
-                  url: '{{ route("vehicles.datatable")}}',
-                  type: 'POST',
-                  data:{
-                      table:"stolenVehiclesTable",
-                      _token:"{{csrf_token()}}"
-                  }
-              },
-              columns: [
-                  {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
-                  {data: 'id', name: 'id', visible: false},
-                  {data: 'vehicle_type.vehicle_classification.vehicle_classification_ar', name: 'vehicleType.vehicleClassification.vehicle_classification_ar'},
-                  {data: 'vehicle_type.vehicle_type_ar', name: 'vehicleType.vehicle_type_ar'},
-                  {data: 'vehicle_type.vehicle_profile_pic', name: 'vehicleType.vehicle_profile_pic'},
-                  {data: 'vehicle_trademark.vehicle_trademark_ar', name: 'vehicleTrademark.vehicle_trademark_ar'},
-                  {data: 'vehicle_model.vehicle_model_ar', name: 'vehicleModel.vehicle_model_ar'},
-                  {data: 'vehicle_color.vehicle_color_hex', name: 'vehicleColor.vehicle_color_hex'},
-                  {data: 'plate_number', name: 'plate_number'},
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicle_plate_char_ar} - ${row.vehicle_plate_no_ar}`;
-                  //         } ,
-
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicle_plate_char_en} - ${row.vehicle_plate_no_en}`;
-                  //         }
-                  // },
-                  {data: 'vehicle_manufacturing_year', name: 'vehicle_manufacturing_year'},
-                  {data: 'vehicle_weight', name: 'vehicle_weight'},
-                  {data: 'vehicle_license_end_date', name: 'vehicle_license_end_date'},
-                  {data: 'vehicle_periodic_inspection_end_date', name: 'vehicle_periodic_inspection_end_date'},
-                  {data: 'vehicle_driver.employee_name_ar', name: 'vehicleDriver.employee_name_ar'},
-                  {data: 'vehicle_owner.vehicle_owner', name: 'vehicleOwner.vehicle_owner'},
-
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.vehicleOwner.vehicle_owner_name_ar} - ${row.vehicleOwner.vehicle_owner_identity}`;
-                  //         }
-                  // },
-                  {data: 'service_location.vehicle_service_location_ar', name: 'serviceLocation.vehicle_service_location_ar'},
-                  {data: 'vehicle_working_status', name: 'vehicle_working_status'},
-                  {data: 'vehicle_GPS_serial', name: 'vehicle_GPS_serial'},
-                  {data: 'insurance_policy.insurance_company.vehicle_insurance_company_ar', name: 'insurancePolicy.insuranceCompany.vehicle_insurance_company_ar'},
-
-                  // {
-                  //         render: function ( data, type, row ) {
-                  //             return `${row.insurancePolicy.insuranceCompany.vehicle_insurance_company_ar} - ${row.insurancePolicy.expiry_date}`;
-                  //         }
-                  // },
-                  {data: 'vehicle_status.vehicle_status_ar', name: 'vehicleStatus.vehicle_status_ar'},
-                  {data: 'vehicle_ownership_status.vehicle_ownership_status_ar', name: 'vehicleOwnershipStatus.vehicle_ownership_status_ar'},
-                  {data: 'vehicle_chassis_number',     name: 'vehicle_chassis_number'},
-                  {data: 'vehicle_engine_number', name: 'vehicle_engine_number'},
-                  {data: 'vehicle_gear_number',   name: 'vehicle_gear_number'},
-                  {data: 'vehicle_balance_card_start_date', name: 'vehicle_balance_card_start_date'},
-                  {data: 'vehicle_balance_card_end_date', name: 'vehicle_balance_card_end_date'},
-                  {data: 'insurance_type.vehicle_insurance_type_ar', name: 'insuranceType.vehicle_insurance_type_ar'},
-                  {data: 'vehicle_current_price', name: 'vehicle_current_price'},
-                  {data: 'vehicle_serial_number', name: 'vehicle_serial_number'},
-                  {data: 'vehicle_notes', name: 'vehicle_notes'},
-                  {data: 'user.name', name: 'user.name'},
-                  {data: 'created_at', name: 'created_at'},
-                  {data: 'tbl_options', name: 'tbl_options'}
-              ],
-              order: [[1, "desc"]]
-          });
-
-
       });
     </script>
 @endsection
