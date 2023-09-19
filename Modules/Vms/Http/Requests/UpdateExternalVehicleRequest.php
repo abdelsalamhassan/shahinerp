@@ -15,7 +15,7 @@ class UpdateExternalVehicleRequest extends FormRequest
     public function rules()
     {
         return [
-            'externalVehicle_id' => 'required|integer|exists:external_vehicles,id',
+            'externalVehicle_id' => 'required|integer|exists:vehicles,id',
             'ex_vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
             'ex_vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
             'ex_vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',

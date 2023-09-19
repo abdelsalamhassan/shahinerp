@@ -618,9 +618,9 @@ class VehicleController extends Controller
                                 </button>'
                                 .
                                 ' <div class="tbl_options_div hidden">'
-                                   .'<input type="hidden" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />
+                                   .'<input type="hidden" id="externalVehicle_id" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />
                                      '.'
-                                    <a href="'.url('/vms/Vehicles').'/'.$vehicle->id.'/edit" class="edit_externalVehicle_btn">
+                                    <a href="'.url('/vms/ExternalVehicles').'/'.$vehicle->id.'/edit" class="edit_externalVehicle_btn">
                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
                                            <i class="fa fa-pencil"></i>
                                         </button>
@@ -1248,7 +1248,7 @@ class VehicleController extends Controller
 //        $vehicleKeyTypes            = VehicleKeyType::all();
 //        $vehicleAccessoryTypes      = VehicleAccessoryType::all();
 //        $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
-        if($vehicle){
+        if($vehicle->is_external_vehicle === true){
             return response()->json($vehicle);
         }
         $pageTitle = __('vms::vehicle.editing_external_vehicle_data');

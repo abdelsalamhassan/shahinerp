@@ -167,9 +167,9 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('Vehicles/TrademarkModels','VehicleController@getVehicleTrademarkModels');
     Route::get('Vehicles/{vehicle}/edit','VehicleController@edit')->name('vehicle.edit');
 
-    Route::get('Vehicles/{vehicle}/editExternal','VehicleController@editExternal')->name('ExternalVehicle.editExternal');
+    Route::get('ExternalVehicles/{vehicle}/editExternal','VehicleController@editExternal')->name('ExternalVehicle.editExternal');
     Route::put('Vehicles/{vehicle}','VehicleController@update');
-    Route::put('Vehicles/{vehicle}/external','VehicleController@updateExternal')->name('ExternalVehicle.updateExternal');
+    Route::put('ExternalVehicles/{vehicle}','VehicleController@updateExternal')->name('ExternalVehicle.updateExternal');
 
     Route::post('Vehicles/VehicleAttachments','VehicleController@getVehicleAttachments');
     Route::post('Vehicles/AddVehicleAttachment','VehicleController@addVehicleAttachment');

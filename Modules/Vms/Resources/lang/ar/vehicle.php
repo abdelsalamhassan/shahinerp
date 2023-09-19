@@ -11,7 +11,7 @@ return [
     'adding_external_vehicle' => 'إضافة مركبة خارجية',
     'add_new_vehicle_details' => 'إضافة بيانات المركبة',
     'editing_vehicle_data' => 'تعديل بيانات المركبة',
-    'editing_external_vehicle_data' => ' تعديل بيانات المركبةالخارجية',
+    'editing_external_vehicle_data' => ' تعديل بيانات المركبة الخارجية',
     'this_vehiclePlate_not_external_vehicle' => ' عفوا:هذه المركبة ليست مركبة خارجية',
     'vehicle_type_id' => 'نوع المركبة',
     'vehicle_trademark_id' => 'العلامة التجارية',
@@ -46,7 +46,6 @@ return [
     'external_vehicle_added_successfully'                => 'تمت عملية اضافة المركبة الخارجية بنجاح',
     'vehicle_add_failed'                        => 'فشلت عملية اضافة المركبة',
     'external_vehicle_add_failed'                        => 'فشلت عملية اضافة المركبة الخارجية',
-
     'vehicle_updated_successfully'                        => 'تمت عملية تعديل المركبة بنجاح',
     'vehicle_updating_failed'                        => 'فشلت عملية تعديل المركبة',
     'external_vehicle_updated_successfully'                        => 'تمت عملية تعديل المركبة الخارجية بنجاح',
