@@ -311,7 +311,7 @@
                             closeOnConfirm: false
                         }, function(isConfirmed){
                             if(isConfirmed){
-                                window.location.href = "{{route('login')}}";
+                                window.location.reload();
                             }else{
                                 return false;
                             }
