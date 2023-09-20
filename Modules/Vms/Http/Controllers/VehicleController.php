@@ -299,8 +299,9 @@ class VehicleController extends Controller
                                     <a href="'.url('vms/Vehicles/'.$vehicle->id.'/edit').'" class="'.
 
                         match($request->table){
-                            'vehiclesTable'=> 'edit_vehicle_btn',
-                            'externalVehiclesTable'=> 'edit_externalVehicle_btn',
+                            'vehiclesTable'         => 'edit_vehicle_btn',
+                            'externalVehiclesTable' => 'edit_externalVehicle_btn',
+                            default => ''
                         }
                         .'">
                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
