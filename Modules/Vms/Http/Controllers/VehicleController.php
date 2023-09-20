@@ -139,687 +139,205 @@ class VehicleController extends Controller
         ]));
     }
 
-    public function getDataTable(Request $request){        
+    public function getDataTable(Request $request){
         if(request()->ajax()){
-            if($request->table && $request->table=="vehiclesTable")
-            {
-                $vehicles           = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','insurancePolicy.insuranceCompany','vehicleStatus','vehicleOwner','insuranceType','vehicleOwnershipStatus','user'])
-                ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','!=',3)->latest()->select('vehicles.*');//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
-                return DataTables::of($vehicles)
-                    ->filterColumn('plate_number', function($query, $keyword) {
-                            $query->where('vehicle_plate_char_ar','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
-                    })
-                    ->orderColumn('plate_number', function ($query, $order) {
-                        $query->orderBy('vehicles.vehicle_plate_no_en',$order);
-                    })
-                    ->filterColumn('vehicleOwner.vehicle_owner', function($query, $keyword) {
-                        $query->whereHas('vehicleOwner',function($qq)use($keyword){
-                            $qq->where('vehicle_owner_name_en','Like',"%$keyword%")
+            $vehicles = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insuranceType','insurancePolicy','insurancePolicy.insuranceCompany','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user']);
+
+            if($request->table && $request->table=="vehiclesTable"){
+                $vehicles->where('is_external_vehicle','=',false)
+                    ->where('vehicle_status_id','!=',5)
+                    ->where('vehicle_ownership_status_id','!=',3);
+            }
+            elseif($request->table && $request->table=="soldVehiclesTable"){
+                $vehicles->where('is_external_vehicle','=',false)
+                    ->where('vehicle_status_id','!=',5)
+                    ->where('vehicle_ownership_status_id','=',3);
+            }
+            elseif($request->table && $request->table=="externalVehiclesTable"){
+                $vehicles->where('is_external_vehicle','=',true);
+            }
+            elseif($request->table && $request->table=="stolenVehiclesTable"){
+                $vehicles->where('is_external_vehicle','=',false)
+                    ->where('vehicle_status_id','=',5);
+            }
+
+            $vehicles->latest()->select('vehicles.*');
+
+            return DataTables::of($vehicles)
+                ->filterColumn('plate_number', function($query, $keyword) {
+                    $query->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                        ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                        ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                        ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                })
+                ->orderColumn('plate_number', function ($query, $order) {
+                    $query->orderBy('vehicles.vehicle_plate_no_en',$order);
+                })
+                ->filterColumn('vehicleOwner.vehicle_owner', function($query, $keyword) {
+                    $query->whereHas('vehicleOwner',function($qq)use($keyword){
+                        $qq->where('vehicle_owner_name_en','Like',"%$keyword%")
                             ->orWhere('vehicle_owner_name_ar','Like',"%$keyword%")
                             ->orWhere('vehicle_owner_identity','Like',"%$keyword%");
-                        });
-                    })
-                    ->orderColumn('vehicleOwner.vehicle_owner', function ($query, $order) {
+                    });
+                })
+                ->orderColumn('vehicleOwner.vehicle_owner', function ($query, $order) {
                     $query->orderBy('vehicle_owners.vehicle_owner_identity',$order);
-                    })
-                    ->editColumn('vehicle_type.vehicle_profile_pic' , function($vehicle){
-                        if(!is_null($vehicle->vehicleType->vehicle_profile_pic)){
-                            return 
-                               '<img src="'.url(Storage::url($vehicle->vehicleType->vehicle_profile_pic)).'" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />';
+                })
+                ->editColumn('vehicle_owner.vehicle_owner', function ($vehicle) {
+                    if($vehicle->vehicleOwner){
+                        return $vehicle->vehicleOwner->vehicle_owner;
+                    }else{
+                        return '';
+                    }
+                })
+                ->editColumn('vehicle_type.vehicle_profile_pic' , function($vehicle){
+                    if(!is_null($vehicle->vehicleType->vehicle_profile_pic)){
+                        return
+                            '<img src="'.url(Storage::url($vehicle->vehicleType->vehicle_profile_pic)).'" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />';
+                    }
+                })
+                ->editColumn('vehicle_color.vehicle_color_hex' , function($vehicle){
+                    return '<div class="div_vehicle_color_preview" style="background-color: '.$vehicle->vehicleColor->vehicle_color_hex.'"></div>';
+                })
+                ->editColumn('vehicle_driver.employee_name_ar' , function($vehicle){
+                    if(($vehicle->vehicleDriver)){
+                        if(app()->getLocale()== 'ar'){
+                            return $vehicle->vehicleDriver->employee_name_ar;
+                        } else{
+                            return $vehicle->vehicleDriver->employee_name_en;
                         }
-                    })
-                    ->editColumn('vehicle_color.vehicle_color_hex' , function($vehicle){
-                        return '<div class="div_vehicle_color_preview" style="background-color: '.$vehicle->vehicleColor->vehicle_color_hex.'";></div>';
-                    })
-                    ->editColumn('vehicle_driver.employee_name_ar' , function($vehicle){
-                        if(($vehicle->vehicleDriver)){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->vehicleDriver->employee_name_ar;
-                            } else{
-                                return $vehicle->vehicleDriver->employee_name_en;
-                            }                       
+                    }else{
+                        return '';
+                    }
+                })
+                ->editColumn('vehicle_working_status' , function($vehicle){
+                    if($vehicle->vehicle_working_status){
+                        return '<i class="fa fa-power-off fa-lg" style="color:green;"></i>';
+                    }else{
+                        return '<i class="fa fa-power-off fa-lg" style="color:red;"></i>';
+                    }
+                })
+                ->editColumn('insurance_policy.insurance_company.vehicle_insurance_company_ar' , function($vehicle){
+                    if($vehicle->insurancePolicy){
+                        if(app()->getLocale()== 'ar'){
+                            return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar;
                         }else{
-                            return '';
+                            return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_en;
                         }
-                    })
-                    ->editColumn('vehicle_working_status' , function($vehicle){
-                        if($vehicle->vehicle_working_status){
-                            return '<i class="fa fa-power-off fa-lg" style="color:green;"></i>';
+                    }else{
+                        return '';
+                    }
+                })
+                ->editColumn('insurance_type.vehicle_insurance_type_ar' , function($vehicle){
+                    if($vehicle->insuranceType){
+                        if(app()->getLocale()== 'ar'){
+                            return $vehicle->insuranceType->vehicle_insurance_type_ar;
                         }else{
-                            return '<i class="fa fa-power-off fa-lg" style="color:red;"></i>';
+                            return $vehicle->insuranceType->vehicle_insurance_type_en;
                         }
-                    })
-                    ->editColumn('insurance_policy.insurance_company.vehicle_insurance_company_ar' , function($vehicle){
-                        if($vehicle->insurancePolicy){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar;
-                            }else{
-                                return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('insurance_type.vehicle_insurance_type_ar' , function($vehicle){
-                        if($vehicle->insuranceType){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->insuranceType->vehicle_insurance_type_ar;
-                            }else{
-                                return $vehicle->insuranceType->vehicle_insurance_type_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                       
-                    })
-                    ->editColumn('service_location.vehicle_service_location_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->serviceLocation->vehicle_service_location_ar;
-                        }else{
-                            return $vehicle->serviceLocation->vehicle_service_location_en;
-                        }
-                    })
-                    ->editColumn('vehicle_trademark.vehicle_trademark_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleTrademark->vehicle_trademark_ar;
-                        }else{
-                            return $vehicle->vehicleTrademark->vehicle_trademark_en;
-                        }
-                    })
-                    ->editColumn('vehicle_model.vehicle_model_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleModel->vehicle_model_ar;
-                        }else{
-                            return $vehicle->vehicleModel->vehicle_model_en;
-                        }
-                    })
-                    ->editColumn('vehicle_status.vehicle_status_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleStatus->vehicle_status_ar;
-                        }else{
-                            return $vehicle->vehicleStatus->vehicle_status_en;
-                        }
-                    })
-                    ->editColumn('vehicle_ownership_status.vehicle_ownership_status_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
-                        }else{
-                            return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
-                        }
-                    })
-                    ->editColumn('vehicle_type.vehicle_classification.vehicle_classification_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleType->vehicleClassification->vehicle_classification_ar;
-                        }else{
-                            return $vehicle->vehicleType->vehicleClassification->vehicle_classification_en;
-                        }
-                    })
-                    ->editColumn('vehicle_type.vehicle_type_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleType->vehicle_type_ar;
-                        }else{
-                            return $vehicle->vehicleType->vehicle_type_en;
-                        }
-                    })
-                    ->addColumn('tbl_options' , function($vehicle){
-                        $options = '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
+                    }else{
+                        return '';
+                    }
+
+                })
+                ->editColumn('service_location.vehicle_service_location_ar' , function($vehicle){
+                    if(app()->getLocale() == 'ar'){
+                        return $vehicle->serviceLocation->vehicle_service_location_ar;
+                    }else{
+                        return $vehicle->serviceLocation->vehicle_service_location_en;
+                    }
+                })
+                ->editColumn('vehicle_trademark.vehicle_trademark_ar' , function($vehicle){
+                    if(app()->getLocale() == 'ar'){
+                        return $vehicle->vehicleTrademark->vehicle_trademark_ar;
+                    }else{
+                        return $vehicle->vehicleTrademark->vehicle_trademark_en;
+                    }
+                })
+                ->editColumn('vehicle_model.vehicle_model_ar' , function($vehicle){
+                    if(app()->getLocale() == 'ar'){
+                        return $vehicle->vehicleModel->vehicle_model_ar;
+                    }else{
+                        return $vehicle->vehicleModel->vehicle_model_en;
+                    }
+                })
+                ->editColumn('vehicle_status.vehicle_status_ar' , function($vehicle){
+                    if(app()->getLocale() == 'ar'){
+                        return $vehicle->vehicleStatus->vehicle_status_ar;
+                    }else{
+                        return $vehicle->vehicleStatus->vehicle_status_en;
+                    }
+                })
+                ->editColumn('vehicle_ownership_status.vehicle_ownership_status_ar' , function($vehicle){
+                    if(app()->getLocale() == 'ar'){
+                        return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
+                    }else{
+                        return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
+                    }
+                })
+                ->editColumn('vehicle_type.vehicle_classification.vehicle_classification_ar' , function($vehicle){
+                    if(app()->getLocale() == 'ar'){
+                        return $vehicle->vehicleType->vehicleClassification->vehicle_classification_ar;
+                    }else{
+                        return $vehicle->vehicleType->vehicleClassification->vehicle_classification_en;
+                    }
+                })
+                ->editColumn('vehicle_type.vehicle_type_ar' , function($vehicle){
+                    if(app()->getLocale() == 'ar'){
+                        return $vehicle->vehicleType->vehicle_type_ar;
+                    }else{
+                        return $vehicle->vehicleType->vehicle_type_en;
+                    }
+                })
+                ->addColumn('tbl_options' , function($vehicle)use($request){
+                    $options = '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
                                     <i class="ti-more"></i>
                                 </button>'
-                                .
-                                ' <div class="tbl_options_div hidden">'
-                                    .'
-                                    <a href="'.url('vms/Vehicles/'.$vehicle->id.'/edit').'" class="edit_vehicle_btn">
+                        .
+                        ' <div class="tbl_options_div hidden">
+                                <input type="hidden" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />'
+                        .'
+                                    <a href="'.url('vms/Vehicles/'.$vehicle->id.'/edit').'" class="'.
+
+                            match($request->table){
+                                'vehiclesTable'         => 'edit_vehicle_btn',
+                                'externalVehiclesTable' => 'edit_externalVehicle_btn',
+                                default => ''
+                            }
+                        .'">
                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
                                            <i class="fa fa-pencil"></i>
                                         </button>
                                     </a>';
-                                if(Auth::user()->id != 5){
-                                   $options .=
-                                        ' <button class="btn_vehicle_attachments btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
+                    if(Auth::user()->id != 5){
+                        $options .=
+                            ' <button class="btn_vehicle_attachments btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
                                             <i class="fa fa-folder-open"></i>
                                         </button>
                                         '.
-                                        ' 
+                            '
                                           <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
                                             <i class="fa fa-wrench"></i>
                                         </button>'
-                                        .
-                                        ' <button class="btn_vehicle_keys btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
-                                            <i class="fa fa-key"></i>
-                                        </button>'
-                                        .
-                                        ' <form class="inline-block frm_del_vtype" method="post" action="'.url('/vmsVehicles').'/'. $vehicle->id.'">'
-                                        .csrf_field()
-                                        .method_field('DELETE').
-                                        ' <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
-                                            <i class="fa fa-trash"></i>
-                                        </button>
-                                    </form>'
-                                    .'</div>' ;
-                                }
-                                return $options;
-                    })
-                    ->rawColumns(['tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
-                    ->addIndexColumn()
-                    ->make(true);
-            }
-            elseif($request->table && $request->table=="soldVehiclesTable"){
-                $soldVehicles       = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insuranceType','insurancePolicy','insurancePolicy.insuranceCompany','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-                          ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','=',3)->latest()->select('vehicles.*');
-                     return DataTables::of($soldVehicles)
-                       ->filterColumn('plate_number', function($query, $keyword) {
-                            $query->where('vehicle_plate_char_ar','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
-                            ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
-                        })
-                        ->orderColumn('plate_number', function ($query, $order) {
-                            $query->orderBy('vehicles.vehicle_plate_no_en',$order);
-                        })
-                        ->filterColumn('vehicleOwner.vehicle_owner', function($query, $keyword) {
-                            $query->whereHas('vehicleOwner',function($qq)use($keyword){
-                                $qq->where('vehicle_owner_name_en','Like',"%$keyword%")
-                                ->orWhere('vehicle_owner_name_ar','Like',"%$keyword%")
-                                ->orWhere('vehicle_owner_identity','Like',"%$keyword%");
-                            });
-                        })
-                        ->orderColumn('vehicleOwner.vehicle_owner', function ($query, $order) {
-                        $query->orderBy('vehicle_owners.vehicle_owner_identity',$order);
-                        })
-                        ->editColumn('vehicle_type.vehicle_profile_pic' , function($vehicle){
-                            if(!is_null($vehicle->vehicleType->vehicle_profile_pic)){
-                                return 
-                                '<img src="'.url(Storage::url($vehicle->vehicleType->vehicle_profile_pic)).'" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />';
-                            }
-                        })
-                        ->editColumn('vehicle_color.vehicle_color_hex' , function($vehicle){
-                            return '<div class="div_vehicle_color_preview" style="background-color: '.$vehicle->vehicleColor->vehicle_color_hex.'";></div>';
-                        })
-                        ->editColumn('vehicle_driver.employee_name_ar' , function($vehicle){
-                            if(($vehicle->vehicleDriver)){
-                                if(app()->getLocale()== 'ar'){
-                                    return $vehicle->vehicleDriver->employee_name_ar;
-                                } else{
-                                    return $vehicle->vehicleDriver->employee_name_en;
-                                }                       
-                            }else{
-                                return '';
-                            }
-                        })
-                        ->editColumn('vehicle_working_status' , function($vehicle){
-                            if($vehicle->vehicle_working_status){
-                                return '<i class="fa fa-power-off fa-lg" style="color:green;"></i>';
-                            }else{
-                                return '<i class="fa fa-power-off fa-lg" style="color:red;"></i>';
-                            }
-                        })
-                        ->editColumn('insurance_policy.insurance_company.vehicle_insurance_company_ar' , function($vehicle){
-                            if($vehicle->insurancePolicy){
-                                if(app()->getLocale()== 'ar'){
-                                    return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar;
-                                }else{
-                                    return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_en;
-                                }
-                            }else{
-                                return '';
-                            }
-                        })
-                        ->editColumn('insurance_type.vehicle_insurance_type_ar' , function($vehicle){
-                            if($vehicle->insuranceType){
-                                if(app()->getLocale()== 'ar'){
-                                    return $vehicle->insuranceType->vehicle_insurance_type_ar;
-                                }else{
-                                    return $vehicle->insuranceType->vehicle_insurance_type_en;
-                                }
-                            }else{
-                                return '';
-                            }
-                        
-                        })
-                        ->editColumn('service_location.vehicle_service_location_ar' , function($vehicle){
-                            if(app()->getLocale() == 'ar'){
-                                return $vehicle->serviceLocation->vehicle_service_location_ar;
-                            }else{
-                                return $vehicle->serviceLocation->vehicle_service_location_en;
-                            }
-                        })
-                        ->editColumn('vehicle_trademark.vehicle_trademark_ar' , function($vehicle){
-                            if(app()->getLocale() == 'ar'){
-                                return $vehicle->vehicleTrademark->vehicle_trademark_ar;
-                            }else{
-                                return $vehicle->vehicleTrademark->vehicle_trademark_en;
-                            }
-                        })
-                        ->editColumn('vehicle_model.vehicle_model_ar' , function($vehicle){
-                            if(app()->getLocale() == 'ar'){
-                                return $vehicle->vehicleModel->vehicle_model_ar;
-                            }else{
-                                return $vehicle->vehicleModel->vehicle_model_en;
-                            }
-                        })
-                        ->editColumn('vehicle_status.vehicle_status_ar' , function($vehicle){
-                            if(app()->getLocale() == 'ar'){
-                                return $vehicle->vehicleStatus->vehicle_status_ar;
-                            }else{
-                                return $vehicle->vehicleStatus->vehicle_status_en;
-                            }
-                        })
-                        ->editColumn('vehicle_ownership_status.vehicle_ownership_status_ar' , function($vehicle){
-                            if(app()->getLocale() == 'ar'){
-                                return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
-                            }else{
-                                return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
-                            }
-                        })
-                        ->editColumn('vehicle_type.vehicle_classification.vehicle_classification_ar' , function($vehicle){
-                            if(app()->getLocale() == 'ar'){
-                                return $vehicle->vehicleType->vehicleClassification->vehicle_classification_ar;
-                            }else{
-                                return $vehicle->vehicleType->vehicleClassification->vehicle_classification_en;
-                            }
-                        })
-                    ->editColumn('vehicle_type.vehicle_type_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleType->vehicle_type_ar;
-                        }else{
-                            return $vehicle->vehicleType->vehicle_type_en;
-                        }
-                    })
-                    ->addColumn('tbl_options' , function($vehicle){
-                        $options = '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                        <i class="ti-more"></i>
-                    </button>'
-                    .
-                    ' <div class="tbl_options_div hidden">'
-                       .'<input type="hidden" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />
-                         '.'
-                        <a href="'.url('/vms/Vehicles').'/'.$vehicle->id.'/edit">
-                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
-                               <i class="fa fa-pencil"></i>
-                            </button>
-                        </a>';
-                    if(Auth::user()->id != 5){
-                       $options .=
-                            ' <button class="btn_vehicle_attachments btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
-                                <i class="fa fa-folder-open"></i>
-                            </button>
-                            '.
-                            ' 
-                              <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
-                                <i class="fa fa-wrench"></i>
-                            </button>'
                             .
                             ' <button class="btn_vehicle_keys btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
-                                <i class="fa fa-key"></i>
-                            </button>'
+                                            <i class="fa fa-key"></i>
+                                        </button>'
                             .
                             ' <form class="inline-block frm_del_vtype" method="post" action="'.url('/vmsVehicles').'/'. $vehicle->id.'">'
                             .csrf_field()
                             .method_field('DELETE').
                             ' <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </form>'
-                        .'</div>' ;
-                    }
-                    return $options;
-                    })
-                    ->rawColumns(['tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
-                    ->addIndexColumn()
-                    ->make(true);
-            }
-            elseif($request->table && $request->table=="externalVehiclesTable"){
-                $externalVehicles   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insuranceType','insurancePolicy','insurancePolicy.insuranceCompany','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-                 ->where('is_external_vehicle','=',true)->latest()->select('vehicles.*');
-                return DataTables::of($externalVehicles)
-                    ->filterColumn('plate_number', function($query, $keyword) {
-                        $query->where('vehicle_plate_char_ar','Like',"%$keyword%")
-                        ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
-                        ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
-                        ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
-                   })
-                    ->orderColumn('plate_number', function ($query, $order) {
-                        $query->orderBy('vehicles.vehicle_plate_no_en',$order);
-                    })
-                    ->filterColumn('vehicleOwner.vehicle_owner', function($query, $keyword) {
-                        $query->whereHas('vehicleOwner',function($qq)use($keyword){
-                            $qq->where('vehicle_owner_name_en','Like',"%$keyword%")
-                            ->orWhere('vehicle_owner_name_ar','Like',"%$keyword%")
-                            ->orWhere('vehicle_owner_identity','Like',"%$keyword%");
-                        });
-                    })
-                    ->orderColumn('vehicleOwner.vehicle_owner', function ($query, $order) {
-                    $query->orderBy('vehicle_owners.vehicle_owner_identity',$order);
-                    })
-                    ->editColumn('vehicle_owner.vehicle_owner', function ($vehicle) {
-                        if($vehicle->vehicleOwner){
-                            return $vehicle->vehicleOwner->vehicle_owner;
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('vehicle_type.vehicle_profile_pic' , function($vehicle){
-                        if(!is_null($vehicle->vehicleType->vehicle_profile_pic)){
-                            return
-                            '<img src="'.url(Storage::url($vehicle->vehicleType->vehicle_profile_pic)).'" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />';
-                        }
-                    })
-                    ->editColumn('vehicle_color.vehicle_color_hex' , function($vehicle){
-                        return '<div class="div_vehicle_color_preview" style="background-color: '.$vehicle->vehicleColor->vehicle_color_hex.'";></div>';
-                    })
-                    ->editColumn('vehicle_driver.employee_name_ar' , function($vehicle){
-                        if(($vehicle->vehicleDriver)){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->vehicleDriver->employee_name_ar;
-                            } else{
-                                return $vehicle->vehicleDriver->employee_name_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('vehicle_working_status' , function($vehicle){
-                        if($vehicle->vehicle_working_status){
-                            return '<i class="fa fa-power-off fa-lg" style="color:green;"></i>';
-                        }else{
-                            return '<i class="fa fa-power-off fa-lg" style="color:red;"></i>';
-                        }
-                    })
-                    ->editColumn('insurance_policy.insurance_company.vehicle_insurance_company_ar' , function($vehicle){
-                        if($vehicle->insurancePolicy){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar;
-                            }else{
-                                return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('insurance_type.vehicle_insurance_type_ar' , function($vehicle){
-                        if($vehicle->insuranceType){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->insuranceType->vehicle_insurance_type_ar;
-                            }else{
-                                return $vehicle->insuranceType->vehicle_insurance_type_en;
-                            }
-                        }else{
-                            return '';
-                        }
-
-                    })
-                    ->editColumn('service_location.vehicle_service_location_ar' , function($vehicle){
-                        if ($vehicle->serviceLocation) {
-                            if (app()->getLocale() == 'ar') {
-                                return $vehicle->serviceLocation->vehicle_service_location_ar;
-                            } else {
-                                return $vehicle->serviceLocation->vehicle_service_location_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('vehicle_trademark.vehicle_trademark_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleTrademark->vehicle_trademark_ar;
-                        }else{
-                            return $vehicle->vehicleTrademark->vehicle_trademark_en;
-                        }
-                    })
-                    ->editColumn('vehicle_model.vehicle_model_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleModel->vehicle_model_ar;
-                        }else{
-                            return $vehicle->vehicleModel->vehicle_model_en;
-                        }
-                    })
-                    ->editColumn('vehicle_status.vehicle_status_ar' , function($vehicle){
-                        if ($vehicle->vehicleStatus) {
-                            if(app()->getLocale() == 'ar'){
-                                return $vehicle->vehicleStatus->vehicle_status_ar;
-                            }else{
-                                return $vehicle->vehicleStatus->vehicle_status_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('vehicle_ownership_status.vehicle_ownership_status_ar' , function($vehicle){
-                        if ($vehicle->vehicleOwnershipStatus) {
-                            if(app()->getLocale() == 'ar'){
-                                return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
-                            }else{
-                                return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('vehicle_type.vehicle_classification.vehicle_classification_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleType->vehicleClassification->vehicle_classification_ar;
-                        }else{
-                            return $vehicle->vehicleType->vehicleClassification->vehicle_classification_en;
-                        }
-                    })
-                ->editColumn('vehicle_type.vehicle_type_ar' , function($vehicle){
-                    if(app()->getLocale() == 'ar'){
-                        return $vehicle->vehicleType->vehicle_type_ar;
-                    }else{
-                        return $vehicle->vehicleType->vehicle_type_en;
-                    }
-                })
-                ->addColumn('tbl_options' , function($vehicle){
-                    $options = '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                    <i class="ti-more"></i>
-                                </button>'
-                                .
-                                ' <div class="tbl_options_div hidden">'
-                                   .'<input type="hidden" id="externalVehicle_id" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />
-                                     '.'
-                                    <a href="'.url('/vms/ExternalVehicles').'/'.$vehicle->id.'/edit" class="edit_externalVehicle_btn">
-                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
-                                           <i class="fa fa-pencil"></i>
-                                        </button>
-                                    </a>';
-                                if(Auth::user()->id != 5){
-                                   $options .=
-                                        ' <button class="btn_vehicle_attachments btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
-                                            <i class="fa fa-folder-open"></i>
-                                        </button>
-                                        '.
-                                        ' 
-                                          <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
-                                            <i class="fa fa-wrench"></i>
-                                        </button>'
-                                        .
-                                        ' <button class="btn_vehicle_keys btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
-                                            <i class="fa fa-key"></i>
-                                        </button>'
-                                        .
-                                        ' <form class="inline-block frm_del_vtype" method="post" action="'.url('/vmsVehicles').'/'. $vehicle->id.'">'
-                                        .csrf_field()
-                                        .method_field('DELETE').
-                                        ' <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
                                             <i class="fa fa-trash"></i>
                                         </button>
                                     </form>'
-                                    .'</div>' ;
-                                }
-                                return $options;
-                })
-                ->rawColumns(['tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
-                ->addIndexColumn()
-                ->make(true);
-           }
-            elseif($request->table && $request->table=="stolenVehiclesTable"){
-                $stolenVehicles     = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','insuranceType','insurancePolicy.insuranceCompany','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-                 ->where('is_external_vehicle','=',false)->where('vehicle_status_id','=',5)->latest()->select('vehicles.*');
-                 return  DataTables::of($stolenVehicles)
-                    ->filterColumn('plate_number', function($query, $keyword) {
-                        $query->where('vehicle_plate_char_ar','Like',"%$keyword%")
-                        ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
-                        ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
-                        ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
-                   })
-                    ->orderColumn('plate_number', function ($query, $order) {
-                        $query->orderBy('vehicles.vehicle_plate_no_en',$order);
-                    })
-                    ->filterColumn('vehicleOwner.vehicle_owner', function($query, $keyword) {
-                        $query->whereHas('vehicleOwner',function($qq)use($keyword){
-                            $qq->where('vehicle_owner_name_en','Like',"%$keyword%")
-                            ->orWhere('vehicle_owner_name_ar','Like',"%$keyword%")
-                            ->orWhere('vehicle_owner_identity','Like',"%$keyword%");
-                        });
-                    })
-                    ->orderColumn('vehicleOwner.vehicle_owner', function ($query, $order) {
-                    $query->orderBy('vehicle_owners.vehicle_owner_identity',$order);
-                    })
-                    ->editColumn('vehicle_type.vehicle_profile_pic' , function($vehicle){
-                        if(!is_null($vehicle->vehicleType->vehicle_profile_pic)){
-                            return 
-                            '<img src="'.url(Storage::url($vehicle->vehicleType->vehicle_profile_pic)).'" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />';
-                        }
-                    })
-                    ->editColumn('vehicle_color.vehicle_color_hex' , function($vehicle){
-                        return '<div class="div_vehicle_color_preview" style="background-color: '.$vehicle->vehicleColor->vehicle_color_hex.'";></div>';
-                    })
-                    ->editColumn('vehicle_driver.employee_name_ar' , function($vehicle){
-                        if(($vehicle->vehicleDriver)){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->vehicleDriver->employee_name_ar;
-                            } else{
-                                return $vehicle->vehicleDriver->employee_name_en;
-                            }                       
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('vehicle_working_status' , function($vehicle){
-                        if($vehicle->vehicle_working_status){
-                            return '<i class="fa fa-power-off fa-lg" style="color:green;"></i>';
-                        }else{
-                            return '<i class="fa fa-power-off fa-lg" style="color:red;"></i>';
-                        }
-                    })
-                    ->editColumn('insurance_policy.insurance_company.vehicle_insurance_company_ar' , function($vehicle){
-                        if($vehicle->insurancePolicy){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar;
-                            }else{
-                                return $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                    })
-                    ->editColumn('insurance_type.vehicle_insurance_type_ar' , function($vehicle){
-                        if($vehicle->insuranceType){
-                            if(app()->getLocale()== 'ar'){
-                                return $vehicle->insuranceType->vehicle_insurance_type_ar;
-                            }else{
-                                return $vehicle->insuranceType->vehicle_insurance_type_en;
-                            }
-                        }else{
-                            return '';
-                        }
-                    
-                    })
-                    ->editColumn('service_location.vehicle_service_location_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->serviceLocation->vehicle_service_location_ar;
-                        }else{
-                            return $vehicle->serviceLocation->vehicle_service_location_en;
-                        }
-                    })
-                    ->editColumn('vehicle_trademark.vehicle_trademark_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleTrademark->vehicle_trademark_ar;
-                        }else{
-                            return $vehicle->vehicleTrademark->vehicle_trademark_en;
-                        }
-                    })
-                    ->editColumn('vehicle_model.vehicle_model_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleModel->vehicle_model_ar;
-                        }else{
-                            return $vehicle->vehicleModel->vehicle_model_en;
-                        }
-                    })
-                    ->editColumn('vehicle_status.vehicle_status_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleStatus->vehicle_status_ar;
-                        }else{
-                            return $vehicle->vehicleStatus->vehicle_status_en;
-                        }
-                    })
-                    ->editColumn('vehicle_ownership_status.vehicle_ownership_status_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
-                        }else{
-                            return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
-                        }
-                    })
-                    ->editColumn('vehicle_type.vehicle_classification.vehicle_classification_ar' , function($vehicle){
-                        if(app()->getLocale() == 'ar'){
-                            return $vehicle->vehicleType->vehicleClassification->vehicle_classification_ar;
-                        }else{
-                            return $vehicle->vehicleType->vehicleClassification->vehicle_classification_en;
-                        }
-                    })
-                ->editColumn('vehicle_type.vehicle_type_ar' , function($vehicle){
-                    if(app()->getLocale() == 'ar'){
-                        return $vehicle->vehicleType->vehicle_type_ar;
-                    }else{
-                        return $vehicle->vehicleType->vehicle_type_en;
+                            .'</div>' ;
                     }
-                })
-                ->addColumn('tbl_options' , function($vehicle){
-                    $options = '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                    <i class="ti-more"></i>
-                </button>'
-                .
-                ' <div class="tbl_options_div hidden">'
-                   .'<input type="hidden" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />
-                     '.'
-                    <a href="'.url('/vms/Vehicles').'/'.$vehicle->id.'/edit">
-                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
-                           <i class="fa fa-pencil"></i>
-                        </button>
-                    </a>';
-                if(Auth::user()->id != 5){
-                   $options .=
-                        ' <button class="btn_vehicle_attachments btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
-                            <i class="fa fa-folder-open"></i>
-                        </button>
-                        '.
-                        ' 
-                          <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
-                            <i class="fa fa-wrench"></i>
-                        </button>'
-                        .
-                        ' <button class="btn_vehicle_keys btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
-                            <i class="fa fa-key"></i>
-                        </button>'
-                        .
-                        ' <form class="inline-block frm_del_vtype" method="post" action="'.url('/vmsVehicles').'/'. $vehicle->id.'">'
-                        .csrf_field()
-                        .method_field('DELETE').
-                        ' <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>'
-                    .'</div>' ;
-                }
-                return $options;
+                    return $options;
                 })
                 ->rawColumns(['tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
                 ->addIndexColumn()
                 ->make(true);
-           }
         }
     }
 
@@ -833,107 +351,6 @@ class VehicleController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Data','Create')){
             abort(403);
         }
-//        $request->validate([
-//            'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
-//            'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
-//            'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
-//            'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-//            'vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y', strtotime('+1 year')),
-//            'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
-//            'vehicle_plate_char_en'                 => [
-//                'required',
-//                'string',
-//                'alpha',
-//                'size:3',
-//                function ($attribute, $value, $fail) {
-//                    $value  = strtoupper($value);
-//
-//                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
-//                    if (!$is_valid_chars) {
-//                        $fail($attribute.' has invalid Alphabets');
-//                    }
-//                }
-//            ],
-//            'vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
-//            'vehicle_plate_char_ar'                 => [
-//                'required',
-//                'string',
-//                'required_with:vehicle_plate_char_en',
-//                function ($attribute, $value, $fail) {
-//                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
-//                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-//
-//                    $en_letters = strtoupper(request('vehicle_plate_char_en'));
-//                    $en_letters_split = str_split($en_letters);
-//
-//                    $text_ar = '';
-//                    for($i=count($en_letters_split)-1;$i>=0;$i--){
-//                        $char = $en_letters_split[$i];
-//                        $index = array_search($char,$en_letters_arr);
-//                        if(false !== $index){
-//                            if($index >= 0 && $index < count($ar_letters_arr)){
-//                                $ar_key = $ar_letters_arr[$index];
-//                                if(strlen($text_ar) ==0){
-//                                    $text_ar .= $ar_key;
-//                                }else{
-//                                    $text_ar .= ' '.$ar_key;
-//                                }
-//                            }else{
-//                                $text_ar = $en_letters;
-//                                break;
-//                            }
-//                        }
-//                    }
-//                    if($text_ar!==$value) {
-//                        $fail($attribute.' Arabic plate alphabits does not match english one');
-//                    }
-//                }
-//            ],
-//            'vehicle_plate_no_ar'                   => [
-//                'required',
-//                'string',
-//                'required_with:vehicle_plate_no_en',
-//                'min:1',
-//                'max:4',
-//                function ($attribute, $value, $fail) {
-//                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
-//                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-//
-//                    $en_letters = request('vehicle_plate_no_en');
-//                    $en_letters_split = str_split($en_letters);
-//
-//                    $text_ar = '';
-//                    for($i=0;$i<count($en_letters_split);$i++){
-//                        $char = $en_letters_split[$i];
-//                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
-//                        $text_ar .= $ar_key;
-//                    }
-//                    if($text_ar!==$value) {
-//                        $fail($attribute.' Arabic plate number does not match english one');
-//                    }
-//                }
-//            ],
-//            'vehicle_GPS_serial'                    => 'string|nullable|max:190',
-//            'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
-//            'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
-//            'vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
-//            'vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
-//            'vehicle_working_status'                => 'boolean|nullable',
-//            'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
-//            'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
-//            'vehicle_chassis_number'                => 'string|nullable|unique:vehicles|max:190',
-//            'vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
-//            'vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
-//            'vehicle_weight'                        => 'integer|nullable|min:1',
-//            'vehicle_serial_number'                 => 'string|nullable|digits_between:1,15|unique:vehicles',
-//            'vehicle_license_end_date'              => 'date|nullable',
-//            'vehicle_periodic_inspection_end_date'  => 'date|nullable',
-//            'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
-//            'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date',
-//            'vehicle_current_price'                 => 'numeric|nullable|min:1',
-//            'vehicle_notes'                         => 'string|nullable'
-//        ]);
-
         $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
             ->where('vehicle_plate_no_en',$request->vehicle_plate_no_en)->get();
         if(count($vehicle_plate_exist)){
@@ -1238,16 +655,6 @@ class VehicleController extends Controller
         $vehicleModels              = $vehicle->vehicleModel->tradeMark->models;
         $vehicleColors              = VehicleColor::orderBy('vehicle_color_hex','asc')->get();
         $vehicleDrivers             = VehicleDriver::all();
-//        $vehicleOwners              = VehicleOwner::all();
-//        $vehicleInsurancePolicies   = VehicleInsurancePolicy::with('insuranceCompany')->orderBy('expiry_date','desc')->get();
-//        $vehicleInsuranceCompanies  = VehicleInsuranceCompany::all();
-//        $vehicleInsuranceTypes      = VehicleInsuranceType::all();
-//        $vehicleStatuses            = VehicleStatus::all();
-//        $vehicleServiceLocations    = VehicleServiceLocation::all();
-//        $vehicleAttachmentTypes     = VehicleAttachmentType::all();
-//        $vehicleKeyTypes            = VehicleKeyType::all();
-//        $vehicleAccessoryTypes      = VehicleAccessoryType::all();
-//        $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
         if($vehicle->is_external_vehicle === true){
             return response()->json($vehicle);
         }
@@ -1267,138 +674,6 @@ class VehicleController extends Controller
         }
 
         if(Auth::user()->hasPermission('Vehicles Data','Update')){
-//            $request->validate([
-//                'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
-//                'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
-//                'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
-//                'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-//                'vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y'),
-//                'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
-//                'vehicle_plate_char_en'                 => [
-//                    'required',
-//                    'string',
-//                    'alpha',
-//                    'size:3',
-//                    function ($attribute, $value, $fail) {
-//                        $value  = strtoupper($value);
-//
-//                        $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
-//                        if (!$is_valid_chars) {
-//                            $fail($attribute.' has invalid Alphabets');
-//                        }
-//                    }
-//                ],
-//                'vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
-//                'vehicle_plate_char_ar'                 => [
-//                    'required',
-//                    'string',
-//                    'required_with:vehicle_plate_char_en',
-//                    function ($attribute, $value, $fail) {
-//                        $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
-//                        $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-//
-//                        $en_letters = strtoupper(request('vehicle_plate_char_en'));
-//                        $en_letters_split = str_split($en_letters);
-//
-//                        $text_ar = '';
-//                        for($i=count($en_letters_split)-1;$i>=0;$i--){
-//                            $char = $en_letters_split[$i];
-//                            /* $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
-//							 if(strlen($text_ar) ==0){
-//								 $text_ar .= $ar_key;
-//							 }else{
-//								 $text_ar .= ' '.$ar_key;
-//							 }*/
-//                            $index = array_search($char,$en_letters_arr);
-//                            if(false !== $index){
-//                                if($index >= 0 && $index < count($ar_letters_arr)){
-//                                    $ar_key = $ar_letters_arr[$index];
-//                                    if(strlen($text_ar) ==0){
-//                                        $text_ar .= $ar_key;
-//                                    }else{
-//                                        $text_ar .= ' '.$ar_key;
-//                                    }
-//                                }else{
-//                                    $text_ar = $en_letters;
-//                                    break;
-//                                }
-//                            }
-//                        }
-//                        if($text_ar!==$value) {
-//                            $fail($attribute.' Arabic plate alphabits does not match english one');
-//                        }
-//                    }
-//                ],
-//                'vehicle_plate_no_ar'                   => [
-//                    'required',
-//                    'string',
-//                    'required_with:vehicle_plate_no_en',
-//                    'min:1',
-//                    'max:4',
-//                    function ($attribute, $value, $fail) {
-//                        $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
-//                        $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-//
-//                        $en_letters = request('vehicle_plate_no_en');
-//                        $en_letters_split = str_split($en_letters);
-//
-//                        $text_ar = '';
-//                        for($i=0;$i<count($en_letters_split);$i++){
-//                            $char = $en_letters_split[$i];
-//                            $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
-//                            $text_ar .= $ar_key;
-//                        }
-//                        if($text_ar!==$value) {
-//                            $fail($attribute.' Arabic plate number does not match english one');
-//                        }
-//                    }
-//                ],
-//                'vehicle_GPS_serial'                    => 'string|nullable|max:190',
-//                'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
-//                'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
-//                'vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
-//                'vehicle_insurance_type_id'             => 'integer|nullable|exists:vehicle_insurance_types,id',
-//                'vehicle_working_status'                => 'boolean|nullable',
-//                'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
-//                'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
-//                'vehicle_chassis_number'                => [
-//                    'string',
-//                    'nullable',
-//                    'max:190',
-//                    Rule::unique('vehicles')->ignore($vehicle->id)
-//                ],
-//                'vehicle_engine_number'                 => [
-//                    'string',
-//                    'nullable',
-//                    'max:190',
-//                    Rule::unique('vehicles')->ignore($vehicle->id)
-//                ],
-//                'vehicle_gear_number'                   => [
-//                    'string',
-//                    'nullable',
-//                    'max:190',
-//                    Rule::unique('vehicles')->ignore($vehicle->id)
-//                ],
-//                /*'vehicle_license_number'                => [
-//					'string',
-//					'nullable',
-//					'max:190',
-//					Rule::unique('vehicles')->ignore($vehicle->id)
-//				],*/
-//                'vehicle_weight'                        => 'integer|nullable|min:1',
-//                'vehicle_serial_number'                => [
-//                    'string',
-//                    'nullable',
-//                    'digits_between:1,15',
-//                    Rule::unique('vehicles')->ignore($vehicle->id)
-//                ],
-//                'vehicle_license_end_date'              => 'date|nullable',
-//                'vehicle_periodic_inspection_end_date'  => 'date|nullable',
-//                'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
-//                'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date',
-//                'vehicle_current_price'                 => 'numeric|nullable|min:0',
-//                'vehicle_notes'                         => 'string|nullable'
-//            ]);
             $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
                 ->where('vehicle_plate_no_en',$request->vehicle_plate_no_en)->where('id','<>',$vehicle->id)->get();
             if(count($vehicle_plate_exist)){
@@ -1408,29 +683,11 @@ class VehicleController extends Controller
                     'errors'    => ['لوحة المركبة تم تسجيلها من قبل'],
                     'message'   => __('vms::vehicle.this_vehiclePlate_has_been_added_before'),
                 ],500);
-               // return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
             }
         }
-//        else if(Auth::user()->hasPermission('Edit Vehicles Dates','Update')){
-//
-//            $request->validate([
-//                'vehicle_license_end_date'              => 'date|nullable',
-//                'vehicle_periodic_inspection_end_date'  => 'date|nullable',
-//                'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
-//                'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_balance_card_start_date'
-//            ]);
-//        }
-        /**/
         try{
             $vehicl_array_org = $vehicle->toArray();
             DB::beginTransaction();
-            /*if($request->vehicle_driver_id != $vehicle->vehicle_driver_id){
-                $driver = VehiclePreviousDriver::create([
-                    'vehicle_id'=> $vehicle->id,
-                    'driver_id' => $request->vehicle_driver_id,
-                    'added_by'  => Auth::user()->id
-                ]);
-            }*/
             if(Auth::user()->hasPermission('Vehicles Data','Update')){
                 $vehicle->vehicle_type_id                      = $request->vehicle_type_id;
                 $vehicle->vehicle_trademark_id                 = $request->vehicle_trademark_id;
@@ -1578,94 +835,6 @@ class VehicleController extends Controller
                     'message'   => __('vms::vehicle.this_vehiclePlate_not_external_vehicle'),
                 ],500);
         }
-//        $request->validate([
-//            'ex_vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
-//            'ex_vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
-//            'ex_vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
-//            'ex_vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-//            'ex_vehicle_plate_char_en'                 => [
-//                'required',
-//                'string',
-//                'alpha',
-//                'size:3',
-//                function ($attribute, $value, $fail) {
-//                    $value  = strtoupper($value);
-//
-//                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
-//                    if (!$is_valid_chars) {
-//                        $fail($attribute.' has invalid Alphabets');
-//                    }
-//                }
-//            ],
-//            'ex_vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
-//            'ex_vehicle_plate_char_ar'                 => [
-//                'required',
-//                'string',
-//                'required_with:ex_vehicle_plate_char_en',
-//                function ($attribute, $value, $fail) {
-//                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
-//                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-//
-//                    $en_letters = strtoupper(request('ex_vehicle_plate_char_en'));
-//                    $en_letters_split = str_split($en_letters);
-//
-//                    $text_ar = '';
-//                    for($i=count($en_letters_split)-1;$i>=0;$i--){
-//                        $char = $en_letters_split[$i];
-//                       /* $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
-//                        if(strlen($text_ar) ==0){
-//                            $text_ar .= $ar_key;
-//                        }else{
-//                            $text_ar .= ' '.$ar_key;
-//                        }*/
-//                        $index = array_search($char,$en_letters_arr);
-//                        if(false !== $index){
-//                            if($index >= 0 && $index < count($ar_letters_arr)){
-//                                $ar_key = $ar_letters_arr[$index];
-//                                if(strlen($text_ar) ==0){
-//                                    $text_ar .= $ar_key;
-//                                }else{
-//                                    $text_ar .= ' '.$ar_key;
-//                                }
-//                            }else{
-//                                $text_ar = $en_letters;
-//                                break;
-//                            }
-//                        }
-//                    }
-//                    if($text_ar!==$value) {
-//                        $fail($attribute.' Arabic plate alphabits does not match english one');
-//                    }
-//                }
-//            ],
-//            'ex_vehicle_plate_no_ar'                   => [
-//                'required',
-//                'string',
-//                'required_with:ex_vehicle_plate_no_en',
-//                'min:1',
-//                'max:4',
-//                function ($attribute, $value, $fail) {
-//                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
-//                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-//
-//                    $en_letters = request('ex_vehicle_plate_no_en');
-//                    $en_letters_split = str_split($en_letters);
-//
-//                    $text_ar = '';
-//                    for($i=0;$i<count($en_letters_split);$i++){
-//                        $char = $en_letters_split[$i];
-//                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
-//                        $text_ar .= $ar_key;
-//                    }
-//                    if($text_ar!==$value) {
-//                        $fail($attribute.' Arabic plate number does not match english one');
-//                    }
-//                }
-//            ],
-//            'ex_vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
-//            'ex_vehicle_notes'                         => 'string|nullable'
-//        ]);
-
         $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
             ->where('vehicle_plate_no_en',$request->vehicle_plate_no_en)->where('id','<>',$vehicle->id)->get();
         if(count($vehicle_plate_exist)){
@@ -1679,50 +848,18 @@ class VehicleController extends Controller
         try{
             $vehicl_array_org = $vehicle->toArray();
             DB::beginTransaction();
-            /*if($request->vehicle_driver_id != $vehicle->vehicle_driver_id){
-                $driver = VehiclePreviousDriver::create([
-                    'vehicle_id'=> $vehicle->id,
-                    'driver_id' => $request->vehicle_driver_id,
-                    'added_by'  => Auth::user()->id
-                ]);
-            }*/
             if(Auth::user()->id != 5){ //not the User of Moataz(El Zoal)
                 $vehicle->vehicle_type_id                      = $request->ex_vehicle_type_id;
                 $vehicle->vehicle_trademark_id                 = $request->ex_vehicle_trademark_id;
                 $vehicle->vehicle_model_id                     = $request->ex_vehicle_model_id;
                 $vehicle->vehicle_color_id                     = $request->ex_vehicle_color_id;
-//                $vehicle->vehicle_manufacturing_year           = $request->vehicle_manufacturing_year;
                 $vehicle->vehicle_plate_char_ar                = $request->ex_vehicle_plate_char_ar;
                 $vehicle->vehicle_plate_no_ar                  = $request->ex_vehicle_plate_no_ar;
                 $vehicle->vehicle_plate_char_en                = $request->ex_vehicle_plate_char_en;
                 $vehicle->vehicle_plate_no_en                  = $request->ex_vehicle_plate_no_en;
-//                $vehicle->vehicle_GPS_serial                   = $request->vehicle_GPS_serial;
                 $vehicle->vehicle_driver_id                    = $request->ex_vehicle_driver_id;
-//                $vehicle->vehicle_service_location_id          = $request->vehicle_service_location_id;
-//                $vehicle->vehicle_insurance_policy_id          = $request->vehicle_insurance_policy_id;
-//                $vehicle->vehicle_insurance_type_id            = $request->vehicle_insurance_type_id;
-//                $vehicle->vehicle_working_status               = ($request->vehicle_working_status)?true:false;
-//                $vehicle->vehicle_status_id                    = $request->vehicle_status_id;
-//                $vehicle->vehicle_owner_id                     = $request->vehicle_owner_id;
-//                $vehicle->vehicle_ownership_status_id          = $request->vehicle_ownership_status_id;
-//                $vehicle->vehicle_chassis_number               = $request->vehicle_chassis_number;
-//                $vehicle->vehicle_engine_number                = $request->vehicle_engine_number;
-//                $vehicle->vehicle_gear_number                  = $request->vehicle_gear_number;
-//                $vehicle->vehicle_weight                       = $request->vehicle_weight;
-    //            $vehicle->vehicle_license_number               = $request->vehicle_license_number;
-//                $vehicle->vehicle_serial_number                = $request->vehicle_serial_number;
-
-
-//                $vehicle->vehicle_current_price                = $request->vehicle_current_price;
                 $vehicle->vehicle_notes                        = $request->ex_vehicle_notes;
             }
-//
-//            $vehicle->vehicle_license_end_date             = $request->vehicle_license_end_date;
-//            $vehicle->vehicle_periodic_inspection_end_date = $request->vehicle_periodic_inspection_end_date;
-//            $vehicle->vehicle_balance_card_start_date      = $request->vehicle_balance_card_start_date;
-//            $vehicle->vehicle_balance_card_end_date        = $request->vehicle_balance_card_end_date;
-
-//            $vehicle->vehicle_added_by                     = Auth::user()->id;
             $vehicle->save();
             $vehicle_modified_array = $vehicle->toArray();
             $vehicle_modifications  = array_diff_assoc($vehicle_modified_array,$vehicl_array_org);
@@ -1755,30 +892,6 @@ class VehicleController extends Controller
                                     $old_value = (!empty($old_value))?VehicleDriver::findOrFail($old_value)->employee_name_ar:null;
                                     $new_value = (!empty($new_value))?VehicleDriver::findOrFail($new_value)->employee_name_ar:null;
                                     break;
-//                                case 'vehicle_service_location_id':
-//                                    $old_value = VehicleServiceLocation::findOrFail($old_value)->vehicle_service_location_ar;
-//                                    $new_value = VehicleServiceLocation::findOrFail($new_value)->vehicle_service_location_ar;
-//                                    break;
-//                                case 'vehicle_insurance_policy_id':
-//                                    $old_value = VehicleInsurancePolicy::findOrFail($old_value)->policy_number;
-//                                    $new_value = VehicleInsurancePolicy::findOrFail($new_value)->policy_number;
-//                                    break;
-//                                case 'vehicle_insurance_type_id':
-//                                    $old_value = VehicleInsuranceType::findOrFail($old_value)->vehicle_insurance_type_ar;
-//                                    $new_value = VehicleInsuranceType::findOrFail($new_value)->vehicle_insurance_type_ar;
-//                                    break;
-//                                case 'vehicle_status_id':
-//                                    $old_value = VehicleStatus::findOrFail($old_value)->vehicle_status_ar;
-//                                    $new_value = VehicleStatus::findOrFail($new_value)->vehicle_status_ar;
-//                                    break;
-//                                case 'vehicle_owner_id':
-//                                    $old_value = VehicleOwner::findOrFail($old_value)->vehicle_owner_name_ar;
-//                                    $new_value = VehicleOwner::findOrFail($new_value)->vehicle_owner_name_ar;
-//                                    break;
-//                                case 'vehicle_ownership_status_id':
-//                                    $old_value = VehicleOwnershipStatus::findOrFail($old_value)->vehicle_ownership_status_ar;
-//                                    $new_value = VehicleOwnershipStatus::findOrFail($new_value)->vehicle_ownership_status_ar;
-//                                    break;
                                 default:
                                     $old_reference=null;
                                     $new_reference=null;
@@ -1798,8 +911,6 @@ class VehicleController extends Controller
 //                    }
                 }
             }
-            /*DB::rollBack();
-            dd($vehicle_modifications);*/
             DB::commit();
             return response()->json([
                 'success'   => true,
@@ -1807,7 +918,6 @@ class VehicleController extends Controller
                 'errors'    => [],
                 'message'   => __('vms::vehicle.external_vehicle_updated_successfully'),
             ],200);
-            //return redirect(url('/vms/Vehicles'))->with('success_msg','تمت عملية التعديل بنجاح');
         }catch (Exception $e){
             DB::rollBack();
             return response()->json([
@@ -1816,7 +926,6 @@ class VehicleController extends Controller
                 'errors'    => ['فشلت عملية تعديل المركبةالخارجية'],
                 'message'   => __('vms::vehicle.external_vehicle_updating_failed'),
             ],500);
-            // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
     }
 
