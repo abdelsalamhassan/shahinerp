@@ -729,8 +729,8 @@
                 </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="vehicleModelsSave" type="submit" form="vehicleForm" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button type="button" style="background-color: #ccc;width: 100px;height: 45px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleModelsSave" type="submit" form="vehicleForm" style="width: 100px;height: 45px;" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
@@ -989,8 +989,8 @@
                 </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="exVehicleModelsSave" type="submit" form="externalVehicleForm" class="btn btn-primary btn-icon-anim " style="width: 80px"><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button type="button" style="background-color: #ccc;width: 100px; height: 45px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="exVehicleModelsSave" type="submit" style="width: 100px;height: 45px;" form="externalVehicleForm" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
@@ -1039,7 +1039,7 @@
               $('input#vehicle_serial_number').val('');
               $('input#vehicle_notes').text('');
 
-              $("#exampleModalLabel").html("{{__('vms::vehicle.adding_vehicle')}}");
+              $("#modalHeading").html("{{__('vms::vehicle.adding_vehicle')}}");
               $("#vehicleModelsSave").html(" {{__('vms::vehicle.add_data')}}");
               $('#vehicleModal').modal('show');
           });
