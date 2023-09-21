@@ -474,7 +474,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exampleModalLabel"> </h5>
+                          <h5 class="modal-title" id="modalHeading"> </h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -730,8 +730,8 @@
                 </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="vehicleModelsSave" type="submit" form="vehicleForm" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button type="button" style="background-color: #ccc;width: 100px;height: 45px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleModelsSave" type="submit" form="vehicleForm" style="width: 100px;height: 45px;" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
@@ -744,7 +744,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exExampleModalLabel">{{__('vms::vehicle.Add Vehicle External Driver')}}</h5>
+                          <h5 class="modal-title" id="exExampleModalLabel"> </h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -990,8 +990,8 @@
                 </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="exVehicleModelsSave" type="submit" form="externalVehicleForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button type="button" style="background-color: #ccc;width: 100px; height: 45px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="exVehicleModelsSave" type="submit" style="width: 100px;height: 45px;" form="externalVehicleForm" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
@@ -1195,7 +1195,7 @@
               $('input#vehicle_serial_number').val('');
               $('input#vehicle_notes').text('');
 
-              $("#exampleModalLabel").html("{{__('vms::vehicle.adding_vehicle')}}");
+              $("#modalHeading").html("{{__('vms::vehicle.adding_vehicle')}}");
               $("#vehicleModelsSave").html(" {{__('vms::vehicle.add_data')}}");
               $('#vehicleModal').modal('show');
           });
@@ -1443,30 +1443,30 @@
                       'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                   },
                   {{--url: "{{route('PurchaseInvoice.edit')}}",--}}
-                  url: '{{url('vms/ExternalVehicles')}}/'+currentID+'/edit',
+                  url: '{{url('vms/Vehicles')}}/'+currentID+'/edit',
                   dataType: 'json',
                   type: 'GET',
                   data: {
                       id: currentID,
                   },
                   beforeSend: function () {
-                      $("#modalHeading").html("{{__('vms::vehicle.editing_external_vehicle_data')}}");
+                      $("#exExampleModalLabel").html("{{__('vms::vehicle.editing_external_vehicle_data')}}");
                       blockElement($('body'));
                       $("#exVehicleModelsSave").html(" {{__('vms::vehicle.update')}}");
                   },
                   success: function (data) {
                       $('input#externalVehicle_id').val(data.id);
                       //$('select#ex_vehicle_type_id').val(data.ex_vehicle_type_id).trigger('change',{ex_vehicle_type_id:data.ex_vehicle_type_id});
-                      $('select#ex_vehicle_type_id').val(data.ex_vehicle_type_id).trigger('change');
-                      $('select#ex_vehicle_trademark_id').val(data.ex_vehicle_trademark_id).trigger('change');
-                      $('select#ex_vehicle_model_id').val(data.ex_vehicle_model_id).trigger('change');
-                      $('select#ex_vehicle_color_id').val(data.ex_vehicle_color_id).trigger('change');
+                      $('select#ex_vehicle_type_id').val(data.vehicle_type_id).trigger('change');
+                      $('select#ex_vehicle_trademark_id').val(data.vehicle_trademark_id).trigger('change');
+                      $('select#ex_vehicle_model_id').val(data.vehicle_model_id).trigger('change');
+                      $('select#ex_vehicle_color_id').val(data.vehicle_color_id).trigger('change');
 
-                      $('input#ex_vehicle_plate_char_en').val(data.ex_vehicle_plate_char_en);
-                      $('input#ex_vehicle_plate_no_en').val(data.ex_vehicle_plate_no_en);
-                      $('input#ex_vehicle_plate_char_ar').val(data.ex_vehicle_plate_char_ar);
-                      $('input#ex_vehicle_plate_no_ar').val(data.ex_vehicle_plate_no_ar);
-                      $('select#ex_vehicle_driver_id').val(data.ex_vehicle_driver_id).trigger('change');
+                      $('input#ex_vehicle_plate_char_en').val(data.vehicle_plate_char_en);
+                      $('input#ex_vehicle_plate_no_en').val(data.vehicle_plate_no_en);
+                      $('input#ex_vehicle_plate_char_ar').val(data.vehicle_plate_char_ar);
+                      $('input#ex_vehicle_plate_no_ar').val(data.vehicle_plate_no_ar);
+                      $('select#ex_vehicle_driver_id').val(data.vehicle_driver_id).trigger('change');
                       $('input#vehicle_notes').text(data.vehicle_notes);
                   },
                   error: function () {
