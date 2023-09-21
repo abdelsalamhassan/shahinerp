@@ -296,7 +296,7 @@ class VehicleController extends Controller
                         .
                         ' <div class="tbl_options_div hidden">'
                         .'
-                                    <a href="'.url('vms/Vehicles/'.$vehicle->id.'/edit').'" class="'.
+                                    <a href="'.url('vms/'.($request->table=='externalVehiclesTable'?'ExternalVehicles':'Vehicles').'/'.$vehicle->id.'/edit').'" class="'.
 
                         match($request->table){
                             'vehiclesTable'         => 'edit_vehicle_btn',
