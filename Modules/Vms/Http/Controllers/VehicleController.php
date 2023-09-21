@@ -241,10 +241,14 @@ class VehicleController extends Controller
 
                 })
                 ->editColumn('service_location.vehicle_service_location_ar' , function($vehicle){
-                    if(app()->getLocale() == 'ar'){
-                        return $vehicle->serviceLocation->vehicle_service_location_ar;
+                    if($vehicle->serviceLocation) {
+                        if (app()->getLocale() == 'ar') {
+                            return $vehicle->serviceLocation->vehicle_service_location_ar;
+                        } else {
+                            return $vehicle->serviceLocation->vehicle_service_location_en;
+                        }
                     }else{
-                        return $vehicle->serviceLocation->vehicle_service_location_en;
+                        return '';
                     }
                 })
                 ->editColumn('vehicle_trademark.vehicle_trademark_ar' , function($vehicle){
@@ -261,18 +265,26 @@ class VehicleController extends Controller
                         return $vehicle->vehicleModel->vehicle_model_en;
                     }
                 })
-                ->editColumn('vehicle_status.vehicle_status_ar' , function($vehicle){
-                    if(app()->getLocale() == 'ar'){
-                        return $vehicle->vehicleStatus->vehicle_status_ar;
+                ->editColumn('vehicle_status.vehicle_status_ar' , function($vehicle) {
+                    if ($vehicle->vehicleStatus) {
+                        if (app()->getLocale() == 'ar') {
+                            return $vehicle->vehicleStatus->vehicle_status_ar;
+                        } else {
+                            return $vehicle->vehicleStatus->vehicle_status_en;
+                        }
                     }else{
-                        return $vehicle->vehicleStatus->vehicle_status_en;
+                        return '';
                     }
                 })
                 ->editColumn('vehicle_ownership_status.vehicle_ownership_status_ar' , function($vehicle){
-                    if(app()->getLocale() == 'ar'){
-                        return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
+                    if($vehicle->vehicleOwnershipStatus) {
+                        if (app()->getLocale() == 'ar') {
+                            return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar;
+                        } else {
+                            return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
+                        }
                     }else{
-                        return $vehicle->vehicleOwnershipStatus->vehicle_ownership_status_en;
+                        return '';
                     }
                 })
                 ->editColumn('vehicle_type.vehicle_classification.vehicle_classification_ar' , function($vehicle){
@@ -295,7 +307,7 @@ class VehicleController extends Controller
                                 </button>'
                         .
                         ' <div class="tbl_options_div hidden">
-                                <input type="hidden" class="hid_vehicle_id_inpt" value='.$vehicle->id.' />'
+                                 '
                         .'
                                     <a href="'.url('vms/Vehicles/'.$vehicle->id.'/edit').'" class="'.
 
