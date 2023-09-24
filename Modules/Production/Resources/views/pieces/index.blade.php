@@ -40,6 +40,11 @@
         table#piece_history_table th.bg-primary{
             width:400px;
         }
+        div#item_barcode{
+            background-color: white;
+            display: inline-block;
+            padding: 7px;
+        }
 </style>
 @endsection
 

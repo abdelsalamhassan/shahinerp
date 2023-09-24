@@ -8,52 +8,58 @@
                 <h5 class="modal-title">Piece Details</h5>
             </div>
             <div class="modal-body">
-                <table id="piece_details_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
-                    <tbody>
-                    <tr>
-                        <th class="bg-primary txt-light">{{__('Barcode')}}</th>
-                        <td></td>
-                        <th class="bg-primary txt-light">{{__('Profile')}}</th>
-                        <td></td>
-                        <th class="bg-primary txt-light">{{__('Size')}}</th>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
-                        <td></td>
-                        <th class="bg-primary txt-light">{!!__('Area(M<sup>2</sup>)')!!}</th>
-                        <td></td>
-                        <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <th class="bg-primary txt-light">{{__('Building')}}</th>
-                        <td></td>
-                        <th class="bg-primary txt-light">{{__('zone')}}</th>
-                        <td></td>
-                        <th class="bg-primary txt-light">{{__('Job')}}</th>
-                        <td></td>
-                    </tr>
-                    </tbody>
-                </table>
-                <table id="piece_parts_table" class="table table-condensed table-hover table-bordered display txt-center dataTable" style="width: 100%;" >
-                    <thead>
-                    <!--                                <tr>
+                <div style="width:100%;overflow-x: scroll;">
+                    <table id="piece_details_table"
+                           class="table table-condensed table-hover table-bordered display txt-center"
+                           style="width: 100%;">
+                        <tbody>
+                        <tr>
+                            <th class="bg-primary txt-light">{{__('Barcode')}}</th>
+                            <td></td>
+                            <th class="bg-primary txt-light">{{__('Profile')}}</th>
+                            <td></td>
+                            <th class="bg-primary txt-light">{{__('Size')}}</th>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
+                            <td></td>
+                            <th class="bg-primary txt-light">{!!__('Area(M<sup>2</sup>)')!!}</th>
+                            <td></td>
+                            <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <th class="bg-primary txt-light">{{__('Building')}}</th>
+                            <td></td>
+                            <th class="bg-primary txt-light">{{__('zone')}}</th>
+                            <td></td>
+                            <th class="bg-primary txt-light">{{__('Job')}}</th>
+                            <td></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <table id="piece_parts_table"
+                           class="table table-condensed table-hover table-bordered display txt-center dataTable"
+                           style="width: 100%;">
+                        <thead>
+                        <!--                                <tr>
                                     <th class="bg-grey txt-light" colspan="7">{{__('Piece Parts')}}</th>
                                 </tr>-->
-                    <tr>
-                        <th class="bg-primary txt-light">{{__('#')}}</th>
-                        <th class="bg-primary txt-light">{{__('Name')}}</th>
-                        <th class="bg-primary txt-light">{{__('Profile')}}</th>
-                        <th class="bg-primary txt-light">{{__('Grade')}}</th>
-                        <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
-                        <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
-                        <th class="bg-primary txt-light">{{__('Quantity')}}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
+                        <tr>
+                            <th class="bg-primary txt-light">{{__('#')}}</th>
+                            <th class="bg-primary txt-light">{{__('Name')}}</th>
+                            <th class="bg-primary txt-light">{{__('Profile')}}</th>
+                            <th class="bg-primary txt-light">{{__('Grade')}}</th>
+                            <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
+                            <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
+                            <th class="bg-primary txt-light">{{__('Quantity')}}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
             </div>
             <hr class="light-grey-hr" />
             <div class="modal-footer">
