@@ -140,6 +140,9 @@ class PreparedPartsController extends Controller
      */
     public function store(PreparedPartsRequest $request)
     {
+        if (!Auth::user()->hasPermission('Preparation Parts', 'Create')) {
+            abort(403);
+        }
         $markParts = MarkPart::whereHas('buildingPart',function($q)use($request){
             $q->where([
                 ['profile_size_id',$request->profile_size_id],

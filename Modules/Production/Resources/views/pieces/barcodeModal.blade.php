@@ -37,13 +37,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group pt-30 col-md-2">
-                        <button type="button" class="btn btn-primary btn-icon-anim" id="item_barcode_print"> {{__('Print')}}</button>
-                    </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default btn-icon-anim" data-dismiss="modal" style="margin-right: 35px;">{{__('Close')}}</button>
+                <button type="button" class="btn btn-primary btn-icon-anim" id="item_barcode_print"> {{__('Print')}}</button>
             </div>
         </div>
     </div>
