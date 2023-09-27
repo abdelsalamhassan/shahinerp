@@ -30,9 +30,7 @@ class VehicleTrademarkController extends Controller
         if(request()->ajax()){
             return DataTables::of($vTrademarks)
                 ->addColumn('tbl_options' , function ($vTrademark){
-                    $vehicles = Vehicle::whereHas('vehicleTrademark', function ($q) use ($vTrademark) {
-                        $q->where('vehicle_trademark_id', $vTrademark->id);
-                    })->get();
+                    $vehicles = Vehicle::where('vehicle_trademark_id', $vTrademark->id)->get();
                     return'
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleTradeMarks_btn" >
                               <i class="fa fa-pencil"></i> </button>
@@ -208,9 +206,7 @@ class VehicleTrademarkController extends Controller
             abort(403);
         }
          $vehicleTrademark = VehicleTrademark::find($request->id);
-        $vehicles = Vehicle::whereHas('vehicleTrademark', function ($q) use ($request) {
-            $q->where('vehicle_trademark_id', $request->id);
-        })->get();
+        $vehicles = Vehicle::where('vehicle_trademark_id', $request->id)->get();
 
         if (count($vehicles))
         {

@@ -32,9 +32,7 @@ class VehicleModelController extends Controller
         if(request()->ajax()){
             return DataTables::of($vModels)
                 ->addColumn('tbl_options' , function ($vModel){
-                    $vehicles = Vehicle::whereHas('vehicleTrademark', function ($q) use ($vModel) {
-                        $q->where('vehicle_model_id', $vModel->id);
-                    })->get();
+                    $vehicles = Vehicle::where('vehicle_model_id', $vModel->id)->get();
                     return'
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleModels_btn" >
                               <i class="fa fa-pencil"></i> </button>
@@ -247,9 +245,7 @@ class VehicleModelController extends Controller
             abort(403);
         }
         $vModel = VehicleModel::find($request->id);
-        $vehicles = Vehicle::whereHas('vehicleTrademark', function ($q) use ($request) {
-            $q->where('vehicle_model_id', $request->id);
-        })->get();
+        $vehicles = Vehicle::where('vehicle_model_id', $request->id)->get();
         if (count($vehicles))
         {
             return response()->json([
