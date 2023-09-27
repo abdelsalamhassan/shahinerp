@@ -16,7 +16,7 @@ class StoreItemTrademarkController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -70,7 +70,7 @@ class StoreItemTrademarkController extends Controller
                 'item_trademark_en'      =>$request->item_trademark_en,
                 'added_by'               =>Auth::user()->id
             ]);
-    
+
             if($itemTrademark->save()){
       ///////// return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
@@ -78,7 +78,7 @@ class StoreItemTrademarkController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => __('vms::vehicle.Record has been added successfully'),
-    
+
                 ],200);
             }else{
                // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
@@ -98,7 +98,7 @@ class StoreItemTrademarkController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-       
+
     }
     /**
      * Show the form for editing the specified resource.
@@ -168,7 +168,7 @@ class StoreItemTrademarkController extends Controller
                     'message'   => __('vms::vehicle.Updating has been failed'),
                 ],500);
         }
-       
+
     }
 
     /**
@@ -204,6 +204,6 @@ class StoreItemTrademarkController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-        
+
     }
 }
