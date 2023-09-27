@@ -2,6 +2,32 @@
 
 @section('addStyles')
     <link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>
+    <style>
+        div.vehicle_plate{
+            padding-top: 2px;
+            width: 130px;/*520*/
+            height: 72px;/*288*/
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+        div.vehicle_plate td{
+            padding-top: 9px !important;
+            border:1px solid black !important;
+            color:black;
+            font-weight: bold;
+        }
+        div.vehicle_plate td:first-child{
+            width:57%;
+        }
+        div.vehicle_plate table{
+            margin-right:15.4%;
+            /*border:1px solid blue !important;*/
+            width:83%;
+            height:93%;
+            border-collapse: collapse;
+            border-style: hidden;
+        }
+    </style>
 @endsection
 
 @section('pageContent')

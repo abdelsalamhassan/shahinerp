@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Contracts\Support\Renderable;
 use function array_diff;
 use function array_diff_assoc;
 use function array_search;
@@ -85,35 +86,20 @@ class VehicleController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return Renderable
      */
     public function index(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Data','Read') && !Auth::user()->hasPermission('Vehicles Data','Create')){
             abort(403);
         }
-        /* $vehicles           = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','!=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
-        $soldVehicles       = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
-        $externalVehicles   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',true)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
 
-        $stolenVehicles     = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','=',5)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id') */
-        /*$vehicles->load(['vehicleDriver'=>function($query){
-            $query->whereNotNull('vehicle_driver_id');
-        }]);*/
-//        dd($vehicles);
         $orderArr = [4,1,2,3,5];
-        /* $vehicles = $vehicles->sortBy(function ($vehicle) use ($orderArr) {
-            return array_search($vehicle->vehicleType->vehicle_classification_id, $orderArr);
-        }); */
         $vehicleClassifications     = VehicleClassification::all();
         $vehicleTypes               = VehicleType::all();
         $vehicleTrademarks          = VehicleTrademark::all();
         $firstVehicleTrademark      = $vehicleTrademarks->first();
-        $vehicleModels              = (is_null($firstVehicleTrademark))?[]:$firstVehicleTrademark->models;//VehicleModel::all();
+        $vehicleModels              = (is_null($firstVehicleTrademark))?[]:$firstVehicleTrademark->models;
         if(old('vehicle_trademark_id')){
             $vehicleModels = VehicleTrademark::find(old('vehicle_trademark_id'))->models;
         }
@@ -121,7 +107,6 @@ class VehicleController extends Controller
         $vehicleDrivers             = VehicleDriver::all();
         $vehicleOwners              = VehicleOwner::all();
         $vehicleInsurancePolicies   = VehicleInsurancePolicy::with('insuranceCompany')->orderBy('expiry_date','desc')->get();
-//        $vehicleInsuranceCompanies  = VehicleInsuranceCompany::all();
         $vehicleInsuranceTypes      = VehicleInsuranceType::all();
         $vehicleStatuses            = VehicleStatus::all();
         $vehicleServiceLocations    = VehicleServiceLocation::all();
@@ -129,13 +114,12 @@ class VehicleController extends Controller
         $vehicleKeyTypes            = VehicleKeyType::all();
         $vehicleAccessoryTypes      = VehicleAccessoryType::all();
         $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
-        $vehicles                    =Vehicle::with('user')->latest();
         $pageTitle  = 'المركبات';
         $lang      = app()->getLocale();
         return view('vms::vehicles.index',compact([
-            'pageTitle',/* 'vehicles','soldVehicles','externalVehicles', */'vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
+            'pageTitle','vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
             'vehicleInsurancePolicies','vehicleInsuranceTypes','vehicleStatuses','vehicleServiceLocations','vehicleAttachmentTypes','vehicleKeyTypes','vehicleAccessoryTypes',
-            'vehicleOwnershipStatuses',/* 'stolenVehicles' , */ 'lang'
+            'vehicleOwnershipStatuses', 'lang'
         ]));
     }
 
@@ -189,6 +173,24 @@ class VehicleController extends Controller
                     }else{
                         return '';
                     }
+                })
+                ->editColumn('plate_number', function ($vehicle) {
+                    $class_id = $vehicle->vehicleType->vehicle_classification_id;
+                    $plate_color =  ($class_id==1 || $class_id==2)?'saudi-yellow-number-plate.png':'saudi-white-number-plate.png';
+                    return "
+                            <div class=\"vehicle_plate\" style=\"background-image: url('".asset("/img/$plate_color")."')\">
+                                <table>
+                                    <tr>
+                                        <td>{$vehicle->vehicle_plate_char_ar}</td>
+                                        <td>{$vehicle->vehicle_plate_no_ar}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{$vehicle->vehicle_plate_char_en}</td>
+                                        <td>{$vehicle->vehicle_plate_no_en}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                    ";// class=\"table_vehicle_plate\"
                 })
                 ->editColumn('vehicle_type.vehicle_profile_pic' , function($vehicle){
                     if(!is_null($vehicle->vehicleType->vehicle_profile_pic)){
@@ -347,7 +349,7 @@ class VehicleController extends Controller
                     }
                     return $options;
                 })
-                ->rawColumns(['tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
+                ->rawColumns(['plate_number' ,'tbl_options' , 'vehicle_type.vehicle_profile_pic' ,'vehicle_color.vehicle_color_hex', 'vehicle_working_status'])
                 ->addIndexColumn()
                 ->make(true);
         }
