@@ -4,20 +4,21 @@
     <link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>
     <style>
         div.vehicle_plate{
+            font-size: 13px;
             padding-top: 2px;
             width: 130px;/*520*/
             height: 72px;/*288*/
             background-repeat: no-repeat;
             background-size: contain;
+            font-weight: bold;
         }
         div.vehicle_plate td{
             padding-top: 9px !important;
             border:1px solid black !important;
             color:black;
-            font-weight: bold;
         }
         div.vehicle_plate td:first-child{
-            width:57%;
+            width:60%;
         }
         div.vehicle_plate table{
             margin-right:15.4%;
@@ -75,47 +76,7 @@
                                     <div class="table-wrap">
                                         <div class="table-responsive">
                                             <table id="vehicles_table" class="table striped table-hover table-bordered display txt-center extra-details-table" style="width:100%;" >
-                                                <thead class="bg-primary txt-light">
-                                                <tr>
-                                                    <th></th>
-                                                    <th>م</th>
-                                                    <th>ID</th>
-                                                    <th>التصنيف</th>
-                                                    <th>النوع</th>
-                                                    <th>بروفايل</th>
-                                                    <th>العلامة التجارية</th>
-                                                    <th>الطراز</th>
-                                                    <th>اللون</th>
-                                                    <th>رقم اللوحة</th>
-                                                    <th>سنة الصنع</th>
-                                                    <th>وزن المركبة(كجم)</th>
-                                                    <th>إنتهاء الإستمارة</th>
-                                                    <th>إنتهاء الفحص</th>
-                                                    <th>السائق الحالى</th>
-                                                    <th>المالك</th>
-                                                    <th>مكان الخدمة</th>
-                                                    <th>الحالة</th>
-                                                    <th>سيريال جهاز التعقب</th>
-                                                    <th>بوليصة التأمين</th>
-                                                    <th>حالة المركبة</th>
-                                                    <th>حالة الملكية</th>
-                                                    <th>رقم الشاص</th>
-                                                    <th>رقم المحرك</th>
-                                                    <th>رقم الجير</th>
-                                                    <th>تاريخ بداية كارت الميزان</th>
-                                                    <th>تاريخ إنتهاء كارت الميزان</th>
-                                                    <th>نوع التأمين</th>
-                                                    <th>قيمة السيارة</th>
-                                                    <th>الرقم التسلسلي</th>
-                                                    <th>الملاحظات</th>
-                                                    <th>أضيف بواسطة</th>
-                                                    <th>أضيف بتاريخ</th>
-                                                    <th>الخيارات</th>
-                                                </tr>
-                                                </thead>
-
-                                                <tbody>
-                                                </tbody>
+                                                @include('vms::vehicles.VehiclesTable')
                                             </table>
                                         </div>
                                     </div>
@@ -124,48 +85,7 @@
                                     <div class="table-wrap">
                                         <div class="table-responsive">
                                             <table id="sold_vehicles_table" class="table striped table-hover table-bordered display txt-center extra-details-table" style="width:100%;" >
-                                                <thead class="bg-primary txt-light">
-                                                <tr>
-                                                    <th></th>
-                                                    <th>م</th>
-                                                    <th>ID</th>
-                                                    <th>التصنيف</th>
-                                                    <th>النوع</th>
-                                                    <th>بروفايل</th>
-                                                    <th>العلامة التجارية</th>
-                                                    <th>الطراز</th>
-                                                    <th>اللون</th>
-                                                    <th>رقم اللوحة</th>
-                                                    <th>سنة الصنع</th>
-                                                    <th>وزن المركبة(كجم)</th>
-                                                    <th>إنتهاء الإستمارة</th>
-                                                    <th>إنتهاء الفحص</th>
-                                                    <th>السائق الحالى</th>
-                                                    <th>المالك</th>
-                                                    <th>مكان الخدمة</th>
-                                                    <th>الحالة</th>
-                                                    <th>سيريال جهاز التعقب</th>
-                                                    <th>بوليصة التأمين</th>
-                                                    <th>حالة المركبة</th>
-                                                    <th>حالة الملكية</th>
-                                                    <th>رقم الشاص</th>
-                                                    <th>رقم المحرك</th>
-                                                    <th>رقم الجير</th>
-                                                    <th>تاريخ بداية كارت الميزان</th>
-                                                    <th>تاريخ إنتهاء كارت الميزان</th>
-                                                    <th>نوع التأمين</th>
-                                                    <th>قيمة السيارة</th>
-                                                    <th>الرقم التسلسلي</th>
-                                                    <th>الملاحظات</th>
-                                                    <th>أضيف بواسطة</th>
-                                                    <th>أضيف بتاريخ</th>
-                                                    <th>الخيارات</th>
-                                                </tr>
-                                                </thead>
-
-                                                <tbody>
-
-                                                </tbody>
+                                                @include('vms::vehicles.VehiclesTable')
                                             </table>
                                         </div>
                                     </div>
@@ -174,47 +94,7 @@
                                     <div class="table-wrap">
                                         <div class="table-responsive">
                                             <table id="stolen_vehicles_table" class="table striped table-hover table-bordered display txt-center extra-details-table" style="width:100%;" >
-                                                <thead class="bg-primary txt-light">
-                                                <tr>
-                                                    <th></th>
-                                                    <th>م</th>
-                                                    <th>ID</th>
-                                                    <th>التصنيف</th>
-                                                    <th>النوع</th>
-                                                    <th>بروفايل</th>
-                                                    <th>العلامة التجارية</th>
-                                                    <th>الطراز</th>
-                                                    <th>اللون</th>
-                                                    <th>رقم اللوحة</th>
-                                                    <th>سنة الصنع</th>
-                                                    <th>وزن المركبة(كجم)</th>
-                                                    <th>إنتهاء الإستمارة</th>
-                                                    <th>إنتهاء الفحص</th>
-                                                    <th>السائق الحالى</th>
-                                                    <th>المالك</th>
-                                                    <th>مكان الخدمة</th>
-                                                    <th>الحالة</th>
-                                                    <th>سيريال جهاز التعقب</th>
-                                                    <th>بوليصة التأمين</th>
-                                                    <th>حالة المركبة</th>
-                                                    <th>حالة الملكية</th>
-                                                    <th>رقم الشاص</th>
-                                                    <th>رقم المحرك</th>
-                                                    <th>رقم الجير</th>
-                                                    <th>تاريخ بداية كارت الميزان</th>
-                                                    <th>تاريخ إنتهاء كارت الميزان</th>
-                                                    <th>نوع التأمين</th>
-                                                    <th>قيمة السيارة</th>
-                                                    <th>الرقم التسلسلي</th>
-                                                    <th>الملاحظات</th>
-                                                    <th>أضيف بواسطة</th>
-                                                    <th>أضيف بتاريخ</th>
-                                                    <th>الخيارات</th>
-                                                </tr>
-                                                </thead>
-
-                                                <tbody>
-                                                </tbody>
+                                                @include('vms::vehicles.VehiclesTable')
                                             </table>
                                         </div>
                                     </div>
@@ -223,47 +103,7 @@
                                     <div class="table-wrap">
                                         <div class="table-responsive">
                                             <table id="external_vehicles_table" class="table striped table-hover table-bordered display txt-center extra-details-table" style="width:100%;" >
-                                                <thead class="bg-primary txt-light">
-                                                <tr>
-                                                    <th></th>
-                                                    <th>م</th>
-                                                    <th>ID</th>
-                                                    <th>التصنيف</th>
-                                                    <th>النوع</th>
-                                                    <th>بروفايل</th>
-                                                    <th>العلامة التجارية</th>
-                                                    <th>الطراز</th>
-                                                    <th>اللون</th>
-                                                    <th>رقم اللوحة</th>
-                                                    <th>سنة الصنع</th>
-                                                    <th>وزن المركبة(كجم)</th>
-                                                    <th>إنتهاء الإستمارة</th>
-                                                    <th>إنتهاء الفحص</th>
-                                                    <th>السائق الحالى</th>
-                                                    <th>المالك</th>
-                                                    <th>مكان الخدمة</th>
-                                                    <th>الحالة</th>
-                                                    <th>سيريال جهاز التعقب</th>
-                                                    <th>بوليصة التأمين</th>
-                                                    <th>حالة المركبة</th>
-                                                    <th>حالة الملكية</th>
-                                                    <th>رقم الشاص</th>
-                                                    <th>رقم المحرك</th>
-                                                    <th>رقم الجير</th>
-                                                    <th>تاريخ بداية كارت الميزان</th>
-                                                    <th>تاريخ إنتهاء كارت الميزان</th>
-                                                    <th>نوع التأمين</th>
-                                                    <th>قيمة السيارة</th>
-                                                    <th>الرقم التسلسلي</th>
-                                                    <th>الملاحظات</th>
-                                                    <th>أضيف بواسطة</th>
-                                                    <th>أضيف بتاريخ</th>
-                                                    <th>الخيارات</th>
-                                                </tr>
-                                                </thead>
-
-                                                <tbody>
-                                                </tbody>
+                                                @include('vms::vehicles.VehiclesTable')
                                             </table>
                                         </div>
                                     </div>

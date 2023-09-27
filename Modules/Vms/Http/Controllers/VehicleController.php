@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use App\Employee;
 use Illuminate\Contracts\Support\Renderable;
 use function array_diff;
 use function array_diff_assoc;
@@ -185,7 +186,7 @@ class VehicleController extends Controller
                                         <td>{$vehicle->vehicle_plate_no_ar}</td>
                                     </tr>
                                     <tr>
-                                        <td>{$vehicle->vehicle_plate_char_en}</td>
+                                        <td>".implode(' ',mb_str_split($vehicle->vehicle_plate_char_en))."</td>
                                         <td>{$vehicle->vehicle_plate_no_en}</td>
                                     </tr>
                                 </table>
