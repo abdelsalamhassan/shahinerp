@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleType;
 use Modules\Vms\Entities\VehicleClassification;
 use Illuminate\Validation\Rule;
@@ -18,7 +19,7 @@ class VehicleTypeController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -29,13 +30,18 @@ class VehicleTypeController extends Controller
         $vClasses   = VehicleClassification::all();
         $pageTitle  =__('vms::vehicle.Vehicle Types');
         $lang      = app()->getLocale();
+
         if(request()->ajax()){
             return DataTables::of($vTypes)
                 ->addColumn('tbl_options' , function ($vType){
+                    $vehicles = Vehicle::whereHas('vehicleType', function ($q) use ($vType) {
+                        $q->where('vehicle_type_id', $vType->id);
+                    })->get();
                     return'
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleTypes_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              '.'
+                              '.
+                        (!count(($vehicles)) ?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="'.route('VehicleTypes.delete',['id' =>  $vType->id]).'" >'
                         .csrf_field()
@@ -43,11 +49,11 @@ class VehicleTypeController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleTypes">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>'
+                            </form>': '')
                         ;
                 })
-                ->addColumn('vehicle_profile_pic', function ($vType) { 
-                    return !is_null($vType->vehicle_profile_pic) ? '<img src= "'.url(Storage::url($vType->vehicle_profile_pic)).'" class="preview-xs" alt="Vehicle Profile" />': '--'; 
+                ->addColumn('vehicle_profile_pic', function ($vType) {
+                    return !is_null($vType->vehicle_profile_pic) ? '<img src= "'.url(Storage::url($vType->vehicle_profile_pic)).'" class="preview-xs" alt="Vehicle Profile" />': '--';
                 })
                 ->editColumn('vehicle_classification.vehicle_classification_ar', function($vType)use($lang){
                     return $lang=='en'?$vType->vehicleClassification->vehicle_classification_en:$vType->vehicleClassification->vehicle_classification_ar;
@@ -114,7 +120,7 @@ class VehicleTypeController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
@@ -177,7 +183,7 @@ class VehicleTypeController extends Controller
         $vehicleType->vehicle_type_ar           = $request->vehicle_type_ar;
         $vehicleType->vehicle_type_en           = $request->vehicle_type_en;
         $vehicleType->updated_by                = Auth::id();
-        
+
         if($request->hasFile('vehicle_profile_pic')){
             $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
             if($filePath){
@@ -200,7 +206,7 @@ class VehicleTypeController extends Controller
                     'status'    => 500,
                     'errors'    => ['فشلت عملية التعديل'],
                     'message'   => __('vms::vehicle.Updating has been failed'),
-                ],500); 
+                ],500);
             }
         }catch(\Throwable $e){
             Log::error($e->getMessage());
@@ -211,12 +217,12 @@ class VehicleTypeController extends Controller
                 'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
      * Remove the specified resource from storage.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function destroy(Request $request)
     {
@@ -224,6 +230,17 @@ class VehicleTypeController extends Controller
             abort(403);
         }
         $vehicleType = VehicleType::find($request->id);
+        $vehicles = Vehicle::whereHas('vehicleType', function ($q) use ($request) {
+            $q->where('vehicle_type_id', $request->id);
+        })->get();
+        if (count($vehicles))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used vehicle type'),
+            ],404);
+        }
         try{
             if(!$vehicleType){
                 return response()->json([
@@ -256,6 +273,6 @@ class VehicleTypeController extends Controller
                 'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
-        
+
     }
 }
