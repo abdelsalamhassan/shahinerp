@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleTrademark;
 use Modules\Vms\Http\Requests\VehicleTreadmarkRequest;
 use Yajra\DataTables\Facades\DataTables;
@@ -16,7 +17,7 @@ class VehicleTrademarkController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -29,10 +30,14 @@ class VehicleTrademarkController extends Controller
         if(request()->ajax()){
             return DataTables::of($vTrademarks)
                 ->addColumn('tbl_options' , function ($vTrademark){
+                    $vehicles = Vehicle::whereHas('vehicleTrademark', function ($q) use ($vTrademark) {
+                        $q->where('vehicle_trademark_id', $vTrademark->id);
+                    })->get();
                     return'
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleTradeMarks_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              '.'
+                              '.
+                        (!count(($vehicles)) ?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="'.route('VehicleTrademarks.delete',['id' =>  $vTrademark->id]).'" >'
                         .csrf_field()
@@ -40,7 +45,7 @@ class VehicleTrademarkController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleTradeMarks">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>'
+                            </form>': '')
                         ;
                 })
                 ->rawColumns(['tbl_options'])
@@ -70,7 +75,7 @@ class VehicleTrademarkController extends Controller
                 'vehicle_trademark_en'  =>$request->vehicle_trademark_en,
                 'added_by'              =>Auth::user()->id
             ]);
-    
+
             if($vTrademark->save()){
                 //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
@@ -97,7 +102,7 @@ class VehicleTrademarkController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
@@ -156,7 +161,7 @@ class VehicleTrademarkController extends Controller
             return response()->json([
                 'success'   => true,
                 'status'    => 500,
-                'message'   => "You Can not Update This Record",                
+                'message'   => "You Can not Update This Record",
             ],500);
         }else{
                 $vehicleTrademark->vehicle_trademark_ar = $request->vehicle_trademark_ar;
@@ -190,12 +195,12 @@ class VehicleTrademarkController extends Controller
                     ],500);
                 }
            }
-       
+
     }
 
     /**
      * Remove the specified resource from storage.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function destroy(Request $request)
     {
@@ -203,6 +208,18 @@ class VehicleTrademarkController extends Controller
             abort(403);
         }
          $vehicleTrademark = VehicleTrademark::find($request->id);
+        $vehicles = Vehicle::whereHas('vehicleTrademark', function ($q) use ($request) {
+            $q->where('vehicle_trademark_id', $request->id);
+        })->get();
+
+        if (count($vehicles))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used vehicle TradeMark'),
+            ],404);
+        }
         if(!$vehicleTrademark){
             return response()->json([
                 'success'   => false,
@@ -214,10 +231,10 @@ class VehicleTrademarkController extends Controller
             return response()->json([
                 'success'   => true,
                 'status'    => 500,
-                'message'   => "You Can not Delete This Record",                
+                'message'   => "You Can not Delete This Record",
             ],500);
         }else{
-            
+
             try{
                 if($vehicleTrademark->delete()){
                     //return back()->with('success_msg','تمت عملية الحذف بنجاح');
@@ -243,6 +260,6 @@ class VehicleTrademarkController extends Controller
                 ],500);
             }
      }
-        
+
     }
 }
