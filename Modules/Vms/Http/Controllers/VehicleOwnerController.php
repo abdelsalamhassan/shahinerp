@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleOwner;
 use Modules\Vms\Http\Requests\UpdateVehicleOwnerRequest;
 use Modules\Vms\Http\Requests\VehicleOwnerRequest;
@@ -30,10 +31,12 @@ class VehicleOwnerController extends Controller
         if($request->ajax()){
             return DataTables::of($vOwners)
                 ->addColumn('options',function ($row){
+                    $vehicles = Vehicle::where('vehicle_owner_id', $row->id)->get();
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleOwner_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              ' . '
+                              ' .
+                        (!count(($vehicles)) ?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('vehicleOwner.destroy', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -41,7 +44,7 @@ class VehicleOwnerController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>';
+                            </form>':'');
                 })
                 ->rawColumns(['options'])
                 ->addIndexColumn()
@@ -161,7 +164,15 @@ class VehicleOwnerController extends Controller
             abort(403);
         }
         $vehicleOwner = VehicleOwner::find($request->id);
-
+        $vehicles = Vehicle::where('vehicle_owner_id', $request->id)->get();
+        if (count($vehicles))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used vehicle type'),
+            ],404);
+        }
         if (!$vehicleOwner) {
             return response()->json([
                 'success'   => false,
