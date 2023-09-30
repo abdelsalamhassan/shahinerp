@@ -156,7 +156,7 @@ class VehicleOwnerController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @return Response
+     * @return JsonResponse
      */
     public function destroy(Request $request)
     {
@@ -170,7 +170,7 @@ class VehicleOwnerController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   =>  __('Can not delete used vehicle type'),
+                'message'   =>  __('Can not delete used vehicle owner'),
             ],404);
         }
         if (!$vehicleOwner) {
