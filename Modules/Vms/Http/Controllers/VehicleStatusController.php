@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleStatus;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
@@ -30,10 +31,12 @@ class VehicleStatusController extends Controller
         if($request->ajax()){
             return DataTables::of($vStatuses)
                 ->addColumn('options',function ($row){
+                    $vehicles = Vehicle::where('vehicle_status_id', $row->id)->get();
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleStatus_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              ' . '
+                              ' .
+                        (!count(($vehicles)) ?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('vehicleStatus.destroy', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -41,7 +44,7 @@ class VehicleStatusController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>';
+                            </form>':'');
                 })
                 ->rawColumns(['options'])
                 ->addIndexColumn()
@@ -150,7 +153,7 @@ class VehicleStatusController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @return Response
+     * @return JsonResponse
      */
     public function destroy(Request $request)
     {
@@ -158,7 +161,15 @@ class VehicleStatusController extends Controller
             abort(403);
         }
         $vehicleStatus = VehicleStatus::find($request->id);
-
+        $vehicles = Vehicle::where('vehicle_status_id', $request->id)->get();
+        if (count($vehicles))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used vehicle status'),
+            ],404);
+        }
         if (!$vehicleStatus) {
             return response()->json([
                 'success'   => false,

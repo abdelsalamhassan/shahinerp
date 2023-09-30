@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Modules\Vms\Entities\Vehicle;
 use function compact;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -35,10 +36,13 @@ class VehicleInsurancePolicyController extends Controller
         if($request->ajax()){
             return DataTables::of($insurancePolicies)
                 ->addColumn('options',function ($row){
+                    $vehicles = Vehicle::where('vehicle_insurance_policy_id', $row->id)->get();
+
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleInsurancePolicy_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              ' . '
+                              ' .
+                        (!count($vehicles)?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('vehicleInsurancePolicy.destroy', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -46,7 +50,7 @@ class VehicleInsurancePolicyController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>';
+                            </form>':'');
                 })
                 ->editColumn('insurance_company.vehicle_insurance_company_ar', function($row)use($lang){
                     return $lang=='en'?$row->insuranceCompany->vehicle_insurance_company_en:$row->insuranceCompany->vehicle_insurance_company_ar;
@@ -161,7 +165,7 @@ class VehicleInsurancePolicyController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @return Response
+     * @return JsonResponse
      */
     public function destroy(Request $request)
     {
@@ -170,6 +174,15 @@ class VehicleInsurancePolicyController extends Controller
         }
 
         $vehicleInsurancePolicy = VehicleInsurancePolicy::find($request->id);
+        $vehicles = Vehicle::where('vehicle_insurance_policy_id', $request->id)->get();
+        if (count($vehicles))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used vehicle insurance policies'),
+            ],404);
+        }
         if (!$vehicleInsurancePolicy) {
             return response()->json([
                 'success'   => false,

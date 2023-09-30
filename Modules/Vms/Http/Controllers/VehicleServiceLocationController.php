@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleServiceLocation;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -30,10 +31,13 @@ class VehicleServiceLocationController extends Controller
         if($request->ajax()){
             return DataTables::of($vServiceLocations)
                 ->addColumn('options',function ($row){
+                    $vehicles = Vehicle::where('vehicle_service_location_id', $row->id)->get();
+
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleServiceLocation_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              ' . '
+                              ' .
+                        (!count($vehicles)?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('vehicleServiceLocation.destroy', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -41,7 +45,7 @@ class VehicleServiceLocationController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>';
+                            </form>':'');
                 })
                 ->rawColumns(['options'])
                 ->addIndexColumn()
@@ -158,7 +162,15 @@ class VehicleServiceLocationController extends Controller
             abort(403);
         }
         $vehicleServiceLocation = VehicleServiceLocation::find($request->id);
-
+        $vehicles = Vehicle::where('vehicle_service_location_id', $request->id)->get();
+        if (count($vehicles))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used vehicle sevice location'),
+            ],404);
+        }
         if (!$vehicleServiceLocation) {
             return response()->json([
                 'success'   => false,
