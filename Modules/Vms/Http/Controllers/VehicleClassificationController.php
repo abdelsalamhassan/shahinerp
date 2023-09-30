@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -16,7 +17,7 @@ class VehicleClassificationController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse Response
      */
     public function index()
     {
@@ -30,7 +31,22 @@ class VehicleClassificationController extends Controller
         if(request()->ajax()){
             return DataTables::of($vClassifications)
                 ->addColumn('tbl_options' , function ($vClassification){
-                    return 
+                    return
+                        '
+                                    <a href="'.url('vms/VehicleClassifications/'.$vClassification->id.'/edit').'" class="edit_vehicleClassifications_btn">
+                                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                          <i class="fa fa-pencil"></i>
+                                       </button>
+                                       </a>
+                                      ' . '
+                                    <form class="inline-block frm_del_vClassification"   method="post"
+                                          action="' . url('vms/VehicleClassifications/'.$vClassification->id) . '" >'
+                        . csrf_field()
+                        . method_field('delete') . '
+                                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
+                                     <i class="fa fa-trash"></i>
+                                    </button>
+                                    </form>';
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -171,12 +187,12 @@ class VehicleClassificationController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(Request $request)
+    public function destroy(VehicleClassification $vehicleClassification)
     {
         if(!Auth::user()->hasPermission('Vehicles Classifications','Delete')){
             abort(403);
         }
-        $vehicleClassification = VehicleClassification::find($request->id);
+        //$vehicleClassification = VehicleClassification::find($request->id);
         if(!$vehicleClassification){
         return response()->json([
             'success'   => false,

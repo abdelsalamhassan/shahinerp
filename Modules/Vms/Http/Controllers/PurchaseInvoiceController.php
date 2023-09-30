@@ -4,6 +4,7 @@ namespace Modules\Vms\Http\Controllers;
 
 use function back;
 use function count;
+use function Doctrine\Common\Collections\orWhere;
 use function doubleval;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -435,6 +436,7 @@ class PurchaseInvoiceController extends Controller
                     'storeItem.itemUnit',
                     'purchaseRequest',
                     'vehicle']);
+//                dd($items->get());
                 return DataTables::of($items)
                     ->addColumn('options', function ($item) use ($purchaseInvoice) {
                         if (!$purchaseInvoice->saved_by):
@@ -448,6 +450,35 @@ class PurchaseInvoiceController extends Controller
                                                </button>
                                    </form>';
                         endif;
+                    })
+//                    ->withColumn('store_item.item_type.item_type_name', function ($item) {
+//                        return $item->storeItem->itemType->item_type_name;
+//                    })
+                    ->filterColumn('storeItem.itemType.item_type_name' , function($query , $keyword){
+                        $query->whereHas('storeItem.itemType' , function($q) use($keyword){
+                            $q->where('item_type_ar','like',"%$keyword%")
+                                ->orWhere('item_type_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('storeItem.itemTrademark.trademark_name',function ($query,$keyword){
+                        $query->whereHas('storeItem.itemTrademark',function ($q)use($keyword){
+                            $q->where('item_trademark_ar','like',"%$keyword%")
+                                ->orWhere('item_trademark_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('storeItem.itemUnit.item_unit_name',function ($query,$keyword){
+                        $query->whereHas('storeItem.itemUnit',function ($q)use($keyword){
+                            $q->where('item_unit_ar','like',"%$keyword%")
+                                ->orWhere('item_unit_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('vehicle.plate_number',function ($query,$keyword){
+                        $query->whereHas('vehicle',function ($q)use($keyword){
+                            $q->where('vehicle_plate_no_en','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_char_en','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_no_ar','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_char_ar','like',"%$keyword%");
+                        });
                     })
                     ->editColumn('store_item.item_trademark.trademark_name', function ($item) {
                         if ($item->storeItem->itemTrademark):

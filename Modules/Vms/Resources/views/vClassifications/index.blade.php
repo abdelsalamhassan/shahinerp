@@ -133,7 +133,7 @@
             <div class="modal-body">
               <form id="vehicleClassificationsForm" method="POST" role="form">
                   @csrf
-                  <input type="hidden" name="vehicleClassificationsId" id="vehicleClassificationsId" class="form-control" value="0">
+                  <input type="hidden" name="vehicleClassificationsId" id="vehicleClassificationsId" class="form-control">
                 <div class="form-group">
                   <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Vehicle Classification - Arabic')}}</label>
                   <input type="text"  name="vehicle_classification_ar" class="form-control" id="vehicle_classification_ar" value=""/>
@@ -145,8 +145,10 @@
               </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="savevehicleClassifications" type="submit" form="vehicleClassificationsForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button type="button" style="background-color: #ccc; width: 80px;height: 40px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="savevehicleClassifications" type="submit" form="vehicleClassificationsForm" style="width: 80px;height: 40px;" class="btn btn-primary btn-icon-anim ">
+                  <span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+              </button>
             </div>
           </div>
         </div>
@@ -236,13 +238,15 @@
        }); 
 
         // Get Data For One Record To Update It
-        $('table#vehicleClassificationsTable').on('click', ".edit_vehicleClassifications_btn", function () {
+        $('table#vehicleClassificationsTable').on('click', ".edit_vehicleClassifications_btn", function (e) {
+            e.preventDefault();
                 var currentID = vehicleClassificationsTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: "{{route('VehicleClassifications.edit')}}",
+                    {{--url: "{{route('VehicleClassifications.edit')}}",--}}
+                    url: '{{url('vms/VehicleClassifications')}}/'+currentID+'/edit',
                     dataType: 'json',
                     type: 'GET',
                     data: {
@@ -310,8 +314,8 @@
 
 
          //Delete Record
-         $('body').on('click', '.deleteVehicleClassifications', function (e) {
-                e.preventDefault();
+         $('body').on('click', 'button.deleteVehicleClassifications', function () {
+              //  e.preventDefault();
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -323,7 +327,7 @@
                     cancelButtonText: "إلغاء",
                     closeOnConfirm: false
                 }, function (isConfirmed) {
-                    if (isConfirmed) {
+                    if(isConfirmed) {
                         let actionUrl = clickedButton.closest('form').attr('action');
                         $.ajax({
                           headers: {

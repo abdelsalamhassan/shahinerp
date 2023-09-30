@@ -1352,7 +1352,7 @@
               $('div#vehicleModal').modal();
           });
 
-          /////////////////////////////////////////////////////////
+          ////////////////////////////////////////////////////////////
           $('#addExternalVehicle').click(function (e) {
               e.preventDefault();
               $("#externalVehicleForm")[0].reset();
