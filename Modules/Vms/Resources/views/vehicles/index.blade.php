@@ -870,8 +870,6 @@
 
     <script>
       $(document).ready(function(){
-
-
           //Yajra Table
           let vehicleTbl = initiaizeVehicleDataTable('table#vehicles_table','vehiclesTable');
 
@@ -1025,6 +1023,7 @@
               }
               return null;
           }
+
           $('#addVehicle').click(function (e) {
               e.preventDefault();
               $("#vehicleForm")[0].reset();

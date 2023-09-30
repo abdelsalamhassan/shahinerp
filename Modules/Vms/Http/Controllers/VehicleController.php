@@ -1008,14 +1008,14 @@ class VehicleController extends Controller
                 return response()->json(compact(['status','message','errors']));
             }
 
-            $vehicleAttachments   = Vehicle::find($request->vehicle_id)->attachments()->latest()->get();
-            $vehicleAttachments->load(['attachmentType','user']);
-            if(count($vehicleAttachments)){
+            $vehicleAttachments   = Vehicle::find($request->vehicle_id)->attachments()->with(['attachmentType','user'])->latest()->get();
+//            $vehicleAttachments->load(['attachmentType','user']);
+            /*if(count($vehicleAttachments)){*/
                 $status  = 1;
                 $message = 'Data has been retrieved successfully';
-            }else{
+            /*}else{
                 $message = 'Data has not been found';
-            }
+            }*/
             return response()->json(compact(['status','message','vehicleAttachments']));
         }else{
             abort(404);
@@ -1094,14 +1094,14 @@ class VehicleController extends Controller
                 return response()->json(compact(['status','message','errors']));
             }
 
-            $vehicleAccessories   = Vehicle::find($request->vehicle_id)->accessories()->latest()->get();
-            $vehicleAccessories->load(['accessoryType','user']);
-            if(count($vehicleAccessories)){
+            $vehicleAccessories   = Vehicle::find($request->vehicle_id)->accessories()->with(['accessoryType','user'])->latest()->get();
+//            $vehicleAccessories->load(['accessoryType','user']);
+            /*if(count($vehicleAccessories)){*/
                 $status  = 1;
                 $message = 'Data has been retrieved successfully';
-            }else{
+            /*}else{
                 $message = 'Data has not been found';
-            }
+            }*/
             return response()->json(compact(['status','message','vehicleAccessories']));
         }else{
             abort(404);
@@ -1169,14 +1169,14 @@ class VehicleController extends Controller
                 return response()->json(compact(['status','message','errors']));
             }
 
-            $vehicleKeys   = Vehicle::find($request->vehicle_id)->keys()->latest()->get();
-            $vehicleKeys->load(['keyType','keyHolder','user']);
-            if(count($vehicleKeys)){
+            $vehicleKeys   = Vehicle::find($request->vehicle_id)->keys()->with(['keyType','keyHolder','user'])->latest()->get();
+//            $vehicleKeys->load(['keyType','keyHolder','user']);
+            /*if(count($vehicleKeys)){*/
                 $status  = 1;
                 $message = 'Data has been retrieved successfully';
-            }else{
+            /*}else{
                 $message = 'Data has not been found';
-            }
+            }*/
             return response()->json(compact(['status','message','vehicleKeys']));
         }else{
             abort(404);
