@@ -5,6 +5,7 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -16,7 +17,7 @@ class VehicleDriverController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -29,10 +30,13 @@ class VehicleDriverController extends Controller
         if(request()->ajax()){
             return DataTables::of($vDrivers)
                 ->addColumn('tbl_options' , function ($vDriver){
+                    $vehicles = Vehicle::where('vehicle_driver_id', $vDriver->id)->get();
+
                     return'
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleDrivers_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              '.'
+                              '.
+                        (!count($vehicles)?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="'.route('VehicleDrivers.delete',['id' =>  $vDriver->id]).'" >'
                         .csrf_field()
@@ -40,7 +44,7 @@ class VehicleDriverController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleDrivers">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>'
+                            </form>':'')
                         ;
                 })
                 ->rawColumns(['tbl_options'])
@@ -76,7 +80,7 @@ class VehicleDriverController extends Controller
                 'employee_mobile_number'    =>$request->employee_mobile_number,
                 'added_by'                  =>Auth::user()->id
             ]);
-    
+
             if($vDriver->save()){
                // return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                return response()->json([
@@ -201,7 +205,7 @@ class VehicleDriverController extends Controller
                 'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
-        
+
     }
 
     /**
@@ -214,6 +218,15 @@ class VehicleDriverController extends Controller
             abort(403);
         }
         $vehicleDriver = VehicleDriver::find($request->id);
+        $vehicles = Vehicle::where('vehicle_driver_id', $request->id)->get();
+        if (count($vehicles))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used vehicle driver'),
+            ],404);
+        }
         if(!$vehicleDriver){
             return response()->json([
                 'success'   => false,
@@ -248,6 +261,6 @@ class VehicleDriverController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-       
+
     }
 }

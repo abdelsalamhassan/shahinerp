@@ -284,7 +284,7 @@ $(document).ready(function(){
     $('body').on('click','button.btn_vehicle_attachments',function (e) {
         attachments_table.clear().draw();
         $('button.btn_options_popover').popover('hide');
-        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
+        var id                  = parseInt($(this).closest('table').DataTable().row($(this).closest("tr").find('td:eq(0)')).data().id);
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#attachment_vehicle_id').val(id);
         var attachement_modal   = $('div#vehicle_attachment_modal').modal();
@@ -319,7 +319,7 @@ $(document).ready(function(){
     $('body').on('click','button.btn_vehicle_accessories',function (e) {
         accessories_table.clear().draw();
         $('button.btn_options_popover').popover('hide');
-        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
+        var id                  = parseInt($(this).closest('table').DataTable().row($(this).closest("tr").find('td:eq(0)')).data().id);
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#accessory_vehicle_id').val(id);
         var accessories_modal   = $('div#vehicle_accessories_modal').modal();
@@ -354,7 +354,7 @@ $(document).ready(function(){
     $('body').on('click','button.btn_vehicle_keys',function (e) {
         keys_table.clear().draw();
         $('button.btn_options_popover').popover('hide');
-        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
+        var id                  = parseInt($(this).closest('table').DataTable().row($(this).closest("tr").find('td:eq(0)')).data().id);
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#key_vehicle_id').val(id);
         var accessories_modal   = $('div#vehicle_keys_modal').modal();
