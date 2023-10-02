@@ -1055,7 +1055,8 @@
               $('input#vehicle_periodic_inspection_end_date').val('');
               $('input#vehicle_balance_card_start_date').val('');
               $('input#vehicle_balance_card_end_date').val('');
-              $('input#vehicle_working_status').val('');
+              if(!$('input#vehicle_working_status').is(':checked'))
+                  $('input#vehicle_working_status').trigger('click');
               $('input#vehicle_current_price').val('');
               $('input#vehicle_serial_number').val('');
               $('input#vehicle_notes').text('');
@@ -1118,7 +1119,8 @@
                           $('input#vehicle_periodic_inspection_end_date').val('');
                           $('input#vehicle_balance_card_start_date').val('');
                           $('input#vehicle_balance_card_end_date').val('');
-                          $('input#vehicle_working_status').val('');
+                          if(!$('input#vehicle_working_status').is(':checked'))
+                              $('input#vehicle_working_status').trigger('click');
                           $('input#vehicle_current_price').val('');
                           $('input#vehicle_serial_number').val('');
                           $('input#vehicle_notes').text('');
@@ -1266,7 +1268,6 @@
                   success: function (data) {
                       if (data.success) {
                           $('#externalVehicleForm')[0].reset();
-                          //this.reset();
                           $('input#externalVehicle_id').val('');
 
                           $('select#ex_vehicle_type_id').trigger('change');
@@ -1285,7 +1286,7 @@
                           {
                               $('#externalVehicleModal').modal('hide');
                           }
-                           externalVehiclesTbl.draw();
+                          externalVehiclesTbl.draw();
                           showSuccess("Success", data.message);
                       }
                   },
@@ -1342,6 +1343,10 @@
                   }
               });
               $('div#externalVehicleModal').modal();
+          });
+
+          $('.modal').on('show.bs.modal', function(){
+              $('button.btn_options_popover').popover('hide');
           });
       });
     </script>
