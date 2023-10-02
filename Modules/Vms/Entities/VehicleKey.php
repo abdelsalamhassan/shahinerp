@@ -5,6 +5,7 @@ namespace Modules\Vms\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class VehicleKey extends Model
 {
@@ -17,6 +18,12 @@ class VehicleKey extends Model
         'notes',
         'added_by'
     ];
+
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function keyType(){
         return $this->belongsTo(VehicleKeyType::class,'key_type_id');

@@ -462,7 +462,7 @@ $(document).ready(function(){
                 },
                 success: function(result){
                     if(result.status){
-                        if(result.vehicleAttachments){
+                        if(result.vehicleAccessories){
                             reload_vehicle_accessories_table(result.vehicleAccessories);
                             $('select#accessory_type_id').val( $('select#accessory_type_id option:first').attr('value'));
                             $('select#accessory_quantity').val(1);
@@ -615,6 +615,7 @@ function reload_vehicle_accessories_table(vehicle_accessories){
     var accessories_table   = $('table#vehicles_accessories_table').DataTable();
     accessories_table.clear();
     if(typeof(vehicle_accessories) != "undefined" && vehicle_accessories.length > 0){
+        console.log(vehicle_accessories)
         for(idx in vehicle_accessories){
             accessories_table.row.add([
                 serial++,
