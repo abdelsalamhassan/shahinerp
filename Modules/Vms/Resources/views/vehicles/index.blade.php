@@ -1131,6 +1131,8 @@
                               $('#vehicleModal').modal('hide');
                           }
                           vehicleTbl.draw();
+                          soldVehiclesTbl.draw();
+                          stolenVehiclesTbl.draw();
                           showSuccess("Success", data.message);
                       }
                   },
