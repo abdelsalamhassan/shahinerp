@@ -1069,6 +1069,7 @@
               e.preventDefault();
               var formData = new FormData($('#vehicleForm')[0]);
               let vehicle_id = parseInt($('input#vehicle_id').val());
+              console.log( $("input[name = 'name']").val());
               // check if had value assign to method PUT ( update route )
               if (!isNaN(vehicle_id) && vehicle_id > 0) {
                   formData.append('_method', 'PUT');
@@ -1203,6 +1204,7 @@
                           if($('input#vehicle_working_status').is(':checked'))
                              $('input#vehicle_working_status').trigger('click');
                       }
+
                       $('input#vehicle_current_price').val(data.vehicle_current_price);
                       $('input#vehicle_serial_number').val(data.vehicle_serial_number);
                       $('input#vehicle_notes').text(data.vehicle_notes);

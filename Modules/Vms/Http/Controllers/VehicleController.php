@@ -739,6 +739,7 @@ class VehicleController extends Controller
                 $vehicle->vehicle_balance_card_start_date = $request->vehicle_balance_card_start_date;
                 $vehicle->vehicle_balance_card_end_date = $request->vehicle_balance_card_end_date;
             }
+           // dd($vehicle);
 //            $vehicle->vehicle_added_by                     = Auth::user()->id;
             $vehicle->save();
             $vehicle_modified_array = $vehicle->toArray();

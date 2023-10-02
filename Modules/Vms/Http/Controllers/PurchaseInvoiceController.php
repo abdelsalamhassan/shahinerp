@@ -36,6 +36,7 @@ use Modules\Vms\Http\Requests\PurchaseInvoiceItemRequest;
 use Modules\Vms\Http\Requests\PurchaseInvoiceRequest;
 use Modules\Vms\Http\Requests\PurchaseInvoiceServiceRequest;
 use Modules\Vms\Http\Requests\SavePurchaseInvoiceRequest;
+use Modules\Vms\Http\Requests\UpdatePurchaseInvoiceRequest;
 use function redirect;
 use function round;
 use Yajra\DataTables\DataTables;
@@ -436,7 +437,6 @@ class PurchaseInvoiceController extends Controller
                     'storeItem.itemUnit',
                     'purchaseRequest',
                     'vehicle']);
-//                dd($items->get());
                 return DataTables::of($items)
                     ->addColumn('options', function ($item) use ($purchaseInvoice) {
                         if (!$purchaseInvoice->saved_by):
@@ -451,9 +451,6 @@ class PurchaseInvoiceController extends Controller
                                    </form>';
                         endif;
                     })
-//                    ->withColumn('store_item.item_type.item_type_name', function ($item) {
-//                        return $item->storeItem->itemType->item_type_name;
-//                    })
                     ->filterColumn('storeItem.itemType.item_type_name' , function($query , $keyword){
                         $query->whereHas('storeItem.itemType' , function($q) use($keyword){
                             $q->where('item_type_ar','like',"%$keyword%")
@@ -587,7 +584,7 @@ class PurchaseInvoiceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request,PurchaseInvoice $purchaseInvoice)
+    public function update(UpdatePurchaseInvoiceRequest $request,PurchaseInvoice $purchaseInvoice)
     {
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
