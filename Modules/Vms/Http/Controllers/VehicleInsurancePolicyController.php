@@ -79,7 +79,7 @@ class VehicleInsurancePolicyController extends Controller
         $insurancePolicy->start_date            = $request->start_date;
         $insurancePolicy->expiry_date           = $request->expiry_date;
         $insurancePolicy->added_by              = $request->user()->id;
-//
+
         try {
             if($insurancePolicy->save()){
                 return response()->json([

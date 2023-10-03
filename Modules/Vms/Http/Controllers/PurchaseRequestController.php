@@ -47,14 +47,14 @@ class PurchaseRequestController extends Controller
             return DataTables::of($purchaseRequests)
                 ->addColumn('tbl_options' , function ($purchaseRequest){
                     $options = '
-                    <a href="'.url('/vms/PurchaseRequests/').'/'.$purchaseRequest->id.'" target="_blank">
+                    <a href="'.url('/vms/PurchaseRequests').'/'.$purchaseRequest->id.'" target="_blank">
                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                             <i class="fa fa-folder-open"></i>
                         </button>
                     </a>
                      ';
                     if($purchaseRequest->request_attachment){
-                        $options .='<a href="'.url('/vms/PurchaseRequests/').$purchaseRequest->id.'/download" target="_blank">
+                        $options .='<a href="'.url('/vms/PurchaseRequests').'/'.$purchaseRequest->id.'/download" target="_blank">
                             <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                 <i class="fa fa-download"></i>
                             </button>
@@ -173,7 +173,7 @@ class PurchaseRequestController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء', 
+                'message'   => 'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء',
                 ],500);
         }
         if(Auth::user()->id == $purchaseRequest->user->id){
@@ -183,9 +183,9 @@ class PurchaseRequestController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => 'تم حفظ طلب الشراء مسبقا', 
+                    'message'   => 'تم حفظ طلب الشراء مسبقا',
                     ],500);
-                
+
             }
             $purchaseRequest->is_saved = true;
             $purchaseRequest->saved_at = date('Y-m-d H:i:s');
@@ -205,7 +205,7 @@ class PurchaseRequestController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => 'فشلت عملية حفظ طلب الشراء', 
+                    'message'   => 'فشلت عملية حفظ طلب الشراء',
                     ],500);
             }
         }
@@ -215,9 +215,9 @@ class PurchaseRequestController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'طلب الشراء غير خاص بك', 
+                'message'   => 'طلب الشراء غير خاص بك',
                 ],500);
-            
+
         }
     }
 
@@ -250,7 +250,7 @@ class PurchaseRequestController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا', 
+                'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا',
                 ],500);
             }
             $purchaseRequest->is_stores_approved = $request->is_approved;
@@ -264,7 +264,7 @@ class PurchaseRequestController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا', 
+                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا',
                     ],500);
             }
             $purchaseRequest->is_purchases_approved = $request->is_approved;
@@ -278,7 +278,7 @@ class PurchaseRequestController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا', 
+                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا',
                     ],500);
             }
             $purchaseRequest->is_finance_approved = $request->is_approved;
@@ -293,7 +293,7 @@ class PurchaseRequestController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا', 
+                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا',
                     ],500);
             }
             $purchaseRequest->is_cfo_approved = $request->is_approved;
@@ -308,7 +308,7 @@ class PurchaseRequestController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا', 
+                    'message'   => 'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا',
                     ],500);
             }
             $purchaseRequest->is_approved = $request->is_approved;
@@ -330,9 +330,9 @@ class PurchaseRequestController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'فشلت عملية تعديل حالة الموافقة طلب الشراء', 
+                'message'   => 'فشلت عملية تعديل حالة الموافقة طلب الشراء',
                 ],500);
-            
+
         }
     }
 
@@ -352,7 +352,7 @@ class PurchaseRequestController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'تمت إضافة المرفق مسبقا ', 
+                'message'   => 'تمت إضافة المرفق مسبقا ',
                 ],500);
         }
 
@@ -361,7 +361,7 @@ class PurchaseRequestController extends Controller
             if($filePath){
 
                 $purchaseRequest->request_attachment = $filePath;
-               
+
                 if($purchaseRequest->save()){
                   //  return back()->with('success_msg','تمت إضافة المرفق بنجاح');
                     return response()->json([
@@ -397,7 +397,7 @@ class PurchaseRequestController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
@@ -730,7 +730,7 @@ class PurchaseRequestController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-       
+
     }
 
     public function deleteService(PurchaseRequestService $purchaseRequestService){
@@ -764,6 +764,6 @@ class PurchaseRequestController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-        
+
     }
 }
