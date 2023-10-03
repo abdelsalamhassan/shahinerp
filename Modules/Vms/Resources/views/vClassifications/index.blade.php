@@ -245,8 +245,8 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    {{--url: "{{route('VehicleClassifications.edit')}}",--}}
-                    url: '{{url('vms/VehicleClassifications')}}/'+currentID+'/edit',
+                    url: "{{route('VehicleClassifications.edit')}}",
+                    {{--url: '{{url('vms/VehicleClassifications')}}/'+currentID+'/edit',--}}
                     dataType: 'json',
                     type: 'GET',
                     data: {
@@ -282,6 +282,7 @@
             $.ajax({
             type: 'post',
             url : (!isNaN(vehicleClassificationsId)) && vehicleClassificationsId > 0 ? '{{ route('VehicleClassifications.update')}}' : "{{ route('VehicleClassifications.store') }}" ,
+            {{--url: (!isNaN(vehicleClassificationsId)) && vehicleClassificationsId > 0 ? '{{ url('vms/VehicleClassifications')}}/'+vehicleClassificationsId : "{{ route('VehicleClassifications.store') }}",--}}
             data: {
                 '_token'                     : "{{csrf_token()}}" ,
                 'id'                         : $("input[name = 'vehicleClassificationsId']").val(),

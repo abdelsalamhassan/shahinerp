@@ -50,6 +50,7 @@ return [
     'vehicle_updating_failed'                        => 'فشلت عملية تعديل المركبة',
     'external_vehicle_updated_successfully'                        => 'تمت عملية تعديل المركبة الخارجية بنجاح',
     'external_vehicle_updating_failed'                        => 'فشلت عملية تعديل المركبة الخارجية',
+    'added_successfully'                        => 'تمت عملية الاضافة بنجاح',
     'updated_successfully'              => 'تمت عملية التعديل بنجاح',
     'update_failed'                     => 'فشلت عملية التعديل',
     'deleted_successfully'              => 'تمت عملية الحذف بنجاح',

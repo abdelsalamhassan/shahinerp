@@ -33,14 +33,13 @@ class VehicleClassificationController extends Controller
                 ->addColumn('tbl_options' , function ($vClassification){
                     return
                         '
-                                    <a href="'.url('vms/VehicleClassifications/'.$vClassification->id.'/edit').'" class="edit_vehicleClassifications_btn">
-                                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn">
                                           <i class="fa fa-pencil"></i>
                                        </button>
-                                       </a>
+                                        
                                       ' . '
                                     <form class="inline-block frm_del_vClassification"   method="post"
-                                          action="' . url('vms/VehicleClassifications/'.$vClassification->id) . '" >'
+                                          action="' . route('VehicleClassifications.destroy', ['id' => $vClassification->id]) . '" >'
                         . csrf_field()
                         . method_field('delete') . '
                                     <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
@@ -130,7 +129,7 @@ class VehicleClassificationController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update( VehicleClassificationRequest $request)
+    public function update(VehicleClassificationRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Classifications','Update')){
             abort(403);
@@ -187,12 +186,12 @@ class VehicleClassificationController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleClassification $vehicleClassification)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Classifications','Delete')){
             abort(403);
         }
-        //$vehicleClassification = VehicleClassification::find($request->id);
+        $vehicleClassification = VehicleClassification::find($request->id);
         if(!$vehicleClassification){
         return response()->json([
             'success'   => false,

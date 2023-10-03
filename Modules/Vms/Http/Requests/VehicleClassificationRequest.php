@@ -16,7 +16,7 @@ class VehicleClassificationRequest extends FormRequest
     public function rules()
     {
         return [
-            'vehicleClassificationsId'            =>'required|integer|exists:vehicle_classifications,id',
+           // 'vehicleClassificationsId'            =>'required|integer|exists:vehicle_classifications,id',
             'vehicle_classification_ar' =>[
                 'required',
                 'max:190',

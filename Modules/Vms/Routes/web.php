@@ -99,9 +99,9 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('VehicleClassifications','VehicleClassificationController@index');
     Route::post('VehicleClassifications','VehicleClassificationController@store')->name('VehicleClassifications.store');
-    Route::get('VehicleClassifications/{vehicleClassification}/edit','VehicleClassificationController@edit')->name('VehicleClassifications.edit');
+    Route::get('VehicleClassifications/edit','VehicleClassificationController@edit')->name('VehicleClassifications.edit');
     Route::put('VehicleClassifications','VehicleClassificationController@update')->name('VehicleClassifications.update');
-    Route::delete('VehicleClassifications/{vehicleClassifications}','VehicleClassificationController@destroy')->name('VehicleClassifications.delete');
+    Route::delete('VehicleClassifications','VehicleClassificationController@destroy')->name('VehicleClassifications.destroy');
     //</editor-fold>
 
     /*Vehicles Insurance Policies*/
