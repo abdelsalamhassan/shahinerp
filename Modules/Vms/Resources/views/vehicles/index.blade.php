@@ -1070,12 +1070,10 @@
               e.preventDefault();
               var formData = new FormData($('#vehicleForm')[0]);
               let vehicle_id = parseInt($('input#vehicle_id').val());
-              console.log( $("input[name = 'name']").val());
               // check if had value assign to method PUT ( update route )
               if (!isNaN(vehicle_id) && vehicle_id > 0) {
                   formData.append('_method', 'PUT');
                }
-              // console.log(vehicle_id);
 
               $.ajax({
                   headers: {
@@ -1083,7 +1081,6 @@
                   },
                   data:formData, //get all values from Form and then pass this Form to URL.
                   url: (!isNaN(vehicle_id)) && vehicle_id > 0 ? '{{ url('vms/Vehicles')}}/'+vehicle_id : "{{ route('Vehicle.store') }}",
-                  {{--url: (!isNaN(vehicle_id)) && vehicle_id > 0 ? '{{ route('Vehicle.update')}}' : "{{ route('Vehicle.store') }}",--}}
                   type:"POST",
                   dataType:'json',
                   processData: false,
@@ -1092,7 +1089,6 @@
                   success: function (data) {
                       if (data.success) {
                           $('#vehicleForm')[0].reset();
-                          //this.reset();
                           $('input#vehicle_id').val('');
 
                           $('select#vehicle_type_id').trigger('change');

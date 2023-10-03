@@ -214,7 +214,7 @@ class VehicleClassificationController extends Controller
                         'status'    => 200,
                         'message'   => __('vms::vehicle.Record has been deleted successfully'),
                     ],200);
-                }else{
+                } else{
                 // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                     return response()->json([
                         'success'   => false,
