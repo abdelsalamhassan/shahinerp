@@ -739,6 +739,7 @@ class VehicleController extends Controller
                 $vehicle->vehicle_balance_card_start_date = $request->vehicle_balance_card_start_date;
                 $vehicle->vehicle_balance_card_end_date = $request->vehicle_balance_card_end_date;
             }
+            $vehicle->save();
             $vehicle_modified_array = $vehicle->toArray();
             $vehicle_modifications  = array_diff_assoc($vehicle_modified_array,$vehicl_array_org);
             foreach ($vehicle_modifications as $col_name=>$new_val){

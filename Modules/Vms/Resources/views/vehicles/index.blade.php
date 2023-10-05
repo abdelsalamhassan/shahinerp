@@ -627,7 +627,7 @@
                     <input type="hidden" name="externalVehicle_id" id="externalVehicle_id" class="form-control">
                     <div class="form-body">
                         <div class="row">
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_type_id')}}</label>
                                 <select name="ex_vehicle_type_id" id="ex_vehicle_type_id" class="select2 optional" required>
                                     <option value=""></option>
@@ -637,7 +637,7 @@
                                     @endforelse
                                 </select>
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
                                 <select name="ex_vehicle_trademark_id" id="ex_vehicle_trademark_id" class="select2 optional" required>
                                     <option value=""></option>
@@ -647,7 +647,9 @@
                                     @endforelse
                                 </select>
                             </div>
-                            <div class="form-group col-md-4">
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_model_id')}}</label>
                                 <select name="ex_vehicle_model_id" id="ex_vehicle_model_id" class="select2 optional" required>
                                     <option value=""></option>
@@ -657,7 +659,7 @@
                                     @endforelse
                                 </select>
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_color_id')}}</label>
                                 <div class="row">
                                     <div class="col-md-10">
@@ -693,7 +695,7 @@
                             </div>--}}
                         </div>
                         <div class="row">
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_en')}}</label>
                                 <div class="row">
                                     <div class="col-md-6">
@@ -706,7 +708,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_ar')}}</label>
                                 <div class="row">
                                     <div class="col-md-6">
@@ -719,11 +721,13 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             {{--<div class="form-group col-md-2">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_GPS_serial')}}</label>
                                 <input name="ex_vehicle_GPS_serial" type="text" class="form-control input-sm" value="{{ old('vehicle_GPS_serial') }}" >
                             </div>--}}
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-9">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
                                 <select name="ex_vehicle_driver_id" id="ex_vehicle_driver_id" class="select2 optional" >
                                     <option value=""></option>
@@ -732,7 +736,7 @@
                                     @empty
                                     @endforelse
                                 </select>
-                            </div>
+                        </div>
                             {{--<div class="form-group col-md-2">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_service_location_id')}}</label>
                                 <select name="ex_vehicle_service_location_id" id="ex_vehicle_service_location_id" class="select2optional" >
