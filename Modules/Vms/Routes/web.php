@@ -99,15 +99,15 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('VehicleClassifications','VehicleClassificationController@index');
     Route::post('VehicleClassifications','VehicleClassificationController@store')->name('VehicleClassifications.store');
-    Route::get('editVehicleClassifications','VehicleClassificationController@edit')->name('VehicleClassifications.edit');
+    Route::get('VehicleClassifications/edit','VehicleClassificationController@edit')->name('VehicleClassifications.edit');
     Route::put('VehicleClassifications','VehicleClassificationController@update')->name('VehicleClassifications.update');
-    Route::delete('deleteVehicleClassifications','VehicleClassificationController@destroy')->name('VehicleClassifications.delete');
+    Route::delete('VehicleClassifications','VehicleClassificationController@destroy')->name('VehicleClassifications.destroy');
     //</editor-fold>
 
     /*Vehicles Insurance Policies*/
     //<editor-fold>
     Route::get('VehicleInsurancePolicies','VehicleInsurancePolicyController@index')->name('vehicleInsurancePolicy.index');
-    Route::post('VehicleInsurancePolicies','VehicleInsurancePolicyController@store')->name('vehicleInsurancePolicy.store');
+    Route:: post('VehicleInsurancePolicies','VehicleInsurancePolicyController@store')->name('vehicleInsurancePolicy.store');
     Route::get('VehicleInsurancePolicies/edit','VehicleInsurancePolicyController@edit')->name('vehicleInsurancePolicy.edit');
     Route::put('VehicleInsurancePolicies','VehicleInsurancePolicyController@update')->name('vehicleInsurancePolicy.update');
     Route::delete('VehicleInsurancePolicies','VehicleInsurancePolicyController@destroy')->name('vehicleInsurancePolicy.destroy');

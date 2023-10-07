@@ -50,6 +50,7 @@ return [
     'vehicle_updating_failed'                        => 'فشلت عملية تعديل المركبة',
     'external_vehicle_updated_successfully'                        => 'تمت عملية تعديل المركبة الخارجية بنجاح',
     'external_vehicle_updating_failed'                        => 'فشلت عملية تعديل المركبة الخارجية',
+    'added_successfully'                        => 'تمت عملية الاضافة بنجاح',
     'updated_successfully'              => 'تمت عملية التعديل بنجاح',
     'update_failed'                     => 'فشلت عملية التعديل',
     'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
@@ -65,6 +66,7 @@ return [
     'created_by' => 'أضيف بواسطة',
     'created_at' => 'تاريخ الانشاء',
     'update' => 'تعديل',
+    'can_not_delete_used_vehicleColor' => 'لا يمكن حذف لون مستخدم سابقا لمركبة',
 
 
     //Vehicles Services Locations
@@ -594,6 +596,7 @@ return [
 //////////////////////Authorizations ///////////////////////////
 'Vehicle Authorizations' => 'التفاويض على المركبات',
 'Add New Authorizations' => 'إضافة تفويض جديد',
+'editing_auth_data' => 'تعديل بيانات تفويض',
 'Vehicle Number'         => 'رقم المركبة',
 'Driver Name'            => 'إسم السائق',
 'Start Date'             => 'تاريخ البداية' ,
@@ -623,7 +626,6 @@ return [
 'Violation Date'          => 'تاريخ المخالفة',
 'Violation Value'         => 'قيمة المخالفة',
 'Paied Status'            => 'حالة السداد',
-'Add New Violation'       => 'إضافة مخالفه جديده',
 'Violations Traffic'      => 'المخالفات المرورية',
 'Not Paied'                => 'غير مسددة',
 'Paied'                    => 'مسددة',

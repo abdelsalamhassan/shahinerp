@@ -6,7 +6,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title" id="modalHeading"></h5>
+                    <h5 class="modal-title" id="tripModalHeading"></h5>
                 </div>
                 <!--  <div class="modal-body" > --!>
                       <!-- Form Row -->
@@ -17,7 +17,7 @@
                                 <div class="la-anim-1"></div>
                             </div>
 
-                            <div   >
+                            <div >
                                 <div  class="panel-body">
                                     <div class="form-wrap">
                                         <div class="form-body">
@@ -83,8 +83,8 @@
                 </div>
                 <!-- /Form Row -->
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn1" form="tripForm" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                    <button type="submit" id="saveBtn1" form="tripForm" style="height: 40px;width: 130px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="button" style="height: 40px;width: 90px;" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -195,7 +195,7 @@
                     $('input#trip_date').val('');
                     $('input#total_weight').val('');
 
-                    $("#modalHeading").html("{{__('vms::vehicle.adding_trip')}}");
+                    $("#tripModalHeading").html("{{__('vms::vehicle.adding_trip')}}");
                     $("#saveBtn1").html(" {{__('vms::vehicle.add_data')}}");
                     $('#tripModel').modal('show');
                 });

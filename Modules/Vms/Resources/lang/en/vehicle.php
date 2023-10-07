@@ -55,11 +55,16 @@ return [
 
 
     //Vehicles Colors
+    'adding_vehicleColor' => 'Adding VehicleColor',
+    'vehicles_colors' => 'vehicles Colors',
+    'edit_vehicleColor' => 'Edit VehicleColor',
     'vehicle_color_ar' => 'Vehicle Color AR',
     'vehicle_color_en' => 'Vehicle Color EN',
     'vehicle_color_hex' => 'Vehicle Color HEX',
     'created_by' => 'Created BY',
     'created_at' => 'Created AT',
+    'can_not_delete_used_vehicleColor' => 'Can Not Delete Used VehicleColor',
+    'update' => 'تعديل',
 
 
     //Vehicles Services Locations
@@ -551,6 +556,8 @@ return [
 //////////////////////Authorizations ///////////////////////////
 'Vehicle Authorizations' => 'Vehicle Authorizations',
 'Add New Authorizations' => 'Add New Authorizations',
+'editing_auth_data' => 'Editing Authorizations Data',
+'update' => 'Update',
 'Vehicle Number'         => 'Vehicle Number',
 'Driver Name'            => 'Driver Name',
 'Start Date'             => 'Start Date' ,

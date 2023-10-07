@@ -35,6 +35,7 @@ use Modules\Vms\Http\Requests\PurchaseInvoiceItemRequest;
 use Modules\Vms\Http\Requests\PurchaseInvoiceRequest;
 use Modules\Vms\Http\Requests\PurchaseInvoiceServiceRequest;
 use Modules\Vms\Http\Requests\SavePurchaseInvoiceRequest;
+use Modules\Vms\Http\Requests\UpdatePurchaseInvoiceRequest;
 use function redirect;
 use function round;
 use Yajra\DataTables\DataTables;
@@ -449,6 +450,32 @@ class PurchaseInvoiceController extends Controller
                                    </form>';
                         endif;
                     })
+                    ->filterColumn('storeItem.itemType.item_type_name' , function($query , $keyword){
+                        $query->whereHas('storeItem.itemType' , function($q) use($keyword){
+                            $q->where('item_type_ar','like',"%$keyword%")
+                                ->orWhere('item_type_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('storeItem.itemTrademark.trademark_name',function ($query,$keyword){
+                        $query->whereHas('storeItem.itemTrademark',function ($q)use($keyword){
+                            $q->where('item_trademark_ar','like',"%$keyword%")
+                                ->orWhere('item_trademark_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('storeItem.itemUnit.item_unit_name',function ($query,$keyword){
+                        $query->whereHas('storeItem.itemUnit',function ($q)use($keyword){
+                            $q->where('item_unit_ar','like',"%$keyword%")
+                                ->orWhere('item_unit_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('vehicle.plate_number',function ($query,$keyword){
+                        $query->whereHas('vehicle',function ($q)use($keyword){
+                            $q->where('vehicle_plate_no_en','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_char_en','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_no_ar','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_char_ar','like',"%$keyword%");
+                        });
+                    })
                     ->editColumn('store_item.item_trademark.trademark_name', function ($item) {
                         if ($item->storeItem->itemTrademark):
                             return $item->storeItem->itemTrademark->trademark_name;
@@ -556,7 +583,7 @@ class PurchaseInvoiceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request,PurchaseInvoice $purchaseInvoice)
+    public function update(UpdatePurchaseInvoiceRequest $request,PurchaseInvoice $purchaseInvoice)
     {
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);

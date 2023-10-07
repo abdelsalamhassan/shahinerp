@@ -627,7 +627,7 @@
                     <input type="hidden" name="externalVehicle_id" id="externalVehicle_id" class="form-control">
                     <div class="form-body">
                         <div class="row">
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_type_id')}}</label>
                                 <select name="ex_vehicle_type_id" id="ex_vehicle_type_id" class="select2 optional" required>
                                     <option value=""></option>
@@ -637,7 +637,7 @@
                                     @endforelse
                                 </select>
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
                                 <select name="ex_vehicle_trademark_id" id="ex_vehicle_trademark_id" class="select2 optional" required>
                                     <option value=""></option>
@@ -647,7 +647,9 @@
                                     @endforelse
                                 </select>
                             </div>
-                            <div class="form-group col-md-4">
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_model_id')}}</label>
                                 <select name="ex_vehicle_model_id" id="ex_vehicle_model_id" class="select2 optional" required>
                                     <option value=""></option>
@@ -657,7 +659,7 @@
                                     @endforelse
                                 </select>
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_color_id')}}</label>
                                 <div class="row">
                                     <div class="col-md-10">
@@ -693,7 +695,7 @@
                             </div>--}}
                         </div>
                         <div class="row">
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_en')}}</label>
                                 <div class="row">
                                     <div class="col-md-6">
@@ -706,7 +708,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_ar')}}</label>
                                 <div class="row">
                                     <div class="col-md-6">
@@ -719,11 +721,13 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             {{--<div class="form-group col-md-2">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_GPS_serial')}}</label>
                                 <input name="ex_vehicle_GPS_serial" type="text" class="form-control input-sm" value="{{ old('vehicle_GPS_serial') }}" >
                             </div>--}}
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-9">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
                                 <select name="ex_vehicle_driver_id" id="ex_vehicle_driver_id" class="select2 optional" >
                                     <option value=""></option>
@@ -732,7 +736,7 @@
                                     @empty
                                     @endforelse
                                 </select>
-                            </div>
+                        </div>
                             {{--<div class="form-group col-md-2">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_service_location_id')}}</label>
                                 <select name="ex_vehicle_service_location_id" id="ex_vehicle_service_location_id" class="select2optional" >
@@ -1074,7 +1078,6 @@
               if (!isNaN(vehicle_id) && vehicle_id > 0) {
                   formData.append('_method', 'PUT');
                }
-              // console.log(vehicle_id);
 
               $.ajax({
                   headers: {
@@ -1082,7 +1085,6 @@
                   },
                   data:formData, //get all values from Form and then pass this Form to URL.
                   url: (!isNaN(vehicle_id)) && vehicle_id > 0 ? '{{ url('vms/Vehicles')}}/'+vehicle_id : "{{ route('Vehicle.store') }}",
-                  {{--url: (!isNaN(vehicle_id)) && vehicle_id > 0 ? '{{ route('Vehicle.update')}}' : "{{ route('Vehicle.store') }}",--}}
                   type:"POST",
                   dataType:'json',
                   processData: false,
@@ -1091,7 +1093,6 @@
                   success: function (data) {
                       if (data.success) {
                           $('#vehicleForm')[0].reset();
-                          //this.reset();
                           $('input#vehicle_id').val('');
 
                           $('select#vehicle_type_id').trigger('change');
@@ -1207,6 +1208,7 @@
                           if($('input#vehicle_working_status').is(':checked'))
                              $('input#vehicle_working_status').trigger('click');
                       }
+
                       $('input#vehicle_current_price').val(data.vehicle_current_price);
                       $('input#vehicle_serial_number').val(data.vehicle_serial_number);
                       $('input#vehicle_notes').text(data.vehicle_notes);
@@ -1221,7 +1223,7 @@
               $('div#vehicleModal').modal();
           });
 
-          /////////////////////////////////////////////////////////
+          ////////////////////////////////////////////////////////////
           $('#addExternalVehicle').click(function (e) {
               e.preventDefault();
               $("#externalVehicleForm")[0].reset();

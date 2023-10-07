@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -16,7 +17,7 @@ class VehicleClassificationController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse Response
      */
     public function index()
     {
@@ -30,7 +31,21 @@ class VehicleClassificationController extends Controller
         if(request()->ajax()){
             return DataTables::of($vClassifications)
                 ->addColumn('tbl_options' , function ($vClassification){
-                    return 
+                    return
+                        '
+                                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn">
+                                          <i class="fa fa-pencil"></i>
+                                       </button>
+                                        
+                                      ' . '
+                                    <form class="inline-block frm_del_vClassification"   method="post"
+                                          action="' . route('VehicleClassifications.destroy', ['id' => $vClassification->id]) . '" >'
+                        . csrf_field()
+                        . method_field('delete') . '
+                                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
+                                     <i class="fa fa-trash"></i>
+                                    </button>
+                                    </form>';
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -114,7 +129,7 @@ class VehicleClassificationController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update( VehicleClassificationRequest $request)
+    public function update(VehicleClassificationRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicles Classifications','Update')){
             abort(403);
@@ -199,7 +214,7 @@ class VehicleClassificationController extends Controller
                         'status'    => 200,
                         'message'   => __('vms::vehicle.Record has been deleted successfully'),
                     ],200);
-                }else{
+                } else{
                 // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                     return response()->json([
                         'success'   => false,

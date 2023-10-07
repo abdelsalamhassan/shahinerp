@@ -167,29 +167,40 @@ class VehicleColorController extends Controller
                 'message'   => __('VehicleColor not Found'),
             ],500);
         }
-        try {
-            if ($vehicleColor->delete()) {
-                return response()->json([
-                    'success'   => true,
-                    'status'    => 200,
-                    'errors'    => [],
-                    'message'   =>  __('vms::vehicle.deleted_successfully'),
-                ],200);
-            }else {
-                return response()->json([
-                    'success'   => false,
-                    'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => __('vms::vehicle.delete_failed'),
-                ],500);
-            }
-        }catch (\Throwable $e){
-            Log::error($e->getMessage());
+        if ($vehicleColor->vehicles->count())
+        {
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => [],
+                'message'   => __('vms::vehicle.can_not_delete_used_vehicleColor'),
             ],500);
+        }
+        else{
+            try {
+                if ($vehicleColor->delete()) {
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   =>  __('vms::vehicle.deleted_successfully'),
+                    ],200);
+                }else {
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الحذف'],
+                        'message'   => __('vms::vehicle.delete_failed'),
+                    ],500);
+                }
+            }catch (\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                ],500);
+            }
         }
     }
 }

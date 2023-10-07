@@ -25,12 +25,12 @@
                                     @csrf
                                     <div class="form-body">
                                         <div class="row">
-                                            <div class="form-group col-md-2">
+                                            <div class="form-group col-md-6">
                                                 <label class="control-label mb-10 text-left">
                                                     {{__('vms::vehicle.item_name')}}
                                                     <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Store Item" id="add_store_item_modal_btn"></i>
                                                 </label>
-                                                <select name="store_item_id" id="store_item_id" tabindex="1" required class="select2 optional" style="direction: ltr">
+                                                <select name="store_item_id" id="store_item_id"   tabindex="1" required class="select2 optional" style="direction: ltr">
                                                     <option></option>
                                                     @forelse($storeItems as $storeItem)
                                                         <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
@@ -55,17 +55,9 @@
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
                                                 <input name="vat_percentage" id="item_vat_percentage" tabindex="1" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
                                             </div>
-                                            <div class="form-group col-md-2"  >
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
-                                                <input name="unit_price_vat_amount" tabindex="1" readonly id="item_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
-                                            </div>
-                                            <div class="form-group col-md-2"  >
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price_with_vat')}}</label>
-                                                <input name="unit_price" tabindex="1" readonly id="item_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
-                                            </div>
                                         </div>
-                                        <div class="row"  >
-                                            <div class="form-group col-md-2">
+                                        <div class="row">
+                                            <div class="form-group col-md-2" style="width: 300px;">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester')}}</label>
                                                 <select name="purchase_requester_id" tabindex="1" id="item_purchase_requester_id" class="select2 optional form-control" >
                                                     <option></option>
@@ -75,7 +67,7 @@
                                                     @endforelse
                                                 </select>
                                             </div>
-                                            <div class="form-group col-md-2">
+                                            <div class="form-group col-md-2" style="width: 300px;">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
                                                 <select name="purchase_request_id" tabindex="1" id="item_purchase_request_id" class="select2 optional form-control" {{--required--}}>
                                                     <option></option>
@@ -85,7 +77,17 @@
                                                     @endforelse
                                                 </select>
                                             </div>
-                                            <div class="form-group col-md-2">
+                                            <div class="form-group col-md-2"  >
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
+                                                <input name="unit_price_vat_amount" tabindex="1" readonly id="item_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
+                                            </div>
+                                            <div class="form-group col-md-2"  >
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price_with_vat')}}</label>
+                                                <input name="unit_price" tabindex="1" readonly id="item_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-8">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_no')}}</label>
                                                 <select name="vehicle_id" id="item_vehicle_id" tabindex="1" class="select2 optional form-control" >
                                                     <option></option>
@@ -105,7 +107,7 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="form-group col-md-4">
+                                            <div class="form-group col-md-4" style="width: 600px;">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
                                                 <textarea name="item_notes" tabindex="1" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                             </div>
@@ -127,7 +129,7 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                            <h5 class="modal-title" id="modalHeading"></h5>
+                            <h5 class="modal-title" id="ServicModalHeading"></h5>
                         </div>
                         <div class="modal-body">
                             <div class="form-wrap">
@@ -135,11 +137,7 @@
                                     @csrf
                                     <div class="form-body">
                                         <div class="row">
-                                            <div class="form-group col-md-2" style="margin-top: -20px;">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>
-                                                <input type="text" tabindex="1" name="service_description" id="service_description" required class="form-control input-sm" value="@if(old('service_description')){{ old('service_description') }}@endif"/>
-                                            </div>
-                                            <div class="form-group col-md-2">
+                                            <div class="form-group col-md-6">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit')}}</label>
                                                 <select name="unit_id" tabindex="2" id="unit_id" required class="select2" style="direction: ltr">
                                                     <option ></option>
@@ -151,6 +149,10 @@
                                                     @endforelse
                                                 </select>
                                             </div>
+                                            <div class="form-group col-md-2" style="margin-top: -20px;">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>
+                                                <input type="text" tabindex="1" name="service_description" id="service_description" required class="form-control input-sm" value="@if(old('service_description')){{ old('service_description') }}@endif"/>
+                                            </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
                                                 <input name="quantity" tabindex="3" id="service_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
@@ -159,17 +161,9 @@
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
                                                 <input name="unit_price_without_vat" tabindex="3" id="service_unit_price_without_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
                                             </div>
-                                            <div class="form-group col-md-2"  >
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                <input name="vat_percentage" tabindex="4" id="service_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
-                                            </div>
-                                            <div class="form-group col-md-2"  >
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
-                                                <input name="unit_price_vat_amount" tabindex="5" readonly id="service_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
-                                            </div>
                                         </div>
                                         <div class="row">
-                                            <div class="form-group col-md-2"  >
+                                            <div class="form-group col-md-4">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester')}}</label>
                                                 <select name="purchase_requester_id" tabindex="6" id="service_purchase_requester_id" class="select2 optional form-control" >
                                                     <option></option>
@@ -179,7 +173,7 @@
                                                     @endforelse
                                                 </select>
                                             </div>
-                                            <div class="form-group col-md-2" >
+                                            <div class="form-group col-md-4">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
                                                 <select name="purchase_request_id" tabindex="7" name="service_purchase_request_id" class="select2 optional form-control" {{--required--}}>
                                                     <option></option>
@@ -190,6 +184,16 @@
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-2"  >
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
+                                                <input name="vat_percentage" tabindex="4" id="service_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
+                                            </div>
+                                            <div class="form-group col-md-2" >
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
+                                                <input name="unit_price_vat_amount" tabindex="5" readonly id="service_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_no')}}</label>
                                                 <select name="vehicle_id" tabindex="8" id="service_vehicle_id" class="select2 optional form-control" >
                                                     <option></option>
@@ -213,7 +217,7 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="form-group col-md-4">
+                                            <div class="form-group col-md-4" style="width: 450px;">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                                 <textarea name="service_notes" tabindex="12" id="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
@@ -580,7 +584,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title"> </h5>
+                    <h5 class="modal-title" id="discountModel"> </h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap form-inline">
@@ -602,50 +606,6 @@
                 <div class="modal-footer">
                     <button type="submit" id="addDiscountBtn" form="addDiscountForm" class="btn btn-primary btn-icon-anim" style="width: 100px"> </button>
                     <button type="button" class="btn btn-default" data-dismiss="modal" style="width: 100px;">{{__('vms::vehicle.close')}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Issue Free Material Modal -->
-    <div id="modal_add_store_item" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-         aria-hidden="true" style="display: none;">
-        <div class="modal-dialog" style="width: 70%;">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">{{__('vms::vehicle.storeItems')}}</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="form-wrap">
-                        @include('vms::storeItems.addForm')
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Issue Free Material Modal -->
-    <div id="modal_add_item_type" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-         aria-hidden="true" style="display: none;">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">{{__('vms::vehicle.item_classification')}}</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="form-wrap">
-                        @include('vms::itemTypes.addForm')
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -704,7 +664,7 @@
                 $("#addDiscountForm")[0].reset();
                 $('input#total_discount').val('');
 
-                $("#modalHeading").html("{{__('vms::vehicle.add_discount_val')}}");
+                $("#discountModel").html("{{__('vms::vehicle.add_discount_val')}}");
                 $("#addDiscountBtn").html(" {{__('vms::vehicle.add')}}");
                 $('div#modal_add_discount').modal();
             });
@@ -993,7 +953,7 @@
                         {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                         {data:'id',name:'id',visible:false},
                         {data:'store_item.item_code',name:'storeItem.item_code'},
-                        {data:'store_item.item_type.item_type_name',name:'storeItem.itemType.item_type_name'},
+                        {data: 'store_item.item_type.item_type_name', name: 'storeItem.itemType.item_type_name'},
                         {data:'store_item.item_specifications', name:'storeItem.item_specifications'},
 
                         {data:'store_item.item_trademark.trademark_name', name:'storeItem.itemTrademark.trademark_name'},
@@ -1038,7 +998,7 @@
                 $('input#service_notes').val('');
 
 
-                $("#modalHeading").html("{{__('vms::vehicle.adding_invoice_service')}}");
+                $("#ServicModalHeading").html("{{__('vms::vehicle.adding_invoice_service')}}");
                 $("#saveBtn2").html(" {{__('vms::vehicle.add_service_to_invoice')}}");
                 $('#invoiceServiceModel').modal('show');
             });

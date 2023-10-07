@@ -63,7 +63,7 @@ class AuthorizationController extends Controller
                               <i class="fa fa-pencil"></i> </button>
                               '.
                               ((date('Y-m-d') <= $authorization->end_date && !$authorization->is_cancelled)?
-                              '<a class="btn_canthel_auth" href="'.route('Authorizations.cancel',['authorization' =>  $authorization->id]).'">
+                              '<a class="btn_cancel_auth" href="'.route('Authorizations.cancel',['authorization' =>  $authorization->id]).'">
                               <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                   <i class="fa fa-ban"></i>
                               </button>

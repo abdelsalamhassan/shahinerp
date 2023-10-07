@@ -109,8 +109,8 @@
                 </div>
                 <!-- /Form Row -->
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn" form="vehicleInsurancePolicyForm" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                    <button type="submit" id="saveBtn" form="vehicleInsurancePolicyForm" style="width: 130px;height: 50px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="button" style="width: 90px;height: 50px;" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>

@@ -104,8 +104,8 @@
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicle Authorizations')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
-                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleAuthorizationsModal" >
-                       <span>{{__('vms::vehicle.Add New Authorizations')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                        <button type="button" id="addVehicleAuthorizations" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#" >
+                            <span>{{__('vms::vehicle.Add New Authorizations')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -214,7 +214,7 @@
               <table style="width:100%">
                   <tr>
                       <td>
-                          <h5 class="modal-title" id="exampleModalLabel">{{__('vms::vehicle.Add New Authorizations')}}</h5>
+                          <h5 class="modal-title" id="exampleModalLabel"> </h5>
                       </td>
                       <td>
                           <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
@@ -280,8 +280,8 @@
               </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="vehicleAuthorizationsSave" type="submit" form="vehicleAuthorizationsForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Add')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button type="button" style="background-color: #ccc;width: 90px;height: 40px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleAuthorizationsSave" type="submit" style="width: 90px;height: 40px;" form="vehicleAuthorizationsForm" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
@@ -296,10 +296,15 @@
             $("#vehicleAuthorizationsForm")[0].reset();
             $('#vehicle_id').trigger('change');
             $('#driver_id').trigger('change');
-
         }
-
         $(document).ready(function(){
+            $('#addVehicleAuthorizations').click(function (e) {
+                e.preventDefault();
+                resetForm();
+                $("#exampleModalLabel").html("{{__('vms::vehicle.adding_vehicle')}}");
+                $("#vehicleAuthorizationsSave").html(" {{__('vms::vehicle.add_data')}}");
+                $('#vehicleAuthorizationsModal').modal();
+            });
 
             $('input.txt_date_input').datetimepicker({
                 format: 'YYYY-MM-DD'
@@ -410,6 +415,8 @@
                     dataType: 'json',
                     type: 'GET',
                     beforeSend: function () {
+                        $("#exampleModalLabel").html("{{__('vms::vehicle.editing_auth_data')}}");
+                        $("#vehicleAuthorizationsSave").html(" {{__('vms::vehicle.update')}}");
                         blockElement($('vehicleAuthorizationsForm'));
                     },
                     success: function (data) {
@@ -520,7 +527,7 @@
         });
 
 
-        $('body').on('click','a.btn_canthel_auth',function(e){
+        $('body').on('click','a.btn_cancel_auth',function(e){
                 e.preventDefault();
                 var href = $(this).attr('href');
                 swal({
