@@ -789,47 +789,70 @@
 
            })
         });
-        });
 
-        $('body').on('click','button.frm_del_vClassification_submit',function(){
-            var clickedButton = $(this);
-            swal({
-                title: '{{__('vms::vehicle.delete_query')}}',
-                text: '{{__('vms::vehicle.delete_body')}}',
-                type: "warning",
-                showCancelButton: true,
-                dangerMode: true,
-                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                confirmButtonColor: "red",
-                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                closeOnConfirm: false
-            }, function(isConfirmed){
-                if(isConfirmed){
-                    // clickedButton.closest('form').submit();
-                    let actionUrl = clickedButton.closest('form').attr('action');
-                    $.ajax({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url: actionUrl,
-                        dataType: 'json',
-                        type: 'delete',
-                        success: function (data) {
-                            showSuccess('Success', data.message);
-                            $('.table').DataTable().draw();
-                        },
-                        error: function (data) {
-                            showError('error', data.responseJSON.message);
-                        },
-                        complete: function () {
-                            $('body').unblock();
-                        }
-                    });
-                }else{
-                    return false;
-                }
+            $('form#frm_close_job_order').on('submit',function(e){
+                e.preventDefault();
+                let actionUrl = $(this).attr('action');
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: actionUrl,
+                    dataType: 'json',
+                    type: 'POST',
+                    success: function (data) {
+                        showSuccess('Success', data.message);
+                        window.location.reload();
+                    },
+                    error: function (data) {
+                        showError('error', data.responseJSON.message);
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
+            });
+            $('body').on('click','button.frm_del_vClassification_submit',function(){
+                var clickedButton = $(this);
+                swal({
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        // clickedButton.closest('form').submit();
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success', data.message);
+                                $('.table').DataTable().draw();
+                            },
+                            error: function (data) {
+                                showError('error', data.responseJSON.message);
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    }else{
+                        return false;
+                    }
+                });
             });
         });
+
     </script>
     @include('vms::quantities.jscript')
     @include('vms::storeIssues.jscript')
