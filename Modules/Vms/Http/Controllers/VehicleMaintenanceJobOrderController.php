@@ -74,12 +74,12 @@ class VehicleMaintenanceJobOrderController extends Controller
                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                             <i class="fa fa-folder-open"></i>
                                         </button>
-                                </a>' 
-                                    . 
+                                </a>'
+                                    .
                                 ' <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_jobOrder_btn" >
-                                      <i class="fa fa-pencil"></i> 
+                                      <i class="fa fa-pencil"></i>
                                  </button>   '
-                                   . 
+                                   .
                                 '<form class="inline-block frm_del_vClassification"   method="post"
                                             action="'. url('/vms/JobOrders').'/'.$card->id.'" >'
                                     .csrf_field()
@@ -95,14 +95,11 @@ class VehicleMaintenanceJobOrderController extends Controller
                                                         </button>
                                                       </a>';
                                 }else{
-                                    return $option .= '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadJobOrderAttachment($card->id)">
+                                    return $option .= '<button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadJobOrderAttachment('.$card->id.')">
                                                           <i class="fa fa-upload"></i>
                                                        </button>';
-                                } 
-                     
-                  
+                                }
                     return $option;
-                      
                 })
                 ->rawColumns(['tbl_options', 'is_closed'])
                 ->addIndexColumn()
@@ -237,9 +234,9 @@ class VehicleMaintenanceJobOrderController extends Controller
                 ->addColumn('tbl_options' , function ($work){
                     return  '<form class="inline-block frm_del_vClassification" method="post" action="'.url('/vms/JobWork').'/'.$work->id.'">'
                               .csrf_field()
-                              
+
                                .method_field('delete').
-                              
+
                                '<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                  <i class="fa fa-trash"></i>
                                </button>
@@ -249,8 +246,6 @@ class VehicleMaintenanceJobOrderController extends Controller
                 ->addIndexColumn()
                 ->make(true);
             }elseif($request->table && $request->table=='maintenance'){
-                //$maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->select('vehicle_maintenance_services.*');
-                
                 return DataTables::of($maintenanceServices)
                 ->filterColumn('is_for.plate_number', function($query, $keyword) {
                     $query->whereHasMorph(
@@ -278,7 +273,7 @@ class VehicleMaintenanceJobOrderController extends Controller
                 //   })
                 ->addColumn('tbl_options' , function ($maintenanceService){
                     if($maintenanceService->service_attachment){
-                        return 
+                        return
                             '<a href="'.url('/vms/ExternalMaintenance').'/'.$maintenanceService->id.'/download" target="_blank">
                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                 <i class="fa fa-download"></i>
@@ -295,11 +290,11 @@ class VehicleMaintenanceJobOrderController extends Controller
                                     <i class="fa fa-upload"></i>
                                 </button>';
                     }
-                        
+
                 })
                 ->editColumn('purchase_request.request_number' , function($maintenanceService){
                         if($maintenanceService->purchaseRequester){
-                            
+
                             return $maintenanceService->purchaseRequest->request_number;
                         }else{
                             return '--' ;
@@ -312,7 +307,7 @@ class VehicleMaintenanceJobOrderController extends Controller
                             }elseif($maintenanceService->is_for->job_order_number){
                                 return $maintenanceService->is_for->vehicle->plate_number .'<br/>'. $maintenanceService->is_for->job_order_number ;
                             }
-                            
+
                         }else{
                             return __('vms::vehicle.workshop') ;
                         }
@@ -406,15 +401,12 @@ class VehicleMaintenanceJobOrderController extends Controller
             $query->where('available_quantity', '>', 0);
         })->with(['itemType.itemClassification','itemTrademark','itemUnit','itemReservedQuantities'])->get();
         $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user','works.user','works.employee']);
-        
+
         $employees = Employee::where([
             'current_state' => 1,
             'emp_on_job'    => true
         ])->orderBy('employee_number','ASC')->get();
-      //  $works = $card->works()->with(['employee','user'])->get();
-//        $employee = Employee::with('workLocation')->where('employee_number','like','%1622')->first();
-//        dd($employee->total_salary);
-//        dd(compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices']));
+
         return view('vms::JobOrders.show', compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices','employees','works' , 'lang',]));
     }
 
@@ -690,7 +682,11 @@ class VehicleMaintenanceJobOrderController extends Controller
             abort(403);
         }
         if($card->is_closed){
-            return back()->withErrors(['error_msg'=>'Cannot delete a closed Job Order']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  'Cannot delete a closed Job Order',
+            ],500);
         }else{
             $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
             $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->get();
@@ -729,17 +725,28 @@ class VehicleMaintenanceJobOrderController extends Controller
         if($work->type == "vehicleJO"){
             $jobOrder = VehicleMaintenanceJobOrder::findOrFail($work->type_id);
             if($jobOrder->is_closed){
-                return back()->withErrors(['error_msg'=>'Job Order is closed']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'message'   =>  'Cannot delete work item from a closed Job Order',
+                ],500);
             }else{
                 if($work->delete()){
-                    return back()->with('success_msg','تمت عملية حذف العمل بنجاح');
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'message'   =>  'Work item has been deleted successfully',
+                    ],200);
                 }else{
-                    return back()->withErrors(['error_msg'=>'فشلت عملية حذف العمل']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'message'   =>  'Failed to delete work item',
+                    ],500);
                 }
             }
         }
     }
-
 
     public function closeJobOrder(Request $request, VehicleMaintenanceJobOrder $card)
     {
@@ -754,12 +761,20 @@ class VehicleMaintenanceJobOrderController extends Controller
         ]);
 
         if(!$card->job_order_problem || !$card->inspection_before_work || !$card->work_performed || !$card->inspection_after_work || $card->is_closed){
-            return back()->withErrors(['error_msg'=>'Please fill all job information and make sure job order is not closed']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('Please fill all job information and make sure job order is not closed'),
+            ],500);
         }
 
         $total_cost = doubleval($card->issues()->sum('total_price'))+doubleval($card->works()->sum('total_work_cost')) + doubleval($card->externalMaintenanceServices()->sum('total_price'));
         if ($total_cost <= 0){
-            return back()->withErrors(['error_msg'=>'Please enter all issued material, maintenance services and human work performed']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('Please enter all issued material, maintenance services and human work performed'),
+            ],500);
         }
         $card->total_amount = $total_cost;
         $card->is_closed    = true;
@@ -767,12 +782,19 @@ class VehicleMaintenanceJobOrderController extends Controller
         $card->closed_by    = Auth::user()->id;
 
         if($card->save()){
-            return back()->with('success_msg','تم إغلاق أمر العمل بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   =>  __('Job order has been closed successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إغلاق أمر العمل']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('Failed to close job order'),
+            ],500);
         }
     }
-
 
     public function downloadJobOrderAttachment(VehicleMaintenanceJobOrder $card)
     {
@@ -781,7 +803,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         }
         return Storage::download($card->job_order_attachment);
     }
-
 
     public function uploadJobOrderAttachment(Request $request, VehicleMaintenanceJobOrder $card){
         if(!Auth::user()->hasPermission('Job Orders','Update')){
@@ -792,22 +813,37 @@ class VehicleMaintenanceJobOrderController extends Controller
         ]);
 
         if($card->job_order_attachment){
-            return back()->withErrors(['error_msg'=>'تم رفع المرفق سابقا']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('تم رفع المرفق سابقا'),
+            ],500);
         }
 
         $filePath = $request->file('job_order_attachment')->store('public/vehicle_job_orders');
         if(!$filePath){
-            return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف المرفق']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('فشلت عملية رفع الملف المرفق'),
+            ],500);
         }
 
         $card->job_order_attachment = $filePath;
         if($card->save()){
-            return back()->with('success_msg','تمت عملية إرفاق الملف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   =>  __('تمت عملية إرفاق الملف بنجاح'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('فشلت عملية إضافة المرفق'),
+            ],500);
         }
     }
-
 
     /**
      * Show the specified resource.

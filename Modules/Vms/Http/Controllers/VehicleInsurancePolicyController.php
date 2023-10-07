@@ -10,7 +10,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
-use Modules\Production\Entities\Log;
+use Illuminate\Support\Facades\Log;
 use Modules\Vms\Entities\VehicleInsuranceCompany;
 use Modules\Vms\Entities\VehicleInsurancePolicy;
 use Modules\Vms\Http\Requests\UpdateVehicleInsurancePoliciesRequest;

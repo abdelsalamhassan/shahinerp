@@ -51,8 +51,8 @@
                                                 <td>{{$card->driver->employee_name}}</td>
                                                 <td>{{$card->driver->employee_id}}</td>
                                                 <td id="td_job_order_problem">{{$card->job_order_problem}}</td>
-                                                <td id="td_inspection_before_work">{{$card->inspection_before_work}}</td>  
-                                                <td id="td_work_performed">{{$card->work_performed}}</td>           
+                                                <td id="td_inspection_before_work">{{$card->inspection_before_work}}</td>
+                                                <td id="td_work_performed">{{$card->work_performed}}</td>
                                                 <td id="td_inspection_after_work">{{$card->inspection_after_work}}</td>
 
                                             </tr>
@@ -368,8 +368,8 @@
             </div>
         </div>
     </div>
-    
-    
+
+
     <div id="inspectionBeforeWorkModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
@@ -388,7 +388,7 @@
             </div>
         </div>
     </div>
-    
+
     <div id="workPerformedModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
@@ -429,16 +429,11 @@
 
 @endsection
 
-
-
 @section('addCustomScripts')
 @parent
     <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     <script>
-
-
-
         $(document).ready(function(){
             $('#item_quantity,#item_unit_price').change(function(){
                 var quantity    = parseInt($('#item_quantity').val());
@@ -451,6 +446,7 @@
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
                 }
             });
+
             $('#service_quantity,#service_unit_price').change(function(){
                 var quantity    = parseInt($('#service_quantity').val());
                 var unitPrice   = parseFloat($('#service_unit_price').val());
@@ -537,9 +533,8 @@
                 }
             });
 
-
-        // Save Job Order Problem
-        $('button#jobOrderProblemSave').click(function(e){
+            // Save Job Order Problem
+            $('button#jobOrderProblemSave').click(function(e){
             e.preventDefault();
             let txt = $("textarea[name = 'job_order_problem']").val();
             $.ajax({
@@ -561,12 +556,12 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
          });
 
-        // Save Inspection Before Work
-         $('button#inspectionBeforeWorkSave').click(function(e){
+            // Save Inspection Before Work
+            $('button#inspectionBeforeWorkSave').click(function(e){
             e.preventDefault();
             //let storeItemId = parseInt($('input#storeItemId').val());
             // let url = "{{url('/vms/JobOrders')}}/{{$card->id}}/save"
@@ -591,12 +586,12 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
          });
 
-         // Save Work Performed
-         $('button#workPerformedSave').click(function(e){
+            // Save Work Performed
+            $('button#workPerformedSave').click(function(e){
             e.preventDefault();
             //let storeItemId = parseInt($('input#storeItemId').val());
             // let url = "{{url('/vms/JobOrders')}}/{{$card->id}}/save"
@@ -616,18 +611,18 @@
                         //$("#work_performed").val('');
 
                     }
-                    
+
                    //  resetForm();
                   // storeItemTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
          });
 
-          // Save inspection After Work
-          $('button#inspectionAfterWorkSave').click(function(e){
+            // Save inspection After Work
+            $('button#inspectionAfterWorkSave').click(function(e){
             e.preventDefault();
             //let storeItemId = parseInt($('input#storeItemId').val());
             // let url = "{{url('/vms/JobOrders')}}/{{$card->id}}/save"
@@ -652,15 +647,11 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
          });
 
-
-
-
-
-         let orderWorkTbl = $('table#orderWork').DataTable({
+            let orderWorkTbl = $('table#orderWork').DataTable({
            dom: 'Blfrtip',
            buttons: [
                //Copy Table
@@ -735,11 +726,10 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
-         
-        // Save Job Data
-        $('form#addHumanWork').submit(function(e){
+            // Save Job Data
+            $('form#addHumanWork').submit(function(e){
             e.preventDefault();
             //let storeItemId = parseInt($('input#storeItemId').val());
             let url = $(this).attr('action');
@@ -768,13 +758,12 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
          });
 
-
-           //////////Save External Maintenance /////////////////
-       $('form#externalMaintenanceForm').submit(function(e){
+            //////////Save External Maintenance/////////////////
+            $('form#externalMaintenanceForm').submit(function(e){
             e.preventDefault();
             let externalMaintenanceTbl = $('table#externalMaintenanceTable').DataTable();
             var formData = new FormData($('#externalMaintenanceForm')[0]);
@@ -787,141 +776,22 @@
             processData: false,
             cache:false,
             contentType: false,
-            // beforeSend: function () {
-            // blockElement($('form#externalMaintenanceForm'));
-            // },
             success: function(data){
                   if (data.success) {
                         showSuccess("Success", data.message);
                         externalMaintenanceTbl.draw();
                     }
                    // resetForm();
-                   
+
             }, error:function(reject){
                 showError('Error',reject.responseJSON.message)
             },
-        
+
            })
         });
-
-
-         //////////Save Issue Free Material/////////////////
-      /* $('form#issueFreeMaterialForm').submit(function(e){
-            e.preventDefault();
-            let itemsFreeQuantitiesTbl = $('table#itemsFreeQuantitiesTable').DataTable();
-            var formData = new FormData($('#issueFreeMaterialForm')[0]);            
-            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
-            let url = $(this).attr('action');
-            $.ajax({
-            type: 'post',
-            enctype: 'multipart/form-data',
-            url ,
-            data: formData,
-            processData: false,
-            cache:false,
-            contentType: false,
-            // beforeSend: function () {
-            // blockElement($('#jobOrderForm'));
-            //  },
-            success: function(data){
-                  if (data.success) {
-                        showSuccess("Success", data.message);
-                        itemsFreeQuantitiesTbl.draw();
-                        resetForm();
-                    }
-                   // jobOrderTbl.draw();
-            }, error:function(reject){
-              showError('Error',reject.responseJSON.message)
-            },
-        //     complete: function () {
-        //     $('#jobOrderForm').unblock();
-        //  }
-        
-           })
-        }); */
-
-
-         //////////Save Issue Reserved Material/////////////////
-
-       /*  $('form#issueReservedMaterialForm').submit(function(e){
-            e.preventDefault();
-            let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable();
-            var formData = new FormData($('#issueReservedMaterialForm')[0]);            
-            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
-            let url = $(this).attr('action');
-            $.ajax({
-            type: 'post',
-            enctype: 'multipart/form-data',
-            url ,
-            data: formData,
-            processData: false,
-            cache:false,
-            contentType: false,
-            // beforeSend: function () {
-            // blockElement($('#jobOrderForm'));
-            //  },
-            success: function(data){
-                  if (data.success) {
-                        showSuccess("Success", data.message);
-                        itemsVehicleQuantitiesTable.draw();
-                        resetForm();
-                    }
-                   // jobOrderTbl.draw();
-            }, error:function(reject){
-              showError('Error',reject.responseJSON.message)
-            },
-        //     complete: function () {
-        //     $('#jobOrderForm').unblock();
-        //  }
-        
-           })
-        }); */
-
-
-        //    //Delete Record
-        //    $('body').on('click', '.deleteJobOrders', function (e) {
-        //     e.preventDefault();
-        //     var clickedButton = $(this);
-        //     swal({
-        //         title: "هل تريد حقا حذف العنصر ؟",
-        //         text: "سيتم حذف العنصر نهائيا من النظام",
-        //         type: "warning",
-        //         showCancelButton: true,
-        //         dangerMode: true,
-        //         confirmButtonText: "حذف العنصر",
-        //         cancelButtonText: "إلغاء",
-        //         closeOnConfirm: false
-        //     }, function (isConfirmed) {
-        //         if (isConfirmed) {
-        //             let actionUrl = clickedButton.closest('form').attr('action');
-        //             $.ajax({
-        //                 headers: {
-        //                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        //                 },
-        //                 url: actionUrl,
-        //                 dataType: 'json',
-        //                 type: 'delete',
-        //                 success: function (data) {
-        //                     showSuccess('Success', data.message);
-        //                     jobOrderTbl.draw();
-        //                 },
-        //                 error: function (data) {
-        //                     showError('error', data.responseJSON.message);
-        //                 },
-        //                 complete: function () {
-        //                     $('body').unblock();
-        //                 }
-        //             });
-        //         } else {
-        //             return false;
-        //         }
-        //     });
-        // });
-
-
-
         });
-        $('button.frm_del_vClassification_submit').click(function(){
+
+        $('body').on('click','button.frm_del_vClassification_submit',function(){
             var clickedButton = $(this);
             swal({
                 title: '{{__('vms::vehicle.delete_query')}}',
@@ -935,7 +805,26 @@
                 closeOnConfirm: false
             }, function(isConfirmed){
                 if(isConfirmed){
-                    clickedButton.closest('form').submit();
+                    // clickedButton.closest('form').submit();
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            $('.table').DataTable().draw();
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
                 }else{
                     return false;
                 }
