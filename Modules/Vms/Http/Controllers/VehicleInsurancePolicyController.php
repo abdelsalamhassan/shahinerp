@@ -10,7 +10,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
-use Modules\Production\Entities\Log;
+use Illuminate\Support\Facades\Log;
 use Modules\Vms\Entities\VehicleInsuranceCompany;
 use Modules\Vms\Entities\VehicleInsurancePolicy;
 use Modules\Vms\Http\Requests\UpdateVehicleInsurancePoliciesRequest;
@@ -79,7 +79,7 @@ class VehicleInsurancePolicyController extends Controller
         $insurancePolicy->start_date            = $request->start_date;
         $insurancePolicy->expiry_date           = $request->expiry_date;
         $insurancePolicy->added_by              = $request->user()->id;
-//
+
         try {
             if($insurancePolicy->save()){
                 return response()->json([

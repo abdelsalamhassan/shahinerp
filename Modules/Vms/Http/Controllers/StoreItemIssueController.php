@@ -53,7 +53,7 @@ class StoreItemIssueController extends Controller
                         }else{
                             return  $storeIssue->storeItem->itemType->item_type_ar;
                         }
-                        
+
                     }
                     return '';
                 })
@@ -309,9 +309,9 @@ class StoreItemIssueController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => 'تمت عملية صرف المواد بنجاح',
-    
+
                 ],200);
-            
+
             }catch (Exception $e){
                 DB::rollBack();
                 //return back()->withErrors(['error_msg'=>'فشلت عملية صرف المواد']);
@@ -444,7 +444,7 @@ class StoreItemIssueController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => 'تمت عملية صرف المواد بنجاح',
-    
+
                 ],200);
             }catch (Exception $e){
                 DB::rollBack();
@@ -455,7 +455,7 @@ class StoreItemIssueController extends Controller
                     'errors'    => ['فشلت عملية الاضافه'],
                     'message'   => 'فشلت عملية صرف المواد',
                 ],500);
-                
+
             }
         }
     }
@@ -479,7 +479,11 @@ class StoreItemIssueController extends Controller
         ]);
 
         if($storeItemIssue->issue_attachment){
-            return back()->withErrors(['error_msg'=>'تم رفع المرفق سابقا']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('تم رفع المرفق سابقا'),
+            ],500);
         }
 
         $filePath = $request->file('add_issue_attachment')->store('public/store_issues_attachments');
@@ -489,9 +493,17 @@ class StoreItemIssueController extends Controller
 
         $storeItemIssue->issue_attachment = $filePath;
         if($storeItemIssue->save()){
-            return back()->with('success_msg','تمت عملية إرفاق الملف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   =>  __('تمت عملية إرفاق الملف بنجاح'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('فشلت عملية إضافة المرفق'),
+            ],500);
         }
     }
 

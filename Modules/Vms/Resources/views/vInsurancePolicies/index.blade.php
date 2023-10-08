@@ -53,7 +53,7 @@
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>
                 </div>
-                <!--  <div class="modal-body" > --!>
+                <!--  <div class="modal-body" > -->
                       <!-- Form Row -->
                 <div class="row" style="margin: auto;">
                     <div class="col-md-12">
@@ -99,14 +99,6 @@
                                                         <input name="expiry_date" id="expiry_date" type="text" class="form-control" value="" required>
                                                     </div>
                                                 </div>
-                                                {{--<div class="form-group">
-                                                    <label class="control-label mb-10 text-left">تاريخ البدء</label>
-                                                    <input name="start_date" id="start_date" type="text" class="form-control input-sm" value="{{ old('start_date') }}" required>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label class="control-label mb-10 text-left">تاريخ الإنتهاء</label>
-                                                    <input name="expiry_date" id="expiry_date" type="text" class="form-control input-sm" value="{{ old('expiry_date') }}" required>
-                                                </div>--}}
                                             </form>
                                         </div>
                                     </div>
@@ -166,7 +158,6 @@
                 if (!isNaN(vehicleInsurancePolicy_id) && vehicleInsurancePolicy_id > 0) {
                     formData.append('_method', 'PUT');
                 }
-                console.log(vehicleInsurancePolicy_id);
 
                 $.ajax({
                     headers: {
