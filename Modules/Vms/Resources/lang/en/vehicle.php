@@ -509,6 +509,7 @@ return [
 
 ///////////////// Vehicle Trademarks ////////////////////
 'Vehicles Model'          => 'Vehicle Model',
+'Vehicles Trademarks'          => 'Vehicles Trademarks',
 'Add Tread Mark'          => 'Add Tread Mark',
 'Tread Mark - Arabic'     => 'Tread Mark - Arabic',
 'Tread Mark - English'    => 'Tread Mark - English',

@@ -51,7 +51,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicle Types')}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.Vehicles Trademarks')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#vehicleTradeMarksModal" >
