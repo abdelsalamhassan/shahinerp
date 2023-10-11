@@ -23,7 +23,7 @@ class StorePurchaseRequesterController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requesters','Read') && !Auth::user()->hasPermission('Purchase Requesters','Create')){
             abort(403);
         }
-        $storePurchaseRequesters    = StorePurchaseRequester::with('user')->latest();
+        $storePurchaseRequesters    = StorePurchaseRequester::with('user')->select('store_purchase_requesters.*');
         $pageTitle                  = __('vms::vehicle.Purchace Requester');
         $lang                       = app()->getLocale();
         if(request()->ajax()){
@@ -68,7 +68,7 @@ class StorePurchaseRequesterController extends Controller
                 'purchase_requester_en'      =>$request->purchase_requester_en,
                 'added_by'                   =>Auth::user()->id
             ]);
-    
+
             if($purchaseRequester->save()){
                 //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
@@ -76,7 +76,7 @@ class StorePurchaseRequesterController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => __('vms::vehicle.Record has been added successfully'),
-    
+
                 ],200);
             }else{
                 //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
@@ -96,7 +96,7 @@ class StorePurchaseRequesterController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-      
+
     }
     /**
      * Show the form for editing the specified resource.
@@ -166,7 +166,7 @@ class StorePurchaseRequesterController extends Controller
                 'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
-        
+
     }
 
     /**
@@ -202,6 +202,6 @@ class StorePurchaseRequesterController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-        
+
     }
 }

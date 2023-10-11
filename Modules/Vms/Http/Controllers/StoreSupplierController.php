@@ -23,7 +23,7 @@ class StoreSupplierController extends Controller
         if(!Auth::user()->hasPermission('Store Suppliers','Read') && !Auth::user()->hasPermission('Store Suppliers','Create')){
             abort(403);
         }
-        $storeSuppliers    = StoreSupplier::with('user')->latest();
+        $storeSuppliers    = StoreSupplier::with('user')->select('store_suppliers.*');
         $pageTitle         = __('vms::vehicle.Resource Supplier');
         $lang              = app()->getLocale();
         if(request()->ajax()){
@@ -75,7 +75,7 @@ class StoreSupplierController extends Controller
                 'supplier_phone'        =>$request->supplier_phone,
                 'added_by'              =>Auth::user()->id
             ]);
-    
+
             if($storeSupplier->save()){
                 //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
@@ -83,7 +83,7 @@ class StoreSupplierController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => __('vms::vehicle.Record has been added successfully'),
-    
+
                 ],200);
             }else{
                 //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
@@ -103,7 +103,7 @@ class StoreSupplierController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-        
+
     }
     /**
      * Show the form for editing the specified resource.
@@ -177,7 +177,7 @@ class StoreSupplierController extends Controller
                 'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
@@ -213,6 +213,6 @@ class StoreSupplierController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-        
+
     }
 }

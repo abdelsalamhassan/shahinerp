@@ -23,7 +23,7 @@ class StoreItemTrademarkController extends Controller
         if(!Auth::user()->hasPermission('Items Trademarks','Read') && !Auth::user()->hasPermission('Items Trademarks','Create')){
             abort(403);
         }
-        $itemTrademarks    = StoreItemTrademark::with('user');
+        $itemTrademarks    = StoreItemTrademark::with('user')->select('store_item_trademarks.*');
         $pageTitle         = __('vms::vehicle.material_units');
         $lang              = app()->getLocale();
         if(request()->ajax()){

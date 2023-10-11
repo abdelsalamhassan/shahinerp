@@ -25,7 +25,7 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Read') && !Auth::user()->hasPermission('Items Types','Create')){
             abort(403);
         }
-        $itemTypes          = StoreItemType::with(['itemClassification','user']);
+        $itemTypes          = StoreItemType::with(['itemClassification','user'])->select('store_item_types.*');
         $itemClassifications= StoreItemClassification::all();
         $pageTitle          = __('vms::vehicle.ItemTypes');
         $lang      = app()->getLocale();
@@ -84,7 +84,7 @@ class StoreItemTypeController extends Controller
                 'item_type_en'          =>$request->item_type_en,
                 'added_by'              =>Auth::user()->id
             ]);
-    
+
             if($itemType->save()){
               //  return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                  return response()->json([
@@ -92,7 +92,7 @@ class StoreItemTypeController extends Controller
                         'status'    => 200,
                         'errors'    => [],
                         'message'   => __('vms::vehicle.Record has been added successfully'),
-        
+
                     ],200);
             }else{
                 //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
@@ -112,7 +112,6 @@ class StoreItemTypeController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-        
     }
     /**
      * Show the form for editing the specified resource.
@@ -161,7 +160,7 @@ class StoreItemTypeController extends Controller
                 return response()->json([
                     'success'   => true,
                     'status'    => 500,
-                    'message'   => "You Can not update This Record",                
+                    'message'   => "You Can not update This Record",
                 ],500);
             }
             else{
@@ -194,9 +193,9 @@ class StoreItemTypeController extends Controller
                     ],500);
                 }
             }
-           
-        
-       
+
+
+
     }
 
     /**
@@ -208,13 +207,13 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Delete')){
             abort(403);
         }
-         
+
         if($storeItemType->storeItem->count())
         {
             return response()->json([
                 'success'   => true,
                 'status'    => 500,
-                'message'   => "You Can not Delete This Record",                
+                'message'   => "You Can not Delete This Record",
             ],500);
         }
         else{
@@ -243,8 +242,8 @@ class StoreItemTypeController extends Controller
                 ],500);
             }
         }
-      
-        
-        
+
+
+
     }
 }
