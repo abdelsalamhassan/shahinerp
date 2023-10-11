@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 use Modules\Vms\Entities\VehicleInsuranceCompany;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Entities\VehicleInsurancePolicy;
 use Modules\Vms\Http\Requests\UpdateVehicleInsuranceCompanyRequest;
 use Modules\Vms\Http\Requests\VehicleInsuranceCompanyRequest;
 use Yajra\DataTables\Facades\DataTables;
@@ -29,10 +30,12 @@ class VehicleInsuranceCompanyController extends Controller
         if($request->ajax()){
             return DataTables::of($vInsuranceCompanies)
                 ->addColumn('options',function ($row){
+                    $insuranceCompanies = VehicleInsurancePolicy::where('insurance_company_id', $row->id)->get();
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleInsuranceCompany_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              ' . '
+                              ' .
+                        (!count(($insuranceCompanies)) ?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('vehicleInsuranceCompany.destroy', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -40,7 +43,7 @@ class VehicleInsuranceCompanyController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>';
+                            </form>':'');
                 })
                 ->rawColumns(['options'])
                 ->addIndexColumn()
@@ -149,7 +152,7 @@ class VehicleInsuranceCompanyController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     * @return Response
+     * @return JsonResponse
      */
     public function destroy(Request $request)
     {
@@ -158,6 +161,15 @@ class VehicleInsuranceCompanyController extends Controller
         }
 
         $vehicleInsuranceCompany = VehicleInsuranceCompany::find($request->id);
+        $insuranceCompanies = VehicleInsurancePolicy::where('insurance_company_id', $request->id)->get();
+        if (count($insuranceCompanies))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used  insurance companies'),
+            ],404);
+        }
         if (!$vehicleInsuranceCompany) {
             return response()->json([
                 'success'   => false,

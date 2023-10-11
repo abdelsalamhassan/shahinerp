@@ -5,6 +5,7 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\VehicleAttachment;
 use Modules\Vms\Entities\VehicleAttachmentType;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -16,7 +17,7 @@ class VehicleAttachmentTypeController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -30,10 +31,12 @@ class VehicleAttachmentTypeController extends Controller
         if(request()->ajax()){
             return DataTables::of($vehicleAttachmentTypes)
                 ->addColumn('tbl_options' , function ($vehicleAttachmentType){
+                    $attachments = VehicleAttachment::where('attachment_type_id', $vehicleAttachmentType->id)->get();
                     return'
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleAttachmentTypes_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              '.'
+                              '.
+                        (!count($attachments)?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="'.route('VehicleAttachmentTypes.delete',['id' =>  $vehicleAttachmentType->id]).'" >'
                         .csrf_field()
@@ -41,7 +44,7 @@ class VehicleAttachmentTypeController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleAttachmentTypes">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>'
+                            </form>':'')
                         ;
                 })
                 ->rawColumns(['tbl_options'])
@@ -71,7 +74,7 @@ class VehicleAttachmentTypeController extends Controller
                 'attachment_type_en'   =>$request->attachment_type_en,
                 'added_by'      =>Auth::user()->id
             ]);
-            
+
         if($vAttachmentType->save()){
            // return back()->with('success_msg','تمت عملية الإضافة بنجاح');
            return response()->json([
@@ -150,7 +153,7 @@ class VehicleAttachmentTypeController extends Controller
                 'success'   => false,
                 'status'    => 404,
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
-            ],404); 
+            ],404);
         }
         $vehicleAttachmentType->attachment_type_ar = $request->attachment_type_ar;
         $vehicleAttachmentType->attachment_type_en = $request->attachment_type_en;
@@ -182,7 +185,7 @@ class VehicleAttachmentTypeController extends Controller
                 'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
-        
+
     }
 
     /**
@@ -195,6 +198,16 @@ class VehicleAttachmentTypeController extends Controller
             abort(403);
         }
         $vehicleAttachmentType = VehicleAttachmentType::find($request->id);
+        $attachments = VehicleAttachment::where('attachment_type_id', $request->id)->get();
+//        dd($attachments);
+        if (count($attachments))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used attachment type'),
+            ],404);
+        }
         if(!$vehicleAttachmentType){
             return response()->json([
                 'success'   => false,
@@ -227,6 +240,6 @@ class VehicleAttachmentTypeController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-        
+
     }
 }

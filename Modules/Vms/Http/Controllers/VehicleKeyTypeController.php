@@ -16,7 +16,7 @@ class VehicleKeyTypeController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -98,7 +98,7 @@ class VehicleKeyTypeController extends Controller
             'message'   => __('vms::vehicle.Adding has been failed'),
         ],500);
        }
-       
+
     }
     /**
      * Show the form for editing the specified resource.
@@ -155,7 +155,7 @@ class VehicleKeyTypeController extends Controller
         $VehicleKeyType->key_type_ar = $request->key_type_ar;
         $VehicleKeyType->key_type_en = $request->key_type_en;
         $VehicleKeyType->updated_by  = Auth::id();
-      
+
         try{
             if($VehicleKeyType->save()){
                // return redirect(url('/vms/VehicleKeyTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
@@ -226,6 +226,6 @@ class VehicleKeyTypeController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-       
+
     }
 }
