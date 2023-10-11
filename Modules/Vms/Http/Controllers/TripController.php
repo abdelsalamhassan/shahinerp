@@ -182,7 +182,7 @@ class TripController extends Controller
             ->addColumn('options',function ($item)use($trip){
                 if(!$trip->saved_by):
                     return $options='
-                                                   <form class="inline-block frm_del_vClassification" method="post"
+                           <form class="inline-block frm_del_vClassification" method="post"
                                    action="'.route('trip.deleteItem',$item->id).'">'
                         . csrf_field()
                         . method_field('delete') . '
@@ -196,7 +196,6 @@ class TripController extends Controller
             })->with('total_weight', function() use ($itemsqb) {
                 return $itemsqb->sum('cargo_weight');
             })
-
             ->rawColumns(['options'])
             ->addIndexColumn()
             ->make(true);
@@ -239,8 +238,6 @@ class TripController extends Controller
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Update')) {
             abort(403);
         }
-
-        //$trip= Trip::find($trip_id);
         $trip= Trip::find($trip_id);
         if(!$trip){
             return response()->json([
@@ -372,7 +369,7 @@ class TripController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('Cargo Weight Project Larger Total Weight'),
+                'message'   => __('Cargo Weight Project Larger Than Total Weight'),
             ],500);
            // return back()->withErrors(['error_msg' => 'وزن الحمولة للمشروع أكبر من الوزن الكلى للحمولة']);
 
@@ -410,7 +407,6 @@ class TripController extends Controller
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
             ],500);
         }
-
     }
 
     public function saveTrip(Trip $trip)
@@ -418,7 +414,6 @@ class TripController extends Controller
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Create')) {
             abort(403);
         }
-        //$trip = Trip::find($request->id);
         // How to make it in same query
         $totalCostProject = TripItem::where('trip_id', $trip->id)->sum('cargo_cost');
         $totalWeightProject = TripItem::where('trip_id', $trip->id)->select('cargo_weight')->sum('cargo_weight');
@@ -459,9 +454,7 @@ class TripController extends Controller
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
             ],500);
         }
-
     }
-
     public function deleteItem(TripItem $tripItem)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Delete')) {

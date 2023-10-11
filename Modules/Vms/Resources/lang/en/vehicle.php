@@ -47,6 +47,7 @@ return [
     'external_vehicle_add_failed'                        => 'External Vehicle Adding Failed',
     'external_vehicle_updated_successfully'                        => 'External Vehicle Updated Successfully',
     'external_vehicle_updating_failed'                        => 'External Vehicle Updating Failed',
+    'added_successfully'                        => 'Added Successfully',
     'updated_successfully'                  => 'Update Successfully',
     'update_failed'                         => 'Update Failed',
     'deleted_successfully'                  => 'Deleted Successfully',
@@ -268,6 +269,8 @@ return [
     'agree' => 'Agree',
     'purchaseInvoices' => 'PurchaseInvoices',
     'adding_invoice' => 'Adding Invoice',
+    'adding_invoiceItem' => 'Adding Invoice Item',
+    'adding_invoice_service' => 'Adding Invoice Service',
     'add_invoice_elements' => 'Add Invoice Elements',
     'show_purchaseInvoice' => 'Show PurchaseInvoice',
     'item_name' => 'Item Name',
@@ -341,6 +344,7 @@ return [
     'purchaseInvoice_does_not_belongs_to_you' => 'PurchaseInvoice Does NOT Belongs TO You',
     'updated_accepting_purchaseInvoice' => 'Updated Accepting PurchaseInvoice',
     'failed_update_accepting_purchaseInvoice' => 'Failed Update Accepting PurchaseInvoice',
+    'can_not_delete_saved_invoice' => 'Can Not Delete Saved Invoice',
 
 ////////////////////////////////////////////////////////////////////////////////
 
