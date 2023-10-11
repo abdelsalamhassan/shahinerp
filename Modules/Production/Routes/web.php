@@ -124,11 +124,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/updatePreparation', 'PreparedPartsController@update')->name('preparation.update');
     Route::delete('/deletePreparation', 'PreparedPartsController@destroy')->name('preparation.delete');
 
-    Route::get('getProjectProfiles', 'PreparedPartsController@getProjectProfiles')->name('getProjProf');
-//    Route::get('getBuildingProfiles', 'PreparedPartsController@getBuildingProfiles')->name('getBuildingProf');
-    Route::get('getProjectProfileLengths', 'PreparedPartsController@getProjectProfileLengths')->name('getProjProfLength');
-    Route::get('getProjectProfileLengthGrades', 'PreparedPartsController@getProjectProfileLengthGrades')->name('getProjProfLengthGrade');
-
+    Route::get('getProjectParts', 'PreparedPartsController@getProjectParts')->name('getProjParts');
 
     /* Pieces */
     Route::get('/pieces', 'PiecesController@index');

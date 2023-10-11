@@ -293,10 +293,8 @@ class PiecesController extends Controller
                                         continue;
                                     }
                                     $prepared = PreparedPart::where([
-                                        'job_id' => $piece->mark->building->zone->job->id,
-                                        'profile_size_id' => $part->buildingPart->profile_size_id,
-                                        'length_id' => $part->buildingPart->length_id,
-                                        'grade_id' => $part->buildingPart->grade_id,
+                                        'job_id'    => $piece->mark->building->zone->job->id,
+                                        'part_id'   => $part->part_id,
                                         ['remaining', '>', 0],
                                     ])->oldest()->get();
                                     $remain = $prepared->sum('remaining');

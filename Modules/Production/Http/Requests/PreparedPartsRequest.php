@@ -3,6 +3,7 @@
 namespace Modules\Production\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PreparedPartsRequest extends FormRequest
 {
@@ -15,24 +16,16 @@ class PreparedPartsRequest extends FormRequest
     {
         return [
             'job_id' =>[
+                'bail',
                 'required',
                 'integer' ,
                 'exists:jobs,id'
             ],
-            
-            'profile_size_id'=>[
+            'part_id'=>[
                 'required',
                 'integer' ,
-                'exists:profile_sizes,id'
+                'exists:building_parts,id'
             ] ,
-            
-            
-            'length_id'=>[
-                'required',
-                'integer' ,
-                'exists:lengths,id'
-            ],
-
             'quantity'=>[
                 'required',
                 'integer',
