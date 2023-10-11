@@ -354,7 +354,7 @@
                             id: currentID,
                         },
                         beforeSend: function () {
-                            $("#modalHeading").html("{{__('vms::vehicle.edit_trip')}}");
+                            $("#tripModalHeading").html("{{__('vms::vehicle.edit_trip')}}");
                             blockElement($('body'));
                             $("#saveBtn1").html(" {{__('vms::vehicle.update')}}");
                         },

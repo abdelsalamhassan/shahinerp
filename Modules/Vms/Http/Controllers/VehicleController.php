@@ -200,7 +200,11 @@ class VehicleController extends Controller
                     }
                 })
                 ->editColumn('vehicle_color.vehicle_color_hex' , function($vehicle){
-                    return '<div class="div_vehicle_color_preview" style="background-color: '.$vehicle->vehicleColor->vehicle_color_hex.'"></div>';
+                    if($vehicle->vehicleColor) {
+                        return '<div class="div_vehicle_color_preview" style="background-color: ' . $vehicle->vehicleColor->vehicle_color_hex . '"></div>';
+                    }else{
+                        return '';
+                    }
                 })
                 ->editColumn('vehicle_driver.employee_name_ar' , function($vehicle){
                     if(($vehicle->vehicleDriver)){

@@ -176,30 +176,31 @@ class TripController extends Controller
             abort(403);
         }
         if($request->ajax()){
-            $itemsqb = $trip->tripItems()->with('project','user');
-            //$itemsqb->tripItem();
-            return DataTables::of($itemsqb)
-                ->addColumn('options',function ($item)use($trip){
-                    if(!$trip->saved_by):
+        $itemsqb = $trip->tripItems()->with('project','user')->select('trip_items.*');
+        //$itemsqb->tripItem();
+        return DataTables::of($itemsqb)
+            ->addColumn('options',function ($item)use($trip){
+                if(!$trip->saved_by):
                     return $options='
-                                  <form class="inline-block frm_del_vClassification" method="post"
+                                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="'.route('trip.deleteItem',$item->id).'">'
-                                               . csrf_field()
-                                               . method_field('delete') . '
+                        . csrf_field()
+                        . method_field('delete') . '
                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                                  <i class="fa fa-trash"></i>
                                                </button>
                                    </form>';
-                    endif;
-                })->with('total_cost', function() use ($itemsqb) {
-                    return $itemsqb->sum('cargo_cost');
-                })->with('total_weight', function() use ($itemsqb) {
-                    return $itemsqb->sum('cargo_weight');
-                })
-                ->rawColumns(['options'])
-                ->addIndexColumn()
-                ->make(true);
-        }
+                endif;
+            })->with('total_cost', function() use ($itemsqb) {
+                return $itemsqb->sum('cargo_cost');
+            })->with('total_weight', function() use ($itemsqb) {
+                return $itemsqb->sum('cargo_weight');
+            })
+
+            ->rawColumns(['options'])
+            ->addIndexColumn()
+            ->make(true);
+    }
 
         $pageTitle = 'Show Trip';
 

@@ -548,6 +548,7 @@ return [
 
 ///////////////// Vehicle Trademarks ////////////////////
 'Vehicles Model'         => 'طراز المركبات',
+'Vehicles Trademarks'          => 'العلامات التجارية للمركبات',
 'Add Tread Mark'         => 'إضافة علامه تجاريه',
 'Tread Mark - Arabic'    => 'العلامة التجارية - عربى',
 'Tread Mark - English'   => 'العلامة التجارية - انجليزى',
