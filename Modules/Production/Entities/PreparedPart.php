@@ -22,19 +22,9 @@ class PreparedPart extends Model
         return $this->belongsTo(Job::class);
     }
 
-    public function profileSize()
+    public function buildingPart()
     {
-        return $this->belongsTo(ProfileSize::class);
-    }
-
-    public function grade()
-    {
-        return $this->belongsTo(Grade::class);
-    }
-
-    public function length()
-    {
-        return $this->belongsTo(Length::class);
+        return $this->belongsTo(BuildingPart::class,'part_id');
     }
 
     public function user()

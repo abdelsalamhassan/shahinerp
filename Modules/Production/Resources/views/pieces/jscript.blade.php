@@ -3,7 +3,7 @@
         let fieldsArr = [];
         if (piece.preparation_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="Completed At ${piece.preparation_date} By: ${piece.preparation_user.name} in Area: ${piece.preparation_area.code}"></i>`);
+                   title="Completed At ${piece.preparation_date} By: ${piece.preparation_user.name} in Area: ${piece.preparation_area.en_name}"></i>`);
         } else {
             fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_preparation_complete">
@@ -47,7 +47,7 @@
         if (piece.mark.is_fitup) {
             if (piece.fit_up_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="Completed At ${piece.fit_up_date} By: ${piece.fit_up_user.name} in Area: ${piece.fit_up_area.code}"></i>`);
+                   title="Completed At ${piece.fit_up_date} By: ${piece.fit_up_user.name} in Area: ${piece.fit_up_area.en_name}"></i>`);
             } else if ((piece.preparation_qc_status_id == 1) && !piece.fit_up_date) {
                 fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
@@ -101,7 +101,7 @@
         let fieldsArr = [];
         if (piece.welding_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="Completed At ${piece.welding_date} By: ${piece.welding_user.name} in Area: ${piece.welding_area.code}"></i>`)
+                   title="Completed At ${piece.welding_date} By: ${piece.welding_user.name} in Area: ${piece.welding_area.en_name}"></i>`)
         } else if (((piece.fit_up_qc_status_id == 1) && !piece.welding_date) || (!piece.mark.is_fitup && !piece.welding_date && (piece.preparation_qc_status_id == 1))) {
             fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_complete">

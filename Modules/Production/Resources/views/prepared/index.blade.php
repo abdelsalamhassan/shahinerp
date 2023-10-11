@@ -32,6 +32,7 @@
                                             <th>#</th>
                                             <th>id</th>
                                             <th>{{__('production::production.Job No.')}}</th>
+                                            <th>{{__('Part Name')}}</th>
                                             <th>{{__('production::production.Profile')}}</th>
                                             <th>{{__('production::production.Length')}}</th>
                                             <th>{{__('production::production.Grade')}}</th>
@@ -79,9 +80,9 @@
                   value="0">
                   <div class="form-body" >
                     <div class="row">
-                        <div class="form-group col-md-3" style="width: 500px !important;">
+                        <div class="form-group col-md-12">
                             <label class="control-label mb-10 text-left">{{__('production::production.Job Number')}}</label>
-                            <select name="job_id" id="job_id" class="optional" required style="width: 40% !important;">
+                            <select name="job_id" id="job_id" class="optional" required>
                                 <option value=""></option>
                                 @forelse($jobs as $job)
                                     <option value="{{$job->id}}">{{$job->contract->Name}}</option>
@@ -89,29 +90,17 @@
                                 @endforelse
                             </select>
                         </div>
-                        <div class="form-group col-md-3" style="width: 500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('production::production.Profile')}}</label>
-                            <select name="profile_size_id" id="profile_size_id" class="optional" required style="width: 40% !important;">
-                                <option value=""></option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-3" style="width:500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('production::production.Length')}}</label>
-                            <select name="length_id" id="length_id" class="optional" required style="width: 40% !important;">
+                        <div class="form-group col-md-12">
+                            <label class="control-label mb-10 text-left">{{__('Part NAme')}}</label>
+                            <select name="part_id" id="part_id" class="optional" required>
                                 <option value=""></option>
                             </select>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="form-group col-md-3" style="width:500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('production::production.Grade')}}</label>
-                            <select name="grade_id" id="grade_id" class="optional" required style="width: 40% !important;">
-                                <option value=""></option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-3" style="width:500px !important;">
+                        <div class="form-group col-md-12">
                             <label for="part_list_file" class="control-label mb-10">{{__('production::production.Quantity')}}</label>
-                            <input  class="form-control" type="number" name="quantity" id="quantity" min="1" style="width:100% !important;">
+                            <input  class="form-control" type="number" name="quantity" id="quantity" min="1">
                         </div>
                     </div>
                 </div>
@@ -132,13 +121,11 @@
 @section('addCustomScripts')
     <script>
 
-        function resetForm(){
-            $("#preparedForm")[0].reset();
-            $('#job_id').trigger('change');
-            $('#profile_size_id').trigger('change');
-            $('#length_id').trigger('change');
-            $('#grade_id').trigger('change');
-        }
+    function resetForm(){
+        $("#preparedForm")[0].reset();
+        $('#job_id').trigger('change');
+        $('#part_id').trigger('change');
+    }
     $(document).ready(function(){
        //Yajra Table
        let preparedTbl = $('table#preparedTable').DataTable({
@@ -201,9 +188,10 @@
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                {data: 'id', name: 'id', visible: false},
                {data: 'job.contract.Name', name: 'job.contract.Name'},
-               {data: 'profile_size.name', name: 'profileSize.name'},
-               {data: 'length.value' , name: 'length.value'},
-               {data: 'grade.name' , name: 'grade.name'},
+               {data: 'building_part.name', name: 'buildingPart.name'},
+               {data: 'building_part.profile_size.name', name: 'buildingPart.profileSize.name'},
+               {data: 'building_part.length.value' , name: 'buildingPart.length.value'},
+               {data: 'building_part.grade.name' , name: 'buildingPart.grade.name'},
                {data: 'quantity' , name: 'quantity'},
                {data: 'remaining' , name: 'remaining'},
                {data: 'user.name', name: 'user.name'},
@@ -230,12 +218,8 @@
                         blockElement($('body'));
                     },
                     success: function (data) {
-                        console.log(data);
                         $('input#materialId').val(data.id);
-                        $('select#job_id').val(data.job_id).trigger('change',{prof:data.profile_size_id, len:data.length_id, grad:data.grade_id});
-                        $('select#profile_size_id').val(data.profile_size_id);
-                        $('select#length_id').val(data.length_id);
-                        $('select#grade_id').val(data.grade_id);
+                        $('select#job_id').val(data.job_id).trigger('change',{part_id:data.part_id});
                         $('input#quantity').val(data.quantity);
                         $('div#preparedModal').modal();
                     },
@@ -256,7 +240,6 @@
         $('#preparedForm').submit(function(e){
             e.preventDefault();
             let materialId = parseInt($('input#materialId').val());
-            console.log( $("input[name = 'name']").val());
             $.ajax({
             type: 'post',
             url : (!isNaN(materialId)) && materialId > 0 ? '{{ route('preparation.update')}}' : "{{ route('preparation.store') }}" ,
@@ -264,9 +247,7 @@
                 '_token'                : "{{csrf_token()}}" ,
                 'id'                    : $("input[name  = 'materialId']").val(),
                 'job_id'                : $("select[name = 'job_id']").val(),
-                'profile_size_id'       : $("select[name = 'profile_size_id']").val(),
-                'length_id'             : $("select[name = 'length_id']").val(),
-                'grade_id'              : $("select[name = 'grade_id']").val(),
+                'part_id'               : $("select[name = 'part_id']").val(),
                 'quantity'              : $("input[name  = 'quantity']").val(),
 
             },
@@ -342,12 +323,12 @@
             if(isNaN(parseInt(job_id))){
                 return false;
             }
-            $("#profile_size_id").empty().append("<option><option/>");
+            $("#part_id").empty().append("<option><option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ route('getProjProf')}}",
+                url: "{{ route('getProjParts')}}",
                 dataType: 'json',
                 type: 'get',
                 data: {
@@ -357,14 +338,14 @@
                     blockElement($('#job_id').closest('form'));
                 },
                 success: function(res) {
-                    $.each(res.profiles, function(key, value) {
-                        $('#profile_size_id').append($("<option/>", {
+                    $.each(res.parts, function(key, value) {
+                        $('#part_id').append($("<option/>", {
                             value: value.id,
                             text: value.name,
                         }));
                     });
                     if(typeof(editData)!=="undefined")
-                    $('#profile_size_id').val(editData.prof).trigger('change',editData)
+                        $('#part_id').val(editData.part_id);//.trigger('change',editData)
                 },
                 error: function() {
                     showError('error','Unexpected error occurred');
@@ -374,93 +355,6 @@
                 }
             });
         });
-
-        $('#profile_size_id').change(function(e,editData) {
-            var prof = $(this).val();
-            if(isNaN(parseInt(prof))){
-                return false;
-            }
-            var job = $('#job_id').val();
-            $("#length_id").empty().append("<option><option/>");
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ route('getProjProfLength')}}",
-                dataType: 'json',
-                type: 'get',
-                data: {
-                    job,
-                    prof
-                },
-                beforeSend: function() {
-                    blockElement($('#profile_size_id').closest('form'));
-                },
-                success: function(res) {
-                    $.each(res.lengths, function(key, value) {
-                        $('#length_id').append($("<option/>", {
-                            value: value.id,
-                            text: value.value,
-                        }));
-                    });
-                    if(typeof(editData)!=="undefined")
-                    $('#length_id').val(editData.len).trigger('change',editData);
-                },
-                error: function() {
-                    showError('error','Unexpected error occurred');
-                },
-                complete:function(){
-                    $('#profile_size_id').closest('form').unblock();
-                }
-            });
-        });
-
-        $('#length_id').change(function(e,editData) {
-            var length  = $(this).val();
-            if(isNaN(parseInt(length))){
-                return false;
-            }
-            var prof    = $('#profile_size_id').val();
-            var job     = $('#job_id').val();
-            $("#grade_id").empty().append("<option><option/>");
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ route('getProjProfLengthGrade')}}",
-                dataType: 'json',
-                type: 'get',
-                data: {
-                    job,
-                    prof,
-                    length
-                },
-                beforeSend: function() {
-                    blockElement($('#length_id').closest('form'));
-                },
-                success: function(res) {
-                    $.each(res.grades, function(key, value) {
-                        $('#grade_id').append($("<option/>", {
-                            value: value.id,
-                            text: value.name,
-                        }));
-                    });
-                    if(typeof(editData)!=="undefined")
-                    $('#grade_id').val(editData.grad).trigger('change');
-                },
-                error: function() {
-                    showError('error','Unexpected error occurred');
-                },
-                complete:function(){
-                    $('#length_id').closest('form').unblock();
-                }
-            });
-        });
-
-
-
-
-
-      })
+      });
     </script>
 @endsection
