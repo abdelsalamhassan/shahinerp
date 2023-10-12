@@ -693,7 +693,7 @@ class PurchaseInvoiceController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['لا يمكن حذف الفاتورة'],
-                'message'   => __('vms::vehicle.can_not_delete_invoice'),
+                'message'   => __('vms::vehicle.can_not_delete_saved_invoice'),
             ],500);
         }
     }

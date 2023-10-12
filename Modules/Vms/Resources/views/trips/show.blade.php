@@ -88,13 +88,13 @@
                                          <div class="form-wrap">
                                              <div class="form-body">
                                                  <form  id="totalCostProjectForm"  method="post" role="form">
-                                                     <div class="form-group col-md-4">
+                                                     <div class="form-group col-md-6">
                                                          <label class="control-label mb-10 text-left">{{__('vms::vehicle.project_number')}} </label>
                                                          <select name="project_id" id="project_id" style="direction: ltr" required>
                                                              <option value="">-- Select Project --</option>
                                                          </select>
                                                      </div>
-                                                     <div class="form-group col-md-3">
+                                                     <div class="form-group col-md-4">
                                                          <label class="control-label mb-10 text-left" for="cargo_weight">{{__('vms::vehicle.cargo_weight')}}</label>
                                                          <input name="cargo_weight" id="cargo_weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('cargo_weight') }}" required>
                                                      </div>
