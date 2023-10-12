@@ -439,7 +439,7 @@ class InvoicesController extends Controller
             $invoice->notes             = $request->notes;
             $invoice->qr_data           = GenerateQrCode::fromArray([
                 new Seller($invoice->company->name_ar), // seller name
-                new TaxNumber($invoice->company->vat_no), // seller tax number
+                new TaxNumber($invoice->company->vat_no??$invoice->company->group_vat_no), // seller tax number
                 new InvoiceDate(Carbon::parse($invoice->created_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
                 new InvoiceTotalAmount($invoice->total_amount_with_vat), // invoice total amount
                 new InvoiceTaxAmount($invoice->vat_amount) // invoice tax amount
@@ -479,6 +479,17 @@ class InvoicesController extends Controller
             'invoiceItems.billable'
         ]);
         //Salla Zatca
+        if(!$invoice->qr_data){
+            $invoice->qr_data = GenerateQrCode::fromArray([
+                new Seller($invoice->company->name_ar), // seller name
+                new TaxNumber($invoice->company->vat_no??$invoice->company->group_vat_no), // seller tax number
+                new InvoiceDate(Carbon::parse($invoice->created_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
+                new InvoiceTotalAmount($invoice->total_amount_with_vat), // invoice total amount
+                new InvoiceTaxAmount($invoice->vat_amount) // invoice tax amount
+                // TODO :: Support others tags
+            ])->toBase64();
+            $invoice->save();
+        }
         $qrStringBase64 = (new QRCode())->render($invoice->qr_data);
         /*GenerateQrCode::fromArray([
             new Seller($invoice->company->name_ar), // seller name
