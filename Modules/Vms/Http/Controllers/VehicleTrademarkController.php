@@ -25,7 +25,7 @@ class VehicleTrademarkController extends Controller
             abort(403);
         }
         $vTrademarks     = VehicleTrademark::with('user');
-        $pageTitle  = __('vms::vehicle.Vehicles Model');
+        $pageTitle  = __('vms::vehicle.Vehicles Trademarks');
         $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($vTrademarks)

@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 
 class InventoryProject extends Model
@@ -20,8 +21,8 @@ class InventoryProject extends Model
         'project_id',
         'path',
         'is_free',
-        'is_trustiship',
         'is_active',
+        'is_trustiship',
         'project_date',
         'close_date',
         'attachment',
@@ -31,4 +32,9 @@ class InventoryProject extends Model
         'created_at'
 
     ];
+
+    public function __construct()
+    {
+        $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
+    }
 }

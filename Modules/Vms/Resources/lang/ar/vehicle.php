@@ -356,7 +356,7 @@ return [
     'rmv_discount_val' => 'إلغاء الخصم',
     'rmv_discount_conf' => 'هل تريد حقا إلغاء الخصم؟ ',
 
-    //Purchases Invoices
+    ////////////////Purchases Invoices
     'this_invoice_has_been_added_before' => 'تم اضافة هذة الفاتورة مسبقا',
     'this_invoice_has_been_updated_before' => 'تمت تعديل هذة الفاتورة مسبقا',
     'add_invoice_attachment_failed' => 'فشلت عملية إضافة المرفق',
@@ -382,7 +382,7 @@ return [
     'purchaseInvoice_does_not_belongs_to_you' => 'الفاتورة غير خاصة بك',
     'updated_accepting_purchaseInvoice' => 'تمت الموافقة على فاتورة الشراء من قبل الادارة المالية',
     'failed_update_accepting_purchaseInvoice' => 'فشلت عملية تعديل حالة الموافقة على فاتورة الشراء',
-
+    'can_not_delete_saved_invoice' => 'لا يمكن حذف فاتورة تم حفظها من قبل',
 
     //////////////////////////////////////////////////////////////////////////////
 
@@ -548,6 +548,7 @@ return [
 
 ///////////////// Vehicle Trademarks ////////////////////
 'Vehicles Model'         => 'طراز المركبات',
+'Vehicles Trademarks'          => 'العلامات التجارية للمركبات',
 'Add Tread Mark'         => 'إضافة علامه تجاريه',
 'Tread Mark - Arabic'    => 'العلامة التجارية - عربى',
 'Tread Mark - English'   => 'العلامة التجارية - انجليزى',

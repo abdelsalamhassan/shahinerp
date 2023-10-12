@@ -736,7 +736,7 @@
                                     @empty
                                     @endforelse
                                 </select>
-                        </div>
+                            </div>
                             {{--<div class="form-group col-md-2">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_service_location_id')}}</label>
                                 <select name="ex_vehicle_service_location_id" id="ex_vehicle_service_location_id" class="select2optional" >
@@ -859,6 +859,7 @@
                     </div> --}}
                 </form>
             </div>
+
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc;width: 100px; height: 45px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
               <button id="exVehicleModelsSave" type="submit" style="width: 100px;height: 45px;" form="externalVehicleForm" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>

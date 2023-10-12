@@ -24,11 +24,12 @@
                                             <form  id="tripForm"  method="post" role="form" enctype="multipart/form-data">
                                                 <input type="hidden" name="trip_id" id="trip_id" class="form-control">
 
-                                                 <div class="form-group col-md-4">
+                                                <div class="row">
+                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left" for="trip_date"> تاريخ الرحلة </label>
                                                     <input name="trip_date" id="trip_date" type="date" class="form-control input-sm" value=" " required>
                                                 </div>
-                                                <div class="form-group col-md-4">
+                                                <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left" for="end_location"> رقم السيارة   </label>
                                                     <select name="vehicle_id" id="vehicle_id" class="select2 form-control optional" required>
                                                         <option value=""></option>
@@ -42,7 +43,9 @@
                                                         @endforelse
                                                     </select>
                                                 </div>
-                                                <div class="form-group col-md-4">
+                                                </div>
+                                                <div class="row">
+                                                <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left" for="end_location">  السائق   </label>
                                                     <select name="vehicle_driver_id" id="vehicle_driver_id" class="select2 form-control optional" required>
                                                         <option value=""></option>
@@ -53,11 +56,13 @@
                                                         @endforelse
                                                     </select>
                                                 </div>
-                                                <div class="form-group col-md-4">
+                                                <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left" for="total_weight">  الوزن الكلى بالطن</label>
                                                     <input name="total_weight" id="total_weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value=" " required>
                                                 </div>
-                                                <div class="form-group col-md-4">
+                                                </div>
+                                                <div class="row">
+                                                <div class="form-group col-md-8">
                                                     <label class="control-label mb-10 text-left" for="route_id"> مسار الرحلة</label>
                                                     <select name="route_id" id="route_id" class="select2 form-control optional" required>
                                                         <option value=""></option>
@@ -68,10 +73,12 @@
                                                         @endforelse
                                                     </select>
                                                 </div>
-
-                                                <div class="form-group col-md-4">
+                                                </div>
+                                                <div class="row">
+                                                <div class="form-group col-md-8">
                                                     <label class="control-label mb-10 text-left" for="notes"> الملاحظات </label>
-                                                    <input name="notes" id="notice" type="text" class="form-control input-sm" value=" ">
+                                                    <input name="notes" id="notice" type="text" style="height: 100px;" class="form-control input-sm" value=" ">
+                                                </div>
                                                 </div>
                                             </form>
                                         </div>
@@ -83,7 +90,7 @@
                 </div>
                 <!-- /Form Row -->
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn1" form="tripForm" style="height: 40px;width: 130px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="submit" id="saveBtn1" form="tripForm" style="height: 40px;width: 120px;" class="btn btn-primary fa fa-plus"></button>
                     <button type="button" style="height: 40px;width: 90px;" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
@@ -354,7 +361,7 @@
                             id: currentID,
                         },
                         beforeSend: function () {
-                            $("#modalHeading").html("{{__('vms::vehicle.edit_trip')}}");
+                            $("#tripModalHeading").html("{{__('vms::vehicle.edit_trip')}}");
                             blockElement($('body'));
                             $("#saveBtn1").html(" {{__('vms::vehicle.update')}}");
                         },
