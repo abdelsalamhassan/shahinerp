@@ -133,7 +133,7 @@
             <div class="modal-body">
               <form id="vehicleTradeMarksForm" method="POST" role="form">
                   @csrf
-                  <input type="hidden" name="vehicleTradeMarksId" id="vehicleTradeMarksId" class="form-control" value="0">
+                <input type="hidden" name="vehicleTradeMarksId" id="vehicleTradeMarksId" class="form-control" value="0">
                 <div class="form-group">
                   <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Tread Mark - Arabic')}}</label>
                   <input type="text"  name="vehicle_trademark_ar" id="vehicle_trademark_ar" class="form-control"  value=""/>
@@ -141,12 +141,12 @@
                 <div class="form-group">
                     <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Tread Mark - English')}}</label>
                     <input type="text"  name="vehicle_trademark_en" id="vehicle_trademark_en" class="form-control"  value=""/>
-                  </div>
+                </div>
               </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="vehicleTradeMarksSave" type="submit" form="vehicleTradeMarksForm" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button type="button" style="background-color: #ccc;width: 90px; height: 40px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
+              <button id="vehicleTradeMarksSave" type="submit" form="vehicleTradeMarksForm" style="width: 90px; height: 40px;" class="btn btn-primary btn-icon-anim "><span>{{__('vms::vehicle.Save')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>

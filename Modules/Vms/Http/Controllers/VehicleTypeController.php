@@ -250,7 +250,7 @@ class VehicleTypeController extends Controller
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
-                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                    'message'   =>__('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
                 //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);

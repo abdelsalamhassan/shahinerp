@@ -31,22 +31,22 @@
                                                 <input type="hidden" name="invoice_id" id="invoice_id" class="form-control">
                                                 <div class="form-body">
                                                     <div class="row" >
-                                                        <div class="form-group col-md-2" style="width: 200px;">
+                                                        <div class="form-group col-md-5">
                                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_number')}}</label>
-                                                            <input name="invoice_number" id="invoice_number" style="width: 200px;" type="text" class="form-control input-sm" value="{{ old('invoice_number') }}" required>
+                                                            <input name="invoice_number" id="invoice_number" type="text" class="form-control input-sm" value="{{ old('invoice_number') }}" required>
                                                         </div>
-                                                        <div class="form-group col-md-2" style="width: 200px;margin-right: 70px;">
+                                                        <div class="form-group col-md-5">
                                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_date')}}</label>
-                                                            <input name="invoice_date" id="invoice_date" style="width: 200px;" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}" required>
+                                                            <input name="invoice_date" id="invoice_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}" required>
                                                         </div>
                                                     </div>
                                                     <div class="row">
-                                                        <div class="form-group col-md-2" style="width: 500px;">
+                                                        <div class="form-group col-md-10">
                                                             <label class="control-label mb-10 text-left">
                                                                 {{__('vms::vehicle.supplier')}}
                                                                 <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Supplier" id="add_store_supplier_btn"></i>
                                                             </label>
-                                                            <select style="width: 500px;" name="supplier_id" id="supplier_id"  required class="select2 form-control optional" style="direction: ltr">
+                                                            <select name="supplier_id" id="supplier_id"  required class="select2 form-control optional" style="direction: ltr">
                                                                 <option value=""></option>
                                                                 @forelse($suppliers as $supplier)
                                                                     <option value="{{$supplier->id}}"  @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name}}</option>
@@ -56,7 +56,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="row">
-                                                        <div class="form-group col-md-3" style="width: 600px;">
+                                                        <div class="form-group col-md-10">
                                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.attachment')}}</label>
                                                             <div class="fileinput fileinput-new input-group"  data-provides="fileinput">
                                                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
@@ -67,7 +67,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="row">
-                                                        <div class="form-group col-md-4" style="width: 500px;">
+                                                        <div class="form-group col-md-10">
                                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                                             <textarea name="invoice_notes" id="invoice_notes" class="form-control" rows="3" style="resize: none;">{{ old('invoice_notes') }}</textarea>
@@ -87,8 +87,8 @@
                 </div>
                 <!-- /Form Row -->
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn1" form="invoiceForm" class="btn btn-primary fa fa-plus" style="height: 40px;width: 150px;"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal" style="width: 150px;">{{__('vms::vehicle.close')}}</button>
+                    <button type="submit" id="saveBtn1" form="invoiceForm" class="btn btn-primary fa fa-plus" style="height: 40px;width: 130px;"></button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" style="width: 90px;height: 40px">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>

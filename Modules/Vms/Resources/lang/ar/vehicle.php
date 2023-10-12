@@ -184,7 +184,6 @@ return [
     'quantity' => 'الكمية',
     'attachment' => 'المرفق:',
     'choose_attachment' => 'إختر المرفق',
-    'add_attachment' => 'إضافة المرفق',
     'change' => 'تغيير',
     'delete' => 'حذف',
     'notes' => 'الملاحظات',
@@ -541,7 +540,6 @@ return [
 'Change'                  => 'تغيير',
 'Remove'                  => 'حذف',
 'Add'                     => 'اضافه',
-'Show Profile Picture'    => 'عرض صوره التعريف',
 
 
 
@@ -549,14 +547,13 @@ return [
 ///////////////// Vehicle Trademarks ////////////////////
 'Vehicles Model'         => 'طراز المركبات',
 'Vehicles Trademarks'          => 'العلامات التجارية للمركبات',
-'Add Tread Mark'         => 'إضافة علامه تجاريه',
+'Add Tread Mark'         => 'إضافة علامة تجارية',
 'Tread Mark - Arabic'    => 'العلامة التجارية - عربى',
 'Tread Mark - English'   => 'العلامة التجارية - انجليزى',
 
 
 //////////////// Vehicle Models  ////////////////////////
 'Add Vehicle Model'        => 'اضافه طراز المركبه' ,
-'Vehicles Models'          => 'طراز المركبه',
 'Vehicle Model - Arabic'   => 'طراز المركبه - عربى',
 'Vehicle Model - English'  => 'طراز المركبه - انجليزى',
 'Vehicles Models'          => 'طرازات المركبات',
@@ -647,7 +644,6 @@ return [
 'The item will be permanently deleted from the system'   => 'سيتم حذف العنصر نهائيا من النظام',
 'This Record Not Found'                                  => 'هذا العنصر غير موجود',
 'Vehicle Model Data Has Been Previously Entered'         => 'بيانات طراز المركبة تم إدخالها سابقا',
-'This Record Not Found'                                  => 'هذا الملف غير موجود',
 'Do You Want To Delete This Record?'                     => 'هل تريد حقا حذف العنصر ؟',
 'This Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
 'Delete Record'                                          => 'حذف العنصر',
