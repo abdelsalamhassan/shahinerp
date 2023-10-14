@@ -1,39 +1,6 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row  -->
-    {{-- <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_item_type')}}</h6>
-
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap">
-                            @include('vms::storeItems.addForm')
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- /Form Row -->
-
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -79,49 +46,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($storeItems as $storeItem)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$storeItem->itemType->itemClassification->item_class_name}}</td>
-                                            <td>{{$storeItem->item_code}}</td>
-                                            <td>{{$storeItem->itemType->item_type_name}}</td>
-                                            <td>{{$storeItem->item_specifications}}</td>
-                                            <td>@if($storeItem->itemTrademark){{$storeItem->itemTrademark->trademark_name}}@endif</td>
-                                            <td>{{$storeItem->item_description }}</td>
-                                            <td>{{$storeItem->itemUnit->item_unit_name }}</td>
-                                            <td>@if(!is_null($storeItem->maximum_quantity)){{$storeItem->maximum_quantity}}@else{{'--'}}@endif</td>
-                                            <td>{{$storeItem->itemTotalQuantity()}}</td>
-                                            <td>{{$storeItem->itemFreeQuantity()}}</td>
-                                            <td>{{$storeItem->itemReservedQuantity()}}</td>
-                                            <td>{{$storeItem->user->name}}</td>
-                                            <td>{{$storeItem->created_at}}</td>
-                                            <td>
-                                                <a href="{{url('/vms')}}/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-plus"></i>
-                                                    </button>
-                                                </a>
-                                                @if(!(empty($storeItem->item_code) || empty($storeItem->item_description)))
-                                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode('{{$storeItem->item_code}}','{{$storeItem->item_description}}')">
-                                                    <i class="fa fa-barcode"></i>
-                                                </button>
-                                                @endif
-                                                <a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItems/{{$storeItem->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                        @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -159,11 +83,11 @@
                     <input type="hidden" name="storeItemId" id="storeItemId" class="form-control" value="0">
                     <div class="row">
                         <div class="form-group col-md-6">
-                
+
                             <label class="control-label mb-10 text-left">
                                 {{__('vms::vehicle.item_type')}}
                             </label>
-                
+
                             <select name="item_type_id" id="item_type_id" class="optional form-control" >
                                 <option></option>
                                 @forelse($itemTypes as $itemType)
@@ -172,39 +96,22 @@
                                 @endforelse
                             </select>
                         </div>
-                        {{--<div class="form-group col-md-2">
-                
-                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.trade_mark')}}</label>
-                
-                            <select name="item_trademark_id" id="item_trademark_id" class="select2 form-control" >
-                                @forelse($itemTrademarks as $itemTrademark)
-                                    <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == old('item_trademark_id')) selected @endif>{{$itemTrademark->trademark_name }}</option>
-                                @empty
-                                @endforelse
-                            </select>
-                        </div>
-                        <div class="form-group col-md-2">
-                
-                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_descriptions')}}</label>
-                
-                            <input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ old('item_specifications') }}">
-                        </div>--}}
                         <div class="form-group col-md-6">
-                
+
                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_code')}}</label>
-                
+
                             <input name="item_code" id="item_code" type="text" class="form-control input-sm" value="{{ old('item_code') }}" required >
                         </div>
                     </div>
                     <div class="row">
                         <div class="form-group col-md-4">
-                
+
                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_description')}}</label>
                             <input name="item_desc" id="item_desc" type="text" class="form-control input-sm" value="{{ old('item_desc') }}" readonly required >
                         </div>
                         <div class="form-group col-md-4">
                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_unit')}}</label>
-                
+
                             <select name="item_unit_id" id="item_unit_id" class="optional form-control" >
                                 <option></option>
                                 @forelse($units as $itemUnit)
@@ -214,17 +121,14 @@
                             </select>
                         </div>
                         <div class="form-group col-md-4">
-                
+
                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.maxQuantity')}}</label>
-                
+
                             <input name="maximum_quantity" id="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
                         </div>
-                        {{-- <div class="form-group pt-30 col-md-2">
-                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
-                        </div> --}}
                     </div>
                 </form>
-                
+
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
@@ -323,7 +227,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
         // Get Data For One Record To Update It
         $('table#storeItemTable').on('click', ".edit_storeItem_btn", function () {
@@ -389,7 +293,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 
@@ -447,25 +351,6 @@
             }
           });
        });
-            // $('button.frm_del_vClassification_submit').click(function(){
-            //     var clickedButton = $(this);
-            //     swal({
-            //         title: '{{__('vms::vehicle.delete_query')}}',
-            //         text: '{{__('vms::vehicle.delete_body')}}',
-            //         type: "warning",
-            //         showCancelButton: true,
-            //         dangerMode: true,
-            //         confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-            //         cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-            //         closeOnConfirm: false
-            //     }, function(isConfirmed){
-            //         if(isConfirmed){
-            //             clickedButton.closest('form').submit();
-            //         }else{
-            //             return false;
-            //         }
-            //     });
-            // });
-        });
+    });
     </script>
 @endsection

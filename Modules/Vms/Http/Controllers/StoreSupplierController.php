@@ -61,12 +61,6 @@ class StoreSupplierController extends Controller
         if(!Auth::user()->hasPermission('Store Suppliers','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'supplier_name_ar'      =>'required|unique:store_suppliers|max:190',
-        //     'supplier_name_en'      =>'required|unique:store_suppliers|max:190',
-        //     'supplier_address'      =>'nullable|string|max:190',
-        //     'supplier_phone'        =>'nullable|string|max:190'
-        // ]);
         try{
             $storeSupplier = new StoreSupplier([
                 'supplier_name_ar'      =>$request->supplier_name_ar,
@@ -77,7 +71,6 @@ class StoreSupplierController extends Controller
             ]);
 
             if($storeSupplier->save()){
-                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -86,7 +79,6 @@ class StoreSupplierController extends Controller
 
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -114,9 +106,7 @@ class StoreSupplierController extends Controller
         if(!Auth::user()->hasPermission('Store Suppliers','Update')){
             abort(403);
         }
-       // $pageTitle = 'تعديل تصنيف مواد';
         return response()->json($storeSupplier);
-       // return view('vms::storeSuppliers.edit',compact(['pageTitle','storeSupplier']));
     }
 
     /**
@@ -129,20 +119,6 @@ class StoreSupplierController extends Controller
         if(!Auth::user()->hasPermission('Store Suppliers','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'supplier_name_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_suppliers')->ignore($storeSupplier->id),
-        //     ],
-        //     'supplier_name_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_suppliers')->ignore($storeSupplier->id),
-        //     ],
-        //     'supplier_address'      =>'nullable|string|max:190',
-        //     'supplier_phone'        =>'nullable|string|max:190'
-        // ]);
         $storeSupplier->supplier_name_ar = $request->supplier_name_ar;
         $storeSupplier->supplier_name_en = $request->supplier_name_en;
         $storeSupplier->supplier_address = $request->supplier_address;
@@ -152,7 +128,6 @@ class StoreSupplierController extends Controller
 
         try{
             if($storeSupplier->save()){
-                //return redirect(url('/vms/StoreSuppliers'))->with('success_msg','تمت عملية التعديل بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -160,7 +135,6 @@ class StoreSupplierController extends Controller
                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
                 ],200);
             }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -189,16 +163,23 @@ class StoreSupplierController extends Controller
         if(!Auth::user()->hasPermission('Store Suppliers','Delete')){
             abort(403);
         }
+        $invoices_count = $storeSupplier->invoices()->count();
+        if($invoices_count){
+            return response()->json([
+                'success'   => false,
+                'status'    => 400,
+                'message'   =>  __('Cannot Delete Supplier with existing invoices'),
+                'count'   =>  $invoices_count,
+            ],400);
+        }
         try{
             if($storeSupplier->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
