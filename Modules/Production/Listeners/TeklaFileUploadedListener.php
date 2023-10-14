@@ -36,9 +36,8 @@ class TeklaFileUploadedListener
 
         dispatch(function()use($users){
             Mail::send('production::files.teklaFileMail', [], function ($message) use ($users) {
-                $message->to('walidali@alshahinmail.com')->subject('File uploaded');
+                $message->to($users)->subject('New Assembly List');
             });
         });
-        logger('Tekla file uploaded');
     }
 }

@@ -1,14 +1,10 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <title>File uploaded</title>
-</head>
 <body>
-<h1>Production Info</h1>
 
-<p>Dear All {{--{{ $user->name }},--}}</p>
+<p>Dear gentlemen</p>
 
-<p>A new Tekla File has been uploaded. Please check your dashboard for more information.</p>
+<p>Kindly note that a new assembly list has been uploaded by technical department, Please check new  dashboard for more information.</p>
 
 <p>Thanks,</p>
 <p>The MIS Team</p>

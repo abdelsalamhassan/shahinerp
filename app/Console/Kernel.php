@@ -25,8 +25,7 @@ class Kernel extends ConsoleKernel
         AttachmentTypeConsume::class,
         ConsumeAttachments::class,
         AuthorizationNotify::class,
-        TransferStrumisData::class,
-        Notify::class
+        TransferStrumisData::class
     ];
 
     /**
