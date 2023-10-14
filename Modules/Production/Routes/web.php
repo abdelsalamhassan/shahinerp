@@ -20,6 +20,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/editTeklaFiles', 'TeklaFilesController@store')->name('teklaFile.edit');
     Route::delete('teklaFiles','TeklaFilesController@destroy')->name('teklaFile.delete');
     Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
+//    Route::get('/teklaFiles/sendMail', 'TeklaFilesController@sendMail');
 
     /*  Piece Marks */
     Route::get('pieceMarks/getBuildingParts/{pieceMark}', 'PieceMarksController@getBuildingParts')->name('pieceMark.getBuildingParts');

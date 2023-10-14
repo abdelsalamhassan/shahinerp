@@ -4,6 +4,7 @@ namespace App\Console;
 
 use App\Console\Commands\RequestExpire;
 use Illuminate\Console\Scheduling\Schedule;
+use Modules\Production\Console\Notify;
 use Modules\Strumis\Console\ConsumeAttachments;
 use Modules\Strumis\Console\AttachmentTypeConsume;
 use Modules\Strumis\Console\TransferStrumisData;
@@ -24,7 +25,8 @@ class Kernel extends ConsoleKernel
         AttachmentTypeConsume::class,
         ConsumeAttachments::class,
         AuthorizationNotify::class,
-        TransferStrumisData::class
+        TransferStrumisData::class,
+        Notify::class
     ];
 
     /**
@@ -37,6 +39,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('request:expire')->twiceDaily(6, 12); // Clsoe MR, Task will Check every day before DayShift and During Break MidDay
         $schedule->command('authorization:notify')->dailyAt('08:00');
+//        $schedule->command('Notify:email')->dailyAt('09:00');
     }
 
     /**
