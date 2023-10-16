@@ -228,8 +228,6 @@ class TeklaFilesController extends Controller
             }
 
             DB::commit();
-//            event(new TeklaFileUploaded($dataFile));
-
             TeklaFileUploaded::dispatch($dataFile);
             return response()->json([
                 'success'   => true,

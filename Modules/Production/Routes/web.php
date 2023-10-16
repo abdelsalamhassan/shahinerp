@@ -20,7 +20,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/editTeklaFiles', 'TeklaFilesController@store')->name('teklaFile.edit');
     Route::delete('teklaFiles','TeklaFilesController@destroy')->name('teklaFile.delete');
     Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
-//    Route::get('/teklaFiles/sendMail', 'TeklaFilesController@sendMail');
 
     /*  Piece Marks */
     Route::get('pieceMarks/getBuildingParts/{pieceMark}', 'PieceMarksController@getBuildingParts')->name('pieceMark.getBuildingParts');
@@ -128,7 +127,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('getProjectParts', 'PreparedPartsController@getProjectParts')->name('getProjParts');
 
     /* Pieces */
-    Route::get('/pieces', 'PiecesController@index');
+    Route::get('/pieces', 'PiecesController@index')->name('pieces.index');
     Route::get('/pieces/track' , 'PiecesController@trackPiece')->name('pieces.track');
     Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.store');
     Route::post('/pieces/logs', 'PiecesController@getPieceLogs')->name('pieces.logs');
