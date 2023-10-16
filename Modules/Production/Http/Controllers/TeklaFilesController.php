@@ -336,18 +336,5 @@ class TeklaFilesController extends Controller
 
     }
 
-//    public function sendMail(Request $request)
-//    {
-//        $users = User::where('is_active',1)->whereHas('groups.sections.page.unit' , function ($query){
-//            $query->where('name' , 'Production');
-//        })->get();
-//
-//        foreach ($users as $user) {
-//            Mail::send('production::files.teklaFileMail', ['user' => $user], function ($message) use ($user) {
-//                $message->to($user->email)->subject('File uploaded');
-//            });
-//        }
-//
-//        return response()->json(['message' => 'Mail sent successfully']);
-//    }
+
 }
