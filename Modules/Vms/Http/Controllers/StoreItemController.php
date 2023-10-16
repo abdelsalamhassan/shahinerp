@@ -35,7 +35,7 @@ class StoreItemController extends Controller
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
         $units                  = StoreItemUnit::all();
-        $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->select('store_items.*');
+        $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->select('store_items.*');
         $pageTitle              = 'مواد المستودع';
         $lang                   = app()->getLocale();
         if(request()->ajax()){

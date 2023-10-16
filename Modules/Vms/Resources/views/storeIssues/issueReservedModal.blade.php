@@ -10,7 +10,7 @@
                 <div class="form-wrap">
                     <form action="{{url('/vms')}}/StoreItemIssues/IssueReservedMaterial" method="post" enctype="multipart/form-data" id="issueReservedMaterialForm">
                         @csrf
-                        <input type="hidden" name="issued_for_type" value="{{$issued_for_type}}" />
+                        <input type="hidden" name="issued_for_type" id="issued_for_type_res" value="{{$issued_for_type}}" />
                         <input type="hidden" name="quantity_id" id="hid_issue_qty_id" required >
                         <div class="row">
                             <div class="form-group col-md-6">
@@ -35,7 +35,7 @@
                                 </select>
                             </div>
                             @elseif($issued_for_type == 'JobOrder')
-                                <input type="hidden" name="issued_for_id" value="{{$card->id}}" />
+                                <input type="hidden" name="issued_for_id" id="issued_for_id_res" value="{{$card->id}}" />
                             @endif
                         {{--</div>
                         <div class="row">--}}
@@ -92,19 +92,19 @@
 @parent
 
 <script>
-        function resetIssueReservedMaterialForm(){
-            $('input[type=hidden]').val('');
-            $("#issueReservedMaterialForm")[0].reset();
-        }
+    function resetIssueReservedMaterialForm(){
+        $('input[type=hidden]:not("#issued_for_type_res"):not("#issued_for_id_res")').val('');
+        $("#issueReservedMaterialForm")[0].reset();
+    }
       //////////Save Issue Reserved Material/////////////////
-      $('form#issueReservedMaterialForm').submit(function(e){
-            e.preventDefault();
-            let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable();
-            let storeItemIssuesTbl = $('table#tblStoreItemIssues').DataTable();
-            var formData = new FormData($('#issueReservedMaterialForm')[0]);            
-            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
-            let url = $(this).attr('action');
-            $.ajax({
+    $('form#issueReservedMaterialForm').submit(function(e){
+        e.preventDefault();
+        let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable();
+        let storeItemIssuesTbl = $('table#tblStoreItemIssues').DataTable();
+        var formData = new FormData($('#issueReservedMaterialForm')[0]);
+        formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+        let url = $(this).attr('action');
+        $.ajax({
             type: 'post',
             enctype: 'multipart/form-data',
             url ,
@@ -112,28 +112,25 @@
             processData: false,
             cache:false,
             contentType: false,
-            // beforeSend: function () {
-            // blockElement($('#jobOrderForm'));
-            //  },
+            beforeSend: function () {
+                blockElement($('body'));
+            },
             success: function(data){
-                  if (data.success) {
-                        showSuccess("Success", data.message);
-                        itemsVehicleQuantitiesTable.draw();
-                        storeItemIssuesTbl.draw();
-                        resetIssueReservedMaterialForm();
-                    }
-                    
-                   // jobOrderTbl.draw();
+                if (data.success) {
+                    showSuccess("Success", data.message);
+                    itemsVehicleQuantitiesTable.draw();
+                    storeItemIssuesTbl.draw();
+                    resetIssueReservedMaterialForm();
+                    $('.modal').modal('hide');
+                }
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             },
-        //     complete: function () {
-        //     $('#jobOrderForm').unblock();
-        //  }
-        
-           })
-        });
-
+            complete: function () {
+                $('body').unblock();
+            }
+        })
+    });
 </script>
 @endsection
 

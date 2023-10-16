@@ -152,13 +152,6 @@
             });
         });
 
-        @if(isset($issued_for_type) && $issued_for_type == 'Vehicle')
-        $('select.select2optionalv').select2({
-            placeholder: '{{__('vms::vehicle.workshop_inventory')}}',
-            allowClear:true
-        }).trigger('change');
-        @endif
-
         // Initialize with options
         onScan.attachTo(document, {
             suffixKeyCodes: [13], // enter-key expected at the end of a scan

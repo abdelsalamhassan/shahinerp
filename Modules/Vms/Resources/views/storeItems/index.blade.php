@@ -8,12 +8,12 @@
                 <div class="panel-heading">
                     <div class="pull-left">
 
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.item_unit')}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.store_items')}}</h6>
 
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#storeItemModal" >
-                       <span>{{__('vms::vehicle.addItemType')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                       <span>{{__('vms::vehicle.add_store_item')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -32,7 +32,6 @@
                                             <th>{{__('vms::vehicle.item_type')}}</th>
                                             <th>{{__('vms::vehicle.part_number')}}</th>
                                             <th>{{__('vms::vehicle.trade_mark')}}</th>
-                                            {{--<th>{{__('vms::vehicle.item_classification')}}</th>--}}
                                             <th>{{__('vms::vehicle.item_unit')}}</th>
                                             <th>{{__('vms::vehicle.maxQuant')}}</th>
                                             <th>{{__('vms::vehicle.allQuantity')}}</th>
@@ -40,7 +39,6 @@
                                             <th>{{__('vms::vehicle.allocatedQuantity')}}</th>
                                             <th>{{__('vms::vehicle.added_by')}}</th>
                                             <th>{{__('vms::vehicle.added_date')}}</th>
-
                                             <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>

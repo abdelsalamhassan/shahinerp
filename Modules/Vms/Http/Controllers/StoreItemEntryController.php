@@ -40,13 +40,7 @@ class StoreItemEntryController extends Controller
         if(!Auth::user()->hasPermission('Store Entries','Read') && !Auth::user()->hasPermission('Store Entries','Create')){
             abort(403);
         }
-        $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
-        $requesters     = StorePurchaseRequester::latest()->get();
-        $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
-        $invoices       = PurchaseInvoice::with('supplier')->where('is_saved','=',1)->latest()->get();
-        $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $storeEntries   = StoreItemEntry::with(['storeItem.itemType','storeItem.itemTrademark','vehicle','user','purchaseRequester','purchaseRequest','purchaseInvoice.supplier'])->select('store_item_entries.*');
-        $pageTitle      = __('vms::vehicle.inventory_entries');
         if(request()->ajax()){
             return DataTables::of($storeEntries)
             ->filterColumn('storeItem.itemTrademark.trademark_name', function($query, $keyword){
@@ -57,7 +51,7 @@ class StoreItemEntryController extends Controller
               })
             ->orderColumn('storeItem.itemTrademark.trademark_name', function ($query, $order) {
                 $query->orderBy('store_item_trademarks.item_trademark_en',$order);
-              }) 
+              })
             ->filterColumn('vehicle.plate_number', function($query, $keyword) {
                 $query->whereHas('vehicle',function($q)use($keyword){
                     $q->where('vehicle_plate_char_ar','Like',"%$keyword%")
@@ -85,7 +79,7 @@ class StoreItemEntryController extends Controller
               })
             ->addColumn('tbl_options' , function ($storeEntry){
                         if($storeEntry->entry_attachment){
-                            return 
+                            return
                                '<a href="'.url('/vms/StoreItemEntries').'/'.$storeEntry->id.'/download" target="_blank">
                                  <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                   <i class="fa fa-download"></i>
@@ -151,6 +145,12 @@ class StoreItemEntryController extends Controller
             ->addIndexColumn()
             ->make(true);
         }
+        $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
+        $requesters     = StorePurchaseRequester::latest()->get();
+        $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
+        $invoices       = PurchaseInvoice::with('supplier')->where('is_saved','=',1)->latest()->get();
+        $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
+        $pageTitle      = __('vms::vehicle.inventory_entries');
         return view('vms::storeEntries.index',compact(['pageTitle','storeEntries','storeItems','requesters','requests','invoices','vehicles']));//,'suppliers'
     }
 

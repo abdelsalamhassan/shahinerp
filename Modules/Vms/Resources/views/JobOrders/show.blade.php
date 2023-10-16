@@ -247,29 +247,7 @@
                                                     </tr>
                                                     </thead>
 
-                                                    <tbody>
-                                                    {{-- @forelse($works as $work)
-                                                        <tr>
-                                                            <td>{{$loop->iteration}}</td>
-                                                            <td>{{$work->employee->employee_number}} - {{$work->employee->employee_name}}</td>
-                                                            <td>{{$work->work_description}}</td>
-                                                            <td style="direction: ltr !important;">{{str_pad($work->work_hours,2,'0',STR_PAD_LEFT)}} : {{str_pad($work->work_minutes,2,'0',STR_PAD_LEFT)}}</td>
-                                                            <td>{{$work->hour_salary}}</td>
-                                                            <td>{{$work->total_work_cost}}</td>
-                                                            <td>{{$work->user->name}}</td>
-                                                            <td>{{$work->created_at}}</td>
-                                                            <td>
-                                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/JobWork/{{$work->id}}">
-                                                                    @csrf
-                                                                    @method('DELETE')
-                                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </button>
-                                                                </form>
-                                                            </td>
-                                                        </tr>
-                                                    @empty
-                                                    @endforelse --}}
+                                                    <tbody
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -277,49 +255,17 @@
                                     </div>
                                 </div>
                             </div>
-{{--                            <div  class="pills-struct">
-                                <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_work_menu">
-                                    <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('vms::vehicle.StoreQuantities')}}</a></li>
-                                    <li role="presentation"><a  data-toggle="tab" id="external_maintenance_table_lnk" role="tab" href="#external_maintenance_table_tab" aria-expanded="false">{{__('vms::vehicle.VehicleItems')}}</a></li>
-                                </ul>
-                                <div class="tab-content" id="job_order_work_tab">
-                                    <div id="issue_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
-                                    </div>
-                                    <div id="external_maintenance_table_tab" class="tab-pane fade" role="tabpanel">
-                                    </div>
-                                </div>
-                            </div>--}}
                             <div class="form-wrap">
                                 @if(!$card->is_closed)
                                 <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/save" method="post" name="frm_save_job_data" id="frm_save_job_data">
                                     @csrf
-                                {{-- @endif
-                                    <div class="form-body">
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.work_performed')}}</label>
-                                                <textarea name="work_performed" id="work_performed" class="form-control" rows="5" style="resize: none;" @if($card->is_closed) disabled @endif>{{$card->work_performed}}</textarea>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_after_work')}}</label>
-                                                <textarea name="inspection_after_work" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($card->is_closed) disabled @endif>{{$card->inspection_after_work}}</textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @if(!$card->is_closed)
-                                    <div class="form-group mb-0 text-center">
-                                        <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
-                                            <span>{{__('vms::vehicle.save')}}</span>
-                                            <i class="fa fa-save"></i>
-                                        </button>
-                                    </div> --}}
                                 </form>
                                     @else
                                     <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/print" method="post" name="frm_print_job_data" id="frm_print_job_data">
                                         @csrf
                                         <div class="form-group mb-0 text-center">
                                             <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                <span>{{--__('vms::vehicle.print')--}}طباعة أمر العمل</span>
+                                                <span>طباعة أمر العمل</span>
                                                 <i class="fa fa-print"></i>
                                             </button>
                                         </div>
@@ -368,7 +314,6 @@
             </div>
         </div>
     </div>
-
 
     <div id="inspectionBeforeWorkModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
@@ -852,7 +797,6 @@
                 });
             });
         });
-
     </script>
     @include('vms::quantities.jscript')
     @include('vms::storeIssues.jscript')
