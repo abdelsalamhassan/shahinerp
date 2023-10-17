@@ -150,6 +150,7 @@ class Vehicle extends Model
     {
         return $this->morphMany('Modules\Vms\Entities\VehicleMaintenanceService', 'is_for');
     }
+
     public function jobOrder()
     {
         return $this->hasMany(VehicleMaintenanceJobOrder::class);

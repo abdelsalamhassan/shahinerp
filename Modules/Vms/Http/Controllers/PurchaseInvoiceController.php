@@ -51,7 +51,7 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Read') && !Auth::user()->hasPermission('Purchase Invoices','Create')){
             abort(403);
         }
-        $purchaseInvoices   = PurchaseInvoice::with(['supplier','user']);
+        $purchaseInvoices   = PurchaseInvoice::with(['supplier','user'])->select('purchase_invoices.*');
         $suppliers          = StoreSupplier::all();
         $pageTitle          = __('vms::vehicle.purchaseInvoices');
         if($request->ajax()){
@@ -435,7 +435,7 @@ class PurchaseInvoiceController extends Controller
                     'storeItem.itemTrademark',
                     'storeItem.itemUnit',
                     'purchaseRequest',
-                    'vehicle']);
+                    'vehicle'])->select('purchase_invoice_items.*');
                 return DataTables::of($items)
                     ->addColumn('options', function ($item) use ($purchaseInvoice) {
                         if (!$purchaseInvoice->saved_by):
@@ -504,8 +504,21 @@ class PurchaseInvoiceController extends Controller
                 $services = $purchaseInvoice->services()->with([
                     'unit',
                     'purchaseRequest',
-                    'vehicle','user']);
-                return DataTables::of($services)
+                    'vehicle','user'])->select('purchase_invoice_services.*');
+                return DataTables::of($services)->filterColumn('unit.item_unit_name', function($query, $keyword){
+                        $query->whereHas('unit',function($q)use($keyword){
+                            $q->where('item_unit_en','like',"%$keyword%")
+                                ->orWhere('item_unit_ar','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('vehicle.plate_number', function($query, $keyword) {
+                        $query->whereHas('vehicle',function($qq)use($keyword){
+                            $qq->where('vehicle_plate_char_ar','Like',"%$keyword%")
+                                ->orWhere('vehicle_plate_no_ar','Like',"%$keyword%")
+                                ->orWhere('vehicle_plate_char_en','Like',"%$keyword%")
+                                ->orWhere('vehicle_plate_no_en','Like',"%$keyword%");
+                        });
+                    })
                     ->addColumn('options', function ($service) use ($purchaseInvoice) {
                         if (!$purchaseInvoice->saved_by):
                             return $options = '
