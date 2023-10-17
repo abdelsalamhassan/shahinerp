@@ -24,7 +24,7 @@ class VehicleType extends Model
     }
 
     public function vehicleClassification(){
-        return $this->belongsTo(VehicleClassification::class);
+        return $this->belongsTo(VehicleClassification::class,'vehicle_classification_id');
     }
 
     /* Defineing accessors */

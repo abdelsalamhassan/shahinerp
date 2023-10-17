@@ -10,6 +10,7 @@ use Modules\Vms\Entities\VehicleClassification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Entities\VehicleType;
 use Modules\Vms\Http\Requests\VehicleClassificationRequest;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -31,21 +32,24 @@ class VehicleClassificationController extends Controller
         if(request()->ajax()){
             return DataTables::of($vClassifications)
                 ->addColumn('tbl_options' , function ($vClassification){
+                    $vehicleTypes= VehicleType::where('vehicle_classification_id',$vClassification->id)->get();
+
                     return
+                        '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn">
+                            <i class="fa fa-pencil"></i>
+                           </button>
                         '
-                                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn">
-                                          <i class="fa fa-pencil"></i>
-                                       </button>
-                                        
-                                      ' . '
-                                    <form class="inline-block frm_del_vClassification"   method="post"
-                                          action="' . route('VehicleClassifications.destroy', ['id' => $vClassification->id]) . '" >'
+                        .
+                        (!count($vehicleTypes)?
+                        '
+                         <form class="inline-block frm_del_vClassification"   method="post"
+                               action="' . route('VehicleClassifications.destroy', ['id' => $vClassification->id]) . '" >'
                         . csrf_field()
-                        . method_field('delete') . '
-                                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
-                                     <i class="fa fa-trash"></i>
-                                    </button>
-                                    </form>';
+                        . method_field('delete') .
+                        '<button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
+                          <i class="fa fa-trash"></i>
+                          </button>
+                          </form>' : '');
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -142,13 +146,13 @@ class VehicleClassificationController extends Controller
             'message'   =>  __('vms::vehicle.This Record Not Found'),
         ],404);
        }
-       if($vehicleClassification->vehicleTypes->count()){
-        return response()->json([
-            'success'   => true,
-            'status'    => 500,
-            'message'   => "You Can not Update This Record",                
-        ],500);
-        }else{
+//       if($vehicleClassification->vehicleTypes->count()){
+//        return response()->json([
+//            'success'   => true,
+//            'status'    => 500,
+//            'message'   => "You Can not Update This Record",
+//        ],500);
+//        }else{
             $vehicleClassification->vehicle_classification_ar = $request->vehicle_classification_ar;
             $vehicleClassification->vehicle_classification_en = $request->vehicle_classification_en;
             $vehicleClassification->updated_by                 = Auth::id();
@@ -179,7 +183,7 @@ class VehicleClassificationController extends Controller
                     'message'   => __('vms::vehicle.Updating has been failed'),
                 ],500);
             }
-       } 
+     //  }
     }
 
     /**
@@ -192,6 +196,8 @@ class VehicleClassificationController extends Controller
             abort(403);
         }
         $vehicleClassification = VehicleClassification::find($request->id);
+       // $vehicleTypes= VehicleType::where('vehicle_classification_id',$request->id)->get();
+
         if(!$vehicleClassification){
         return response()->json([
             'success'   => false,

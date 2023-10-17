@@ -73,7 +73,7 @@
                                                     <input id="vehicle_insurance_company_ar" name="vehicle_insurance_company_ar" type="text" class="form-control input-sm" value="" required>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.insurance_company_ar')}}</label>
+                                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.insurance_company_en')}}</label>
                                                     <input id="vehicle_insurance_company_en" name="vehicle_insurance_company_en" type="text" class="form-control input-sm" value="" required>
                                                 </div>
                                             </form>
