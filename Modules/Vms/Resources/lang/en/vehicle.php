@@ -366,6 +366,8 @@ return [
     'item_type' => 'Item Type',
     'item_descriptions' => 'Item Descriptions',
     'item_unit' => 'Item Unit',
+    'store_items' => 'Store items',
+    'add_store_item' => 'Add new item',
     'maxQuantity' => 'Max Quantity',
     'add_item_type' => 'Add Item Type',
     'item_classification' => 'Item Classification',
@@ -487,7 +489,7 @@ return [
 'Save'         => 'Save',
 
 
-///////////////Vehicle Classifications//////////////////////// 
+///////////////Vehicle Classifications////////////////////////
 'Add Vehicle Classification'         => 'Add Vehicle Classification',
 'Vehicles Classifications'           => 'Vehicles Classifications',
 'Vehicles Classification'            => 'Vehicles Classification',
@@ -530,17 +532,17 @@ return [
 /////////////////Vehicle Driver/////////////////////////
 'Add Vehicle Driver'       => 'Add Vehicle Driver',
 'Phone Number'             => 'Phone Number',
-'Identity Number'          => 'Identity Number', 
-'Driver Name - Arabic'     => 'Driver Name - Arabic', 
-'Driver Name - English'    => 'Driver Name - English', 
-'Job Number'               => 'Job Number',          
+'Identity Number'          => 'Identity Number',
+'Driver Name - Arabic'     => 'Driver Name - Arabic',
+'Driver Name - English'    => 'Driver Name - English',
+'Job Number'               => 'Job Number',
 'Vehicles Drivers'         => 'Vehicles Drivers',
 
 
 /////////////////Vehicle Attachment/////////////////////////
 'Attachment Type - Arabic'     => 'Attachment Type - Arabic',
 'Attachment Type - English'    => 'Attachment Type - English',
-'Vehicles Attachments'         => 'Vehicles Attachments',  
+'Vehicles Attachments'         => 'Vehicles Attachments',
 'Add Vehicle Attachment Type'  => 'Add Vehicle Attachment Type',
 'Vehicles Attachments Types'   => 'Vehicles Attachments Types',
 
@@ -632,7 +634,7 @@ return [
 'Cancel'                                                 => 'Cancel'
 
 
-   
+
 
 
 

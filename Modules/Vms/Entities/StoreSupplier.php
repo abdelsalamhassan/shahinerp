@@ -31,4 +31,9 @@ class StoreSupplier extends Model
         }
     }
     /* End Of Defineing accessors */
+
+    public function invoices()
+    {
+        return $this->hasMany(PurchaseInvoice::class,'supplier_id');
+    }
 }

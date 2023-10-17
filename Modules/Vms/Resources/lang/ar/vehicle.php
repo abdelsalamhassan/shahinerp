@@ -402,6 +402,8 @@ return [
     'item_type' => 'نوع المادة',
     'item_descriptions' => 'مواصفات المادة',
     'item_unit' => 'وحدة تخزين المادة',
+    'store_items' => 'أصناف المواد',
+    'add_store_item' => 'إضافة صنف جديد',
     'maxQuantity' => 'اقصى كمية',
     'add_item_type' => 'إضافة نوع مواد',
     'item_classification' => 'تصنيف المادة',
@@ -518,7 +520,7 @@ return [
 
 
 
-///////////////Vehicle Classifications//////////////////////// 
+///////////////Vehicle Classifications////////////////////////
 
 'Add Vehicle Classification'         => 'إضافة تصنيف مركبه',
 'Vehicles Classifications'           => 'تصنيفات المركبات',
@@ -563,17 +565,17 @@ return [
 /////////////////Vehicle Driver/////////////////////////
 'Add Vehicle Driver'       => 'إضافة سائق مركبه',
 'Phone Number'             => 'رقم الجوال',
-'Identity Number'          => 'رقم الهوية - الإقامة', 
-'Driver Name - Arabic'     => 'إسم السائق - عربى', 
-'Driver Name - English'    => 'إسم السائق - إنجليزي', 
-'Job Number'               => 'الرقم الوظيفى',      
+'Identity Number'          => 'رقم الهوية - الإقامة',
+'Driver Name - Arabic'     => 'إسم السائق - عربى',
+'Driver Name - English'    => 'إسم السائق - إنجليزي',
+'Job Number'               => 'الرقم الوظيفى',
 'Vehicles Drivers'         => 'سائقى المركبات',
 
 
 /////////////////Vehicle Attachment/////////////////////////
 'Attachment Type - Arabic'     => 'نوع المرفق - عربي',
 'Attachment Type - English'    => 'نوع المرفق - إنجليزي',
-'Vehicles Attachments'         => 'مرفقات المركبات',  
+'Vehicles Attachments'         => 'مرفقات المركبات',
 'Add Vehicle Attachment Type'  => 'إضافة نوع مرفق مركبة',
 'Vehicles Attachments Types'   => 'أنواع ملحقات المركبات',
 

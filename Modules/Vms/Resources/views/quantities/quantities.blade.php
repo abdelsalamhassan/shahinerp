@@ -16,7 +16,6 @@
                             <th>{{__('vms::vehicle.item_type')}}</th>
                             <th>{{__('vms::vehicle.part_number')}}</th>
                             <th>{{__('vms::vehicle.trade_mark')}}</th>
-                            {{--<th>{{__('vms::vehicle.item_name')}}</th>--}}
                             <th>{{__('vms::vehicle.unit')}}</th>
                             <th>{{__('vms::vehicle.quantity')}}</th>
                             <th>{{__('vms::vehicle.options')}}</th>
@@ -40,7 +39,6 @@
                             <th>{{__('vms::vehicle.item_type')}}</th>
                             <th>{{__('vms::vehicle.part_number')}}</th>
                             <th>{{__('vms::vehicle.trade_mark')}}</th>
-                            {{--<th>{{__('vms::vehicle.item_name')}}</th>--}}
                             <th>{{__('vms::vehicle.unit')}}</th>
                             <th>{{__('vms::vehicle.quantity')}}</th>
                             <th>{{__('vms::vehicle.itemFor')}}</th>
@@ -61,7 +59,7 @@
     @parent
     <script>
         $(document).ready(function(){
-           let itemsFreeQuantitiesTbl = $('table#itemsFreeQuantitiesTable').DataTable({
+            let itemsFreeQuantitiesTbl = $('table#itemsFreeQuantitiesTable').DataTable({
            dom: 'Blfrtip',
            buttons: [
                //Copy Table
@@ -135,9 +133,9 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
-       let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable({
+            let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable({
             dom: 'Blfrtip',
             buttons: [
                //Copy Table
@@ -211,8 +209,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
-
-    })
+       });
+        });
     </script>
 @endsection

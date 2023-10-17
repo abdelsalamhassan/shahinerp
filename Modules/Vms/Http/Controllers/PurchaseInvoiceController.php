@@ -51,7 +51,7 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Read') && !Auth::user()->hasPermission('Purchase Invoices','Create')){
             abort(403);
         }
-        $purchaseInvoices   = PurchaseInvoice::with(['supplier','user'])->orderByDesc('invoice_date');
+        $purchaseInvoices   = PurchaseInvoice::with(['supplier','user']);
         $suppliers          = StoreSupplier::all();
         $pageTitle          = __('vms::vehicle.purchaseInvoices');
         if($request->ajax()){

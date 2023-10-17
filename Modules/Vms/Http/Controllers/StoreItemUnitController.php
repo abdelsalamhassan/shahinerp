@@ -23,7 +23,7 @@ class StoreItemUnitController extends Controller
         if(!Auth::user()->hasPermission('Items Units','Read') && !Auth::user()->hasPermission('Items Units','Create')){
             abort(403);
         }
-        $itemUnits  = StoreItemUnit::with('user')->latest();
+        $itemUnits  = StoreItemUnit::with('user')->select('store_item_units.*');
         $pageTitle  = __('vms::vehicle.material_units');
         $lang      = app()->getLocale();
         if(request()->ajax()){
@@ -71,7 +71,7 @@ class StoreItemUnitController extends Controller
                 'item_unit_en'      =>$request->item_unit_en,
                 'added_by'          =>Auth::user()->id
             ]);
-    
+
             if($itemUnit->save()){
                 //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
@@ -79,7 +79,7 @@ class StoreItemUnitController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => __('vms::vehicle.Record has been added successfully'),
-    
+
                 ],200);
             }else{
                // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
@@ -99,7 +99,7 @@ class StoreItemUnitController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-       
+
     }
     /**
      * Show the form for editing the specified resource.
@@ -140,13 +140,13 @@ class StoreItemUnitController extends Controller
         $storeItemUnit->item_unit_ar = $request->item_unit_ar;
         $storeItemUnit->item_unit_en = $request->item_unit_en;
         $storeItemUnit->updated_by   = Auth::id();
-     
+
         if($storeItemUnit->storeItem->count())
         {
             return response()->json([
                 'success'   => true,
                 'status'    => 500,
-                'message'   => "You Can not Update This Record",                
+                'message'   => "You Can not Update This Record",
             ],500);
         }
         else{
@@ -178,8 +178,8 @@ class StoreItemUnitController extends Controller
                 ],500);
             }
         }
-       
-        
+
+
     }
 
     /**
@@ -196,7 +196,7 @@ class StoreItemUnitController extends Controller
             return response()->json([
                 'success'   => true,
                 'status'    => 500,
-                'message'   => "You Can not Delete This Record",                
+                'message'   => "You Can not Delete This Record",
             ],500);
         }
         else{
@@ -225,7 +225,7 @@ class StoreItemUnitController extends Controller
                 ],500);
             }
         }
-        
-        
+
+
     }
 }
