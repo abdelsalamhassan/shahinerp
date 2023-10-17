@@ -127,7 +127,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('getProjectParts', 'PreparedPartsController@getProjectParts')->name('getProjParts');
 
     /* Pieces */
-    Route::get('/pieces', 'PiecesController@index');
+    Route::get('/pieces', 'PiecesController@index')->name('pieces.index');
     Route::get('/pieces/track' , 'PiecesController@trackPiece')->name('pieces.track');
     Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.store');
     Route::post('/pieces/logs', 'PiecesController@getPieceLogs')->name('pieces.logs');
