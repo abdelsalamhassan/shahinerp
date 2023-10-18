@@ -68,11 +68,6 @@ class VehicleModelController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Models','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'vehicle_trademark_id'  =>'required|integer|exists:vehicle_trademarks,id',
-        //     'vehicle_model_ar'      =>'required|max:190',//unique:vehicle_models|
-        //     'vehicle_model_en'      =>'required|max:190'//unique:vehicle_models|
-        // ]);
         $item_exists = VehicleModel::where([
             ['vehicle_trademark_id','=',$request->vehicle_trademark_id],
             ['vehicle_model_ar','=',$request->vehicle_model_ar],
@@ -81,7 +76,6 @@ class VehicleModelController extends Controller
 
 
         if(count($item_exists)){
-            //return back()->withErrors(['error_msg'=>'بيانات طراز المركبة تم إدخالها سابقا'])->withInput($request->input());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -97,7 +91,6 @@ class VehicleModelController extends Controller
             ]);
 
             if($vModel->save()){
-                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -105,7 +98,6 @@ class VehicleModelController extends Controller
                     'message'   => __('vms::vehicle.Record has been added successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -134,8 +126,6 @@ class VehicleModelController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Models','Update')){
             abort(403);
         }
-      //  $pageTitle   = 'تعديل طراز مركبة';
-       // $vTrademarks = VehicleTrademark::all();
         $vTrademarks = VehicleModel::find($request->id);
         if(!$vTrademarks){
             return response()->json([
@@ -144,7 +134,6 @@ class VehicleModelController extends Controller
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-        //return view('vms::vModels.edit',compact(['pageTitle','vehicleModel','vTrademarks']));
         return response()->json($vTrademarks);
     }
 
@@ -158,19 +147,6 @@ class VehicleModelController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Models','Update')){
             abort(403);
         }
-//         $request->validate([
-//             'vehicle_trademark_id'  =>'required|integer|exists:vehicle_trademarks,id',
-//             'vehicle_model_ar'      => [
-//                 'required',
-//                 'max:190',
-// //                Rule::unique('vehicle_models')->ignore($vehicleModel->id),
-//             ],
-//             'vehicle_model_en'      => [
-//                 'required',
-//                 'max:190',
-// //                Rule::unique('vehicle_models')->ignore($vehicleModel->id),
-//             ]
-//         ]);
         $vehicleModel = VehicleModel::find($request->id);
         if(!$vehicleModel){
             return response()->json([
@@ -185,7 +161,6 @@ class VehicleModelController extends Controller
             ['vehicle_model_ar','=',$request->vehicle_model_ar]
         ])->get();
         if(count($item_exists)){
-           // return back()->withErrors(['error_msg'=>'بيانات طراز المركبة تم إدخالها سابقا'])->withInput($request->input());
            return response()->json([
             'success'   => false,
             'status'    => 500,
@@ -206,7 +181,6 @@ class VehicleModelController extends Controller
                 $vehicleModel->updated_by           = Auth::id();
                 try{
                     if($vehicleModel->save()){
-                        //return redirect(url('/vms/VehicleModels'))->with('success_msg','تمت عملية التعديل بنجاح');
                         return response()->json([
                             'success'   => true,
                             'status'    => 200,
@@ -214,7 +188,6 @@ class VehicleModelController extends Controller
                             'message'   =>__('vms::vehicle.Record has been updated successfully'),
                         ],200);
                     }else{
-                        //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                         return response()->json([
                             'success'   => false,
                             'status'    => 500,
@@ -270,14 +243,12 @@ class VehicleModelController extends Controller
         }else{
             try{
                 if($vModel->delete()){
-                    //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
                         'message'   => __('vms::vehicle.Record has been deleted successfully'),
                     ],200);
                 }else{
-                    //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,

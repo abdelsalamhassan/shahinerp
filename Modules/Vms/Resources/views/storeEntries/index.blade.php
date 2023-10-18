@@ -23,7 +23,6 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            {{--<th>{{__('vms::vehicle.store_item_name')}}</th>--}}
                                             <th>{{__('vms::vehicle.item_code')}}</th>
                                             <th>{{__('vms::vehicle.item_type')}}</th>
                                             <th>{{__('vms::vehicle.part_number')}}</th>
@@ -45,72 +44,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($storeEntries as $entry)
-                                        <tr>
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $entry->storeItem->item_code}}</td>
-                                            <td>{{ $entry->storeItem->itemType->item_type_name }}</td>
-                                            <td>{{ $entry->storeItem->item_specifications }}</td>
-                                            <td>@if($entry->storeItem->itemTrademark){{ $entry->storeItem->itemTrademark->trademark_name }}@endif</td>
-                                            <td>{{ $entry->storeItem->item_description_ar }}</td>
-                                            <td>{{$entry->quantity}}</td>
-                                            <td>@if($entry->purchaseRequest){{$entry->purchaseRequest->request_number}}@else {{'--'}} @endif</td>
-                                            <td>@if($entry->purchaseInvoice){{$entry->purchaseInvoice->invoice_number}}@endif</td>
-                                            <td>@if($entry->purchaseInvoice){{$entry->purchaseInvoice->supplier->supplier_name_ar}}@endif</td>
-                                            <td>{{$entry->unit_price}}</td>
-                                            <td>{{$entry->total_price}}</td>
-                                            <td>
-                                                @if($entry->vehicle)
-                                                    {{$entry->vehicle->vehicle_plate_no_ar.' '.$entry->vehicle->vehicle_plate_char_ar }}
-                                                @else
-                                                    {{__('vms::vehicle.workshop')}}
-                                                @endif
-                                            </td>
-                                            <td>@if($entry->purchaseRequester){{$entry->purchaseRequester->purchase_requester_ar}}@else{{__('--')}}@endif</td>
-                                            <td>
-                                                @if($entry->is_opening_balance)
-                                                 {{__('vms::vehicle.opening_balance')}}
-                                                @else
-                                                    {{__('vms::vehicle.material_entry')}}
-                                                @endif
-                                            </td>
-                                            <td>{{$entry->user->name}}</td>
-                                            <td>{{$entry->created_at}}</td>
-                                            <td>{{$entry->entry_notes}}</td>
-                                            <td>
-                                                @if($entry->entry_attachment)
-                                                    <a href="{{url('/vms')}}/StoreItemEntries/{{$entry->id}}/download" target="_blank">
-                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-download"></i>
-                                                        </button>
-                                                    </a>
-                                                @elseif($entry->purchaseInvoice)
-                                                    <a href="{{url('/vms')}}/PurchaseInvoices/{{$entry->purchaseInvoice->id}}/download" target="_blank">
-                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-download"></i>
-                                                        </button>
-                                                    </a>
-                                                @else
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$entry->id}}')">
-                                                        <i class="fa fa-upload"></i>
-                                                    </button>
-                                                @endif
-                                                <a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemEntries/{{$entry->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                        @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -239,7 +172,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
 
             $('select#vehicle_id').select2({

@@ -17,7 +17,6 @@ use Modules\Vms\Entities\PurchaseInvoiceItem;
 use Modules\Vms\Entities\PurchaseRequest;
 use Modules\Vms\Entities\PurchaseRequestItem;
 use Modules\Vms\Entities\StoreItem;
-//use Modules\Vms\Entities\StoreItemType;
 use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemEntryQuantityLog;
 use Modules\Vms\Entities\StoreItemIssue;
@@ -151,7 +150,7 @@ class StoreItemEntryController extends Controller
         $invoices       = PurchaseInvoice::with('supplier')->where('is_saved','=',1)->latest()->get();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $pageTitle      = __('vms::vehicle.inventory_entries');
-        return view('vms::storeEntries.index',compact(['pageTitle','storeEntries','storeItems','requesters','requests','invoices','vehicles']));//,'suppliers'
+        return view('vms::storeEntries.index',compact(['pageTitle','storeEntries','storeItems','requesters','requests','invoices','vehicles']));
     }
 
     public function downloadEntryAttachment(StoreItemEntry $storeItemEntry)
@@ -187,79 +186,4 @@ class StoreItemEntryController extends Controller
         }
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @return Response
-     */
-    /*public function edit()
-    {
-        return view('vms::edit');
-    }*/
-
-    /**
-     * Update the specified resource in storage.
-     * @param  Request $request
-     * @return Response
-     */
-    /*public function update(Request $request)
-    {
-    }*/
-
-    /**
-     * Remove the specified resource from storage.
-     * @return Response
-     */
-    /*public function destroy(StoreItemEntry $storeItemEntry)
-    {
-        if(!Auth::user()->hasPermission('Store Entries','Delete')){
-            abort(403);
-        }
-        if($storeItemEntry->vehicle_id){
-            $quantity = $storeItemEntry->storeQuantity;
-            if($quantity->available_quantity == $storeItemEntry->quantity && $quantity->vehicle_id == $storeItemEntry->vehicle_id && $quantity->avg_unit_price == $storeItemEntry->unit_price){
-                try{
-                    DB::beginTransaction();
-                    $storeItemEntry->quantitiesLog()->delete();
-                    $storeItemEntry->storeQuantity()->delete();
-                    $storeItemEntry->delete();
-                    DB::commit();
-
-                    return back()->with('success_msg','تمت عملية الحذف بنجاح');
-                }catch (Exception $e){
-                    DB::rollBack();
-                    return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
-                }
-            }else{
-                return back()->withErrors(['error_msg'=>'يرجى إلغاء عمليات الإخراج والتأكد من عدم إجراء تعديل أو حجز على عملية الإدخال']);
-            }
-        }else{
-            $quantityLogs   = $storeItemEntry->quantitiesLog()->whereNull('vehicle_id')->get();
-            $issues_after   = StoreItemIssue::whereHas('issueQuantities', function($query){
-                $query->whereNull('vehicle_id');
-            })->where('store_item_id','=',$storeItemEntry->store_item_id)
-                ->where('created_at','>',$storeItemEntry->created_at)
-                ->get();
-            $entries_after  = StoreItemEntry::where('store_item_id','=',$storeItemEntry->store_item_id)->where('created_at','>',$storeItemEntry->created_at)->whereNull('vehicle_id')->get();
-
-            if(count($issues_after) > 0 || count($entries_after) > 0 ){
-                return back()->withErrors(['error_msg'=>'يرجى إلغاء عمليات الإخراج و الإدخال التالية لعملية الإدخال المراد حذفها']);
-            }else{
-                try{
-                    DB::beginTransaction();
-                    foreach ($quantityLogs as $quantityLog){
-                        StoreItemQuantity::where('id','=',$quantityLog->quantity_id)->update(['avg_unit_price'=>$quantityLog->avg_unit_price]);
-                    }
-                    $storeItemEntry->quantitiesLog()->delete();
-                    $storeItemEntry->storeQuantity()->delete();
-                    $storeItemEntry->delete();
-                    DB::commit();
-
-                    return back()->with('success_msg','تمت عملية الحذف بنجاح');
-                }catch (Exception $e){
-                    DB::rollBack();
-                    return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
-                }
-            }
-        }
-    }*/
 }

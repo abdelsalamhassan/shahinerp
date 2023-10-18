@@ -26,8 +26,6 @@
                 <th>{{__('vms::vehicle.piece_price')}}</th>
                 <th>{{__('vms::vehicle.total_price')}}</th>
                 <th>{{__('vms::vehicle.vehicle')}}</th>
-                {{--<th>جهة الشراء</th>
-				<th>نوع الحركة</th>--}}
                 <th>{{__('vms::vehicle.added_by')}}</th>
                 <th>{{__('vms::vehicle.added_date')}}</th>
                 <th>{{__('vms::vehicle.options')}}</th>
@@ -35,79 +33,6 @@
             </thead>
 
             <tbody>
-            {{-- @forelse($maintenanceServices as $service)
-                <tr>
-                    <td>{{$loop->iteration}}</td>
-                    <td>
-                        {{ $service->purchaseInvoiceService->service_description }}
-                    </td>
-                    <td>{{$service->quantity}}</td>
-                    <td>@if($service->purchaseRequest){{$service->purchaseRequest->request_number}}@endif</td>
-                    <td>{{$service->purchaseInvoiceService->invoice->invoice_number}}</td>
-                    <td>{{$service->purchaseInvoiceService->invoice->supplier->supplier_name_ar}}</td>
-                    <td>{{$service->unit_price}}</td>
-                    <td>{{$service->total_price}}</td>
-                    <td>
-                        @if($service->vehicle)
-							{{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}
-						@else
-							{{'للورشة'}}
-						@endif
-
-                        @if($service->is_for)
-                            @if($service->is_for->plate_number)
-                                {{ $service->is_for->plate_number }}
-                            @elseif($service->is_for->job_order_number)
-                                {{ $service->is_for->vehicle->plate_number }}<br />{{ $service->is_for->job_order_number }}
-                            @endif
-                        @else
-                            {{__('vms::vehicle.workshop')}}
-                        @endif
-                    </td>
-                    <td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
-					<td>
-						@if($entry->is_opening_balance)
-							{{'رصيد إفتتاحى'}}
-						@else
-							{{'إدخال مواد'}}
-						@endif
-					</td>
-                    <td>{{$service->user->name}}</td>
-                    <td>{{$service->created_at}}</td>
-                    <td>
-                        @if($service->service_attachment)
-                            <a href="{{url('/vms')}}/ExternalMaintenance/{{$service->id}}/download" target="_blank">
-                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                    <i class="fa fa-download"></i>
-                                </button>
-                            </a>
-                        @elseif($service->purchaseInvoiceService->invoice)
-                            <a href="{{url('/vms')}}/PurchaseInvoices/{{$service->purchaseInvoiceService->invoice->id}}/download" target="_blank">
-                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                    <i class="fa fa-download"></i>
-                                </button>
-                            </a>
-                        @else
-                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadServiceAttachment('{{$service->id}}')">
-                                <i class="fa fa-upload"></i>
-                            </button>
-                        @endif
-                        <a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
-							<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-								<i class="fa fa-pencil"></i>
-							</button>
-						</a>
-                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/ExternalMaintenance/{{$service->id}}">
-                            @csrf
-                            @method('DELETE')
-                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-            @endforelse --}}
             </tbody>
         </table>
     </div>
@@ -218,7 +143,7 @@
                     data : {
                         table:'maintenance'
                     }
-                },//sys_base_url+'/strumis/customers',
+                },
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},

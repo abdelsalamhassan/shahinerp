@@ -36,11 +36,9 @@ class VehicleMaintenanceServiceController extends Controller
         $invoices            = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
         $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->latest()->select('vehicle_maintenance_services.*');
+        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->select('vehicle_maintenance_services.*');
         $pageTitle           = __('vms::vehicle.ext_maintenance');
         $lang                = app()->getLocale();
-
-        // dd(VehicleMaintenanceService::first()->is_for);
         if(request()->ajax()){
             return DataTables::of($maintenanceServices)
             ->filterColumn('is_for.plate_number', function($query, $keyword) {
@@ -64,19 +62,10 @@ class VehicleMaintenanceServiceController extends Controller
                     }
                 );
               })
-            /* ->orderColumn('purchaseInvoiceService.service_description', function ($query, $order) {
-                $query->orderBy('purchase_invoice_services.service_description',$order);
-              })  */
-            // ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
-            //     $query->orderBy('purchase_requests.request_number',$order);
-            //   })
-            /* ->orderColumn('purchaseInvoiceService.invoice.supplier.supplier_name_ar', function ($query, $order) {
-                $query->orderBy('store_suppliers.supplier_name_ar',$order);
-              }) */
-            
+
             ->addColumn('tbl_options' , function ($maintenanceService){
                     if($maintenanceService->service_attachment){
-                        return 
+                        return
                             '<a href="'.url('/vms/ExternalMaintenance').'/'.$maintenanceService->id.'/download" target="_blank">
                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                 <i class="fa fa-download"></i>
@@ -93,11 +82,11 @@ class VehicleMaintenanceServiceController extends Controller
                                     <i class="fa fa-upload"></i>
                                 </button>';
                     }
-                    
+
                 })
             ->editColumn('purchase_request.request_number' , function($maintenanceService){
                     if($maintenanceService->purchaseRequester){
-                        
+
                         return $maintenanceService->purchaseRequest->request_number;
                     }else{
                         return '--' ;
@@ -110,7 +99,7 @@ class VehicleMaintenanceServiceController extends Controller
                         }elseif($maintenanceService->is_for->job_order_number){
                             return $maintenanceService->is_for->vehicle->plate_number .'<br/>'. $maintenanceService->is_for->job_order_number ;
                         }
-                       
+
                     }else{
                         return __('vms::vehicle.workshop') ;
                     }
@@ -155,76 +144,6 @@ class VehicleMaintenanceServiceController extends Controller
         return response()->json(compact(['status','message','serviceItems']));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
-    /*public function store(Request $request)
-    {
-        if(!Auth::user()->hasPermission('External Maintenance','Create')){
-            abort(403);
-        }
-        $request->validate([
-            'purchase_request_id'   => 'required|integer|exists:purchase_requests,id',
-            'purchase_invoice_id'   => 'required|integer|exists:purchase_invoices,id',
-            'invoice_service_id'    => 'required|integer|exists:purchase_invoice_services,id',
-            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
-            'quantity'              => 'required|integer|min:1',
-            'service_attachment'    => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
-            'service_notes'         => 'string|nullable'
-//            'purchase_requester_id' => 'required|integer|exists:store_purchase_requesters,id',
-//            'supplier_id'           => 'required|integer|exists:store_suppliers,id',
-        ]);
-        $purchaseInvoiceServiceItem = PurchaseInvoiceService::where([
-            'id'        => $request->invoice_service_id,
-            'invoice_id'=> $request->purchase_invoice_id,
-        ])->first();
-        if(!$purchaseInvoiceServiceItem){
-            return back()->withErrors(['error_msg'=>'العنصر غير موجود فى فاتورة الشراء المختارة'])->withInput($request->input());
-        }
-        $purchaseRequestServiceItem = PurchaseRequestService::where([
-            'request_id'            => $request->purchase_request_id,
-            'service_description'   => $purchaseInvoiceServiceItem->service_description,
-        ])->first();
-        if(!$purchaseRequestServiceItem){
-            return back()->withErrors(['error_msg'=>'العنصر غير موجود فى طلب الشراء المختار'])->withInput($request->input());
-        }
-
-        $prevServiceQuantity = intval(VehicleMaintenanceService::where('invoice_service_id' ,'=' ,$request->invoice_service_id)->sum('quantity'));
-        if($purchaseInvoiceServiceItem->quantity < ($prevServiceQuantity + $request->quantity)){
-            return back()->withErrors(['error_msg'=>'مجموع الكمية المدخلة من العنصر أعلى من الكمية الموجودة على الفاتورة'])->withInput($request->input());
-        }
-
-        $filePath = null;
-
-        if($request->hasFile('service_attachment')){
-            $filePath = $request->file('service_attachment')->store('public/maintenance_services_attchments');
-            if(!$filePath){
-                return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
-            }
-        }
-        $maintenanceService = new VehicleMaintenanceService([
-            'purchase_request_id'   => $request->purchase_request_id,
-            'invoice_service_id'    => $request->invoice_service_id,
-            'vehicle_id'            => $request->vehicle_id,
-            'quantity'              => $request->quantity,
-            'unit_price'            => $purchaseInvoiceServiceItem->unit_price,
-            'total_price'           => $request->quantity*$purchaseInvoiceServiceItem->unit_price,
-            'service_attachment'    => $filePath,
-            'service_notes'         => $request->service_notes,
-            'added_by'              => Auth::user()->id
-        ]);
-
-        if($maintenanceService->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة']);
-        }
-
-    }*/
-
-
     public function update(Request $request)
     {
         if(!Auth::user()->hasPermission('External Maintenance','Update')){
@@ -244,9 +163,7 @@ class VehicleMaintenanceServiceController extends Controller
             ->where('id' , '=' , $request->invoice_service_id)
             ->where('vehicle_id' , '=' , $request->service_vehicle_id);
         })->where('is_for_id' , '=' , $request->service_vehicle_id)->where('is_for_type','=','Vehicle')->get();
-//        dd($serviceItems);
         if(count($serviceItems) != 1){
-            //return back()->withErrors(['error_msg'=>'لا يمكن إيجاد خدمة الصيانة الخارجية']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -261,7 +178,6 @@ class VehicleMaintenanceServiceController extends Controller
             if($filePath){
                 $serviceItem->service_attachment = $filePath;
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -275,7 +191,6 @@ class VehicleMaintenanceServiceController extends Controller
         $serviceItem->service_notes = $request->service_notes;
 
         if($serviceItem->save()){
-            //return back()->with('success_msg','تمت عملية تعديل الخدمة بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -284,7 +199,6 @@ class VehicleMaintenanceServiceController extends Controller
 
             ],200);
         }else{
-           // return back()->withErrors(['error_msg'=>'فشلت عملية تعديل الخدمة']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,

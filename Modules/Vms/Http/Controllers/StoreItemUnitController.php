@@ -61,10 +61,6 @@ class StoreItemUnitController extends Controller
         if(!Auth::user()->hasPermission('Items Units','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'item_unit_ar'      =>'required|unique:store_item_units|max:190',
-        //     'item_unit_en'      =>'required|unique:store_item_units|max:190'
-        // ]);
         try{
             $itemUnit = new StoreItemUnit([
                 'item_unit_ar'      =>$request->item_unit_ar,
@@ -73,7 +69,6 @@ class StoreItemUnitController extends Controller
             ]);
 
             if($itemUnit->save()){
-                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -82,7 +77,6 @@ class StoreItemUnitController extends Controller
 
                 ],200);
             }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -110,9 +104,7 @@ class StoreItemUnitController extends Controller
         if(!Auth::user()->hasPermission('Items Units','Update')){
             abort(403);
         }
-       // $pageTitle = 'تعديل وحدة مادة';
         return response()->json($storeItemUnit);
-       // return view('vms::itemUnits.edit',compact(['pageTitle','storeItemUnit']));
     }
 
     /**
@@ -125,18 +117,6 @@ class StoreItemUnitController extends Controller
         if(!Auth::user()->hasPermission('Items Units','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'item_unit_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_item_units')->ignore($storeItemUnit->id),
-        //     ],
-        //     'item_unit_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_item_units')->ignore($storeItemUnit->id),
-        //     ]
-        // ]);
         $storeItemUnit->item_unit_ar = $request->item_unit_ar;
         $storeItemUnit->item_unit_en = $request->item_unit_en;
         $storeItemUnit->updated_by   = Auth::id();
@@ -152,7 +132,6 @@ class StoreItemUnitController extends Controller
         else{
             try{
                 if($storeItemUnit->save()){
-                    //return redirect(url('/vms/StoreItemUnits'))->with('success_msg','تمت عملية التعديل بنجاح');
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -160,7 +139,6 @@ class StoreItemUnitController extends Controller
                         'message'   =>__('vms::vehicle.Record has been updated successfully'),
                     ],200);
                 }else{
-                    //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
@@ -202,14 +180,12 @@ class StoreItemUnitController extends Controller
         else{
             try{
                 if($storeItemUnit->delete()){
-                   // return back()->with('success_msg','تمت عملية الحذف بنجاح');
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
                         'message'   => __('vms::vehicle.Record has been deleted successfully'),
                     ],200);
                 }else{
-                   // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,

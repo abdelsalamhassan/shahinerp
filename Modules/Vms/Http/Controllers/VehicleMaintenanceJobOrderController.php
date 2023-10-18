@@ -35,7 +35,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Read') && !Auth::user()->hasPermission('Job Orders','Create')){
             abort(403);
         }
-        $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->latest()->select('vehicle_maintenance_job_orders.*');//->get()
+        $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->select('vehicle_maintenance_job_orders.*');
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
         $pageTitle  = 'أوامر العمل';
@@ -119,20 +119,11 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Create')){
             abort(403);
         }
-//         $request->validate([
-//             'vehicle_id'            => 'required|integer|exists:vehicles,id',
-//             'km_reading'            => 'required|integer|min:1',
-//             'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
-//             'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
-// //            'job_order_notes'       => 'string|nullable'
-//         ]);
         $vehicleOpenCard = VehicleMaintenanceJobOrder::where([
             'is_closed' => false,
-            'vehicle_id'=>$request->vehicle_id/*,
-            'driver_id' =>$request->driver_id*/
+            'vehicle_id'=>$request->vehicle_id
         ])->get();
         if(count($vehicleOpenCard)){
-           // return back()->withErrors(['error_msg'=>'المركبة لديها أمر عمل مفتوح']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -147,7 +138,6 @@ class VehicleMaintenanceJobOrderController extends Controller
             'vehicle_id'        => $request->vehicle_id,
             'km_reading'        => $request->km_reading,
             'driver_id'         => $request->driver_id,
-//            'job_order_notes'   => $request->card_notes,
             'added_by'          => Auth::user()->id
         ]);
         if($request->hasFile('job_order_attachment')){
@@ -155,7 +145,6 @@ class VehicleMaintenanceJobOrderController extends Controller
             if($filePath){
                 $card->job_order_attachment = $filePath;
             }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -165,7 +154,6 @@ class VehicleMaintenanceJobOrderController extends Controller
             }
         }
         if($card->save()){
-          //  return redirect(url('/vms/JobOrders/'.$card->id))->with('success_msg','تم إنشاء أمر العمل بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -174,7 +162,6 @@ class VehicleMaintenanceJobOrderController extends Controller
 
             ],200);
         }else{
-           // return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء أمر العمل']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -204,7 +191,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         $issued_for_type     = 'JobOrder';
         $storeIssues         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
         $works               = $card->works()->with(['employee','user'])->latest();
-        $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->latest()->select('vehicle_maintenance_services.*');
+        $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->select('vehicle_maintenance_services.*');
         $lang      = app()->getLocale();
 
 
@@ -268,9 +255,6 @@ class VehicleMaintenanceJobOrderController extends Controller
                         }
                     );
                 })
-                // ->orderColumn('purchaseRequest.request_number', function ($query, $order) {
-                //     $query->orderBy('purchase_requests.request_number',$order);
-                //   })
                 ->addColumn('tbl_options' , function ($maintenanceService){
                     if($maintenanceService->service_attachment){
                         return
@@ -397,7 +381,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         }
 
         $itemsReservations   = StoreItem::whereHas('itemQuantities',function ($query) use ($card){
-            // $query->where('vehicle_id', '=', $card->vehicle_id);
             $query->where('available_quantity', '>', 0);
         })->with(['itemType.itemClassification','itemTrademark','itemUnit','itemReservedQuantities'])->get();
         $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user','works.user','works.employee']);
@@ -425,7 +408,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         $drivers    = VehicleDriver::all();
         $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user']);
         return response()->json($card);
-       // return view('vms::JobOrders.edit', compact(['pageTitle', 'card', 'vehicles', 'drivers']));
     }
 
     /**
@@ -439,16 +421,8 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Update')){
             abort(403);
         }
-//         $request->validate([
-//             'vehicle_id'            => 'required|integer|exists:vehicles,id',
-//             'km_reading'            => 'required|integer|min:1',
-//             'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
-//             'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
-// //            'job_order_notes'       => 'string|nullable'
-//         ]);
 
         if($card->is_closed){
-           // return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -470,7 +444,6 @@ class VehicleMaintenanceJobOrderController extends Controller
             'driver_id' =>$request->driver_id*/
         ])->where('id','!=',$card->id)->get();
         if(count($vehicleOpenCard)){
-          //  return back()->withErrors(['error_msg'=>'المركبة لديها أمر عمل مفتوح']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -484,7 +457,6 @@ class VehicleMaintenanceJobOrderController extends Controller
             if($filePath){
                 $card->card_attachment = $filePath;
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -498,10 +470,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         $card->driver_id         = $request->driver_id;
         $card->updated_by        = Auth::id();
 
-//        $card->job_order_notes   = $request->card_notes;
-
         if($card->save()){
-           // return back()->with('success_msg','تمت عملية تعديل أمر العمل بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -510,7 +479,6 @@ class VehicleMaintenanceJobOrderController extends Controller
 
             ],200);
         }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية تعديل أمر العمل']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -541,7 +509,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         }
 
         if($card->is_closed){
-            //return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -561,7 +528,6 @@ class VehicleMaintenanceJobOrderController extends Controller
 
         }
          if($card->save()){
-           // return back()->with('success_msg','تم حفظ بيانات أمر العمل بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -570,7 +536,6 @@ class VehicleMaintenanceJobOrderController extends Controller
 
             ],200);
         }else{
-           // return back()->withErrors(['error_msg'=>'فشلت عملية حفظ بيانات أمر العمل']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -587,14 +552,13 @@ class VehicleMaintenanceJobOrderController extends Controller
         }
         $hrdb = DB::connection('mysql2')->getDatabaseName();
         $request->validate([
-            'employee_id'       => 'required|integer',//|exists:'.$hrdb.'hs_hr_employee,id
+            'employee_id'       => 'required|integer',
             'work_hours'        => 'required_if:work_minutes,0|integer|min:0',
             'work_minutes'      => 'required_if:work_hours,0|integer|min:0|max:59',
             'work_description'  => 'string|required'
         ]);
 
         if($card->is_closed){
-           // return back()->withErrors(['error_msg'=>'Cannot edit a closed Job Order']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -603,7 +567,6 @@ class VehicleMaintenanceJobOrderController extends Controller
                 ],500);
         }
         if(0 >= ($request->work_hours+$request->work_minutes)){
-           // return back()->withErrors(['error_msg'=>'Invalid work time']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -613,7 +576,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         }
         $employee   = Employee::with('workLocation')->findOrFail($request->employee_id);
         if(!$employee || !$employee->workLocation){
-           // return back()->withErrors(['error_msg'=>'Employee is not assigned to a work location']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -623,7 +585,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         }
         $shift = $employee->workLocation->workShifts()->where('active', '=', '1')->first();
         if(!$shift || ! $shift->shift_time){
-           // return back()->withErrors(['error_msg'=>'Employee is not assigned to an active shift or invalid shift time']);
              return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -652,7 +613,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         ]);
 
         if($job_work->save()){
-           // return back()->with('success_msg','تمت إضافة العمل بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -661,7 +621,6 @@ class VehicleMaintenanceJobOrderController extends Controller
 
             ],200);
         }else{
-           // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العمل']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -691,7 +650,6 @@ class VehicleMaintenanceJobOrderController extends Controller
             $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
             $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->get();
             if(count($storeIssues) || count($maintenanceServices)){
-                //return back()->withErrors(['error_msg'=>'Cannot delete Job Order with issues or services']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -699,14 +657,12 @@ class VehicleMaintenanceJobOrderController extends Controller
                 ],500);
             }else{
                 if($card->delete()){
-                    //return back()->with('success_msg','تمت عملية حذف أمر العمل بنجاح');
                      return response()->json([
                      'success'   => true,
                      'status'    => 200,
                      'message'   => __('vms::vehicle.Record has been deleted successfully'),
                  ],200);
                 }else{
-                    //return back()->withErrors(['error_msg'=>'فشلت عملية حذف أمر العمل']);
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,

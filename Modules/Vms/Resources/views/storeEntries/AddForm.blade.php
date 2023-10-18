@@ -28,9 +28,6 @@
                                     <select name="store_item_id" name="store_item_id" class="select2 form-control" >
                                         @forelse($storeItems as $storeItem)
                                             <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                {{--{{ $storeItem->itemType->item_type_ar }} -
-												{{ $storeItem->itemTrademark->item_trademark_ar }} -
-												{{ $storeItem->item_specifications }}--}}
                                                 {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
                                             </option>
                                         @empty

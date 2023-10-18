@@ -151,7 +151,6 @@ class StoreItemController extends Controller
         ])->get();
 
         if(count($item_exists)){
-          //  return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,

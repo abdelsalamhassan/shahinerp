@@ -61,10 +61,6 @@ class VehicleKeyTypeController extends Controller
         if(!Auth::user()->hasPermission('Keys Types','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'key_type_ar'      =>'required|unique:vehicle_key_types|max:190',
-        //     'key_type_en'      =>'required|unique:vehicle_key_types|max:190'
-        // ]);
        try{
         $vKeyType = new VehicleKeyType([
             'key_type_ar'   =>$request->key_type_ar,
@@ -73,7 +69,6 @@ class VehicleKeyTypeController extends Controller
         ]);
 
         if($vKeyType->save()){
-            //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -81,7 +76,6 @@ class VehicleKeyTypeController extends Controller
                 'message'   => __('vms::vehicle.Record has been added successfully'),
             ],200);
         }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -109,7 +103,6 @@ class VehicleKeyTypeController extends Controller
         if(!Auth::user()->hasPermission('Keys Types','Update')){
             abort(403);
         }
-        //$pageTitle = 'تعديل تصنيف المركبة';
         $VehicleKeyType = VehicleKeyType::find($request->id);
         if(!$VehicleKeyType){
             return response()->json([
@@ -119,7 +112,6 @@ class VehicleKeyTypeController extends Controller
             ],404);
         }
         return response()->json($VehicleKeyType);
-       // return view('vms::vKeyTypes.edit',compact(['pageTitle','VehicleKeyType']));
     }
 
     /**
@@ -132,18 +124,6 @@ class VehicleKeyTypeController extends Controller
         if(!Auth::user()->hasPermission('Keys Types','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'key_type_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('vehicle_key_types')->ignore($VehicleKeyType->id),
-        //     ],
-        //     'key_type_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('vehicle_key_types')->ignore($VehicleKeyType->id),
-        //     ]
-        // ]);
         $VehicleKeyType = VehicleKeyType::find($request->id);
         if(!$VehicleKeyType){
             return response()->json([
@@ -158,7 +138,6 @@ class VehicleKeyTypeController extends Controller
 
         try{
             if($VehicleKeyType->save()){
-               // return redirect(url('/vms/VehicleKeyTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
                return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -166,7 +145,6 @@ class VehicleKeyTypeController extends Controller
                 'message'   =>__('vms::vehicle.Record has been updated successfully'),
             ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -204,14 +182,12 @@ class VehicleKeyTypeController extends Controller
         }
         try{
             if($VehicleKeyType->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,

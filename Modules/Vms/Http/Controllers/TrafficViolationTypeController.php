@@ -60,19 +60,14 @@ class TrafficViolationTypeController extends Controller
         if(!Auth::user()->hasPermission('Violations Types','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'violation_type_name_ar' =>'required|unique:traffic_violation_types|max:190',
-        //     'violation_type_name_en' =>'required|unique:traffic_violation_types|max:190'
-        // ]);
         try{
             $violationType = new TrafficViolationType([
                 'violation_type_name_ar' =>$request->violation_type_name_ar,
                 'violation_type_name_en' =>$request->violation_type_name_en,
                 'added_by'               =>Auth::user()->id
             ]);
-    
+
             if($violationType->save()){
-               // return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -80,7 +75,6 @@ class TrafficViolationTypeController extends Controller
                 'message'   => __('vms::vehicle.Record has been added successfully'),
             ],200);
             }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -97,7 +91,7 @@ class TrafficViolationTypeController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-        
+
     }
 
     /**
@@ -110,9 +104,7 @@ class TrafficViolationTypeController extends Controller
         if(!Auth::user()->hasPermission('Violations Types','Update')){
             abort(403);
         }
-       // $pageTitle = 'تعديل نوع مخالفة مرورية';
        return response()->json($trafficViolationType);
-        //return view('vms::violationTypes.edit',compact(['pageTitle','trafficViolationType']));
     }
 
     /**
@@ -126,24 +118,11 @@ class TrafficViolationTypeController extends Controller
         if(!Auth::user()->hasPermission('Violations Types','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'violation_type_name_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('traffic_violation_types')->ignore($trafficViolationType->id),
-        //     ],
-        //     'violation_type_name_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('traffic_violation_types')->ignore($trafficViolationType->id),
-        //     ]
-        // ]);
         $trafficViolationType->violation_type_name_ar = $request->violation_type_name_ar;
         $trafficViolationType->violation_type_name_en = $request->violation_type_name_en;
         $trafficViolationType->updated_by             = Auth::id();
         try{
             if($trafficViolationType->save()){
-                //return redirect(url('/vms/TrafficViolationTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -151,7 +130,6 @@ class TrafficViolationTypeController extends Controller
                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -168,7 +146,7 @@ class TrafficViolationTypeController extends Controller
                 'message'   => __('vms::vehicle.Updating has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
@@ -183,7 +161,6 @@ class TrafficViolationTypeController extends Controller
         }
         try{
             if($trafficViolationType->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -191,7 +168,6 @@ class TrafficViolationTypeController extends Controller
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -206,6 +182,6 @@ class TrafficViolationTypeController extends Controller
                 'message'   =>  __('vms::vehicle.The deletion has been failed'),
             ],500);
         }
-        
+
     }
 }

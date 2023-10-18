@@ -143,12 +143,4 @@ class StoreItemQuantityController extends Controller
         $pageTitle           = __('vms::vehicle.StoreQuantities');
         return view('vms::quantities.index',compact(['pageTitle','storeItems','vehicles','storeIssues','issued_for_type']));
     }
-
-    /*public function addNewQuantity(StoreItem $storeItem)
-    {
-        if(!Auth::user()->hasPermission('Store Entries','Create')){
-            abort(403);
-        }
-        return redirect(url('/vms/StoreItemEntries'))->withInput(['store_item_id'=>$storeItem->id]);
-    }*/
 }

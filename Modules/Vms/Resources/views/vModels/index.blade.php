@@ -1,59 +1,6 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row -->
-    {{-- <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة طراز مركبة</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap">
-                            <form action="{{url('/vms')}}/VehicleModels" method="post">
-                                @csrf
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">العلامة التجارية</label>
-                                    <select name="vehicle_trademark_id" class="select2">
-                                        @forelse($vTrademarks as $vTrademark)
-                                            <option value="{{$vTrademark->id}}">{{$vTrademark->vehicle_trademark_ar.' - '.$vTrademark->vehicle_trademark_en}}</option>
-                                            @empty
-                                        @endforelse
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">طراز المركبة - عربى</label>
-                                    <input name="vehicle_model_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_model_ar') }}" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">طراز المركبة - إنجليزى</label>
-                                    <input name="vehicle_model_en" type="text" class="form-control input-sm" value="{{ old('vehicle_model_en') }}" required>
-                                </div>
-                                <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- /Form Row -->
-
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -147,7 +94,7 @@
           </div>
         </div>
       </div>
-    
+
 @endsection
 
 
@@ -158,7 +105,7 @@
             $("#vehicleModelsForm")[0].reset();
             $('#vehicle_trademark_id').trigger('change');
         }
-               
+
       $(document).ready(function(){
        //Yajra Table
        let vehicleModelsTbl = $('table#vehicleModelsTable').DataTable({
@@ -228,7 +175,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
         // Get Data For One Record To Update It
         $('table#vehicleModelsTable').on('click', ".edit_vehicleModels_btn", function () {
@@ -265,7 +212,7 @@
 
 
 
-        // Save 
+        // Save
         $('#vehicleModelsForm').submit(function(e){
             e.preventDefault();
             let vehicleModelsId = parseInt($('input#vehicleModelsId').val());
@@ -293,7 +240,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 
@@ -345,7 +292,7 @@
                 });
         });
 
-       
+
       })
     </script>
 @endsection

@@ -17,7 +17,6 @@ class VehicleServiceLocationRequest extends FormRequest
         return [
             'vehicle_service_location_ar'      =>'required|unique:vehicle_service_locations|max:190',
             'vehicle_service_location_en'      =>'required|unique:vehicle_service_locations|max:190',
-           // Rule::unique('vehicle_service_locations')->ignore($this->id),
         ];
     }
 

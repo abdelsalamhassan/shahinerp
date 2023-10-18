@@ -106,8 +106,6 @@ class PurchaseInvoiceController extends Controller
                     elseif($invoice->is_finance_approved):
                     return "<span class='label label-success font-15 bold'>".__('vms::vehicle.inv_fin_mng_aprv')."</span>";
                     endif;
-
-                   // return $lang == 'en' ? $row->vehicle->vehicle_plate_char_en : $row->vehicle->vehicle_plate_char_ar;
                 })
                 ->rawColumns(['options','is_saved',])
                 ->addIndexColumn()
@@ -156,7 +154,6 @@ class PurchaseInvoiceController extends Controller
                     'errors'    => [],
                     'message'   => __('vms::vehicle.added_successfully'),
                 ],200);
-               // return redirect(url('/vms/PurchaseInvoices/'.$purchaseInvoice->id))->with('success_msg','تمت عملية إضافة الفاتورة بنجاح');
             }else{
                 return response()->json([
                     'success'   => false,
@@ -212,7 +209,6 @@ class PurchaseInvoiceController extends Controller
                 'message'   => __('vms::vehicle.please_remove_discount_before_adding_item'),
             ],500);
         }
-//        $item_store_quantity = intval(StoreItem::find($request->store_item_id)->itemQuantities()->sum('available_quantity'));
         $item = new PurchaseInvoiceItem([
             'invoice_id'                => $purchaseInvoice->id,
             'store_item_id'             => $request->store_item_id,
@@ -494,7 +490,6 @@ class PurchaseInvoiceController extends Controller
                         else:
                             return __('vms::vehicle.workshop');
                         endif;
-                        // return $lang == 'en' ? $row->vehicle->vehicle_plate_char_en : $row->vehicle->vehicle_plate_char_ar;
                     })
                     ->rawColumns(['options','store_item.item_trademark.trademark_name','purchase_request.request_number','vehicle.plate_number'])
                     ->addIndexColumn()
@@ -545,7 +540,6 @@ class PurchaseInvoiceController extends Controller
                         else:
                             return __('vms::vehicle.workshop');
                         endif;
-                        // return $lang == 'en' ? $row->vehicle->vehicle_plate_char_en : $row->vehicle->vehicle_plate_char_ar;
                     })
                     ->rawColumns(['options','purchase_request.request_number','vehicle.plate_number'])
                     ->addIndexColumn()
@@ -582,7 +576,6 @@ class PurchaseInvoiceController extends Controller
         $pageTitle  = __('vms::vehicle.edit_data_of_purchase_Invoice');
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $suppliers  = StoreSupplier::all();
-       // $purchaseInvoice= PurchaseInvoice::with('')->find($id);
         $purchaseInvoice= PurchaseInvoice::with('supplier')->find($id);
             if($purchaseInvoice){
                 return response()->json($purchaseInvoice);
@@ -601,13 +594,6 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
         }
-//        $request->validate([
-//            'invoice_number'        => 'required|string',
-//            'invoice_date'          => 'required|date|before:tomorrow',
-//            'supplier_id'           => 'required|integer|exists:store_suppliers,id',
-//            'invoice_attachment'    => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
-//            'invoice_notes'         => 'string|nullable'
-//        ]);
 
         $invoice_exists = PurchaseInvoice::where([
             'invoice_number' => $request->invoice_number,
@@ -725,8 +711,6 @@ class PurchaseInvoiceController extends Controller
                     'message'   =>  __('vms::vehicle.please_remove_discount_before_delete_invoice_service'),
                 ],500);
             }
-
-//        $purchaseInvoiceItem->invoice->total_amount -= $purchaseInvoiceItem->total_price;
             $purchaseInvoiceItem->invoice->total_amount_without_vat  =  $purchaseInvoiceItem->invoice->total_amount_without_vat - $purchaseInvoiceItem->total_price_without_vat;
             $purchaseInvoiceItem->invoice->total_amount              =  $purchaseInvoiceItem->invoice->total_amount - $purchaseInvoiceItem->total_price;
             $purchaseInvoiceItem->invoice->vat_amount                =  $purchaseInvoiceItem->invoice->total_amount - $purchaseInvoiceItem->invoice->total_amount_without_vat;
@@ -776,8 +760,6 @@ class PurchaseInvoiceController extends Controller
                     'message'   =>  __('vms::vehicle.please_remove_discount_before_delete_invoice_service'),
                 ],500);
             }
-
-//        $purchaseInvoiceService->invoice->total_amount -=  $purchaseInvoiceService->total_price;
             $purchaseInvoiceService->invoice->total_amount_without_vat  =  $purchaseInvoiceService->invoice->total_amount_without_vat - $purchaseInvoiceService->total_price_without_vat;
             $purchaseInvoiceService->invoice->total_amount              =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->total_price;
             $purchaseInvoiceService->invoice->vat_amount                =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->invoice->total_amount_without_vat;
@@ -844,8 +826,6 @@ class PurchaseInvoiceController extends Controller
                             'quantity'              => $item->quantity,
                             'unit_price'            => $item->unit_price,
                             'total_price'           => $item->total_price,
-    //                        'entry_attachment'      => $filePath,
-    //                        'entry_notes'           => $request->entry_notes,
                             'added_by'              => Auth::user()->id
                         ]);
                         $itemEntry->save();
@@ -868,12 +848,9 @@ class PurchaseInvoiceController extends Controller
                             'invoice_service_id'    => $service->id,
                             'is_for_id'             => $service->vehicle_id,
                             'is_for_type'           => 'Vehicle',
-//                            'vehicle_id'            => $service->vehicle_id,
                             'quantity'              => $service->quantity,
                             'unit_price'            => $service->unit_price,
                             'total_price'           => $service->total_price,
-    //                        'service_attachment'    => $filePath,
-    //                        'service_notes'         => $request->service_notes,
                             'added_by'              => Auth::user()->id
                         ]);
                         $maintenanceService->save();

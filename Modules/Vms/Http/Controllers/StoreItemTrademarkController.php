@@ -60,10 +60,6 @@ class StoreItemTrademarkController extends Controller
         if(!Auth::user()->hasPermission('Items Trademarks','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'item_trademark_ar'      =>'required|unique:store_item_trademarks|max:190',
-        //     'item_trademark_en'      =>'required|unique:store_item_trademarks|max:190'
-        // ]);
         try{
             $itemTrademark = new StoreItemTrademark([
                 'item_trademark_ar'      =>$request->item_trademark_ar,
@@ -72,7 +68,6 @@ class StoreItemTrademarkController extends Controller
             ]);
 
             if($itemTrademark->save()){
-      ///////// return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -81,7 +76,6 @@ class StoreItemTrademarkController extends Controller
 
                 ],200);
             }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -109,9 +103,7 @@ class StoreItemTrademarkController extends Controller
         if(!Auth::user()->hasPermission('Items Trademarks','Update')){
             abort(403);
         }
-       // $pageTitle = 'تعديل تصنيف مواد';
         return response()->json($storeItemTrademark);
-       // return view('vms::itemTrademarks.edit',compact(['pageTitle','storeItemTrademark']));
     }
 
     /**
@@ -124,18 +116,6 @@ class StoreItemTrademarkController extends Controller
         if(!Auth::user()->hasPermission('Items Trademarks','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'item_trademark_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_item_trademarks')->ignore($storeItemTrademark->id),
-        //     ],
-        //     'item_trademark_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_item_trademarks')->ignore($storeItemTrademark->id),
-        //     ]
-        // ]);
         $storeItemTrademark->item_trademark_ar = $request->item_trademark_ar;
         $storeItemTrademark->item_trademark_en = $request->item_trademark_en;
         $storeItemTrademark->updated_by        = Auth::id();
@@ -143,7 +123,6 @@ class StoreItemTrademarkController extends Controller
 
         try{
             if($storeItemTrademark->save()){
-                //return redirect(url('/vms/StoreItemTrademarks'))->with('success_msg','تمت عملية التعديل بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -151,7 +130,6 @@ class StoreItemTrademarkController extends Controller
                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -182,14 +160,12 @@ class StoreItemTrademarkController extends Controller
         }
         try{
             if($storeItemTrademark->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,

@@ -48,70 +48,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($purchaseRequests as $purchaseRequest)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td class="font-weight-bold">{{$purchaseRequest->request_number}}</td>
-                                            <td>{{$purchaseRequest->request_date}}</td>
-                                            <td>
-                                                @if(!$purchaseRequest->is_saved)
-                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
-                                                @elseif($purchaseRequest->is_stores_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_store_approval')}}</span>
-                                                @elseif(!$purchaseRequest->is_stores_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_store')}}</span>
-                                                @elseif($purchaseRequest->is_purchases_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_sales_approval')}}</span>
-                                                @elseif(!$purchaseRequest->is_purchases_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_sales')}}</span>
-                                                @elseif($purchaseRequest->is_finance_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_finance_approval')}}</span>
-                                                @elseif(!$purchaseRequest->is_finance_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_finance')}}</span>
-                                                @elseif($purchaseRequest->is_cfo_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_cfo_finance_approval')}}</span>
-                                                @elseif(!$purchaseRequest->is_cfo_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_cfo_finance')}}</span>
-                                                @elseif($purchaseRequest->is_approved===null)
-                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.pending_ceo_approval')}}</span>
-                                                @elseif($purchaseRequest->is_approved)
-                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.ceo_approved')}}</span>
-                                                @elseif(!$purchaseRequest->is_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_ceo')}}</span>
-                                                @else
-                                                    <span class="label label-warning font-15 bold">{{__('vms::vehicle.not_defined')}}</span>
-                                                @endif
-                                            </td>
-                                            <td>{{$purchaseRequest->request_notes}}</td>
-                                            <td>{{$purchaseRequest->user->name}}</td>
-                                            <td>{{$purchaseRequest->created_at}}</td>
-                                            <td>
-                                                <a href="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}" target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-folder-open"></i>
-                                                    </button>
-                                                </a>
-                                                @if($purchaseRequest->request_attachment)
-
-                                                    <a href="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/download" target="_blank">
-                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-download"></i>
-                                                        </button>
-                                                    </a>
-                                                @endif
-                                                @if(!$purchaseRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                        @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -149,9 +85,6 @@
                                     </div>
                                 </div>
                             </div>
-                            {{-- <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
-                            </div> --}}
                         </form>
                     </div>
                 </div>
@@ -247,7 +180,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
         // Get Data For One Record To Update It
         $('table#vehicleAuthorizationsTable').on('click', ".edit_auth_btn", function () {
@@ -316,7 +249,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 

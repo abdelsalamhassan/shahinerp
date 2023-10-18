@@ -64,13 +64,6 @@ class VehicleDriverController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Drivers','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'employee_id'               =>'required|numeric|digits_between:1,20|unique:vehicle_drivers',
-        //     'employee_name_ar'          =>'required|string|max:190',
-        //     'employee_name_en'          =>'required|string|max:190',
-        //     'employee_identity'         =>'numeric|nullable|digits:10|unique:vehicle_drivers',
-        //     'employee_mobile_number'    =>'numeric|nullable|digits:10|unique:vehicle_drivers'
-        // ]);
         try{
             $vDriver = new VehicleDriver([
                 'employee_id'               =>$request->employee_id,
@@ -82,7 +75,6 @@ class VehicleDriverController extends Controller
             ]);
 
             if($vDriver->save()){
-               // return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -90,7 +82,6 @@ class VehicleDriverController extends Controller
                 'message'   => __('vms::vehicle.Record has been added successfully'),
             ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                 return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -126,8 +117,6 @@ class VehicleDriverController extends Controller
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-       // $pageTitle = 'تعديل سائق المركبة';
-       // return view('vms::vDrivers.edit',compact(['pageTitle','vehicleDriver']));
         return response()->json($vehicleDriver);
     }
 
@@ -150,28 +139,6 @@ class VehicleDriverController extends Controller
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-        // $request->validate([
-        //     'employee_id' => [
-        //         'required',
-        //         'numeric',
-        //         'digits_between:1,20',
-        //         Rule::unique('vehicle_drivers')->ignore($vehicleDriver->id),
-        //     ],
-        //     'employee_name_ar'          =>'required|string|max:190',
-        //     'employee_name_en'          =>'required|string|max:190',
-        //     'employee_identity' => [
-        //         'numeric',
-        //         'nullable',
-        //         'digits:10',
-        //         Rule::unique('vehicle_drivers')->ignore($vehicleDriver->id)
-        //     ],
-        //     'employee_mobile_number' => [
-        //         'numeric',
-        //         'nullable',
-        //         'digits:10',
-        //         Rule::unique('vehicle_drivers')->ignore($vehicleDriver->id)
-        //     ]
-        // ]);
         $vehicleDriver->employee_id             = $request->employee_id;
         $vehicleDriver->employee_name_ar        = $request->employee_name_ar;
         $vehicleDriver->employee_name_en        = $request->employee_name_en;
@@ -180,7 +147,6 @@ class VehicleDriverController extends Controller
         $vehicleDriver->updated_by              = Auth::id();
         try{
             if($vehicleDriver->save()){
-               // return redirect(url('/vms/VehicleDrivers'))->with('success_msg','تمت عملية التعديل بنجاح');
                return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -188,7 +154,6 @@ class VehicleDriverController extends Controller
                 'message'   =>__('vms::vehicle.Record has been updated successfully'),
             ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -236,7 +201,6 @@ class VehicleDriverController extends Controller
         }
         try{
             if($vehicleDriver->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -244,7 +208,6 @@ class VehicleDriverController extends Controller
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,

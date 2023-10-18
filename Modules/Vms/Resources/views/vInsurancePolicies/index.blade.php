@@ -53,7 +53,6 @@
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>
                 </div>
-                <!--  <div class="modal-body" > -->
                       <!-- Form Row -->
                 <div class="row" style="margin: auto;">
                     <div class="col-md-12">
@@ -140,7 +139,6 @@
                 e.preventDefault();
                 $("#vehicleInsurancePolicyForm")[0].reset();
                 $('select#insurance_company_id').trigger('change');
-                //$('input#vehicleInsurancePolicy_id').val('');
                 $('input[type=hidden]').val('');
 
 

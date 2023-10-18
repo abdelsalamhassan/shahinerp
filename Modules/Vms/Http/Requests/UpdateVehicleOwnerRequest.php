@@ -30,7 +30,6 @@ class UpdateVehicleOwnerRequest extends FormRequest
                 'required',
                 'numeric',
                 'digits:10'
-                // Rule::unique('vehicle_owners')->ignore($this->vehicleOwner_id)
                 ]
         ];
     }

@@ -123,16 +123,6 @@ class PurchaseRequestController extends Controller
         $request->validate([
             'request_date' => 'required|date|date_format:Y-m-d|before_or_equal:today'
         ]);
-        /* $openRequest = PurchaseRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
-        if(count($openRequest)){
-          //  return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
-            return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'لديك أمر شراء تحت الإنشاء',
-                ],500);
-        } */
         $requestCode = 'WPR-'.str_pad(1+PurchaseRequest::withTrashed()->where('request_date','like', date('Y-m',strtotime($request->request_date)).'-%')->count(),4,'0',STR_PAD_LEFT).'-'.date('m',strtotime($request->request_date)).'-'.date('Y',strtotime($request->request_date));
         $purchaseRequest = new PurchaseRequest([
             'request_number'    => $requestCode,
@@ -140,7 +130,6 @@ class PurchaseRequestController extends Controller
             'added_by'          => Auth::user()->id
         ]);
         if($purchaseRequest->save()){
-           // return redirect(url('/vms/PurchaseRequests/'.$purchaseRequest->id))->with('success_msg','تم إنشاء طلب الشراء بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -149,7 +138,6 @@ class PurchaseRequestController extends Controller
                 'data'      => ['redirect_url'=>url('/vms/PurchaseRequests/'.$purchaseRequest->id)]
             ],200);
         }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -168,7 +156,6 @@ class PurchaseRequestController extends Controller
             'request_notes' => 'string|nullable'
         ]);
         if(count($purchaseRequest->items) < 1 && count($purchaseRequest->services) < 1){
-           // return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -178,7 +165,6 @@ class PurchaseRequestController extends Controller
         }
         if(Auth::user()->id == $purchaseRequest->user->id){
             if($purchaseRequest->is_saved){
-                //return back()->withErrors(['error_msg'=>'تم حفظ طلب الشراء مسبقا']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -192,7 +178,6 @@ class PurchaseRequestController extends Controller
             $purchaseRequest->request_notes = $request->request_notes;
 
             if($purchaseRequest->save()){
-               // return back()->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
                  return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -200,7 +185,6 @@ class PurchaseRequestController extends Controller
                         'message'   => __('vms::vehicle.Record has been added successfully'),
                     ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -210,7 +194,6 @@ class PurchaseRequestController extends Controller
             }
         }
         else{
-            //return back()->withErrors(['error_msg'=>'طلب الشراء غير خاص بك']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -245,7 +228,6 @@ class PurchaseRequestController extends Controller
 
         if(($purchaseRequest->is_stores_approved === null) && Auth::user()->hasPermission('Stores Approval','Update')){
             if($purchaseRequest->is_stores_approved){
-               // return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا']);
                  return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -259,7 +241,6 @@ class PurchaseRequestController extends Controller
 
         }else if(($purchaseRequest->is_stores_approved && $purchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Purchases Approval','Update')){
             if($purchaseRequest->is_purchases_approved){
-              //  return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -273,7 +254,6 @@ class PurchaseRequestController extends Controller
 
         }else if(($purchaseRequest->is_purchases_approved && $purchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Finance Approval','Update')){
             if($purchaseRequest->is_finance_approved){
-                //return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -288,7 +268,6 @@ class PurchaseRequestController extends Controller
         }
         else if(($purchaseRequest->is_finance_approved && $purchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('CFO Approval','Update')){
             if($purchaseRequest->is_cfo_approved){
-                //return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -303,7 +282,6 @@ class PurchaseRequestController extends Controller
         }else if(($purchaseRequest->is_cfo_approved && $purchaseRequest->is_approved === null) && Auth::user()->hasPermission('Management Approval','Update')){
 
             if($purchaseRequest->is_approved){
-               // return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -317,7 +295,6 @@ class PurchaseRequestController extends Controller
         }
 
         if($purchaseRequest->save()){
-            //return back()->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -325,7 +302,6 @@ class PurchaseRequestController extends Controller
                 'message'   => 'تم تعديل حالة الموافقة على طلب الشراء',
             ],200);
         }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -347,7 +323,6 @@ class PurchaseRequestController extends Controller
         ]);
 
         if($purchaseRequest->request_attachment){
-            //return back()->withErrors(['error_msg'=>'تمت إضافة المرفق مسبقا']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -363,7 +338,6 @@ class PurchaseRequestController extends Controller
                 $purchaseRequest->request_attachment = $filePath;
 
                 if($purchaseRequest->save()){
-                  //  return back()->with('success_msg','تمت إضافة المرفق بنجاح');
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -371,7 +345,6 @@ class PurchaseRequestController extends Controller
                         'message'   => __('vms::vehicle.Record has been added successfully'),
                     ],200);
                 }else{
-                   // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
@@ -380,7 +353,6 @@ class PurchaseRequestController extends Controller
                         ],500);
                 }
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -429,20 +401,6 @@ class PurchaseRequestController extends Controller
                         ->orWhere('item_trademark_en','like',"%$keyword%");
                     });
                 })->addColumn('tbl_options' , function ($item)use($purchaseRequest){
-                    // $options = '
-                    // <a href="'.url('/vms/PurchaseRequests/').$purchaseRequest->id.'" target="_blank">
-                    //     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                    //         <i class="fa fa-folder-open"></i>
-                    //     </button>
-                    // </a>
-                    //  ';
-                    // if($purchaseRequest->request_attachment){
-                    //     $options .='<a href="'.url('/vms/PurchaseRequests/').$purchaseRequest->id.'/download" target="_blank">
-                    //         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                    //             <i class="fa fa-download"></i>
-                    //         </button>
-                    //     </a>';
-                    //  }
                     if(($purchaseRequest->is_saved)){
                         return '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                     <i class="fa fa-ban"></i>
@@ -460,7 +418,6 @@ class PurchaseRequestController extends Controller
                             </form>'
                         ;
                     }
-                    //return $options;
                 })
                 ->editColumn('store_item.item_trademark.trademark_name' , function($item){
                     if($item->storeItem->itemTrademark){
@@ -479,7 +436,6 @@ class PurchaseRequestController extends Controller
                 ->make(true);
             }else if($request->table && $request->table=="SERVICES"){
                 $services = PurchaseRequestService::with('unit' , 'vehicle' , 'user')->where('request_id',$purchaseRequest->id);
-                //$services = $purchaseRequest->services()->with('unit' , 'vehicle' , 'user');
                 return DataTables::of($services)
                 ->filterColumn('vehicle.plate_number', function($query, $keyword) {
                     $query->whereHas('vehicle',function($q)use($keyword){
@@ -534,12 +490,6 @@ class PurchaseRequestController extends Controller
             abort(403);
         }
 
-        /*$html = '<h1>طلب شراء</h1>';
-        PDF::SetTitle('رقم طلب الشراء');
-        PDF::SetFont('aealarabiya', '', 18);
-        PDF::AddPage();
-        PDF::writeHTML($html, true, false, true, false, '');
-        PDF::Output('hello_world.pdf');*/
         $pageTitle = 'PR';
 
         $purchaseRequest->load([
@@ -552,9 +502,6 @@ class PurchaseRequestController extends Controller
         ]);
 
         return view('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
-
-//        $html = \View::make('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
-//        $pdf = new PDF();
 
         PDF::SetTitle('Hello World');
         PDF::AddPage();
@@ -587,12 +534,6 @@ class PurchaseRequestController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requests','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'store_item_id' => 'required|integer|exists:store_items,id',
-        //     'vehicle_id'    => 'integer|nullable|exists:vehicles,id',
-        //     'quantity'      => 'required|numeric|min:1',
-        //     'item_notes'    => 'string|nullable'
-        // ]);
 
         $item_exists = $purchaseRequest->items()
             ->where('store_item_id','=',$request->store_item_id)
@@ -613,7 +554,6 @@ class PurchaseRequestController extends Controller
             'added_by'          => Auth::user()->id
         ]);
         if($item->save()){
-            //return back()->with('success_msg','تمت عملية إضافة الصنف بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -621,7 +561,6 @@ class PurchaseRequestController extends Controller
                 'message'   => __('vms::vehicle.Record has been added successfully'),
             ],200);
         }else{
-           // return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الصنف'])->withInput($request->input());
            return response()->json([
             'success'   => false,
             'status'    => 500,
@@ -636,13 +575,6 @@ class PurchaseRequestController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requests','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'service_description'   => 'required|string',
-        //     'unit_id'               => 'required|integer|exists:store_item_units,id',
-        //     'vehicle_id'            => 'integer|nullable|exists:vehicles,id',
-        //     'quantity'              => 'required|integer|min:1',
-        //     'service_notes'         => 'string|nullable'
-        // ]);
 
         $item_exists = $purchaseRequest->services()
             ->where('service_description','=',$request->service_description)
@@ -663,7 +595,6 @@ class PurchaseRequestController extends Controller
             'added_by'              => Auth::user()->id
         ]);
         if($service->save()){
-           // return back()->with('success_msg','تمت عملية إضافة الخدمة بنجاح');
            return response()->json([
             'success'   => true,
             'status'    => 200,
@@ -671,7 +602,6 @@ class PurchaseRequestController extends Controller
             'message'   => __('vms::vehicle.Record has been added successfully'),
         ],200);
         }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الخدمة'])->withInput($request->input());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -691,7 +621,6 @@ class PurchaseRequestController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requests','Delete')){
             abort(403);
         }
-        //
         if($purchaseRequest->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{
@@ -705,7 +634,6 @@ class PurchaseRequestController extends Controller
         }
         try{
              if($purchaseRequestItem->delete()){
-             //return back()->with('success_msg','تمت عملية الحذف بنجاح');
              return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -713,7 +641,6 @@ class PurchaseRequestController extends Controller
                 'message'   => __('vms::vehicle.Record has been deleted successfully'),
             ],200);
            }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -739,7 +666,6 @@ class PurchaseRequestController extends Controller
         }
         try{
             if($purchaseRequestService->delete()){
-               // return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -747,7 +673,6 @@ class PurchaseRequestController extends Controller
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,

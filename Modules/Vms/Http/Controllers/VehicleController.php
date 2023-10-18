@@ -146,7 +146,7 @@ class VehicleController extends Controller
                     ->where('vehicle_status_id','=',5);
             }
 
-            $vehicles->latest()->select('vehicles.*');
+            $vehicles->select('vehicles.*');
 
             return DataTables::of($vehicles)
                 ->filterColumn('plate_number', function($query, $keyword) {
@@ -191,7 +191,7 @@ class VehicleController extends Controller
                                     </tr>
                                 </table>
                             </div>
-                    ";// class=\"table_vehicle_plate\"
+                    ";
                 })
                 ->editColumn('vehicle_type.vehicle_profile_pic' , function($vehicle){
                     if(!is_null($vehicle->vehicleType->vehicle_profile_pic)){
@@ -419,7 +419,6 @@ class VehicleController extends Controller
                 'errors'    => [],
                 'message'   => __('vms::vehicle.vehicle_added_successfully'),
             ],200);
-//            return back()->with('success_msg','تمت عملية إضافة المركبة بنجاح');
         }else{
             return response()->json([
                 'success'   => false,
@@ -427,7 +426,6 @@ class VehicleController extends Controller
                 'errors'    => ['فشلت عملية إضافة المركبة'],
                 'message'   => __('vms::vehicle.vehicle_add_failed'),
             ],500);
-//            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المركبة'])->withInput($request->input());
         }
     }
 
@@ -1065,7 +1063,7 @@ class VehicleController extends Controller
                 $message = 'Keys have been added successfully';
             }
 
-            $vehicleKeys   = Vehicle::find($request->vehicle_id)->keys()->latest()->get();//->leftJoin('vehicle_drivers', 'vehicle_keys.received_by', '=', 'vehicle_drivers.id')
+            $vehicleKeys   = Vehicle::find($request->vehicle_id)->keys()->latest()->get();
             $vehicleKeys->load(['keyType','keyHolder','user']);
             if(!$status){
                 $message = 'Failed to add Accesssories';
@@ -1312,7 +1310,6 @@ class VehicleController extends Controller
             PDF::SetFont('aealarabiya', '', 18);
             PDF::SetTitle('تقرير المركبات');
             PDF::AddPage('L');
-//            PDF::Write(0, 'هلا والله');
 
             PDF::writeHTML($html_content, true, false, true, false, '');
             PDF::Output('VehiclesReport.pdf');
