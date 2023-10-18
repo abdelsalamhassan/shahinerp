@@ -156,51 +156,6 @@ $(document).ready(function(){
         }
     });
 
-    /*var vehiclesTable = *//* $('table.vehicles_data_table').DataTable({
-        "columns": [
-            {
-                "class":          "details-control",
-                "orderable":      false,
-                "data":           null,
-                "defaultContent": ""
-            },
-            { "data": "serial" },
-            { "data": "vehicle_classification_ar" },
-            { "data": "vehicle_type_ar" },
-            { "data": "vehicle_profile" },
-            { "data": "vehicle_trademark_ar" },
-            { "data": "vehicle_model_ar" },
-            { "data": "vehicle_color_ar" },
-            { "data": "vehicle_plate" },
-            { "data": "vehicle_manufacturing_year" },
-            // { "data": "vehicle_license_number" },
-            { "data": "vehicle_weight" },
-            { "data": "vehicle_license_end_date" },
-            { "data": "vehicle_periodic_inspection_end_date" },
-            { "data": "employee_name_ar" },
-            { "data": "vehicle_owner_name_ar" },
-            { "data": "vehicle_service_location_ar" },
-            { "data": "vehicle_working_status" },
-            { "data": "vehicle_GPS_serial","visible":false },
-            { "data": "vehicle_insurance_policy","visible":false },
-            { "data": "vehicle_status","visible":false },
-            { "data": "vehicle_ownership_status","visible":false },
-            { "data": "vehicle_chassis_number","visible":false },
-            { "data": "vehicle_engine_number","visible":false },
-            { "data": "vehicle_gear_number","visible":false },
-            { "data": "vehicle_balance_card_start_date","visible":false },
-            { "data": "vehicle_balance_card_end_date","visible":false },
-            { "data": "vehicle_insurance_type","visible":false },
-            { "data": "vehicle_current_price","visible":false },
-            { "data": "vehicle_serial_number","visible":false },
-            { "data": "vehicle_notes","visible":false },
-            { "data": "user_name","visible":false },
-            { "data": "vehicle_added_at","visible":false },
-            { "data": "options" }
-        ],
-        "order": [[ 1, 'asc' ]]
-    }); */
-
     function format ( d ) {
         console.log(d)
         // `d` is the original data object for the row
@@ -549,14 +504,6 @@ $(document).ready(function(){
     }
 
     $('body').popover(vSettingsPopover);
-    /*
-    $('button.btn_options_popover').popover({
-        html        : true,
-        content     : function(){
-            return $(this).next('div').html();
-        },
-        animation   : true
-    });*/
 
     $('body').tooltip( {selector: '[data-toggle=tooltip]'} );
 

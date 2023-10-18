@@ -34,30 +34,6 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                    {{--@forelse($vStatuses as $vStatus)--}}
-                                        {{--<tr>--}}
-                                            {{--<td>{{$loop->iteration}}</td>--}}
-                                            {{--<td>{{$vStatus->vehicle_status_ar}}</td>--}}
-                                            {{--<td>{{$vStatus->vehicle_status_en}}</td>--}}
-                                            {{--<td>{{$vStatus->user->name}}</td>--}}
-                                            {{--<td>{{$vStatus->created_at}}</td>--}}
-                                            {{--<td>--}}
-                                                {{--<a href="{{url('/vms')}}/VehicleStatuses/{{$vStatus->id}}/edit">--}}
-                                                    {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
-                                                        {{--<i class="fa fa-pencil"></i>--}}
-                                                    {{--</button>--}}
-                                                {{--</a>--}}
-                                                {{--<form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/VehicleStatuses/{{$vStatus->id}}">--}}
-                                                    {{--@csrf--}}
-                                                    {{--@method('DELETE')--}}
-                                                    {{--<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">--}}
-                                                        {{--<i class="fa fa-trash"></i>--}}
-                                                    {{--</button>--}}
-                                                {{--</form>--}}
-                                            {{--</td>--}}
-                                        {{--</tr>--}}
-                                        {{--@empty--}}
-                                    {{--@endforelse--}}
                                     </tbody>
                                 </table>
                             </div>
@@ -76,7 +52,6 @@
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>
                 </div>
-                <!--  <div class="modal-body" > --!>
                       <!-- Form Row -->
                 <div class="row" style="margin: auto;">
                     <div class="col-md-12">

@@ -5,111 +5,6 @@
 @endsection
 
 @section('pageContent')
-    <!-- Form Row -->
-    {{-- <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة مخالفة جديدة</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap">
-                            <form action="{{url('/vms')}}/TrafficViolations" method="post">
-                                @csrf
-                                <div class="form-body">
-                                    <div class="row">
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_driver_id')رقم المركبة</label>
-                                            <select name="vehicle_id" id="vehicle_id" required class="select2" style="direction: ltr">
-                                                @forelse($vehicles as $vehicle)
-                                                    <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif>{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_driver_id')إسم السائق</label>
-                                            <select name="driver_id" id="driver_id" class="select2" required>
-                                                @forelse($drivers as $driver)
-                                                    <option value="{{$driver->id}}" @if($driver->id == old('driver_id')) selected @endif>{{$driver->employee_id.' - '.$driver->employee_name_ar }}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_driver_id')نوع المخالفة</label>
-                                            <select name="violation_type_id" id="violation_type_id" required class="select2" style="direction: ltr">
-                                                @forelse($violationTypes as $violationType)
-                                                    <option value="{{$violationType->id}}" @if($violationType->id == old('violation_type_id')) selected @endif>{{ $violationType->violation_type_name_ar }}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">رقم المخالفة</label>
-                                            <input name="violation_number" id="violation_number" type="text" class="form-control input-sm" value="{{ old('violation_number') }}" required>
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">تاريخ المخالفة</label>
-                                            <input name="violation_date" id="violation_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('violation_date') }}" required>
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">قيمة المخالفة</label>
-                                            <input name="violation_value" id="violation_value" type="number" class="form-control input-sm" value="{{ old('violation_value') }}" required>
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_owner_id')حالة السداد</label>
-                                            <div class="radio-list">
-                                                <div class="radio-inline pl-0">
-                                                        <span class="radio radio-primary">
-                                                            <input type="radio" name="is_paid" id="is_paid_no" value="0" checked>
-                                                            <label for="is_paid_no">غير مسددة</label>
-                                                        </span>
-                                                </div>
-                                                <div class="radio-inline">
-                                                        <span class="radio radio-primary">
-                                                            <input type="radio" name="is_paid" id="is_paid_yes" value="1">
-                                                            <label for="is_paid_yes">مسددة</label>
-                                                        </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_notes')ملاحظات</label>
-
-                                            <textarea name="violation_notes" id="violation_notes" class="form-control" rows="3" style="resize: none;">{{ old('violation_notes') }}</textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- /Form Row -->
-
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -149,58 +44,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($violations as $violation)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$violation->violation_number}}</td>
-                                            <td>{{$violation->violationType->violation_type_name_ar}}</td>
-                                            <td style="padding: 0 !important;">
-                                                {{$violation->vehicle->vehicle_plate_char_ar}}
-                                                -
-                                                {{$violation->vehicle->vehicle_plate_no_ar}}
-                                                <br />
-                                                {{$violation->vehicle->vehicle_plate_char_en}}
-                                                -
-                                                {{$violation->vehicle->vehicle_plate_no_en}}
-                                            </td>
-                                            <td>{{$violation->driver->employee_id.' - '.$violation->driver->employee_name_ar}}</td>
-                                            <td>{{$violation->violation_date}}</td>
-                                            <td>{{$violation->violation_value}}</td>
-                                            <td>
-                                                @if($violation->is_paid)
-                                                    <span class="label label-success font-15 bold">مسددة</span>
-                                                @else
-                                                    <span class="label label-danger font-15 bold">غير مسددة</span>
-                                                @endif
-                                            </td>
-                                            <td>{{$violation->violation_notes}}</td>
-                                            <td>{{$violation->user->name}}</td>
-                                            <td>{{$violation->created_at}}</td>
-                                            <td>
-                                                <a href="{{url('/vms')}}/TrafficViolations/{{$violation->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-
-                                                @if(date('Y-m-d') <= $violation->end_date && !$violation->is_cancelled)
-                                                    <a href="{{url('/vms')}}/Authorizations/{{$authorization->id}}/cancel" class="btn_canthel_auth">
-                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-ban"></i>
-                                                        </button>
-                                                    </a>
-                                                @endif
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/TrafficViolations/{{$violation->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                        @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -296,7 +139,7 @@
                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.Notes')}}</label>
 
                         <textarea name="violation_notes" id="violation_notes" class="form-control" rows="3" style="resize: none;">{{ old('violation_notes') }}</textarea>
-                    </div>       
+                    </div>
               </form>
             </div>
             <div class="modal-footer">
@@ -383,25 +226,23 @@
            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
            processing: true,
            serverSide: true,
-           ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           ajax: window.location.href,
            columns: [
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                {data: 'id', name: 'id', visible: false},
                {data: 'violation_number', name: 'violation_number'},
                {data: 'violation_type.violation_type_name_ar', name: 'violationType.violation_type_name_ar'},
 
-            //    {data: 'vehicle.plate_number', name: 'vehicle.plate_number'},
                {
                     render: function ( data, type, row ) {
                         return `${row.vehicle.vehicle_plate_char_ar} - ${row.vehicle.vehicle_plate_no_ar}`;
-                    } 
+                    }
                },
                {
                     render: function ( data, type, row ) {
                         return `${row.driver.employee_id} - ${row.driver.employee_name_ar}`;
-                    } 
+                    }
                },
-              // {data: 'driver.employee_name_ar', name: 'driver.employee_name_ar'},
               {data: 'violation_date', name: 'violation_date'},
               {data: 'violation_value', name: 'violation_value'},
               {data: 'is_paid', name: 'is_paid'},
@@ -410,16 +251,8 @@
               {data: 'created_at', name: 'created_at'},
               {data: 'tbl_options', name: 'tbl_options'}
            ],
-        //    columnDefs: [
-        //     {
-        //         "targets": [ 2 ],
-        //         "render": function ( data, type, row ) {
-        //                 return data +'vehicle.vehicle_plate_char_ar' + row.vehicle->vehicle_plate_no_ar;
-        //             }  
-        //     }
-        //    ],
            order: [[1, "desc"]]
-       }); 
+       });
 
         // Get Data For One Record To Update It
         $('table#violationTable').on('click', ".edit_violations_btn", function () {
@@ -475,7 +308,7 @@
                 'violation_type_id'     : $("select[name    = 'violation_type_id']").val(),
                 'violation_number'      : $("input[name     = 'violation_number']").val(),
                 'violation_date'        : $("input[name     = 'violation_date']").val(),
-                'violation_value'       : $("input[name     = 'violation_value']").val(),  
+                'violation_value'       : $("input[name     = 'violation_value']").val(),
                 'is_paid'               : $("input[name     = 'is_paid']:checked").val(),
                 'violation_notes'       : $("textarea[name  = 'violation_notes']").val(),
                 '_method'               : (!isNaN(violationsId) && violationsId > 0)?"PUT":"POST"
@@ -492,7 +325,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 
@@ -544,7 +377,7 @@
                 });
         });
 
-           
+
         });
     </script>
 @endsection

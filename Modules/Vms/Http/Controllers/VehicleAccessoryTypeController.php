@@ -63,10 +63,6 @@ class VehicleAccessoryTypeController extends Controller
         if(!Auth::user()->hasPermission('Accessories Types','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'accessory_type_ar'      =>'required|unique:vehicle_accessory_types|max:190',
-        //     'accessory_type_en'      =>'required|unique:vehicle_accessory_types|max:190'
-        // ]);
         try{
             $vAccessoryType = new VehicleAccessoryType([
                 'accessory_type_ar'   =>$request->accessory_type_ar,
@@ -75,7 +71,6 @@ class VehicleAccessoryTypeController extends Controller
             ]);
 
             if($vAccessoryType->save()){
-                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -84,7 +79,6 @@ class VehicleAccessoryTypeController extends Controller
 
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -113,7 +107,6 @@ class VehicleAccessoryTypeController extends Controller
             abort(403);
         }
         $vehicleAccessoryType = VehicleAccessoryType::find($request->id);
-        //$pageTitle = 'تعديل ملحق المركبة';
         if(!$vehicleAccessoryType){
             return response()->json([
                 'success'   => false,
@@ -121,7 +114,6 @@ class VehicleAccessoryTypeController extends Controller
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-        //return view('vms::vAccessoryTypes.edit',compact(['pageTitle','vehicleAccessoryType']));
         return response()->json($vehicleAccessoryType);
     }
 
@@ -135,18 +127,6 @@ class VehicleAccessoryTypeController extends Controller
         if(!Auth::user()->hasPermission('Accessories Types','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'accessory_type_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('vehicle_accessory_types')->ignore($vehicleAccessoryType->id),
-        //     ],
-        //     'accessory_type_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('vehicle_accessory_types')->ignore($vehicleAccessoryType->id),
-        //     ]
-        // ]);
         $vehicleAccessoryType = VehicleAccessoryType::find($request->id);
         if(!$vehicleAccessoryType){
             return response()->json([
@@ -161,7 +141,6 @@ class VehicleAccessoryTypeController extends Controller
 
         try{
             if($vehicleAccessoryType->save()){
-                //return redirect(url('/vms/VehicleAccessoryTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -169,7 +148,6 @@ class VehicleAccessoryTypeController extends Controller
                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
                 ],200);
             }else{
-               //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -218,14 +196,12 @@ class VehicleAccessoryTypeController extends Controller
         }
         try{
             if($vehicleAccessoryType->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                  return response()->json([
                     'success'   => false,
                     'status'    => 500,

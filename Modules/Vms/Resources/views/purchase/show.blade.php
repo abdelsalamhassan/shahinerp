@@ -28,127 +28,6 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                {{-- <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div  class="pills-struct">
-                            <ul role="tablist" class="nav nav-pills nav-pills-rounded">
-                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="tab_add_request_item_lnk2" href="#tab_add_request_item">{{__('vms::vehicle.add_items')}}</a></li>
-                                <li role="presentation" @if(old('service_description')) class="active" @endif><a  data-toggle="tab" id="tab_add_request_service_lnk1" role="tab" href="#tab_add_request_service" aria-expanded="false">{{__('vms::vehicle.add_services')}}</a></li>
-                            </ul>
-                            <div class="tab-content">
-                                <div id="tab_add_request_item1" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
-                                    <div class="form-wrap">
-                                        <form action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/addItem" method="post">
-                                            @csrf
-                                            <div class="form-body">
-                                                <div class="row">
-                                                    <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
-                                                        <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
-                                                            @forelse($storeItems as $storeItem)
-                                                                <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                                    {{ $storeItem->itemType->item_type_ar }} -
-                                                                    {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                                    {{ $storeItem->item_specifications }}
-                                                                    {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
-                                                                </option>
-                                                            @empty
-                                                            @endforelse
-                                                        </select>
-                                                    </div>
-                                                    <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_purchase')}}</label>
-                                                        <select name="vehicle_id" id="vehicle_id" class="form-control select2optional">
-                                                            <option></option>
-                                                            @forelse($vehicles as $vehicle)
-                                                                <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
-                                                            @empty
-                                                            @endforelse
-                                                        </select>
-                                                    </div>
-                                                    <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
-                                                        <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
-                                                    </div>
-                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">__('vms::vehicle.vehicle_driver_id')الكمية بالمستودع</label>
-                                                        <input name="stock_quantity" id="stock_quantity" type="text" readonly class="form-control input-sm" value="{{ old('order_quantity') }}" >
-                                                    </div> 
-                                                </div>
-                                                <div class="row">
-                                                    <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
-
-                                                        <textarea name="item_notes" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="form-group mb-0">
-                                                <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                    <span>{{__('vms::vehicle.add_for_purchace')}}</span>
-                                                    <i class="fa fa-plus"></i>
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                                <div id="tab_add_request_service2" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel">
-                                    <div class="form-wrap">
-                                        <form action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/addService" method="post">
-                                            @csrf
-                                            <div class="form-body">
-                                                <div class="row">
-                                                    <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>
-                                                        <input type="text" name="service_description" id="service_description" required class="form-control input-sm" />
-                                                    </div>
-                                                    <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit')}}</label>
-                                                        <select name="unit_id" id="unit_id" required class="select2" style="direction: ltr">
-                                                            @forelse($units as $unit)
-                                                                <option value="{{$unit->id}}" @if($unit->id == old('unit_id')) selected @endif>
-                                                                    {{ $unit->item_unit_name }}
-                                                                </option>
-                                                            @empty
-                                                            @endforelse
-                                                        </select>
-                                                    </div>
-                                                    <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_purchase')}}</label>
-                                                        <select name="vehicle_id" id="vehicle_id" class="form-control select2optional">
-                                                            <option></option>
-                                                            @forelse($vehicles as $vehicle)
-                                                                <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
-                                                            @empty
-                                                            @endforelse
-                                                        </select>
-                                                    </div>
-                                                    <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
-                                                        <input name="quantity" id="quantity" type="number" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
-
-                                                        <textarea name="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="form-group mb-0">
-                                                <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                    <span>{{__('vms::vehicle.add_for_purchace')}}</span>
-                                                    <i class="fa fa-plus"></i>
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
             </div>
         </div>
     </div>
@@ -202,36 +81,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($purchaseRequest->items as $item)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{ $item->storeItem->itemType->item_type_name }}</td>
-                                            <td>{{ $item->storeItem->item_specifications }}</td>
-                                            <td>@if($item->storeItem->itemTrademark){{ $item->storeItem->itemTrademark->trademark_name }}@endif</td>
-                                            <td>{{ $item->storeItem->item_description }}</td>
-                                            <td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>
-                                            <td>{{ $item->quantity }}</td>
-                                            <td>{{ $item->stock_quantity }}</td>
-                                            <td>@if($item->vehicle){{$item->vehicle->plate_number }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
-                                            <td>{{ $item->item_notes }}</td>
-                                            <td>{{ $item->user->name }}</td>
-                                            <td>{{ $item->created_at }}</td>
-                                            <td>
-                                                @if(! $purchaseRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseRequestItem/{{$item->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                                @else
-                                                    {{'--'}}
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -658,7 +507,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
 
        //Services Requests Item Table
@@ -736,7 +585,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
        // Save Purchase Requist Items
        $('#PurchaseRequestsItemForm').submit(function(e){
@@ -762,7 +611,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 
@@ -791,10 +640,10 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
-        
+
         // Upload Attachment
         $('#frm_add_vehicle_attachment').submit(function(e){
             e.preventDefault();
@@ -817,11 +666,11 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 
-                 // Save Purchase Requist 
+                 // Save Purchase Requist
        $('#savePurchaseRequest').submit(function(e){
             e.preventDefault();
             let url = $(this).attr('action');
@@ -867,7 +716,7 @@
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
-                    title: "{{__('vms::vehicle.Do You Want To Delete This Record?')}}", 
+                    title: "{{__('vms::vehicle.Do You Want To Delete This Record?')}}",
                     text:  "{{__('vms::vehicle.The Record will be permanently deleted from the system')}}",
                     type: "warning",
                     showCancelButton: true,
@@ -907,7 +756,7 @@
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
-                    title: "{{__('vms::vehicle.Do You Want To Delete This Record?')}}", 
+                    title: "{{__('vms::vehicle.Do You Want To Delete This Record?')}}",
                     text:  "{{__('vms::vehicle.The Record will be permanently deleted from the system')}}",
                     type: "warning",
                     showCancelButton: true,

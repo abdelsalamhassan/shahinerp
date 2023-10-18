@@ -17,7 +17,6 @@ class UpdateVehicleRequest extends FormRequest
     {
         if(Auth::user()->hasPermission('Vehicles Data','Update')) {
             return [
-                //
                 'vehicle_id' => 'required|integer|exists:vehicles,id',
                 'vehicle_type_id' => 'required|integer|exists:vehicle_types,id',
                 'vehicle_trademark_id' => 'required|integer|exists:vehicle_trademarks,id',

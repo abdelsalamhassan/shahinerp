@@ -1,50 +1,6 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row -->
-    {{-- <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة تصنيف مركبة</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap">
-                            <form action="{{url('/vms')}}/VehicleClassifications" method="post">
-                                @csrf
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">تصنيف المركبة - عربي</label>
-                                    <input name="vehicle_classification_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_classification_ar') }}" required>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">تصنيف المركبة - إنجليزي</label>
-                                    <input name="vehicle_classification_en" type="text" class="form-control input-sm" value="{{ old('vehicle_classification_en') }}" required>
-                                </div>
-                                <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!-- /Form Row -->
-
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -78,30 +34,6 @@
                                     </thead>
 
                                     <tbody>
-                                    {{-- @forelse($vClassifications as $vClassification)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$vClassification->vehicle_classification_ar}}</td>
-                                            <td>{{$vClassification->vehicle_classification_en}}</td>
-                                            <td>{{$vClassification->user->name}}</td>
-                                            <td>{{$vClassification->created_at}}</td>
-                                            <td>
-                                                <a href="{{url('/vms')}}/VehicleClassifications/{{$vClassification->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/VehicleClassifications/{{$vClassification->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                        @empty
-                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -153,12 +85,12 @@
           </div>
         </div>
       </div>
-      
+
 @endsection
 
 
 
-  
+
 
 @section('addCustomScripts')
     <script>
@@ -166,7 +98,7 @@
             $('input[type=hidden]').val('');
             $("#vehicleClassificationsForm")[0].reset();
         }
-               
+
       $(document).ready(function(){
        //Yajra Table
        let vehicleClassificationsTbl = $('table#vehicleClassificationsTable').DataTable({
@@ -224,7 +156,7 @@
            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
            processing: true,
            serverSide: true,
-           ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           ajax: window.location.href,
            columns: [
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                {data: 'id', name: 'id', visible: false},
@@ -235,7 +167,7 @@
                {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
-       }); 
+       });
 
         // Get Data For One Record To Update It
         $('table#vehicleClassificationsTable').on('click', ".edit_vehicleClassifications_btn", function (e) {
@@ -252,7 +184,6 @@
                         id: currentID,
                     },
                     beforeSend: function () {
-                        //("#exampleModalLabel").html("{{__('vms::vehicle.Add Vehicle Classification')}}");
                         blockElement($('vehicleClassificationsForm'));
                     },
                     success: function (data) {
@@ -300,7 +231,7 @@
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
+
            })
         });
 
@@ -351,7 +282,7 @@
                 });
         });
 
-       
+
       })
     </script>
 @endsection

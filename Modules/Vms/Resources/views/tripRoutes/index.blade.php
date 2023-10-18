@@ -1,116 +1,6 @@
 @extends('layouts.main')
 
 @section('pageContent')
-
-    {{--<!-- Form Row -->--}}
-    {{--<div class="row">--}}
-        {{--<div class="col-md-12">--}}
-            {{--<div class="panel panel-default card-view border-panel">--}}
-                {{--<div class="refresh-container">--}}
-                    {{--<div class="la-anim-1"></div>--}}
-                {{--</div>--}}
-                {{--<div class="panel-heading">--}}
-                    {{--<div class="pull-left">--}}
-                        {{--<h6 class="panel-title txt-dark">مسار الرحلة</h6>--}}
-                    {{--</div>--}}
-                    {{--<div class="pull-right">--}}
-                        {{--<a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">--}}
-                            {{--<i class="zmdi zmdi-chevron-down"></i>--}}
-                            {{--<i class="zmdi zmdi-chevron-up"></i>--}}
-                        {{--</a>--}}
-                    {{--</div>--}}
-                    {{--<div class="clearfix"></div>--}}
-                {{--</div>--}}
-                {{--<div  id="collapse_1" class="panel-wrapper collapse in">--}}
-                    {{--<div  class="panel-body">--}}
-                        {{--<div class="form-wrap">--}}
-                            {{--<form action="{{url('/vms')}}/tripRoutes" method="post"  onsubmit="return validateForm()">--}}
-                                {{--@csrf--}}
-                                {{--<div class="form-group col-md-3">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="start_location"> موقع بداية الرحلة </label>--}}
-                                    {{--<select name="start_location" id="start_location" class="select2 form-control optional" >--}}
-                                        {{--<option value=""></option>--}}
-                                        {{--@forelse($locations as $location)--}}
-                                            {{--<option value="{{$location->id}}" @if($location->id == old('start_location')) selected @endif>{{$location->location_name_ar  }}--{{ $location->city->city_name_ar }}</option>--}}
-                                        {{--@empty--}}
-                                        {{--@endforelse--}}
-                                    {{--</select>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-3">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="end_location"> موقع نهاية الرحلة </label>--}}
-                                    {{--<select name="end_location" id="end_location" class="select2 form-control optional" >--}}
-                                        {{--<option value=""></option>--}}
-                                        {{--@forelse($locations as $location)--}}
-                                            {{--<option value="{{$location->id}}" @if($location->id == old('end_location')) selected @endif>{{$location->location_name_ar}}--{{ $location->city->city_name_ar }}</option>--}}
-                                        {{--@empty--}}
-                                        {{--@endforelse--}}
-                                    {{--</select>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-2">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="going_distance"> مسافة الذهاب</label>--}}
-                                    {{--<input name="going_distance" id="going_distance" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('going_distance') }}" required>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-2">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="incoming_distance"> مسافة الإياب</label>--}}
-                                    {{--<input name="incoming_distance" id="incoming_distance" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('incoming_distance') }}" required>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-2">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="total_distance"> المسافة الكلية </label>--}}
-                                    {{--<input name="total_distance" id="total_distance"type="number" class="form-control input-sm" value="{{ old('total_distance') }}" required readonly>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-3">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="price_for_liter"> سعر اللتر </label>--}}
-                                    {{--<input name="price_for_liter" id="price_for_liter" type="number" step="0.01"  min="0.01" class="form-control input-sm" value="{{ old('price_for_liter') }}" required >--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-3">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="consumption_rate">معدل الإستهلاك( لتر/كيلو ) </label>--}}
-                                    {{--<input name="consumption_rate" id="consumption_rate" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('consumption_rate') }}" required >--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-2">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="extra_cost_value">نسبة القيمة الإضافية</label>--}}
-                                    {{--<input name="extra_cost_value" id="extra_cost_value" type="number" class="form-control input-sm" --}}
-                                    {{--value="{{ old('extra_cost_value') }}" placeholder="{{ old('extra_cost_value') }}" required >--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-2">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="total_liter"> إجمالى سعر الليترات</label>--}}
-                                    {{--<input name="total_liter" id="total_liter" type="number" class="form-control input-sm" value="{{ old('total_liter') }}" required readonly>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-2">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="normal_trip_cost"> تكلفة الرحلة العادية (16-20 طن) </label>--}}
-                                    {{--<input name="normal_trip_cost" id="normal_trip_cost" step="0.01" min="0.01"  type="number" class="form-control input-sm"--}}
-                                    {{--value="{{ old('normal_trip_cost') }}" required>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-3">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="extra_trip_cost"> سعر الطن</label>--}}
-                                    {{--<input name="extra_trip_cost" id="extra_trip_cost" type="number" class="form-control input-sm" step="0.01" min="0.01" value="{{ old('extra_trip_cost') }}" required >--}}
-                                {{--</div>--}}
-                                {{----}}
-                                {{--<div class="form-group col-md-3">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="extra_cost"> تكلفة إضافية</label>--}}
-                                    {{--<input name="extra_cost" id="extra_cost" type="number" class="form-control input-sm" value="{{ old('extra_cost') }}" required readonly>--}}
-                                {{--</div>--}}
-                                {{----}}
-                                {{--<div class="form-group col-md-2">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="rounding_value"> التقريب(أقرب 5 ريال) </label>--}}
-                                    {{--<input name="rounding_value" id="rounding_value" type="number" class="form-control input-sm" value="{{ old('rounding_value') }}" required readonly>--}}
-                                {{--</div>--}}
-                                {{--<div class="form-group col-md-2">--}}
-                                    {{--<label class="control-label mb-10 text-left" for="total_cost"> إجمالى التكلفة</label>--}}
-                                    {{--<input name="total_cost" id="total_cost" type="number" class="form-control input-sm" value="{{ old('total_cost') }}" required readonly>--}}
-                                {{--</div>--}}
-
-                                {{--<div class="form-group  pt-30 col-md-2">--}}
-                                    {{--<button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>--}}
-                                {{--</div>--}}
-                            {{--</form>--}}
-                        {{--</div>--}}
-                    {{--</div>--}}
-                {{--</div>--}}
-            {{--</div>--}}
-        {{--</div>--}}
-    {{--</div>--}}
-    {{--<!-- /Form Row -->--}}
-
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -153,41 +43,6 @@
                                             <th>{{__('vms::vehicle.options')}}</th>
                                     </thead>
                                     <tbody>
-                                    {{--@forelse($tripRoutes as $tripRoute)--}}
-                                        {{--<tr>--}}
-                                            {{--<td>{{$loop->iteration}}</td>--}}
-                                            {{--<td>{{ $tripRoute -> startLocation ->location_name_ar  }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> endLocation ->location_name_ar  }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> going_distance }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> incoming_distance	 }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> total_distance }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> price_for_liter }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> total_liter }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> consumption_rate }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> extra_cost }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> rounding_value }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> normal_trip_cost }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> extra_trip_cost }}</td>--}}
-                                            {{--<td>{{ $tripRoute -> total_cost }}</td>--}}
-                                            {{--<td>{{$tripRoute->user->name}}</td>--}}
-
-                                            {{--<td>--}}
-                                                {{--<a href="{{url('/vms')}}/tripRoutes/{{$tripRoute->id}}/edit">--}}
-                                                    {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
-                                                        {{--<i class="fa fa-pencil"></i>--}}
-                                                    {{--</button>--}}
-                                                {{--</a>--}}
-                                                {{--<form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/tripRoutes/{{$tripRoute->id}}">--}}
-                                                    {{--@csrf--}}
-                                                    {{--@method('DELETE')--}}
-                                                    {{--<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">--}}
-                                                        {{--<i class="fa fa-trash"></i>--}}
-                                                    {{--</button>--}}
-                                                {{--</form>--}}
-                                            {{--</td>--}}
-                                        {{--</tr>--}}
-                                        {{--@empty--}}
-                                    {{--@endforelse--}}
                                     </tbody>
                                 </table>
                             </div>
@@ -570,7 +425,7 @@
 
         function calculateTrip(goingDistance, litrePrice, consumptionRate, extraCost){
             if(goingDistance.length > 0 ){
-                let goingDistanceVal    = parseFloat(goingDistance)  
+                let goingDistanceVal    = parseFloat(goingDistance)
                 if(!isNaN(goingDistanceVal)){
                     let returnDist          = goingDistanceVal;
                     let totDistance         = parseFloat(returnDist+goingDistanceVal);

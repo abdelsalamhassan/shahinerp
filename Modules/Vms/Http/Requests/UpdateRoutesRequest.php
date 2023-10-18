@@ -66,7 +66,6 @@ class UpdateRoutesRequest extends FormRequest
                 'min:0.01',
                 Rule::unique('routes')->ignore($this->tripRoute_id),
             ],
-            //'extra_cost_value'    => 'required|numeric|min:0.01',
             'extra_cost_value'      => [
                 'required',
                 'numeric',

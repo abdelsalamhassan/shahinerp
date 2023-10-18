@@ -64,10 +64,6 @@ class VehicleAttachmentTypeController extends Controller
         if(!Auth::user()->hasPermission('Attachment Types','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'attachment_type_ar'      =>'required|unique:vehicle_attachment_types|max:190',
-        //     'attachment_type_en'      =>'required|unique:vehicle_attachment_types|max:190'
-        // ]);
         try{
             $vAttachmentType = new VehicleAttachmentType([
                 'attachment_type_ar'   =>$request->attachment_type_ar,
@@ -76,7 +72,6 @@ class VehicleAttachmentTypeController extends Controller
             ]);
 
         if($vAttachmentType->save()){
-           // return back()->with('success_msg','تمت عملية الإضافة بنجاح');
            return response()->json([
             'success'   => true,
             'status'    => 200,
@@ -84,7 +79,6 @@ class VehicleAttachmentTypeController extends Controller
             'message'   => __('vms::vehicle.Record has been added successfully'),
         ],200);
         }else{
-            //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -120,8 +114,6 @@ class VehicleAttachmentTypeController extends Controller
                 'message'   =>  __('vms::vehicle.This Record Not Found'),
             ],404);
         }
-       // $pageTitle = 'تعديل ملحق المركبة';
-        //return view('vms::vAttachmentTypes.edit',compact(['pageTitle','vehicleAttachmentType']));
         return response()->json($vehicleAttachmentType);
     }
 
@@ -135,18 +127,6 @@ class VehicleAttachmentTypeController extends Controller
         if(!Auth::user()->hasPermission('Attachment Types','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'attachment_type_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('vehicle_attachment_types')->ignore($vehicleAttachmentType->id),
-        //     ],
-        //     'attachment_type_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('vehicle_attachment_types')->ignore($vehicleAttachmentType->id),
-        //     ]
-        // ]);
         $vehicleAttachmentType = VehicleAttachmentType::find($request->id);
         if(!$vehicleAttachmentType){
             return response()->json([
@@ -160,7 +140,6 @@ class VehicleAttachmentTypeController extends Controller
         $vehicleAttachmentType->updated_by         = Auth::id();
         try{
             if($vehicleAttachmentType->save()){
-                //return redirect(url('/vms/VehicleAttachmentTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -168,7 +147,6 @@ class VehicleAttachmentTypeController extends Controller
                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -199,7 +177,6 @@ class VehicleAttachmentTypeController extends Controller
         }
         $vehicleAttachmentType = VehicleAttachmentType::find($request->id);
         $attachments = VehicleAttachment::where('attachment_type_id', $request->id)->get();
-//        dd($attachments);
         if (count($attachments))
         {
             return response()->json([
@@ -217,7 +194,6 @@ class VehicleAttachmentTypeController extends Controller
         }
         try{
             if($vehicleAttachmentType->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -225,7 +201,6 @@ class VehicleAttachmentTypeController extends Controller
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,

@@ -73,12 +73,6 @@ class VehicleTypeController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Types','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
-        //     'vehicle_type_ar'           => 'required|unique:vehicle_types|max:190',
-        //     'vehicle_type_en'           => 'required|unique:vehicle_types|max:190',
-        //     'vehicle_profile_pic'       => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
-        // ]);
         try{
             $vType = new VehicleType([
                 'vehicle_classification_id' => $request->vehicle_classification_id,
@@ -93,7 +87,6 @@ class VehicleTypeController extends Controller
                 }
             }
             if($vType->save()){
-                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                  return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -108,7 +101,6 @@ class VehicleTypeController extends Controller
                     'message'   => __('vms::vehicle.Adding has been failed'),
                 ],500);
             }
-            //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
         }catch(\Throwable $e){
             Log::error($e->getMessage());
             return response()->json([
@@ -130,7 +122,6 @@ class VehicleTypeController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Types','Update')){
             abort(403);
         }
-       // $pageTitle = 'تعديل نوع مركبة';
        $vehicleType = VehicleType::find($request->id);
        if(!$vehicleType){
         return response()->json([
@@ -140,8 +131,6 @@ class VehicleTypeController extends Controller
         ],404);
        }
        $vehicleType->vehicle_profile_pic = $vehicleType->vehicle_profile_pic?url(Storage::url($vehicleType->vehicle_profile_pic)):null;
-       //$vClasses   = VehicleClassification::all();
-        //return view('vms::vTypes.edit',compact(['pageTitle','vehicleType','vClasses']));
         return response()->json($vehicleType);
     }
 
@@ -155,20 +144,6 @@ class VehicleTypeController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Types','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
-        //     'vehicle_type_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('vehicle_types')->ignore($vehicleType->id),
-        //     ],
-        //     'vehicle_type_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('vehicle_types')->ignore($vehicleType->id),
-        //     ],
-        //    ' vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
-        //]);
         $vehicleType = VehicleType::find($request->vehicleTypesId);
         if(!$vehicleType){
             return response()->json([
@@ -190,7 +165,6 @@ class VehicleTypeController extends Controller
         }
         try{
             if($vehicleType->save()){
-                //return redirect('/vms/VehicleTypes')->with('success_msg','تمت عملية التعديل بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -198,7 +172,6 @@ class VehicleTypeController extends Controller
                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                  return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -246,14 +219,12 @@ class VehicleTypeController extends Controller
                 ],404);
             }
             if($vehicleType->delete()){
-                //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'message'   =>__('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,

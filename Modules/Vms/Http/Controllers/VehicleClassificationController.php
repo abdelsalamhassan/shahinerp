@@ -68,19 +68,14 @@ class VehicleClassificationController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Classifications','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'vehicle_classification_ar'      =>'required|unique:vehicle_classifications|max:190',
-        //     'vehicle_classification_en'      =>'required|unique:vehicle_classifications|max:190'
-        // ]);
         try{
             $vClassification = new VehicleClassification([
                 'vehicle_classification_ar'      =>$request->vehicle_classification_ar,
                 'vehicle_classification_en'      =>$request->vehicle_classification_en,
                 'added_by'                       =>Auth::user()->id
             ]);
-    
+
             if($vClassification->save()){
-                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -88,7 +83,6 @@ class VehicleClassificationController extends Controller
                     'message'   => __('vms::vehicle.Record has been added successfully'),
                 ],200);
             }else{
-               // return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -105,7 +99,7 @@ class VehicleClassificationController extends Controller
                 'message'   => __('vms::vehicle.Adding has been failed'),
             ],500);
         }
-       
+
     }
 
     /**
@@ -146,44 +140,34 @@ class VehicleClassificationController extends Controller
             'message'   =>  __('vms::vehicle.This Record Not Found'),
         ],404);
        }
-//       if($vehicleClassification->vehicleTypes->count()){
-//        return response()->json([
-//            'success'   => true,
-//            'status'    => 500,
-//            'message'   => "You Can not Update This Record",
-//        ],500);
-//        }else{
-            $vehicleClassification->vehicle_classification_ar = $request->vehicle_classification_ar;
-            $vehicleClassification->vehicle_classification_en = $request->vehicle_classification_en;
-            $vehicleClassification->updated_by                 = Auth::id();
-            try{
-                if($vehicleClassification->save()){
-                    //return redirect(url('/vms/VehicleClassifications'))->with('success_msg','تمت عملية التعديل بنجاح');
-                    return response()->json([
-                        'success'   => true,
-                        'status'    => 200,
-                        'errors'    => [],
-                        'message'   =>__('vms::vehicle.Record has been updated successfully'),
-                    ],200);
-                }else{
-                // return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        $vehicleClassification->vehicle_classification_ar = $request->vehicle_classification_ar;
+        $vehicleClassification->vehicle_classification_en = $request->vehicle_classification_en;
+        $vehicleClassification->updated_by                 = Auth::id();
+        try{
+            if($vehicleClassification->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                ],200);
+            }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية التعديل'],
                     'message'   => __('vms::vehicle.Updating has been failed'),
                 ],500);
-                }
-            }catch(\Throwable $e){
-                Log::error($e->getMessage());
-                return response()->json([
-                    'success'   => false,
-                    'status'    => 500,
-                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                    'message'   => __('vms::vehicle.Updating has been failed'),
-                ],500);
             }
-     //  }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+            ],500);
+        }
     }
 
     /**
@@ -196,8 +180,6 @@ class VehicleClassificationController extends Controller
             abort(403);
         }
         $vehicleClassification = VehicleClassification::find($request->id);
-       // $vehicleTypes= VehicleType::where('vehicle_classification_id',$request->id)->get();
-
         if(!$vehicleClassification){
         return response()->json([
             'success'   => false,
@@ -209,19 +191,17 @@ class VehicleClassificationController extends Controller
         return response()->json([
             'success'   => true,
             'status'    => 500,
-            'message'   => "You Can not Delete This Record",                
+            'message'   => "You Can not Delete This Record",
         ],500);
         }else{
             try{
                 if($vehicleClassification->delete()){
-                    //return back()->with('success_msg','تمت عملية الحذف بنجاح');
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
                         'message'   => __('vms::vehicle.Record has been deleted successfully'),
                     ],200);
                 } else{
-                // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
@@ -235,8 +215,8 @@ class VehicleClassificationController extends Controller
                         'status'    => 500,
                         'message'   =>  __('vms::vehicle.The deletion has been failed'),
                     ],500);
-            }   
+            }
        }
-        
+
     }
 }

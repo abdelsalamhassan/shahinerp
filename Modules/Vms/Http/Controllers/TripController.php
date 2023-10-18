@@ -34,7 +34,6 @@ class TripController extends Controller
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Read') && !Auth::user()->hasPermission('Vehicle Trips', 'Create')) {
             abort(403);
         }
-        //$pageTitle = 'الرحلات';
         $pageTitle= __('vms::vehicle.trips');
         $vehicles = Vehicle::all();
         $vehicleDrivers = VehicleDriver::all();
@@ -90,9 +89,6 @@ class TripController extends Controller
                             endif;
                     return $options;
                 })
-//                ->editColumn('vehicleDriver.employee_name_ar', function($row)use($lang){
-//                    return $lang == 'en' ? $row->vehicleDriver->employee_name_en : $row->vehicleDriver->employee_name_ar;
-//                })
                 ->editColumn('vehicle.vehicle_plate_char_ar', function($row)use($lang){
                     return $lang == 'en' ? $row->vehicle->vehicle_plate_char_en : $row->vehicle->vehicle_plate_char_ar;
                 })
@@ -177,7 +173,6 @@ class TripController extends Controller
         }
         if($request->ajax()){
         $itemsqb = $trip->tripItems()->with('project','user')->select('trip_items.*');
-        //$itemsqb->tripItem();
         return DataTables::of($itemsqb)
             ->addColumn('options',function ($item)use($trip){
                 if(!$trip->saved_by):
@@ -352,13 +347,8 @@ class TripController extends Controller
         $totalTripCost = $trip->total_cost;
         $totalTripCargo = $trip->total_weight;
         $tripItem->cargo_cost = ($totalTripCost * $tripItem->cargo_weight) / $totalTripCargo;
-
-        // How to make it in same query
         $totalWeightProject = TripItem::where('trip_id', $trip->id)->sum('cargo_weight');
         $totalCostProject = TripItem::where('trip_id', $trip->id)->sum('cargo_cost');
-        /*$total1 = TripItem::where('trip_id', $trip->id)->selectRaw('sum(cargo_weight) as tot_cargo_weight,sum(cargo_cost) as tot_cargo_cost')->get();
-        $total = DB::table('trip_items')->where('trip_id', $trip->id)->selectRaw('trip_id,sum(cargo_weight) as tot_cargo_weight,sum(cargo_cost) as tot_cargo_cost')->get();
-        dd($totalWeightProject,$totalCostProject,$total1, $total);*/
         if (
             $totalWeightProject > $trip->total_weight ||
             $request->cargo_weight > $trip->total_weight ||
@@ -371,7 +361,6 @@ class TripController extends Controller
                 'errors'    => [],
                 'message'   => __('Cargo Weight Project Larger Than Total Weight'),
             ],500);
-           // return back()->withErrors(['error_msg' => 'وزن الحمولة للمشروع أكبر من الوزن الكلى للحمولة']);
 
         }else if (round($totalCostProject + $tripItem->cargo_cost, 2) > $trip->total_cost) {
             return response()->json([
@@ -380,8 +369,6 @@ class TripController extends Controller
                 'errors'    => [],
                 'message'   => __('Total Cost Project and Cargo Cost Larger Than Total Cost'),
             ],500);
-
-           // return back()->withErrors(['error_msg' => ' قيمة الأوزان أو التكلفة غير صحيحة ']);
         }
         try {
             if($tripItem->save()){
@@ -414,7 +401,6 @@ class TripController extends Controller
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Create')) {
             abort(403);
         }
-        // How to make it in same query
         $totalCostProject = TripItem::where('trip_id', $trip->id)->sum('cargo_cost');
         $totalWeightProject = TripItem::where('trip_id', $trip->id)->select('cargo_weight')->sum('cargo_weight');
 
@@ -425,7 +411,6 @@ class TripController extends Controller
                 'errors'    => [],
                 'message'   => __('Total Cost Project and Cargo Cost Not Equal(Not Same as) Total Cost for Trip'),
             ],500);
-           // return back()->withErrors(['error_msg' => 'التكلفة الكلية للمشاريع غير مساوية للتكلفة الكلية للرحلة']);
         } else {
             $trip->saved_by = Auth::user()->id;
             $trip->saved_at = date('Y-m-d H:i:s');

@@ -44,11 +44,6 @@
                         <h6 class="panel-title">{{__('vms::vehicle.add_new_vehicle')}}</h6>
                     </div>
                     <div class="pull-right">
-                        {{--<a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>--}}
-
                         @if(Auth::user()->hasPermission('Vehicles Data','Create'))
                             <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                                 <button type="button" id="addVehicle" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#" >
@@ -411,10 +406,6 @@
                                     @endfor
                                 </select>
                             </div>
-                            {{--<div class="form-group col-md-2">
-                                <label class="control-label mb-10 text-left">وصف المركبة</label>
-                                <input name="vehicle_description" id="vehicle_description" type="text" class="form-control input-sm" value="{{ old('vehicle_status_en') }}" readonly required>
-                            </div>--}}
                             <div class="form-group col-md-4">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_status_id')}}</label>
                                 <select name="vehicle_status_id" id="vehicle_status_id" class="select2 optional" required>
@@ -1252,11 +1243,10 @@
 
               var formData = new FormData($('#externalVehicleForm')[0]);
               let externalVehicle_id = parseInt($('input#externalVehicle_id').val());
-              // check if had value assign to method PUT ( update route )
+
               if (!isNaN(externalVehicle_id) && externalVehicle_id > 0) {
                   formData.append('_method', 'PUT');
               }
-              // console.log(vehicle_id);
 
               $.ajax({
                   headers: {
@@ -1264,7 +1254,6 @@
                   },
                   data:formData, //get all values from Form and then pass this Form to URL.
                   url: (!isNaN(externalVehicle_id)) && externalVehicle_id > 0 ? '{{ url('vms/ExternalVehicles')}}/'+externalVehicle_id : "{{ route('ExternalVehicle.storeExternal') }}",
-                  {{--url: (!isNaN(vehicle_id)) && vehicle_id > 0 ? '{{ route('Vehicle.update')}}' : "{{ route('Vehicle.store') }}",--}}
                   type:"POST",
                   dataType:'json',
                   processData: false,
@@ -1305,6 +1294,36 @@
               });
           });
 
+          $('body').on('submit','form.frm_del_vtype',function (e) {
+              e.preventDefault();
+              let url = $(this).attr('action');
+
+              $.ajax({
+                  headers: {
+                      'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                  },
+                  url,
+                  type:"DELETE",
+                  dataType:'json',
+                  success: function (data) {
+                      if (data.success) {
+                          showSuccess("Success", data.message);
+                          vehicleTbl.draw();
+                          soldVehiclesTbl.draw();
+                          stolenVehiclesTbl.draw();
+                          externalVehiclesTbl.draw();
+                      }
+                  },
+                  error: function (error) {
+                      var err = JSON.parse(error.responseText);
+                      if (typeof err.errors[0] !== "undefined")
+                          showError('error', err.errors[0]);
+                      else
+                          showError('error', err.message);
+                  },
+              });
+          });
+
           // Get Data For One Record To Update It
           $('table#external_vehicles_table').on('click', ".edit_externalVehicle_btn", function (e) {
               e.preventDefault();
@@ -1313,7 +1332,6 @@
                   headers: {
                       'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                   },
-                  {{--url: "{{route('PurchaseInvoice.edit')}}",--}}
                   url: '{{url('vms/Vehicles')}}/'+currentID+'/edit',
                   dataType: 'json',
                   type: 'GET',
@@ -1327,7 +1345,6 @@
                   },
                   success: function (data) {
                       $('input#externalVehicle_id').val(data.id);
-                      //$('select#ex_vehicle_type_id').val(data.ex_vehicle_type_id).trigger('change',{ex_vehicle_type_id:data.ex_vehicle_type_id});
                       $('select#ex_vehicle_type_id').val(data.vehicle_type_id).trigger('change');
                       $('select#ex_vehicle_trademark_id').val(data.vehicle_trademark_id).trigger('change');
                       $('select#ex_vehicle_model_id').val(data.vehicle_model_id).trigger('change');

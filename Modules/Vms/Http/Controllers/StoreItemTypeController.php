@@ -72,11 +72,6 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Create')){
             abort(403);
         }
-        // $request->validate([
-        //     'item_classification_id'        =>'required|integer|exists:store_item_classifications,id',
-        //     'item_type_ar'                  =>'required|unique:store_item_types|max:190',
-        //     'item_type_en'                  =>'required|unique:store_item_types|max:190'
-        // ]);
         try{
             $itemType = new StoreItemType([
                 'item_classification_id'=>$request->item_classification_id,
@@ -86,7 +81,6 @@ class StoreItemTypeController extends Controller
             ]);
 
             if($itemType->save()){
-              //  return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                  return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -95,7 +89,6 @@ class StoreItemTypeController extends Controller
 
                     ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -122,9 +115,7 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Update')){
             abort(403);
         }
-       // $pageTitle          = 'تعديل تصنيف مواد';
         return response()->json($storeItemType);
-       // return view('vms::itemTypes.edit',compact(['pageTitle','storeItemType','itemClassifications']));
     }
 
     /**
@@ -137,19 +128,6 @@ class StoreItemTypeController extends Controller
         if(!Auth::user()->hasPermission('Items Types','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'item_classification_id'=>'required|integer|exists:store_item_classifications,id',
-        //     'item_type_ar'          => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_item_types')->ignore($storeItemType->id),
-        //     ],
-        //     'item_type_en'          => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_item_types')->ignore($storeItemType->id),
-        //     ]
-        // ]);
             $storeItemType->item_classification_id  = $request->item_classification_id;
             $storeItemType->item_type_ar            = $request->item_type_ar;
             $storeItemType->item_type_en            = $request->item_type_en;
@@ -167,7 +145,6 @@ class StoreItemTypeController extends Controller
                 try
                 {
                     if($storeItemType->save()){
-                    // return redirect(url('/vms/StoreItemTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
                         return response()->json([
                             'success'   => true,
                             'status'    => 200,
@@ -175,7 +152,6 @@ class StoreItemTypeController extends Controller
                             'message'   =>__('vms::vehicle.Record has been updated successfully'),
                         ],200);
                     }else{
-                        //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                         return response()->json([
                             'success'   => false,
                             'status'    => 500,
@@ -219,14 +195,12 @@ class StoreItemTypeController extends Controller
         else{
             try{
                 if($storeItemType->delete()){
-                    // return back()->with('success_msg','تمت عملية الحذف بنجاح');
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
                         'message'   => __('vms::vehicle.Record has been deleted successfully'),
                     ],200);
                 }else{
-                    //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,

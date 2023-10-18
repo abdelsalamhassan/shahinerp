@@ -19,7 +19,6 @@ class TripItemRequest extends FormRequest
             'cargo_weight' => [
                 'required',
                 'min:0.001',
-               // Rule::unique('trip_items')->ignore($this->id),
                 ],
         ];
     }

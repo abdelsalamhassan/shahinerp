@@ -21,7 +21,6 @@
                         <div class="modal-body">
                             <div class="form-wrap">
                                 <form id="invoiceItemForm" action="" method="post">
-                                    {{--<form action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/addItem" method="post">--}}
                                     @csrf
                                     <div class="form-body">
                                         <div class="row">
@@ -34,9 +33,6 @@
                                                     <option></option>
                                                     @forelse($storeItems as $storeItem)
                                                         <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                            {{--{{ $storeItem->itemType->item_type_ar }} -
-                                                            {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                            {{ $storeItem->item_specifications }}--}}
                                                             {{ $storeItem->item_code }} - {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
                                                         </option>
                                                     @empty
@@ -320,56 +316,6 @@
                                                     </thead>
 
                                                     <tbody>
-                                                    {{--@forelse($purchaseInvoice->items as $item)--}}
-                                                    {{--<tr>--}}
-                                                    {{--<td>{{$loop->iteration}}</td>--}}
-                                                    {{--<td>{{ $item->storeItem->item_code }}</td>--}}
-                                                    {{--<td>{{ $item->storeItem->itemType->item_type_name }}</td>--}}
-                                                    {{--<td>{{ $item->storeItem->item_specifications }}</td>--}}
-                                                    {{--<td>@if($item->storeItem->itemTrademark){{ $item->storeItem->itemTrademark->trademark_name }}@endif</td>--}}
-                                                    {{--<td>{{ $item->storeItem->item_description }}</td>--}}
-                                                    {{--<td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>--}}
-                                                    {{--<td>{{ floatval($item->quantity) }}</td>--}}
-                                                    {{--<td>{{ floatval($item->unit_price_without_vat) }}</td>--}}
-                                                    {{--<td>{{ floatval($item->vat_percentage) }}</td>--}}
-                                                    {{--<td>{{ floatval($item->unit_price_vat_amount) }}</td>--}}
-                                                    {{--<td>{{ floatval($item->unit_price) }}</td>--}}
-                                                    {{--<td>{{ floatval($item->total_price_without_vat) }}</td>--}}
-                                                    {{--<td>{{ floatval($item->total_price) }}</td>--}}
-                                                    {{--<td>--}}
-                                                    {{--@if($item->purchaseRequest)--}}
-                                                    {{--{{ $item->purchaseRequest->request_number }}--}}
-                                                    {{--@else--}}
-                                                    {{--{{'--'}}--}}
-                                                    {{--@endif--}}
-                                                    {{--</td>--}}
-                                                    {{--<td>--}}
-                                                    {{--@if($item->vehicle)--}}
-                                                    {{--{{ $item->vehicle->plate_number }}--}}
-                                                    {{--@else--}}
-                                                    {{--{{__('vms::vehicle.workshop')}}--}}
-                                                    {{--@endif--}}
-                                                    {{--</td>--}}
-                                                    {{--<td>{{ $item->item_notes }}</td>--}}
-                                                    {{--<td>{{ $item->user->name }}</td>--}}
-                                                    {{--<td>{{ $item->created_at }}</td>--}}
-                                                    {{--<td>--}}
-                                                    {{--@if(! $purchaseInvoice->is_saved)--}}
-                                                    {{--<form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseInvoiceItem/{{$item->id}}">--}}
-                                                    {{--@csrf--}}
-                                                    {{--@method('DELETE')--}}
-                                                    {{--<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">--}}
-                                                    {{--<i class="fa fa-trash"></i>--}}
-                                                    {{--</button>--}}
-                                                    {{--</form>--}}
-                                                    {{--@endif--}}
-                                                    {{--<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode('{{$item->storeItem->item_code}}','{{$item->storeItem->item_description}}')">--}}
-                                                    {{--<i class="fa fa-barcode"></i>--}}
-                                                    {{--</button>--}}
-                                                    {{--</td>--}}
-                                                    {{--</tr>--}}
-                                                    {{--@empty--}}
-                                                    {{--@endforelse--}}
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -403,51 +349,6 @@
                                                     </thead>
 
                                                     <tbody>
-                                                    {{--@forelse($purchaseInvoice->services as $service)--}}
-                                                    {{--<tr>--}}
-                                                    {{--<td>{{$loop->iteration}}</td>--}}
-                                                    {{--<td>{{ $service->service_description }}</td>--}}
-                                                    {{--<td>{{ $service->unit->item_unit_name }}</td>--}}
-                                                    {{--<td>{{ floatval($service->quantity) }}</td>--}}
-                                                    {{--<td>{{ floatval($service->unit_price_without_vat) }}</td>--}}
-                                                    {{--<td>{{ floatval($service->vat_percentage) }}</td>--}}
-                                                    {{--<td>{{ floatval($service->unit_price_vat_amount) }}</td>--}}
-                                                    {{--<td>{{ floatval($service->unit_price) }}</td>--}}
-                                                    {{--<td>{{ floatval($service->total_price_without_vat) }}</td>--}}
-                                                    {{--<td>{{ floatval($service->total_price) }}</td>--}}
-                                                    {{--<td>--}}
-                                                    {{--@if($service->purchaseRequest)--}}
-                                                    {{--{{ $service->purchaseRequest->request_number }}--}}
-                                                    {{--@else--}}
-                                                    {{--{{'--'}}--}}
-                                                    {{--@endif--}}
-                                                    {{--</td>--}}
-                                                    {{--<td>--}}
-                                                    {{--@if($service->vehicle)--}}
-                                                    {{--{{ $service->vehicle->plate_number }}--}}
-                                                    {{--@else--}}
-                                                    {{--{{__('vms::vehicle.workshop')}}--}}
-                                                    {{--@endif--}}
-                                                    {{--</td>--}}
-                                                    {{--<td>{{ $service->service_notes }}</td>--}}
-                                                    {{--<td>{{ $service->user->name }}</td>--}}
-                                                    {{--<td>{{ $service->created_at }}</td>--}}
-                                                    {{--<td>--}}
-                                                    {{--@if(! $purchaseInvoice->is_saved)--}}
-                                                    {{--<form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseInvoiceService/{{$service->id}}">--}}
-                                                    {{--@csrf--}}
-                                                    {{--@method('DELETE')--}}
-                                                    {{--<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">--}}
-                                                    {{--<i class="fa fa-trash"></i>--}}
-                                                    {{--</button>--}}
-                                                    {{--</form>--}}
-                                                    {{--@else--}}
-                                                    {{--{{'--'}}--}}
-                                                    {{--@endif--}}
-                                                    {{--</td>--}}
-                                                    {{--</tr>--}}
-                                                    {{--@empty--}}
-                                                    {{--@endforelse--}}
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -600,9 +501,6 @@
                                     <input name="total_discount" id="total_discount" type="number" min="0.01" step="0.01" class="form-control input-sm" required >
                                 </div>
                             </div>
-                            {{--<div class="form-group pt-30 col-md-2">--}}
-                                {{--<button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>--}}
-                            {{--</div>--}}
                         </form>
                     </div>
                 </div>
@@ -675,8 +573,6 @@
             $('#addDiscountForm').submit(function (e) {
                 e.preventDefault();
                 var formData = new FormData($('#addDiscountForm')[0]);
-                // $('a#del_discount_lnk').hide();
-                // $('button#btn_add_discount').show();
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

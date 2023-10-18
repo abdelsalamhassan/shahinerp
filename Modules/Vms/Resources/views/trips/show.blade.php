@@ -1,9 +1,5 @@
 @extends('layouts.main')
 
-{{-- @section('addStyles')
-    <link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>
-@endsection --}}
-
 @section('pageContent')
      <!-- DataTable Row -->
      <div class="row">

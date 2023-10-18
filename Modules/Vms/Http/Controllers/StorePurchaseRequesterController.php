@@ -70,7 +70,6 @@ class StorePurchaseRequesterController extends Controller
             ]);
 
             if($purchaseRequester->save()){
-                //return back()->with('success_msg','تمت عملية الإضافة بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -79,7 +78,6 @@ class StorePurchaseRequesterController extends Controller
 
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -107,9 +105,7 @@ class StorePurchaseRequesterController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requesters','Update')){
             abort(403);
         }
-        //$pageTitle = 'تعديل تصنيف مواد';
         return response()->json($storePurchaseRequester);
-       // return view('vms::purchaseRequesters.edit',compact(['pageTitle','storePurchaseRequester']));
     }
 
     /**
@@ -122,18 +118,6 @@ class StorePurchaseRequesterController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requesters','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'purchase_requester_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_purchase_requesters')->ignore($storePurchaseRequester->id),
-        //     ],
-        //     'purchase_requester_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_purchase_requesters')->ignore($storePurchaseRequester->id),
-        //     ]
-        // ]);
         $storePurchaseRequester->purchase_requester_ar = $request->purchase_requester_ar;
         $storePurchaseRequester->purchase_requester_en = $request->purchase_requester_en;
         $storePurchaseRequester->updated_by            = Auth::id();
@@ -141,7 +125,6 @@ class StorePurchaseRequesterController extends Controller
 
         try{
             if($storePurchaseRequester->save()){
-                //return redirect(url('/vms/StorePurchaseRequesters'))->with('success_msg','تمت عملية التعديل بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
@@ -149,7 +132,6 @@ class StorePurchaseRequesterController extends Controller
                     'message'   =>__('vms::vehicle.Record has been updated successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
@@ -180,14 +162,12 @@ class StorePurchaseRequesterController extends Controller
         }
         try{
             if($storePurchaseRequester->delete()){
-               // return back()->with('success_msg','تمت عملية الحذف بنجاح');
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'message'   => __('vms::vehicle.Record has been deleted successfully'),
                 ],200);
             }else{
-                //return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,

@@ -25,8 +25,6 @@ class TripRouteController extends Controller
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read') && !Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
-
-        //$pageTitle = 'المسارات';
         $pageTitle= __('vms::vehicle.routes');
         $locations = Location::with('city')->get();
         $tripRoutes = Route::with('user');
@@ -96,7 +94,7 @@ class TripRouteController extends Controller
         $extra_cost_value = ($request -> extra_cost_value)/100;
         $extra_cost       =  $total_liter * $extra_cost_value;
 
-        $rounding_value =  round(5.00 - fmod($total_liter* (1 + $extra_cost_value) , 5),2); //(1 + $extra_cost_value) Total percentage 100% = 100/100 = 1 ,$extra_cost_value 
+        $rounding_value =  round(5.00 - fmod($total_liter* (1 + $extra_cost_value) , 5),2);
         $total_cost     = round( $total_liter* (1 + $extra_cost_value)+  $rounding_value ) ;
 
         $tripRoute = new Route();
@@ -116,7 +114,6 @@ class TripRouteController extends Controller
         $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;
         $tripRoute->total_cost         = $total_cost;
         $tripRoute->added_by           = Auth::id();
-        // dd( $tripRoute );
         try {
             if($tripRoute->save()){
                 return response()->json([
@@ -163,8 +160,6 @@ class TripRouteController extends Controller
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read')){
             abort(403);
         }
-        //$locations = Location::with('city')->get();
-        // dd($tripRoute);
         $tripRoute= Route::with('startLocation', 'endLocation')->find($request->id);
         return response()->json($tripRoute);
     }
@@ -215,7 +210,6 @@ class TripRouteController extends Controller
         $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;
         $tripRoute->total_cost         = $total_cost;
         $tripRoute->added_by           = Auth::id();
-        //    dd( $tripRoute);
         try {
             if ($tripRoute->save()) {
                 return response()->json([
