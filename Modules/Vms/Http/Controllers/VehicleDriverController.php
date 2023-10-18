@@ -231,7 +231,7 @@ class VehicleDriverController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                'message'   =>__('vms::vehicle.This Driver Not Found'),
             ],404);
         }
         try{

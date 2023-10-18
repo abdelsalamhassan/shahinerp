@@ -124,32 +124,11 @@ class StoreItemClassificationController extends Controller
         if(!Auth::user()->hasPermission('Items Classifications','Update')){
             abort(403);
         }
-        // $request->validate([
-        //     'item_classification_ar' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_item_classifications')->ignore($storeItemClassification->id),
-        //     ],
-        //     'item_classification_en' => [
-        //         'required',
-        //         'max:190',
-        //         Rule::unique('store_item_classifications')->ignore($storeItemClassification->id),
-        //     ]
-        // ]);
         $storeItemClassification->item_classification_ar = $request->item_classification_ar;
         $storeItemClassification->item_classification_en = $request->item_classification_en;
         $storeItemClassification->updated_by             = Auth::id();
-
-        if($storeItemClassification->itemType->count()){
-            return response()->json([
-                'success'   => true,
-                'status'    => 500,
-                'message'   => "You Can not update This Record",                
-            ],500);
-        }else{
             try{
                 if($storeItemClassification->save()){
-                    // return redirect(url('/vms/StoreItemClassifications'))->with('success_msg','تمت عملية التعديل بنجاح');
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -157,7 +136,6 @@ class StoreItemClassificationController extends Controller
                         'message'   =>__('vms::vehicle.Record has been updated successfully'),
                     ],200);
                 }else{
-                    //return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
@@ -174,7 +152,6 @@ class StoreItemClassificationController extends Controller
                     'message'   => __('vms::vehicle.Updating has been failed'),
                 ],500);
             }
-        }
         
     }
 

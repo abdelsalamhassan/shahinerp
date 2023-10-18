@@ -537,6 +537,7 @@ return [
 'Driver Name - English'    => 'Driver Name - English',
 'Job Number'               => 'Job Number',
 'Vehicles Drivers'         => 'Vehicles Drivers',
+'This Driver Not Found'         => 'This Driver Not Found',
 
 
 /////////////////Vehicle Attachment/////////////////////////
@@ -580,6 +581,10 @@ return [
 'Active'                 => 'Active',
 'Does not Exixt'         => 'Does not Exixt',
 'maintenance_component'  => 'Maintenance Component',
+'are_you_sure_you_want_to_cancel_this_authorize'         => 'Are You Sure You Want To Cancel This Authorize?',
+'authorize_case_will_be_cancel'         => 'Case Of This Authorize Will Convert To Be Cancel',
+'authorize has been cancelled successfully'         => 'Authorize Has Been Cancelled Successfully',
+ 'cancellation of this authorize has been failed'         => 'Cancellation Of This Authorize Has Been Failed',
 
 
 

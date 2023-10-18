@@ -277,12 +277,11 @@ class AuthorizationController extends Controller
         $authorization->cancelled_at    = date('Y-m-d H:i:s');
 
         if($authorization->save()){
-           // return redirect(url('/vms/Authorizations'))->with('success_msg','تمت عملية إلغاء التفويض بنجاح');
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
                 'errors'    => [],
-                'message'   =>'تمت عملية إلغاء التفويض بنجاح'//__('vms::vehicle.Record has been updated successfully'),
+                'message'   => __('vms::vehicle.authorize has been cancelled successfully'),
             ],200);
         }else{
             //return back()->withErrors(['error_msg'=>'فشلت عملية إلغاء التفويض'])->withInput($request->input());
@@ -290,7 +289,7 @@ class AuthorizationController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => 'فشلت عملية إلغاء التفويض'//__('vms::vehicle.Updating has been failed'),
+                'message'   =>  __('vms::vehicle.cancellation of this authorize has been failed'),
             ],500);
         }
     }

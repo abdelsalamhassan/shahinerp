@@ -570,6 +570,7 @@ return [
 'Driver Name - English'    => 'إسم السائق - إنجليزي',
 'Job Number'               => 'الرقم الوظيفى',
 'Vehicles Drivers'         => 'سائقى المركبات',
+'This Driver Not Found'         => 'السائق غير موجود',
 
 
 /////////////////Vehicle Attachment/////////////////////////
@@ -610,6 +611,10 @@ return [
 'Expired'                => 'منتهى',
 'Active'                 => 'فعال',
 'Does not Exixt'         => 'غير معرف',
+'are_you_sure_you_want_to_cancel_this_authorize'         => 'هل تريد حقا إلغاء التفويض ؟',
+'authorize_case_will_be_cancel'         => 'سيتم تحويل حالة التفويض إلى لاغى',
+'authorize has been cancelled successfully'         => 'تمت عملية إلغاء التفويض بنجاح',
+'cancellation of this authorize has been failed'         => 'فشلت عملية إلغاء التفويض',
 
 
 //////////////////////Traffic Violation Types ///////////////////////////

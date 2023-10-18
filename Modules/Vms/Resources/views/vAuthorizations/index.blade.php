@@ -490,16 +490,16 @@
          $('body').on('click', '.deleteAuthorization', function (e) {
                 e.preventDefault();
                 var clickedButton = $(this);
-                swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function (isConfirmed) {
+                 swal({
+                     title: "{{__('vms::vehicle.delete_query')}}",
+                     text: "{{__('vms::vehicle.delete_body')}}",
+                     type: "warning",
+                     showCancelButton: true,
+                     dangerMode: true,
+                     confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                     cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+                     closeOnConfirm: false
+                 }, function (isConfirmed) {
                     if (isConfirmed) {
                         let actionUrl = clickedButton.closest('form').attr('action');
                         $.ajax({
@@ -533,6 +533,8 @@
                 swal({
                     title: "هل تريد حقا إلغاء التفويض ؟",
                     text: "سيتم تحويل حالة التفويض إلى لاغى",
+                    title: "{{__('vms::vehicle.are_you_sure_you_want_to_cancel_this_authorize')}}",
+                    text: "{{__('vms::vehicle.authorize_case_will_be_cancel')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
