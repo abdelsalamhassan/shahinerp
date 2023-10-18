@@ -89,7 +89,7 @@ class VehicleMaintenanceJobOrderController extends Controller
                                         </button>
                                     </form>  ' ;
                                 if($card->job_order_attachment){
-                                    return $option.= '<a href="'.url('/vms/JobOrders/').$card->id.'/download" target="_blank">
+                                    return $option.= '<a href="'.url('/vms/JobOrders').'/'.$card->id.'/download" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
                                                         </button>
