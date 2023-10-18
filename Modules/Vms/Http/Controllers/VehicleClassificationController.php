@@ -10,6 +10,7 @@ use Modules\Vms\Entities\VehicleClassification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Entities\VehicleType;
 use Modules\Vms\Http\Requests\VehicleClassificationRequest;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -31,21 +32,24 @@ class VehicleClassificationController extends Controller
         if(request()->ajax()){
             return DataTables::of($vClassifications)
                 ->addColumn('tbl_options' , function ($vClassification){
-                    return
-                        '
-                                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn">
-                                          <i class="fa fa-pencil"></i>
-                                       </button>
+                    $vehicleTypes= VehicleType::where('vehicle_classification_id',$vClassification->id)->get();
 
-                                      ' . '
-                                    <form class="inline-block frm_del_vClassification"   method="post"
-                                          action="' . route('VehicleClassifications.destroy', ['id' => $vClassification->id]) . '" >'
+                    return
+                        '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleClassifications_btn">
+                            <i class="fa fa-pencil"></i>
+                           </button>
+                        '
+                        .
+                        (!count($vehicleTypes)?
+                        '
+                         <form class="inline-block frm_del_vClassification"   method="post"
+                               action="' . route('VehicleClassifications.destroy', ['id' => $vClassification->id]) . '" >'
                         . csrf_field()
-                        . method_field('delete') . '
-                                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
-                                     <i class="fa fa-trash"></i>
-                                    </button>
-                                    </form>';
+                        . method_field('delete') .
+                        '<button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleClassifications">
+                          <i class="fa fa-trash"></i>
+                          </button>
+                          </form>' : '');
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -136,42 +140,34 @@ class VehicleClassificationController extends Controller
             'message'   =>  __('vms::vehicle.This Record Not Found'),
         ],404);
        }
-       if($vehicleClassification->vehicleTypes->count()){
-        return response()->json([
-            'success'   => true,
-            'status'    => 500,
-            'message'   => "You Can not Update This Record",
-        ],500);
-        }else{
-            $vehicleClassification->vehicle_classification_ar = $request->vehicle_classification_ar;
-            $vehicleClassification->vehicle_classification_en = $request->vehicle_classification_en;
-            $vehicleClassification->updated_by                 = Auth::id();
-            try{
-                if($vehicleClassification->save()){
-                    return response()->json([
-                        'success'   => true,
-                        'status'    => 200,
-                        'errors'    => [],
-                        'message'   =>__('vms::vehicle.Record has been updated successfully'),
-                    ],200);
-                }else{
+        $vehicleClassification->vehicle_classification_ar = $request->vehicle_classification_ar;
+        $vehicleClassification->vehicle_classification_en = $request->vehicle_classification_en;
+        $vehicleClassification->updated_by                 = Auth::id();
+        try{
+            if($vehicleClassification->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>__('vms::vehicle.Record has been updated successfully'),
+                ],200);
+            }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية التعديل'],
                     'message'   => __('vms::vehicle.Updating has been failed'),
                 ],500);
-                }
-            }catch(\Throwable $e){
-                Log::error($e->getMessage());
-                return response()->json([
-                    'success'   => false,
-                    'status'    => 500,
-                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                    'message'   => __('vms::vehicle.Updating has been failed'),
-                ],500);
             }
-       }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+            ],500);
+        }
     }
 
     /**

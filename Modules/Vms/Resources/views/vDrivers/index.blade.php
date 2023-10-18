@@ -265,16 +265,16 @@
          $('body').on('click', '.deleteVehicleDrivers', function (e) {
                 e.preventDefault();
                 var clickedButton = $(this);
-                swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function (isConfirmed) {
+                 swal({
+                     title: "{{__('vms::vehicle.delete_query')}}",
+                     text: "{{__('vms::vehicle.delete_body')}}",
+                     type: "warning",
+                     showCancelButton: true,
+                     dangerMode: true,
+                     confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                     cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+                     closeOnConfirm: false
+                 }, function (isConfirmed) {
                     if (isConfirmed) {
                         let actionUrl = clickedButton.closest('form').attr('action');
                         $.ajax({

@@ -255,14 +255,14 @@ class AuthorizationController extends Controller
                 'success'   => true,
                 'status'    => 200,
                 'errors'    => [],
-                'message'   =>'تمت عملية إلغاء التفويض بنجاح'
+                'message'   => __('vms::vehicle.authorize has been cancelled successfully'),
             ],200);
         }else{
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => 'فشلت عملية إلغاء التفويض'
+                'message'   =>  __('vms::vehicle.cancellation of this authorize has been failed'),
             ],500);
         }
     }

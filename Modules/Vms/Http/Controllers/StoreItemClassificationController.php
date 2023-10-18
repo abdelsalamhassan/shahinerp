@@ -119,14 +119,6 @@ class StoreItemClassificationController extends Controller
         $storeItemClassification->item_classification_ar = $request->item_classification_ar;
         $storeItemClassification->item_classification_en = $request->item_classification_en;
         $storeItemClassification->updated_by             = Auth::id();
-
-        if($storeItemClassification->itemType->count()){
-            return response()->json([
-                'success'   => true,
-                'status'    => 500,
-                'message'   => "You Can not update This Record",
-            ],500);
-        }else{
             try{
                 if($storeItemClassification->save()){
                     return response()->json([
@@ -152,7 +144,6 @@ class StoreItemClassificationController extends Controller
                     'message'   => __('vms::vehicle.Updating has been failed'),
                 ],500);
             }
-        }
 
     }
 

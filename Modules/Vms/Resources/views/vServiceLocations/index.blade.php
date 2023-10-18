@@ -137,7 +137,7 @@
                             //this condition for hidding vacationForm after Updating data.
                             if(!isNaN(vehicleServiceLocation_id) && vehicleServiceLocation_id >0)
                             {
-                                $('#vehicleColorModel').modal('hide');
+                                $('#vehicleServiceLocationModel').modal('hide');
                             }
                             vehicleServiceLocationTbl.draw();
 

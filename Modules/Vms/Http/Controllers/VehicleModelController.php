@@ -39,14 +39,13 @@ class VehicleModelController extends Controller
                               '.
                         (!count(($vehicles)) ?'
                             <form class="inline-block frm_del_vClassification"   method="post"
-                                  action="'.route('VehicleModels.delete',['id' =>  $vModel->id]).'" >'
+                         action="'.route('VehicleModels.delete',['id' =>  $vModel->id]).'" >'
                         .csrf_field()
                         .method_field('delete').'
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleTradeMarks">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>': '')
-                        ;
+                            </form>': '');
                 })
                 ->editColumn('trade_mark.vehicle_trademark_ar', function($vModel)use($lang){
                     return $lang=='en'?$vModel->tradeMark->vehicle_trademark_en:$vModel->tradeMark->vehicle_trademark_ar;
