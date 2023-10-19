@@ -5,6 +5,7 @@ namespace Modules\Vms\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class StoreItemIssue extends Model
 {
@@ -23,6 +24,12 @@ class StoreItemIssue extends Model
         'km_reading',
         'added_by'
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
+
 
     public function storeItem()
     {

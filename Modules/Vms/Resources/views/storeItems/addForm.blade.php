@@ -15,23 +15,6 @@
                 @endforelse
             </select>
         </div>
-        {{--<div class="form-group col-md-2">
-
-			<label class="control-label mb-10 text-left">{{__('vms::vehicle.trade_mark')}}</label>
-
-			<select name="item_trademark_id" id="item_trademark_id" class="select2 form-control" >
-				@forelse($itemTrademarks as $itemTrademark)
-					<option value="{{$itemTrademark->id}}" @if($itemTrademark->id == old('item_trademark_id')) selected @endif>{{$itemTrademark->trademark_name }}</option>
-				@empty
-				@endforelse
-			</select>
-		</div>
-		<div class="form-group col-md-2">
-
-			<label class="control-label mb-10 text-left">{{__('vms::vehicle.item_descriptions')}}</label>
-
-			<input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ old('item_specifications') }}">
-		</div>--}}
         <div class="form-group col-md-2">
 
             <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_code')}}</label>

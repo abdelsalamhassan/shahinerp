@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use function intval;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class StoreItem extends Model
 {
@@ -22,6 +23,11 @@ class StoreItem extends Model
         'avg_unit_price',
         'added_by'
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');
@@ -51,6 +57,10 @@ class StoreItem extends Model
         return $this->hasMany(StoreItemQuantity::class,'store_item_id')->whereNotNull('vehicle_id')->where('available_quantity','>',0);
     }
 
+    public function invoiceItems(){
+        return $this->hasMany(PurchaseInvoiceItem::class,'store_item_id');
+    }
+
     public function itemEntries(){
         return $this->hasMany(StoreItemEntry::class,'store_item_id');
     }
@@ -60,17 +70,15 @@ class StoreItem extends Model
     }
 
     public function itemTotalQuantity(){
-//        return StoreItemQuantity::where('store_item_id',$this->id)->whereNull('vehicle_id')->sum('quantity');
-        return intval($this->itemQuantities()->sum('available_quantity'));
+        return doubleval($this->itemQuantities()->sum('available_quantity'));
     }
 
     public function itemFreeQuantity(){
-//        return StoreItemQuantity::where('store_item_id',$this->id)->whereNull('vehicle_id')->sum('quantity');
         return doubleval($this->itemQuantities()->whereNull('vehicle_id')->sum('available_quantity'));
     }
 
     public function itemReservedQuantity(){
-        return intval($this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity'));
+        return doubleval($this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity'));
     }
 
     /* Defineing accessors */
@@ -82,23 +90,5 @@ class StoreItem extends Model
         }
     }
     /* End Of Defineing accessors */
-
-//    public function itemFreeQuantity(){
-//
-//        return $this->hasMany(StoreItemQuantity::class,'store_item_id')
-//            ->selectRaw('store_item_id, sum(quantity) as free')->whereNull('vehicle_id')->groupBy('store_item_id');
-//        /*return self::with(['StoreItemQuantity'=>function($query){
-//            $query->whereNull('vehicle_id');
-//        }])->sum('quantity');*/
-//    }
-//
-//    public function itemReservedQuantity(){
-//        return $this->hasMany(StoreItemQuantity::class,'store_item_id')
-//            ->selectRaw('store_item_id, sum(quantity) as reserved')->whereNotNull('vehicle_id')->groupBy('store_item_id');
-//        /*return self::with(['StoreItemQuantity'=>function($query){
-//            $query->whereNotNull('vehicle_id');
-//        }])->sum('quantity');*/
-//    }
-
 
 }

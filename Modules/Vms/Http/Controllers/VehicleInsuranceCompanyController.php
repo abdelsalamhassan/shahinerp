@@ -2,25 +2,53 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use Modules\Vms\Entities\VehicleInsuranceCompany;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Entities\VehicleInsurancePolicy;
+use Modules\Vms\Http\Requests\UpdateVehicleInsuranceCompanyRequest;
+use Modules\Vms\Http\Requests\VehicleInsuranceCompanyRequest;
+use Yajra\DataTables\Facades\DataTables;
 class VehicleInsuranceCompanyController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse Response
      */
-    public function index()
+    public function index(Request $request)
     {
         if(!Auth::user()->hasPermission('Insurance Companies','Read') && !Auth::user()->hasPermission('Insurance Companies','Create')){
             abort(403);
         }
-        $vInsuranceCompanies        = VehicleInsuranceCompany::all();
-        $pageTitle      = 'الوان المركبات';
+        $vInsuranceCompanies        = VehicleInsuranceCompany::with('user');
+        $pageTitle= __('vms::vehicle.vehicles_insurance_companies');
+        if($request->ajax()){
+            return DataTables::of($vInsuranceCompanies)
+                ->addColumn('options',function ($row){
+                    $insuranceCompanies = VehicleInsurancePolicy::where('insurance_company_id', $row->id)->get();
+                    return '
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleInsuranceCompany_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              ' .
+                        (!count(($insuranceCompanies)) ?'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="' . route('vehicleInsuranceCompany.destroy', ['id' => $row->id]) . '" >'
+                        . csrf_field()
+                        . method_field('delete') . '
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>':'');
+                })
+                ->rawColumns(['options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::vInsuranceCompanies.index',compact(['pageTitle','vInsuranceCompanies']));
     }
 
@@ -29,15 +57,11 @@ class VehicleInsuranceCompanyController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleInsuranceCompanyRequest $request)
     {
         if(!Auth::user()->hasPermission('Insurance Companies','Create')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_insurance_company_ar'      =>'required|unique:vehicle_insurance_companies|max:190',
-            'vehicle_insurance_company_en'      =>'required|unique:vehicle_insurance_companies|max:190'
-        ]);
 
         $vInsuranceCompany = new VehicleInsuranceCompany([
             'vehicle_insurance_company_ar'      =>$request->vehicle_insurance_company_ar,
@@ -45,10 +69,29 @@ class VehicleInsuranceCompanyController extends Controller
             'added_by'                          =>Auth::user()->id
         ]);
 
-        if($vInsuranceCompany->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        try {
+            if($vInsuranceCompany->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
@@ -56,13 +99,13 @@ class VehicleInsuranceCompanyController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleInsuranceCompany $vehicleInsuranceCompany)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Insurance Companies','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل لون مركبة';
-        return view('vms::vInsuranceCompanies.edit',compact(['pageTitle','vehicleInsuranceCompany']));
+        $vehicleInsuranceCompany= VehicleInsuranceCompany::find($request->id);
+        return response()->json($vehicleInsuranceCompany);
     }
 
     /**
@@ -70,47 +113,95 @@ class VehicleInsuranceCompanyController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleInsuranceCompany $vehicleInsuranceCompany)
+    public function update(UpdateVehicleInsuranceCompanyRequest $request)
     {
         if(!Auth::user()->hasPermission('Insurance Companies','Update')){
             abort(403);
         }
-        $request->validate([
-            'vehicle_insurance_company_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_insurance_companies')->ignore($vehicleInsuranceCompany->id),
-            ],
-            'vehicle_insurance_company_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_insurance_companies')->ignore($vehicleInsuranceCompany->id),
-            ]
-        ]);
+        $vehicleInsuranceCompany= VehicleInsuranceCompany::find($request->vehicleInsuranceCompany_id);
+
         $vehicleInsuranceCompany->vehicle_insurance_company_ar = $request->vehicle_insurance_company_ar;
         $vehicleInsuranceCompany->vehicle_insurance_company_en = $request->vehicle_insurance_company_en;
+        $vehicleInsuranceCompany->updated_by        = auth()->user()->id;
 
-
-        if($vehicleInsuranceCompany->save()){
-            return redirect(url('/vms/VehicleInsuranceCompanies'))->with('success_msg','تمت عملية التعديل بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        try {
+            if ($vehicleInsuranceCompany->save()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.updated_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   =>  __('vms::vehicle.update_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
     /**
      * Remove the specified resource from storage.
-     * @return Response
+     * @return JsonResponse
      */
-    public function destroy(VehicleInsuranceCompany $vehicleInsuranceCompany)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Insurance Companies','Delete')){
             abort(403);
         }
-        if($vehicleInsuranceCompany->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+
+        $vehicleInsuranceCompany = VehicleInsuranceCompany::find($request->id);
+        $insuranceCompanies = VehicleInsurancePolicy::where('insurance_company_id', $request->id)->get();
+        if (count($insuranceCompanies))
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('Can not delete used  insurance companies'),
+            ],404);
+        }
+        if (!$vehicleInsuranceCompany) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('VehicleInsuranceCompany not Found'),
+            ],500);
+        }
+        try {
+            if ($vehicleInsuranceCompany->delete()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.deleted_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('vms::vehicle.delete_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
+
 }
