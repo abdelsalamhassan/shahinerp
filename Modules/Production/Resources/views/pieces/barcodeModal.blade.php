@@ -11,9 +11,8 @@
             <div class="modal-body">
                 <div class="form-wrap">
                     <div class="row" align="center" id="div_item_barcode_print" style="direction: ltr;">
-                        <div  align="center" id="co_title" style="font-family:fantasy;font-option:italic;font-size:17px;color:#000;background: #FFF;">AL SHAHIN METAL INDUSTRIES</div>
                         <div  align="center">
-                            <svg id="item_barcode"></svg>
+                            <div id="item_barcode"></div>
                         </div>
                         <br>
                     </div>
@@ -38,13 +37,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group pt-30 col-md-2">
-                        <button type="button" class="btn btn-primary btn-icon-anim" id="item_barcode_print"> {{__('Print')}}</button>
-                    </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default btn-icon-anim" data-dismiss="modal" style="margin-right: 35px;">{{__('Close')}}</button>
+                <button type="button" class="btn btn-primary btn-icon-anim" id="item_barcode_print"> {{__('Print')}}</button>
             </div>
         </div>
     </div>

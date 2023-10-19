@@ -2,19 +2,24 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Job;
+use Modules\Production\Http\Requests\JobRequest;
 use Modules\Strumis\Entities\Contract;
+use Psy\Util\Json;
+use Yajra\DataTables\Facades\DataTables;
 
 class JobsController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse
      */
     public function index()
     {
@@ -22,10 +27,48 @@ class JobsController extends Controller
             abort(403);
         }
         $contracts  = Contract::with('customer')->latest()->get();
-        $jobs       = Job::with('zones.buildings','contract.customer')->latest()->get();
-        $pageTitle  = 'Jobs';
-        // dd($jobs);
-        return view('production::jobs.index',compact('pageTitle','contracts','jobs'));
+        $jobs       = Job::with('zones.buildings','contract.customer' , 'user');
+        $pageTitle  = __('production::production.All Jobs');
+        $lang       = app()->getLocale();
+        $isSystemAdmin = Auth::user()->isSystemAdmin();
+        if($isSystemAdmin){
+            $jobs->withTrashed();
+        }
+        if(request()->ajax()){
+            return DataTables::of($jobs)
+                ->addColumn('tbl_options' , function ($job){
+                    if ($job->trashed()) {
+                        return '
+                        <form class="inline-block frm_restore_item" method="post" action="'.route('jobs.restore', $job->id).'" >'
+                            . csrf_field()
+                            . method_field('put') . '
+                            <button type="button"  class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_restore_item" title="Restore Record">
+                             <i class="fa fa-refresh"></i>
+                            </button>
+                        </form>';
+                    } else {
+                        return '
+                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_job_btn" >
+                                  <i class="fa fa-pencil"></i> </button>
+                                  ' . '
+                                <form class="inline-block frm_del_vClassification"   method="post"
+                                      action="' . route('jobs.delete', ['id' => $job->id]) . '" >'
+                            . csrf_field()
+                            . method_field('delete') . '
+                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteJob">
+                                 <i class="fa fa-trash"></i>
+                                </button>
+                                </form>';
+                    }
+                })
+                ->setRowClass(function ($job) {
+                    return $job->trashed()? 'trashed' : '';
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('production::jobs.index',compact('pageTitle','contracts','jobs' ,'lang'));
     }
 
     /**
@@ -33,29 +76,51 @@ class JobsController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(JobRequest $request)
     {
         if (!Auth::user()->hasPermission('Jobs', 'Create')) {
             abort(403);
         }
-        $request->validate([
-            'project_id' => 'required|exists:Contract,ContractID'
-        ]);
 
-        $target = Job::where('project_id', $request->project_id)->first();
+        $target = Job::withTrashed()->where('project_id', $request->project_id)->first();
         if($target){
-            return back()->withErrors(['error'=> 'You already added this job before.']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => $target->trashed()?'Cannot re add a removed job, kindly contact system admin':'You already added this job before',
+            ],500);
+        }
+        try{
+            $job = Job::create([
+                'project_id' => request('project_id'),
+                'created_by' => auth()->user()->id
+            ]);
+            if($job){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('production::production.Record has been added successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('production::production.Adding has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('production::production.Adding has been failed'),
+            ],500);
         }
 
-        $job = Job::create([
-            'project_id' => request('project_id'),
-            'created_by' => auth()->user()->id
-        ]);
-
-        if ($job) {
-            return back()->with(['success_msg' => 'Job has been created successfully']);
-        }
-        return back()->withErrors(['msg' => 'Failed to create job']);
     }
 
     /**
@@ -63,15 +128,14 @@ class JobsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Request $request)
     {
         if (!Auth::user()->hasPermission('Jobs', 'Update')) {
             abort(403);
         }
-        $pageTitle = "Edit Job";
         $contracts  = Contract::with('customer')->latest()->get();
-        $job = Job::findOrFail($id);
-        return view('production::jobs.edit',compact(['job','pageTitle','contracts']));
+        $job = Job::findOrFail($request->id);
+        return response()->json($job);
     }
 
     /**
@@ -80,32 +144,49 @@ class JobsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, Job $job)
+    public function update(JobRequest $request)//, Job $job)
     {
         if (!Auth::user()->hasPermission('Jobs', 'Update')) {
             abort(403);
         }
-        $request->validate([
-            'project_id' => 'required|integer|exists:Contract,ContractID'
-        ]);
-
+        $job = Job::findOrFail($request->id);
         if($job->project_id == $request->project_id){
-            return back()->withErrors(['error'=> 'You have no changes to be applied to job']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => 'You have no changes to be applied to job',
+            ],500);
         }
 
-        $updateJob = Job::where('project_id', $request->project_id)->first();
-        if($updateJob){
-            return back()->withErrors(['error'=> 'You already added this job before.']);
-        }
 
         $job->project_id = $request->project_id;
         $job->updated_by = auth()->user()->id;
-
-        if($job->save()){
-            return redirect(route('jobs.index'))->with(['success_msg'=>"Job has been updated"]);
+        try{
+            if($job->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('production::production.Record has been updated successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   => __('production::production.Updating has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('production::production.Updating has been failed'),
+            ],500);
         }
-
-        return back()->withErrors(["error"=>"Failed To Update Job"])->withInput();
     }
 
     /**
@@ -113,20 +194,88 @@ class JobsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function delete($id)
+    public function delete(Request $request)
     {
         if (!Auth::user()->hasPermission('Jobs', 'Delete')) {
             abort(403);
         }
-        $job= Job::findOrFail($id);
-        $zones = $job->zones;
-        if(count($zones)) {
-            return back()->withErrors(['error'=>"Cannot delete Job with existing zones"]);
+        $job= Job::findOrFail($request->id);
+        try{
+            $zones = $job->zones;
+             if(count($zones)) {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => "Cannot delete Job with existing zones",
+                ],500);
+            }
+            if($job->delete())
+            {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('production::production.Record has been deleted successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('production::production.The deletion has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('production::production.The deletion has been failed'),
+            ],500);
         }
-        if($job->delete())
-        {
-            return back()->with('success_msg','Job has been deleted successfully');
-        }
-        return back()->withErrors(['error'=>'Failed to delete Job']);
+
     }
+
+    public function restore(Request $request,$id)
+    {
+        if (!Auth::user()->isSystemAdmin()) {
+            abort(403);
+        }
+        $job = Job::onlyTrashed()->find($id);
+        if (!$job) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Deleted job not found'),
+            ],500);
+        }
+        try {
+            if ($job->restore()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __(' Deleted job has been restored successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [],
+                    'message'   => __('Failed to restore deleted job'),
+                ],400);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
+        }
+    }
+
 }

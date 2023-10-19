@@ -3,6 +3,7 @@
 namespace Modules\Production\Http\Controllers;
 
 use App\InventoryProject;
+use App\Models\Store3\BoardOut;
 use App\Models\Store4\MetalOut;
 use App\Models\Store4\NonMetalOut;
 use Carbon\Carbon;
@@ -13,8 +14,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
-use Modules\Production\Entities\Log;
+use Modules\Production\Entities\PieceLog;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\QcStatus;
@@ -32,19 +34,12 @@ class PackingController extends Controller
         $jobs        = Job::get();
         $packing     =  Packing::get();
         $qc_statuses = QcStatus::all();
-
-
         return view('production::packing.index' , compact('pageTitle' , 'packing' , 'jobs','qc_statuses'));
-    }
-
-    public function create()
-    {
-        return view('production::create');
     }
 
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Packing Piece', 'Create')) {
+        if (!Auth::user()->hasPermission('Packing', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -54,6 +49,12 @@ class PackingController extends Controller
             'notes'                 => 'nullable',
             'packing_attachment'    => 'required|file',
         ]);
+
+        $job = Job::with('contract')->find($request->job_id);
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $job->contract->Name))->first();
+        if(!$invProj){
+            return back()->withErrors(['error'=>'Project is not available on store projects']);
+        }
         $filePath = $request->file('packing_attachment')->store('production/packing');
         $nextID = Packing::max('id')+1;
         $packing = new Packing();
@@ -74,31 +75,35 @@ class PackingController extends Controller
 
     public function show(Packing $packing)
     {
+
         if ((!Auth::user()->hasPermission('Packing Piece', 'Read')) || (!Auth::user()->hasPermission('Packing Piece', 'Create'))) {
             abort(403);
         }
         $pageTitle   = 'Add Items For Packing';
         $qc_statuses = QcStatus::all();
         $packing->load('job.zones','pieces.mark','job.contract');
-        $packing->load('job.zones','pieces.mark','job.contract','metalItems.product','nonMetalItems.product');
+        $packing->load('job.zones','pieces.mark','job.contract','metalItems.product','nonMetalItems.product','sandwichPanels.product');
         $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
 
-        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->get();
-        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->get();
+        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+        $sandwiches = BoardOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
 
         // Check If Pieces Of This Packing Is Already Storing
-        $piece_storing_qc = Piece::whereHas('packing', function ($q) use ($packing) {
-            $q->where('packing_id',$packing->id);
-        })->where(function ($query){
-            $query->where('storing_qc_date', null)->orWhere('storing_qc_status_id' ,'!=', 1);
-        })->whereNotNull('storing_out_date')->count();
-        // Check If Pieces Of This Packing Is Not Shipping
-        $piece_shipping = Piece::whereHas('packing', function ($q) use ($packing) {
-            $q->where('packing_id',$packing->id);
-        })->whereNull('shipping_date')->count();
+//        $piece_storing_qc = Piece::whereHas('packing', function ($q) use ($packing) {
+//            $q->where('packing_id',$packing->id);
+//        })->where(function ($query){
+//            $query->where('storing_qc_date', null)->orWhere('storing_qc_status_id' ,'!=', 1);
+//        })->whereNotNull('storing_out_date')->count();
 
-        return view('production::packing.pieces' , compact('pageTitle' , 'packing','qc_statuses','metals','nonMetals','accesories','piece_storing_qc','piece_shipping'));
+
+        // Check If Pieces Of This Packing Is Not Shipping
+//        $piece_shipping = Piece::whereHas('packing', function ($q) use ($packing) {
+//            $q->where('packing_id',$packing->id);
+//        })->whereNull('shipping_date')->count();
+
+        return view('production::packing.pieces' , compact('pageTitle' , 'packing','qc_statuses','metals','nonMetals','accesories','sandwiches'/*,'piece_storing_qc','piece_shipping'*/));
     }
 
     public function showPieces(Request $request)
@@ -110,7 +115,7 @@ class PackingController extends Controller
             'building_id'        => 'required|integer|exists:buildings,id',
         ]);
 
-        $showPieace = Piece::with(['mark.profileName','mark.profileSize'])->whereHas('mark' , function($query) use($request){
+        $showPieace = Piece::with(['mark.profileName','mark.profileSize','mark.length'])->whereHas('mark' , function($query) use($request){
             $query->where('building_id' , $request->building_id);
         })
 //            ->where('status_id',6)
@@ -121,9 +126,9 @@ class PackingController extends Controller
             ->where(function($qq){
                 $qq->whereDoesntHave('packing',function($query){
                     $query->whereNull('saved_at');
-                })->orWhereHas('piecesRetrieves.retrieve' , function($query){
+                })/*->orWhereHas('piecesRetrieves.retrieve' , function($query){
                     $query->whereNotNull('saved_at');
-                });
+                })*/;
             })->get();
         return response()->json( $showPieace );
     }
@@ -162,7 +167,7 @@ class PackingController extends Controller
                 'packing_by'   => Auth()->id()
             ]);    // update query -> update colume packing_date and packing_by in pieces table with value of packing_date and packing_by in delivery table
 
-            //            foreach($request->piece_id as $piece)
+            //   foreach($request->piece_id as $piece)
 //            {
 //                $piece = Piece::where('id' , $piece)->first();
 //                $piecehistory                      = new Log();
@@ -209,7 +214,7 @@ class PackingController extends Controller
                     'packing_qc_note'      => null
                 ]);
             }
-            $piecehistory                      = new Log();
+            $piecehistory                      = new PieceLog();
             $piecehistory ->loggable_id        = $piece->id;
             $piecehistory ->loggable_type      = 'Piece';
             $piecehistory ->action_type        = "Piece Deleted From Packing List";
@@ -232,8 +237,9 @@ class PackingController extends Controller
             abort(403);
         }
         $request->validate([
-            'item_metal_id' => Rule::exists(MetalOut::class, 'id'),
-            'item_non_metal_id' => Rule::exists(NonMetalOut::class, 'id'),
+            'item_metal_id' => ['nullable', Rule::exists(MetalOut::class, 'id')],
+            'item_non_metal_id' => ['nullable', Rule::exists(NonMetalOut::class, 'id')],
+            'content_type'      => 'Required|string|in:metal,nonMetal'
         ]);
 
         if ($packing->saved_at) {
@@ -242,7 +248,7 @@ class PackingController extends Controller
 
         if ($request->content_type == 'metal') {
 
-            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_metal_id)->first();
+            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_metal_id)->where('item_type','Metal')->where('deleted_at',null)->first();
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
             }
@@ -257,7 +263,7 @@ class PackingController extends Controller
 
         } elseif ($request->content_type == 'nonMetal') {
 
-            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_non_metal_id)->first();
+            $accessory_exist = DB::table('accessory_packing')->where('accessory_id', $request->item_non_metal_id)->where('item_type','Non Metal')->where('deleted_at',null)->first();
 
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
@@ -274,9 +280,34 @@ class PackingController extends Controller
 
     }
 
+    public function saveSandwichPanel(Request $request, Packing $packing)
+    {
+        if ( !Auth::user()->hasPermission('Packing Accessory', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'sp_item_id' => Rule::exists(BoardOut::class, 'id'),
+        ]);
+
+        if ($packing->saved_at) {
+            return back()->withErrors(['error_msg' => 'Can Not Add Item To Saved Packing']);
+        }
+        $sp_exist = DB::table('sandwich_panel_packing')->where('item_id', $request->sp_item_id)->first();
+        if ($sp_exist) {
+            return back()->withErrors(['error_msg' => 'Item Already Exist']);
+        }
+        $boardOut = BoardOut::where('id', $request->sp_item_id)->first();
+        $packing->sandwichPanels()->attach($request->sp_item_id, [
+                'issue_quantity' => $boardOut->count_of_pro
+            ]
+        );
+
+        return back()->with(['success_msg' => 'Item Added Successfully']);
+
+    }
+
     public function deleteAccessory(Packing $packing, $id, $type)
     {
-
         if ( !Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
             abort(403);
         }
@@ -286,15 +317,31 @@ class PackingController extends Controller
             return back()->withErrors(['error' => 'you Cannot remove items from saved packing']);
         }
 
-        if ($packing->metalItems()->detach($id) && ($type == 'Metal')) {
+        if (($type == 'Metal') && $packing->metalItems()->where('accessory_id',$id)->update(['deleted_at'=>Carbon::now()])) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
-        } elseif ($packing->nonMetalItems()->detach($id) && ($type == 'Non Metal')) {
+        } elseif (($type == 'Non Metal') && $packing->nonMetalItems()->where('accessory_id',$id)->update(['deleted_at'=>Carbon::now()])) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
         } else {
             return back()->withErrors('error_msg', 'فشلت عملية الحذف');
         }
+    }
 
+    public function deleteSandwichPanel(Packing $packing, $id)
+    {
+        if ( !Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
+            abort(403);
+        }
+        if ($packing->created_by != Auth()->id()) {
+            return back()->withErrors(['error' => ' you Cannot delete this item in this packing']);
+        } else if ($packing->saved_at) {
+            return back()->withErrors(['error' => 'you Cannot remove items from saved packing']);
+        }
 
+        if ($packing->sandwichPanels()->where('item_id',$id)->update(['deleted_at'=>Carbon::now()])) {
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية الحذف');
+        }
     }
 
     public function edit(Packing $packing)
@@ -366,10 +413,11 @@ class PackingController extends Controller
         //check column value
         if($packing->saved_at){
             return back()->withErrors(['error'=>'Packing has been saved before']);
-        }else if(count($packing->pieces) == 0){
+        }
+        else if( count($packing->pieces)==0  && count($packing->metalItems )==0 && count($packing->nonMetalItems)==0   &&   count($packing->sandwichPanels)==0 ){
             return back()->withErrors(['error'=>'Cannot save empty packing']);
         }
-
+//dd(count($packing->pieces)  , count($packing->metalItems)  , count($packing->nonMetalItems)   ,   count($packing->sandwichPanels));
         if($packing->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'You cannot save this packing']);
         }
@@ -392,12 +440,12 @@ class PackingController extends Controller
         {
             return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save packing']);
         }
-//        if($packing->sandwichPanel()->where(function($query){
-//            $query->where('packing_qc_status_id','!=',1)->orWhereNull('packing_qc_status_id');
-//        })->count())  //check column packing_qc_status_id and get the count
-//        {
-//            return back()->withErrors(['error'=>'Pieces must be accepted to save packing']);
-//        }
+        if($packing->sandwichPanels()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('qc_status_id');
+        })->count())  //check column packing_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Sandwich panels must be accepted to save packing']);
+        }
         $dvPieces = $packing->pieces()->with('mark')->get();  //get collection of pieces with its marks
 
         DB::beginTransaction();
@@ -408,6 +456,52 @@ class PackingController extends Controller
             $packing->save();
 
             $packing->pieces()->update(['status_id' => Status::where('name','Storing')->first()->id]);
+
+           if (count($packing->pieces) > 0 )
+           {
+               foreach ($dvPieces as $piece)
+               {
+                   ForemenLog::create([
+                       'item_id' => $piece->id,
+                       'item_type' => 'Piece',
+                       'status' => 'packing',
+                       'foremen_id' => Auth::id(),
+                   ]);
+               }
+           }
+            if (count($packing->metalItems) > 0 ) {
+                foreach ($packing->metalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->nonMetalItems) > 0 ) {
+                foreach ($packing->nonMetalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->sandwichPanels) > 0 ) {
+                foreach ($packing->sandwichPanels as $sandwich)
+                {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
 
             DB::commit();
             return back()->with(['success_msg'=>'Packing has been saved successfully']);
@@ -432,8 +526,8 @@ class PackingController extends Controller
     }
 
     /*********     Start Working In Storing and Issue Packing    *********/
-
     public function insertPacking(Packing $packing){
+
         if (!Auth::user()->hasPermission('Packing Storing', 'Create')) {
             abort(403);
         }
@@ -443,6 +537,7 @@ class PackingController extends Controller
 
         DB::beginTransaction();
         try {
+
             foreach ($pieces as $piece){
                 $piece->storing_in_date =  Carbon::now()->toDateTimeString();
                 $piece->storing_in_by   = Auth()->id();
@@ -452,18 +547,9 @@ class PackingController extends Controller
             $packing->is_storing = 1 ;
             $packing->in_store   = 1 ;
             $packing->save();
-//            if($piece->packing_qc_status_id!=2){
-//                $piece->update([
-//                    'packing_qc_status_id' => null,
-//                    'packing_qc_date'      => null,
-//                    'packing_qc_by'        => null,
-//                    'packing_qc_note'      => null
-//                ]);
-//            }
-
             foreach ($pieces as $piece)
             {
-                $piecehistory                      = new Log();
+                $piecehistory                      = new PieceLog();
                 $piecehistory ->loggable_id        = $piece->id;
                 $piecehistory ->loggable_type      = 'Piece';
                 $piecehistory ->action_type        = "Storing In";
@@ -472,10 +558,51 @@ class PackingController extends Controller
                 $piecehistory ->additional_data    = json_encode( $piece);
                 $piecehistory ->user_id            = Auth::id();
                 $piecehistory ->save();
+
+                ForemenLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => 'storingIn',
+                    'foremen_id' => Auth::id(),
+                ]);
+            }
+            if (count($packing->metalItems) > 0 ) {
+                foreach ($packing->metalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'storingIn Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->nonMetalItems) > 0 ) {
+                foreach ($packing->nonMetalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'storingIn Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->sandwichPanels) > 0 ) {
+                foreach ($packing->sandwichPanels as $sandwich)
+                {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'storingIn Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
             }
 
             DB::commit();
-            return redirect()->route('packing.index')->with(['success_msg'=>'Pieces have been successfully added to the store ']);
+
+            return back()->with(['success_msg'=>'Pieces have been successfully added to the store ']);
         } catch (\Exception $ex) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Failed to add pieces to store']);
@@ -483,12 +610,14 @@ class PackingController extends Controller
     }
 
     public function issuePacking(Packing $packing){
+
         if (!Auth::user()->hasPermission('Packing Issue', 'Create')) {
             abort(403);
         }
         $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
             $q->where('packing_id',$packing->id);
         })->whereNotNull('storing_in_date')->whereNull('storing_out_date')->get();
+
 
         if ($packing->is_storing == 0 || $packing->in_store == 0){
             return back()->withErrors(['error'=>'Can Not Issue Pieces  Not in The Store']);
@@ -502,9 +631,10 @@ class PackingController extends Controller
             }
             $packing->out_of_store   = 1 ;
             $packing->save();
+
             foreach ($pieces as $piece)
             {
-                $piecehistory                      = new Log();
+                $piecehistory                      = new PieceLog();
                 $piecehistory ->loggable_id        = $piece->id;
                 $piecehistory ->loggable_type      = 'Piece';
                 $piecehistory ->action_type        = "Storing Out";
@@ -513,14 +643,85 @@ class PackingController extends Controller
                 $piecehistory ->additional_data    = json_encode( $piece);
                 $piecehistory ->user_id            = Auth::id();
                 $piecehistory ->save();
+
+                ForemenLog::create([
+                    'item_id' => $piece->id,
+                    'item_type' => 'Piece',
+                    'status' => 'storingOut',
+                    'foremen_id' => Auth::id(),
+                ]);
+            }
+            if (count($packing->metalItems) > 0 ) {
+                foreach ($packing->metalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'storingOut Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->nonMetalItems) > 0 ) {
+                foreach ($packing->nonMetalItems as $accessory)
+                {
+                    ForemenLog::create([
+                        'item_id' => $accessory->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'storingOut Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+            }
+            if (count($packing->sandwichPanels) > 0 ) {
+                foreach ($packing->sandwichPanels as $sandwich)
+                {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'storingOut Packing',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
             }
             DB::commit();
-            return redirect()->route('packing.index')->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
+            return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
         } catch (\Exception $ex) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Failed to issued pieces  from store']);
         }
     }
 
+    public function getAccessoryByDate(Request $request)
+    {
+        if ( !Auth::user()->hasPermission('Packing Piece', 'Read') ) {
+            abort(403);
+        }
 
+        $request->validate([
+            'from_date'    => 'nullable|date|before_or_equal:today',
+            'packingID'    => 'required|exists:packings,id',
+            'content_type' => 'Required|string|in:metal,nonMetal'
+        ]);
+        $packing = Packing::findOrFail($request->packingID);
+        $packing->load('job.zones','pieces.mark','job.contract');
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
+        $date = $request->from_date??Carbon::now()->subDays(7)->toDateString();
+
+       if ($request->content_type == "metal")
+       {
+           $showAccessories = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereBetween('entry_date' ,  [$date,Carbon::now()->toDateString()] )->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+
+       }elseif ($request->content_type == "nonMetal" )
+       {
+           $showAccessories = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereBetween('entry_date' ,  [$date,Carbon::now()->toDateString()]  )->doesntHave('packings')->has('product')->with(['product'])->latest()->get();
+       }
+
+        return response()->json([
+            'success' => true,
+            'data' => $showAccessories,
+
+        ]);
+
+    }
 }

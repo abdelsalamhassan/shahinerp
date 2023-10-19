@@ -10,70 +10,110 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel as Excel;
+use Modules\Management\Entities\User;
 use Modules\Production\Entities\Building;
+use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\length;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
 use Modules\Production\Entities\ProfileSize;
 use Modules\Production\Entities\TeklaFile;
-use Modules\Production\Entities\TeklaRecord;
 use Modules\Production\Entities\Zone;
+use Modules\Production\Events\TeklaFileUploaded;
 use Modules\Strumis\Entities\Contract;
 use Illuminate\Support\Facades\Storage;
+use Modules\Production\Entities\MarkPart;
+use Modules\Production\Entities\PartListFile;
+use Modules\Production\Http\Requests\TeklaFileRequest;
 use \PhpOffice\PhpSpreadsheet\Shared\Date;
+use Yajra\DataTables\Facades\DataTables;
 
 class TeklaFilesController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
         if (!Auth::user()->hasPermission('Tekla Files', 'Read') && !Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
-        $pageTitle  = 'AMI Assembly List Files';
-        $dataFiles  = TeklaFile::with(['user','building.zone.job.contract'])->latest()->get();
+        $pageTitle        = 'AMI Assembly List Files';
+        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building']);
         $strumisContracts = Contract::latest()->get();
-        return view('production::files.index',compact(['pageTitle','dataFiles','strumisContracts']));
+        $lang             = app()->getLocale();
+        if(request()->ajax()){
+            return DataTables::of($dataFiles)
+                ->addColumn('tbl_options' , function ($dataFile){
+                    return'
+                        <a href= "'.route('teklaFiles.download',$dataFile->id).'" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
+                        <i class="fa fa-download"></i>
+                         </a>
+                        <form class="inline-block frm_del_vClassification"   method="post"
+                                action="'.route('teklaFile.delete',['id'=>$dataFile->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteFile">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+               ->editColumn('is_imported' , function($dataFile){
+                return ($dataFile->is_imported)?'<i class="fa fa-lg  fa-check-circle text-success"></i>':'<i class="fa fa-lg fa-times-circle text-danger"></i>';
+               })
+                ->rawColumns(['tbl_options' , 'is_imported'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('production::files.index',compact(['pageTitle','dataFiles','strumisContracts' , 'lang']));
     }
 
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function store(Request $request)
+    public function store(TeklaFileRequest $request)
     {
-
         if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
-        $request->validate([
-            'contract_id'       => 'required|integer|exists:Contract,ContractID',
-            'zone_name'         => 'required|string|max:190',
-            'building_name'     => 'required|string|max:190',
-            'tekla_file'        => 'required|file|mimes:xlsx|max:1024',
-            'tekla_file_notes'  => 'string|nullable'
-        ]);
         $contract = Contract::find($request->contract_id);
         $org_file_name = $request->file('tekla_file')->getClientOriginalName();
         $filePath = $request->file('tekla_file')->store('tekla');
 
         if(!$filePath){
-            return back()->withErrors(['error_msg'=>'Failed To Store Data File']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Failed To Store Data File',
+            ],500);
         }
         $excelData = Excel::toArray(new RowsImport,$filePath,null, \Maatwebsite\Excel\Excel::XLSX);
         if((!is_array($excelData)) || count($excelData) > 1 || empty($excelData[0]) || count($excelData[0]) < 7 || count($excelData[0][0]) < 9){
-            return back()->withErrors(['error_msg'=>'Wrong Structure, empty File, multiple sheets or file error found']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Wrong Structure, empty File, multiple sheets or file error found',
+            ],500);
         }
         $date       = Date::excelToDateTimeObject($excelData[0][1][7]);
         $project    = $excelData[0][2][1];
         if($project !== $contract->Name){
-            return back()->withErrors(['error_msg'=>'Job Number Mismatch']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Job Number Mismatch',
+            ],500);
         }
 
         DB::beginTransaction();
@@ -138,13 +178,13 @@ class TeklaFilesController extends Controller
                 $quantity       = intval($row[1]);
                 $profileName    = $row[2];
                 $profileSize    = $row[3];
-                $length         = intval($row[4]);
+                $lengthVal  = intval($row[4]);
                 $area           = floatval($row[5]);
                 $weight         = floatval($row[6]);
                 $isPainted      = !empty($row[7]);
                 $isGalvanized   = !empty($row[8]);
                 $isPreGalvanized = !empty($row[9]);
-                $isFitUp        = !empty($row[10]);
+                $isFitUp        = empty($row[10]);
 
 
                 $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
@@ -155,12 +195,16 @@ class TeklaFilesController extends Controller
                     'name'      => $profileSize,
                     'created_by'=> auth()->id()
                 ]);
+                $length         = Length::where('value', $lengthVal)->first()?:Length::create([
+                    'value'     => $lengthVal,
+                    'created_by'=> auth()->id()
+                ]);
                 $pieceMark = PieceMark::create([
                     'building_id'       => $building->id,
                     'profile_name_id'   => $profile_name->id,
                     'profile_size_id'   => $profile_size->id,
                     'name'              => $name,
-                    'length'            => $length,
+                    'length_id'         => $length->id,
                     'area'              => $area,
                     'weight'            => $weight,
                     'is_preGalvanized'  => $isPreGalvanized,
@@ -184,15 +228,25 @@ class TeklaFilesController extends Controller
             }
 
             DB::commit();
-            return back()->with('success_msg','Data File Has Been Uploaded Successfully');
+            TeklaFileUploaded::dispatch($dataFile);
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('production::production.Record has been added successfully'),
+            ],200);
         }catch (\Exception $e){
             DB::rollBack();
             Storage::delete($filePath);
             Log::error($e->getMessage());
-            return back()->withErrors(['error_msg'=>'Failed To Upload Data File']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('production::production.Adding has been failed'),
+            ],500);
         }
     }
-
 
     /**
      * Download Uploaded tekla file.
@@ -209,24 +263,78 @@ class TeklaFilesController extends Controller
         return response()->download($path);
     }
 
+    public function edit(Request $request)
+    {
+
+    }
+
     /**
      * Remove the specified resource from storage.
      * @param TeklaFile $file
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy(TeklaFile $file)
+    public function destroy(Request $request)
     {
         if (!Auth::user()->hasPermission('Tekla Files', 'Delete')) {
             abort(403);
         }
-        if(!$file->is_processed){
-            if($file->delete()){
-                return back()->with('success_msg','تمت عملية حذف الملف بنجاح');
+
+        $file = TeklaFile::with('building.pieceMarks' ,'building.pieceMarks.pieces')->find($request->id); // Get tekala file will be deleted
+        DB::beginTransaction();
+        try{
+            if($file){
+                Piece::whereHas('mark', function ($q) use ($file) {
+                   $q->where('building_id', $file->building_id);
+               })->forceDelete();
+//                dd('dlknsd');
+
+                $file->building->pieceMarks()->delete();                  // Get pieaces marks that related with building in this tekala file and delete it
+
+                PartListFile::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it
+                    $q->where('building_id',$file->building_id);
+                })->delete();
+
+                PieceMark::whereHas('building',function($q)use($file){  //// Get File parts that related with building in this tekala file and delete it
+                    $q->where('building_id',$file->building_id);
+                })->delete();
+
+                // Delete the MarkParts associated with the deleted PieceMarks
+                MarkPart::whereHas('mark', function ($q) use ($file) {
+                    $q->where('building_id', $file->building_id);
+                })->delete();
+
+                // Delete the BuildingParts associated with the deleted MarkParts
+                BuildingPart::where('building_id', $file->building_id)->delete();
+
+                $file->delete();
+                DB::commit();
+
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('production::production.Record has been deleted successfully'),
+                ],200);
             }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية حذف ملف البيانات']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('production::production.The deletion has been failed'),
+                ],500);
             }
-        }else{
-            return back()->withErrors(['error_msg'=>'لا يمكن حذف الملف المورد']);
+        }catch(\Throwable $e){
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+                'message'   => __('production::production.The deletion has been failed'),
+            ],500);
         }
+
     }
+
+
 }

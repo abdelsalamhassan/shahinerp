@@ -3,7 +3,7 @@
         let fieldsArr = [];
         if (piece.preparation_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="Completed At ${piece.preparation_date} By: ${piece.preparation_user.name} in Area: ${piece.preparation_area.code}"></i>`);
+                   title="Completed At ${piece.preparation_date} By: ${piece.preparation_user.name} in Area: ${piece.preparation_area.en_name}"></i>`);
         } else {
             fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_preparation_complete">
@@ -47,7 +47,7 @@
         if (piece.mark.is_fitup) {
             if (piece.fit_up_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="Completed At ${piece.fit_up_date} By: ${piece.fit_up_user.name} in Area: ${piece.fit_up_area.code}"></i>`);
+                   title="Completed At ${piece.fit_up_date} By: ${piece.fit_up_user.name} in Area: ${piece.fit_up_area.en_name}"></i>`);
             } else if ((piece.preparation_qc_status_id == 1) && !piece.fit_up_date) {
                 fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
@@ -101,7 +101,7 @@
         let fieldsArr = [];
         if (piece.welding_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="Completed At ${piece.welding_date} By: ${piece.welding_user.name} in Area: ${piece.welding_area.code}"></i>`)
+                   title="Completed At ${piece.welding_date} By: ${piece.welding_user.name} in Area: ${piece.welding_area.en_name}"></i>`)
         } else if (((piece.fit_up_qc_status_id == 1) && !piece.welding_date) || (!piece.mark.is_fitup && !piece.welding_date && (piece.preparation_qc_status_id == 1))) {
             fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_complete">
@@ -543,7 +543,65 @@
         return fieldsArr;
     }
 
+    function getPieceOptions(piece){
+        let fieldsArr = [];
+        let parts = encodeURIComponent(JSON.stringify(piece.mark.parts));
+        fieldsArr.push(
+            `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
+                <i class="ti-more"></i>
+            </button>
+            <div class="tbl_options_div hidden">
+                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${piece.barcode}')">
+                    <i class="fa fa-qrcode"></i>
+                </button>
+                @if(auth()->user()->isSystemAdmin())
+                    <a href="{{route('pieces.edit','' )}}/${piece.id}" class="btn_edit_single_piece" title="Edit Piece Data">
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                    </a>
+                    <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${piece.id} ">
+                        @csrf
+                        @method('DELETE')
+                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" title="Delete Piece">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                @endif
+                <button type="button" class="btn btn-warning btn-icon-anim btn-square btn-xsm" title="Piece Details" onclick="showPieceDetails(
+                '${piece.barcode}',
+                    '${piece.mark.profile_name.name}',
+                    '${piece.mark.profile_size.name}',
+                    '${piece.mark.length.value}',
+                    '${piece.mark.area}',
+                    '${piece.mark.weight}',
+                    '${piece.mark.building.name}',
+                    '${piece.mark.building.zone.name}',
+                    '${piece.mark.building.zone.job.contract.Name}',
+                    '${parts}'
+                    )">
+                        <i class="fa fa-info-circle"></i>
+                    </button>
+                    <button data-piece_id="${piece.id}" type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm get_logs_btn"
+                    title="Piece History">
+                        <i class="fa fa-history"></i>
+                </button>
+            </div>`
+        );
+        return fieldsArr;
+    }
+
     $(document).ready(function(){
+        var vSettingsPopover ={
+            html        : true,
+            selector    : 'button.btn_options_popover',
+            placement   : $('html').css('direction')=="rtl"?'right':"left",
+            content     : function(){
+                return $(this).next('div').html();
+            },
+            animation   : true
+        }
+
         $('body').on('click', 'button.btn_preparation_complete,button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_packing_complete,button.btn_storing_complete,button.btn_shipping_received,button.btn_delivery_complete,button.btn_return_complete', function () {
             let actionType  = '';
             let piece_id    = $(this).data('piece_id');
@@ -570,43 +628,44 @@
             } else if ($(this).hasClass('btn_return_complete')) {
                 actionType = 'return';
             }
-            let dataObject = {
-                id      : piece_id,
-                action  : actionType
-            }
-            if($('#piece_table').length===0){
-                dataObject.status_id   = localStorage.getItem('status_id')
-            }
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ route('pieces.completeAction')}}",
-                dataType: 'json',
-                type: 'POST',
-                data: dataObject,
-                beforeSend: function () {
-                    blockElement($('body'));
-                },
-                success: function (data) {
-                    if (data.success) {
-                        showSuccess("Success", data.message);
-                        if($('#pieces_table').length===1){
-                            reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
-                        }else if($('#piece_table').length===1){
-                            reloadPiecetable(data.pieces[0])
+            if(actionType == 'preparation' || actionType == 'fitup' || actionType == 'welding'){
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('foreman.areas')}}",
+                    dataType: 'json',
+                    beforeSend: function () {
+                        $('select#sel_action_area').empty();
+                        blockElement($('body'));
+                    },
+                    success: function (data) {
+                        if (data.success && data.areas.length>0) {
+                            if (data.success && data.areas.length==1) {
+                                perform_piece_action(piece_id,actionType);
+                            }else{
+                                data.areas.forEach(function(area){
+                                    $('select#sel_action_area').append(`<option value="${area.id}">${area.en_name}</option>`)
+                                });
+                                $('select#sel_action_area').select2().trigger('change');
+                                $('input#foreman_action_area_piece_id').val(piece_id);
+                                $('input#foreman_area_action').val(actionType);
+                                $('div#foreman_action_area_modal').modal();
+                            }
+                        } else {
+                            showError("Error", data.message);
                         }
-                    } else {
-                        showError("Error", data.message);
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('body').unblock();
                     }
-                },
-                error: function () {
-                    showError('error', 'Unexpected error occurred');
-                },
-                complete: function () {
-                    $('body').unblock();
-                }
-            });
+                });
+            }else{
+                perform_piece_action(piece_id,actionType);
+            }
         })
 
         $('body').on('click', 'button.btn_preparation_qc,button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,button.btn_packing_qc,button.btn_storing_qc,button.btn_delivery_qc,button.btn_return_qc', function () {
@@ -673,7 +732,7 @@
                         if($('#pieces_table').length===1){
                             reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
                         }else if($('#piece_table').length===1){
-                            reloadPiecetable(data.pieces[0])
+                            $('input#piece_barcode').trigger('change');
                         }
                     }
                 },
@@ -686,10 +745,218 @@
             });
         });
 
+        $('button#btn_submit_foreman_action').click(function () {
+                let piece_id    = parseInt($('input#foreman_action_area_piece_id').val());
+                let action_type = $('input#foreman_area_action').val();
+                let area_id     = parseInt($('select#sel_action_area').val());
+                if(isNaN(piece_id) || action_type.length < 1 || isNaN(area_id)){
+                    showError('Error', "Invalid action data");
+                }else{
+                    perform_piece_action(piece_id,action_type,area_id);
+                    $('div#foreman_action_area_modal').modal('hide');
+                }
+        });
+
         $('body').on('click', function (e) {
             if((!$(e.target).hasClass('btn_options_popover')) &&(!$(e.target).parents('.btn_options_popover').length) && !$(e.target).hasClass('popover-content')){
                 $('button.btn_options_popover').popover('hide');
             }
         });
+
+        $('body').on('click','button.btn_options_popover',function(){
+            $('button.btn_options_popover').popover('hide');
+        });
+
+        $('body').popover(vSettingsPopover);
+
+        $('body').on('click','button.frm_del_vtype_submit',function () {
+            var clickedButton = $(this);
+            swal({
+                title: "هل تريد حقا حذف العنصر ؟",
+                text: "سيتم حذف العنصر نهائيا من النظام",
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: "حذف العنصر",
+                cancelButtonText: "إلغاء",
+                closeOnConfirm: false
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    clickedButton.closest('form').submit();
+                } else {
+                    return false;
+                }
+            });
+        });
+
+        $('body').on('click' , 'button.get_logs_btn',function(){
+            let piece_id    = $(this).data('piece_id');
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{route('pieces.logs')}}",
+                dataType: 'json',
+                type: 'POST',
+                data: {
+                    id: piece_id,
+                },
+
+                beforeSend: function() {
+                    $('table#piece_history_table tbody').empty();
+                    $('table#piece_history_table').DataTable().clear().destroy();
+                },
+                success: function(res) {
+                    $.each(res, function(i, item) {
+                        var $tr = $('<tr>').append(
+                            $('<td>').text(i+1),
+                            $('<td>').text(item.action_type ),
+                            $('<td>').text(item.action_description),
+                            $('<td>').text( item.user.name),
+                            $('<td>').text(item.action_date)
+                        ).appendTo('#history');
+                    });
+                    $('table#piece_history_table').DataTable();
+                    $('div#piece_history_modal').modal();
+                },
+                error: function() {
+                    showError('error','Unexpected error occurred');
+                },
+            });
+        });
+
+        $('body').on('click','a.btn_edit_single_piece',function(e){
+            e.preventDefault();
+            let url=$(this).attr('href');
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url,
+                dataType: 'json',
+                success: function(data){
+                    let piece = data.data.piece;
+                    $('#single_piece_id').val(piece.id);
+                    $('#revision_num').val(piece.revision);
+                    $('#quantity').val(1).attr('disabled',true);
+
+                    $('div#single_piece_modal').modal();
+                    $('#sp_job_id').val(piece.mark.building.zone.job.id).trigger('change',piece);
+
+                }, error:function(reject){
+                    showError('Error',reject.responseJSON.message)
+                }
+
+            })
+        });
+
+        $('#item_barcode_print').on('click', function() {
+            var divContents     = $('div#div_item_barcode_print').html();
+            var is_bar_printer  = $('input#prntr_type_barcode').is(':checked');
+            var a = window.open();
+            a.document.write('<html>');
+            a.document.write('<body>');
+            if(is_bar_printer){
+                a.document.write('<div>');
+                a.document.write(divContents);
+                a.document.write('</div>');
+            }else{
+                a.document.write('<table style="width: 100%;">');
+                for(rcount=1;rcount<=3;rcount++){
+                    a.document.write('<tr>');
+                    for(ccount=1;ccount<=3;ccount++){
+                        a.document.write('<td>');
+                        a.document.write(divContents);
+                        a.document.write('</td>');
+                    }
+                    a.document.write('</tr>');
+                }
+                a.document.write('</table>');
+            }
+            a.document.write('</body></html>');
+            a.document.close();
+            a.onafterprint = window.close;
+            a.print();
+        });
     });
+
+    function print_barcode(code){
+        $("div#item_barcode").empty();
+        new QRCode($("div#item_barcode")[0], code);
+        $('div#modal_barcode').modal();
+    }
+
+    function showPieceDetails(barcode,profName,profSize,length,area,weight,building,zone,job,parts){
+        let pieceParts = JSON.parse(decodeURIComponent(parts));
+        $('table#piece_details_table tbody tr:eq(0) td:eq(0)').html(barcode);
+        $('table#piece_details_table tbody tr:eq(0) td:eq(1)').html(profName);
+        $('table#piece_details_table tbody tr:eq(0) td:eq(2)').html(profSize);
+        $('table#piece_details_table tbody tr:eq(1) td:eq(0)').html(length);
+        $('table#piece_details_table tbody tr:eq(1) td:eq(1)').html(area);
+        $('table#piece_details_table tbody tr:eq(1) td:eq(2)').html(weight);
+        $('table#piece_details_table tbody tr:eq(2) td:eq(0)').html(building);
+        $('table#piece_details_table tbody tr:eq(2) td:eq(1)').html(zone);
+        $('table#piece_details_table tbody tr:eq(2) td:eq(2)').html(job);
+        $('button.btn_options_popover').popover('hide');
+        $('div#piece_details_modal').modal();
+
+        $('table#piece_parts_table tbody').empty();
+        $('table#piece_parts_table').DataTable().clear().destroy();
+        if(pieceParts.length>0){
+            pieceParts.forEach(function(part,idx){
+                $('table#piece_parts_table tbody').append(`
+                        <tr>
+                            <td >${idx+1}</td>
+                            <td >${part.building_part.name}</td>
+                            <td >${part.building_part.profile_size.name}</td>
+                            <td >${part.building_part.grade.name}</td>
+                            <td >${part.building_part.length.value}</td>
+                            <td >${part.building_part.weight}</td>
+                            <td >${part.quantity}</td>
+                        </tr>
+                    `);
+            });
+        }
+        $('table#piece_parts_table').DataTable();
+    }
+
+    function perform_piece_action(piece_id,actionType,area_id = null){
+        let dataObject = {
+            id: piece_id,
+            action: actionType
+        }
+        if(area_id!==null){
+            dataObject.area = area_id;
+        }
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: "{{ route('pieces.completeAction')}}",
+            dataType: 'json',
+            type: 'POST',
+            data: dataObject,
+            beforeSend: function () {
+                blockElement($('body'));
+            },
+            success: function (data) {
+                if (data.success) {
+                    showSuccess("Success", data.message);
+                    if ($('#pieces_table').length === 1) {
+                        reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
+                    } else if ($('#piece_table').length === 1) {
+                        $('input#piece_barcode').trigger('change');
+                    }
+                } else {
+                    showError("Error", data.message);
+                }
+            },
+            error: function () {
+                showError('error', 'Unexpected error occurred');
+            },
+            complete: function () {
+                $('body').unblock();
+            }
+        });
+    }
 </script>

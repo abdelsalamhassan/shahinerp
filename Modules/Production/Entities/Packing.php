@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Entities;
 
+use App\Models\Store3\BoardOut;
 use App\Models\Store4\MetalOut;
 use App\Models\Store4\NonMetalOut;
 use Illuminate\Database\Eloquent\Model;
@@ -40,12 +41,13 @@ class Packing extends Model
         return $this->belongsToMany(NonMetalOut::class,$database.'.accessory_packing','packing_id','accessory_id')
             ->withTimestamps()->withPivot(['id','issue_quantity','item_type','qc_status_id','accessory_qc_check_by'])->wherePivot('deleted_at',null)->wherePivot('item_type','Non Metal');
     }
-//    public function sandwichPanel()
-//    {
-//        $database = $this->getConnection()->getDatabaseName();
-//        return $this->belongsToMany(::class,$database.'.sandwich_panel_packing','packing_id','item_id')
-//            ->withTimestamps()->withPivot(['id','issue_quantity','qc_status_id','item_qc_check_by'])->wherePivot('deleted_at',null);
-//    }
+
+    public function sandwichPanels()
+    {
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(BoardOut::class,$database.'.sandwich_panel_packing','packing_id','item_id')
+            ->withTimestamps()->withPivot(['id','issue_quantity','qc_status_id','item_qc_check_by'])->wherePivot('deleted_at',null);
+    }
 
 
     public function deliveries()

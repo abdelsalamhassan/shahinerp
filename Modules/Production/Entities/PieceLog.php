@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
-class Log extends Model
+class PieceLog extends Model
 {
     // use SoftDeletes;
     protected $guarded = [];

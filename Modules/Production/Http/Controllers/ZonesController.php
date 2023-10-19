@@ -2,27 +2,72 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Length;
 use Modules\Production\Entities\Zone;
+use Modules\Production\Http\Requests\UpdateZoneRequest;
+use Modules\Production\Http\Requests\ZoneRequest;
+use Modules\Production\Http\Requests\ZonesByJobRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class ZonesController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse
      */
-    public function index()
+    public function index(Request $request)
     {
         if (!Auth::user()->hasPermission('Zones', 'Read') && !Auth::user()->hasPermission('Zones', 'Create')) {
             abort(403);
         }
-        $jobs  = Job::with('contract.customer')->latest()->get();
-        $zones = Zone::with('buildings','job.contract.customer')->latest()->get();
-        $pageTitle  = 'Zones';
+        $pageTitle= __('production::production.all_zones');
+        $jobs  = Job::all();
+        $zones = Zone::with('user','buildings','job.contract.customer');
+        $isSystemAdmin = Auth::user()->isSystemAdmin();
+        if($isSystemAdmin){
+            $zones->withTrashed();
+        }
+        if($request->ajax()){
+            return DataTables::of($zones)
+                ->addColumn('options',function ($row){
+                    if ($row->trashed()) {
+                        return '
+                        <form class="inline-block frm_restore_item" method="post" action="'.route('zone.restore', $row->id).'" >'
+                            . csrf_field()
+                            . method_field('put') . '
+                            <button type="button"  class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_restore_item" title="Restore Record">
+                             <i class="fa fa-refresh"></i>
+                            </button>
+                        </form>';
+                    } else {
+                        return '
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_zone_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              ' . '
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="' . route('zone.delete', ['id' => $row->id]) . '" >'
+                            . csrf_field()
+                            . method_field('delete') . '
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>';
+                    }
+                })
+                ->setRowClass(function ($job) {
+                    return $job->trashed()? 'trashed' : '';
+                })
+                ->rawColumns(['options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('production::zones.index',compact('pageTitle','zones','jobs'));
     }
 
@@ -31,23 +76,25 @@ class ZonesController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(ZoneRequest $request)
     {
+
         if (!Auth::user()->hasPermission('Zones', 'Create')) {
             abort(403);
         }
-        $request->validate([
-            'job_id' => 'required|exists:jobs,id',
-            'name' => 'required|min:3'
-        ]);
-        $duplicate = Zone::where([
+
+        $duplicate = Zone::withTrashed()->where([
             ['job_id', $request->job_id],
             ['name', $request->name]])->first();
 
        if($duplicate){
-            return back()->withErrors(['error'=>'You already added this zone before, for this Job.']);
+           return response()->json([
+               'success'   => false,
+               'status'    => 500,
+               'message'   =>  $duplicate->trashed()?__('Cannot re add a removed zone, kindly contact system admin'):'You already added this zone before, for this Job',
+           ],500);
         }
-
+        try {
         $zone = Zone::create([
             'job_id' => request('job_id'),
             'name' =>request('name'),
@@ -55,10 +102,29 @@ class ZonesController extends Controller
         ]);
 
         if ($zone) {
-            return back()->with(['success_msg' => 'Zone has been created successfully']);
-        }
-        return back()->withErrors(['msg' => 'Failed to create Zone']);
-
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('production::production.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('production::production.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+        Log::error($e->getMessage());
+        return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            'message'   => __('production::production.add_failed'),
+        ],500);
+    }
     }
 
     /**
@@ -66,15 +132,16 @@ class ZonesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Request $request)
     {
+
         if (!Auth::user()->hasPermission('Zones', 'Update')) {
             abort(403);
         }
-        $pageTitle = "Edit Zone";
-        $jobs  = Job::with('contract.customer')->latest()->get();
-        $zone = Zone::findOrFail($id);
-        return view('production::zones.edit',compact(['zone','pageTitle','jobs']));
+
+        $zone_id = Zone::with('job.contract.customer','buildings')->find($request->id);
+            return response()->json($zone_id);
+
     }
 
     /**
@@ -83,35 +150,63 @@ class ZonesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, Zone $zone)
+    public function update(UpdateZoneRequest $request)
     {
+
         if (!Auth::user()->hasPermission('Zones', 'Update')) {
             abort(403);
         }
-        $request->validate([
-            'job_id' => 'required|integer|exists:jobs,id',
-            'name'=>'required|min:3'
-        ]);
 
+        $zone= Zone::find($request->zone_id);
         if($zone->job_id == $request->job_id && $zone->name == $request->name){
-            return back()->withErrors(['error'=>'You have no changes to be applied to zone']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   =>  __('You have no changes to be applied to zone'),
+            ],500);
+
         }
 
         $duplicateZone = Zone::where('job_id', $request->job_id)->where('name', $request->name)->first();
 
         if($duplicateZone){
-            return back()->withErrors(['error'=> 'You already added this zone before.']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   =>  __('You already added this zone before.'),
+            ],500);
         }
 
         $zone->job_id = $request->job_id;
         $zone->name= $request->name;
         $zone->updated_by= auth()->user()->id;
-
-        if($zone->save()){
-            return redirect(route('zones.index'))->with(['success_msg'=>"Zone has been updated"]);
-        }
-
-        return back()->withErrors(["error"=>"Failed To Update Zone"])->withInput();
+        try {
+            if ($zone->save()) {
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   => __('production::production.updated_successfully'),
+                    ],200);
+                }else {
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية التعديل'],
+                        'message'   =>  __('production::production.update_failed'),
+                    ],500);
+                }
+            }catch (\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'message'   => __('production::production.update_failed'),
+                ],500);
+            }
     }
 
     /**
@@ -119,32 +214,99 @@ class ZonesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function delete($id)
+    public function delete(Request $request)
     {
+
         if (!Auth::user()->hasPermission('Zones', 'Delete')) {
             abort(403);
         }
-        $zone= Zone::findOrFail($id);
+        $zone= Zone::find($request->id);
+        if (!$zone) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => __('Zone not Found'),
+            ],500);
+        }
         $buildings = $zone->buildings;
         if(count($buildings)){
-            return back()->withErrors(['error'=>"Cannot delete Zone with existing buildings"]);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => __('Cannot delete Zone with existing buildings'),
+            ],500);
+        }
+         try {
+                if($zone->delete()) {
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   =>  __('production::production.deleted_successfully'),
+                    ],200);
+                }else {
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الحذف'],
+                        'message'   => __('production::production.delete_failed'),
+                    ],500);
+                }
+            }catch (\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                ],500);
+            }
         }
 
-        if($zone->delete())
-        {
-            return back()->with('success_msg','Zone has been deleted successfully');
-        }
-        return back()->withErrors(['error'=>'Failed to delete Zone']);
-    }
+    public function getZonesByJob(ZonesByJobRequest $request){
 
-    public function getZonesByJob(Request $request){
         if (!Auth::user()->hasPermission('Zones', 'Read')) {
             abort(403);
         }
-        $request->validate([
-            'id'=>'required|integer|exists:jobs'
-        ]);
-
         return Job::find($request->id)->zones;
+    }
+
+    public function restore(Request $request,$id)
+    {
+        if (!Auth::user()->isSystemAdmin()) {
+            abort(403);
+        }
+        $zone = Zone::onlyTrashed()->find($id);
+        if (!$zone) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Deleted job not found'),
+            ],500);
+        }
+        try {
+            if ($zone->restore()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __(' Deleted job has been restored successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [],
+                    'message'   => __('Failed to restore deleted job'),
+                ],400);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+            ],500);
+        }
     }
 }

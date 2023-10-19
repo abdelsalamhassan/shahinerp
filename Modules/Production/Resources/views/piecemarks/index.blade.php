@@ -1,96 +1,50 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row -->
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Add New Piece Mark</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap">
-                            @include('production::piecemarks.add')
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /Form Row -->
-
     <!-- DataTable Row -->
     <div class="row">
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
+
                 <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Piece Marks</h6>
+                    <div class="pull-right">
+                        <a href="javascript:void(0)" class="btn btn-primary fa fa-plus" id="addPieceMark" data-toggle="collapse"   aria-expanded="true">
+                            {{__('production::production.add_new_pieceMark')}}</a>
+                    </div>
+                    <div class="pull-left"  >
+                        <label class="panel-title txt-dark">{{__('production::production.all_pieceMarks')}}</label>
                     </div>
                     <div class="clearfix"></div>
                 </div>
+
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="tbl_pieceMark" class="table table-condensed table-hover table-bordered data-table display txt-center" >
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>Mark Name</th>
-                                        <th>Building</th>
-                                        <th>Profile Name</th>
-                                        <th>Profile Size</th>
-                                        <th>Length</th>
-                                        <th>Area</th>
-                                        <th>Weight</th>
-                                        <th>Options</th>
+                                        <th>id</th>
+                                        <th>{{__('production::production.job')}}</th>
+                                        <th>{{__('production::production.zone')}}</th>
+                                        <th>{{__('production::production.building')}}</th>
+                                        <th>{{__('production::production.profile_name')}}</th>
+                                        <th>{{__('production::production.profile_size')}}</th>
+                                        <th>{{__('production::production.length')}}</th>
+                                        <th>{{__('production::production.mark_name')}}</th>
+                                        <th>{{__('production::production.count')}}</th>
+                                        <th>{{__('production::production.area')}}</th>
+                                        <th>{{__('production::production.weight')}}</th>
+                                        <th>{{__('production::production.painting')}}</th>
+                                        <th>{{__('production::production.galvanization')}}</th>
+                                        <th>{{__('production::production.fit-Up')}}</th>
+                                        <th>{{__('production::production.created_by')}}</th>
+                                        <th>{{__('production::production.created_at')}}</th>
+                                        <th>{{__('production::production.options')}}</th>
                                     </tr>
                                     </thead>
-
                                     <tbody>
-                                    @foreach( $pieceMarks as $mark)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td style="direction: ltr;">{{$mark->name}}</td>
-                                            <td>{{$mark->building->name}}</td>
-                                            <td>{{$mark->profileName->name}}</td>
-                                            <td>{{$mark->profileSize->name}}</td>
-                                            <td>{{$mark->length}}</td>
-                                            <td>{{$mark->area}}</td>
-                                            <td>{{$mark->weight}}</td>
-
-
-                                            <td>
-                                                <a href="{{route('pieceMarks.edit',$mark->id)}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('pieceMarks.destroy',$mark->id)}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-
                                     </tbody>
                                 </table>
                             </div>
@@ -101,25 +55,618 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+         {{--        Add New Piece Mark   --}}
+    <div class="modal fade" id="pieceMarkModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog  ">
+            <div class="modal-content modal-lg">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title" id="modalHeading"></h5>
+                </div>
+                <!--  <div class="modal-body" > --!>
+                      <!-- Form Row -->
+                <div class="row" style="margin: auto;">
+                    <div class="col-md-12">
+                        <div class="panel panel-default card-view border-panel">
+                            <div class="refresh-container">
+                                <div class="la-anim-1"></div>
+                            </div>
+                            <div>
+                                <div class="panel-body">
+
+                                    <div class="form-wrap">
+                                        <div class="form-body">
+                                            <form id="pieceMarkForm"  method="post" role="form">
+                                                @csrf
+                                                <div class="row">
+                                                    <input type="hidden" name="pieceMark_id" id="pieceMark_id" class="form-control">
+
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                        <select name="job_id" id="job_id" class="optional" required>
+                                                            <option value=""></option>
+                                                            @forelse($jobs as $job)
+                                                                <option value="{{$job->id}}" @if($job->id == old('job_id')) selected @endif>{{ $job->contract->Name }}</option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{__('Zone Name')}}
+                                                            <!--                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Zone" id="add_zone_btn"></i>-->
+                                                        </label>
+                                                        <select name="zone_id" id="zone_id" class="optional" required>
+                                                            <option value=""></option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group  col-md-3">
+                                                        <label class="control-label mb-10 text-left">{{__('production::production.building_name')}}</label>
+                                                        <select name="building_id" id="building_id" class="optional" required>
+                                                            <option value=""></option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="form-group  col-md-3">
+                                                        <label class="control-label mb-10 text-left">{{__('production::production.profile_name')}}</label>
+                                                        <select name="profile_name_id" id="profile_name_id" class="optional" required>
+                                                            <option value=""></option>
+                                                            @forelse($profileNames as $profile)
+                                                                <option value="{{$profile->id}}" >
+                                                                    {{ $profile->name }}
+                                                                </option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="form-group  col-md-3">
+                                                        <label class="control-label mb-10 text-left">{{__('production::production.profile_size')}}</label>
+                                                        <select name="profile_size_id" id="profile_size_id" class="optional" required>
+                                                            <option value=""></option>
+                                                            @forelse($profileSizes as $size)
+                                                                <option value="{{$size->id}}">
+                                                                    {{ $size->name }}
+                                                                </option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="form-group  col-md-3">
+                                                        <label class="control-label mb-10 text-left">{{__('production::production.length (mm/Piece)')}}</label>
+                                                        <select name="length_id" id="length_id" class="optional" required>
+                                                            <option value=""></option>
+                                                            @forelse($lengths as $length)
+                                                                <option value="{{$length->id}}">
+                                                                    {{ $length->value }}
+                                                                </option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="form-group col-md-3">
+                                                        <label class="control-label mb-10 text-left">{{__('production::production.mark_name')}}</label>
+                                                        <input  name="name" type="text" id="name" class="form-control input-sm" value="{{ old('name') }}" required>
+                                                    </div>
+
+                                                    <div class="form-group col-md-3">
+                                                        <label class="control-label mb-10 text-left">{{__('production::production.area (M2/Piece)')}}</label>
+                                                        <input id="area" name="area" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('area')}}" required>
+                                                    </div>
+
+                                                    <div class="form-group col-md-3">
+                                                        <label class="control-label mb-10 text-left">{{__('production::production.weight (KG/Piece)')}}</label>
+                                                        <input id="weight" name="weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('weight') }}" required>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="form-group  mt-30 mr-30">
+                                                        <label class="control-label text-right block pull-left" style="margin-right: 15px;">
+                                                            <ul>
+                                                                <li class="list-group-item node-permissions_treeview">
+                                                                    <input name="is_painted" type="checkbox" id="is_painted" value="1">
+                                                                    {{ __('production::production.need_painting') }}
+                                                                </li>
+                                                            </ul>
+                                                        </label>
+                                                    </div>
+
+                                                    <div class="form-group  mt-30 mr-30 ">
+                                                        <label class="control-label text-right block pull-left" style="margin-right: 20px;">
+                                                            <ul>
+                                                                <li class="list-group-item node-permissions_treeview">
+                                                                    <input name="is_galvanized" type="checkbox" id="is_galvanized" value="1">
+                                                                    {{ __('production::production.need_galvanization') }}
+                                                                </li>
+                                                            </ul>
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-group  mt-25 mr-30" >
+                                                        <label class="control-label text-right block pull-left" style="margin-right: 20px;">
+                                                            <ul>
+                                                                <li class="list-group-item node-permissions_treeview">
+                                                                    <input name="is_fitup" type="checkbox" id="is_fitup" value="1">
+                                                                    {{ __('production::production.need_fit-Up') }}
+                                                                </li>
+                                                            </ul>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" form="pieceMarkForm" id="saveBtn"
+                            class="btn btn-primary fa fa-plus">
+                    </button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{{--         Add New Mark Part     --}}
+    <div class="modal fade" id="markPartModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title" id="modalPartHeading"></h5>
+                </div>
+                <div class="row" style="margin: auto;">
+                    <div class="col-md-12">
+                        <div class="panel panel-default card-view border-panel">
+                            <div class="refresh-container">
+                                <div class="la-anim-1"></div>
+                            </div>
+                            <div>
+                                <div class="panel-body">
+                                    <div class="form-wrap">
+                                        <div class="form-body">
+                                            <form id="markPartForm"  method="post" role="form">
+                                                @csrf
+                                                <input type="hidden" name="part_mark_id" id="part_mark_id" value="" />
+                                                <div class="row">
+                                                    <div class="form-group  col-md-8">
+                                                        <label class="control-label mb-10 text-left">{{__('Part Name')}}</label>
+                                                        <select name="part_id" id="part_id" class="optional" required>
+                                                            <option value=""></option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{__('Part Quantity')}}</label>
+                                                        <input id="part_quantity" name="part_quantity" type="number" min="1" step="1" class="form-control input-sm" value="1" required>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <hr />
+
+                                        <table id="mark_parts_table" class="table table-condensed table-hover table-bordered display txt-center dataTable" style="width: 100%;" >
+                                            <thead>
+                                            <tr>
+                                                <th class="bg-primary txt-light">{{__('#')}}</th>
+                                                <th class="bg-primary txt-light">{{__('Name')}}</th>
+                                                <th class="bg-primary txt-light">{{__('Profile')}}</th>
+                                                <th class="bg-primary txt-light">{{__('Grade')}}</th>
+                                                <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
+                                                <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
+                                                <th class="bg-primary txt-light">{{__('Quantity')}}</th>
+                                                <th class="bg-primary txt-light">{{__('Options')}}</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" id="savePartBtn" form="markPartForm"
+                            class="btn btn-primary fa fa-plus">
+                    </button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
+        function drawPartsTable(markParts) {
+            $('table#mark_parts_table tbody').empty();
+            $('table#mark_parts_table').DataTable().clear().destroy();
+            if (markParts.length > 0) {
+                markParts.forEach(function (part, idx) {
+                    $('table#mark_parts_table tbody').append(`
+                        <tr>
+                            <td >${idx + 1}</td>
+                            <td >${part.building_part.name}</td>
+                            <td >${part.building_part.profile_size.name}</td>
+                            <td >${part.building_part.grade.name}</td>
+                            <td >${part.building_part.length.value}</td>
+                            <td >${part.building_part.weight}</td>
+                            <td >${part.quantity}</td>
+                            <td >
+                         <form class="inline-block frm_del_vClassification" method="POST" action="{{route('partMarks.destroyPart','')}}/${part.id}">
+                                     @csrf
+                                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit btn_submit_del_part">
+                                     <i class="fa fa-trash"></i>
+                                    </button>
+                               </form>
+                        </td>
+                        </tr>
+                    `);
+                });
+            }
+            $('table#mark_parts_table').DataTable();
+        }
+
         $(document).ready(function(){
-            $('button.frm_del_vtype_submit').click(function(){
+            $.ajaxSetup({
+                headers:{
+                    'X-CSRF-TOKEN':$('meta[name= "csrf-token"]').attr('content')
+                }
+            });
+
+            $('#job_id').change(function(e,building) {
+                var job_id = parseInt($(this).val());
+                if(isNaN(job_id) || job_id<1){
+                    return false;
+                }
+                $("#zone_id").empty().append("<option><option/>");
+                $.ajax({
+                    url: "{{ route('zones.byJob')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: job_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#zone_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(building)!=="undefined")
+                            $('#zone_id').val(building.zone_id).trigger('change',building.id)
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+
+            $('#zone_id').change(function(e,building_id) {
+                var zone_id = parseInt($(this).val());
+                if(isNaN(zone_id) || zone_id<1){
+                    return false;
+                }
+                $("#building_id").empty().append("<option><option/>");
+                $.ajax({
+                    url: "{{ route('buildings.byZone')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: zone_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#building_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+
+                        if(typeof(building_id)!=="undefined")
+                            $('#building_id').val(building_id).trigger('change')
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+
+
+            $('#addPieceMark').click(function () {
+                $('#pieceMarkForm')[0].reset();
+                $('input#pieceMark_id').val('');
+                $('select#building_id').trigger('change');
+                $('select#profile_name_id').trigger('change');
+                $('select#profile_size_id').trigger('change');
+                $('select#length_id').trigger('change');
+                $("#modalHeading").html("{{__('production::production.add_new_pieceMark')}}");
+                $("#saveBtn").html(" {{__('production::production.add_data')}}");
+                $('#pieceMarkModel').modal('show');
+            });
+
+            $('#pieceMarkForm').submit(function (e) {
+                e.preventDefault();
+                // let jobForm = $(this);
+                var formData = new FormData($('#pieceMarkForm')[0]);
+                let pieceMark_id = parseInt($('input#pieceMark_id').val());
+                // check if had value assign to method PUT ( update route )
+                if (!isNaN(pieceMark_id) && pieceMark_id > 0) {
+                    formData.append('_method', 'PUT');
+                }
+                console.log(pieceMark_id);
+
+                $.ajax({
+                    data:formData, //get all values from Form and then pass this Form to URL.
+                    url: (!isNaN(pieceMark_id)) && pieceMark_id > 0 ? '{{ route('pieceMark.update')}}' : "{{ route('pieceMark.store') }}",
+                    type:"POST",
+                    dataType:'json',
+                    processData: false,
+                    contentType: false,
+                    cache: false,
+                    success: function (data) {
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                        }
+                        $('#pieceMarkForm').each(function () {
+                            $('input#pieceMark_id').val('');
+                            this.reset();
+                            //this condition for hidding Form after Updating data.
+                            if(!isNaN(pieceMark_id) && pieceMark_id >0)
+                            {
+                                $('#pieceMarkModel').modal('hide');
+                            }
+                        });
+                        pieceMarkTbl.draw();
+                    },
+                    error: function (error) {
+                        var err = JSON.parse(error.responseText);
+                        if (typeof err.errors[0] !== "undefined")
+                            showError('error', err.errors[0]);
+                        else
+                            showError('error', err.message);
+                    },
+                });
+            });
+
+
+
+            $('body').on('click','.btn_add_mark_part',function () {
+                $('#markPartForm')[0].reset();
+                $('#markPartForm').attr('action',$(this).data('url'));
+                let mark_id = $(this).data('id');
+                $('#part_mark_id').val(mark_id);
+                $('#part_id').empty().append($('<option>'));
+                $("#modalPartHeading").html("{{__('production::production.add_new_pieceMark')}}");
+                $("#savePartBtn").html(" {{__('production::production.add_data')}}");
+                $.ajax({
+                    url: '{{url('production/pieceMarks/getBuildingParts')}}/'+mark_id,
+                    dataType:'json',
+                    success: function (data) {
+                        $.each(data.buildingParts, function(key, value) {
+                            $('#part_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+
+                        drawPartsTable(data.markParts);
+                    },
+                    error: function (error) {
+                        showError('error', "unexpected error occurred");
+                    },
+                });
+                $('#markPartModel').modal('show');
+            });
+
+            $('#markPartForm').submit(function (e) {
+                e.preventDefault();
+                var partFormData = new FormData($('#markPartForm')[0]);
+
+                $.ajax({
+                    data:partFormData, //get all values from Form and then pass this Form to URL.
+                    url: '{{route('partMarks.addNewPart')}}' ,
+                    type:"POST",
+                    dataType:'json',
+                    processData: false,
+                    contentType: false,
+                    cache: false,
+                    success: function (data) {
+                        if (data.success) {
+                            drawPartsTable(data.data.markParts);
+                            showSuccess("Success", data.message);
+                        }
+                    },
+                    error: function (error) {
+                            showError('error', error.responseJSON.message);
+                    },
+                });
+            });
+
+            let pieceMarkTbl =  $('table#tbl_pieceMark').DataTable({
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend:    'copyHtml5',
+                        text:      '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend:    'excelHtml5',
+                        text:      '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function ( win ) {
+                            $(win.document.body)
+                                .css( 'font-size', '10pt' )
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function ( e, dt, button, config ) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob( [ JSON.stringify( data ) ] ),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend:    'colvis',
+                        colvis: 'Change columns',
+                        columnText: function ( dt, idx, title ) {
+                            return (idx+1)+': '+title;
+                        },
+                        text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                serverSide:true,
+                processing:true,
+
+                ajax:window.location.href,
+                columns:[
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+                    {data:'id',name:'id',visible:false},
+                    {data:'building.zone.job.contract.Name',name:'building.zone.job.contract.Name'},
+                    {data:'building.zone.name',name:'building.zone.name'},
+                    {data:'building.name',name:'building.name'},
+                    {data:'profile_name.name',name:'profileName.name'},
+                    {data:'profile_size.name',name:'profileSize.name'},
+                    {data:'length.value',name:'length.value'},
+                    {data:'name',name:'name'},
+                    {data:'pieces_count',name:'pieces_count'},
+                    {data:'area',name:'area'},
+                    {data:'weight',name:'weight'},
+                    {data:'is_painted',name:'is_painted'},
+                    {data:'is_galvanized',name:'is_galvanized'},
+                    {data:'is_fitup',name:'is_fitup'},
+                    {data:'user.name',name:'user.name'},
+                    {data:'created_at',name:'created_at'},
+                    {data:'options',name:'options'},
+                ],
+                order: [[ 1, "desc" ]]
+            });
+
+            // Get Data For One Record To Update It
+            $('table#tbl_pieceMark').on('click', ".edit_pieceMark_btn", function () {
+                var currentID = pieceMarkTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $("#modalHeading").html("{{__('production::production.edit_pieceMark')}}");
+                $("#saveBtn").html("{{__('production::production.update')}}");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('pieceMark.edit')}}",
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        id: currentID,
+                    },
+                    beforeSend: function () {
+                        blockElement($('body'));
+                    },
+                    success: function (data) {
+                        $('input#pieceMark_id').val(data.id);
+                        $('select#job_id').val(data.building.zone.job_id).trigger('change',data.building);
+                        // $('select#building_id').val(data.building_id).trigger('change',data.building.zone);
+                        $('select#profile_name_id').val(data.profile_name_id).trigger('change');
+                        $('select#profile_size_id').val(data.profile_size_id).trigger('change');
+                        $('select#length_id').val(data.length_id).trigger('change');
+                        $('input#name').val(data.name);
+                        $('input#area').val(data.area);
+                        $('input#weight').val(data.weight);
+                        $('input#is_painted').prop('checked',data.is_painted);
+                        $('input#is_galvanized').prop('checked',data.is_galvanized);
+                        $('input#is_fitup').prop('checked',data.is_fitup);
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
+
+                $('div#pieceMarkModel').modal();
+            });
+
+            $('body').on('click', 'button.frm_del_vClassification_submit', function () {
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: "{{__('production::production.delete_element')}}",
+                    text: "{{__('production::production.remove_element_completely')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: "{{__('production::production.remove_element')}}",
+                    cancelButtonText: "{{__('production::production.cancel')}}",
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
-                        clickedButton.closest('form').submit();
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success',data.message);
+                                if($(clickedButton).hasClass('btn_submit_del_part')){
+                                    drawPartsTable(data.data.markParts);
+                                }else{
+                                    pieceMarkTbl.draw(); //Make automatic refresh for yajra table in index page after
+                                }
+                            },
+                            error: function (error) {
+                                if(typeof error.responseJSON.message !== "undefined"){
+                                    showError('error', error.responseJSON.message);
+                                }else{
+                                    showError('error', 'Unexpected error occurred');
+                                }
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
                     }else{
                         return false;
                     }
@@ -128,3 +675,5 @@
         });
     </script>
 @endsection
+
+

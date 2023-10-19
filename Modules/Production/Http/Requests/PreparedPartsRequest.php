@@ -1,0 +1,46 @@
+<?php
+
+namespace Modules\Production\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class PreparedPartsRequest extends FormRequest
+{
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        return [
+            'job_id' =>[
+                'bail',
+                'required',
+                'integer' ,
+                'exists:jobs,id'
+            ],
+            'part_id'=>[
+                'required',
+                'integer' ,
+                'exists:building_parts,id'
+            ] ,
+            'quantity'=>[
+                'required',
+                'integer',
+                'min:1'
+            ]
+        ];
+    }
+
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+}

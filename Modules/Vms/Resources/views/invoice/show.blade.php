@@ -245,7 +245,6 @@
                 <div class="panel-heading">
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.items_invoice_number')}} {{$purchaseInvoice->invoice_number}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{__('vms::vehicle.for_supplier')}} {{$purchaseInvoice->supplier->supplier_name }}</h6>
-
                     </div>
                      <div class="pull-right">
                          @if(!$purchaseInvoice->is_saved)
@@ -297,7 +296,6 @@
                                                         <th>{{__('vms::vehicle.item_type')}}</th>
                                                         <th>{{__('vms::vehicle.part_number')}}</th>
                                                         <th>{{__('vms::vehicle.trade_mark')}}</th>
-                                                        {{--<th>{{__('vms::vehicle.item_description')}}</th>--}}
                                                         <th>{{__('vms::vehicle.unit')}}</th>
                                                         <th>{{__('vms::vehicle.quantity')}}</th>
                                                         <th>{{__('vms::vehicle.unit_price')}} </th>
@@ -309,8 +307,6 @@
                                                         <th>{{__('vms::vehicle.request_number')}}</th>
                                                         <th>{{__('vms::vehicle.purchase_for')}}</th>
                                                         <th>{{__('vms::vehicle.notes')}}</th>
-                                                        {{--<th>{{__('vms::vehicle.added_by')}}</th>--}}
-                                                        {{--<th>{{__('vms::vehicle.added_date')}}</th>--}}
                                                         <th>{{__('vms::vehicle.options')}}</th>
                                                     </tr>
                                                     </thead>
@@ -478,9 +474,7 @@
             </div>
         </div>
     </div>
-
     <!-- /DataTable Row -->
-
 
     <!-- Add Discount Modal -->
     <div id="modal_add_discount" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
@@ -493,7 +487,6 @@
                 <div class="modal-body">
                     <div class="form-wrap form-inline">
                         <form id="addDiscountForm" action="" method="post">
-                        {{--<form action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/addDiscount" method="post">--}}
                             @csrf
                             <div class="row">
                                 <div class="form-group col-md-6">
@@ -1084,34 +1077,6 @@
                                 showError('error', err.message);
                         },
                     });
-               // }
-
-                {{--$.ajax({--}}
-                    {{--headers: {--}}
-                        {{--'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
-                    {{--},--}}
-                    {{--url,--}}
-                    {{--type: "POST",--}}
-                    {{--dataType: 'json',--}}
-                    {{--success: function (data) {--}}
-                        {{--if (data.success) {--}}
-                           {{--// $('#saveInvoiceForm').remove();--}}
-                           {{--// $('#saveInvoiceForm')[0].reset();--}}
-                            {{--showSuccess("Success", data.message);--}}
-                           {{--setTimeout(()=>{--}}
-                               {{--window.location.href="{{url('vms/PurchaseInvoices/')}}"--}}
-                           {{--},3000);--}}
-                        {{--}--}}
-                    {{--},--}}
-                    {{--error: function (error) {--}}
-                        {{--var err = JSON.parse(error.responseText);--}}
-                        {{--if (typeof err.errors[0] !== "undefined")--}}
-                            {{--showError('error', err.errors[0]);--}}
-                        {{--else--}}
-                            {{--showError('error', err.message);--}}
-                    {{--},--}}
-                {{--});--}}
-
             });
 
                 $('body').on('click', 'button.frm_del_vClassification_submit', function () {

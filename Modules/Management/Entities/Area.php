@@ -6,7 +6,6 @@ use Modules\Production\Entities\Piece;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Maintenance\Entities\MaintenanceMachine;
-use Modules\Production\Entities\Foreman;
 
 class Area extends Model
 {
@@ -34,7 +33,7 @@ class Area extends Model
     }
 
     public function foremen(){
-        return $this->hasMany(Foreman::class);
+        return $this->belongsToMany(Foreman::class)->withTimestamps();
     }
     public function pieces(){
         return $this->hasMany(Piece::class);

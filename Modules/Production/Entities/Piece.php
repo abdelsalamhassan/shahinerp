@@ -35,6 +35,10 @@ class Piece extends Model
         return $this->belongsTo(User::class,'created_by');
     }
 
+    public function qcLog(){
+        return $this->hasMany(QcLog::class , 'item_id');
+    }
+
     /******** Preparation Actions ********/
     public function preparationUser()
     {
@@ -248,12 +252,17 @@ class Piece extends Model
     }
 
     public function logs(){
-        return $this->hasMany(log::class,'loggable_id');
+        return $this->hasMany(PieceLog::class,'loggable_id');
     }
 
     public function piecesRetrieves()
     {
         return $this->hasMany(PieceRetrieve::class);
+    }
+
+    public function parts()
+    {
+        return $this->hasMany(PiecePart::class);
     }
 
 //    public function deliveryPieces()

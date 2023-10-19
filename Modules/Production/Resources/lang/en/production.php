@@ -37,6 +37,23 @@
     'Open'                  => 'Open',
     'Update'                => 'Update',
     'Edit Arrival'          =>'Edit Arrival',
+    'All Jobs'              => 'All Jobs',
+    'Add Job'               => 'Add Job',
+    'Job Name'              => 'Job Name',
+    'Customer Name'         => 'Customer Name',
+    'Select Project'        => 'Select Project',
+
+    ///////////Building//////////////////
+    'All Buildings'          => 'All Buildings',
+    'Add Building'          => 'Add Building',
+    'Insert New Building'   => 'Insert New Building',
+    'Building Name'         => 'Building Name' ,
+    'Job'                   => 'Job',
+    'Zone'                  => 'Zone',
+    'Building'              => 'Building',
+
+
+
 
 
     //pieces delivered
@@ -46,8 +63,8 @@
     'Select Building'       => 'Select Building',
     'Show'                  => 'Show',
     'Items of delivery'     => 'Items of delivery',
-    'for Job'               => 'for Job',              
-             
+    'for Job'               => 'for Job',
+
      //table of pieces
     'Code'                  => 'Code',
     'Mark Name'             => 'Mark Name',
@@ -55,7 +72,6 @@
     'Size'                  => 'Size',
     'Length'                => 'Length',
     'Area'                  => 'Area',
-    'Weight'                => 'Weight',
     'Qc Action'             => 'Qc Action',
     'Save Deliveries'       => 'Save Deliveries',
 
@@ -73,8 +89,9 @@
     'download' => 'Download',
     'created_by' => 'Created By',
     'created_at' => 'Created At',
-    'delete_element' => 'Are You Really want to delete the item?',
-    'remove_element' => 'Element will be completely Removed',
+    'delete_element' => 'Are You Sure You want to delete This Item?',
+    'remove_element_completely' => 'Element will be Removed Completely',
+    'remove_element' => 'Remove Element',
     'job_name' => 'Job Name',
     'customer_name' => 'Customer Name',
     'vehicle_plate' => 'Vehicle Plate',
@@ -94,6 +111,14 @@
     'name_of_qc' => 'Name OF Q.C',
     'signature_of_qc' => 'Signature OF Q.C',
     'name&signature' => 'Name & Signature',
+    'added_successfully'      => 'Added Successfully',
+    'add_failed'              => 'Failed To Add',
+    'updated_successfully'    => 'Updated Successfully',
+    'update_failed'           => 'Failed To Update',
+    'deleted_successfully'    => 'Deleted Successfully',
+    'delete_failed'           => 'Failed To Delete',
+    'close'                   => 'Close',
+
 
 
     //Retrieve
@@ -107,9 +132,7 @@
     'weight_on_load' => 'Weight ON Load',
     'return_date' => 'Return Date',
     'departure_date' => 'Departure Date',
-    'arrival_date' => 'Arrival Date',
     'driver_and_vehicle' => 'Driver And Vehicle',
-    'company' => 'Company',
     'customer' => 'Customer',
     'customer_vehicle_plate' => 'Customer Vehicle',
     'customer_driver' => 'Customer Driver',
@@ -125,6 +148,7 @@
     'actual_weight' => 'Actual Weight',
     'notes' => 'Notes',
 
+
     //PiecesRetrieve
     'piecesRetrieves' => 'PiecesRetrieves',
     'adding_new_piecesRetrieve' => 'Adding New PiecesRetrieves',
@@ -134,7 +158,7 @@
     'items_of_retrieve' => 'Items OF Retrieve',
     'for_job' => 'For Job',
     'barCode' => 'BarCode',
-    'mark_name' => 'Mark Name',
+    'mark_name' => 'Mark Number',
     'profile' => 'Profile',
     'size' => 'Size',
     'length' => 'Length',
@@ -142,5 +166,123 @@
     'weight' => 'Weight',
     'building' => 'Building',
     'return_qc' => 'Return QC',
-    'add_piecesRetrieve' => 'Add PiecesRetrieve'
+    'add_piecesRetrieve' => 'Add PiecesRetrieve',
+
+
+      //lengths
+      'all_lengths' =>'All Lengths',
+      'value' => 'Value',
+      'adding_new_length' => 'Add New Length',
+      'edit_length'       => 'Edit Length',
+
+
+      //Zones
+      'all_zones' =>'All Zones',
+      'name' => 'Name',
+      'adding_new_zone' => 'Add new Zone',
+      'edit_zone'       => 'Edit Zone',
+
+
+      //ProfileName
+      'all_profileNames' =>'All ProfileNames',
+      'add_new_profileName' => 'Add new ProfileName',
+      'profile_name' => 'Profile Name',
+      'edit_profileName'       => 'Edit ProfileName',
+
+      //PieceMarks
+      'all_pieceMarks'    => 'All PieceMarks',
+      'add_new_pieceMark' => 'Add New PieceMark',
+      'edit_pieceMark'    => 'Edit PieceMark',
+      'building_name'    => 'Building Name',
+      'profile_size'    => 'Profile Size',
+      'length (mm/Piece)'    => 'Length(MM/Piece)',
+      'area (M2/Piece)'    => 'Area(M2/Piece)',
+      'weight (KG/Piece)'    => 'Weight(KG/Piece)',
+      'need_painting'    => 'Need Painting',
+      'need_galvanization'    => 'Need Galvanization',
+      'need_fit-Up'    => 'Need Fit UP',
+      'painting'    => 'Paint',
+      'galvanization'    => 'Galvanize',
+      'fit-Up'    => 'Fit-UP',
+
+
+    ////////////////////Grades///////////////////
+    'All Grades'   => 'All Grades',
+    'Add Grade'    => 'Add Grade',
+    'Name'         => 'Name',
+    'Created by'   => 'Created by',
+    'Created Time' => 'Created Time',
+    'OPTIONS'      => 'OPTIONS',
+    'Save'         => 'Save',
+    'Close'        => 'Close',
+
+    //////////////// Profile Size ////////
+    'Add Profile Size' => 'Add Profile Size',
+    'Profile Size'     => 'Profile Size',
+    'All Profile Size' => 'All Profile Size',
+    'Enter your ProfileSize Here!' => 'Enter your ProfileSize Here!',
+
+
+    /////////////// Preperation ///////////
+    'Add Material'         => 'Add Material',
+    'Material Preparation' => 'Material Preparation',
+    'Quantity'             => 'Quantity',
+    'Grade'                => 'Grade',
+    'Remaining'            => 'Remaining',
+    'Job No.'              => 'Job No.',
+    'Prepared Materials'   => 'Prepared Materials',
+    'Save Material'        => 'Save Material',
+
+//////////////Tekla File////////////
+    'Upload File'   => 'Upload File',
+    'File Name'     => 'File Name',
+    'Notes'         => 'Notes',
+    'Import Status' =>'Import Status',
+    'Zone Name'     => 'Zone Name',
+
+
+
+
+
+     ////////////Messages/////////////////////////
+
+  'Record has been deleted successfully'                 => 'Record has been deleted successfully',
+  'The deletion has been failed'                         => 'The deletion has been failed',
+  'Record has been updated successfully'                 => 'Record has been updated successfully',
+  'Updating has been failed'                             => 'Updating has been failed',
+  'Record has been added successfully'                   => 'Record has been added successfully',
+  'Adding has been failed'                               => 'Adding has been failed',
+  'Do you want to delete this record'                    => 'Do you want to delete this record',
+  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system',
+
+
+      //Foremen
+      'all_foremen'    => 'All Foremen',
+      'foreman_name'      => 'Foreman Name',
+      'add_new_foreman' => 'Add New Foreman',
+      'select_foreman' => 'Select Foreman',
+      'select_area' => 'Select Area',
+      'area_name' => 'Area Name',
+      'edit_foreman'    => 'Edit Foreman',
+
+
+      //PartListFiles
+      'all_ami_part_list_files'    => 'All AMI Part List Files',
+      'file_name'      => 'File Name',
+      'add_new_partListFile' => 'Add New PartListFile',
+      'job_no.' => 'Job No.',
+      'zone_name' => 'Zone Name',
+      'zone' => 'Zone',
+      'import_status' => 'Import Status',
+      'create_time' => 'Create Time',
+      'job_number' => 'Job Number',
+      'part_list_file' => 'Part List File',
+      'Failed_To_Store_Data_File' => 'Failed To Store Data File',
+      'Data_File_Has_Been_Uploaded_Successfully' => 'Data File Has Been Uploaded Successfully',
+      'Failed_To_Upload_Data_File' => 'Failed To Upload Data File',
+      'file_deleted_successfully' => 'File Deleted Successfully',
+      'failed_to_delete_file' => 'Failed To Delete File',
+      'can_not_delete_imported_file' => 'Can Not Delete Imported File',
+      'This Record Not Found' =>  'This Record Not Found',
+      'count' =>  'Count',
 ];

@@ -53,6 +53,7 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     Route::put('users/{user}','UserController@update');
     Route::post('users/{user}/activate','UserController@activate');
     Route::post('users/{user}/deactivate','UserController@deactivate');
+    Route::post('users/{user}/resetPassword','UserController@resetUserPassword');
 //    Route::delete('groups/{group}','GroupController@destroy');
 
     /* Sections Routes*/

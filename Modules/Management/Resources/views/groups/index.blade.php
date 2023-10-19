@@ -65,6 +65,7 @@
                                             <th>#</th>
                                             <th>Group Name</th>
                                             <th>Group Description</th>
+                                            <th>Users Count</th>
                                             <th>Created At</th>
                                             <th>Options</th>
                                         </tr>
@@ -76,6 +77,7 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$group->group_name}}</td>
                                             <td>{{$group->group_desc}}</td>
+                                            <td>{{$group->users_count}}</td>
                                             <td>{{$group->created_at}}</td>
                                             <td>
                                                 <a href="{{url('/management')}}/groups/{{$group->id}}/edit">

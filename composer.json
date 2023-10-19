@@ -37,7 +37,8 @@
         "fzaninotto/faker": "^1.5.0",
         "mockery/mockery": "^1.5",
         "nunomaduro/collision": "^7.0",
-        "phpunit/phpunit": "^10.0"
+        "phpunit/phpunit": "^10.0",
+        "reliese/laravel": "^1.2"
     },
     "autoload": {
         "psr-4": {

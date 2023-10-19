@@ -2,6 +2,8 @@
 
 namespace Modules\Production\Entities;
 
+use App\Models\Store3\BoardContent;
+use App\Models\Store3\BoardOut;
 use App\Models\Store4\MetalContent;
 use App\Models\Store4\MetalOut;
 use App\Models\Store4\NonMetalContent;
@@ -42,6 +44,12 @@ class Retrieve extends Model
             ->withTimestamps()->withPivot(['id','retrieve_quantity','item_type','retrieve_quantity','qc_status_id'])->wherePivot('deleted_at',null)->wherePivot('item_type','Non Metal');
     }
 
+    public function sandwichPanels()
+    {
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(BoardContent::class,$database.'.sandwich_panel_retrieve','retrieve_id','item_id')
+            ->withTimestamps()->withPivot(['id','retrieve_quantity','qc_status_id','item_qc_check_by'])->wherePivot('deleted_at',null);
+    }
     public function job()
     {
         return $this->belongsTo(Job::class,'job_id');

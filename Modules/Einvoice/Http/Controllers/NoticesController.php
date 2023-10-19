@@ -4,6 +4,7 @@ namespace Modules\Einvoice\Http\Controllers;
 
 use Carbon\Carbon;
 use chillerlan\QRCode\QRCode;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -68,7 +69,24 @@ class NoticesController extends Controller
         }
 
         $pageTitle = __('einvoice::einvoice.notices');
-        $notices = Notice::with('invoice.customer', 'invoice.company','amountCurrency')->get();
+
+        $noticesQB = Notice::whereHas('customer.customerType.company', function (Builder $query) {
+            $query->whereHas('invoicers',function(Builder $filter){
+                $filter->where('invoicer_id',Auth::id());
+            });
+            $query->orWhereHas('supervisors',function(Builder $filter){
+                $filter->where('supervisor_id',Auth::id());
+            });
+        })->with(['invoice.customer', 'invoice.company','amountCurrency']);
+        if (Auth::user()->groups()->where('group_name','Einvoice Invoicer')->count()) {
+//            $invoicesQB->where('created_by',Auth::id());
+        }
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+
+            $noticesQB = Notice::with('invoice.customer', 'invoice.company','amountCurrency');
+            $companies = Company::all();
+        }
+        $notices =  $noticesQB->get();
 
         return view('einvoice::notices.index', compact('pageTitle', 'notices'));
     }
@@ -111,7 +129,7 @@ class NoticesController extends Controller
         $request->validate([
             'invoice_id'            => 'sometimes|integer|exists:invoices,id',
             'credit_type_id'        => 'required|integer|exists:credit_types,id',
-            'alpha_serial_number'   => "nullable|string|max:190|unique:notices,alpha_serial_number,NULL,id,company_id".($request->company_id?','.$request->company_id:Invoice::findOrFail($request->invoice_id)->company_id),//required
+            'alpha_serial_number'   => "nullable|string|max:190|unique:notices,alpha_serial_number,NULL,id,company_id,".($request->company_id?','.$request->company_id:Invoice::findOrFail($request->invoice_id)->company_id),//required
             'issue_date'            => 'required|date',
             'supply_date'           => 'nullable|date',
             'notice_payment_types'           => [
@@ -202,7 +220,7 @@ class NoticesController extends Controller
         $notice->load('invoice','customer.customerType.company.services','customer.customerType.company.invoicers','customer.customerType.company.supervisors','noticeItems.billable','noticeItems.amountCurrency','noticeItems.vatCurrency','companyBankAccount.bank');
 
         if(
-            ! ($notice->customer->customerType->company->invoicers->contains('id',Auth::id()) && $notice->created_by == Auth::id()) &&
+            ! ($notice->customer->customerType->company->invoicers->contains('id',Auth::id())/* && $notice->created_by == Auth::id()*/) &&
             ! $notice->customer->customerType->company->supervisors->contains('id',Auth::id()) &&
             ! Auth::user()->groups()->where('group_name','System Administrator')->count()
         )
