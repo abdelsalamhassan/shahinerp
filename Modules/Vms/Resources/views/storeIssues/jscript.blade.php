@@ -2,7 +2,7 @@
     $(document).ready(function () {
 
 
-        $('table#tblStoreItemIssues').dataTable( {
+        let storeItemIssuesTbl = $('table#tblStoreItemIssues').DataTable( {
             dom: 'Blfrtip',
             buttons: [
                 //Copy Table
@@ -57,16 +57,22 @@
             lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
             processing: true,
             serverSide: true,
-            ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           // ajax: window.location.href,//sys_base_url+'/strumis/customers',
+            ajax: {
+                    url:window.location.href,
+                    data : {
+                        table:'storeItemIssues'
+                    }
+                },
             columns: [
                 {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData:1, searchable:false },
                 {data: 'id', name: 'id',visible:false},
-                {data: 'storeItem.item_code', name: 'storeItem.item_code'},
-                {data: 'storeItem.itemType.item_type_en', name: 'storeItem.itemType.item_type_en'},
+                {data: 'store_item.item_code', name: 'storeItem.item_code'},
+                {data: 'store_item.item_type.item_type_en', name: 'storeItem.itemType.item_type_en'},
                 // {data: 'storeItem.part_number', name: 'storeItem.part_number'},
                 // {data: 'storeItem.itemTrademark.vehicle_trademark_ar' , name: 'storeItem.itemTrademark.vehicle_trademark_ar'},
                 // {data: 'storeItem.item_description_ar', name: 'storeItem.item_description_ar'},
-                {data: 'storeItem.itemUnit.item_unit_ar', name: 'storeItem.itemUnit.item_unit_ar'},
+                {data: 'store_item.item_unit.item_unit_ar', name: 'storeItem.itemUnit.item_unit_ar'},
                 {data: 'quantity', name: 'quantity'},
                 {data:'issued_for', name: 'issued_for'},
                 {data: 'total_price', name: 'total_price'},
@@ -100,32 +106,51 @@
             }
         });
 
-        $('body').on('click','button.frm_del_vClassification_submit',function(){
+          //Delete Record
+        $('body').on('click', '.deleteItemIssues', function (e) {
+            e.preventDefault();
             var clickedButton = $(this);
             swal({
-                title: '{{__('vms::vehicle.delete_query')}}',
-                text: '{{__('vms::vehicle.delete_body')}}',
+                title: "{{__('vms::vehicle.delete_query')}}",
+                text: "{{__('vms::vehicle.delete_body')}}",
                 type: "warning",
                 showCancelButton: true,
                 dangerMode: true,
-                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                cancelButtonText: "{{__('vms::vehicle.cancel')}}",
                 closeOnConfirm: false
-            }, function(isConfirmed){
-                if(isConfirmed){
-                    clickedButton.closest('form').submit();
-                }else{
+            }, function (isConfirmed) {
+                if (isConfirmed) {
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                    headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            storeItemIssuesTbl.draw();
+                            if($('table#itemsFreeQuantitiesTable').length){
+                                $('table#itemsFreeQuantitiesTable').DataTable().draw();
+                            }
+                            if($('table#itemsVehicleQuantitiesTable').length){
+                                $('table#itemsVehicleQuantitiesTable').DataTable().draw();
+                            }
+                        },
+                        error: function (data) {
+                            showError('error', data.responseJSON.message);
+                        },
+                        complete: function () {
+                            $('body').unblock();
+                        }
+                    });
+                } else {
                     return false;
                 }
             });
         });
-
-        @if(isset($issued_for_type) && $issued_for_type == 'Vehicle')
-        $('select.select2optionalv').select2({
-            placeholder: '{{__('vms::vehicle.workshop_inventory')}}',
-            allowClear:true
-        }).trigger('change');
-        @endif
 
         // Initialize with options
         onScan.attachTo(document, {
@@ -188,10 +213,39 @@
                 $('input#km_reading').parent().show();
             }
         });
+
+
+        $('form#frm_add_issue_attachment').on('submit',function(e){
+            e.preventDefault();
+            let url = $(this).attr('action');
+            let formdata = new FormData(e.target);
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url,
+                dataType: 'json',
+                type: 'POST',
+                data:formdata,
+                processData: false,
+                contentType: false,
+                success: function (data) {
+                    $('#issue_attachment_modal').modal('hide');
+                    $('form#frm_add_issue_attachment')[0].reset();
+                    showSuccess('Success', data.message);
+                    $('.table').DataTable().draw();
+                },
+                error: function (data) {
+                    showError('error', data.responseJSON.message);
+                },
+                complete: function () {
+                    $('body').unblock();
+                }
+            });
+        });
     });
 
     function uploadIssueAttachment(issue_id) {
-
         action_url = sys_base_url+'/vms/StoreItemIssues/'+issue_id+'/upload';
         $('form#frm_add_issue_attachment').attr('action',action_url);
         $('div#issue_attachment_modal').modal();

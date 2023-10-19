@@ -7,22 +7,48 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\VehicleKeyType;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use Modules\Vms\Http\Requests\VehicleKeyTypesRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class VehicleKeyTypeController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
         if(!Auth::user()->hasPermission('Keys Types','Read') && !Auth::user()->hasPermission('Keys Types','Create')){
             abort(403);
         }
-        $vehicleKeyTypes  = VehicleKeyType::all();
-        $pageTitle  = 'أنواع مفاتيح المركبات';
-        return view('vms::vKeyTypes.index',compact(['pageTitle','vehicleKeyTypes']));
+        $vehicleKeyTypes  = VehicleKeyType::with('user');
+        $lang      = app()->getLocale();
+        $pageTitle  = __('vms::vehicle.Vehicles Keys Types');
+        if(request()->ajax()){
+            return DataTables::of($vehicleKeyTypes)
+                ->addColumn('tbl_options' , function ($vehicleKeyType){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleKeysTypes_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('VehicleKeyTypes.delete',['id' =>  $vehicleKeyType->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteVehicleKeysTypes">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+
+        return view('vms::vKeyTypes.index',compact(['pageTitle','vehicleKeyTypes' , 'lang']));
     }
 
     /**
@@ -30,39 +56,62 @@ class VehicleKeyTypeController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(VehicleKeyTypesRequest $request)
     {
         if(!Auth::user()->hasPermission('Keys Types','Create')){
             abort(403);
         }
-        $request->validate([
-            'key_type_ar'      =>'required|unique:vehicle_key_types|max:190',
-            'key_type_en'      =>'required|unique:vehicle_key_types|max:190'
-        ]);
-
-       $vKeyType = new VehicleKeyType([
+       try{
+        $vKeyType = new VehicleKeyType([
             'key_type_ar'   =>$request->key_type_ar,
             'key_type_en'   =>$request->key_type_en,
             'added_by'      =>Auth::user()->id
         ]);
 
         if($vKeyType->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.Record has been added successfully'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Adding has been failed'),
+                ],500);
         }
+       }catch(\Throwable $e){
+        Log::error($e->getMessage());
+        return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            'message'   => __('vms::vehicle.Adding has been failed'),
+        ],500);
+       }
+
     }
     /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleKeyType $VehicleKeyType)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Keys Types','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل تصنيف المركبة';
-        return view('vms::vKeyTypes.edit',compact(['pageTitle','VehicleKeyType']));
+        $VehicleKeyType = VehicleKeyType::find($request->id);
+        if(!$VehicleKeyType){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
+            ],404);
+        }
+        return response()->json($VehicleKeyType);
     }
 
     /**
@@ -70,31 +119,47 @@ class VehicleKeyTypeController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleKeyType $VehicleKeyType)
+    public function update(VehicleKeyTypesRequest $request)
     {
         if(!Auth::user()->hasPermission('Keys Types','Update')){
             abort(403);
         }
-        $request->validate([
-            'key_type_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_key_types')->ignore($VehicleKeyType->id),
-            ],
-            'key_type_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_key_types')->ignore($VehicleKeyType->id),
-            ]
-        ]);
+        $VehicleKeyType = VehicleKeyType::find($request->id);
+        if(!$VehicleKeyType){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
+            ],404);
+        }
         $VehicleKeyType->key_type_ar = $request->key_type_ar;
         $VehicleKeyType->key_type_en = $request->key_type_en;
+        $VehicleKeyType->updated_by  = Auth::id();
 
-
-        if($VehicleKeyType->save()){
-            return redirect(url('/vms/VehicleKeyTypes'))->with('success_msg','تمت عملية التعديل بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        try{
+            if($VehicleKeyType->save()){
+               return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   =>__('vms::vehicle.Record has been updated successfully'),
+            ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   => __('vms::vehicle.Updating has been failed'),
+                   ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'message'   => __('vms::vehicle.Updating has been failed'),
+            ],500);
         }
     }
 
@@ -102,15 +167,41 @@ class VehicleKeyTypeController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleKeyType $VehicleKeyType)
+    public function destroy(Request $request)
     {
         if(!Auth::user()->hasPermission('Keys Types','Delete')){
             abort(403);
         }
-        if($VehicleKeyType->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        $VehicleKeyType = VehicleKeyType::find($request->id);
+        if(!$VehicleKeyType){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   =>  __('vms::vehicle.This Record Not Found'),
+            ],404);
         }
+        try{
+            if($VehicleKeyType->delete()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                ],200);
+            }else{
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                ],500);
+            }
+        }catch(\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
+            ],500);
+        }
+
     }
 }

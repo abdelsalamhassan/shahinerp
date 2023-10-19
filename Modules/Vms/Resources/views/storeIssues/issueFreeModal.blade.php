@@ -8,9 +8,9 @@
             </div>
             <div class="modal-body">
                 <div class="form-wrap">
-                    <form action="{{url('/vms')}}/StoreItemIssues/IssueFreeMaterial" method="post" enctype="multipart/form-data">
+                    <form action="{{url('/vms')}}/StoreItemIssues/IssueFreeMaterial" method="post" enctype="multipart/form-data" id="issueFreeMaterialForm">
                         @csrf
-                        <input type="hidden" name="issued_for_type" value="{{$issued_for_type}}" />
+                        <input type="hidden" name="issued_for_type" id="issued_for_type" value="{{$issued_for_type}}" />
                         <div class="row">
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
@@ -37,10 +37,8 @@
                                 </select>
                             </div>
                                 @elseif($issued_for_type == 'JobOrder')
-                                <input type="hidden" name="issued_for_id" value="{{$card->id}}" />
+                                <input type="hidden" name="issued_for_id" id="issued_for_id" value="{{$card->id}}" />
                             @endif
-                        {{--</div>
-                        <div class="row">--}}
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
                                 <input name="quantity" id="quantity" required type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@endif" >
@@ -54,8 +52,6 @@
                                     </span>
                                 </div>
                             </div>
-                        {{--</div>
-                        <div class="row">--}}
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.issue_number')}}</label>
                                 <input name="issue_number" id="free_issue_number" type="text" required class="form-control input-sm" value="@if(old('issue_number')){{ old('issue_number') }}@endif" >
@@ -98,3 +94,65 @@
         </div>
     </div>
 </div>
+
+
+@section('addCustomScripts')
+@parent
+
+<script>
+    function resetFreeMaterialForm(){
+        $('#issueFreeMaterialForm input[type=hidden]:not("#issued_for_type"):not("#issued_for_id")').val('');
+        $("#issueFreeMaterialForm")[0].reset();
+
+        @if(isset($issued_for_type) && $issued_for_type == 'Vehicle')
+        $('select.select2optionalv').val('').trigger('change');
+        @endif
+    }
+      //////////Save Issue Free Material/////////////////
+    $(document).ready(function(){
+        $('form#issueFreeMaterialForm').submit(function(e){
+            e.preventDefault();
+            let itemsFreeQuantitiesTbl = $('table#itemsFreeQuantitiesTable').DataTable();
+            let storeItemIssuesTbl = $('table#tblStoreItemIssues').DataTable();
+            var formData = new FormData($('#issueFreeMaterialForm')[0]);
+            formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
+            let url = $(this).attr('action');
+            $.ajax({
+                type: 'post',
+                enctype: 'multipart/form-data',
+                url ,
+                data: formData,
+                processData: false,
+                cache:false,
+                contentType: false,
+                beforeSend: function () {
+                    blockElement($('body'));
+                },
+                success: function(data){
+                    if (data.success) {
+                        showSuccess("Success", data.message);
+                        itemsFreeQuantitiesTbl.draw();
+                        storeItemIssuesTbl.draw();
+                        resetFreeMaterialForm();
+                        $('.modal').modal('hide');
+                    }
+                }, error:function(reject){
+                    showError('Error',reject.responseJSON.message)
+                },
+                complete: function () {
+                    $('body').unblock();
+                }
+            });
+        });
+
+
+        @if(isset($issued_for_type) && $issued_for_type == 'Vehicle')
+        $('select.select2optionalv').select2({
+            placeholder: '{{__('vms::vehicle.workshop_inventory')}}',
+            allowClear:true
+        }).trigger('change');
+        @endif
+    });
+
+</script>
+@endsection

@@ -4,6 +4,7 @@ namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class VehicleMaintenanceService extends Model
 {
@@ -20,6 +21,11 @@ class VehicleMaintenanceService extends Model
         'service_notes',
         'added_by'
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
 
     public function user(){

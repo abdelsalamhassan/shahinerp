@@ -36,25 +36,33 @@ class StoreItemIssueController extends Controller
         if(!Auth::user()->hasPermission('Store Issues','Read') && !Auth::user()->hasPermission('Store Issues','Create')){
             abort(403);
         }
-        $storeIssues    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
-        $pageTitle      = 'مخرجات المستودع';
+        $storeIssues    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->select(['store_item_issues.*']);
+        $pageTitle      = __('vms::vehicle.store_issues');
         if(request()->ajax()){
             return DataTables::of($storeIssues)
                 ->editColumn('storeItem.item_code', function($storeIssue){
                     if($storeIssue->storeItem){
                         return $storeIssue->storeItem->item_code;
                     }
-                    return '';
                 })
                 ->editColumn('storeItem.itemType.item_type_en', function($storeIssue){
                     if($storeIssue->storeItem->itemType){
-                        return $storeIssue->storeItem->itemType->item_type_en;
+                        if(app()->getLocale() == 'en'){
+                            return $storeIssue->storeItem->itemType->item_type_en;
+                        }else{
+                            return  $storeIssue->storeItem->itemType->item_type_ar;
+                        }
+
                     }
                     return '';
                 })
                 ->editColumn('storeItem.itemUnit.item_unit_ar', function($storeIssue){
                     if($storeIssue->storeItem->itemUnit){
-                        return $storeIssue->storeItem->itemUnit->item_unit_ar;
+                        if(app()->getLocale() == 'en'){
+                            return $storeIssue->storeItem->itemUnit->item_unit_en;
+                        }else{
+                            return $storeIssue->storeItem->itemUnit->item_unit_ar;
+                        }
                     }
                     return '';
                 })
@@ -77,12 +85,6 @@ class StoreItemIssueController extends Controller
                     }
                     return '';
                 })
-                ->editColumn('created_at', function($storeIssue){
-                    if($storeIssue->created_at){
-                        return $storeIssue->created_at->format('Y-m-d H:i:s');
-                    }
-                    return '';
-                })
                 ->addColumn('tbl_options' , function ($storeIssue){
                     return '
                             '.($storeIssue->issue_attachment?'
@@ -99,7 +101,7 @@ class StoreItemIssueController extends Controller
                                   action="'.route('StoreItemIssues.destroy',$storeIssue->id).'">'
                             .csrf_field()
                             .method_field('Delete').'
-                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit"> <i class="fa fa-trash"></i>
+                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit deleteItemIssues"> <i class="fa fa-trash"></i>
                                 </button>
                             </form>' ;
                 })
@@ -119,8 +121,7 @@ class StoreItemIssueController extends Controller
         }
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
-            'km_reading'            => 'nullable|required_if:store_item_id,467|integer|min:1',//replace value by id val for diesel
-//            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
+            'km_reading'            => 'nullable|required_if:store_item_id,467|integer|min:1',
             'issued_for_id'         => 'nullable|integer',
             'issued_for_type'       => 'required|in:Vehicle,JobOrder',
             'quantity'              => 'required|numeric|min:0.01',
@@ -141,16 +142,31 @@ class StoreItemIssueController extends Controller
             case 'JobOrder':
                     $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
                     if ($request->issue_date < $jobOrder->job_order_date ){
-                        return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد بتاريخ قبل تاريخ أمر العمل']);
+                        return response()->json([
+                            'success'   => false,
+                            'status'    => 500,
+                            'errors'    => ['فشلت عملية الاضافه'],
+                            'message'   => 'لا يمكن صرف المواد بتاريخ قبل تاريخ أمر العمل',
+                        ],500);
                     }
                 break;
             default:
-                    return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الاضافه'],
+                        'message'   => 'Error With Issue Reference',
+                    ],500);
                 break;
         }
         $totalFreeQuantity   = $storeItem->itemFreeQuantity();
         if($request->quantity > $totalFreeQuantity){
-            return back()->withErrors(['error_msg'=>'الكمية المصروفة أكبر من الكمية بالمستودع']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'الكمية المصروفة أكبر من الكمية بالمستودع',
+            ],500);
         }else{
             $issueQuantity   = $request->quantity;
             $filePath        = null;
@@ -165,14 +181,24 @@ class StoreItemIssueController extends Controller
             $freeQuantities = $storeItem->itemFreeQuantities()->with('storeItemEntry.purchaseInvoice')->oldest()->get()->sortBy('storeItemEntry.purchaseInvoice.invoice_date');
 
             if(!count($freeQuantities)){
-                return back()->withErrors(['error_msg'=>'فشلت عملية إيجاد كمية الصنف بالمستودع']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'فشلت عملية إيجاد كمية الصنف بالمستودع',
+                ],500);
             }
             $unit_price = $freeQuantities->first()->avg_unit_price;
 
              if($request->hasFile('issue_attachment')){
 				 $filePath = $request->file('issue_attachment')->store('public/store_issues_attachments');
 				 if(!$filePath){
-					 return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                     return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الاضافه'],
+                        'message'   => 'فشلت عملية إضافة المرفق',
+                    ],500);
 				 }
 			 }
 
@@ -180,7 +206,6 @@ class StoreItemIssueController extends Controller
                 DB::beginTransaction();
                 foreach ($freeQuantities as $freeQuantity){
                     if($issueQuantity > 0){
-//                        if($unit_price == $freeQuantity->avg_unit_price){
                             if($freeQuantity->available_quantity < $issueQuantity){
                                 $issueQuantities[$freeQuantity->id] = [
                                     'issue_quantity'    => $freeQuantity->available_quantity,
@@ -208,10 +233,6 @@ class StoreItemIssueController extends Controller
                                 $issueQuantity = 0;
                             }
                             $freeQuantity->save();
-//                        }else{
-//                            DB::rollBack();
-//                            return back()->withErrors(['error_msg'=>'خطأ فى أسعار المواد الموجودة بالمستودع']);
-//                        }
                     }else{
                         break;
                     }
@@ -219,13 +240,9 @@ class StoreItemIssueController extends Controller
                 $issue_unit_price = round($issue_total_price / $issue_total_qty,4);
                 $issue = new StoreItemIssue([
                     'store_item_id'     => $request->store_item_id,
-//                    'vehicle_id'        => $request->vehicle_id,
                     'quantity'          => $request->quantity,
                     'unit_price'        => $issue_unit_price,
-                    'total_price'       => $issue_total_price,/*
-                    'quantity'          => $request->quantity,
-                    'unit_price'        => $unit_price,
-                    'total_price'       => $request->quantity*$unit_price,*/
+                    'total_price'       => $issue_total_price,
                     'issue_date'        => $request->issue_date,
                     'issue_number'      => $request->issue_number,
                     'issue_notes'       => $request->issue_notes,
@@ -233,8 +250,6 @@ class StoreItemIssueController extends Controller
                     'issue_attachment'  => $filePath,
                     'added_by'          => Auth::user()->id
                 ]);
-
-//                $vehicle = Vehicle::findOrFail($request->vehicle_id);
                 switch ($request->issued_for_type){
                     case 'Vehicle':
                         if($vehicle){
@@ -248,34 +263,45 @@ class StoreItemIssueController extends Controller
                         $jobOrder->issues()->save($issue);
                         break;
                     default:
-                        return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                        return response()->json([
+                            'success'   => false,
+                            'status'    => 500,
+                            'errors'    => ['فشلت عملية الاضافه'],
+                            'message'   => 'Error With Issue Reference',
+                        ],500);
                         break;
                 }
-
-//                $issue->save();
 
                 $issue->issueQuantities()->attach($issueQuantities);
 
                 DB::commit();
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => 'تمت عملية صرف المواد بنجاح',
 
-                return back()->with('success_msg','تمت عملية صرف المواد بنجاح');
+                ],200);
+
             }catch (Exception $e){
                 DB::rollBack();
-                return back()->withErrors(['error_msg'=>'فشلت عملية صرف المواد']);
+                 return response()->json([
+                            'success'   => false,
+                            'status'    => 500,
+                            'errors'    => ['فشلت عملية الاضافه'],
+                            'message'   => 'فشلت عملية صرف المواد',
+                        ],500);
             }
         }
     }
 
     public function issueReservedQuantity(Request $request)
     {
-        // dd($request->all());
         if(!Auth::user()->hasPermission('Store Issues','Create')){
             abort(403);
         }
         $request->validate([
-//            'store_item_id'   => 'required|integer|exists:store_items,id',
             'quantity_id'       => 'required|integer|exists:store_item_quantities,id',
-//            'vehicle_id'        => 'nullable|integer|exists:vehicles,id',
             'issued_for_id'     => 'required|integer',
             'issued_for_type'   => 'required|in:Vehicle,JobOrder',
             'quantity'          => 'required|numeric|min:0.01',
@@ -287,6 +313,12 @@ class StoreItemIssueController extends Controller
         $storeItemQuantity = StoreItemQuantity::findOrFail($request->quantity_id);
         if($request->quantity > $storeItemQuantity->available_quantity){
             return back()->withErrors(['error_msg'=>'الكمية المصروفة أكبر من الكمية بالمستودع']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'الكمية المصروفة أكبر من الكمية بالمستودع',
+            ],500);
         }else{
             switch ($request->issued_for_type){
                 case 'Vehicle':
@@ -295,18 +327,33 @@ class StoreItemIssueController extends Controller
                 case 'JobOrder':
                     $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
                     if ($request->issue_date < $jobOrder->job_order_date ){
-                        return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد بتاريخ قبل تاريخ أمر العمل']);
+                        return response()->json([
+                            'success'   => false,
+                            'status'    => 500,
+                            'errors'    => ['فشلت عملية الاضافه'],
+                            'message'   => 'لا يمكن صرف المواد بتاريخ قبل تاريخ أمر العمل',
+                        ],500);
                     }
                     break;
                 default:
-                    return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الاضافه'],
+                        'message'   => 'Error With Issue Reference',
+                    ],500);
                     break;
             }
             $filePath = null;
             if($request->hasFile('issue_attachment')){
 				$filePath = $request->file('issue_attachment')->store('public/store_issues_attachments');
 				if(!$filePath){
-					return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الاضافه'],
+                        'message'   => 'فشلت عملية إضافة المرفق',
+                    ],500);
 				}
 			}
 			try{
@@ -336,10 +383,14 @@ class StoreItemIssueController extends Controller
                         $jobOrder->issues()->save($issue);
                         break;
                     default:
-                        return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                        return response()->json([
+                            'success'   => false,
+                            'status'    => 500,
+                            'errors'    => ['فشلت عملية الاضافه'],
+                            'message'   => 'فشلت عملية إضافة المرفق',
+                        ],500);
                         break;
                 }
-//                $issue->save();
 
                 $issue->issueQuantities()->attach($storeItemQuantity->id,[
                     'issue_quantity'    => $request->quantity,
@@ -348,11 +399,22 @@ class StoreItemIssueController extends Controller
                 ]);
 
                 DB::commit();
+                  return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => 'تمت عملية صرف المواد بنجاح',
 
-                return back()->with('success_msg','تمت عملية صرف المواد بنجاح');
+                ],200);
             }catch (Exception $e){
                 DB::rollBack();
-                return back()->withErrors(['error_msg'=>'فشلت عملية صرف المواد']);
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => 'فشلت عملية صرف المواد',
+                ],500);
+
             }
         }
     }
@@ -366,8 +428,6 @@ class StoreItemIssueController extends Controller
     }
 
     public function uploadIssueAttachment(Request $request, StoreItemIssue $storeItemIssue){
-
-//        dd($storeItemIssue);
         if(!Auth::user()->hasPermission('Store Issues','Update')){
             abort(403);
         }
@@ -376,7 +436,11 @@ class StoreItemIssueController extends Controller
         ]);
 
         if($storeItemIssue->issue_attachment){
-            return back()->withErrors(['error_msg'=>'تم رفع المرفق سابقا']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('تم رفع المرفق سابقا'),
+            ],500);
         }
 
         $filePath = $request->file('add_issue_attachment')->store('public/store_issues_attachments');
@@ -386,9 +450,17 @@ class StoreItemIssueController extends Controller
 
         $storeItemIssue->issue_attachment = $filePath;
         if($storeItemIssue->save()){
-            return back()->with('success_msg','تمت عملية إرفاق الملف بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   =>  __('تمت عملية إرفاق الملف بنجاح'),
+            ],200);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('فشلت عملية إضافة المرفق'),
+            ],500);
         }
     }
 
@@ -418,42 +490,43 @@ class StoreItemIssueController extends Controller
         }
         $storeIssueQuantities = $storeItemIssue->issueQuantities;
         if(!count($storeIssueQuantities)){
-            return back()->withErrors(['error_msg'=>'خطأ فى تفاصيل عملية الإخراج']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'خطأ فى تفاصيل عملية الإخراج',
+            ],500);
         }
 
-        /*if((count($storeIssueQuantities) > 1) || (count($storeIssueQuantities) == 1 && empty($storeIssueQuantities[0]->vehicle_id))){
-            $issues_after   = StoreItemIssue::whereHas('issueQuantities', function($query){
-                $query->whereNull('vehicle_id');
-            })->where('store_item_id','=',$storeItemIssue->store_item_id)
-                ->where('created_at','>',$storeItemIssue->created_at)
-                ->get();
-            $entries_after  = StoreItemEntry::where('store_item_id','=',$storeItemIssue->store_item_id)->where('created_at','>',$storeItemIssue->created_at)->whereNull('vehicle_id')->get();
-            if(count($issues_after) > 0 || count($entries_after) > 0 ){
-                return back()->withErrors(['error_msg'=>'يرجى إلغاء عمليات الإخراج و الإدخال على الصنف التالية لعملية الإخراج المراد حذفها']);
-            }
-        }*/
-
         if($storeItemIssue->issued_for && $storeItemIssue->issued_for->is_closed){
-            return back()->withErrors(['error_msg'=>'Cannot delete issues of a closed Job Order']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Cannot delete issues of a closed Job Order',
+            ],500);
         }
         try{
             DB::beginTransaction();
             foreach ($storeIssueQuantities as $quantity){
-//                if($quantity->avg_unit_price == $storeItemIssue->unit_price){
                     $quantity->available_quantity += $quantity->pivot->issue_quantity;
                     $quantity->save();
                     $storeItemIssue->issueQuantities()->updateExistingPivot($quantity->id,['deleted_at' => Carbon::now()]);
-//                }else{
-//                    DB::rollBack();
-//                    return back()->withErrors(['error_msg'=>'تم تغيير سعر المواد يرجى إجراء عملية إعادة للمستودع']);
-//                }
             }
             $storeItemIssue->delete();
             DB::commit();
-            return back()->with('success_msg','تم حذف عملية صرف المواد بنجاح');
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => __('vms::vehicle.Record has been deleted successfully'),
+            ],200);
         }catch (Exception $e){
             DB::rollBack();
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف إخراج المواد']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.The deletion has been failed'),
+            ],500);
         }
     }
 }

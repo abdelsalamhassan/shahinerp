@@ -10,7 +10,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel as Excel;
+use Modules\Management\Entities\User;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Job;
@@ -20,8 +22,8 @@ use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
 use Modules\Production\Entities\ProfileSize;
 use Modules\Production\Entities\TeklaFile;
-use Modules\Production\Entities\TeklaRecord;
 use Modules\Production\Entities\Zone;
+use Modules\Production\Events\TeklaFileUploaded;
 use Modules\Strumis\Entities\Contract;
 use Illuminate\Support\Facades\Storage;
 use Modules\Production\Entities\MarkPart;
@@ -226,6 +228,7 @@ class TeklaFilesController extends Controller
             }
 
             DB::commit();
+            TeklaFileUploaded::dispatch($dataFile);
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
@@ -332,4 +335,6 @@ class TeklaFilesController extends Controller
         }
 
     }
+
+
 }
