@@ -26,7 +26,6 @@
             }else{
                 $('select#issue_store_item_id').val(item_id).trigger('change');
 
-                // $('select#issue_vehicle_id option').attr('disabled',true);
                 $("select#issue_vehicle_id option[value='"+vehicle_id+"']").attr('disabled',false);
                 $('select#issue_vehicle_id').val(vehicle_id).select2().trigger('change');
 

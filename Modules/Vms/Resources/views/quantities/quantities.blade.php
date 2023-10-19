@@ -7,52 +7,21 @@
         <div id="free_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
             <div class="table-wrap">
                 <div class="table-responsive">
-                    <table class="table table-condensed table-hover table-bordered display txt-center datatables" >
+                    <table id="itemsFreeQuantitiesTable" class="table table-condensed table-hover table-bordered display txt-center " >
                         <thead class="bg-primary txt-light">
                         <tr>
                             <th>#</th>
+                            <th>Id</th>
                             <th>{{__('vms::vehicle.item_code')}}</th>
                             <th>{{__('vms::vehicle.item_type')}}</th>
                             <th>{{__('vms::vehicle.part_number')}}</th>
                             <th>{{__('vms::vehicle.trade_mark')}}</th>
-                            {{--<th>{{__('vms::vehicle.item_name')}}</th>--}}
                             <th>{{__('vms::vehicle.unit')}}</th>
                             <th>{{__('vms::vehicle.quantity')}}</th>
                             <th>{{__('vms::vehicle.options')}}</th>
                         </tr>
                         </thead>
                         <tbody>
-                        @forelse($itemsFreeQuantities as $freeQuantity)
-                            <tr>
-                                <td>{{$loop->iteration}}</td>
-                                <td>{{ $freeQuantity->item_code }}</td>
-                                <td>{{ $freeQuantity->itemType->item_type_name }}</td>
-                                <td>{{ $freeQuantity->item_specifications }}</td>
-                                <td>@if($freeQuantity->itemTrademark){{ $freeQuantity->itemTrademark->trademark_name }}@endif</td>
-                                {{--<td>{{ $freeQuantity->item_description }}</td>--}}
-                                <td>{{ $freeQuantity->itemUnit->item_unit_name }}</td>
-                                <td>{{ doubleval($freeQuantity->itemFreeQuantity())}}</td>
-                                <td>
-                                    {{--<a href="{{url('/vms')}}/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
-										<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-											<i class="fa fa-plus"></i>
-										</button>
-									</a>--}}
-                                    {{--@if($issued_for_type == 'JobOrder')--}}
-                                        @if( $freeQuantity->itemFreeQuantity() )
-                                            <form onsubmit="return false" class="inline-block">
-                                                <input type="hidden" class="hid_store_item_id" value="{{ $freeQuantity->id }}">
-                                                <input type="hidden" class="hid_free_qty" value="{{ intval($freeQuantity->itemFreeQuantity())}}">
-                                                <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_free_qty">
-                                                    <i class="fa fa-minus"></i>
-                                                </button>
-                                            </form>
-                                        @endif
-                                    {{--@endif--}}
-                                </td>
-                            </tr>
-                        @empty
-                        @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -61,15 +30,15 @@
         <div id="reserved_quantities_table_tab" class="tab-pane fade" role="tabpanel">
             <div class="table-wrap">
                 <div class="table-responsive">
-                    <table class="table table-condensed table-hover table-bordered display txt-center datatables" >
+                    <table id="itemsVehicleQuantitiesTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
                         <thead class="bg-primary txt-light">
                         <tr>
                             <th>#</th>
+                            <th>Id</th>
                             <th>{{__('vms::vehicle.item_code')}}</th>
                             <th>{{__('vms::vehicle.item_type')}}</th>
                             <th>{{__('vms::vehicle.part_number')}}</th>
                             <th>{{__('vms::vehicle.trade_mark')}}</th>
-                            {{--<th>{{__('vms::vehicle.item_name')}}</th>--}}
                             <th>{{__('vms::vehicle.unit')}}</th>
                             <th>{{__('vms::vehicle.quantity')}}</th>
                             <th>{{__('vms::vehicle.itemFor')}}</th>
@@ -77,38 +46,6 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @forelse($itemsReservations as $reservation)
-                            @foreach($reservation->itemReservedQuantities as $reservedQuantity)
-                                <tr>
-                                    <td>{{$loop->iteration}}</td>
-                                    <td>{{ $reservation->item_code }}</td>
-                                    <td>{{ $reservation->itemType->item_type_name }}</td>
-                                    <td>{{ $reservation->item_specifications }}</td>
-                                    <td>@if($reservation->itemTrademark){{ $reservation->itemTrademark->trademark_name }}@endif</td>
-                                    {{--<td>{{ $reservation->item_description }}</td>--}}
-                                    <td>{{ $reservation->itemUnit->item_unit_name }}</td>
-                                    <td>{{ floatval($reservedQuantity->available_quantity) }}</td>
-                                    <td>
-                                        {{ $reservedQuantity->vehicle->plate_number }}</td>
-                                    <td>
-                                        {{--@if($issued_for_type == 'JobOrder')--}}
-                                            @if( $reservedQuantity->available_quantity )
-                                                <form onsubmit="return false" class="inline-block">
-                                                    <input type="hidden" class="hid_item_id" value="{{ $reservation->id }}">
-                                                    <input type="hidden" class="hid_vehicle_id" value="{{ $reservedQuantity->vehicle->id }}">
-                                                    <input type="hidden" class="hid_qty_id" value="{{ $reservedQuantity->id }}">
-                                                    <input type="hidden" class="hid_qty" value="{{ $reservedQuantity->available_quantity}}">
-                                                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_reserved_qty">
-                                                        <i class="fa fa-minus"></i>
-                                                    </button>
-                                                </form>
-                                            @endif
-                                        {{--@endif--}}
-                                    </td>
-                                </tr>
-                            @endforeach
-                        @empty
-                        @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -116,3 +53,163 @@
         </div>
     </div>
 </div>
+
+
+@section('addCustomScripts')
+    @parent
+    <script>
+        $(document).ready(function(){
+            let itemsFreeQuantitiesTbl = $('table#itemsFreeQuantitiesTable').DataTable({
+           dom: 'Blfrtip',
+           buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+           stateSave: true,
+           lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+           processing: true,
+           serverSide: true,
+        //    ajax: window.location.href,//sys_base_url+'/strumis/customers',
+            ajax: {
+                    url:'{{route('getVehiclesStoreQuantities')}}',
+                    data:{
+                        table:"ItemsFreeQuantities"
+                    }
+                },
+           columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+               {data: 'item_code', name: 'item_code'},
+               {data: 'item_type.item_type_name', name: 'itemType.item_type_name'},
+               {data: 'item_specifications', name: 'item_specifications'},
+               {data: 'item_trademark.trademark_name', name: 'itemTrademark.trademark_name'},
+               {data: 'item_unit.item_unit_name', name: 'itemUnit.item_unit_name'},
+               {data: 'available_quantity', name: 'available_quantity'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "desc"]]
+       });
+
+            let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable({
+            dom: 'Blfrtip',
+            buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+            stateSave: true,
+            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+            processing: true,
+            serverSide: true,
+            ajax: {
+                url:'{{route('getVehiclesStoreQuantities')}}',
+                data:{
+                    table:"ItemsVehicleQuantities"
+                }
+            },
+            columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+               {data: 'store_item.item_code', name: 'storeItem.item_code'},
+               {data: 'store_item.item_type.item_type_name', name: 'storeItem.itemType.item_type_name'},
+               {data: 'store_item.item_specifications', name: 'storeItem.item_specifications'},
+               {data: 'store_item.item_trademark.trademark_name', name: 'storeItem.itemTrademark.trademark_name'},
+               {data: 'store_item.item_unit.item_unit_name', name: 'storeItem.itemUnit.item_unit_name'},
+               {data: 'available_quantity', name: 'available_quantity'},
+               {data: 'vehicle.plate_number', name: 'vehicle.plate_number'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "desc"]]
+       });
+        });
+    </script>
+@endsection

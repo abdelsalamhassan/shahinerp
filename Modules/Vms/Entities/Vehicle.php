@@ -8,11 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Production\Entities\Delivery;
 
 use Illuminate\Database\Eloquent\SoftDeletes;
+use DateTimeInterface;
+
 
 class Vehicle extends Model
 {
     use SoftDeletes;
     protected $casts = ['deleted_at'=>'datetime'];
+    protected $appends=['plate_number'];
     protected $fillable = [
         'vehicle_type_id',
         'vehicle_trademark_id',
@@ -48,6 +51,11 @@ class Vehicle extends Model
         'is_external_vehicle',
         'vehicle_added_by'
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function vehicleType(){
         return $this->belongsTo(VehicleType::class);
@@ -142,6 +150,7 @@ class Vehicle extends Model
     {
         return $this->morphMany('Modules\Vms\Entities\VehicleMaintenanceService', 'is_for');
     }
+
     public function jobOrder()
     {
         return $this->hasMany(VehicleMaintenanceJobOrder::class);

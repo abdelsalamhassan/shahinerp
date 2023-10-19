@@ -8,6 +8,7 @@ use Modules\Vms\Entities\Trip;
 use Modules\Vms\Entities\Routes;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
+use DateTimeInterface;
 
 class TripItem extends Model
 {
@@ -18,6 +19,11 @@ class TripItem extends Model
         'cargo_weight',
         'project_id'
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function user()
     {

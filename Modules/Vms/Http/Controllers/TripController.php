@@ -3,9 +3,11 @@
 namespace Modules\Vms\Http\Controllers;
 
 use App\InventoryProject;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Modules\Vms\Entities\Trip;
 use Modules\Vms\Entities\Route;
@@ -14,19 +16,93 @@ use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\TripItem;
 use Illuminate\Support\Facades\Auth;
 use Modules\Vms\Entities\VehicleDriver;
+use Modules\Vms\Http\Requests\TripItemRequest;
+use Modules\Vms\Http\Requests\TripRequest;
+use Modules\Vms\Http\Requests\UpdateTripRequest;
+use Modules\Vms\Http\Requests\UploadTripAttachmentRequest;
+use Yajra\DataTables\Facades\DataTables;
+use DateTimeInterface;
 
 class TripController extends Controller
 {
-    public function index()
+    /**
+     * Display a listing of the resource.
+     * @return JsonResponse Response
+     */
+    public function index(Request $request)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Read') && !Auth::user()->hasPermission('Vehicle Trips', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'الرحلات';
+        $pageTitle= __('vms::vehicle.trips');
         $vehicles = Vehicle::all();
         $vehicleDrivers = VehicleDriver::all();
         $tripRoutes = Route::with('startLocation', 'endLocation')->get();
-        $trips = Trip::with(['route.startLocation', 'route.endLocation', 'vehicleDriver', 'vehicle', 'user', 'tripSavedBy'])->get();
+        $trips = Trip::with(['route.startLocation', 'route.endLocation', 'vehicleDriver', 'vehicle', 'user', 'tripSavedBy']);
+        $lang      = app()->getLocale();
+        if($request->ajax()){
+            return DataTables::of($trips)
+                ->addColumn('options',function ($trip){
+                    $options='
+                        <a href="'.url('vms/trips/'.$trip->id).'"
+                            target="_blank">
+                             <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                 <i class="fa fa-folder-open"></i>
+                             </button>
+                         </a>';
+                    if($trip->saved_by):
+                        $options.='
+                                 <a href="'.url('vms/trips/print/'.$trip->id).'">
+                                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" onclick="printTrip('.$trip->id.')">
+                                      <i class="fa icon-printer"></i>
+                                    </button>
+                                 </a>';
+                            if(Auth::user()->groups()->where('group_name','System Administrator')->count() || !$trip->attachment):
+                               $options.='
+                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadTripAttachment('.$trip->id.')">
+                                           <i class="fa fa-upload"></i>
+                                     </button>';
+                            endif;
+                            if($trip->attachment):
+                                $options.='
+                                     <a href="'.url('vms/trips/'.$trip->id.'/download').'">
+                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                              <i class="fa fa-download"></i>
+                                        </button>
+                                     </a>';
+                            endif;
+                   endif;
+                   if (!$trip->saved_by):
+                       $options.='
+                                   <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_trip_btn">
+                                      <i class="fa fa-pencil"></i>
+                                   </button>
+                                      ' . '
+                                    <form class="inline-block frm_del_vClassification"   method="post"
+                                          action="' . route('trip.delete', ['trip' => $trip->id]) . '" >'
+                                    . csrf_field()
+                                    . method_field('delete') . '
+                                    <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                     <i class="fa fa-trash"></i>
+                                    </button>
+                                    </form>';
+                            endif;
+                    return $options;
+                })
+                ->editColumn('vehicle.vehicle_plate_char_ar', function($row)use($lang){
+                    return $lang == 'en' ? $row->vehicle->vehicle_plate_char_en : $row->vehicle->vehicle_plate_char_ar;
+                })
+                ->editColumn('route.startLocation.location_name_ar', function($row)use($lang){
+                    return $lang == 'en' ? $row->route->startLocation->location_name_en : $row->route->startLocation->location_name_ar;
+                })
+                ->editColumn('route.endLocation.location_name_ar', function($row)use($lang){
+                    return $lang == 'en' ? $row->route->endLocation->location_name_en : $row->route->endLocation->location_name_ar;
+                })
+                ->rawColumns(['options','vehicleDriver.employee_name_ar','vehicle.vehicle_plate_char_ar',
+                                'route.startLocation.location_name_ar','route.endLocation.location_name_ar'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::trips.index', compact('vehicles', 'tripRoutes', 'trips', 'vehicleDrivers', 'pageTitle'));
     }
 
@@ -35,18 +111,11 @@ class TripController extends Controller
         return view('vms::create');
     }
 
-    public function store(Request $request)
+    public function store(TripRequest $request)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Create')) {
             abort(403);
         }
-        $request->validate([
-            'trip_date' => 'required',
-            'vehicle_driver_id' => 'required|integer|exists:vehicle_drivers,id',
-            'vehicle_id' => 'required|integer|exists:vehicles,id',
-            'total_weight' => 'required|numeric|min:0.001',
-            'route_id' => 'required|integer|exists:routes,id',
-        ]);
 
         $trip = new Trip();
         $trip->trip_date = $request->trip_date;
@@ -70,22 +139,66 @@ class TripController extends Controller
         }
         $trip->total_cost = $total_cost;
 
-        if ($trip->save()) {
-            return redirect(url('vms/trips/' . $trip->id))->with('success_msg', 'تمت عملية إضافة رحلة بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية الإضافة ']);
+        try {
+            if($trip->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
 
     }
 
-    public function show(Trip $trip)
+    public function show(Request $request,Trip $trip)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Read')) {
             abort(403);
         }
-        $pageTitle = '';
-        $totalCostProject = TripItem::where('trip_id', $trip->id)->sum('cargo_cost');
-        return view('vms::trips.show', compact('pageTitle', 'trip', 'totalCostProject'));
+        if($request->ajax()){
+        $itemsqb = $trip->tripItems()->with('project','user')->select('trip_items.*');
+        return DataTables::of($itemsqb)
+            ->addColumn('options',function ($item)use($trip){
+                if(!$trip->saved_by):
+                    return $options='
+                           <form class="inline-block frm_del_vClassification" method="post"
+                                   action="'.route('trip.deleteItem',$item->id).'">'
+                        . csrf_field()
+                        . method_field('delete') . '
+                                               <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                 <i class="fa fa-trash"></i>
+                                               </button>
+                                   </form>';
+                endif;
+            })->with('total_cost', function() use ($itemsqb) {
+                return $itemsqb->sum('cargo_cost');
+            })->with('total_weight', function() use ($itemsqb) {
+                return $itemsqb->sum('cargo_weight');
+            })
+            ->rawColumns(['options'])
+            ->addIndexColumn()
+            ->make(true);
+    }
+
+        $pageTitle = 'Show Trip';
+
+        return view('vms::trips.show', compact('pageTitle', 'trip'));
     }
 
     public function getProjects(Request $request)
@@ -106,34 +219,36 @@ class TripController extends Controller
         return response()->json($response);
     }
 
-    public function edit(Trip $trip)
+    public function edit($id)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Read')) {
             abort(403);
         }
-        $pageTitle = '';
-        $vehicles = Vehicle::all();
-        $vehicleDrivers = VehicleDriver::all();
-        $tripRoutes = Route::with('startLocation', 'endLocation')->get();
-
-        return view('vms::trips.edit', compact('vehicles', 'tripRoutes', 'vehicleDrivers', 'pageTitle', 'trip'));;
+        $trip= Trip::with('vehicle','vehicleDriver','route')->find($id);
+        return response()->json($trip);
     }
 
-    public function update(Request $request, Trip $trip)
+    public function update(UpdateTripRequest $request,$trip_id)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Update')) {
             abort(403);
         }
-        if ($trip->saved_by) {
-            return back()->withErrors(['error_msg' => 'لا يمكن تعديل رحلة تم حفظها']);
+        $trip= Trip::find($trip_id);
+        if(!$trip){
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'message'   => __('Trip Not Found'),
+            ],404);
         }
-        $request->validate([
-            'trip_date' => 'required',
-            'vehicle_driver_id' => 'required|integer|exists:vehicle_drivers,id',
-            'vehicle_id' => 'required|integer|exists:vehicles,id',
-            'total_weight' => 'required|numeric|min:0.001',
-            'route_id' => 'required|integer|exists:routes,id'
-        ]);
+        if ($trip->saved_by) {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [],
+                    'message'   => __('Can not Update Saved Trip'),
+                ],500);
+        }
 
         $trip->trip_date = $request->trip_date;
         $trip->vehicle_driver_id = $request->vehicle_driver_id;
@@ -143,7 +258,6 @@ class TripController extends Controller
         $trip->notes = $request->notes;
         $trip->updated_at = Auth::id();
 
-        $route = Route::where('id', $request->route_id)->get();
         $total_weight = $request->total_weight;
 
         if ($total_weight >= 16 && $total_weight <= 20) {
@@ -156,28 +270,74 @@ class TripController extends Controller
         }
         $trip->total_cost = $total_cost;
 
-        if ($trip->save()) {
-            return redirect(url('vms/trips'))->with('success_msg', 'تمت عملية التعديل بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية التعديل ']);
+        try {
+            if ($trip->save()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.updated_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   =>  __('vms::vehicle.update_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
     public function destroy($id)
     {
-        //
+        $trip = Trip::find($id);
+        if (!$trip) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Trip not Found'),
+            ],500);
+        }
+        try {
+            if ($trip->delete()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.deleted_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('vms::vehicle.delete_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
+        }
     }
 
-    public function tripItem(Request $request, Trip $trip)
+    public function tripItem(TripItemRequest $request,Trip $trip)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Create')) {
             abort(403);
         }
-        $request->validate([
-            'project_id' => "required|integer|unique:trip_items,project_id,NULL,id,trip_id,{$trip->id}",
-            'cargo_weight' => 'required|min:0.001',
-        ]);
-        // $totalCostProject = 0 ;
         $tripItem = new TripItem();
         $tripItem->trip_id = $trip->id;
         $tripItem->project_id = $request->project_id;
@@ -187,30 +347,53 @@ class TripController extends Controller
         $totalTripCost = $trip->total_cost;
         $totalTripCargo = $trip->total_weight;
         $tripItem->cargo_cost = ($totalTripCost * $tripItem->cargo_weight) / $totalTripCargo;
-
-        // How to make it in same query
         $totalWeightProject = TripItem::where('trip_id', $trip->id)->sum('cargo_weight');
         $totalCostProject = TripItem::where('trip_id', $trip->id)->sum('cargo_cost');
-        /*$total1 = TripItem::where('trip_id', $trip->id)->selectRaw('sum(cargo_weight) as tot_cargo_weight,sum(cargo_cost) as tot_cargo_cost')->get();
-        $total = DB::table('trip_items')->where('trip_id', $trip->id)->selectRaw('trip_id,sum(cargo_weight) as tot_cargo_weight,sum(cargo_cost) as tot_cargo_cost')->get();
-        dd($totalWeightProject,$totalCostProject,$total1, $total);*/
         if (
             $totalWeightProject > $trip->total_weight ||
             $request->cargo_weight > $trip->total_weight ||
             $tripItem->cargo_cost > $trip->total_cost
-        ) {
-            return back()->withErrors(['error_msg' => 'وزن الحمولة للمشروع أكبر من الوزن الكلى للحمولة']);
-        } else if (round($totalCostProject + $tripItem->cargo_cost, 2) > $trip->total_cost) {
-            return back()->withErrors(['error_msg' => ' قيمة الأوزان أو التكلفة غير صحيحة ']);
+        )
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Cargo Weight Project Larger Than Total Weight'),
+            ],500);
 
+        }else if (round($totalCostProject + $tripItem->cargo_cost, 2) > $trip->total_cost) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Total Cost Project and Cargo Cost Larger Than Total Cost'),
+            ],500);
         }
-
-        if ($tripItem->save()) {
-            return back()->with('success_msg', 'تمت عملية الإضافة بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية الإضافة ']);
+        try {
+            if($tripItem->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
-
     }
 
     public function saveTrip(Trip $trip)
@@ -218,36 +401,81 @@ class TripController extends Controller
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Create')) {
             abort(403);
         }
-        // How to make it in same query
         $totalCostProject = TripItem::where('trip_id', $trip->id)->sum('cargo_cost');
         $totalWeightProject = TripItem::where('trip_id', $trip->id)->select('cargo_weight')->sum('cargo_weight');
 
         if ($trip->total_cost != $totalCostProject || ($totalWeightProject != $trip->total_weight)) {
-            return back()->withErrors(['error_msg' => 'التكلفة الكلية للمشاريع غير مساوية للتكلفة الكلية للرحلة']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Total Cost Project and Cargo Cost Not Equal(Not Same as) Total Cost for Trip'),
+            ],500);
         } else {
             $trip->saved_by = Auth::user()->id;
             $trip->saved_at = date('Y-m-d H:i:s');
         }
-        if ($trip->save()) {
-            return redirect(url('vms/trips'))->with('success_msg', 'تمت عملية الحفظ بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية الحفظ ']);
+        try {
+            if($trip->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.saved_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحفظ'],
+                    'message'   => __('vms::vehicle.save_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
-
     }
-
     public function deleteItem(TripItem $tripItem)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Delete')) {
             abort(403);
         }
         if ($tripItem->trip->saved_by) {
-            return back()->withErrors(['error_msg' => 'لا يمكن حذف العنصر لرحلة تم حفظها']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Can not Delete Saved TripItem '),
+            ],500);
         } else {
-            if ($tripItem->delete()) {
-                return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
-            } else {
-                return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
+            try {
+                if ($tripItem->delete()) {
+                    return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   =>  __('vms::vehicle.deleted_successfully'),
+                    ],200);
+                }else {
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الحذف'],
+                        'message'   => __('vms::vehicle.delete_failed'),
+                    ],500);
+                }
+            }catch (\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                ],500);
             }
         }
     }
@@ -255,35 +483,62 @@ class TripController extends Controller
     public function printTrip(Trip $trip)
     {
         $pageTitle = '';
-        $tripIssue = Trip::where('id', $trip->id)->with('route.endLocation', 'vehicleDriver', 'vehicle', 'tripItems.project')->get();
-        return view('vms::trips.printTrip', compact('pageTitle', 'tripIssue'));
-
+        $trip->load('route.endLocation', 'vehicleDriver', 'vehicle', 'tripItems.project');
+       return view('vms::trips.printTrip', compact('pageTitle', 'trip'));
     }
 
-    public function uploadTripAttachment(Request $request, Trip $trip)
+    public function uploadTripAttachment(UploadTripAttachmentRequest $request,Trip $trip)
     {
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Update')) {
             abort(403);
         }
-        $request->validate([
-            'attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480'
-        ]);
-
-        // if($trip->attachment){
-        //     return back()->withErrors(['error_msg'=>'تم رفع المرفق سابقا']);
-        // }
-
+         if($trip->attachment && !Auth::user()->groups()->where('group_name','System Administrator')->count()){
+             return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => [],
+            'message'   => __('تم رفع المرفق سابقا'),
+        ],500);
+         }
         $filePath = $request->file('attachment')->store('public/trip_attachments');
         if (!$filePath) {
-            return back()->withErrors(['error_msg' => 'فشلت عملية رفع الملف المرفق']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('Failed To Upload File'),
+            ],500);
+        }
+        $oldFile = $trip->attachment;
+        $trip->attachment = $filePath;
+        if (Storage::fileExists($oldFile)) {
+            Storage::delete($oldFile);
+        }
+        try {
+            if($trip->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.file_uploaded_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.file_upload_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
 
-        $trip->attachment = $filePath;
-        if ($trip->save()) {
-            return back()->with('success_msg', 'تمت عملية إرفاق الملف بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
-        }
     }
 
     public function downloadTripAttachment(Trip $trip)
@@ -291,6 +546,6 @@ class TripController extends Controller
         if (!Auth::user()->hasPermission('Vehicle Trips', 'Read')) {
             abort(403);
         }
-        return Storage::response($trip->attachment);
+        return Storage::download($trip->attachment);
     }
 }
