@@ -23,15 +23,6 @@
                         <form action="{{url('/vms')}}/ExternalMaintenance" method="post" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
-                                {{--<div class="form-group col-md-2">
-									<label class="control-label mb-10 text-left">جهة الشراء</label>
-									<select name="purchase_requester_id" name="purchase_requester_id" class="select2 form-control" >
-										@forelse($requesters as $requester)
-											<option value="{{$requester->id}}" @if($requester->id == old('purchase_requester_id')) selected @endif>{{$requester->purchase_requester_ar }}</option>
-										@empty
-										@endforelse
-									</select>
-								</div>--}}
                                 <div class="form-group col-md-2">
                                     <label class="control-label mb-10 text-left">رقم طلب الشراء</label>
                                     <select name="purchase_request_id" id="purchase_request_id" class="select2 form-control" >

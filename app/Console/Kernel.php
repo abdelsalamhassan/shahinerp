@@ -7,6 +7,7 @@ use Illuminate\Console\Scheduling\Schedule;
 use Modules\Strumis\Console\ConsumeAttachments;
 use Modules\Strumis\Console\AttachmentTypeConsume;
 use Modules\Strumis\Console\TransferStrumisData;
+use Modules\Vms\Console\FetchDrivers;
 use Modules\Vms\Console\SendAuthorizationExpirationEmail;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use Modules\Vms\Console\AuthorizationNotify;
@@ -24,7 +25,8 @@ class Kernel extends ConsoleKernel
         AttachmentTypeConsume::class,
         ConsumeAttachments::class,
         AuthorizationNotify::class,
-        TransferStrumisData::class
+        TransferStrumisData::class,
+        FetchDrivers::class
     ];
 
     /**
@@ -37,6 +39,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('request:expire')->twiceDaily(6, 12); // Clsoe MR, Task will Check every day before DayShift and During Break MidDay
         $schedule->command('authorization:notify')->dailyAt('08:00');
+        $schedule->command('drivers:fetch')->dailyAt('08:00');
     }
 
     /**

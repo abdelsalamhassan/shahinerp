@@ -7,6 +7,7 @@ use Modules\Vms\Entities\Location;
 use Modules\Vms\Entities\TripItem;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
+use DateTimeInterface;
 
 class Route extends Model
 {
@@ -26,7 +27,13 @@ class Route extends Model
         'normal_trip_cost',
         'extra_trip_cost',
         'added_by',
+        'updated_by',
     ];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function user()
     {
