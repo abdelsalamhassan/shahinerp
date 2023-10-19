@@ -2,28 +2,60 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Log;
 use Modules\Vms\Entities\Route;
 use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\Location;
 use Illuminate\Support\Facades\Auth;
+use Modules\Vms\Http\Requests\RoutesRequest;
+use Modules\Vms\Http\Requests\UpdateRoutesRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 class TripRouteController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse Response
      */
-    public function index()
+    public function index(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read') && !Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
-
-        $pageTitle = 'المواقع';
-        $tripRoutes = Route::all();
+        $pageTitle= __('vms::vehicle.routes');
         $locations = Location::with('city')->get();
+        $tripRoutes = Route::with('user');
+        $lang      = app()->getLocale();
+        if($request->ajax()){
+            return DataTables::of($tripRoutes)
+                ->addColumn('options',function ($row){
+                    return '
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_tripRoute_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              ' . '
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="' . route('tripRoute.destroy', ['id' => $row->id]) . '" >'
+                        . csrf_field()
+                        . method_field('delete') . '
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                ->editColumn('startLocation.location_name_ar', function($row)use($lang){
+                    return $lang == 'en' ? $row->startLocation->location_name_en : $row->startLocation->location_name_ar;
+                })
+                ->editColumn('endLocation.location_name_ar', function($row)use($lang){
+                    return $lang == 'en' ? $row->endLocation->location_name_en : $row->endLocation->location_name_ar;
+                })
+                ->rawColumns(['options','location_name_ar','location_name_ar'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('vms::tripRoutes.index' , compact('pageTitle', 'tripRoutes', 'locations'));
     }
 
@@ -41,31 +73,20 @@ class TripRouteController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(RoutesRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
 
-        $request->validate([
-            'start_location'      => "required|integer|unique:routes,start_location,NULL,id,end_location,{$request['end_location']}",
-            'end_location'        => "required|integer|unique:routes,end_location,NULL,id,start_location,{$request['start_location']}",
-            'going_distance'      => 'required|numeric|min:0.01',
-            'incoming_distance'   => 'required|numeric|min:0.01',
-            'total_distance'      => 'required|numeric|min:0.01',
-            'price_for_liter'     => 'required|numeric|min:0.01',
-            'total_liter'         => 'required|numeric|min:0.01',
-            'normal_trip_cost'    => 'required|numeric|min:0.01',
-            'consumption_rate'    => 'required|numeric|min:0.01',
-            'extra_cost'          => 'required|numeric|min:0.01',
-            'extra_cost_value'    => 'required|numeric|min:0.01',
-            'rounding_value'      => 'required|numeric|min:0.01',
-            'extra_trip_cost'     => 'required|numeric|min:0.01',
-            'total_cost'          => 'required|numeric|min:0.01',
-        ]);
         if($request->end_location == $request->start_location)
         {
-            return back()->withErrors(['error_msg'=>'لا يمكن اختيار نفس الموقع للبداية والنهاية']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('لا يمكن اختيار نفس الموقع للبداية والنهاية'),
+            ],500);
         }
 
         $total_distance  = $request->going_distance  + $request->incoming_distance;
@@ -73,7 +94,7 @@ class TripRouteController extends Controller
         $extra_cost_value = ($request -> extra_cost_value)/100;
         $extra_cost       =  $total_liter * $extra_cost_value;
 
-        $rounding_value =  round(5.00 - fmod($total_liter* (1 + $extra_cost_value) , 5),2); //(1 + $extra_cost_value) Total percentage 100% = 100/100 = 1 ,$extra_cost_value 
+        $rounding_value =  round(5.00 - fmod($total_liter* (1 + $extra_cost_value) , 5),2);
         $total_cost     = round( $total_liter* (1 + $extra_cost_value)+  $rounding_value ) ;
 
         $tripRoute = new Route();
@@ -93,11 +114,29 @@ class TripRouteController extends Controller
         $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;
         $tripRoute->total_cost         = $total_cost;
         $tripRoute->added_by           = Auth::id();
-        // dd( $tripRoute );
-        if($tripRoute->save()){
-           return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-              return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة']);
+        try {
+            if($tripRoute->save()){
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.added_successfully'),
+                ],200);
+            } else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الاضافه'],
+                    'message'   => __('vms::vehicle.add_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
     }
 
@@ -116,15 +155,13 @@ class TripRouteController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit(Route $tripRoute)
+    public function edit(Request $request)
     {
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read')){
             abort(403);
         }
-        $pageTitle = '';
-        $locations = Location::with('city')->get();
-        // dd($tripRoute);
-        return view('vms::tripRoutes.edit', compact('pageTitle', 'locations','tripRoute'));
+        $tripRoute= Route::with('startLocation', 'endLocation')->find($request->id);
+        return response()->json($tripRoute);
     }
 
     /**
@@ -133,33 +170,22 @@ class TripRouteController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, Route $tripRoute)
+    public function update(UpdateRoutesRequest $request)
     {
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Update')){
             abort(403);
         }
 
-        $request->validate([
-            'start_location'      => "required|integer|unique:routes,start_location,{$tripRoute->id},id,end_location,{$request['end_location']}",
-            'end_location'        => "required|integer|unique:routes,end_location,{$tripRoute->id},id,start_location,{$request['start_location']}",
-            'going_distance'      => 'required|numeric|min:0.01',
-            'incoming_distance'   => 'required|numeric|min:0.01',
-            'total_distance'      => 'required|numeric|min:0.01',
-            'price_for_liter'     => 'required|numeric|min:0.01',
-            'total_liter'         => 'required|numeric|min:0.01',
-            'normal_trip_cost'    => 'required|numeric|min:0.01',
-            'consumption_rate'    => 'required|numeric|min:0.01',
-            'extra_cost'          => 'required|numeric|min:0.01',
-            'extra_cost_value'    => 'required|numeric|min:0.01',
-            'extra_cost_value'    => 'required|numeric|min:0.01',
-            'rounding_value'      => 'required|numeric|min:0.01',
-            'extra_trip_cost'     => 'required|numeric|min:0.01',
-            'total_cost'          => 'required|numeric|min:0.01',
-        ]);
         if($request->end_location == $request->start_location)
         {
-            return back()->withErrors(['error_msg'=>'لا يمكن اختيار نفس الموقع للبداية والنهاية']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('لا يمكن اختيار نفس الموقع للبداية والنهاية'),
+            ],500);
         }
+        $tripRoute= Route::find($request->tripRoute_id);
 
         $total_distance = $request->going_distance  + $request->incoming_distance;
         $total_liter    = ((  $total_distance /$request->consumption_rate ) * $request->price_for_liter);
@@ -184,11 +210,29 @@ class TripRouteController extends Controller
         $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;
         $tripRoute->total_cost         = $total_cost;
         $tripRoute->added_by           = Auth::id();
-        //    dd( $tripRoute);
-        if($tripRoute->save()){
-           return redirect(url('vms/tripRoutes'))->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-              return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة']);
+        try {
+            if ($tripRoute->save()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.updated_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية التعديل'],
+                    'message'   =>  __('vms::vehicle.update_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
         }
 
     }
@@ -198,8 +242,40 @@ class TripRouteController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        //
+        $tripRoute = Route::find($request->id);
+        if (!$tripRoute) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'errors'    => [],
+                'message'   => __('TripRoute not Found'),
+            ],404);
+        }
+        try {
+            if ($tripRoute->delete()) {
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.deleted_successfully'),
+                ],200);
+            }else {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['فشلت عملية الحذف'],
+                    'message'   => __('vms::vehicle.delete_failed'),
+                ],500);
+            }
+        }catch (\Throwable $e){
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            ],500);
+        }
     }
 }

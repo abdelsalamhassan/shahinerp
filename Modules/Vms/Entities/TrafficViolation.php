@@ -5,6 +5,7 @@ namespace Modules\Vms\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class TrafficViolation extends Model
 {
@@ -22,7 +23,11 @@ class TrafficViolation extends Model
         'added_by'
     ];
 
-
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
+    
     public function violationType(){
         return $this->belongsTo(TrafficViolationType::class,'violation_type_id');
     }

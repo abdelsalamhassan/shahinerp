@@ -8,10 +8,12 @@ use Modules\Vms\Entities\Vehicle;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Vms\Entities\VehicleDriver;
+use DateTimeInterface;
 
 class Trip extends Model
 {
     use SoftDeletes;
+   // protected $appends=['plate_number'];
     protected $fillable = [
         'trip_date',
         'vehicle_driver_id',
@@ -25,8 +27,24 @@ class Trip extends Model
         'vehicle_driver_id',
         'vehicle_id',
         'saved_by',
-        'route_id'
+        'route_id',
+        'updated_by'
     ];
+
+    /* Defineing accessors */
+    public function getPlateNumberAttribute(){
+        return $this->vehicle_plate_no_en.' '.$this->vehicle_plate_char_en .' - '. $this->vehicle_plate_char_ar.' '.$this->vehicle_plate_no_ar;
+        /*if(app()->getLocale() == 'en'){
+            return $this->vehicle_plate_no_en.' '.$this->vehicle_plate_char_en;
+        }else{
+            return $this->vehicle_plate_no_ar.' '.$this->vehicle_plate_char_ar;
+        }*/
+    }
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 
     public function user()
     {
