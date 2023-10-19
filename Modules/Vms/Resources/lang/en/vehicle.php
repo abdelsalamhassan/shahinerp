@@ -1,9 +1,17 @@
 <?php
 
 return [
+    ////////////////////vehicle////////////////////////////
     'add_new_vehicle'                       => 'Add new vehicle',
+    'adding_vehicle'                        => 'Adding Vehicle',
     'add_external_vehicle'                  => 'Add external vehicle',
+    'adding_external_vehicle'               => 'Add Vehicle External Driver',
+    'this_vehiclePlate_has_been_added_before' => 'This VehiclePlate Has Been Added Before',
+    'this_externalVehiclePlate_has_been_added_before' => 'This External Vehicle Plate Has Been Added Before',
     'add_new_vehicle_details'               => 'Add new vehicle details',
+    'editing_vehicle_data'                  => 'Editing Data of Vehicle',
+    'editing_external_vehicle_data'         => 'Editing Data of External Vehicle',
+    'this_vehiclePlate_not_external_vehicle' => 'This VehiclePlate Not External Vehicle',
     'vehicle_type_id'                       => 'Vehicle type',
     'vehicle_trademark_id'                  => 'Vehicle Trademark',
     'vehicle_model_id'                      => 'Vehicle model',
@@ -32,6 +40,140 @@ return [
     'vehicle_current_price'                 => 'Current Value',
     'vehicle_serial_number'                 => 'Serial number',
     'vehicle_notes'                         => 'Vehicle notes',
+    'add_data'                              => 'Add Data',
+    'vehicle_added_successfully'                => 'Vehicle Added Successfully',
+    'external_vehicle_added_successfully'                => 'External Vehicle Added Successfully',
+    'vehicle_add_failed'                        => 'Vehicle Adding Failed',
+    'external_vehicle_add_failed'                        => 'External Vehicle Adding Failed',
+    'external_vehicle_updated_successfully'                        => 'External Vehicle Updated Successfully',
+    'external_vehicle_updating_failed'                        => 'External Vehicle Updating Failed',
+    'added_successfully'                        => 'Added Successfully',
+    'updated_successfully'                  => 'Update Successfully',
+    'update_failed'                         => 'Update Failed',
+    'deleted_successfully'                  => 'Deleted Successfully',
+    'delete_failed'                         => 'Deleted Failed',
+    'vehicle'                               => 'Vehicle',
+
+
+    //Vehicles Colors
+    'adding_vehicleColor' => 'Adding VehicleColor',
+    'vehicles_colors' => 'vehicles Colors',
+    'edit_vehicleColor' => 'Edit VehicleColor',
+    'vehicle_color_ar' => 'Vehicle Color AR',
+    'vehicle_color_en' => 'Vehicle Color EN',
+    'vehicle_color_hex' => 'Vehicle Color HEX',
+    'created_by' => 'Created BY',
+    'created_at' => 'Created AT',
+    'can_not_delete_used_vehicleColor' => 'Can Not Delete Used VehicleColor',
+    'update' => 'تعديل',
+
+
+    //Vehicles Services Locations
+    'vehicles_services_locations' => 'Vehicles Services Locations',
+    'adding_vehicleServiceLocation' => 'AddVehicleServiceLocation',
+    'edit_vehicleServiceLocation' => 'Edit VehicleServiceLocation',
+    'vehicle_service_location_ar' => 'Vehicle Service Location AR',
+    'vehicle_service_location_en' => 'Vehicle Service Location EN',
+
+
+    //Vehicles Statuses
+    'vehicles_statuses' => 'Vehicles Statuses',
+    'adding_vehicleStatus' => 'Add VehicleStatus',
+    'edit_vehicleStatus' => 'Edit VehicleStatus',
+    'vehicle_status_ar' => 'Vehicle Status AR',
+    'vehicle_status_en' => 'Vehicle Status EN',
+
+
+    //Vehicles Insurance Types
+    'vehicles_insurance_types' => 'Vehicles Insurance Types',
+    'adding_vehicleInsuranceType' => 'Add VehicleInsuranceType',
+    'edit_vehicleInsuranceType' => 'Edit VehicleInsuranceType',
+    'insurance_type_ar' => 'Insurance Type AR',
+    'insurance_type_en' => 'Insurance Type EN',
+
+
+    //Vehicles Insurance Compnies
+    'vehicles_insurance_companies' => 'Vehicle Insurance Companies',
+    'adding_vehicleInsuranceCompany' => 'Add VehicleInsuranceCompany',
+    'edit_vehicleInsuranceCompany' => 'Edit VehicleInsuranceCompany',
+    'insurance_company_ar' => 'Insurance Company AR',
+    'insurance_company_en' => 'Insurance Company EN',
+
+    //Vehicles Insurance Policies
+    'vehicles_insurance_policies' => 'Vehicles Insurance Policies',
+    'adding_vehicleInsurancePolicy' => 'Adding VehicleInsurancePolicy',
+    'insurance_company' => 'Insurance Company',
+    'edit_vehicleInsurancePolicy' => 'Edit VehicleInsurancePolicy',
+    'policy_number' => 'Policy Number',
+    'validation_period' => 'Validation Period',
+    'start_date' => 'Start Date',
+    'expiry_date' => 'Expiry Date',
+
+    //Vehicles Owners
+    'vehicles_owners' => 'Vehicles Owners',
+    'adding_vehicleOwner' => 'Add VehicleOwner',
+    'edit_vehicleOwner' => 'Edit VehicleOwner',
+    'vehicle_owner_ar' => 'Vehicle Owner AR',
+    'vehicle_owner_en' => 'Vehicle Owner EN',
+    'vehicle_owner_identity' => 'Vehicle Owner Identity',
+
+    //Vehicle Ownership Statuses
+    'vehicles_ownership_statuses' => 'Vehicle Ownership Statuses',
+    'adding_vehicleOwnershipStatus' => 'Add VehicleOwnershipStatus',
+    'edit_vehicleOwnershipStatus' => 'Edit VehicleOwnershipStatus',
+    'vehicle_ownership_status_ar' => 'Vehicle Ownership Status AR',
+    'vehicle_ownership_status_en' => 'Vehicle Ownership Status EN',
+
+
+    //Locations
+    'locations' => 'Locations',
+    'city' => 'City',
+    'adding_location' => 'Adding Location',
+    'edit_location' => 'Edit Location',
+    'location_name_ar' => 'Location Name AR',
+    'location_name_en' => 'Location Name EN',
+
+    //Trips
+    'trips' => 'Trips',
+    'trip_date' => 'Trip Date',
+    'vehicle_number' => 'Vehicle Number',
+    'total_weight' => 'Total Weight',
+    'total_cost' => 'Total Cost',
+    'trip_route' => 'Trip Route',
+    'adding_trip' => 'Adding Trip',
+    'edit_trip' => 'Edit Trip',
+    'adding_trip_details_and_totalCostProject' => 'Adding Trip Details And TotalCostProject',
+    'trips_details' => 'Trips Details',
+    'project_number' => 'Project Number',
+    'cargo_weight' => 'Cargo Weight',
+    'cargo_cost' => 'Cargo Cost',
+    'attachment_trip' => 'Attachment Trip',
+    'add_attachment' => 'Add Attachment',
+    'adding_totalCostProject' => 'Adding TotalCostProject',
+    'saved_successfully' => 'Saved Successfully',
+    'save_failed' => 'Save Failed',
+    'file_uploaded_successfully'=> 'File Uploaded Successfully',
+    'file_upload_failed'=> 'File Upload Failed',
+
+    //TripsRoutes
+    'tripsRoutes' => 'TripsRoutes',
+    'startLocation' => 'StartLocation',
+    'endLocation' => 'EndLocation',
+    'going_distance' => 'Going Distance',
+    'incoming_distance' => 'Incoming Distance',
+    'total_distance' => 'Total Distance',
+    'price_for_liter' => 'Price For Liter',
+    'total_liter' => 'Total Liter',
+    'consumption_rate' => 'Consumption Rate',
+    'extra_cost' => 'Extra Cost',
+    'rounding_value' => 'Rounding Value',
+    'normal_trip_cost' => 'Normal Trip Cost',
+    'extra_trip_cost' => 'Extra Trip Cost',
+    'total_cost' => 'Total Cost',
+    'adding_tripRoute' => 'Adding TripRoute',
+    'edit_tripRoute' => 'Edit TripRoute',
+
+
     /////////////////////////////////////////////////////////////////
     ////////////////////////INVENTORY//////////////////////////////////
     'enter_material_quantity_for_inventory' => 'Enter Material Quantity For Inventory',
@@ -116,11 +258,21 @@ return [
     'no' => 'No',
     'order_qty' => 'Order Quantity',
     'issue_for' => 'Order Quantity',
+    'Purchase Requisition Contents' => 'Purchase Requisition Contents',
+    'Purchace Requests' => 'Purchace Requests',
+    'Add Purchase Request' => 'Add Purchase Request',
+    'Purchace Requester' => 'Purchace Requester',
+
 
     //////////////////////////////////////////////////////////////////
-    ////////////////////////INVOICE//////////////////////////////////
+    ////////////////////////Purchases Invoices//////////////////////////////////
     'agree' => 'Agree',
+    'purchaseInvoices' => 'PurchaseInvoices',
+    'adding_invoice' => 'Adding Invoice',
+    'adding_invoiceItem' => 'Adding Invoice Item',
+    'adding_invoice_service' => 'Adding Invoice Service',
     'add_invoice_elements' => 'Add Invoice Elements',
+    'show_purchaseInvoice' => 'Show PurchaseInvoice',
     'item_name' => 'Item Name',
     'required_quantity' => 'Required Quantity',
     'item_price' => 'Item Price',
@@ -165,6 +317,35 @@ return [
     'add_discount_val' => 'Add Discount',
     'rmv_discount_val' => 'Remove Discount',
     'rmv_discount_conf' => 'Are you sure to delete discount?',
+
+    //Purchases Invoices
+    'this_invoice_has_been_added_before' => 'This Invoice Has Been Added Before',
+    'this_invoice_has_been_updated_before' => 'This Invoice Has Been Updated Before',
+    'add_invoice_attachment_failed' => 'Add Invoice Attachment Failed',
+    'failed_to_upload_file' => 'Failed TO Upload File',
+    'item_not_found_in_PurchaseRequestItem' => 'Item Not Found IN PurchaseRequestItem',
+    'service_not_found_in_PurchaseRequestItem' => 'Service Not Found IN PurchaseRequestItem',
+    'did_not_adding_any_item_or_service_to_invoice' => 'Did not Adding Any Item Or Service To Invoice',
+    'this_invoice_saved_before' => 'This Invoice Has Been Saved Before',
+    'can_not_delete_item' => 'Can Not Delete Item',
+    'can_not_delete_service' => 'Can Not Delete Service',
+    'can_not_adding_discount_on_invoice_without_content' => 'Can Not Adding Discount ON Invoice Without Content',
+    'there_is_no_discount_on_invoice' => 'There IS No Discount ON This Invoice',
+    'please_remove_discount_before_delete_invoice_service' => 'Please Remove Discount Before Delete Invoice Service',
+    'please_remove_discount_first' => 'Please Remove Discount First',
+    'discount_added_on_purchaseInvoice' => 'Discount Added ON PurchaseInvoice',
+    'failed_adding_discount_on_purchaseInvoice' => 'Failed Adding Discount ON PurchaseInvoice',
+    'cancelled_discount_on_purchaseInvoice' => 'Cancelled Discount ON PurchaseInvoice',
+    'failed_cancelling_discount_on_purchaseInvoice' => 'Failed Cancelling Discount ON PurchaseInvoice',
+    'this_item_has_been_added_before_to_invoice' => 'This Item Has Been Added Before TO Invoice',
+    'please_remove_discount_before_adding_item' => 'Please Remove Discount Before Adding Item',
+    'please_remove_discount_before_adding_service' => 'Please Remove Discount Before Adding Service',
+    'service_added_before' => 'Service Added Before',
+    'purchaseInvoice_does_not_belongs_to_you' => 'PurchaseInvoice Does NOT Belongs TO You',
+    'updated_accepting_purchaseInvoice' => 'Updated Accepting PurchaseInvoice',
+    'failed_update_accepting_purchaseInvoice' => 'Failed Update Accepting PurchaseInvoice',
+    'can_not_delete_saved_invoice' => 'Can Not Delete Saved Invoice',
+
 ////////////////////////////////////////////////////////////////////////////////
 
 
@@ -176,13 +357,17 @@ return [
     'itemFor' => 'Item For',
     'issueStoreItems' => 'Issue Store Items',
     'issueFor' => 'Issue For',
+    'store_issues' => 'Store Issues',
     ////////////////////////////////////////////////////////////////////////////////
 
 //////////////////////////StoreItemQuantities//////////////////////////////////
     'edit_element' => 'Edit Item',
+    'item_code'    => 'Item Code',
     'item_type' => 'Item Type',
     'item_descriptions' => 'Item Descriptions',
     'item_unit' => 'Item Unit',
+    'store_items' => 'Store items',
+    'add_store_item' => 'Add new item',
     'maxQuantity' => 'Max Quantity',
     'add_item_type' => 'Add Item Type',
     'item_classification' => 'Item Classification',
@@ -221,7 +406,7 @@ return [
     'free_amount' => 'Free amount',
     'assigned_amount' => 'Assigned amount',
     'edit_material_type' => 'Edit material type',
-
+    'Resource Supplier' => 'Resource Supplier',
 //////////////////////////////////StoreItemClassifications//////////////////////////////////
     'ItemClassificationEN' => 'Item Classification EN',
     'ItemClassificationAR' => 'Item Classification AR',
@@ -240,6 +425,9 @@ return [
     'ItemTypeAR' => 'Item Type AR',
     'ItemTypeEN' => 'Item Type EN',
     'ext_maintenance' => 'External Maintenance',
+    'Store Entry'     => 'Store Entry',
+    'Amount'          => 'Amount',
+
 
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -266,11 +454,203 @@ return [
     'inspection_before_work'     => 'Initial Inspection',
     'work_performed'     => 'Work Performed',
     'inspection_after_work'     => 'Final Inspection',
+    'Add Job Order' => 'Add Job Order',
+    'Final examination and inspection' => 'Final examination and inspection',
+    'Work Performed' => 'Work Performed',
+    'Add Spare Parts and Services' => 'Add Spare Parts and Services',
+    'Job order details' => 'Job order details',
+    'purchase_invoice_number' => 'Purchase Invoice Number',
+    'total'         => 'Total',
+    'employee_name' => 'Employee Name',
+    'duration_time' => 'Duration Time',
+    'Exchange of materials and spare parts' => 'Exchange of materials and spare parts',
+    'External maintenance of spare parts'   => 'External maintenance of spare parts',
+    'Human staff'                           => 'Human staff' ,
+    'Spare parts and services'              => 'Spare parts and services',
+    'employee_details'                      => 'Employee details',
+    'duration_of_work'                      => 'Duration of Work',
+    'cost_per_hour_of_work'                 => 'Cost per Hour of Work',
+    'total_cost'                            => 'Total Cost',
+    'purchase_request_number'               => 'Purchase Request Number',
+
 
 /////////////////////////////////////////////////////////////////////////////////
 
     'bar_printer_type'  => 'Printer Type',
     'bar_printer'       => 'Barcode Printer',
     'norm_printer'      => 'Normal Printer',
+
+
+////////////General/////////////////////
+'Created Time' => 'Created Time',
+'Created By'   => 'Created By',
+'Options'      => 'Options' ,
+'Close'        => 'Close',
+'Save'         => 'Save',
+
+
+///////////////Vehicle Classifications////////////////////////
+'Add Vehicle Classification'         => 'Add Vehicle Classification',
+'Vehicles Classifications'           => 'Vehicles Classifications',
+'Vehicles Classification'            => 'Vehicles Classification',
+'Vehicle Classification - Arabic'    => 'Vehicle Classification - Arabic',
+'Vehicle Classification - English'   => 'Vehicle Classification - English',
+
+
+////////////////////Vehicle Types///////////////////////
+
+'Vehicle Types'           => 'Vehicle Types',
+'Add Vehicle Type'        => 'Add Vehicle Type',
+'Vehicle Classification'  => 'Vehicle Classification',
+'Vehicle Type - Arabic'   => 'Vehicle Type - Arabic',
+'Vehicle Type - English'  => 'Vehicle Type - English',
+'Profile'                 => 'Profile',
+'Profile Picture'         => 'Profile Picture',
+'Select File'             => 'Select File',
+'Change'                  => 'Change',
+'Remove'                  => 'Remove',
+'Add'                     => 'Add',
+'Show Profile Picture'    => 'Show Profile Picture',
+
+
+///////////////// Vehicle Trademarks ////////////////////
+'Vehicles Model'          => 'Vehicle Model',
+'Vehicles Trademarks'          => 'Vehicles Trademarks',
+'Add Tread Mark'          => 'Add Tread Mark',
+'Tread Mark - Arabic'     => 'Tread Mark - Arabic',
+'Tread Mark - English'    => 'Tread Mark - English',
+
+
+//////////////// Vehicle Models  ////////////////////////
+'Add Vehicle Model'        => 'Add Vehicle Model' ,
+'Vehicles Models'          => 'Vehicle Models',
+'Vehicle Model - Arabic'   => 'Vehicle Model - Arabic',
+'Vehicle Model - English'  => 'Vehicle Model - English',
+'Vehicles Models'          => 'Vehicle Models',
+'Tread Mark'               => 'Tread Mark',
+
+/////////////////Vehicle Driver/////////////////////////
+'Add Vehicle Driver'       => 'Add Vehicle Driver',
+'Phone Number'             => 'Phone Number',
+'Identity Number'          => 'Identity Number',
+'Driver Name - Arabic'     => 'Driver Name - Arabic',
+'Driver Name - English'    => 'Driver Name - English',
+'Job Number'               => 'Job Number',
+'Vehicles Drivers'         => 'Vehicles Drivers',
+'This Driver Not Found'         => 'This Driver Not Found',
+
+
+/////////////////Vehicle Attachment/////////////////////////
+'Attachment Type - Arabic'     => 'Attachment Type - Arabic',
+'Attachment Type - English'    => 'Attachment Type - English',
+'Vehicles Attachments'         => 'Vehicles Attachments',
+'Add Vehicle Attachment Type'  => 'Add Vehicle Attachment Type',
+'Vehicles Attachments Types'   => 'Vehicles Attachments Types',
+
+
+///////////////Vehicle Accessory////////////////////////
+'Vehicles Accessories'        => 'Vehicles Accessories',
+'Add Vehicle Accessory Type'  => 'Add Vehicle Accessory Type',
+'Vehicles Accessories Types'  => 'Vehicles Accessories Types',
+'Accessories Types - Arabic'  => 'Accessories Types - Arabic',
+'Accessories Types - English' => 'Accessories Types - English',
+
+///////////////Vehicle Key///////////////////////////
+'Add Vehicle Key Type'  => 'Add Vehicle Key Type',
+'Key Type - Arabic'     => 'Key Type - Arabic' ,
+'Key Type - English'    => 'Key Type - English',
+'Vehicles Keys Types'   => 'Vehicles Keys Types',
+
+//////////////////////Authorizations ///////////////////////////
+'Vehicle Authorizations' => 'Vehicle Authorizations',
+'Add New Authorizations' => 'Add New Authorizations',
+'editing_auth_data' => 'Editing Authorizations Data',
+'update' => 'Update',
+'Vehicle Number'         => 'Vehicle Number',
+'Driver Name'            => 'Driver Name',
+'Start Date'             => 'Start Date' ,
+'End Date'               => 'End Date',
+'Authorization Type'     => 'Authorization Type',
+'Authorization Status'   => 'Authorization Status',
+'Notes'                  => 'Notes',
+'International'          => 'International',
+'Local'                  => 'Local',
+'Active'                 => 'Active',
+'Canceled'               => 'Canceled',
+'Expired'                => 'Expired',
+'Active'                 => 'Active',
+'Does not Exixt'         => 'Does not Exixt',
+'maintenance_component'  => 'Maintenance Component',
+'are_you_sure_you_want_to_cancel_this_authorize'         => 'Are You Sure You Want To Cancel This Authorize?',
+'authorize_case_will_be_cancel'         => 'Case Of This Authorize Will Convert To Be Cancel',
+'authorize has been cancelled successfully'         => 'Authorize Has Been Cancelled Successfully',
+ 'cancellation of this authorize has been failed'         => 'Cancellation Of This Authorize Has Been Failed',
+
+
+
+
+//////////////////////Traffic Violation Types ///////////////////////////
+'Violation Type - Arabic'    => 'Violation Type - Arabic',
+'Violation Type - English'   => 'Violation Type - English',
+'Violations Types'           => 'Violations Types',
+'Add Traffic Violation Type' => 'Add Traffic Violation Type',
+'Traffics Violations Types'  => 'Traffics Violations Types',
+
+
+//////////////////////Traffic Violations/////////////////////////
+'Violation Number'        => 'Violation Number',
+'Add New Violation'       => 'Add New Violation',
+'Violation Type'          =>  'Violation Type',
+'Violation Date'          => 'Violation Date',
+'Violation Value'         => 'Violation Value',
+'Paied Status'            => 'Paied Status',
+'Add New Violation'       => 'Add New Violation',
+'Violations Traffic'      => 'Violations Traffic',
+'Paied'                    => 'Paied',
+'Not Paied'                => 'Not Paied',
+
+
+
+
+
+
+
+
+
+
+
+
+
+////////////Messages/////////////////////////
+
+'Record has been deleted successfully'                   => 'Record has been deleted successfully',
+'The deletion has been failed'                           => 'The deletion has been failed',
+'Record has been updated successfully'                   => 'Record has been updated successfully',
+'Updating has been failed'                               => 'Updating has been failed',
+'Record has been added successfully'                     => 'Record has been added successfully',
+'Adding has been failed'                                 => 'Adding has been failed',
+'Do you want to delete this record'                      => 'Do you want to delete this record',
+'The item will be permanently deleted from the system'   => 'The item will be permanently deleted from the system',
+'Vehicle Model Data Has Been Previously Entered'         => 'Vehicle Model Data Has Been Previously Entered',
+'This Record Not Found'                                  => 'This Record Not Found',
+'Do You Want To Delete This Record?'                     => 'Do You Want To Delete This Record?',
+'This Record will be permanently deleted from the system' => 'The Record will be permanently deleted from the system',
+'Delete Record'                                          => 'Delete Record',
+'Cancel'                                                 => 'Cancel'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ];
