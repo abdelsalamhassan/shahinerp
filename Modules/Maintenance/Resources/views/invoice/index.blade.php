@@ -139,10 +139,11 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="invoice_table" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>{{__('id')}}</th>
                                             <th>{{__('vms::vehicle.invoice_number')}}</th>
                                             <th>{{__('vms::vehicle.supplier')}}</th>
                                             <th>{{__('vms::vehicle.invoice_date')}}</th>
@@ -156,58 +157,58 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($purchaseInvoices as $invoice)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$invoice->invoice_number}} </td>
-                                            <td>{{$invoice->supplier->supplier_name_ar}}</td>
-                                            <td>{{$invoice->invoice_date}}</td>
-                                            <td>{{$invoice->price_with_vat}}</td>
-                                            <td>
-                                                @if(!$invoice->is_saved)
-                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
-                                                @elseif($invoice->is_finance_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_fin_mng')}}</span>
-                                                @elseif(!$invoice->is_finance_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_fin_mng_rej')}}</span>
-                                                @elseif($invoice->is_finance_approved)
-                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.inv_fin_mng_aprv')}}</span>
-                                                @endif
-                                            </td>
-                                            <td>{{$invoice->invoice_notes}}</td>
-                                            <td>{{$invoice->user->name}}</td>
-                                            <td>{{$invoice->created_at}}</td>
-                                            <td>
-                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}" target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-folder-open"></i>
-                                                    </button>
-                                                </a>
-                                                @if(!$invoice->is_saved && count($invoice->entryItems) == 0  && count($invoice->services) == 0 )
-                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                @endif
-                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/download" target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-download"></i>
-                                                    </button>
-                                                </a>
-                                                @if(!$invoice->is_finance_approved && !$invoice->is_accounting_approved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/Invoices/{{$invoice->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                        @empty
-                                    @endforelse
+{{--                                    @forelse($purchaseInvoices as $invoice)--}}
+{{--                                        <tr>--}}
+{{--                                            <td>{{$loop->iteration}}</td>--}}
+{{--                                            <td>{{$invoice->invoice_number}} </td>--}}
+{{--                                            <td>{{$invoice->supplier->supplier_name_ar}}</td>--}}
+{{--                                            <td>{{$invoice->invoice_date}}</td>--}}
+{{--                                            <td>{{$invoice->price_with_vat}}</td>--}}
+{{--                                            <td>--}}
+{{--                                                @if(!$invoice->is_saved)--}}
+{{--                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>--}}
+{{--                                                @elseif($invoice->is_finance_approved === null)--}}
+{{--                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_fin_mng')}}</span>--}}
+{{--                                                @elseif(!$invoice->is_finance_approved)--}}
+{{--                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_fin_mng_rej')}}</span>--}}
+{{--                                                @elseif($invoice->is_finance_approved)--}}
+{{--                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.inv_fin_mng_aprv')}}</span>--}}
+{{--                                                @endif--}}
+{{--                                            </td>--}}
+{{--                                            <td>{{$invoice->invoice_notes}}</td>--}}
+{{--                                            <td>{{$invoice->user->name}}</td>--}}
+{{--                                            <td>{{$invoice->created_at}}</td>--}}
+{{--                                            <td>--}}
+{{--                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}" target="_blank">--}}
+{{--                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                        <i class="fa fa-folder-open"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </a>--}}
+{{--                                                @if(!$invoice->is_saved && count($invoice->entryItems) == 0  && count($invoice->services) == 0 )--}}
+{{--                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/edit">--}}
+{{--                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                        <i class="fa fa-pencil"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </a>--}}
+{{--                                                @endif--}}
+{{--                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/download" target="_blank">--}}
+{{--                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                        <i class="fa fa-download"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </a>--}}
+{{--                                                @if(!$invoice->is_finance_approved && !$invoice->is_accounting_approved)--}}
+{{--                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/Invoices/{{$invoice->id}}">--}}
+{{--                                                    @csrf--}}
+{{--                                                    @method('DELETE')--}}
+{{--                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">--}}
+{{--                                                        <i class="fa fa-trash"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </form>--}}
+{{--                                                @endif--}}
+{{--                                            </td>--}}
+{{--                                        </tr>--}}
+{{--                                        @empty--}}
+{{--                                    @endforelse--}}
                                     </tbody>
                                 </table>
                             </div>
@@ -225,6 +226,84 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
+
+
+            let invoiceTbl =  $('table#invoice_table').DataTable({
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend:    'copyHtml5',
+                        text:      '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend:    'excelHtml5',
+                        text:      '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function ( win ) {
+                            $(win.document.body)
+                                .css( 'font-size', '10pt' )
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function ( e, dt, button, config ) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob( [ JSON.stringify( data ) ] ),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend:    'colvis',
+                        colvis: 'Change columns',
+                        columnText: function ( dt, idx, title ) {
+                            return (idx+1)+': '+title;
+                        },
+                        text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                serverSide:true,
+                processing:true,
+
+                ajax:window.location.href,
+                columns:[
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+                    {data:'id',name:'id',visible:false},
+                    {data:'invoice_number',name:'invoice_number'},
+                    {data:'supplier.supplier_name',name:'supplier.supplier_name'},
+                    {data:'invoice_date',name:'invoice_date'},
+                    {data:'price_with_vat',name:'price_with_vat'},
+
+                    {data:'is_saved',name:'is_saved'},
+
+                    {data:'invoice_notes',name:'invoice_notes'},
+                    {data:'user.name',name:'user.name'},
+                    {data:'created_at',name:'created_at'},
+                    {data:'options',name:'options'},
+                ],
+                order: [[ 1, "desc" ]]
+            });
+
+
 
             var today = new Date();
             today.setDate(today.getDate());
