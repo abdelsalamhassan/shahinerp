@@ -18,24 +18,88 @@ use Modules\Maintenance\Entities\MaintenanceSupplier;
 use Modules\Management\Entities\Tax;
 use Modules\Maintenance\Entities\MaintenanceInvoiceTax;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
+use Yajra\DataTables\DataTables;
 
 class MaintenanceInvoicesController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function index()
+    public function index(Request $request)
     {
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read') && !Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.invoices');
-        $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user'])->get();
+        $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user']);
         $suppliers = MaintenanceSupplier::all();
         $taxes = Tax::get()->groupBy('tax_type');
+        if($request->ajax()){
+            return DataTables::of($purchaseInvoices)
+                ->filterColumn('supplier.supplier_name', function($query, $keyword) {
+                    $query->whereHas('supplier',function($q)use($keyword){
+                        if(app()->getLocale() == 'en'){
+                            $q->where('supplier_name_en','like',"%{$keyword}%");
+                        }else{
+                            $q->where('supplier_name_ar','like',"%{$keyword}%");
+                        }
+                    });
+                })
 
+
+                ->addColumn('options', function ($invoice) {
+                    $options = '
+        <a href="' . url('maintenance/Invoices/' . $invoice->id) . '" target="_blank">
+            <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                <i class="fa fa-folder-open"></i>
+            </button>
+        </a>
+        <a href="' . url('maintenance/Invoices/' . $invoice->id . '/download') . '">
+            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                <i class="fa fa-download"></i>
+            </button>
+        </a>';
+
+                    if (!$invoice->is_saved && count($invoice->entryItems) == 0 && count($invoice->services) == 0) {
+                        $options .= '
+            <a href="' . url('maintenance/Invoices/' . $invoice->id . '/edit') . '" class="edit_invoice_btn">
+                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                    <i class="fa fa-pencil"></i>
+                </button>
+            </a>';
+                    }
+
+                    if (!$invoice->is_finance_approved && !$invoice->is_accounting_approved) {
+                        $options .= '
+            <form class="inline-block frm_del_vClassification" method="post"
+                action="' . url('maintenance/Invoices/' . $invoice->id) . '">
+                ' . csrf_field() . '
+                ' . method_field('delete') . '
+                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </form>';
+                    }
+
+                    return $options;
+                })
+                ->editColumn('is_saved', function($invoice){
+                    if(!$invoice->is_saved):
+                        return "<span class='label label-default font-15 bold'>".__('vms::vehicle.under_construction')."</span>";
+                    elseif($invoice->is_finance_approved === null):
+                        return "<span class='label label-primary font-15 bold'>".__('vms::vehicle.inv_wait_fin_mng')."</span>";
+                    elseif(!$invoice->is_finance_approved):
+                        return "<span class='label label-danger font-15 bold'>".__('vms::vehicle.inv_fin_mng_rej')."</span>";
+                    elseif($invoice->is_finance_approved):
+                        return "<span class='label label-success font-15 bold'>".__('vms::vehicle.inv_fin_mng_aprv')."</span>";
+                    endif;
+                })
+                ->rawColumns(['options','is_saved',])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('maintenance::invoice.index', compact(['pageTitle', 'purchaseInvoices', 'suppliers','taxes']));
     }
 
