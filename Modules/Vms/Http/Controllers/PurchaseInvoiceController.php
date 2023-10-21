@@ -242,6 +242,9 @@ class PurchaseInvoiceController extends Controller
                 'status'    => 200,
                 'errors'    => [],
                 'message'   => __('vms::vehicle.added_successfully'),
+                'data'      => [
+                    'invoice'=>$purchaseInvoice
+                ]
             ],200);
         }catch (Exception $e){
             DB::rollBack();
@@ -327,6 +330,9 @@ class PurchaseInvoiceController extends Controller
                 'status'    => 200,
                 'errors'    => [],
                 'message'   => __('vms::vehicle.added_successfully'),
+                'data'      => [
+                    'invoice'=>$purchaseInvoice
+                ],
             ],200);
         }catch (Exception $e){
             DB::rollBack();
@@ -719,14 +725,17 @@ class PurchaseInvoiceController extends Controller
             DB::beginTransaction();
             try{
                 $purchaseInvoiceItem->invoice->save();
+                $purchaseInvoice = $purchaseInvoiceItem->invoice;
                 $purchaseInvoiceItem->delete();
                 DB::commit();
-
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
                     'message'   =>  __('vms::vehicle.deleted_successfully'),
+                    'data'      => [
+                        'invoice'=>$purchaseInvoice
+                    ]
                 ],200);
             }catch (Exception $e){
                 DB::rollBack();
@@ -767,6 +776,7 @@ class PurchaseInvoiceController extends Controller
             try{
                 DB::beginTransaction();
                 $purchaseInvoiceService->invoice->save();
+                $purchaseInvoice = $purchaseInvoiceService->invoice;
                 $purchaseInvoiceService->delete();
                 DB::commit();
                 return response()->json([
@@ -774,6 +784,9 @@ class PurchaseInvoiceController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   =>  __('vms::vehicle.deleted_successfully'),
+                    'data'      => [
+                        'invoice'=>$purchaseInvoice
+                    ],
                 ],200);
             }catch (Exception $e){
                 DB::rollBack();
