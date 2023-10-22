@@ -33,7 +33,7 @@ class MaintenanceInvoicesController extends Controller
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.invoices');
-        $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user']);
+        $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user'])->select('maintenance_invoices.*') ->orderByRaw('is_finance_approved -created_at DESC');
         $suppliers = MaintenanceSupplier::all();
         $taxes = Tax::get()->groupBy('tax_type');
         if($request->ajax()){
@@ -85,18 +85,18 @@ class MaintenanceInvoicesController extends Controller
 
                     return $options;
                 })
-                ->editColumn('is_saved', function($invoice){
-                    if(!$invoice->is_saved):
-                        return "<span class='label label-default font-15 bold'>".__('vms::vehicle.under_construction')."</span>";
-                    elseif($invoice->is_finance_approved === null):
-                        return "<span class='label label-primary font-15 bold'>".__('vms::vehicle.inv_wait_fin_mng')."</span>";
-                    elseif(!$invoice->is_finance_approved):
-                        return "<span class='label label-danger font-15 bold'>".__('vms::vehicle.inv_fin_mng_rej')."</span>";
-                    elseif($invoice->is_finance_approved):
-                        return "<span class='label label-success font-15 bold'>".__('vms::vehicle.inv_fin_mng_aprv')."</span>";
-                    endif;
+                ->editColumn('is_saved', function ($invoice) {
+                    if (!$invoice->is_saved ) {
+                        return "<span class='label label-default font-15 bold'>" . __('vms::vehicle.under_construction') . "</span>";
+                    } elseif ( $invoice->is_finance_approved === null) {
+                        return "<span class='label label-primary font-15 bold'>" . __('vms::vehicle.inv_wait_fin_mng') . "</span>";
+                    } elseif ($invoice->is_finance_approved != 1  ) {
+                        return "<span class='label label-danger font-15 bold'>" . __('vms::vehicle.inv_fin_mng_rej') . "</span>";
+                    } elseif ($invoice->is_finance_approved) {
+                        return "<span class='label label-success font-15 bold'>" . __('vms::vehicle.inv_fin_mng_aprv') . "</span>";
+                    }
                 })
-                ->rawColumns(['options','is_saved',])
+                ->rawColumns(['options', 'is_saved'])
                 ->addIndexColumn()
                 ->make(true);
         }

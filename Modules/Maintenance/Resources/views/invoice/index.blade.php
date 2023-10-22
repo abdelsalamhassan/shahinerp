@@ -157,58 +157,7 @@
                                     </thead>
 
                                     <tbody>
-{{--                                    @forelse($purchaseInvoices as $invoice)--}}
-{{--                                        <tr>--}}
-{{--                                            <td>{{$loop->iteration}}</td>--}}
-{{--                                            <td>{{$invoice->invoice_number}} </td>--}}
-{{--                                            <td>{{$invoice->supplier->supplier_name_ar}}</td>--}}
-{{--                                            <td>{{$invoice->invoice_date}}</td>--}}
-{{--                                            <td>{{$invoice->price_with_vat}}</td>--}}
-{{--                                            <td>--}}
-{{--                                                @if(!$invoice->is_saved)--}}
-{{--                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>--}}
-{{--                                                @elseif($invoice->is_finance_approved === null)--}}
-{{--                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_fin_mng')}}</span>--}}
-{{--                                                @elseif(!$invoice->is_finance_approved)--}}
-{{--                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_fin_mng_rej')}}</span>--}}
-{{--                                                @elseif($invoice->is_finance_approved)--}}
-{{--                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.inv_fin_mng_aprv')}}</span>--}}
-{{--                                                @endif--}}
-{{--                                            </td>--}}
-{{--                                            <td>{{$invoice->invoice_notes}}</td>--}}
-{{--                                            <td>{{$invoice->user->name}}</td>--}}
-{{--                                            <td>{{$invoice->created_at}}</td>--}}
-{{--                                            <td>--}}
-{{--                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}" target="_blank">--}}
-{{--                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
-{{--                                                        <i class="fa fa-folder-open"></i>--}}
-{{--                                                    </button>--}}
-{{--                                                </a>--}}
-{{--                                                @if(!$invoice->is_saved && count($invoice->entryItems) == 0  && count($invoice->services) == 0 )--}}
-{{--                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/edit">--}}
-{{--                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
-{{--                                                        <i class="fa fa-pencil"></i>--}}
-{{--                                                    </button>--}}
-{{--                                                </a>--}}
-{{--                                                @endif--}}
-{{--                                                <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/download" target="_blank">--}}
-{{--                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
-{{--                                                        <i class="fa fa-download"></i>--}}
-{{--                                                    </button>--}}
-{{--                                                </a>--}}
-{{--                                                @if(!$invoice->is_finance_approved && !$invoice->is_accounting_approved)--}}
-{{--                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/Invoices/{{$invoice->id}}">--}}
-{{--                                                    @csrf--}}
-{{--                                                    @method('DELETE')--}}
-{{--                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">--}}
-{{--                                                        <i class="fa fa-trash"></i>--}}
-{{--                                                    </button>--}}
-{{--                                                </form>--}}
-{{--                                                @endif--}}
-{{--                                            </td>--}}
-{{--                                        </tr>--}}
-{{--                                        @empty--}}
-{{--                                    @endforelse--}}
+
                                     </tbody>
                                 </table>
                             </div>
