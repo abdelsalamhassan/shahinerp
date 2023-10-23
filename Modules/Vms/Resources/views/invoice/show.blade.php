@@ -582,6 +582,7 @@
                         if (data.success) {
                             $('#addDiscountForm')[0].reset();
                             $('input#total_discount').val('');
+                            $('div#modal_add_discount').modal('hide');
 
                             $('#total_amount_before_discount').text(data.data.total_amount_before_discount);
                             $('#total_discount').text(data.data.total_discount);
