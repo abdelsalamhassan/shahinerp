@@ -33,7 +33,7 @@ class MaintenanceInvoicesController extends Controller
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.invoices');
-        $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user'])->select('maintenance_invoices.*') ->orderByRaw('is_finance_approved -created_at ASC');
+        $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user'])->select('maintenance_invoices.*');
         $suppliers = MaintenanceSupplier::all();
         $taxes = Tax::get()->groupBy('tax_type');
         if($request->ajax()){
@@ -47,40 +47,50 @@ class MaintenanceInvoicesController extends Controller
                         }
                     });
                 })
+                ->orderColumn('supplier.supplier_name', function ($query, $order) {
+                    $query->orderBy('maintenance_suppliers.supplier_name_'.app()->getLocale(),$order);
+                })
+                ->orderColumn('is_saved', function ($query, $order) {
+                    if($order=='asc') {
+                        $query->orderBy('is_saved',$order)->orderBy('is_finance_approved',$order);
+                    }else{
+                        $query->orderBy('is_finance_approved',$order)->orderBy('is_saved',$order);
+                    }
+                })
 
 
                 ->addColumn('options', function ($invoice) {
                     $options = '
-        <a href="' . url('maintenance/Invoices/' . $invoice->id) . '" target="_blank">
-            <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                <i class="fa fa-folder-open"></i>
-            </button>
-        </a>
-        <a href="' . url('maintenance/Invoices/' . $invoice->id . '/download') . '">
-            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                <i class="fa fa-download"></i>
-            </button>
-        </a>';
+                    <a href="' . url('maintenance/Invoices/' . $invoice->id) . '" target="_blank">
+                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                            <i class="fa fa-folder-open"></i>
+                        </button>
+                    </a>
+                    <a href="' . url('maintenance/Invoices/' . $invoice->id . '/download') . '">
+                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                            <i class="fa fa-download"></i>
+                        </button>
+                    </a>';
 
                     if (!$invoice->is_saved && count($invoice->entryItems) == 0 && count($invoice->services) == 0) {
                         $options .= '
-            <a href="' . url('maintenance/Invoices/' . $invoice->id . '/edit') . '" class="edit_invoice_btn">
-                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                    <i class="fa fa-pencil"></i>
-                </button>
-            </a>';
+                        <a href="' . url('maintenance/Invoices/' . $invoice->id . '/edit') . '" class="edit_invoice_btn">
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                        </a>';
                     }
 
                     if (!$invoice->is_finance_approved && !$invoice->is_accounting_approved) {
                         $options .= '
-            <form class="inline-block frm_del_vClassification" method="post"
-                action="' . url('maintenance/Invoices/' . $invoice->id) . '">
-                ' . csrf_field() . '
-                ' . method_field('delete') . '
-                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                    <i class="fa fa-trash"></i>
-                </button>
-            </form>';
+                        <form class="inline-block frm_del_vClassification" method="post"
+                            action="' . url('maintenance/Invoices/' . $invoice->id) . '">
+                            ' . csrf_field() . '
+                            ' . method_field('delete') . '
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>';
                     }
 
                     return $options;

@@ -89,7 +89,7 @@
 
                                         <div class="form-group col-md-6 tax hide">
                                             <label class="control-label mb-6">{{__('maintenance::maintenance.taxes')}}</label>
-                                            <select name="tax[]" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose"   data-color="#76c880"">
+                                            <select name="tax[]" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose"   data-color="#76c880">
                                                 @forelse($taxes as $key=>$value)
 
                                                 <optgroup label="{{$key}}">
