@@ -56,7 +56,12 @@
                 lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
                 processing: true,
                 serverSide: true,
-                ajax: window.location.href,//sys_base_url+'/strumis/customers',
+                ajax: {
+                    url : '{{route('maintenanceEntries.index')}}',
+                    data: {
+                        issue : '{{isset($storeIssues)?1:0}}'
+                    }
+                },
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},
