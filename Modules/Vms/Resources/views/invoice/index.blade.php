@@ -71,9 +71,6 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {{--<div class="form-group mb-0">--}}
-                                                    {{--<button type="submit" class="btn btn-primary btn-icon-anim"><span>{{__('vms::vehicle.add')}}</span> <i class="fa fa-plus"></i> </button>--}}
-                                                {{--</div>--}}
                                             </form>
                                         </div>
                                     </div>
@@ -142,26 +139,6 @@
     <!-- /DataTable Row -->
 
 
-    <!-- Issue Free Material Modal -->
-    <div id="modal_add_store_supplier" class="modal fade"  role="dialog" aria-labelledby="myModalLabel"
-         aria-hidden="true" style="display: none;">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">{{__('vms::vehicle.add_resource_supplier')}}</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="form-wrap">
-                        @include('vms::storeSuppliers.addForm')
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
 
@@ -217,9 +194,10 @@
                             if(!isNaN(invoice_id) && invoice_id >0)
                             {
                                 $('#invoiceModel').modal('hide');
+                            }else{
+                                window.location.href = data.data.redirect_url;
                             }
                             invoiceTbl.draw();
-
                             showSuccess("Success", data.message);
                         }
                     },
@@ -288,7 +266,6 @@
                 lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
                 serverSide:true,
                 processing:true,
-
                 ajax:window.location.href,
                 columns:[
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
@@ -300,9 +277,7 @@
                     {data:'vat_percentage',name:'vat_percentage'},
                     {data:'vat_amount',name:'vat_amount'},
                     {data:'total_amount',name:'total_amount'},
-
                     {data:'is_saved',name:'is_saved'},
-
                     {data:'invoice_notes',name:'invoice_notes'},
                     {data:'user.name',name:'user.name'},
                     {data:'created_at',name:'created_at'},
@@ -392,9 +367,6 @@
                 });
             });
 
-
-
-
             var today = new Date();
             today.setDate(today.getDate());
             $('input.txt_date_input').datetimepicker({
@@ -422,10 +394,6 @@
                         return false;
                     }
                 });
-            });
-
-            $('i#add_store_supplier_btn').click(function () {
-                $('div#modal_add_store_supplier').modal();
             });
         });
     </script>
