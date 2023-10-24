@@ -345,6 +345,7 @@ return [
     'updated_accepting_purchaseInvoice' => 'Updated Accepting PurchaseInvoice',
     'failed_update_accepting_purchaseInvoice' => 'Failed Update Accepting PurchaseInvoice',
     'can_not_delete_saved_invoice' => 'Can Not Delete Saved Invoice',
+    'total_discount_can_not_be_larger_than_total_invoice_amount' => 'Total Discount Can Not be Larger Than Total Invoice Amount',
 
 ////////////////////////////////////////////////////////////////////////////////
 
