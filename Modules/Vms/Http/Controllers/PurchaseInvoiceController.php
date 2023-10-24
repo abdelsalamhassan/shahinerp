@@ -64,6 +64,14 @@ class PurchaseInvoiceController extends Controller
                             $q->where('supplier_name_ar','like',"%{$keyword}%");
                         }
                     });
+                })->orderColumn('supplier.supplier_name',function($query, $order){
+                    $query->orderBy('store_suppliers.supplier_name_'.app()->getLocale(),$order);
+                })->orderColumn('is_saved',function($query, $order){
+                    if($order=='asc'){
+                        $query->orderBy('is_saved',$order)->orderBy('is_finance_approved',$order);
+                    }else{
+                        $query->orderBy('is_finance_approved',$order)->orderBy('is_saved',$order);
+                    }
                 })
                 ->addColumn('options',function ($invoice){
                     $options='
@@ -107,7 +115,7 @@ class PurchaseInvoiceController extends Controller
                     return "<span class='label label-success font-15 bold'>".__('vms::vehicle.inv_fin_mng_aprv')."</span>";
                     endif;
                 })
-                ->rawColumns(['options','is_saved',])
+                ->rawColumns(['options','is_saved'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -242,6 +250,9 @@ class PurchaseInvoiceController extends Controller
                 'status'    => 200,
                 'errors'    => [],
                 'message'   => __('vms::vehicle.added_successfully'),
+                'data'      => [
+                    'invoice'=>$purchaseInvoice
+                ]
             ],200);
         }catch (Exception $e){
             DB::rollBack();
@@ -327,6 +338,9 @@ class PurchaseInvoiceController extends Controller
                 'status'    => 200,
                 'errors'    => [],
                 'message'   => __('vms::vehicle.added_successfully'),
+                'data'      => [
+                    'invoice'=>$purchaseInvoice
+                ],
             ],200);
         }catch (Exception $e){
             DB::rollBack();
@@ -719,14 +733,17 @@ class PurchaseInvoiceController extends Controller
             DB::beginTransaction();
             try{
                 $purchaseInvoiceItem->invoice->save();
+                $purchaseInvoice = $purchaseInvoiceItem->invoice;
                 $purchaseInvoiceItem->delete();
                 DB::commit();
-
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
                     'message'   =>  __('vms::vehicle.deleted_successfully'),
+                    'data'      => [
+                        'invoice'=>$purchaseInvoice
+                    ]
                 ],200);
             }catch (Exception $e){
                 DB::rollBack();
@@ -767,6 +784,7 @@ class PurchaseInvoiceController extends Controller
             try{
                 DB::beginTransaction();
                 $purchaseInvoiceService->invoice->save();
+                $purchaseInvoice = $purchaseInvoiceService->invoice;
                 $purchaseInvoiceService->delete();
                 DB::commit();
                 return response()->json([
@@ -774,6 +792,9 @@ class PurchaseInvoiceController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   =>  __('vms::vehicle.deleted_successfully'),
+                    'data'      => [
+                        'invoice'=>$purchaseInvoice
+                    ],
                 ],200);
             }catch (Exception $e){
                 DB::rollBack();
@@ -898,6 +919,15 @@ class PurchaseInvoiceController extends Controller
                     'status'    => 500,
                     'errors'    => [],
                     'message'   => __('vms::vehicle.please_remove_discount_first'),
+                ],500);
+            }
+            if ($request->total_discount > $purchaseInvoice->total_amount_without_vat)
+            {
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [],
+                    'message'   => __('vms::vehicle.total_discount_can_not_be_larger_than_total_invoice_amount'),
                 ],500);
             }
             try {

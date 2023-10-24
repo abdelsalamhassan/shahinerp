@@ -239,11 +239,11 @@
                         setTimeout(() => {
                             window.location.href=data.data.redirect_url;
                         }, 3000);
-
                     }
                     if ((!isNaN(purchaseRequestId)) && purchaseRequestId > 0) {
                         $('div#modal_purchase').modal('hide');
                     }
+
                     resetForm();
                     purchaseTbl.draw();
             }, error:function(reject){

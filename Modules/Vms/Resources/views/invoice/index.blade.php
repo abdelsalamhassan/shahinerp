@@ -300,7 +300,9 @@
                     {data:'vat_percentage',name:'vat_percentage'},
                     {data:'vat_amount',name:'vat_amount'},
                     {data:'total_amount',name:'total_amount'},
+
                     {data:'is_saved',name:'is_saved'},
+
                     {data:'invoice_notes',name:'invoice_notes'},
                     {data:'user.name',name:'user.name'},
                     {data:'created_at',name:'created_at'},
