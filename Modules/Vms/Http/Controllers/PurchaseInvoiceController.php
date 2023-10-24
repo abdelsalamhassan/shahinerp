@@ -161,6 +161,9 @@ class PurchaseInvoiceController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => __('vms::vehicle.added_successfully'),
+                    'data'      => [
+                        'redirect_url' => route('PurchaseInvoice.show',$purchaseInvoice->id)
+                    ]
                 ],200);
             }else{
                 return response()->json([
@@ -448,8 +451,11 @@ class PurchaseInvoiceController extends Controller
                     'vehicle'])->select('purchase_invoice_items.*');
                 return DataTables::of($items)
                     ->addColumn('options', function ($item) use ($purchaseInvoice) {
+                        $options = '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode(\''.$item->storeItem->item_code.'\',\''.$item->storeItem->item_description.'\')">
+                                        <i class="fa fa-barcode"></i>
+                                    </button>';
                         if (!$purchaseInvoice->saved_by):
-                            return $options = '
+                            $options .= '
                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="' . route('PurchaseInvoice.deleteItem', $item->id) . '">'
                                 . csrf_field()
@@ -459,6 +465,7 @@ class PurchaseInvoiceController extends Controller
                                                </button>
                                    </form>';
                         endif;
+                        return $options;
                     })
                     ->filterColumn('storeItem.itemType.item_type_name' , function($query , $keyword){
                         $query->whereHas('storeItem.itemType' , function($q) use($keyword){
@@ -980,12 +987,7 @@ class PurchaseInvoiceController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'data'      => [
-                        'total_amount_before_discount'=>$purchaseInvoice->total_amount_before_discount,
-                        'total_discount'=>$purchaseInvoice->total_discount,
-                        'total_amount_without_vat'=>$purchaseInvoice->total_amount_without_vat,
-                        'vat_percentage'=>$purchaseInvoice->vat_percentage,
-                        'vat_amount'=>$purchaseInvoice->vat_amount,
-                        'total_amount'=>$purchaseInvoice->total_amount
+                        'invoice'=>$purchaseInvoice
                     ],
                     'message'   =>  __('vms::vehicle.discount_added_on_purchaseInvoice'),
                 ],200);
@@ -1055,12 +1057,7 @@ class PurchaseInvoiceController extends Controller
                         'status'    => 200,
                         'errors'    => [],
                         'data'      => [
-                            'total_amount_before_discount'=>$purchaseInvoice->total_amount_before_discount,
-                            'total_discount'=>$purchaseInvoice->total_discount,
-                            'total_amount_without_vat'=>$purchaseInvoice->total_amount_without_vat,
-                            'vat_percentage'=>$purchaseInvoice->vat_percentage,
-                            'vat_amount'=>$purchaseInvoice->vat_amount,
-                            'total_amount'=>$purchaseInvoice->total_amount
+                            'invoice'=>$purchaseInvoice
                         ],
                         'message'   =>  __('vms::vehicle.cancelled_discount_on_purchaseInvoice'),
                     ],200);
