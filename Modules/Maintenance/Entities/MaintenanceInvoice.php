@@ -6,11 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 use Modules\Management\Entities\Tax;
+use DateTimeInterface;
 
 class MaintenanceInvoice extends Model
 {
     use SoftDeletes;
-
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
     protected $fillable = [
         'invoice_number',
         'invoice_date',
@@ -76,6 +80,6 @@ class MaintenanceInvoice extends Model
         return $this->belongsToMany(Tax::class,'maintenance_invoice_taxes', 'invoice_id','tax_id');
     }
 
-   
+
 
 }
