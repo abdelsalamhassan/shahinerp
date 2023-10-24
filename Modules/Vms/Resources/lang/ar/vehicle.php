@@ -382,6 +382,7 @@ return [
     'updated_accepting_purchaseInvoice' => 'تمت الموافقة على فاتورة الشراء من قبل الادارة المالية',
     'failed_update_accepting_purchaseInvoice' => 'فشلت عملية تعديل حالة الموافقة على فاتورة الشراء',
     'can_not_delete_saved_invoice' => 'لا يمكن حذف فاتورة تم حفظها من قبل',
+    'total_discount_can_not_be_larger_than_total_invoice_amount' => 'لا يمكن أن يكون قيمة الخصم أكبر من القيمة الكلية للفاتورة',
 
     //////////////////////////////////////////////////////////////////////////////
 
