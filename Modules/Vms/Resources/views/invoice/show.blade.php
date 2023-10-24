@@ -402,6 +402,7 @@
                                             <td>{{__('vms::vehicle.sar')}}</td>
                                         </tr>
                                     </table>
+
                                     <hr class="light-grey-hr" />
                                     <div class="row">
                                         <div class="col-sm-4">
@@ -581,6 +582,7 @@
                         if (data.success) {
                             $('#addDiscountForm')[0].reset();
                             $('input#total_discount').val('');
+                            $('div#modal_add_discount').modal('hide');
 
                             $('#total_amount_before_discount').text(data.data.total_amount_before_discount);
                             $('#total_discount').text(data.data.total_discount);
@@ -767,6 +769,13 @@
 
                                  invoiceItemTbl.draw();
 
+                                $('#total_amount_before_discount').text(data.data.invoice.total_amount_before_discount);
+                                $('#total_discount').text(data.data.invoice.total_discount);
+                                $('#total_amount_without_vat').text(data.data.invoice.total_amount_without_vat);
+                                $('#vat_percentage').text(data.data.invoice.vat_percentage);
+                                $('#vat_amount').text(data.data.invoice.vat_amount);
+                                $('#total_amount').text(data.data.invoice.total_amount);
+
                                 showSuccess("Success", data.message);
                             }
                         },
@@ -931,6 +940,13 @@
                             $('input#service_notes').val('');
 
                             invoiceServiceTbl.draw();
+
+                            $('#total_amount_before_discount').text(data.data.invoice.total_amount_before_discount);
+                            $('#total_discount').text(data.data.invoice.total_discount);
+                            $('#total_amount_without_vat').text(data.data.invoice.total_amount_without_vat);
+                            $('#vat_percentage').text(data.data.invoice.vat_percentage);
+                            $('#vat_amount').text(data.data.invoice.vat_amount);
+                            $('#total_amount').text(data.data.invoice.total_amount);
 
                             showSuccess("Success", data.message);
                         }
@@ -1101,10 +1117,20 @@
                                 dataType: 'json',
                                 type: 'delete',
                                 success: function (data) {
-                                    showSuccess('Success',data.message);
-                                    invoiceItemTbl.draw(); //Make automatic refresh for yajra table in index page after
-                                                            // deleting record to show remaining values.
-                                    invoiceServiceTbl.draw();
+                                    if(data.success){
+                                        invoiceItemTbl.draw(); //Make automatic refresh for yajra table in index page after
+                                                               // deleting record to show remaining values.
+                                        invoiceServiceTbl.draw();
+
+                                        $('#total_amount_before_discount').text(data.data.invoice.total_amount_before_discount);
+                                        $('#total_discount').text(data.data.invoice.total_discount);
+                                        $('#total_amount_without_vat').text(data.data.invoice.total_amount_without_vat);
+                                        $('#vat_percentage').text(data.data.invoice.vat_percentage);
+                                        $('#vat_amount').text(data.data.invoice.vat_amount);
+                                        $('#total_amount').text(data.data.invoice.total_amount);
+
+                                        showSuccess('Success',data.message);
+                                    }
                                 },
                                 error: function (error) {
                                     if(typeof error.responseJSON.message !== "undefined"){
