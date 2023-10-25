@@ -30,7 +30,7 @@ class MaintenanceEntriesController extends Controller
      */
     public function index(Request $request)
     {
-        if (!Auth::user()->hasPermission('Maintenance Store Entries', 'Read')) {
+        if ((!Auth::user()->hasPermission('Maintenance Store Entries', 'Read') && (!$request->ajax())) ) {
             abort(403);
         }
         $pageTitle = 'Maintenance Entries';
