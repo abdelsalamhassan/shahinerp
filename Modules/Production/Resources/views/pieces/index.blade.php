@@ -410,9 +410,9 @@
                 if(isNaN(job_id) || job_id<1){
                     return false;
                 }
-                $("#zone_id").empty().append("<option><option/>");
-                $("#building_id").empty().append("<option><option/>");
-                $("#mark_by_building_id").empty().append("<option><option/>");
+                $("#zone_id").empty().append("<option/>");
+                $("#building_id").empty().append("<option/>");
+                $("#mark_by_building_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -448,8 +448,8 @@
                 if(isNaN(zone_id) || zone_id<1){
                     return false;
                 }
-                $("#building_id").empty().append("<option><option/>");
-                $("#mark_by_building_id").empty().append("<option><option/>");
+                $("#building_id").empty().append("<option/>");
+                $("#mark_by_building_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -485,7 +485,7 @@
                 if(isNaN(building_id) || building_id<1){
                     return false;
                 }
-                $("#mark_by_building_id").empty().append("<option><option/>");
+                $("#mark_by_building_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -537,7 +537,7 @@
                 if(isNaN(job_id) || job_id<1){
                     return false;
                 }
-                $("#sp_zone_id").empty().append("<option><option/>");
+                $("#sp_zone_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -575,7 +575,7 @@
                 if(isNaN(zone_id) || zone_id<1){
                     return false;
                 }
-                $("#sp_building_id").empty().append("<option><option/>");
+                $("#sp_building_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -614,7 +614,7 @@
                 if(isNaN(building_id) || building_id<1){
                     return false;
                 }
-                $("#sp_piece_mark_id").empty().append("<option><option/>");
+                $("#sp_piece_mark_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
