@@ -206,7 +206,7 @@
         eChart_2.resize();
         $('#job_id').change(function() {
             var job_id = $(this).val();
-            $("#zone_id").empty().append("<option><option/>");
+            $("#zone_id").empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -238,7 +238,7 @@
         });
         $('#zone_id').change(function() {
             var zone_id = $(this).val();
-            $("#building_id").empty().append("<option><option/>");
+            $("#building_id").empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
