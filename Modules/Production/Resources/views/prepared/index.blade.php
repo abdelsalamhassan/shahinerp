@@ -323,7 +323,7 @@
             if(isNaN(parseInt(job_id))){
                 return false;
             }
-            $("#part_id").empty().append("<option><option/>");
+            $("#part_id").empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

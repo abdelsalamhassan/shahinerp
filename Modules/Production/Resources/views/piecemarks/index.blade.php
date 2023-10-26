@@ -327,7 +327,7 @@
                 if(isNaN(job_id) || job_id<1){
                     return false;
                 }
-                $("#zone_id").empty().append("<option><option/>");
+                $("#zone_id").empty().append("<option/>");
                 $.ajax({
                     url: "{{ route('zones.byJob')}}",
                     dataType: 'json',
@@ -362,7 +362,7 @@
                 if(isNaN(zone_id) || zone_id<1){
                     return false;
                 }
-                $("#building_id").empty().append("<option><option/>");
+                $("#building_id").empty().append("<option/>");
                 $.ajax({
                     url: "{{ route('buildings.byZone')}}",
                     dataType: 'json',
