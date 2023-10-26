@@ -93,13 +93,7 @@ class BuildingPartController extends Controller
        ]);
         $part = BuildingPart::whereHas('building',function ($q)use($request){
             $q->where('id',$request->building_id);
-        })->where(function ($q)use($request){
-            $q->where([
-                ['profile_size_id',$request->profile_size_id],
-                ['length_id',$request->length_id],
-                ['grade_id',$request->grade_id]
-            ])->orWhere('name',$request->name);
-        })->first();
+        })->where('name',$request->name)->first();
 
         if($part){
             return response()->json([
