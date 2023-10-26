@@ -249,9 +249,9 @@ class PieceMarksController extends Controller
 
     public function getPieceMarksByBuilding(PieceMarksByBuildingRequest $request){
 
-        if (!Auth::user()->hasPermission('Piece Marks', 'Read')) {
+        /*if (!Auth::user()->hasPermission('Piece Marks', 'Read')) {
             abort(403);
-        }
+        }*/
         return Building::find($request->id)->pieceMarks;
     }
 
