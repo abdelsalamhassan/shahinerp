@@ -264,9 +264,9 @@ class ZonesController extends Controller
 
     public function getZonesByJob(ZonesByJobRequest $request){
 
-        if (!Auth::user()->hasPermission('Zones', 'Read')) {
+        /*if (!Auth::user()->hasPermission('Zones', 'Read')) {
             abort(403);
-        }
+        }*/
         return Job::find($request->id)->zones;
     }
 
