@@ -42,7 +42,11 @@ class MaintenanceEntriesController extends Controller
             'MaintenanceInvoice', function ($query) {
             $query->where('is_finance_approved', 1);
         }
-        )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice','storage','user'])->select('maintenance_entries.*');
+        )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice','storage','user'])->where(function ($q) use($request){
+            if ( $request->issue){
+                return $q->where('available_secondary_quantity' ,'>' , 0);
+            }
+        })->select('maintenance_entries.*');
         if ($request->ajax()) {
             return DataTables::of($entries)
                 ->editColumn('item.item_name_en',function ($entry){
