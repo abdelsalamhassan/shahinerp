@@ -124,7 +124,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/updatePreparation', 'PreparedPartsController@update')->name('preparation.update');
     Route::delete('/deletePreparation', 'PreparedPartsController@destroy')->name('preparation.delete');
 
-    Route::get('getProjectParts', 'PreparedPartsController@getProjectParts')->name('getProjParts');
+    Route::get('getProjectParts', 'PreparedPartsController@getBuildingParts')->name('getBuildingParts');
 
     /* Pieces */
     Route::get('/pieces', 'PiecesController@index')->name('pieces.index');
