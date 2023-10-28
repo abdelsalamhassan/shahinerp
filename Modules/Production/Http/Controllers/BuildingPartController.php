@@ -60,15 +60,6 @@ class BuildingPartController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('production::create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return \Illuminate\Http\JsonResponse
@@ -142,23 +133,12 @@ class BuildingPartController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('production::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return \Illuminate\Http\JsonResponse
      */
     public function edit(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Building Parts', 'Update')) {
             abort(403);
         }
@@ -190,6 +170,7 @@ class BuildingPartController extends Controller
             abort(403);
         }
         $request->validate([
+            'id' => ['required', 'integer', 'exists:building_parts'],
             'building_id' => ['required', 'integer', 'exists:buildings,id'],
             'profile_size_id' => ['required', 'integer', 'exists:profile_sizes,id'],
             'length_id' => ['required', 'integer', 'exists:lengths,id',],
@@ -197,25 +178,31 @@ class BuildingPartController extends Controller
             'name' => ['required','string'],  // Need More Validation
             'weight' => ['required']
         ]);
-                if(BuildingPart::where('name' , $request->name)->first())
-                {
-                    return response()->json([
-                        'success'   => false,
-                        'status'    => 500,
-                        'errors'    => ['فشلت عملية التعديل'],
-                        'message'   => 'A part with same name or specifications already exists',
-                    ],500);
-                }
-                $part = BuildingPart::findOrFail($request->id);
-                $part->building_id     = $request->building_id;
-                $part->profile_size_id = $request->profile_size_id;
-                $part->length_id       = $request->length_id;
-                $part->grade_id        = $request->grade_id;
-                $part->name            = $request->name;
-                $part->weight          =$request->weight;
-                $part->updated_at      = Auth::id();
 
+        $partExists = BuildingPart::whereHas('building',function ($q)use($request){
+            $q->where('id',$request->building_id);
+        })->where([
+            ['id','!=',$request->id],
+            ['name','=',$request->name]
+        ])->first();
 
+        if($partExists)
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => 'A part with same name already exists',
+            ],500);
+        }
+        $part = BuildingPart::find($request->id);
+        $part->building_id     = $request->building_id;
+        $part->profile_size_id = $request->profile_size_id;
+        $part->length_id       = $request->length_id;
+        $part->grade_id        = $request->grade_id;
+        $part->name            = $request->name;
+        $part->weight          =$request->weight;
+        $part->updated_at      = Auth::id();
         try{
             if($part->save()){
                 return response()->json([

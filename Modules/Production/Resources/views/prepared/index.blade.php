@@ -91,6 +91,18 @@
                             </select>
                         </div>
                         <div class="form-group col-md-12">
+                            <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                            <select name="zone_id" id="zone_id" class="optional" required>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                            <select name="building_id" id="building_id" class="optional" required>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-12">
                             <label class="control-label mb-10 text-left">{{__('Part NAme')}}</label>
                             <select name="part_id" id="part_id" class="optional" required>
                                 <option value=""></option>
@@ -100,7 +112,7 @@
                     <div class="row">
                         <div class="form-group col-md-12">
                             <label for="part_list_file" class="control-label mb-10">{{__('production::production.Quantity')}}</label>
-                            <input  class="form-control" type="number" name="quantity" id="quantity" min="1">
+                            <input  class="form-control" type="number" name="quantity" id="quantity" required min="1">
                         </div>
                     </div>
                 </div>
@@ -124,11 +136,13 @@
     function resetForm(){
         $("#preparedForm")[0].reset();
         $('#job_id').trigger('change');
+        $('#zone_id').trigger('change');
+        $('#building_id').trigger('change');
         $('#part_id').trigger('change');
     }
     $(document).ready(function(){
-       //Yajra Table
-       let preparedTbl = $('table#preparedTable').DataTable({
+        //Yajra Table
+        let preparedTbl = $('table#preparedTable').DataTable({
            dom: 'Blfrtip',
            buttons: [
                //Copy Table
@@ -219,7 +233,7 @@
                     },
                     success: function (data) {
                         $('input#materialId').val(data.id);
-                        $('select#job_id').val(data.job_id).trigger('change',{part_id:data.part_id});
+                        $('select#job_id').val(data.job_id).trigger('change',data.building_part);
                         $('input#quantity').val(data.quantity);
                         $('div#preparedModal').modal();
                     },
@@ -235,8 +249,7 @@
                 });
             });
 
-
-               // Save Material
+        // Save Material
         $('#preparedForm').submit(function(e){
             e.preventDefault();
             let materialId = parseInt($('input#materialId').val());
@@ -244,11 +257,11 @@
             type: 'post',
             url : (!isNaN(materialId)) && materialId > 0 ? '{{ route('preparation.update')}}' : "{{ route('preparation.store') }}" ,
             data: {
-                '_token'                : "{{csrf_token()}}" ,
-                'id'                    : $("input[name  = 'materialId']").val(),
-                'job_id'                : $("select[name = 'job_id']").val(),
-                'part_id'               : $("select[name = 'part_id']").val(),
-                'quantity'              : $("input[name  = 'quantity']").val(),
+                '_token'        : "{{csrf_token()}}" ,
+                'id'            : $("input[name  = 'materialId']").val(),
+                'building_id'   : $("select[name = 'building_id']").val(),
+                'part_id'       : $("select[name = 'part_id']").val(),
+                'quantity'      : $("input[name  = 'quantity']").val(),
 
             },
             success: function(data){
@@ -267,14 +280,13 @@
            })
         });
 
-      /////////Clear Form///////////////
-
+        /////////Clear Form///////////////
         $("#preparedModal").on("hidden.bs.modal", function(){
             resetForm();
         });
 
          //Delete Record
-         $('body').on('click', '.deleteMaterial', function (e) {
+        $('body').on('click', '.deleteMaterial', function (e) {
             e.preventDefault();
             var clickedButton = $(this);
             swal({
@@ -318,6 +330,120 @@
             });
         });
 
+        $('#job_id').change(function(e,building_part) {
+            var job_id = parseInt($(this).val());
+            if(isNaN(job_id) || job_id<1){
+                return false;
+            }
+            $("#zone_id").empty().append("<option/>");
+            $("#building_id").empty().append("<option/>");
+            $("#part_id").empty().append("<option/>");
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('zones.byJob')}}",
+                dataType: 'json',
+                type: 'POST',
+                data: {
+                    id: job_id,
+                },
+                beforeSend: function() {
+                    blockElement($('#job_id').closest('form'));
+                },
+                success: function(res) {
+                    $.each(res, function(key, value) {
+                        $('#zone_id').append($("<option/>", {
+                            value: value.id,
+                            text: value.name,
+                        }));
+                    });
+                    if(typeof(building_part)!=="undefined")
+                    $('#zone_id').val(building_part.building.zone.id).trigger('change',building_part);
+                },
+                error: function() {
+                    showError('error','Unexpected error occurred');
+                },
+                complete:function(){
+                    $('#job_id').closest('form').unblock();
+                }
+            });
+        });
+        $('#zone_id').change(function(e,building_bart) {
+            var zone_id = parseInt($(this).val());
+            if(isNaN(zone_id) || zone_id<1){
+                return false;
+            }
+            $("#building_id").empty().append("<option/>");
+            $("#part_id").empty().append("<option/>");
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('buildings.byZone')}}",
+                dataType: 'json',
+                type: 'POST',
+                data: {
+                    id: zone_id,
+                },
+                beforeSend: function() {
+                    blockElement($('#job_id').closest('form'));
+                },
+                success: function(res) {
+                    $.each(res, function(key, value) {
+                        $('#building_id').append($("<option/>", {
+                            value: value.id,
+                            text: value.name,
+                        }));
+                    });
+                    if(typeof(building_bart)!=="undefined")
+                        $('#building_id').val(building_bart.building.id).trigger('change',building_bart);
+                },
+                error: function() {
+                    showError('error','Unexpected error occurred');
+                },
+                complete:function(){
+                    $('#job_id').closest('form').unblock();
+                }
+            });
+        });
+        $('#building_id').change(function(e,building_bart) {
+            var building_id = parseInt($(this).val());
+            if(isNaN(building_id) || building_id<1){
+                return false;
+            }
+            $("#part_id").empty().append("<option/>");
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('getBuildingParts')}}",
+                dataType: 'json',
+                data: {
+                    id: building_id,
+                },
+                beforeSend: function() {
+                    blockElement($('#job_id').closest('form'));
+                },
+                success: function(res) {
+                    $.each(res.parts, function(key, value) {
+                        $('#part_id').append($("<option/>", {
+                            value: value.id,
+                            text: value.name,
+                        }));
+                    });
+                    if(typeof(building_bart)!=="undefined")
+                        $('#part_id').val(building_bart.id);
+                },
+                error: function() {
+                    showError('error','Unexpected error occurred');
+                },
+                complete:function(){
+                    $('#job_id').closest('form').unblock();
+                }
+            });
+        });
+/*
         $('#job_id').change(function(e,editData) {
             var job_id = $(this).val();
             if(isNaN(parseInt(job_id))){
@@ -328,7 +454,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ route('getProjParts')}}",
+                url: "{{ route('getBuildingParts')}}",
                 dataType: 'json',
                 type: 'get',
                 data: {
@@ -345,7 +471,7 @@
                         }));
                     });
                     if(typeof(editData)!=="undefined")
-                        $('#part_id').val(editData.part_id);//.trigger('change',editData)
+                        $('#part_id').val(editData.part_id);
                 },
                 error: function() {
                     showError('error','Unexpected error occurred');
@@ -354,7 +480,7 @@
                     $('#job_id').closest('form').unblock();
                 }
             });
-        });
-      });
+        });*/
+    });
     </script>
 @endsection
