@@ -572,6 +572,8 @@ return [
 'Job Number'               => 'الرقم الوظيفى',
 'Vehicles Drivers'         => 'سائقى المركبات',
 'This Driver Not Found'         => 'السائق غير موجود',
+'Can not delete used vehicle driver' => 'لا يمكنك حذف هذا السائق',
+
 
 
 /////////////////Vehicle Attachment/////////////////////////
@@ -580,6 +582,8 @@ return [
 'Vehicles Attachments'         => 'مرفقات المركبات',
 'Add Vehicle Attachment Type'  => 'إضافة نوع مرفق مركبة',
 'Vehicles Attachments Types'   => 'أنواع ملحقات المركبات',
+'Can not delete used attachment type' => 'لا يمكن حذف نوع المرفق المستخدم',
+
 
 ///////////////Vehicle Accessory////////////////////////
 'Vehicles Accessories'        => 'ملحقات المركبات',
@@ -587,6 +591,8 @@ return [
 'Vehicles Accessories Types'  => 'أنواع ملحقات المركبات',
 'Accessories Types - Arabic'  => 'نوع الملحق - عربى',
 'Accessories Types - English' => 'نوع الملحق - انجليزى',
+'Can not delete used accessory type' => 'لا يمكن حذف نوع الملحق المستخدم',
+
 
 ///////////////Vehicle Key///////////////////////////
 'Add Vehicle Key Type'  => 'إضافة نوع مفتاح مركبة',
@@ -655,7 +661,10 @@ return [
 'Do You Want To Delete This Record?'                     => 'هل تريد حقا حذف العنصر ؟',
 'This Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
 'Delete Record'                                          => 'حذف العنصر',
-'Cancel'                                                 => 'إلغاء'
+'Cancel'                                                 => 'إلغاء',
+'You Can not Delete This Record'                         => 'لا يمكنك حذف هذا العنصر',
+'You Can not Update This Record'                         => 'لا يمكنك التعديل على هذا العنصر',
+
 
 
 

@@ -539,6 +539,7 @@ return [
 'Job Number'               => 'Job Number',
 'Vehicles Drivers'         => 'Vehicles Drivers',
 'This Driver Not Found'         => 'This Driver Not Found',
+'Can not delete used vehicle driver' => 'Can not delete used vehicle driver',
 
 
 /////////////////Vehicle Attachment/////////////////////////
@@ -547,6 +548,7 @@ return [
 'Vehicles Attachments'         => 'Vehicles Attachments',
 'Add Vehicle Attachment Type'  => 'Add Vehicle Attachment Type',
 'Vehicles Attachments Types'   => 'Vehicles Attachments Types',
+'Can not delete used attachment type' => 'Can not delete used attachment type',
 
 
 ///////////////Vehicle Accessory////////////////////////
@@ -555,6 +557,7 @@ return [
 'Vehicles Accessories Types'  => 'Vehicles Accessories Types',
 'Accessories Types - Arabic'  => 'Accessories Types - Arabic',
 'Accessories Types - English' => 'Accessories Types - English',
+'Can not delete used accessory type' => 'Can not delete used accessory type',
 
 ///////////////Vehicle Key///////////////////////////
 'Add Vehicle Key Type'  => 'Add Vehicle Key Type',
@@ -637,7 +640,10 @@ return [
 'Do You Want To Delete This Record?'                     => 'Do You Want To Delete This Record?',
 'This Record will be permanently deleted from the system' => 'The Record will be permanently deleted from the system',
 'Delete Record'                                          => 'Delete Record',
-'Cancel'                                                 => 'Cancel'
+'Cancel'                                                 => 'Cancel',
+'You Can not Delete This Record'                         => 'You Can not Delete This Record',
+'You Can not Update This Record'                         => 'You Can not Update This Record',
+
 
 
 
