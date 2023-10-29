@@ -179,17 +179,17 @@ class VehicleInsurancePolicyController extends Controller
         {
             return response()->json([
                 'success'   => false,
-                'status'    => 404,
-                'message'   =>  __('Can not delete used vehicle insurance policies'),
-            ],404);
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.Can not delete used vehicle insurance policies'),
+            ],500);
         }
         if (!$vehicleInsurancePolicy) {
             return response()->json([
                 'success'   => false,
-                'status'    => 500,
+                'status'    => 404,
                 'errors'    => [],
-                'message'   => __('VehicleInsurancePolicy not Found'),
-            ],500);
+                'message'   => __('vms::vehicle.VehicleInsurancePolicy not Found'),
+            ],404);
         }
         try {
             if ($vehicleInsurancePolicy->delete()) {

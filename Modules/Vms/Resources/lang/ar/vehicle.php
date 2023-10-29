@@ -66,15 +66,18 @@ return [
     'created_by' => 'أضيف بواسطة',
     'created_at' => 'تاريخ الانشاء',
     'update' => 'تعديل',
+    'VehicleColor not Found' => 'هذا اللون غير موجود',
     'can_not_delete_used_vehicleColor' => 'لا يمكن حذف لون مستخدم سابقا لمركبة',
 
 
-    //Vehicles Services Locations
+    //Vehicles Services locations,
     'vehicles_services_locations' => 'أماكن الخدمات للمركبات',
     'adding_vehicleServiceLocation' => 'اضافة مكان خدمة للمركبة',
     'edit_vehicleServiceLocation' => 'تغيير مكان الخدمة للمركبة',
     'vehicle_service_location_ar' => 'مكان الخدمة - عربى',
     'vehicle_service_location_en' => 'مكان الخدمة - انجليزى',
+    'VehicleServiceLocation not Found' => 'هذا الموقع غير موجود',
+    'Can not delete used vehicle service location' => 'لا يمكن حذف موقع خدمة مستخدم من قبل',
 
 
     //Vehicles Statuses
@@ -83,6 +86,7 @@ return [
     'edit_vehicleStatus' => 'تغيير حالة المركبة',
     'vehicle_status_ar' => 'حالة المركبة - عربى',
     'vehicle_status_en' => 'حالة المركبة - انجليزى',
+    'Can not delete used vehicle status' => 'لا يمكن حذف حالة مركبة مستخدمة',
 
 
     //Vehicles Insurance Types
@@ -91,6 +95,8 @@ return [
     'edit_vehicleInsuranceType' => 'تغيير نوع التأمين للمركبة',
     'insurance_type_ar' => 'نوع التأمين - عربى',
     'insurance_type_en' => 'نوع التأمين - انجليزى',
+    'Can not delete used vehicle insurance type' => 'لا يمكن حذف تأمين مركبة مستخدم بالفعل',
+    'VehicleInsuranceType not Found' => 'هذا النوع من التأمين غير موجود',
 
 
     //Vehicles Insurance Compnies
@@ -99,6 +105,8 @@ return [
     'edit_vehicleInsuranceCompany' => 'تغيير شركة التأمين للمركبة',
     'insurance_company_ar' => 'اسم الشركة - عربى',
     'insurance_company_en' => 'اسم الشركة - انجليزى',
+    'Can not delete used  insurance companies' => 'لا يمكن حذف شركة تامين مستخدمة من قبل',
+    'VehicleInsuranceCompany not Found' => 'شركة التأمين غير موجودة',
 
     //Vehicles Insurance Policies
     'vehicles_insurance_policies' => 'بوليصات التأمين على المركبات',
@@ -109,6 +117,8 @@ return [
     'validation_period' => 'مدة الفعالية',
     'start_date' => 'تاريخ البدء',
     'expiry_date' => 'تاريخ الانتهاء',
+    'Can not delete used vehicle insurance policies' => 'لا يمكن حذف بوليصة تأمين مستخدمة من قبل',
+    'VehicleInsurancePolicy not Found' => 'بوليصة التأمين غير موجودة',
 
     //Vehicles Owners
     'vehicles_owners' => 'أسماء مالكي المركبات',
@@ -117,6 +127,8 @@ return [
     'vehicle_owner_ar' => 'اسم المالك - عربى',
     'vehicle_owner_en' => 'اسم المالك - انجليزى',
     'vehicle_owner_identity' => 'رقم هوية المالك',
+    'Can not delete used vehicle owner' => 'لا يمكن حذف مالك مركبة مستخدم من قبل',
+    'VehicleOwner not Found' => 'مالك المركبة غير موجود',
 
     //Vehicle Ownership Statuses
     'vehicles_ownership_statuses' => 'حالات ملكية المركبات',
@@ -124,14 +136,18 @@ return [
     'edit_vehicleOwnershipStatus' => 'تغيير حالة ملكية المركبة',
     'vehicle_ownership_status_ar' => 'حالة الملكية - عربى',
     'vehicle_ownership_status_en' => 'حالة الملكية - إنجليزى',
+    'Can not delete used Ownership Statuses' => 'لا يمكن حذف حالة ملكية مركبة مستخدم من قبل',
+    'VehicleOwnershipStatus not Found' => 'حالة ملكية المركبة غير موجودة',
 
     //Locations
     'locations' => 'مواقع الرحلات',
     'city' => 'المدينة',
+    'select_city' => 'إختر مدينة',
     'adding_location' => 'إضافة موقع',
     'edit_location' => 'تغيير الموقع',
     'location_name_ar' => 'اسم الموقع - عربى',
     'location_name_en' => 'اسم الموقع - إنجليزى',
+    'Location not Found' => 'هذا الموقع غير موجود',
 
     //Trips
     'trips' => 'الرحلات',
@@ -364,7 +380,7 @@ return [
     'service_not_found_in_PurchaseRequestItem' => 'الخدمة غير موجود بطلب الشراء المختار',
     'did_not_adding_any_item_or_service_to_invoice' => 'لم تتم اضافة اى صنف أو خدمة للفاتورة',
     'this_invoice_saved_before' => 'تم حفظ هذه الفاتورة مسبقا',
-    'can_not_delete_item' => 'لا يمكن حذف العنصر',
+    'can_not_delete_saved_item' => 'لا يمكن حذف عنصر تم حفظة من قبل',
     'can_not_delete_service' => 'لا يمكن حذف الخدمة',
     'can_not_adding_discount_on_invoice_without_content' => 'لا يمكن إضافة خصم على فاتورة بدون محتوى',
     'there_is_no_discount_on_invoice' => 'لا يوجد خصم على الفاتورة',
@@ -553,14 +569,17 @@ return [
 'Add Tread Mark'         => 'إضافة علامة تجارية',
 'Tread Mark - Arabic'    => 'العلامة التجارية - عربى',
 'Tread Mark - English'   => 'العلامة التجارية - انجليزى',
+ 'You Can not Update used Record'    => 'You Can not Update used Record',
 
 
 //////////////// Vehicle Models  ////////////////////////
-'Add Vehicle Model'        => 'اضافه طراز المركبه' ,
-'Vehicle Model - Arabic'   => 'طراز المركبه - عربى',
-'Vehicle Model - English'  => 'طراز المركبه - انجليزى',
+'Add Vehicle Model'        => 'اضافه طراز المركبة' ,
+'Vehicle Model - Arabic'   => 'طراز المركبة - عربى',
+'Vehicle Model - English'  => 'طراز المركبة - انجليزى',
 'Vehicles Models'          => 'طرازات المركبات',
 'Tread Mark'               => 'العلامه التجاريه',
+'You Can not Update Used Record'  => 'لا يمكن تعديل عنصر مستخدم بالفعل',
+'You Can not Delete used Record'  => 'لا يمكن حذف عنصر مستخدم بالفعل',
 
 
 /////////////////Vehicle Driver/////////////////////////

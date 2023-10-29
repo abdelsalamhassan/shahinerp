@@ -593,7 +593,6 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
         }
-        $pageTitle  = 'تعديل بيانات فاتورة مشتريات';
         $pageTitle  = __('vms::vehicle.edit_data_of_purchase_Invoice');
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $suppliers  = StoreSupplier::all();
@@ -766,7 +765,7 @@ class PurchaseInvoiceController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('vms::vehicle.can_not_delete_item'),
+                'message'   => __('vms::vehicle.can_not_delete_saved_item'),
             ],500);
         }
     }

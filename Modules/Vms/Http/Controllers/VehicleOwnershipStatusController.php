@@ -166,18 +166,18 @@ class VehicleOwnershipStatusController extends Controller
         {
             return response()->json([
                 'success'   => false,
-                'status'    => 404,
-                'message'   =>  __('Can not delete used Ownership Statuses'),
-            ],404);
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.Can not delete used Ownership Statuses'),
+            ],500);
         }
 
         if (!$vehicleOwnershipStatus) {
             return response()->json([
                 'success'   => false,
-                'status'    => 500,
+                'status'    => 404,
                 'errors'    => [],
-                'message'   => __('VehicleOwnershipStatus not Found'),
-            ],500);
+                'message'   => __('vms::vehicle.VehicleOwnershipStatus not Found'),
+            ],404);
         }
         try {
             if ($vehicleOwnershipStatus->delete()) {

@@ -64,16 +64,19 @@ return [
     'vehicle_color_hex' => 'Vehicle Color HEX',
     'created_by' => 'Created BY',
     'created_at' => 'Created AT',
+    'VehicleColor not Found' => 'VehicleColor not Found',
     'can_not_delete_used_vehicleColor' => 'Can Not Delete Used VehicleColor',
     'update' => 'تعديل',
 
 
-    //Vehicles Services Locations
+    //Vehicles Services locations
     'vehicles_services_locations' => 'Vehicles Services Locations',
     'adding_vehicleServiceLocation' => 'AddVehicleServiceLocation',
     'edit_vehicleServiceLocation' => 'Edit VehicleServiceLocation',
     'vehicle_service_location_ar' => 'Vehicle Service Location AR',
     'vehicle_service_location_en' => 'Vehicle Service Location EN',
+    'VehicleServiceLocation not Found' => 'VehicleServiceLocation not Found',
+    'Can not delete used vehicle service location' => 'Can not delete used vehicle service location',
 
 
     //Vehicles Statuses
@@ -82,6 +85,7 @@ return [
     'edit_vehicleStatus' => 'Edit VehicleStatus',
     'vehicle_status_ar' => 'Vehicle Status AR',
     'vehicle_status_en' => 'Vehicle Status EN',
+    'Can not delete used vehicle status' => 'Can not delete used vehicle status',
 
 
     //Vehicles Insurance Types
@@ -90,6 +94,8 @@ return [
     'edit_vehicleInsuranceType' => 'Edit VehicleInsuranceType',
     'insurance_type_ar' => 'Insurance Type AR',
     'insurance_type_en' => 'Insurance Type EN',
+    'Can not delete used vehicle insurance type' => 'Can not delete used vehicle insurance type',
+    'VehicleInsuranceType not Found' => 'VehicleInsuranceType not Found',
 
 
     //Vehicles Insurance Compnies
@@ -98,6 +104,8 @@ return [
     'edit_vehicleInsuranceCompany' => 'Edit VehicleInsuranceCompany',
     'insurance_company_ar' => 'Insurance Company AR',
     'insurance_company_en' => 'Insurance Company EN',
+    'Can not delete used  insurance companies' => 'Can not delete used  insurance companies',
+    'VehicleInsuranceCompany not Found' => 'VehicleInsuranceCompany not Found',
 
     //Vehicles Insurance Policies
     'vehicles_insurance_policies' => 'Vehicles Insurance Policies',
@@ -108,6 +116,8 @@ return [
     'validation_period' => 'Validation Period',
     'start_date' => 'Start Date',
     'expiry_date' => 'Expiry Date',
+    'Can not delete used vehicle insurance policies' => 'Can not delete used vehicle insurance policies',
+    'VehicleInsurancePolicy not Found' => 'VehicleInsurancePolicy not Found',
 
     //Vehicles Owners
     'vehicles_owners' => 'Vehicles Owners',
@@ -116,6 +126,8 @@ return [
     'vehicle_owner_ar' => 'Vehicle Owner AR',
     'vehicle_owner_en' => 'Vehicle Owner EN',
     'vehicle_owner_identity' => 'Vehicle Owner Identity',
+    'Can not delete used vehicle owner' => 'Can not delete used vehicle owner',
+    'VehicleOwner not Found' => 'VehicleOwner not Found',
 
     //Vehicle Ownership Statuses
     'vehicles_ownership_statuses' => 'Vehicle Ownership Statuses',
@@ -123,15 +135,19 @@ return [
     'edit_vehicleOwnershipStatus' => 'Edit VehicleOwnershipStatus',
     'vehicle_ownership_status_ar' => 'Vehicle Ownership Status AR',
     'vehicle_ownership_status_en' => 'Vehicle Ownership Status EN',
+    'Can not delete used Ownership Statuses' => 'Can not delete used Ownership Statuses',
+    'VehicleOwnershipStatus not Found' => 'VehicleOwnershipStatus not Found',
 
 
     //Locations
     'locations' => 'Locations',
     'city' => 'City',
+    'select_city' => 'Select City',
     'adding_location' => 'Adding Location',
     'edit_location' => 'Edit Location',
     'location_name_ar' => 'Location Name AR',
     'location_name_en' => 'Location Name EN',
+    'Location not Found' => 'Location Not Found',
 
     //Trips
     'trips' => 'Trips',
@@ -327,7 +343,7 @@ return [
     'service_not_found_in_PurchaseRequestItem' => 'Service Not Found IN PurchaseRequestItem',
     'did_not_adding_any_item_or_service_to_invoice' => 'Did not Adding Any Item Or Service To Invoice',
     'this_invoice_saved_before' => 'This Invoice Has Been Saved Before',
-    'can_not_delete_item' => 'Can Not Delete Item',
+    'can_not_delete_saved_item' => 'Can Not Delete Saved Item',
     'can_not_delete_service' => 'Can Not Delete Service',
     'can_not_adding_discount_on_invoice_without_content' => 'Can Not Adding Discount ON Invoice Without Content',
     'there_is_no_discount_on_invoice' => 'There IS No Discount ON This Invoice',
@@ -520,15 +536,17 @@ return [
 'Add Tread Mark'          => 'Add Tread Mark',
 'Tread Mark - Arabic'     => 'Tread Mark - Arabic',
 'Tread Mark - English'    => 'Tread Mark - English',
+'You Can not Update used Record'    => 'You Can not Update used Record',
 
 
 //////////////// Vehicle Models  ////////////////////////
-'Add Vehicle Model'        => 'Add Vehicle Model' ,
+'Add Vehicle Model'        => 'Add Vehicle Model',
 'Vehicles Models'          => 'Vehicle Models',
 'Vehicle Model - Arabic'   => 'Vehicle Model - Arabic',
 'Vehicle Model - English'  => 'Vehicle Model - English',
-'Vehicles Models'          => 'Vehicle Models',
 'Tread Mark'               => 'Tread Mark',
+'You Can not Update Used Record'  => 'You Can Not Update Used Record',
+'You Can not Delete used Record'  => 'You Can Not Delete Used Record',
 
 /////////////////Vehicle Driver/////////////////////////
 'Add Vehicle Driver'       => 'Add Vehicle Driver',

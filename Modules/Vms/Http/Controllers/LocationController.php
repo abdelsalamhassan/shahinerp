@@ -33,10 +33,12 @@ class LocationController extends Controller
         if($request->ajax()){
             return DataTables::of($locations)
                 ->addColumn('options',function ($row){
+                    $cities = City::all();
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_trip_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              ' . '
+                              ' .
+                        (!count($cities)?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('location.destroy', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -44,7 +46,7 @@ class LocationController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>';
+                            </form>' : '');
                 })
                 ->editColumn('city.city_name_ar', function($row)use($lang){
                     return $lang == 'en' ? $row->city->city_name_ar : $row->city->city_name_ar;
@@ -182,9 +184,17 @@ class LocationController extends Controller
         if (!$location) {
             return response()->json([
                 'success'   => false,
-                'status'    => 500,
+                'status'    => 404,
                 'errors'    => [],
-                'message'   => __('Location not Found'),
+                'message'   => __('vms::vehicle.Location not Found'),
+            ],404);
+        }
+        if ($location->city->count())
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.Can not delete used vehicle service location'),
             ],500);
         }
         try {
