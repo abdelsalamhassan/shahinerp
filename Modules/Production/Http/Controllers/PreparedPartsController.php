@@ -34,7 +34,8 @@ class PreparedPartsController extends Controller
         $pageTitle  = __('production::production.Material Preparation');
         $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
         $dataFiles  = [];
-        $prepared = PreparedPart::with('job.contract', 'buildingPart.building', 'buildingPart.building.zone', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade', 'user')->select('prepared_parts.*');
+        $prepared = PreparedPart::with('job.contract', 'buildingPart.building', 'buildingPart.building.zone', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade', 'user')
+            ->select('prepared_parts.*');
         $lang = app()->getLocale();
 
         if (request()->ajax()) {
@@ -66,22 +67,26 @@ class PreparedPartsController extends Controller
             abort(403);
         }
         if ($request->ajax()) {
-            $prepared = PreparedPart::with('job.contract', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade')
+            $prepared = PreparedPart::with([
+                'job.contract', 'buildingPart.building.zone',
+                'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade' ])
                 ->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'))
-                ->groupBy('part_id', 'job_id')
+                ->groupBy('part_id')
                 ->get();
-
             return DataTables::of($prepared)
                 ->editColumn('all_project_quantity', function ($part) {
-                    $markParts = MarkPart::whereHas('buildingPart', function ($q) use ($part) {
-                        $q->where('id', $part->part_id);
-                    })->whereHas('buildingPart.building.zone.job', function ($q) use ($part) {
-                        $q->where('id', $part->job_id);
-                    })->sum('quantity');
-                    return $markParts;
+                    $partCount = $this->getPartCount($part);
+                    return $partCount;
                 })
                 ->editColumn('prepared_finish_quantity', function ($part) {
                     return $part->total_quantity;
+                })
+                ->editColumn('remaining', function ($part) {
+                    $partCount = $this->getPartCount($part);
+                    return $partCount - $part->total_quantity;
+                })
+                ->editColumn('buildingPart.name', function ($part) {
+                    return $part->buildingPart->name;
                 })
                 ->addIndexColumn()
                 ->make(true);
@@ -113,17 +118,7 @@ class PreparedPartsController extends Controller
             abort(403);
         }
 
-        $markParts = MarkPart::whereHas('buildingPart',function($q)use($request){
-            $q->where('id',$request->part_id);
-        })->whereHas('buildingPart.building.zone.job',function ($q)use($request){
-            $q->where('id',$request->job_id);
-        })->with(['mark'=>function($q){
-            $q->withCount('pieces');
-        }])->get();
-
-        $partCount = $markParts->sum(function($markPart){
-            return $markPart->quantity*$markPart->mark->pieces_count;
-        });
+        $partCount = $this->getPartCount($request);
 
         if(!$partCount){
             return response()->json([
@@ -301,5 +296,25 @@ class PreparedPartsController extends Controller
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
+    }
+
+    /**
+     * @param $part
+     * @return mixed
+     */
+    public function getPartCount($part)
+    {
+        $markParts = MarkPart::whereHas('buildingPart', function ($q) use ($part) {
+            $q->where('id', $part->part_id);
+        })->whereHas('buildingPart.building.zone.job', function ($q) use ($part) {
+            $q->where('id', $part->job_id);
+        })->with(['mark' => function ($q) {
+            $q->withCount('pieces');
+        }])->get();
+
+        $partCount = $markParts->sum(function ($markPart) {
+            return $markPart->quantity * $markPart->mark->pieces_count;
+        });
+        return $partCount;
     }
 }

@@ -78,14 +78,16 @@
                                             <thead class="bg-primary txt-light">
                                             <tr>
                                                 <th>#</th>
-                                                <th>id</th>
                                                 <th>{{__('production::production.Job No.')}}</th>
+                                                <th>{{__('Zone')}}</th>
+                                                <th>{{__('Building')}}</th>
                                                 <th>{{__('Part Name')}}</th>
                                                 <th>{{__('production::production.Profile')}}</th>
                                                 <th>{{__('production::production.Length')}}</th>
                                                 <th>{{__('production::production.Grade')}}</th>
                                                 <th>{{__('All Project Quantity')}}</th>
                                                 <th>{{__('Finished Quantity')}}</th>
+                                                <th>{{__('production::production.Remaining')}}</th>
                                             </tr>
                                             </thead>
 
@@ -316,14 +318,16 @@
            },
            columns: [
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
-               { data: 'id', name: 'id', visible: false },
                {data: 'job.contract.Name', name: 'job.contract.Name'},
+               {data: 'building_part.building.zone.name', name: 'buildingPart.building.zone.name'},
+               {data: 'building_part.building.name', name: 'buildingPart.building.name'},
                {data: 'building_part.name', name: 'buildingPart.name'},
                {data: 'building_part.profile_size.name', name: 'buildingPart.profileSize.name'},
                {data: 'building_part.length.value' , name: 'buildingPart.length.value'},
                {data: 'building_part.grade.name' , name: 'buildingPart.grade.name'},
                { data: 'all_project_quantity', name: 'all_project_quantity' },
                { data: 'prepared_finish_quantity', name: 'prepared_finish_quantity' },
+               { data: 'remaining', name: 'remaining' },
            ],
            order: [[1, "desc"]]
        });
