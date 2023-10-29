@@ -34,7 +34,7 @@ class PreparedPartsController extends Controller
         $pageTitle  = __('production::production.Material Preparation');
         $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
         $dataFiles  = [];
-        $prepared = PreparedPart::with('job.contract', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade', 'user')->select('prepared_parts.*');
+        $prepared = PreparedPart::with('job.contract', 'buildingPart.building', 'buildingPart.building.zone', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade', 'user')->select('prepared_parts.*');
         $lang = app()->getLocale();
 
         if (request()->ajax()) {

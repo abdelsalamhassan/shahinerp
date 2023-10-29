@@ -44,6 +44,8 @@
                                                 <th>#</th>
                                                 <th>id</th>
                                                 <th>{{__('production::production.Job No.')}}</th>
+                                                <th>{{__('Zone')}}</th>
+                                                <th>{{__('Building')}}</th>
                                                 <th>{{__('Part Name')}}</th>
                                                 <th>{{__('production::production.Profile')}}</th>
                                                 <th>{{__('production::production.Length')}}</th>
@@ -238,6 +240,8 @@
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                {data: 'id', name: 'id', visible: false},
                {data: 'job.contract.Name', name: 'job.contract.Name'},
+               {data: 'building_part.building.zone.name', name: 'buildingPart.building.zone.name'},
+               {data: 'building_part.building.name', name: 'buildingPart.building.name'},
                {data: 'building_part.name', name: 'buildingPart.name'},
                {data: 'building_part.profile_size.name', name: 'buildingPart.profileSize.name'},
                {data: 'building_part.length.value' , name: 'buildingPart.length.value'},
