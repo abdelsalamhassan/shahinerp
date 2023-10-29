@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Grade;
@@ -27,35 +28,64 @@ class PreparedPartsController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Preparation Parts', 'Read')) {
+        if (!Auth::user() || !Auth::user()->hasPermission('Preparation Parts', 'Read')) {
             abort(403);
         }
         $pageTitle  = __('production::production.Material Preparation');
-        $jobs       = Job::all();
+        $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
         $dataFiles  = [];
-        $prepared   = PreparedPart::with('job.contract','buildingPart.profileSize', 'buildingPart.length','buildingPart.grade' , 'user')->select('prepared_parts.*');
-        $lang       = app()->getLocale();
-        if(request()->ajax()){
+        $prepared = PreparedPart::with('job.contract', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade', 'user')->select('prepared_parts.*');
+        $lang = app()->getLocale();
+
+        if (request()->ajax()) {
             return DataTables::of($prepared)
-                ->addColumn('tbl_options' , function ($prepare){
-                    return'
-                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" >
-                              <i class="fa fa-pencil"></i> </button>
-                              '.'
-                            <form class="inline-block frm_del_vClassification"   method="post"
-                                  action="'.route('preparation.delete',['id' =>  $prepare->id]).'" >'
-                        .csrf_field()
-                        .method_field('delete').'
-                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial">
-                             <i class="fa fa-trash"></i>
-                            </button>
-                            </form>';
+                ->addColumn('tbl_options', function ($prepare) {
+                    return '
+                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn">
+                        <i class="fa fa-pencil"></i>
+                    </button>
+                    <form class="inline-block frm_del_vClassification" method="post" action="' . route('preparation.delete', ['id' => $prepare->id]) . '">
+                        ' . csrf_field() . '
+                        ' . method_field('delete') . '
+                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>';
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('production::prepared.index', compact(['pageTitle', 'jobs','dataFiles','prepared' , 'lang']));
+
+        return view('production::prepared.index', compact('pageTitle', 'jobs', 'dataFiles', 'prepared', 'lang', 'jobs'));
+    }
+
+    public function preparedSummary(Request $request)
+    {
+        if (!Auth::user() || !Auth::user()->hasPermission('Preparation Parts', 'Read')) {
+            abort(403);
+        }
+        if ($request->ajax()) {
+            $prepared = PreparedPart::with('job.contract', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade')
+                ->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'))
+                ->groupBy('part_id', 'job_id')
+                ->get();
+
+            return DataTables::of($prepared)
+                ->editColumn('all_project_quantity', function ($part) {
+                    $markParts = MarkPart::whereHas('buildingPart', function ($q) use ($part) {
+                        $q->where('id', $part->part_id);
+                    })->whereHas('buildingPart.building.zone.job', function ($q) use ($part) {
+                        $q->where('id', $part->job_id);
+                    })->sum('quantity');
+                    return $markParts;
+                })
+                ->editColumn('prepared_finish_quantity', function ($part) {
+                    return $part->total_quantity;
+                })
+                ->addIndexColumn()
+                ->make(true);
+        }
     }
 
     public function getProjectParts(Request $request)
