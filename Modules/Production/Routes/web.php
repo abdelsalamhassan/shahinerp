@@ -118,7 +118,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('lengths' ,'LengthsController@destroy')->name('length.delete');
 
     /*  Preparation   */
-    Route::get('/preparation', 'PreparedPartsController@index');
+    Route::get('/preparation', 'PreparedPartsController@index')->name('preparation.index');
     Route::post('/preparation', 'PreparedPartsController@store')->name('preparation.store');
     Route::get('editPreparation' ,'PreparedPartsController@edit')->name('preparation.edit');
     Route::post('/updatePreparation', 'PreparedPartsController@update')->name('preparation.update');
