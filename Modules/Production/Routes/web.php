@@ -118,13 +118,16 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('lengths' ,'LengthsController@destroy')->name('length.delete');
 
     /*  Preparation   */
-    Route::get('/preparation', 'PreparedPartsController@index');
+    Route::get('/preparation', 'PreparedPartsController@index')->name('preparation.index');
     Route::post('/preparation', 'PreparedPartsController@store')->name('preparation.store');
     Route::get('editPreparation' ,'PreparedPartsController@edit')->name('preparation.edit');
     Route::post('/updatePreparation', 'PreparedPartsController@update')->name('preparation.update');
     Route::delete('/deletePreparation', 'PreparedPartsController@destroy')->name('preparation.delete');
 
+
     Route::get('getProjectParts', 'PreparedPartsController@getBuildingParts')->name('getBuildingParts');
+    Route::get('/preparedSummary', 'PreparedPartsController@preparedSummary')->name('preparedSummary');
+
 
     /* Pieces */
     Route::get('/pieces', 'PiecesController@index')->name('pieces.index');
