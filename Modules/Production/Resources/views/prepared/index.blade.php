@@ -11,49 +11,100 @@
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('production::production.Prepared Materials')}}</h6>
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                                <li class="active" role="presentation"><a
+                                        aria-expanded="true" data-toggle="tab" role="tab"
+                                        href="#tab_new_materials">Materials Added</a></li>
+                                <li role="presentation"><a
+                                        data-toggle="tab" role="tab"
+                                        href="#tab_material_summary"
+                                        aria-expanded="false">Materials Summary</a></li>
+                            </ul>
+                        </div>
+                        <div style="text-align:{{($lang=='ar')?'left':'right'}};">
+                            <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#preparedModal">
+                                <span>{{__('production::production.Add Material')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="clearfix"></div>
                     </div>
-                    <div style="text-align:{{($lang=='ar')?'left':'right'}};">
-                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#preparedModal" >
-                           <span>{{__('production::production.Add Material')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
-                        </button>
-                    </div>
+                    <div class="tab-content">
+                    <div id="tab_new_materials" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
+                        <div class="panel-wrapper collapse in">
+                            <div class="panel-body">
+                                <div class="table-wrap">
+                                    <div class="table-responsive">
+                                        <table id="preparedTable"
+                                               class="table table-condensed table-hover table-bordered display txt-center"
+                                               style="width: 100%;">
+                                            <thead class="bg-primary txt-light">
+                                            <tr>
+                                                <th>#</th>
+                                                <th>id</th>
+                                                <th>{{__('production::production.Job No.')}}</th>
+                                                <th>{{__('Zone')}}</th>
+                                                <th>{{__('Building')}}</th>
+                                                <th>{{__('Part Name')}}</th>
+                                                <th>{{__('production::production.Profile')}}</th>
+                                                <th>{{__('production::production.Length')}}</th>
+                                                <th>{{__('production::production.Grade')}}</th>
+                                                <th>{{__('production::production.Quantity')}}</th>
+                                                <th>{{__('production::production.Remaining')}}</th>
+                                                <th>{{__('production::production.Created By')}}</th>
+                                                <th>{{__('production::production.Created At')}}</th>
+                                                <th>{{__('production::production.Options')}}</th>
+                                            </tr>
+                                            </thead>
 
-                    <div class="clearfix"></div>
-                </div>
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        <div class="table-wrap">
-                            <div class="table-responsive">
-                                <table id="preparedTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
-                                    <thead class="bg-primary txt-light">
-                                        <tr>
-                                            <th>#</th>
-                                            <th>id</th>
-                                            <th>{{__('production::production.Job No.')}}</th>
-                                            <th>{{__('Part Name')}}</th>
-                                            <th>{{__('production::production.Profile')}}</th>
-                                            <th>{{__('production::production.Length')}}</th>
-                                            <th>{{__('production::production.Grade')}}</th>
-                                            <th>{{__('production::production.Quantity')}}</th>
-                                            <th>{{__('production::production.Remaining')}}</th>
-                                            <th>{{__('production::production.Created By')}}</th>
-                                            <th>{{__('production::production.Created At')}}</th>
-                                            <th>{{__('production::production.Options')}}</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                                    </tbody>
-                                </table>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <div id="tab_material_summary" class="tab-pane fade @if(!old('service_description')) @endif" role="tabpanel">
+                        <div class="panel-wrapper collapse in">
+                            <div class="panel-body">
+                                <div class="table-wrap">
+                                    <div class="table-responsive">
+                                        <table id="preparedSummaryTable"
+                                               class="table table-condensed table-hover table-bordered display txt-center"
+                                               style="width: 100%;">
+                                            <thead class="bg-primary txt-light">
+                                            <tr>
+                                                <th>#</th>
+                                                <th>{{__('production::production.Job No.')}}</th>
+                                                <th>{{__('Zone')}}</th>
+                                                <th>{{__('Building')}}</th>
+                                                <th>{{__('Part Name')}}</th>
+                                                <th>{{__('production::production.Profile')}}</th>
+                                                <th>{{__('production::production.Length')}}</th>
+                                                <th>{{__('production::production.Grade')}}</th>
+                                                <th>{{__('All Project Quantity')}}</th>
+                                                <th>{{__('Finished Quantity')}}</th>
+                                                <th>{{__('production::production.Remaining')}}</th>
+                                            </tr>
+                                            </thead>
+
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
+
     <!-- /DataTable Row -->
 
     <div class="modal fade" id="preparedModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -197,11 +248,16 @@
            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
            processing: true,
            serverSide: true,
-           ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           // ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           ajax: {
+               url : '{{route('preparation.index')}}',
+           },
            columns: [
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                {data: 'id', name: 'id', visible: false},
                {data: 'job.contract.Name', name: 'job.contract.Name'},
+               {data: 'building_part.building.zone.name', name: 'buildingPart.building.zone.name'},
+               {data: 'building_part.building.name', name: 'buildingPart.building.name'},
                {data: 'building_part.name', name: 'buildingPart.name'},
                {data: 'building_part.profile_size.name', name: 'buildingPart.profileSize.name'},
                {data: 'building_part.length.value' , name: 'buildingPart.length.value'},
@@ -211,6 +267,81 @@
                {data: 'user.name', name: 'user.name'},
                {data: 'created_at', name: 'created_at'},
                {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "desc"]]
+       });
+
+       //Materials Summary Yajra Table
+       let preparedSummaryTbl = $('table#preparedSummaryTable').DataTable({
+           dom: 'Blfrtip',
+           buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+           stateSave: true,
+           lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+           processing: true,
+           serverSide: true,
+           ajax: {
+               url : '{{route('preparedSummary')}}',
+           },
+           columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'building.zone.job.contract.Name', name: 'building.zone.job.contract.Name'},
+               {data: 'building.zone.name', name: 'building.zone.name'},
+               {data: 'building.name', name: 'building.name'},
+               {data: 'name', name: 'name'},
+               {data: 'profile_size.name', name: 'profileSize.name'},
+               {data: 'length.value' , name: 'length.value'},
+               {data: 'grade.name' , name: 'grade.name'},
+               { data: 'all_project_quantity', name: 'all_project_quantity',searchable:false, orderable:false },
+               { data: 'prepared_finish_quantity', name: 'prepared_finish_quantity',searchable:false, orderable:false },
+               { data: 'remaining', name: 'remaining',searchable:false, orderable:false },
            ],
            order: [[1, "desc"]]
        });
@@ -312,13 +443,14 @@
                             console.log(data);
                             showSuccess('Success', data.message);
                             preparedTbl.draw();
+                            preparedSummaryTbl.draw();
                         },
                         error: function (data) {
                             //showError('error', data.message);
-                            if(typeof(data.responseJSON.message)!=="undefined")
-                            showError('error', data.responseJSON.message);
+                            if (typeof (data.responseJSON.message) !== "undefined")
+                                showError('error', data.responseJSON.message);
                             else
-                             showError('error', 'Unexpected error occurred');
+                                showError('error', 'Unexpected error occurred');
                         },
                         complete: function () {
                             $('body').unblock();
@@ -481,6 +613,16 @@
                 }
             });
         });*/
+
+        $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+            var targetTab = $(e.target).attr('href');
+            localStorage.setItem('activeTab', targetTab);
+        });
+
+        var activeTab = localStorage.getItem('activeTab');
+        if (activeTab) {
+            $('a[href="' + activeTab + '"]').tab('show');
+        }
     });
     </script>
 @endsection
