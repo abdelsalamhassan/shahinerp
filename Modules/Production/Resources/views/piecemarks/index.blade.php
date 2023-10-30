@@ -57,13 +57,12 @@
     <!-- /DataTable Row -->
          {{--        Add New Piece Mark   --}}
     <div class="modal fade" id="pieceMarkModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog  ">
+        <div class="modal-dialog">
             <div class="modal-content modal-lg">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h5 class="modal-title" id="modalHeading"></h5>
                 </div>
-                <!--  <div class="modal-body" > --!>
                       <!-- Form Row -->
                 <div class="row" style="margin: auto;">
                     <div class="col-md-12">
@@ -327,7 +326,7 @@
                 if(isNaN(job_id) || job_id<1){
                     return false;
                 }
-                $("#zone_id").empty().append("<option><option/>");
+                $("#zone_id").empty().append("<option/>");
                 $.ajax({
                     url: "{{ route('zones.byJob')}}",
                     dataType: 'json',
@@ -362,7 +361,7 @@
                 if(isNaN(zone_id) || zone_id<1){
                     return false;
                 }
-                $("#building_id").empty().append("<option><option/>");
+                $("#building_id").empty().append("<option/>");
                 $.ajax({
                     url: "{{ route('buildings.byZone')}}",
                     dataType: 'json',

@@ -59,36 +59,38 @@ $(document).ready(function(){
     });
 
     $('select#vehicle_trademark_id:not([multiple])').change(function(){
-        var trademark   = $(this).val();
+        var trademark   = parseInt($(this).val());
         var csrf        = $('meta[name="csrf-token"]').attr('content');
         $('select#vehicle_model_id').empty();
-        $.ajax({
-            url : sys_base_url+'/vms/Vehicles/TrademarkModels',
-            type: 'POST',
-            dataType: 'json',
-            data: {
-                _token      : csrf,
-                trademark_id   : trademark
-            },
-            beforeSend: function() {
-                blockElement($('div#add_vehicle_panel'));
-            },
-            success: function(result){
-                if(result.status){
-                    for(idx in result.models){
-                        $('select#vehicle_model_id').append('<option value="'+result.models[idx].id+'">'+result.models[idx].vehicle_model_ar+'</option>');
+        if (!isNaN(trademark) && trademark>0) {
+            $.ajax({
+                url: sys_base_url + '/vms/Vehicles/TrademarkModels',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    _token: csrf,
+                    trademark_id: trademark
+                },
+                beforeSend: function () {
+                    blockElement($('div#add_vehicle_panel'));
+                },
+                success: function (result) {
+                    if (result.status) {
+                        for (idx in result.models) {
+                            $('select#vehicle_model_id').append('<option value="' + result.models[idx].id + '">' + result.models[idx].vehicle_model_ar + '</option>');
+                        }
+                    } else {
+                        showError('Error', result.message);
                     }
-                }else{
-                    showError('Error',result.message);
+                },
+                error: function (reqObject, errStatus, errThrown) {
+                    showError('Unexpected Error', 'Code(' + errStatus + ') : ' + errThrown + ', Please Contact System Admin.');
+                },
+                complete: function () {
+                    $('div#add_vehicle_panel').unblock();
                 }
-            },
-            error:function(reqObject,errStatus,errThrown){
-                showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
-            },
-            complete:function(){
-                $('div#add_vehicle_panel').unblock();
-            }
-        });
+            });
+        }
     });
 
     $('input#vehicle_plate_char_en,input#ex_vehicle_plate_char_en').keypress(function(event){
@@ -154,93 +156,49 @@ $(document).ready(function(){
         }
     });
 
-    /*var vehiclesTable = */$('table.vehicles_data_table').DataTable({
-        "columns": [
-            {
-                "class":          "details-control",
-                "orderable":      false,
-                "data":           null,
-                "defaultContent": ""
-            },
-            { "data": "serial" },
-            { "data": "vehicle_classification_ar" },
-            { "data": "vehicle_type_ar" },
-            { "data": "vehicle_profile" },
-            { "data": "vehicle_trademark_ar" },
-            { "data": "vehicle_model_ar" },
-            { "data": "vehicle_color_ar" },
-            { "data": "vehicle_plate" },
-            { "data": "vehicle_manufacturing_year" },
-            // { "data": "vehicle_license_number" },
-            { "data": "vehicle_weight" },
-            { "data": "vehicle_license_end_date" },
-            { "data": "vehicle_periodic_inspection_end_date" },
-            { "data": "employee_name_ar" },
-            { "data": "vehicle_owner_name_ar" },
-            { "data": "vehicle_service_location_ar" },
-            { "data": "vehicle_working_status" },
-            { "data": "vehicle_GPS_serial","visible":false },
-            { "data": "vehicle_insurance_policy","visible":false },
-            { "data": "vehicle_status","visible":false },
-            { "data": "vehicle_ownership_status","visible":false },
-            { "data": "vehicle_chassis_number","visible":false },
-            { "data": "vehicle_engine_number","visible":false },
-            { "data": "vehicle_gear_number","visible":false },
-            { "data": "vehicle_balance_card_start_date","visible":false },
-            { "data": "vehicle_balance_card_end_date","visible":false },
-            { "data": "vehicle_insurance_type","visible":false },
-            { "data": "vehicle_current_price","visible":false },
-            { "data": "vehicle_serial_number","visible":false },
-            { "data": "vehicle_notes","visible":false },
-            { "data": "user_name","visible":false },
-            { "data": "vehicle_added_at","visible":false },
-            { "data": "options" }
-        ],
-        "order": [[ 1, 'asc' ]]
-    });
-
     function format ( d ) {
+        console.log(d)
         // `d` is the original data object for the row
         var html= '\
             <div class="datatable_div_slider">\
                 <table cellpadding="5" cellspacing="0" border="0" class="table table-bordered table_vehicle_details" style="padding-left:50px;">\
                     <tr>\
                         <th class="bg-primary">سيريال جهاز التعقب</th>\
-                        <td>'+d.vehicle_GPS_serial+'</td>\
+                        <td>'+(d.vehicle_GPS_serial??'')+'</td>\
                         <th class="bg-primary">بوليصة التأمين</th>\
-                        <td>'+d.vehicle_insurance_policy+'</td>\
+                        <td>'+((typeof(d.insurance_policy)!=="undefined" && typeof(d.insurance_policy.insurance_company)!=="undefined")?d.insurance_policy.insurance_company.vehicle_insurance_company_ar:'')+'</td>\
                         <th class="bg-primary">حالة المركبة</th>\
-                        <td>'+d.vehicle_status+'</td>\
+                        <td>'+(typeof(d.vehicle_status)!=="undefined"?d.vehicle_status.vehicle_status_ar:'')+'</td>\
                         <th class="bg-primary">حالة الملكية</th>\
-                        <td>'+d.vehicle_ownership_status+'</td>\
+                        <td>'+(typeof(d.vehicle_ownership_status)!=="undefined"?d.vehicle_ownership_status.vehicle_ownership_status_ar:'')+'</td>\
                     </tr>\
                     <tr>\
                         <th class="bg-primary">رقم الشاص</th>\
-                        <td>'+d.vehicle_chassis_number+'</td>\
+                        <td>'+(d.vehicle_chassis_number??'')+'</td>\
                         <th class="bg-primary">رقم المحرك</th>\
-                        <td>'+d.vehicle_engine_number+'</td>\
+                        <td>'+(d.vehicle_engine_number??'')+'</td>\
                         <th class="bg-primary">رقم الجير</th>\
-                        <td>'+d.vehicle_gear_number+'</td>\
+                        <td>'+(d.vehicle_gear_number??'')+'</td>\
                         <th class="bg-primary">نوع التأمين</th>\
-                        <td>'+d.vehicle_insurance_type+'</td>\
+                        <td>'+(typeof(d.insurance_type)!=="undefined"?d.insurance_type.vehicle_insurance_type_ar:'')+'</td>\
                     </tr>\
                     <tr>\
                         <th class="bg-primary">تاريخ بداية كارت الميزان</th>\
-                        <td>'+d.vehicle_balance_card_start_date+'</td>\
+                        <td>'+(d.vehicle_balance_card_start_date??'')+'</td>\
                         <th class="bg-primary">تاريخ إنتهاء كارت الميزان</th>\
-                        <td>'+d.vehicle_balance_card_end_date+'</td>\
+                        <td>'+(d.vehicle_balance_card_end_date??'')+'</td>\
                         <th class="bg-primary">قيمة المركبة</th>\
-                        <td>'+d.vehicle_current_price+'</td>\
+                        <td>'+(d.vehicle_current_price??'')+'</td>\
                         <th class="bg-primary">أضيف بواسطة</th>\
-                        <td>'+d.user_name+'</td>\
+                        <td>'+(d.user.name??'')+'</td>\
                     </tr>\
                     <tr>\
                         <th class="bg-primary">الرقم التسلسلي</th>\
-                        <td>'+d.vehicle_serial_number+'</td>\
+                        <td>'+(d.vehicle_serial_number??'')+'</td>\
                         <th class="bg-primary">الملاحظات</th>\
-                        <td colspan="3">'+d.vehicle_notes+'</td>\
+                        <td colspan="3">'+(d.vehicle_notes??'')+'</td>\
                         <th class="bg-primary">أضيف بتاريخ</th>\
-                        <td>'+d.vehicle_added_at+'</td>\
+                        <td>'+(d.created_at??'')+'</td>\
                     </tr>\
                 </table>\
             </div>';
@@ -248,9 +206,9 @@ $(document).ready(function(){
     }
 
     // Add event listener for opening and closing details
-    $('table.vehicles_data_table tbody').on('click', 'td.details-control', function () {
+    $('table.extra-details-table tbody').on('click', 'td.details-control', function () {
         var tr = $(this).closest('tr');
-        var row = /*vehiclesTable*/$(this).closest('table.vehicles_data_table').DataTable().row( tr );
+        var row = /*vehiclesTable*/$(this).closest('table.extra-details-table').DataTable().row( tr );
 
         if ( row.child.isShown() ) {
             // This row is already open - close it
@@ -281,7 +239,7 @@ $(document).ready(function(){
     $('body').on('click','button.btn_vehicle_attachments',function (e) {
         attachments_table.clear().draw();
         $('button.btn_options_popover').popover('hide');
-        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
+        var id                  = parseInt($(this).closest('table').DataTable().row($(this).closest("tr").find('td:eq(0)')).data().id);
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#attachment_vehicle_id').val(id);
         var attachement_modal   = $('div#vehicle_attachment_modal').modal();
@@ -316,7 +274,7 @@ $(document).ready(function(){
     $('body').on('click','button.btn_vehicle_accessories',function (e) {
         accessories_table.clear().draw();
         $('button.btn_options_popover').popover('hide');
-        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
+        var id                  = parseInt($(this).closest('table').DataTable().row($(this).closest("tr").find('td:eq(0)')).data().id);
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#accessory_vehicle_id').val(id);
         var accessories_modal   = $('div#vehicle_accessories_modal').modal();
@@ -351,7 +309,7 @@ $(document).ready(function(){
     $('body').on('click','button.btn_vehicle_keys',function (e) {
         keys_table.clear().draw();
         $('button.btn_options_popover').popover('hide');
-        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
+        var id                  = parseInt($(this).closest('table').DataTable().row($(this).closest("tr").find('td:eq(0)')).data().id);
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#key_vehicle_id').val(id);
         var accessories_modal   = $('div#vehicle_keys_modal').modal();
@@ -459,7 +417,7 @@ $(document).ready(function(){
                 },
                 success: function(result){
                     if(result.status){
-                        if(result.vehicleAttachments){
+                        if(result.vehicleAccessories){
                             reload_vehicle_accessories_table(result.vehicleAccessories);
                             $('select#accessory_type_id').val( $('select#accessory_type_id option:first').attr('value'));
                             $('select#accessory_quantity').val(1);
@@ -546,14 +504,6 @@ $(document).ready(function(){
     }
 
     $('body').popover(vSettingsPopover);
-    /*
-    $('button.btn_options_popover').popover({
-        html        : true,
-        content     : function(){
-            return $(this).next('div').html();
-        },
-        animation   : true
-    });*/
 
     $('body').tooltip( {selector: '[data-toggle=tooltip]'} );
 
@@ -612,6 +562,7 @@ function reload_vehicle_accessories_table(vehicle_accessories){
     var accessories_table   = $('table#vehicles_accessories_table').DataTable();
     accessories_table.clear();
     if(typeof(vehicle_accessories) != "undefined" && vehicle_accessories.length > 0){
+        console.log(vehicle_accessories)
         for(idx in vehicle_accessories){
             accessories_table.row.add([
                 serial++,

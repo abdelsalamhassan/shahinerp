@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Modules\Production\Entities\Building;
 use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Grade;
 use Modules\Production\Entities\Job;
@@ -67,43 +68,47 @@ class PreparedPartsController extends Controller
             abort(403);
         }
         if ($request->ajax()) {
-            $prepared = PreparedPart::with([
+            $building_parts = BuildingPart::with(['building.zone.job.contract','profileSize', 'length', 'grade','partMarks.mark'=>function($q){
+                $q->withCount('pieces');
+            },'preparedParts'=>function($q){
+                $q->groupBy('part_id')->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'));
+            }])->select('building_parts.*');
+//            dd($building_parts);
+            /*$prepared = PreparedPart::with([
                 'job.contract', 'buildingPart.building.zone',
                 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade' ])
                 ->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'))
                 ->groupBy('part_id')
-                ->get();
-            return DataTables::of($prepared)
+                ->get();*/
+            return DataTables::of($building_parts)
                 ->editColumn('all_project_quantity', function ($part) {
-                    $partCount = $this->getPartCount($part);
-                    return $partCount;
+                    return $part->partMarks->sum(function ($partMark) {
+                        return $partMark->quantity * $partMark->mark->pieces_count;
+                    });
                 })
                 ->editColumn('prepared_finish_quantity', function ($part) {
-                    return $part->total_quantity;
+                    return $part->preparedParts->first()?->total_quantity??0;
                 })
                 ->editColumn('remaining', function ($part) {
-                    $partCount = $this->getPartCount($part);
-                    return $partCount - $part->total_quantity;
-                })
-                ->editColumn('buildingPart.name', function ($part) {
-                    return $part->buildingPart->name;
+                    $partCount = $part->partMarks->sum(function ($partMark) {
+                        return $partMark->quantity * $partMark->mark->pieces_count;
+                    });
+                    return $partCount - ($part->preparedParts->first()?->total_quantity??0);
                 })
                 ->addIndexColumn()
                 ->make(true);
         }
     }
 
-    public function getProjectParts(Request $request)
+    public function getBuildingParts(Request $request)
     {
         /*if (!Auth::user()->hasPermission('Zones', 'Read')) {
             abort(403);
         }*/
         $request->validate([
-            'id'=>'required|integer|exists:jobs'
+            'id'=>'required|integer|exists:buildings'
         ]);
-        $parts = BuildingPart::whereHas('building.zone.job',function ($q)use($request){
-            $q->where('id',$request->id);
-        })->get();//->with('profileSize','grade','length')
+        $parts = BuildingPart::where('building_id',$request->id)->get();//->with('profileSize','grade','length')
         return response()->json(['parts'=>$parts]);
     }
 
@@ -130,9 +135,11 @@ class PreparedPartsController extends Controller
         }
 
         $preparedCount= PreparedPart::where([
-            'job_id'    => $request->job_id,
             'part_id'   => $request->part_id
         ])->sum('quantity');
+
+//        dd($partCount,$preparedCount);
+        $buildingPart = BuildingPart::with('building.zone')->find($request->part_id);
 
         if(($preparedCount+$request->quantity) > $partCount){
             return response()->json([
@@ -144,7 +151,7 @@ class PreparedPartsController extends Controller
         }
         try{
             $prepared = PreparedPart::create([
-                'job_id'    => $request->job_id,
+                'job_id'    => $buildingPart->building->zone->job_id,
                 'part_id'   => $request->part_id,
                 'quantity'  => $request->quantity,
                 'remaining' => $request->quantity,
@@ -177,16 +184,6 @@ class PreparedPartsController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('production::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Renderable
@@ -197,8 +194,8 @@ class PreparedPartsController extends Controller
             abort(403);
         }
         $part = PreparedPart::findOrFail($request->id);
-       $part->load('job', 'buildingPart', 'job.contract');
-       if($part->quantity != $part->remaining){
+        $part->load('buildingPart.building.zone.job.contract');
+        if($part->quantity != $part->remaining){
         return response()->json([
             'success'   => false,
             'status'    => 500,
@@ -221,7 +218,7 @@ class PreparedPartsController extends Controller
         if (!Auth::user()->hasPermission('Preparation Parts', 'Update')) {
             abort(403);
         }
-        $part = PreparedPart::findOrFail($request->id);
+        $part = PreparedPart::find($request->id);
         if($part->quantity != $part->remaining){
             return response()->json([
                 'success'   => false,
@@ -230,7 +227,42 @@ class PreparedPartsController extends Controller
                 'message'   => __('production::production.You can not edit and update and delete this record'),
             ],500);
         }
-        $part->job_id       = $request->job_id;
+        $markParts = MarkPart::whereHas('buildingPart',function($q)use($request){
+            $q->where('id',$request->part_id);
+        })->with(['mark'=>function($q){
+            $q->withCount('pieces');
+        }])->get();
+
+        $partCount = $markParts->sum(function($markPart){
+            return $markPart->quantity * $markPart->mark->pieces_count;
+        });
+
+        if(!$partCount){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'There are no parts with specified parameter in specified job',
+            ],500);
+        }
+
+        $preparedCount= PreparedPart::where([
+            ['part_id','=', $request->part_id],
+            ['id','!=', $request->id]
+        ])->sum('quantity');
+
+//        dd($partCount,$preparedCount);
+        $buildingPart = BuildingPart::with('building.zone')->find($request->part_id);
+
+        if(($preparedCount+$request->quantity) > $partCount){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => 'Total Entered Quantity Is More Than Job Requirements',
+            ],500);
+        }
+        $part->job_id       = $buildingPart->building->zone->job_id;
         $part->part_id      = $request->part_id;
         $part->quantity     = $request->quantity;
         $part->remaining    = $request->quantity;
@@ -304,11 +336,9 @@ class PreparedPartsController extends Controller
      */
     public function getPartCount($part)
     {
-        $markParts = MarkPart::whereHas('buildingPart', function ($q) use ($part) {
-            $q->where('id', $part->part_id);
-        })->whereHas('buildingPart.building.zone.job', function ($q) use ($part) {
-            $q->where('id', $part->job_id);
-        })->with(['mark' => function ($q) {
+        $markParts = MarkPart::whereHas('buildingPart',function($q)use($part){
+            $q->where('id',$part->part_id);
+        })->with(['mark'=>function($q){
             $q->withCount('pieces');
         }])->get();
 

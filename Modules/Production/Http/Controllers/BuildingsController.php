@@ -261,9 +261,9 @@ class BuildingsController extends Controller
     }
 
     public function getBuildingsByZone(Request $request){
-        if (!Auth::user()->hasPermission('Buildings', 'Read')) {
+        /*if (!Auth::user()->hasPermission('Buildings', 'Read')) {
             abort(403);
-        }
+        }*/
         $request->validate([
             'id'=>'required|integer|exists:zones'
         ]);

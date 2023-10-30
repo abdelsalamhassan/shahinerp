@@ -142,6 +142,18 @@
                             </select>
                         </div>
                         <div class="form-group col-md-12">
+                            <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                            <select name="zone_id" id="zone_id" class="optional" required>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                            <select name="building_id" id="building_id" class="optional" required>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-12">
                             <label class="control-label mb-10 text-left">{{__('Part NAme')}}</label>
                             <select name="part_id" id="part_id" class="optional" required>
                                 <option value=""></option>
@@ -151,7 +163,7 @@
                     <div class="row">
                         <div class="form-group col-md-12">
                             <label for="part_list_file" class="control-label mb-10">{{__('production::production.Quantity')}}</label>
-                            <input  class="form-control" type="number" name="quantity" id="quantity" min="1">
+                            <input  class="form-control" type="number" name="quantity" id="quantity" required min="1">
                         </div>
                     </div>
                 </div>
@@ -175,11 +187,13 @@
     function resetForm(){
         $("#preparedForm")[0].reset();
         $('#job_id').trigger('change');
+        $('#zone_id').trigger('change');
+        $('#building_id').trigger('change');
         $('#part_id').trigger('change');
     }
     $(document).ready(function(){
-       //Yajra Table
-       let preparedTbl = $('table#preparedTable').DataTable({
+        //Yajra Table
+        let preparedTbl = $('table#preparedTable').DataTable({
            dom: 'Blfrtip',
            buttons: [
                //Copy Table
@@ -318,72 +332,71 @@
            },
            columns: [
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
-               {data: 'job.contract.Name', name: 'job.contract.Name'},
-               {data: 'building_part.building.zone.name', name: 'buildingPart.building.zone.name'},
-               {data: 'building_part.building.name', name: 'buildingPart.building.name'},
-               {data: 'building_part.name', name: 'buildingPart.name'},
-               {data: 'building_part.profile_size.name', name: 'buildingPart.profileSize.name'},
-               {data: 'building_part.length.value' , name: 'buildingPart.length.value'},
-               {data: 'building_part.grade.name' , name: 'buildingPart.grade.name'},
-               { data: 'all_project_quantity', name: 'all_project_quantity' },
-               { data: 'prepared_finish_quantity', name: 'prepared_finish_quantity' },
-               { data: 'remaining', name: 'remaining' },
+               {data: 'building.zone.job.contract.Name', name: 'building.zone.job.contract.Name'},
+               {data: 'building.zone.name', name: 'building.zone.name'},
+               {data: 'building.name', name: 'building.name'},
+               {data: 'name', name: 'name'},
+               {data: 'profile_size.name', name: 'profileSize.name'},
+               {data: 'length.value' , name: 'length.value'},
+               {data: 'grade.name' , name: 'grade.name'},
+               { data: 'all_project_quantity', name: 'all_project_quantity',searchable:false, orderable:false },
+               { data: 'prepared_finish_quantity', name: 'prepared_finish_quantity',searchable:false, orderable:false },
+               { data: 'remaining', name: 'remaining',searchable:false, orderable:false },
            ],
            order: [[1, "desc"]]
        });
 
         // Get Data For One Record To Update It
         $('table#preparedTable').on('click', ".edit_material_btn", function () {
-            var currentID = preparedTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{route('preparation.edit')}}",
-                dataType: 'json',
-                type: 'GET',
-                data: {
-                    id: currentID,
-                },
-                beforeSend: function () {
-                    blockElement($('body'));
-                },
-                success: function (data) {
-                    $('input#materialId').val(data.id);
-                    $('select#job_id').val(data.job_id).trigger('change', {part_id: data.part_id});
-                    $('input#quantity').val(data.quantity);
-                    $('div#preparedModal').modal();
-                },
-                error: function (data) {
-                    if (typeof (data.responseJSON.message) !== "undefined")
+                var currentID = preparedTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('preparation.edit')}}",
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        id: currentID,
+                    },
+                    beforeSend: function () {
+                        blockElement($('body'));
+                    },
+                    success: function (data) {
+                        $('input#materialId').val(data.id);
+                        $('select#job_id').val(data.job_id).trigger('change',data.building_part);
+                        $('input#quantity').val(data.quantity);
+                        $('div#preparedModal').modal();
+                    },
+                    error: function (data) {
+                        if(typeof(data.responseJSON.message)!=="undefined")
                         showError('error', data.responseJSON.message);
-                    else
+                        else
                         showError('error', 'Unexpected error occurred');
-                },
-                complete: function () {
-                    $('body').unblock();
-                }
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
             });
-        });
-
 
         // Save Material
-        $('#preparedForm').submit(function (e) {
+        $('#preparedForm').submit(function(e){
             e.preventDefault();
             let materialId = parseInt($('input#materialId').val());
             $.ajax({
-                type: 'post',
-                url: (!isNaN(materialId)) && materialId > 0 ? '{{ route('preparation.update')}}' : "{{ route('preparation.store') }}",
-                data: {
-                    '_token': "{{csrf_token()}}",
-                    'id': $("input[name  = 'materialId']").val(),
-                    'job_id': $("select[name = 'job_id']").val(),
-                    'part_id': $("select[name = 'part_id']").val(),
-                    'quantity': $("input[name  = 'quantity']").val(),
+            type: 'post',
+            url : (!isNaN(materialId)) && materialId > 0 ? '{{ route('preparation.update')}}' : "{{ route('preparation.store') }}" ,
+            data: {
+                '_token'        : "{{csrf_token()}}" ,
+                'id'            : $("input[name  = 'materialId']").val(),
+                'building_id'   : $("select[name = 'building_id']").val(),
+                'part_id'       : $("select[name = 'part_id']").val(),
+                'quantity'      : $("input[name  = 'quantity']").val(),
 
-                },
-                success: function (data) {
-                    if (data.success) {
+            },
+            success: function(data){
+                  if (data.success) {
                         showSuccess("Success", data.message);
                     }
                     if ((!isNaN(materialId)) && materialId > 0) {
@@ -391,21 +404,19 @@
                     }
                     resetForm();
                     preparedTbl.draw();
-                    preparedSummaryTbl.draw();
-                }, error: function (reject) {
-                    showError('Error', reject.responseJSON.message)
-                }
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
 
-            })
+           })
         });
 
         /////////Clear Form///////////////
-
-        $("#preparedModal").on("hidden.bs.modal", function () {
+        $("#preparedModal").on("hidden.bs.modal", function(){
             resetForm();
         });
 
-        //Delete Record
+         //Delete Record
         $('body').on('click', '.deleteMaterial', function (e) {
             e.preventDefault();
             var clickedButton = $(this);
@@ -451,43 +462,157 @@
             });
         });
 
-        $('#job_id').change(function (e, editData) {
-            var job_id = $(this).val();
-            if (isNaN(parseInt(job_id))) {
+        $('#job_id').change(function(e,building_part) {
+            var job_id = parseInt($(this).val());
+            if(isNaN(job_id) || job_id<1){
                 return false;
             }
-            $("#part_id").empty().append("<option><option/>");
+            $("#zone_id").empty().append("<option/>");
+            $("#building_id").empty().append("<option/>");
+            $("#part_id").empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: "{{ route('getProjParts')}}",
+                url: "{{ route('zones.byJob')}}",
                 dataType: 'json',
-                type: 'get',
+                type: 'POST',
                 data: {
                     id: job_id,
                 },
-                beforeSend: function () {
+                beforeSend: function() {
                     blockElement($('#job_id').closest('form'));
                 },
-                success: function (res) {
-                    $.each(res.parts, function (key, value) {
+                success: function(res) {
+                    $.each(res, function(key, value) {
+                        $('#zone_id').append($("<option/>", {
+                            value: value.id,
+                            text: value.name,
+                        }));
+                    });
+                    if(typeof(building_part)!=="undefined")
+                    $('#zone_id').val(building_part.building.zone.id).trigger('change',building_part);
+                },
+                error: function() {
+                    showError('error','Unexpected error occurred');
+                },
+                complete:function(){
+                    $('#job_id').closest('form').unblock();
+                }
+            });
+        });
+        $('#zone_id').change(function(e,building_bart) {
+            var zone_id = parseInt($(this).val());
+            if(isNaN(zone_id) || zone_id<1){
+                return false;
+            }
+            $("#building_id").empty().append("<option/>");
+            $("#part_id").empty().append("<option/>");
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('buildings.byZone')}}",
+                dataType: 'json',
+                type: 'POST',
+                data: {
+                    id: zone_id,
+                },
+                beforeSend: function() {
+                    blockElement($('#job_id').closest('form'));
+                },
+                success: function(res) {
+                    $.each(res, function(key, value) {
+                        $('#building_id').append($("<option/>", {
+                            value: value.id,
+                            text: value.name,
+                        }));
+                    });
+                    if(typeof(building_bart)!=="undefined")
+                        $('#building_id').val(building_bart.building.id).trigger('change',building_bart);
+                },
+                error: function() {
+                    showError('error','Unexpected error occurred');
+                },
+                complete:function(){
+                    $('#job_id').closest('form').unblock();
+                }
+            });
+        });
+        $('#building_id').change(function(e,building_bart) {
+            var building_id = parseInt($(this).val());
+            if(isNaN(building_id) || building_id<1){
+                return false;
+            }
+            $("#part_id").empty().append("<option/>");
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('getBuildingParts')}}",
+                dataType: 'json',
+                data: {
+                    id: building_id,
+                },
+                beforeSend: function() {
+                    blockElement($('#job_id').closest('form'));
+                },
+                success: function(res) {
+                    $.each(res.parts, function(key, value) {
                         $('#part_id').append($("<option/>", {
                             value: value.id,
                             text: value.name,
                         }));
                     });
-                    if (typeof (editData) !== "undefined")
-                        $('#part_id').val(editData.part_id);//.trigger('change',editData)
+                    if(typeof(building_bart)!=="undefined")
+                        $('#part_id').val(building_bart.id);
                 },
-                error: function () {
-                    showError('error', 'Unexpected error occurred');
+                error: function() {
+                    showError('error','Unexpected error occurred');
                 },
-                complete: function () {
+                complete:function(){
                     $('#job_id').closest('form').unblock();
                 }
             });
         });
+/*
+        $('#job_id').change(function(e,editData) {
+            var job_id = $(this).val();
+            if(isNaN(parseInt(job_id))){
+                return false;
+            }
+            $("#part_id").empty().append("<option/>");
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('getBuildingParts')}}",
+                dataType: 'json',
+                type: 'get',
+                data: {
+                    id: job_id,
+                },
+                beforeSend: function() {
+                    blockElement($('#job_id').closest('form'));
+                },
+                success: function(res) {
+                    $.each(res.parts, function(key, value) {
+                        $('#part_id').append($("<option/>", {
+                            value: value.id,
+                            text: value.name,
+                        }));
+                    });
+                    if(typeof(editData)!=="undefined")
+                        $('#part_id').val(editData.part_id);
+                },
+                error: function() {
+                    showError('error','Unexpected error occurred');
+                },
+                complete:function(){
+                    $('#job_id').closest('form').unblock();
+                }
+            });
+        });*/
 
         $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
             var targetTab = $(e.target).attr('href');

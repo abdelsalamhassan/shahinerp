@@ -19,6 +19,13 @@ class Employee extends Model
     protected $appends = ['total_salary','employee_name'];
     public $timestamps = false;
 
+    
+    public function __construct(array $attributes = [])
+    {
+        $this->table = $this->getConnection('mysql2')->getDatabaseName().'.'.$this->table;
+        parent::__construct($attributes);
+    }
+
     public function workLocation(){
         return $this->belongsTo(WorkLocation::class,'job_shift_id');
     }
