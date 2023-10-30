@@ -38,6 +38,16 @@ class BuildingPart extends Model
         return $this->belongsTo(Length::class);
     }
 
+    public function partMarks()
+    {
+        return $this->hasMany(MarkPart::class,'part_id');
+    }
+
+    public function preparedParts()
+    {
+        return $this->hasMany(PreparedPart::class,'part_id');
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class,'created_by');
