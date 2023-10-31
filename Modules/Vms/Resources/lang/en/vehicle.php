@@ -172,6 +172,20 @@ return [
     'file_upload_failed'=> 'File Upload Failed',
 
     //TripsRoutes
+    'location of starting trip' => 'location of starting the trip',
+    'location of ending trip' => 'location of ending the trip',
+    'going distance' => 'going distance',
+    'incoming distance' => 'incoming distance',
+    'total distance' => 'total distance',
+    'price for liter' => 'price for liter',
+    'consumption rate' => 'consumption rate',
+    'extra cost value' => 'extra cost value',
+    'total liter' => 'total liter',
+    'normal trip cost' => 'normal trip cost',
+    'extra trip cost' => 'extra trip cost',
+    'extra cost' => 'extra cost',
+    'rounding value' => 'rounding value',
+    'total cost' => 'total cost',
     'tripsRoutes' => 'TripsRoutes',
     'startLocation' => 'StartLocation',
     'endLocation' => 'EndLocation',
@@ -188,6 +202,8 @@ return [
     'total_cost' => 'Total Cost',
     'adding_tripRoute' => 'Adding TripRoute',
     'edit_tripRoute' => 'Edit TripRoute',
+    'TripRoute not Found' => 'TripRoute not Found',
+    'you can not choose the same location for the start and the end of route' => 'you can not choose the same location for the start and the end of route',
 
 
     /////////////////////////////////////////////////////////////////

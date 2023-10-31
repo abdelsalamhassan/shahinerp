@@ -25,7 +25,7 @@ class TripRouteController extends Controller
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read') && !Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
-        $pageTitle= __('vms::vehicle.routes');
+        $pageTitle= __('vms::vehicle.tripsRoutes');
         $locations = Location::with('city')->get();
         $tripRoutes = Route::with('user');
         $lang      = app()->getLocale();
@@ -85,7 +85,7 @@ class TripRouteController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('لا يمكن اختيار نفس الموقع للبداية والنهاية'),
+                'message'   => __('vms::vehicle.you can not choose the same location for the start and the end of route'),
             ],500);
         }
 
@@ -182,7 +182,7 @@ class TripRouteController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('لا يمكن اختيار نفس الموقع للبداية والنهاية'),
+                'message'   => __('vms::vehicle.you can not choose the same location for the start and the end of route'),
             ],500);
         }
         $tripRoute= Route::find($request->tripRoute_id);
@@ -250,7 +250,7 @@ class TripRouteController extends Controller
                 'success'   => false,
                 'status'    => 404,
                 'errors'    => [],
-                'message'   => __('TripRoute not Found'),
+                'message'   => __('vms::vehicle.TripRoute not Found'),
             ],404);
         }
         try {

@@ -172,6 +172,20 @@ return [
     'file_upload_failed'=> 'فشل تحميل الملف',
 
     //TripsRoutes
+    'location of starting trip' => 'موقع بداية الرحلة',
+    'location of ending trip' => 'موقع نهاية الرحلة',
+    'going distance' => 'مسافة الذهاب',
+    'incoming distance' => 'مسافة الإياب',
+    'total distance' => ' المسافة الكلية',
+    'price for liter' => ' سعر اللتر',
+    'consumption rate' => ' معدل الإستهلاك( لتر/كيلو )',
+    'extra cost value' => ' نسبة القيمة الإضافية',
+    'total liter' => ' إجمالى سعر الليترات',
+    'normal trip cost' => 'تكلفة الرحلة العادية (16-20 طن)',
+    'extra trip cost' => 'سعر الطن',
+    'extra cost' => 'تكلفة إضافية',
+    'rounding value' => 'التقريب(أقرب 5 ريال)',
+    'total cost' => 'إجمالى التكلفة',
     'tripsRoutes' => 'مسارات الرحلات',
     'startLocation' => 'موقع بداية الرحلة',
     'endLocation' => 'موقع نهاية الرحلة',
@@ -188,6 +202,8 @@ return [
     'total_cost' => 'إجمالى التكلفة',
     'adding_tripRoute' => 'إضافة مرفق رحلة',
     'edit_tripRoute' => 'تغيير مرفق الرحلة',
+    'TripRoute not Found' => 'هذا المسار غير موجود',
+    'you can not choose the same location for the start and the end of route' => 'لا يمكن اختيار نفس الموقع للبداية والنهاية للمسار',
 
     /////////////////////////////////////////////////////////////////
     ////////////////////////INVENTORY//////////////////////////////////

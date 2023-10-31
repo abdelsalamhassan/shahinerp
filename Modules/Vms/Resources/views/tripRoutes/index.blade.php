@@ -75,87 +75,88 @@
                                     <div class="form-wrap">
                                         <div class="form-body">
                                             <form  id="tripRouteForm"  method="post" role="form">
+                                                @csrf
 
                                                 <input type="hidden" name="tripRoute_id" id="tripRoute_id" class="form-control">
 
-
                                                 <div class="form-group col-md-3">
-                                                    <label class="control-label mb-10 text-left" for="start_location"> موقع بداية الرحلة </label>
+                                                    <label class="control-label mb-10 text-left" for="start_location">  {{__('vms::vehicle.location of starting trip')}}</label>
                                                     <select name="start_location" id="start_location" class="select2 form-control optional" >
                                                         <option value=""></option>
                                                         @forelse($locations as $location)
-                                                            <option value="{{$location->id}}" @if($location->id == old('start_location')) selected @endif>{{$location->location_name_ar  }}--{{ $location->city->city_name_ar }}</option>
+                                                            <option value="{{$location->id}}" @if($location->id == old('start_location')) selected @endif>
+                                                                {{$location->location_name_ar  }}--{{ $location->city->city_name_ar }}</option>
                                                         @empty
                                                         @endforelse
                                                     </select>
                                                 </div>
                                                 <div class="form-group col-md-3">
-                                                    <label class="control-label mb-10 text-left" for="end_location"> موقع نهاية الرحلة </label>
+                                                    <label class="control-label mb-10 text-left" for="end_location">{{__('vms::vehicle.location of ending trip')}} </label>
                                                     <select name="end_location" id="end_location" class="select2 form-control optional" >
                                                         <option value=""></option>
                                                         @forelse($locations as $location)
-                                                            <option value="{{$location->id}}" @if($location->id == old('end_location')) selected @endif>{{$location->location_name_ar}}--{{ $location->city->city_name_ar }}</option>
+                                                            <option value="{{$location->id}}" @if($location->id == old('end_location')) selected @endif>
+                                                                {{$location->location_name_ar}}--{{ $location->city->city_name_ar }}</option>
                                                         @empty
                                                         @endforelse
                                                     </select>
                                                 </div>
                                                 <div class="form-group col-md-2">
-                                                    <label class="control-label mb-10 text-left" for="going_distance"> مسافة الذهاب</label>
+                                                    <label class="control-label mb-10 text-left" for="going_distance"> {{__('vms::vehicle.going distance')}} </label>
                                                     <input name="going_distance" id="going_distance" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('going_distance') }}" required>
                                                 </div>
                                                 <div class="form-group col-md-2">
-                                                    <label class="control-label mb-10 text-left" for="incoming_distance"> مسافة الإياب</label>
+                                                    <label class="control-label mb-10 text-left" for="incoming_distance">{{__('vms::vehicle.incoming distance')}} </label>
                                                     <input name="incoming_distance" id="incoming_distance" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('incoming_distance') }}" required>
                                                 </div>
                                                 <div class="form-group col-md-2">
-                                                    <label class="control-label mb-10 text-left" for="total_distance"> المسافة الكلية </label>
+                                                    <label class="control-label mb-10 text-left" for="total_distance">{{__('vms::vehicle.total distance')}} </label>
                                                     <input name="total_distance" id="total_distance"type="number" class="form-control input-sm" value="{{ old('total_distance') }}" required readonly>
                                                 </div>
 
 
                                                 <div class="form-group col-md-3" style="margin-top: 50px;">
-                                                    <label class="control-label mb-10 text-left" for="price_for_liter"> سعر اللتر </label>
+                                                    <label class="control-label mb-10 text-left" for="price_for_liter"> {{__('vms::vehicle.price for liter')}} </label>
                                                     <input name="price_for_liter" id="price_for_liter" type="number" step="0.01"  min="0.01" class="form-control input-sm" value="{{ old('price_for_liter') }}" required >
                                                 </div>
                                                 <div class="form-group col-md-3" style="margin-top: 50px;">
-                                                    <label class="control-label mb-10 text-left" for="consumption_rate">معدل الإستهلاك( لتر/كيلو ) </label>
+                                                    <label class="control-label mb-10 text-left" for="consumption_rate">{{__('vms::vehicle.consumption rate')}} </label>
                                                     <input name="consumption_rate" id="consumption_rate" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('consumption_rate') }}" required >
                                                 </div>
                                                 <div class="form-group col-md-2" style="margin-top: 30px;">
-                                                    <label class="control-label mb-10 text-left" for="extra_cost_value">نسبة القيمة الإضافية</label>
+                                                    <label class="control-label mb-10 text-left" for="extra_cost_value">{{__('vms::vehicle.extra cost value')}}</label>
                                                     <input name="extra_cost_value" id="extra_cost_value" type="number" class="form-control input-sm"
                                                            value="{{ old('extra_cost_value') }}" placeholder="{{ old('extra_cost_value') }}" required >
                                                 </div>
                                                 <div class="form-group col-md-2" style="margin-top: 30px;">
-                                                    <label class="control-label mb-10 text-left" for="total_liter"> إجمالى سعر الليترات</label>
+                                                    <label class="control-label mb-10 text-left" for="total_liter"> {{__('vms::vehicle.total liter')}}</label>
                                                     <input name="total_liter" id="total_liter" type="number" class="form-control input-sm" value="{{ old('total_liter') }}" required readonly>
                                                 </div>
                                                 <div class="form-group col-md-2" style="margin-top: 10px;">
-                                                    <label class="control-label mb-10 text-left" for="normal_trip_cost"> تكلفة الرحلة العادية (16-20 طن) </label>
+                                                    <label class="control-label mb-10 text-left" for="normal_trip_cost"> {{__('vms::vehicle.normal trip cost')}} </label>
                                                     <input name="normal_trip_cost" id="normal_trip_cost" step="0.01" min="0.01"  type="number" class="form-control input-sm"
                                                            value="{{ old('normal_trip_cost') }}" required>
                                                 </div>
 
 
                                                 <div class="form-group col-md-3" style="margin-top: 30px;">
-                                                    <label class="control-label mb-10 text-left" for="extra_trip_cost"> سعر الطن</label>
+                                                    <label class="control-label mb-10 text-left" for="extra_trip_cost">{{__('vms::vehicle.extra trip cost')}} </label>
                                                     <input name="extra_trip_cost" id="extra_trip_cost" type="number" class="form-control input-sm" step="0.01" min="0.01" value="{{ old('extra_trip_cost') }}" required >
                                                 </div>
 
                                                 <div class="form-group col-md-3" style="margin-top: 30px;">
-                                                    <label class="control-label mb-10 text-left" for="extra_cost"> تكلفة إضافية</label>
+                                                    <label class="control-label mb-10 text-left" for="extra_cost">{{__('vms::vehicle.extra cost')}} </label>
                                                     <input name="extra_cost" id="extra_cost" type="number" class="form-control input-sm" value="{{ old('extra_cost') }}" required readonly>
                                                 </div>
 
                                                 <div class="form-group col-md-2" style="margin-top: 10px;">
-                                                    <label class="control-label mb-10 text-left" for="rounding_value"> التقريب(أقرب 5 ريال) </label>
+                                                    <label class="control-label mb-10 text-left" for="rounding_value"> {{__('vms::vehicle.rounding value')}} </label>
                                                     <input name="rounding_value" id="rounding_value" type="number" class="form-control input-sm" value="{{ old('rounding_value') }}" required readonly>
                                                 </div>
                                                 <div class="form-group col-md-2" style="margin-top: 30px;">
-                                                    <label class="control-label mb-10 text-left" for="total_cost"> إجمالى التكلفة</label>
+                                                    <label class="control-label mb-10 text-left" for="total_cost"> {{__('vms::vehicle.total cost')}}</label>
                                                     <input name="total_cost" id="total_cost" type="number" class="form-control input-sm" value="{{ old('total_cost') }}" required readonly>
                                                 </div>
-
                                             </form>
                                         </div>
                                     </div>
@@ -301,8 +302,19 @@
                 columns:[
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data:'id',name:'id',visible:false},
-                    {data:'startLocation.location_name_ar',name:'startLocation.location_name_ar'},
-                    {data:'endLocation.location_name_ar',name:'endLocation.location_name_ar'},
+                    // {data:'startLocation.location_name_ar',name:'startLocation.location_name_ar'},
+                    {
+                        render: function ( data, type, row )
+                        {
+                            return `${row.startLocation.location_name_ar}`;
+                        }
+                    },
+                    {
+                        render: function ( data, type, row ) {
+                            return `${row.endLocation.location_name_ar}`;
+                        }
+                    },
+                    // {data:'endLocation.location_name_ar',name:'endLocation.location_name_ar'},
                     {data:'going_distance',name:'going_distance'},
                     {data:'incoming_distance',name:'incoming_distance'},
                     {data:'total_distance',name:'total_distance'},
