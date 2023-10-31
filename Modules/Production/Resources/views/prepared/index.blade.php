@@ -88,6 +88,7 @@
                                                 <th>{{__('All Project Quantity')}}</th>
                                                 <th>{{__('Finished Quantity')}}</th>
                                                 <th>{{__('production::production.Remaining')}}</th>
+                                                <th>{{__('production::production.Options')}}</th>
                                             </tr>
                                             </thead>
 
@@ -173,6 +174,33 @@
             <div class="modal-footer">
               <button id="close_material" type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
               <button id="saveMaterial" type="submit" form="preparedForm" class="btn btn-primary btn-icon-anim "><span>{{__('production::production.Save Material')}}</span>&nbsp;<i class="fa fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <div class="modal fade" id="preparedDetailedModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-body">
+                    <div>
+                        <table id="mark_parts_table" class="table table-condensed table-hover table-bordered display txt-center dataTable">
+                            <thead>
+                            <tr>
+                                <th class="bg-primary txt-light">{{__('#')}}</th>
+                                <th class="bg-primary txt-light">{{__('Mark Name')}}</th>
+                                <th class="bg-primary txt-light">{{__('Quantity')}}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+
             </div>
           </div>
         </div>
@@ -342,6 +370,7 @@
                { data: 'all_project_quantity', name: 'all_project_quantity',searchable:false, orderable:false },
                { data: 'prepared_finish_quantity', name: 'prepared_finish_quantity',searchable:false, orderable:false },
                { data: 'remaining', name: 'remaining',searchable:false, orderable:false },
+               {data: 'tbl_options', name: 'tbl_options'}
            ],
            order: [[1, "desc"]]
        });
@@ -462,6 +491,50 @@
             });
         });
 
+        //Details materials
+        $('table#preparedSummaryTable').on('click', ".details_material_btn", function () {
+            var currentID = preparedSummaryTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{route('preparedSummary.details')}}",
+                dataType: 'json',
+                type: 'post',
+                data: {
+                    id: currentID,
+                },
+                beforeSend: function () {
+                    blockElement($('body'));
+                    $('table#mark_parts_table tbody').empty();
+                    $('table#mark_parts_table').DataTable().clear();
+                },
+                success: function (data) {
+                    data.forEach(function(part,idx){
+                        $('table#mark_parts_table').DataTable().row.add([
+                            idx+1,
+                            part.mark.name,
+                            part.quantity
+                        ]);
+                    });
+                    $('table#mark_parts_table').DataTable().draw();
+                    $('div#preparedDetailedModal').modal();
+                },
+                error: function (data) {
+                    if(typeof(data.responseJSON.message)!=="undefined")
+                        showError('error', data.responseJSON.message);
+                    else
+                        showError('error', 'Unexpected error occurred');
+                },
+                complete: function () {
+                    $('body').unblock();
+                }
+            });
+        });
+
+
+
+
         $('#job_id').change(function(e,building_part) {
             var job_id = parseInt($(this).val());
             if(isNaN(job_id) || job_id<1){
@@ -575,44 +648,7 @@
                 }
             });
         });
-/*
-        $('#job_id').change(function(e,editData) {
-            var job_id = $(this).val();
-            if(isNaN(parseInt(job_id))){
-                return false;
-            }
-            $("#part_id").empty().append("<option/>");
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ route('getBuildingParts')}}",
-                dataType: 'json',
-                type: 'get',
-                data: {
-                    id: job_id,
-                },
-                beforeSend: function() {
-                    blockElement($('#job_id').closest('form'));
-                },
-                success: function(res) {
-                    $.each(res.parts, function(key, value) {
-                        $('#part_id').append($("<option/>", {
-                            value: value.id,
-                            text: value.name,
-                        }));
-                    });
-                    if(typeof(editData)!=="undefined")
-                        $('#part_id').val(editData.part_id);
-                },
-                error: function() {
-                    showError('error','Unexpected error occurred');
-                },
-                complete:function(){
-                    $('#job_id').closest('form').unblock();
-                }
-            });
-        });*/
+
 
         $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
             var targetTab = $(e.target).attr('href');

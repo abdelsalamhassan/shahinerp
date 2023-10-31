@@ -73,13 +73,6 @@ class PreparedPartsController extends Controller
             },'preparedParts'=>function($q){
                 $q->groupBy('part_id')->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'));
             }])->select('building_parts.*');
-//            dd($building_parts);
-            /*$prepared = PreparedPart::with([
-                'job.contract', 'buildingPart.building.zone',
-                'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade' ])
-                ->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'))
-                ->groupBy('part_id')
-                ->get();*/
             return DataTables::of($building_parts)
                 ->editColumn('all_project_quantity', function ($part) {
                     return $part->partMarks->sum(function ($partMark) {
@@ -95,6 +88,13 @@ class PreparedPartsController extends Controller
                     });
                     return $partCount - ($part->preparedParts->first()?->total_quantity??0);
                 })
+                ->addColumn('tbl_options', function () {
+                    return '
+                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm details_material_btn">
+                           <i class="fa-spin fa fa-info-circle "></i>
+                        </button>';
+                })
+                ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -346,5 +346,11 @@ class PreparedPartsController extends Controller
             return $markPart->quantity * $markPart->mark->pieces_count;
         });
         return $partCount;
+    }
+
+    public function getDetailesByPartId(Request $request)
+    {
+        $markPart = MarkPart::where('part_id' , $request->id)->with('mark')->get();
+        return response($markPart);
     }
 }

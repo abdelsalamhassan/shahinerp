@@ -127,6 +127,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     Route::get('getProjectParts', 'PreparedPartsController@getBuildingParts')->name('getBuildingParts');
     Route::get('/preparedSummary', 'PreparedPartsController@preparedSummary')->name('preparedSummary');
+    Route::post('/preparedSummary/details', 'PreparedPartsController@getDetailesByPartId')->name('preparedSummary.details');
 
 
     /* Pieces */
