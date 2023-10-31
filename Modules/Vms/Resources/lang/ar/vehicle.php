@@ -4,6 +4,8 @@ return [
     ////////////////////vehicle////////////////////////////
     'vehicles_colors' => 'ألوان المركبات',
     'add_new_vehicle' => 'إضافة مركبة جديدة',
+    'adding_vehicle'  => 'إضافة مركبة',
+    'add_external_vehicle' => 'إضافة مركبة جديدة',
     'adding_vehicle' => 'إضافة مركبة',
     'add_external_vehicle' => 'إضافة مركبة خارجية',
     'this_vehiclePlate_has_been_added_before' => 'لوحة المركبة تم تسجيلها من قبل',
@@ -56,6 +58,44 @@ return [
     'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
     'delete_failed'                     => 'فشلت عملية الحذف',
     'vehicle'                           => 'المركبه',
+    'Vehicles_data'                     => 'بيانات المركبة',
+    'Sold_vehicle_data'                 => 'بيانات السيارة المباعة',
+    'Stolen_vehicle_data'               => 'بيانات السيارة المسروقة',
+    'External_vehicle_data'             => 'بيانات السيارة الخارجية',
+    'Status'                            => 'الحاله',
+    'Model'                             => 'الطراز',
+    'Color'                             => 'اللون',
+    'Type'                              => 'النوع',
+    'Classification'                    => 'التصنيف',
+    'vehicle_plate'                     => 'رقم اللوحه',
+    'manufacturing_year'                => 'سنه الصنع',
+    'vehicle_weight(Kg)'                => 'وزن المركبة(كجم)' ,     
+    'inspection_end'                    => 'انتهاء الفحص',
+    'Current_driver'                    => 'السائق الحالي',
+    'owner'                             => 'المالك',
+    'service_location'                  => 'مكان الخدمة',
+    'Ownership_status'                  => 'حاله الملكيه',
+    'insurance_type'                    => 'نوع التأمين',
+    'serial_number'                     => 'الرقم التسلسلي',
+    'vehicle_value'                     => 'قيمه السياره',
+    'Engine_number'                     => 'رقم المحرك',
+    'Vin_No'                            => 'رقم الشاص',
+    'Attachment_Type'                   => 'نوع المرفق',
+    'download'                          => 'تنزيل',
+    'Accessory_Type'                    =>'نوع الملحق',
+    'vehicles_Key'                      => 'مفاتيح المركبه',
+    'Received'                          => 'المستلم',
+    'number_keys'                       => 'عدد المفاتيح',
+    'add_key'                           => 'اضافه مفتاح',
+    'key_type'                          => 'نوع المفاتيح',
+    'Vehicle_authorizations'            => 'التفاويض على المركبة',   
+    'Modifying_the_vehicle_value'       => 'تعديل قيمة المركبة',
+                       
+
+
+
+
+
 
     //Vehicles Colors
     'adding_vehicleColor' => 'إضافة لون للمركبة',
