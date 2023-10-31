@@ -34,6 +34,48 @@
                     <div id="tab_new_materials" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                         <div class="panel-wrapper collapse in">
                             <div class="panel-body">
+                                <div class="form-wrap">
+                                    <div class="form-body">
+                                        <div class="row">
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                <select name="job_id" id="filter_job_id" class="optional" required>
+                                                    <option value=""></option>
+                                                    @forelse($jobs as $job)
+                                                        <option value="{{$job->id}}">{{$job->contract->Name}}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                                                <select name="zone_id" id="filter_zone_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group  col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                                                <select name="building_id" id="filter_building_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Part Name')}}</label>
+                                                <select name="part_id" id="filter_part_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <div class="form-actions">
+                                                    <div class="form-group mt-30 mr-30">
+                                                        <button id="filter_parts_btn" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Find Data')}}</span>&nbsp;<i class="fa fa-search"></i> </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
                                 <div class="table-wrap">
                                     <div class="table-responsive">
                                         <table id="preparedTable"
@@ -251,6 +293,12 @@
            // ajax: window.location.href,//sys_base_url+'/strumis/customers',
            ajax: {
                url : '{{route('preparation.index')}}',
+               data: {
+                   job_id       : $('#filter_job_id').val(),
+                   zone_id      : $('#filter_zone_id').val(),
+                   building_id  : $('#filter_building_id').val(),
+                   part_id      : $('#filter_part_id').val(),
+               }
            },
            columns: [
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
@@ -462,14 +510,28 @@
             });
         });
 
-        $('#job_id').change(function(e,building_part) {
+        $('#job_id,#filter_job_id').change(function(e,building_part) {
             var job_id = parseInt($(this).val());
+            let id = $(this).attr('id');
             if(isNaN(job_id) || job_id<1){
                 return false;
             }
-            $("#zone_id").empty().append("<option/>");
-            $("#building_id").empty().append("<option/>");
-            $("#part_id").empty().append("<option/>");
+            let zone_id = '';
+            let building_id = '';
+            let part_id = '';
+
+            if (id=='job_id') {
+                zone_id     = '#zone_id';
+                building_id = '#building_id';
+                part_id     = '#part_id';
+            }else if (id=='filter_job_id') {
+                zone_id     = '#filter_zone_id';
+                building_id = '#filter_building_id';
+                part_id     = '#filter_part_id';
+            }
+            $(zone_id).empty().append("<option/>");
+            $(building_id).empty().append("<option/>");
+            $(part_id).empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -485,13 +547,13 @@
                 },
                 success: function(res) {
                     $.each(res, function(key, value) {
-                        $('#zone_id').append($("<option/>", {
+                        $(zone_id).append($("<option/>", {
                             value: value.id,
                             text: value.name,
                         }));
                     });
                     if(typeof(building_part)!=="undefined")
-                    $('#zone_id').val(building_part.building.zone.id).trigger('change',building_part);
+                        $(zone_id).val(building_part.building.zone.id).trigger('change',building_part);
                 },
                 error: function() {
                     showError('error','Unexpected error occurred');
@@ -501,13 +563,24 @@
                 }
             });
         });
-        $('#zone_id').change(function(e,building_bart) {
+        $('#zone_id,#filter_zone_id').change(function(e,building_part) {
             var zone_id = parseInt($(this).val());
+            let id = $(this).attr('id');
             if(isNaN(zone_id) || zone_id<1){
                 return false;
             }
-            $("#building_id").empty().append("<option/>");
-            $("#part_id").empty().append("<option/>");
+
+            let building_id = '';
+            let part_id = '';
+            if (id=='zone_id') {
+                building_id = '#building_id';
+                part_id     = '#part_id';
+            }else if (id=='filter_zone_id') {
+                building_id = '#filter_building_id';
+                part_id     = '#filter_part_id';
+            }
+            $(building_id).empty().append("<option/>");
+            $(part_id).empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -523,13 +596,13 @@
                 },
                 success: function(res) {
                     $.each(res, function(key, value) {
-                        $('#building_id').append($("<option/>", {
+                        $(building_id).append($("<option/>", {
                             value: value.id,
                             text: value.name,
                         }));
                     });
-                    if(typeof(building_bart)!=="undefined")
-                        $('#building_id').val(building_bart.building.id).trigger('change',building_bart);
+                    if(typeof(building_part)!=="undefined")
+                        $(building_id).val(building_part.building.id).trigger('change',building_part);
                 },
                 error: function() {
                     showError('error','Unexpected error occurred');
@@ -539,12 +612,20 @@
                 }
             });
         });
-        $('#building_id').change(function(e,building_bart) {
+        $('#building_id,#filter_building_id').change(function(e,building_part) {
             var building_id = parseInt($(this).val());
+            let id = $(this).attr('id');
             if(isNaN(building_id) || building_id<1){
                 return false;
             }
-            $("#part_id").empty().append("<option/>");
+
+            let part_id = '';
+            if (id=='building_id') {
+                part_id     = '#part_id';
+            }else if (id=='filter_building_id') {
+                part_id     = '#filter_part_id';
+            }
+            $(part_id).empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -559,13 +640,13 @@
                 },
                 success: function(res) {
                     $.each(res.parts, function(key, value) {
-                        $('#part_id').append($("<option/>", {
+                        $(part_id).append($("<option/>", {
                             value: value.id,
                             text: value.name,
                         }));
                     });
-                    if(typeof(building_bart)!=="undefined")
-                        $('#part_id').val(building_bart.id);
+                    if(typeof(building_part)!=="undefined")
+                        $(part_id).val(building_part.id);
                 },
                 error: function() {
                     showError('error','Unexpected error occurred');
