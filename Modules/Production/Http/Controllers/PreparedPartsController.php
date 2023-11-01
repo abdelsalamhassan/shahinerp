@@ -27,7 +27,7 @@ class PreparedPartsController extends Controller
      * Display a listing of the resource.
      * @return \Illuminate\Http\JsonResponse
      */
-    public function index()
+    public function index(Request $request)
     {
         if (!Auth::user() || !Auth::user()->hasPermission('Preparation Parts', 'Read')) {
             abort(403);
@@ -35,8 +35,24 @@ class PreparedPartsController extends Controller
         $pageTitle  = __('production::production.Material Preparation');
         $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
         $dataFiles  = [];
-        $prepared = PreparedPart::with('job.contract', 'buildingPart.building', 'buildingPart.building.zone', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade', 'user')
-            ->select('prepared_parts.*');
+        $prepared = PreparedPart::with('job.contract', 'buildingPart.building', 'buildingPart.building.zone', 'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade', 'user');
+
+        if($request->part_id){
+            $prepared->where('part_id',$request->part_id);
+        }else if($request->building_id){
+            $prepared->whereHas('buildingPart',function ($q)use($request){
+               $q->where('building_id',$request->building_id);
+            });
+        }else if($request->zone_id){
+            $prepared->whereHas('buildingPart.building',function ($q)use($request){
+                $q->where('zone_id',$request->zone_id);
+            });
+        }else if($request->job_id){
+            $prepared->whereHas('buildingPart.building.zone',function ($q)use($request){
+                $q->where('job_id',$request->job_id);
+            });
+        }
+        $prepared->select('prepared_parts.*');
         $lang = app()->getLocale();
 
         if (request()->ajax()) {
@@ -72,14 +88,22 @@ class PreparedPartsController extends Controller
                 $q->withCount('pieces');
             },'preparedParts'=>function($q){
                 $q->groupBy('part_id')->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'));
-            }])->select('building_parts.*');
-//            dd($building_parts);
-            /*$prepared = PreparedPart::with([
-                'job.contract', 'buildingPart.building.zone',
-                'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade' ])
-                ->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'))
-                ->groupBy('part_id')
-                ->get();*/
+            }]);
+
+            if($request->part_id){
+                $building_parts->where('building_parts.id',$request->part_id);
+            }else if($request->building_id){
+                $building_parts->where('building_id',$request->building_id);
+            }else if($request->zone_id){
+                $building_parts->whereHas('building',function ($q)use($request){
+                    $q->where('zone_id',$request->zone_id);
+                });
+            }else if($request->job_id){
+                $building_parts->whereHas('building.zone',function ($q)use($request){
+                    $q->where('job_id',$request->job_id);
+                });
+            }
+            $building_parts->select('building_parts.*');
             return DataTables::of($building_parts)
                 ->editColumn('all_project_quantity', function ($part) {
                     return $part->partMarks->sum(function ($partMark) {
@@ -95,6 +119,13 @@ class PreparedPartsController extends Controller
                     });
                     return $partCount - ($part->preparedParts->first()?->total_quantity??0);
                 })
+                ->addColumn('tbl_options', function () {
+                    return '
+                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm details_material_btn">
+                           <i class="fa-spin fa fa-info-circle "></i>
+                        </button>';
+                })
+                ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -251,7 +282,6 @@ class PreparedPartsController extends Controller
             ['id','!=', $request->id]
         ])->sum('quantity');
 
-//        dd($partCount,$preparedCount);
         $buildingPart = BuildingPart::with('building.zone')->find($request->part_id);
 
         if(($preparedCount+$request->quantity) > $partCount){
@@ -346,5 +376,11 @@ class PreparedPartsController extends Controller
             return $markPart->quantity * $markPart->mark->pieces_count;
         });
         return $partCount;
+    }
+
+    public function getDetailesByPartId(Request $request)
+    {
+        $markPart = MarkPart::where('part_id' , $request->id)->with('mark')->get();
+        return response($markPart);
     }
 }
