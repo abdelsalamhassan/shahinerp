@@ -88,14 +88,22 @@ class PreparedPartsController extends Controller
                 $q->withCount('pieces');
             },'preparedParts'=>function($q){
                 $q->groupBy('part_id')->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'));
-            }])->select('building_parts.*');
-//            dd($building_parts);
-            /*$prepared = PreparedPart::with([
-                'job.contract', 'buildingPart.building.zone',
-                'buildingPart.profileSize', 'buildingPart.length', 'buildingPart.grade' ])
-                ->select('part_id', 'job_id', DB::raw('SUM(quantity) as total_quantity'))
-                ->groupBy('part_id')
-                ->get();*/
+            }]);
+
+            if($request->part_id){
+                $building_parts->where('building_parts.id',$request->part_id);
+            }else if($request->building_id){
+                $building_parts->where('building_id',$request->building_id);
+            }else if($request->zone_id){
+                $building_parts->whereHas('building',function ($q)use($request){
+                    $q->where('zone_id',$request->zone_id);
+                });
+            }else if($request->job_id){
+                $building_parts->whereHas('building.zone',function ($q)use($request){
+                    $q->where('job_id',$request->job_id);
+                });
+            }
+            $building_parts->select('building_parts.*');
             return DataTables::of($building_parts)
                 ->editColumn('all_project_quantity', function ($part) {
                     return $part->partMarks->sum(function ($partMark) {

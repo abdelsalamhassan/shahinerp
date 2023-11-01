@@ -39,7 +39,7 @@
                                         <div class="row">
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
-                                                <select name="job_id" id="filter_job_id" class="optional" required>
+                                                <select name="filter_job_id" id="filter_job_id" class="optional" required>
                                                     <option value=""></option>
                                                     @forelse($jobs as $job)
                                                         <option value="{{$job->id}}">{{$job->contract->Name}}</option>
@@ -49,19 +49,19 @@
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
-                                                <select name="zone_id" id="filter_zone_id" class="optional" required>
+                                                <select name="filter_zone_id" id="filter_zone_id" class="optional" required>
                                                     <option value=""></option>
                                                 </select>
                                             </div>
-                                            <div class="form-group  col-md-2">
+                                            <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
-                                                <select name="building_id" id="filter_building_id" class="optional" required>
+                                                <select name="filter_building_id" id="filter_building_id" class="optional" required>
                                                     <option value=""></option>
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('Part Name')}}</label>
-                                                <select name="part_id" id="filter_part_id" class="optional" required>
+                                                <select name="filter_part_id" id="filter_part_id" class="optional" required>
                                                     <option value=""></option>
                                                 </select>
                                             </div>
@@ -112,6 +112,48 @@
                     <div id="tab_material_summary" class="tab-pane fade @if(!old('service_description')) @endif" role="tabpanel">
                         <div class="panel-wrapper collapse in">
                             <div class="panel-body">
+                                <div class="form-wrap">
+                                    <div class="form-body">
+                                        <div class="row">
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                <select name="sfilter_job_id" id="sfilter_job_id" class="optional" required>
+                                                    <option value=""></option>
+                                                    @forelse($jobs as $job)
+                                                        <option value="{{$job->id}}">{{$job->contract->Name}}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                                                <select name="sfilter_zone_id" id="sfilter_zone_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                                                <select name="sfilter_building_id" id="sfilter_building_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Part Name')}}</label>
+                                                <select name="sfilter_part_id" id="sfilter_part_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <div class="form-actions">
+                                                    <div class="form-group mt-30 mr-30">
+                                                        <button id="sfilter_parts_btn" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Find Data')}}</span>&nbsp;<i class="fa fa-search"></i> </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
                                 <div class="table-wrap">
                                     <div class="table-responsive">
                                         <table id="preparedSummaryTable"
@@ -290,14 +332,13 @@
            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
            processing: true,
            serverSide: true,
-           // ajax: window.location.href,//sys_base_url+'/strumis/customers',
            ajax: {
                url : '{{route('preparation.index')}}',
-               data: {
-                   job_id       : $('#filter_job_id').val(),
-                   zone_id      : $('#filter_zone_id').val(),
-                   building_id  : $('#filter_building_id').val(),
-                   part_id      : $('#filter_part_id').val(),
+               data: function(d){
+                   d.job_id       = $('#filter_job_id').val();
+                   d.zone_id      = $('#filter_zone_id').val();
+                   d.building_id  = $('#filter_building_id').val();
+                   d.part_id      = $('#filter_part_id').val();
                }
            },
            columns: [
@@ -318,6 +359,10 @@
            ],
            order: [[1, "desc"]]
        });
+
+        $('button#filter_parts_btn').click(function (){
+            preparedTbl.draw();
+        });
 
        //Materials Summary Yajra Table
        let preparedSummaryTbl = $('table#preparedSummaryTable').DataTable({
@@ -377,6 +422,12 @@
            serverSide: true,
            ajax: {
                url : '{{route('preparedSummary')}}',
+               data: function(d){
+                   d.job_id       = $('#sfilter_job_id').val();
+                   d.zone_id      = $('#sfilter_zone_id').val();
+                   d.building_id  = $('#sfilter_building_id').val();
+                   d.part_id      = $('#sfilter_part_id').val();
+               }
            },
            columns: [
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
@@ -393,6 +444,10 @@
            ],
            order: [[1, "desc"]]
        });
+
+        $('button#sfilter_parts_btn').click(function (){
+            preparedSummaryTbl.draw();
+        });
 
         // Get Data For One Record To Update It
         $('table#preparedTable').on('click', ".edit_material_btn", function () {
@@ -510,7 +565,7 @@
             });
         });
 
-        $('#job_id,#filter_job_id').change(function(e,building_part) {
+        $('#job_id,#filter_job_id,#sfilter_job_id').change(function(e,building_part) {
             var job_id = parseInt($(this).val());
             let id = $(this).attr('id');
             if(isNaN(job_id) || job_id<1){
@@ -528,6 +583,10 @@
                 zone_id     = '#filter_zone_id';
                 building_id = '#filter_building_id';
                 part_id     = '#filter_part_id';
+            }else if (id=='sfilter_job_id') {
+                zone_id     = '#sfilter_zone_id';
+                building_id = '#sfilter_building_id';
+                part_id     = '#sfilter_part_id';
             }
             $(zone_id).empty().append("<option/>");
             $(building_id).empty().append("<option/>");
@@ -563,7 +622,7 @@
                 }
             });
         });
-        $('#zone_id,#filter_zone_id').change(function(e,building_part) {
+        $('#zone_id,#filter_zone_id,#sfilter_zone_id').change(function(e,building_part) {
             var zone_id = parseInt($(this).val());
             let id = $(this).attr('id');
             if(isNaN(zone_id) || zone_id<1){
@@ -578,6 +637,9 @@
             }else if (id=='filter_zone_id') {
                 building_id = '#filter_building_id';
                 part_id     = '#filter_part_id';
+            }else if (id=='sfilter_zone_id') {
+                building_id = '#sfilter_building_id';
+                part_id     = '#sfilter_part_id';
             }
             $(building_id).empty().append("<option/>");
             $(part_id).empty().append("<option/>");
@@ -612,7 +674,7 @@
                 }
             });
         });
-        $('#building_id,#filter_building_id').change(function(e,building_part) {
+        $('#building_id,#filter_building_id,#sfilter_building_id').change(function(e,building_part) {
             var building_id = parseInt($(this).val());
             let id = $(this).attr('id');
             if(isNaN(building_id) || building_id<1){
@@ -624,6 +686,8 @@
                 part_id     = '#part_id';
             }else if (id=='filter_building_id') {
                 part_id     = '#filter_part_id';
+            }else if (id=='sfilter_building_id') {
+                part_id     = '#sfilter_part_id';
             }
             $(part_id).empty().append("<option/>");
             $.ajax({
