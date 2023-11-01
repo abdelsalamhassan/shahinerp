@@ -163,7 +163,7 @@
                                                 <div class="col-sm-3">
                                                     <select name="foremen_id" class="select2 form-control">
                                                         <option value="all">All Foremen</option>
-                                                        @foreach($users as $foremen)
+                                                        @foreach($foremans as $foremen)
                                                             <option value="{{$foremen->id}}">{{$foremen->name}}</option>
                                                         @endforeach
                                                     </select>
