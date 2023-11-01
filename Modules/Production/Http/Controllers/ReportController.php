@@ -22,11 +22,14 @@ class ReportController extends Controller
     {
         $pageTitle = 'Reports';
         $qc_engineers = User::whereHas('groups',function ($q){
-            $q->where('group_name' , 'QC Manager')->orWhere('group_name','QC Engineer');
+            $q->where('group_name','like','%QC%');
+        })->get();
+        $foremans = User::whereHas('groups',function ($q){
+            $q->where('group_name','like','%Foreman%')->orWhere('group_name' , 'Production Engineer')->orWhere('group_name' , 'Production Manager');
         })->get();
         $users = User::where('is_active',1)->get();
         $statuses = Status::all();
-        return view('production::reports.index', compact('pageTitle','qc_engineers','users','statuses'));
+        return view('production::reports.index', compact('pageTitle','qc_engineers','users','statuses','foremans'));
     }
 
     public function QcReport(Request $request)
