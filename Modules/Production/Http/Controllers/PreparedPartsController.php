@@ -119,6 +119,13 @@ class PreparedPartsController extends Controller
                     });
                     return $partCount - ($part->preparedParts->first()?->total_quantity??0);
                 })
+                ->addColumn('tbl_options', function () {
+                    return '
+                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm details_material_btn">
+                           <i class="fa-spin fa fa-info-circle "></i>
+                        </button>';
+                })
+                ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -369,5 +376,11 @@ class PreparedPartsController extends Controller
             return $markPart->quantity * $markPart->mark->pieces_count;
         });
         return $partCount;
+    }
+
+    public function getDetailesByPartId(Request $request)
+    {
+        $markPart = MarkPart::where('part_id' , $request->id)->with('mark')->get();
+        return response($markPart);
     }
 }
