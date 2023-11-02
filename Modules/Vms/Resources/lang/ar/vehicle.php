@@ -203,6 +203,7 @@ return [
     'adding_tripRoute' => 'إضافة مرفق رحلة',
     'edit_tripRoute' => 'تغيير مرفق الرحلة',
     'TripRoute not Found' => 'هذا المسار غير موجود',
+    'Can not delete used trip route' => 'لا يمكن حذف مسار مستخدم من قبل',
     'you can not choose the same location for the start and the end of route' => 'لا يمكن اختيار نفس الموقع للبداية والنهاية للمسار',
 
     /////////////////////////////////////////////////////////////////

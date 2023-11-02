@@ -26,7 +26,7 @@
                                             <th>#</th>
                                             <th>id</th>
                                             <th>{{__('vms::vehicle.location_name_ar')}}</th>
-                                            <th>{{__('vms::vehicle.location_name_ar')}}</th>
+                                            <th>{{__('vms::vehicle.location_name_en')}}</th>
                                             <th>{{__('vms::vehicle.city')}}</th>
                                             <th>{{__('vms::vehicle.created_by')}}</th>
                                             <th>{{__('vms::vehicle.created_at')}}</th>

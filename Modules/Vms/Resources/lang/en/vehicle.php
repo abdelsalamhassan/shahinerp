@@ -203,6 +203,7 @@ return [
     'adding_tripRoute' => 'Adding TripRoute',
     'edit_tripRoute' => 'Edit TripRoute',
     'TripRoute not Found' => 'TripRoute not Found',
+    'Can not delete used trip route' => 'Can not delete used trip route',
     'you can not choose the same location for the start and the end of route' => 'you can not choose the same location for the start and the end of route',
 
 

@@ -333,11 +333,13 @@
                         },
                         {data: 'total_weight', name: 'total_weight'},
                         {data: 'total_cost', name: 'total_cost'},
-                        {
-                            render: function ( data, type, row ) {
-                                return `${row.route.startLocation.location_name_ar} - ${row.route.endLocation.location_name_ar}`;
-                            }
-                        },
+
+                         //{data:'route.start_location.location_name_ar', name:'route.startLocation.location_name_ar'},
+                         {
+                             render: function ( data, type, row ) {
+                                 return `${row.route.startLocation.location_name_ar} - ${row.route.endLocation.location_name_ar}`;
+                             }
+                         },
                         {data:'user.name',name:'user.name'},
                         {data: 'notes', name: 'notes'},
                         {data:'created_at',name:'created_at'},

@@ -79,7 +79,8 @@
 
                                                 <input type="hidden" name="tripRoute_id" id="tripRoute_id" class="form-control">
 
-                                                <div class="form-group col-md-3">
+                                                <div class="row">
+                                                <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left" for="start_location">  {{__('vms::vehicle.location of starting trip')}}</label>
                                                     <select name="start_location" id="start_location" class="select2 form-control optional" >
                                                         <option value=""></option>
@@ -90,7 +91,7 @@
                                                         @endforelse
                                                     </select>
                                                 </div>
-                                                <div class="form-group col-md-3">
+                                                <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left" for="end_location">{{__('vms::vehicle.location of ending trip')}} </label>
                                                     <select name="end_location" id="end_location" class="select2 form-control optional" >
                                                         <option value=""></option>
@@ -101,61 +102,67 @@
                                                         @endforelse
                                                     </select>
                                                 </div>
-                                                <div class="form-group col-md-2">
+                                                </div>
+                                                <div class="row">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="going_distance"> {{__('vms::vehicle.going distance')}} </label>
                                                     <input name="going_distance" id="going_distance" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('going_distance') }}" required>
                                                 </div>
-                                                <div class="form-group col-md-2">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="incoming_distance">{{__('vms::vehicle.incoming distance')}} </label>
                                                     <input name="incoming_distance" id="incoming_distance" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('incoming_distance') }}" required>
                                                 </div>
-                                                <div class="form-group col-md-2">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="total_distance">{{__('vms::vehicle.total distance')}} </label>
                                                     <input name="total_distance" id="total_distance"type="number" class="form-control input-sm" value="{{ old('total_distance') }}" required readonly>
                                                 </div>
-
-
-                                                <div class="form-group col-md-3" style="margin-top: 50px;">
+                                                </div>
+                                                <div class="row">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="price_for_liter"> {{__('vms::vehicle.price for liter')}} </label>
                                                     <input name="price_for_liter" id="price_for_liter" type="number" step="0.01"  min="0.01" class="form-control input-sm" value="{{ old('price_for_liter') }}" required >
                                                 </div>
-                                                <div class="form-group col-md-3" style="margin-top: 50px;">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="consumption_rate">{{__('vms::vehicle.consumption rate')}} </label>
                                                     <input name="consumption_rate" id="consumption_rate" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('consumption_rate') }}" required >
                                                 </div>
-                                                <div class="form-group col-md-2" style="margin-top: 30px;">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="extra_cost_value">{{__('vms::vehicle.extra cost value')}}</label>
                                                     <input name="extra_cost_value" id="extra_cost_value" type="number" class="form-control input-sm"
                                                            value="{{ old('extra_cost_value') }}" placeholder="{{ old('extra_cost_value') }}" required >
                                                 </div>
-                                                <div class="form-group col-md-2" style="margin-top: 30px;">
+                                                </div>
+                                                <div class="row">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="total_liter"> {{__('vms::vehicle.total liter')}}</label>
                                                     <input name="total_liter" id="total_liter" type="number" class="form-control input-sm" value="{{ old('total_liter') }}" required readonly>
                                                 </div>
-                                                <div class="form-group col-md-2" style="margin-top: 10px;">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="normal_trip_cost"> {{__('vms::vehicle.normal trip cost')}} </label>
                                                     <input name="normal_trip_cost" id="normal_trip_cost" step="0.01" min="0.01"  type="number" class="form-control input-sm"
                                                            value="{{ old('normal_trip_cost') }}" required>
                                                 </div>
 
-
-                                                <div class="form-group col-md-3" style="margin-top: 30px;">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="extra_trip_cost">{{__('vms::vehicle.extra trip cost')}} </label>
                                                     <input name="extra_trip_cost" id="extra_trip_cost" type="number" class="form-control input-sm" step="0.01" min="0.01" value="{{ old('extra_trip_cost') }}" required >
                                                 </div>
+                                                </div>
 
-                                                <div class="form-group col-md-3" style="margin-top: 30px;">
+                                                <div class="row">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="extra_cost">{{__('vms::vehicle.extra cost')}} </label>
                                                     <input name="extra_cost" id="extra_cost" type="number" class="form-control input-sm" value="{{ old('extra_cost') }}" required readonly>
                                                 </div>
 
-                                                <div class="form-group col-md-2" style="margin-top: 10px;">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="rounding_value"> {{__('vms::vehicle.rounding value')}} </label>
                                                     <input name="rounding_value" id="rounding_value" type="number" class="form-control input-sm" value="{{ old('rounding_value') }}" required readonly>
                                                 </div>
-                                                <div class="form-group col-md-2" style="margin-top: 30px;">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="total_cost"> {{__('vms::vehicle.total cost')}}</label>
                                                     <input name="total_cost" id="total_cost" type="number" class="form-control input-sm" value="{{ old('total_cost') }}" required readonly>
+                                                </div>
                                                 </div>
                                             </form>
                                         </div>
@@ -167,8 +174,8 @@
                 </div>
                 <!-- /Form Row -->
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn" form="tripRouteForm" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                    <button type="submit" id="saveBtn" form="tripRouteForm" style="height: 40px;width: 120px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="button" style="height: 40px;width: 90px;" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -302,19 +309,8 @@
                 columns:[
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data:'id',name:'id',visible:false},
-                    // {data:'startLocation.location_name_ar',name:'startLocation.location_name_ar'},
-                    {
-                        render: function ( data, type, row )
-                        {
-                            return `${row.startLocation.location_name_ar}`;
-                        }
-                    },
-                    {
-                        render: function ( data, type, row ) {
-                            return `${row.endLocation.location_name_ar}`;
-                        }
-                    },
-                    // {data:'endLocation.location_name_ar',name:'endLocation.location_name_ar'},
+                    {data:'start_location.location_name_ar',name:'startLocation.location_name_ar'},
+                    {data:'end_location.location_name_ar',name:'endLocation.location_name_ar'},
                     {data:'going_distance',name:'going_distance'},
                     {data:'incoming_distance',name:'incoming_distance'},
                     {data:'total_distance',name:'total_distance'},

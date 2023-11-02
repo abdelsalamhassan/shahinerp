@@ -32,8 +32,8 @@ class LocationController extends Controller
         $lang      = app()->getLocale();
         if($request->ajax()){
             return DataTables::of($locations)
-                ->addColumn('options',function ($row){
-                    $cities = City::all();
+                ->addColumn('options',function ($row) use($cities){
+                   // $cities = City::all();
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_trip_btn" >
                               <i class="fa fa-pencil"></i> </button>
@@ -49,7 +49,7 @@ class LocationController extends Controller
                             </form>' : '');
                 })
                 ->editColumn('city.city_name_ar', function($row)use($lang){
-                    return $lang == 'en' ? $row->city->city_name_ar : $row->city->city_name_ar;
+                    return $lang == 'en' ? $row->city->city_name_en : $row->city->city_name_ar;
                 })
                 ->rawColumns(['options'])
                 ->addIndexColumn()
