@@ -48,6 +48,7 @@
 
         td.noWrap{
             white-space: nowrap;
+            direction: ltr !important;
         }
 </style>
 @endsection
@@ -233,7 +234,7 @@
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},
                     {data: 'revision', name: 'revision'},
-                    {data: 'barcode', name: 'barcode'},
+                    {data: 'barcode', name: 'barcode',className:'noWrap'},
                     {data: 'mark.name', name: 'mark.name'},
                     {
                         data: 'status',
