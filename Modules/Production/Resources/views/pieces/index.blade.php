@@ -45,6 +45,10 @@
             display: inline-block;
             padding: 7px;
         }
+
+        td.noWrap{
+            white-space: nowrap;
+        }
 </style>
 @endsection
 
@@ -131,7 +135,7 @@
                                             <th>#</th>
                                             <th>{{__('ID')}}</th>
                                             <th>{{__('Rev.')}}</th>
-                                            <th>{{__('Code')}}</th>
+                                            <th style="white-space: nowrap;">{{__('Code')}}</th>
                                             <th>{{__('Mark')}}</th>
 <!--                                            <th>{{__('Building')}}</th>
                                             <th>{{__('zone')}}</th>
