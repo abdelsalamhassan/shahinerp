@@ -45,6 +45,11 @@
             display: inline-block;
             padding: 7px;
         }
+
+        td.noWrap{
+            white-space: nowrap;
+            direction: ltr !important;
+        }
 </style>
 @endsection
 
@@ -131,7 +136,7 @@
                                             <th>#</th>
                                             <th>{{__('ID')}}</th>
                                             <th>{{__('Rev.')}}</th>
-                                            <th>{{__('Code')}}</th>
+                                            <th style="white-space: nowrap;">{{__('Code')}}</th>
                                             <th>{{__('Mark')}}</th>
 <!--                                            <th>{{__('Building')}}</th>
                                             <th>{{__('zone')}}</th>
@@ -229,7 +234,7 @@
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},
                     {data: 'revision', name: 'revision'},
-                    {data: 'barcode', name: 'barcode'},
+                    {data: 'barcode', name: 'barcode',className:'noWrap'},
                     {data: 'mark.name', name: 'mark.name'},
                     {
                         data: 'status',
