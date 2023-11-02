@@ -218,7 +218,11 @@ class TeklaFilesController extends Controller
                     $nextID = Piece::max('id')+1;
                     Piece::create([
                         'file_id'       => $dataFile->id,
-                        'barcode'       => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
+                        'barcode'       =>str_replace(' ', '',$job->contract->Name).
+                                      '-'.str_replace(' ', '',$zone->name).
+                                      '-'.str_replace(' ', '',$pieceMark->name).
+                                      '-'.($i).'('. $quantity .')'
+                        ,//'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
                         'mark_id'       => $pieceMark->id,
                         'created_by'    => auth()->id()
                     ]);
