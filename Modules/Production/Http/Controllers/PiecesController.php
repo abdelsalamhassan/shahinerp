@@ -127,7 +127,7 @@ class PiecesController extends Controller
                     'barcode'       =>str_replace(' ', '',$piece_mark_exist->building->zone->job->contract->Name).
                         '-'.str_replace(' ', '',$piece_mark_exist->building->zone->name).
                         '-'.str_replace(' ', '',$piece_mark_exist->name).
-                        '-'.($i)/*.'('. $quantity .')'*/,
+                        '-'.($i),
                     'created_by' => auth()->id(),
                 ]);
             }

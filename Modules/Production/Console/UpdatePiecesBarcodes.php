@@ -52,12 +52,11 @@ class UpdatePiecesBarcodes extends Command
             PieceMark::with('building.zone.job.contract','pieces')->chunk(100,function($pieceMarks)use($bar){
                 foreach ($pieceMarks as $mark) {
                     $counter = 1;
-//                    $count = $mark->pieces->count();
                     foreach ($mark->pieces as $piece) {
                         $piece->barcode = str_replace(' ', '', $mark->building->zone->job->contract->Name) .
                             '-' . str_replace(' ', '', $mark->building->zone->name) .
                             '-' . str_replace(' ', '', $mark->name) .
-                            '-' . ($counter) /*. '(' . $count . ')'*/;
+                            '-' . ($counter);
                         $piece->save();
                         $counter++;
                         $bar->advance();
