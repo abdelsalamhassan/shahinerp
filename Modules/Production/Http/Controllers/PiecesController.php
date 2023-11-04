@@ -124,7 +124,10 @@ class PiecesController extends Controller
                 $piece = Piece::create([
                     'mark_id'   => $piece_mark_exist->id,
                     'revision'  => $request->revision_num,
-                    'barcode'   => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
+                    'barcode'       =>str_replace(' ', '',$piece_mark_exist->building->zone->job->contract->Name).
+                        '-'.str_replace(' ', '',$piece_mark_exist->building->zone->name).
+                        '-'.str_replace(' ', '',$piece_mark_exist->name).
+                        '-'.($i),
                     'created_by' => auth()->id(),
                 ]);
             }
@@ -227,9 +230,18 @@ class PiecesController extends Controller
         $piece     = Piece::findOrFail($id);
 
         if ($piece->delete()) {
-            return back()->with('success_msg', 'Piece has been deleted successfully');
+
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'Piece has been deleted successfully',
+            ],200);
         } else {
-            return back()->withErrors(['error' => 'Failed to delete Piece']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => 'Failed To delete Piece',
+            ],500);
         }
     }
 

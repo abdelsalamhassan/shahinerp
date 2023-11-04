@@ -784,7 +784,26 @@
                 closeOnConfirm: false
             }, function (isConfirmed) {
                 if (isConfirmed) {
-                    clickedButton.closest('form').submit();
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            $('table#pieces_table').DataTable().draw();
+                        },
+                        error: function (data) {
+                            //showError('error', data.message);
+                            if (typeof (data.responseJSON.message) !== "undefined")
+                                showError('error', data.responseJSON.message);
+                            else
+                                showError('error', 'Unexpected error occurred');
+                        }
+                    });
                 } else {
                     return false;
                 }
