@@ -73,6 +73,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>id</th>
+                                        <th>{{__('revision')}}</th>
                                         <th>{{__('production::production.job')}}</th>
                                         <th>{{__('production::production.zone')}}</th>
                                         <th>{{__('production::production.building')}}</th>
@@ -145,14 +146,14 @@
                                                             <option value=""></option>
                                                         </select>
                                                     </div>
-                                                    <div class="form-group  col-md-3">
+                                                    <div class="form-group  col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.building_name')}}</label>
                                                         <select name="building_id" id="building_id" class="optional" required>
                                                             <option value=""></option>
                                                         </select>
                                                     </div>
 
-                                                    <div class="form-group  col-md-3">
+                                                    <div class="form-group  col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.profile_name')}}</label>
                                                         <select name="profile_name_id" id="profile_name_id" class="optional" required>
                                                             <option value=""></option>
@@ -165,7 +166,7 @@
                                                         </select>
                                                     </div>
 
-                                                    <div class="form-group  col-md-3">
+                                                    <div class="form-group  col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.profile_size')}}</label>
                                                         <select name="profile_size_id" id="profile_size_id" class="optional" required>
                                                             <option value=""></option>
@@ -178,7 +179,7 @@
                                                         </select>
                                                     </div>
 
-                                                    <div class="form-group  col-md-3">
+                                                    <div class="form-group  col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.length (mm/Piece)')}}</label>
                                                         <select name="length_id" id="length_id" class="optional" required>
                                                             <option value=""></option>
@@ -193,19 +194,25 @@
                                                 </div>
 
                                                 <div class="row">
-                                                    <div class="form-group col-md-3">
+                                                    <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.mark_name')}}</label>
                                                         <input  name="name" type="text" id="name" class="form-control input-sm" value="{{ old('name') }}" required>
                                                     </div>
 
-                                                    <div class="form-group col-md-3">
+                                                    <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.area (M2/Piece)')}}</label>
                                                         <input id="area" name="area" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('area')}}" required>
                                                     </div>
 
-                                                    <div class="form-group col-md-3">
+                                                    <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('production::production.weight (KG/Piece)')}}</label>
                                                         <input id="weight" name="weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('weight') }}" required>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{__('Revision Number')}}</label>
+                                                        <input name="revision_num" id="revision_num" type="number" min="0"  step="1" class="form-control input-sm" value="{{ old('revision')?:0}}" required>
                                                     </div>
                                                 </div>
 
@@ -546,6 +553,7 @@
                 columns:[
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data:'id',name:'id',visible:false},
+                    {data:'revision',name:'revision'},
                     {data:'building.zone.job.contract.Name',name:'building.zone.job.contract.Name'},
                     {data:'building.zone.name',name:'building.zone.name'},
                     {data:'building.name',name:'building.name'},
@@ -594,6 +602,7 @@
                         $('input#name').val(data.name);
                         $('input#area').val(data.area);
                         $('input#weight').val(data.weight);
+                        $('input#revision_num').val(data.pieces[0].revision);
                         $('input#is_painted').prop('checked',data.is_painted);
                         $('input#is_galvanized').prop('checked',data.is_galvanized);
                         $('input#is_fitup').prop('checked',data.is_fitup);

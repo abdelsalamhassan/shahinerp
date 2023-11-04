@@ -37,7 +37,9 @@ class PieceMarksController extends Controller
         if (!Auth::user()->hasPermission('Piece Marks', 'Read') && !Auth::user()->hasPermission('Piece Marks', 'Create')) {
             abort(403);
         }
-        $pieceMarks = PieceMark::with('profileName','profileSize','user','building.zone.job.contract','length','parts')->withCount('pieces')/*->select('piece_marks.*')*/;
+        $pieceMarks = PieceMark::with(['profileName','profileSize','user','building.zone.job.contract','length','parts','pieces'=>function($q){
+            $q->groupBy('mark_id')->distinct('mark_id', 'revision')->select('mark_id', 'revision');
+        }])->withCount('pieces')/*->select('piece_marks.*')*/;
         if($request->mark_id){
             $pieceMarks->where('id',$request->mark_id);
         }else if($request->building_id){
@@ -55,6 +57,10 @@ class PieceMarksController extends Controller
             return DataTables::of($pieceMarks)
                 ->filterColumn('pieces_count',function($query,$keyword){
 
+                })
+                ->addColumn('revision' , function ($mark)
+                {
+                    return $mark->pieces->first()?->revision??0;
                 })
                 ->addColumn('options',function ($row){
                     return '
@@ -148,7 +154,7 @@ class PieceMarksController extends Controller
         if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
-        $pieceMark  = PieceMark::with('profileName','profileSize','user','building.zone.job','length')->find($request->id);
+        $pieceMark  = PieceMark::with('profileName','profileSize','user','building.zone.job','length','pieces')->find($request->id);
         return response()->json($pieceMark);
     }
 
@@ -176,6 +182,9 @@ class PieceMarksController extends Controller
         $mark -> is_galvanized    = $request->is_galvanized;
         $mark -> is_fitup         = $request->is_fitup;
         $mark -> updated_by       = Auth::id();
+        $mark->pieces()->update([
+            'revision' =>  $request -> revision_num,
+        ]);
             try {
                 if($mark->save()){
                     return response()->json([
