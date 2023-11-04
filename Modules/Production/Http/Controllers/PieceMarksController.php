@@ -38,6 +38,19 @@ class PieceMarksController extends Controller
             abort(403);
         }
         $pieceMarks = PieceMark::with('profileName','profileSize','user','building.zone.job.contract','length','parts')->withCount('pieces')/*->select('piece_marks.*')*/;
+        if($request->mark_id){
+            $pieceMarks->where('id',$request->mark_id);
+        }else if($request->building_id){
+            $pieceMarks->where('building_id',$request->building_id);
+        }else if($request->zone_id){
+            $pieceMarks->whereHas('building',function ($q)use($request){
+                $q->where('zone_id',$request->zone_id);
+            });
+        }else if($request->job_id){
+            $pieceMarks->whereHas('building.zone',function ($q)use($request){
+                $q->where('job_id',$request->job_id);
+            });
+        }
         if($request->ajax()){
             return DataTables::of($pieceMarks)
                 ->filterColumn('pieces_count',function($query,$keyword){
@@ -343,6 +356,15 @@ class PieceMarksController extends Controller
             'message' => __('Failed to delete mark part'),
         ], 500);
 
+    }
+
+    public function getBuildingMarks(Request $request)
+    {
+        $request->validate([
+            'id'=>'required|integer|exists:buildings'
+        ]);
+        $marks = PieceMark::where('building_id',$request->id)->get();
+        return response()->json(['marks'=>$marks]);
     }
 
 }

@@ -14,7 +14,54 @@
                     <div class="pull-left"  >
                         <label class="panel-title txt-dark">{{__('production::production.all_pieceMarks')}}</label>
                     </div>
+
                     <div class="clearfix"></div>
+
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="form-wrap">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                            <select name="filter_job_id" id="filter_job_id" class="optional" required>
+                                                <option value=""></option>
+                                                @forelse($jobs as $job)
+                                                    <option value="{{$job->id}}">{{$job->contract->Name}}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                                            <select name="filter_zone_id" id="filter_zone_id" class="optional" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                                            <select name="filter_building_id" id="filter_building_id" class="optional" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('Mark Name')}}</label>
+                                            <select name="filter_mark_id" id="filter_mark_id" class="optional" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <div class="form-actions">
+                                                <div class="form-group mt-30 mr-30">
+                                                    <button id="filter_marks_btn" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Find Data')}}</span>&nbsp;<i class="fa fa-search"></i> </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="panel-wrapper collapse in">
@@ -321,78 +368,6 @@
                 }
             });
 
-            $('#job_id').change(function(e,building) {
-                var job_id = parseInt($(this).val());
-                if(isNaN(job_id) || job_id<1){
-                    return false;
-                }
-                $("#zone_id").empty().append("<option/>");
-                $.ajax({
-                    url: "{{ route('zones.byJob')}}",
-                    dataType: 'json',
-                    type: 'POST',
-                    data: {
-                        id: job_id,
-                    },
-                    beforeSend: function() {
-                        blockElement($('body'));
-                    },
-                    success: function(res) {
-                        $.each(res, function(key, value) {
-                            $('#zone_id').append($("<option/>", {
-                                value: value.id,
-                                text: value.name,
-                            }));
-                        });
-                        if(typeof(building)!=="undefined")
-                            $('#zone_id').val(building.zone_id).trigger('change',building.id)
-                    },
-                    error: function() {
-                        showError('error','Unexpected error occurred');
-                    },
-                    complete:function(){
-                        $('body').unblock();
-                    }
-                });
-            });
-
-            $('#zone_id').change(function(e,building_id) {
-                var zone_id = parseInt($(this).val());
-                if(isNaN(zone_id) || zone_id<1){
-                    return false;
-                }
-                $("#building_id").empty().append("<option/>");
-                $.ajax({
-                    url: "{{ route('buildings.byZone')}}",
-                    dataType: 'json',
-                    type: 'POST',
-                    data: {
-                        id: zone_id,
-                    },
-                    beforeSend: function() {
-                        blockElement($('body'));
-                    },
-                    success: function(res) {
-                        $.each(res, function(key, value) {
-                            $('#building_id').append($("<option/>", {
-                                value: value.id,
-                                text: value.name,
-                            }));
-                        });
-
-                        if(typeof(building_id)!=="undefined")
-                            $('#building_id').val(building_id).trigger('change')
-                    },
-                    error: function() {
-                        showError('error','Unexpected error occurred');
-                    },
-                    complete:function(){
-                        $('body').unblock();
-                    }
-                });
-            });
-
-
             $('#addPieceMark').click(function () {
                 $('#pieceMarkForm')[0].reset();
                 $('input#pieceMark_id').val('');
@@ -559,7 +534,15 @@
                 serverSide:true,
                 processing:true,
 
-                ajax:window.location.href,
+                ajax:{
+                    url:window.location.href,
+                    data: function(d){
+                        d.job_id       = $('#filter_job_id').val();
+                        d.zone_id      = $('#filter_zone_id').val();
+                        d.building_id  = $('#filter_building_id').val();
+                        d.mark_id      = $('#filter_mark_id').val();
+                    }
+                },
                 columns:[
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data:'id',name:'id',visible:false},
@@ -671,6 +654,157 @@
                     }
                 });
             });
+
+            $('#job_id,#filter_job_id').change(function(e,building) {
+                var job_id = parseInt($(this).val());
+                let id = $(this).attr('id');
+                if(isNaN(job_id) || job_id<1){
+                    return false;
+                }
+                let zone_id = '';
+                let building_id = '';
+                let mark_id = '';
+
+                if (id=='job_id') {
+                    zone_id     = '#zone_id';
+                    building_id = '#building_id';
+                }else if (id=='filter_job_id') {
+                    zone_id     = '#filter_zone_id';
+                    building_id = '#filter_building_id';
+                    mark_id     = '#filter_mark_id';
+                }
+                $(zone_id).empty().append("<option/>");
+                $(building_id).empty().append("<option/>");
+                $(mark_id).empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('zones.byJob')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: job_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('#job_id').closest('form'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $(zone_id).append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(building)!=="undefined")
+                            $(zone_id).val(building.zone.id).trigger('change',building);
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('#job_id').closest('form').unblock();
+                    }
+                });
+            });
+            $('#zone_id,#filter_zone_id').change(function(e,building) {
+                var zone_id = parseInt($(this).val());
+                let id = $(this).attr('id');
+                if(isNaN(zone_id) || zone_id<1){
+                    return false;
+                }
+
+                let building_id = '';
+                let part_id = '';
+                if (id=='zone_id') {
+                    building_id = '#building_id';
+                    mark_id     = '#mark_id';
+                }else if (id=='filter_zone_id') {
+                    building_id = '#filter_building_id';
+                    mark_id     = '#filter_mark_id';
+                }
+                $(building_id).empty().append("<option/>");
+                $(mark_id).empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('buildings.byZone')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: zone_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('#job_id').closest('form'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $(building_id).append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(building)!=="undefined")
+                            $(building_id).val(building.id).trigger('change',building);
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('#job_id').closest('form').unblock();
+                    }
+                });
+            });
+            $('#building_id,#filter_building_id').change(function(e,building) {
+                var building_id = parseInt($(this).val());
+                let id = $(this).attr('id');
+                if(isNaN(building_id) || building_id<1){
+                    return false;
+                }
+
+                let part_id = '';
+                if (id=='building_id') {
+                    mark_id     = '#mark_id';
+                }else if (id=='filter_building_id') {
+                    mark_id     = '#filter_mark_id';
+                }
+                $(mark_id).empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('getBuildingMarks')}}",
+                    dataType: 'json',
+                    data: {
+                        id: building_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('#job_id').closest('form'));
+                    },
+                    success: function(res) {
+                        $.each(res.marks, function(key, value) {
+                            $(mark_id).append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(piece_mark)!=="undefined")
+                            $(mark_id).val(piece_mark.id);
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('#job_id').closest('form').unblock();
+                    }
+                });
+            });
+            $('button#filter_marks_btn').click(function (){
+                pieceMarkTbl.draw();
+            });
+
+
         });
     </script>
 @endsection
