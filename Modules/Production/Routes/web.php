@@ -33,7 +33,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('pieceMarks/{pieceMark}/assignPart' ,'PieceMarksController@addNewPart')->name('pieceMarks.assignPart');
     Route::post('partMarks/' ,'PieceMarksController@addNewPart')->name('partMarks.addNewPart');
     Route::delete('partMarks/{partID}' ,'PieceMarksController@destroyPart')->name('partMarks.destroyPart');
-
+    Route::get('pieceMarks/getProjectMarks', 'PieceMarksController@getBuildingMarks')->name('getBuildingMarks');
 
 
 

@@ -114,17 +114,23 @@ class PiecesController extends Controller
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
             'quantity'         => 'required|integer|min:1'
         ]);
-        $piece_mark_exist = PieceMark::find($request->piece_mark_id);
+        $piece_mark_exist = PieceMark::withCount(['pieces'=>function ($q){
+            $q->withTrashed();
+        }])->find($request->piece_mark_id);
 
         DB::beginTransaction();
         try {
             $quantity = intval($request->quantity);
-            for ($i = 1; $i <= $quantity; $i++) {
+            $start = $piece_mark_exist->pieces_count;
+            for ($i = $start; $i <= $start+$quantity; $i++) {
                 $nextID = Piece::max('id')+1;
                 $piece = Piece::create([
                     'mark_id'   => $piece_mark_exist->id,
                     'revision'  => $request->revision_num,
-                    'barcode'   => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
+                    'barcode'       =>str_replace(' ', '',$piece_mark_exist->building->zone->job->contract->Name).
+                        '-'.str_replace(' ', '',$piece_mark_exist->building->zone->name).
+                        '-'.str_replace(' ', '',$piece_mark_exist->name).
+                        '-'.($i),
                     'created_by' => auth()->id(),
                 ]);
             }
@@ -227,9 +233,18 @@ class PiecesController extends Controller
         $piece     = Piece::findOrFail($id);
 
         if ($piece->delete()) {
-            return back()->with('success_msg', 'Piece has been deleted successfully');
+
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'Piece has been deleted successfully',
+            ],200);
         } else {
-            return back()->withErrors(['error' => 'Failed to delete Piece']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => 'Failed To delete Piece',
+            ],500);
         }
     }
 
