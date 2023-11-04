@@ -227,9 +227,18 @@ class PiecesController extends Controller
         $piece     = Piece::findOrFail($id);
 
         if ($piece->delete()) {
-            return back()->with('success_msg', 'Piece has been deleted successfully');
+
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'message'   => 'Piece has been deleted successfully',
+            ],200);
         } else {
-            return back()->withErrors(['error' => 'Failed to delete Piece']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   => 'Failed To delete Piece',
+            ],500);
         }
     }
 
