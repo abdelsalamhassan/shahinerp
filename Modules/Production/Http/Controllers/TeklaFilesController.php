@@ -43,7 +43,7 @@ class TeklaFilesController extends Controller
         if (!Auth::user()->hasPermission('Tekla Files', 'Read') && !Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
-        $pageTitle        = 'AMI Assembly List Files';
+        $pageTitle        = __('production::production.AMI Assembly List Files');
         $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building']);
         $strumisContracts = Contract::latest()->get();
         $lang             = app()->getLocale();

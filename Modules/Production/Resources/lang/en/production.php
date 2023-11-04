@@ -234,11 +234,13 @@
     'Save Material'        => 'Save Material',
 
 //////////////Tekla File////////////
-    'Upload File'   => 'Upload File',
-    'File Name'     => 'File Name',
-    'Notes'         => 'Notes',
-    'Import Status' =>'Import Status',
-    'Zone Name'     => 'Zone Name',
+    'Upload File'             => 'Upload File',
+    'File Name'               => 'File Name',
+    'Notes'                   => 'Notes',
+    'Import Status'           =>'Import Status',
+    'Zone Name'               => 'Zone Name',
+    'AMI Assembly List Files' => 'AMI Assembly List Files',
+    'Imported_files'          => 'Imported Files',
 
 
 
@@ -246,14 +248,21 @@
 
      ////////////Messages/////////////////////////
 
-  'Record has been deleted successfully'                 => 'Record has been deleted successfully',
-  'The deletion has been failed'                         => 'The deletion has been failed',
-  'Record has been updated successfully'                 => 'Record has been updated successfully',
-  'Updating has been failed'                             => 'Updating has been failed',
-  'Record has been added successfully'                   => 'Record has been added successfully',
-  'Adding has been failed'                               => 'Adding has been failed',
-  'Do you want to delete this record'                    => 'Do you want to delete this record',
-  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system',
+  'Record has been deleted successfully'                    => 'Record has been deleted successfully',
+  'The deletion has been failed'                            => 'The deletion has been failed',
+  'Record has been updated successfully'                    => 'Record has been updated successfully',
+  'Updating has been failed'                                => 'Updating has been failed',
+  'Record has been added successfully'                      => 'Record has been added successfully',
+  'Adding has been failed'                                  => 'Adding has been failed',
+  'Do you want to delete this record'                       => 'Do you want to delete this record',
+  'The item will be permanently deleted from the system'    => 'The item will be permanently deleted from the system',
+  'This Record Not Found'                                   => 'This Record Not Found',
+  'Do You Want To Delete This Record?'                      => 'Do You Want To Delete This Record?',
+  'This Record will be permanently deleted from the system' => 'The Record will be permanently deleted from the system',
+  'Delete Record'                                           => 'Delete Record',
+  'Cancel'                                                  => 'Cancel',
+  'You Can not Delete This Record'                          => 'You Can not Delete This Record',
+  'You Can not Update This Record'                          => 'You Can not Update This Record',
 
 
       //Foremen
@@ -285,4 +294,5 @@
       'can_not_delete_imported_file' => 'Can Not Delete Imported File',
       'This Record Not Found' =>  'This Record Not Found',
       'count' =>  'Count',
+
 ];

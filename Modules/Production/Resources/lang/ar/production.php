@@ -228,25 +228,38 @@
       'Save Material'        => 'حفظ الماده',
 
       //////////////Tekla File////////////
-      'Upload File'   => 'حمل الملف',
-      'File Name'     => 'اسم الملف',
-      'Notes'         => 'الملاحظات',
-      'Import Status' => 'توريد البيانات',
-      'Zone Name'     => 'المنطقه',
+      'Upload File'             => 'حمل الملف',
+      'File Name'               => 'اسم الملف',
+      'Notes'                   => 'الملاحظات',
+      'Import Status'           => 'توريد البيانات',
+      'Zone Name'               => 'المنطقه',
+      'AMI Assembly List Files' => 'قائمه بملفات المشروع',
+      'Imported_files'          => 'الملفات الموردة',
+
+
 
 
 
       ////////////Messages/////////////////////////
 
-    'Record has been deleted successfully'                 => 'تمت عملية الحذف بنجاح',
-    'The deletion has been failed'                         => 'فشلت عملية الحذف',
-    'Record has been updated successfully'                 => 'تمت عملية التعديل بنجاح',
-    'Updating has been failed'                             => 'فشلت عملية التعديل',
-    'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
-    'Adding has been failed'                               => 'فشلت عملية الاضافه',
-    'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
-    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
-    'This Record Not Found'                                => 'هذا العنصر غير موجود',
+    'Record has been deleted successfully'                    => 'تمت عملية الحذف بنجاح',
+    'The deletion has been failed'                            => 'فشلت عملية الحذف',
+    'Record has been updated successfully'                    => 'تمت عملية التعديل بنجاح',
+    'Updating has been failed'                                => 'فشلت عملية التعديل',
+    'Record has been added successfully'                      => 'تمت عملية الاضافه بنجاح',
+    'Adding has been failed'                                  => 'فشلت عملية الاضافه',
+    'Do you want to delete this record'                       => 'هل تريد حقا حذف العنصر ؟',
+    'The item will be permanently deleted from the system'    => 'سيتم حذف العنصر نهائيا من النظام',
+    'This Record Not Found'                                   => 'هذا العنصر غير موجود',
+    'Vehicle Model Data Has Been Previously Entered'          => 'بيانات طراز المركبة تم إدخالها سابقا',
+    'Do You Want To Delete This Record?'                      => 'هل تريد حقا حذف العنصر ؟',
+    'This Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+    'Delete Record'                                           => 'حذف العنصر',
+    'Cancel'                                                  => 'إلغاء',
+    'You Can not Delete This Record'                          => 'لا يمكنك حذف هذا العنصر',
+    'You Can not Update This Record'                          => 'لا يمكنك التعديل على هذا العنصر',
+
+
 
         //Foremen
       'all_foremen'    => 'جميع رؤساء العمال',
