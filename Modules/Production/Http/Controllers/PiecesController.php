@@ -114,12 +114,15 @@ class PiecesController extends Controller
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
             'quantity'         => 'required|integer|min:1'
         ]);
-        $piece_mark_exist = PieceMark::find($request->piece_mark_id);
+        $piece_mark_exist = PieceMark::withCount(['pieces'=>function ($q){
+            $q->withTrashed();
+        }])->find($request->piece_mark_id);
 
         DB::beginTransaction();
         try {
             $quantity = intval($request->quantity);
-            for ($i = 1; $i <= $quantity; $i++) {
+            $start = $piece_mark_exist->pieces_count;
+            for ($i = $start; $i <= $start+$quantity; $i++) {
                 $nextID = Piece::max('id')+1;
                 $piece = Piece::create([
                     'mark_id'   => $piece_mark_exist->id,
