@@ -37,11 +37,30 @@ class PieceMarksController extends Controller
         if (!Auth::user()->hasPermission('Piece Marks', 'Read') && !Auth::user()->hasPermission('Piece Marks', 'Create')) {
             abort(403);
         }
-        $pieceMarks = PieceMark::with('profileName','profileSize','user','building.zone.job.contract','length','parts')->withCount('pieces')/*->select('piece_marks.*')*/;
+        $pieceMarks = PieceMark::with(['profileName','profileSize','user','building.zone.job.contract','length','parts','pieces'=>function($q){
+            $q->groupBy('mark_id')->distinct('mark_id', 'revision')->select('mark_id', 'revision');
+        }])->withCount('pieces')/*->select('piece_marks.*')*/;
+        if($request->mark_id){
+            $pieceMarks->where('id',$request->mark_id);
+        }else if($request->building_id){
+            $pieceMarks->where('building_id',$request->building_id);
+        }else if($request->zone_id){
+            $pieceMarks->whereHas('building',function ($q)use($request){
+                $q->where('zone_id',$request->zone_id);
+            });
+        }else if($request->job_id){
+            $pieceMarks->whereHas('building.zone',function ($q)use($request){
+                $q->where('job_id',$request->job_id);
+            });
+        }
         if($request->ajax()){
             return DataTables::of($pieceMarks)
                 ->filterColumn('pieces_count',function($query,$keyword){
 
+                })
+                ->addColumn('revision' , function ($mark)
+                {
+                    return $mark->pieces->first()?->revision??0;
                 })
                 ->addColumn('options',function ($row){
                     return '
@@ -135,7 +154,7 @@ class PieceMarksController extends Controller
         if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
-        $pieceMark  = PieceMark::with('profileName','profileSize','user','building.zone.job','length')->find($request->id);
+        $pieceMark  = PieceMark::with('profileName','profileSize','user','building.zone.job','length','pieces')->find($request->id);
         return response()->json($pieceMark);
     }
 
@@ -163,6 +182,9 @@ class PieceMarksController extends Controller
         $mark -> is_galvanized    = $request->is_galvanized;
         $mark -> is_fitup         = $request->is_fitup;
         $mark -> updated_by       = Auth::id();
+        $mark->pieces()->update([
+            'revision' =>  $request -> revision_num,
+        ]);
             try {
                 if($mark->save()){
                     return response()->json([
@@ -343,6 +365,15 @@ class PieceMarksController extends Controller
             'message' => __('Failed to delete mark part'),
         ], 500);
 
+    }
+
+    public function getBuildingMarks(Request $request)
+    {
+        $request->validate([
+            'id'=>'required|integer|exists:buildings'
+        ]);
+        $marks = PieceMark::where('building_id',$request->id)->get();
+        return response()->json(['marks'=>$marks]);
     }
 
 }
