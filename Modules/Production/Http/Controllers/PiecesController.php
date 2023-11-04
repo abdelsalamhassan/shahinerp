@@ -124,7 +124,10 @@ class PiecesController extends Controller
                 $piece = Piece::create([
                     'mark_id'   => $piece_mark_exist->id,
                     'revision'  => $request->revision_num,
-                    'barcode'   => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
+                    'barcode'       =>str_replace(' ', '',$piece_mark_exist->building->zone->job->contract->Name).
+                        '-'.str_replace(' ', '',$piece_mark_exist->building->zone->name).
+                        '-'.str_replace(' ', '',$piece_mark_exist->name).
+                        '-'.($i)/*.'('. $quantity .')'*/,
                     'created_by' => auth()->id(),
                 ]);
             }

@@ -220,7 +220,7 @@ class TeklaFilesController extends Controller
                         'barcode'       =>str_replace(' ', '',$job->contract->Name).
                                           '-'.str_replace(' ', '',$zone->name).
                                           '-'.str_replace(' ', '',$pieceMark->name).
-                                          '-'.($i).'('. $quantity .')',
+                                          '-'.($i)/*.'('. $quantity .')'*/,
                         'mark_id'       => $pieceMark->id,
                         'created_by'    => auth()->id()
                     ]);
