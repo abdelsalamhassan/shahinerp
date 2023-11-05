@@ -35,6 +35,8 @@ class PieceMarkRequest extends FormRequest
             'is_painted'       => 'sometimes|required|boolean',
             'is_galvanized'    => 'sometimes|required|boolean',
             'is_fitup'         => 'sometimes|required|boolean',
+            'piece_quantity'  => 'required|integer|min:1'
+
         ];
     }
 
