@@ -214,6 +214,10 @@
                                                         <label class="control-label mb-10 text-left">{{__('Revision Number')}}</label>
                                                         <input name="revision_num" id="revision_num" type="number" min="0"  step="1" class="form-control input-sm" value="{{ old('revision')?:0}}" required>
                                                     </div>
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{__('Piece Quantity')}}</label>
+                                                        <input name="piece_quantity" id="piece_quantity" type="number" min="0"  step="1" class="form-control input-sm" value="{{ old('piece_quantity')?:''}}" >
+                                                    </div>
                                                 </div>
 
                                                 <div class="row">
