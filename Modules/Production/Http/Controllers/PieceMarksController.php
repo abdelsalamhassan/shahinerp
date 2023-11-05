@@ -100,7 +100,7 @@ class PieceMarksController extends Controller
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Response
+     * @return JsonResponse
      */
     public function store(PieceMarkRequest $request)
     {
@@ -121,6 +121,7 @@ class PieceMarksController extends Controller
         $piecemark->created_by = Auth::id();
         try {
             if ($piecemark->save()) {
+                $this->addPieces($request , $piecemark);
                 return response()->json([
                     'success' => true,
                     'status' => 200,
@@ -162,7 +163,7 @@ class PieceMarksController extends Controller
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
-     * @return Response
+     * @return JsonResponse
      */
     public function update(UpdatePieceMarkRequest $request)
     {
@@ -182,11 +183,12 @@ class PieceMarksController extends Controller
         $mark -> is_galvanized    = $request->is_galvanized;
         $mark -> is_fitup         = $request->is_fitup;
         $mark -> updated_by       = Auth::id();
-        $mark->pieces()->update([
-            'revision' =>  $request -> revision_num,
-        ]);
+
             try {
                 if($mark->save()){
+                    $mark->pieces()->update([  'revision' =>  $request -> revision_num ]);
+
+                    $this->addPieces($request , $mark);
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -374,6 +376,32 @@ class PieceMarksController extends Controller
         ]);
         $marks = PieceMark::where('building_id',$request->id)->get();
         return response()->json(['marks'=>$marks]);
+    }
+
+    private function addPieces(Request $request,PieceMark $mark)
+    {
+        if ( intval($request->piece_quantity) > 0) {
+            $mark->load('building.zone.job.contract');
+            DB::beginTransaction();
+            try {
+                $quantity = intval($request->piece_quantity);
+                $start = $mark->pieces()->withTrashed()->count()+1;
+                for ($i = $start; $i < $start + $quantity; $i++) {
+                    $piece = Piece::create([
+                        'mark_id' => $mark->id,
+                        'revision' => $request->revision_num,
+                        'barcode' => str_replace(' ', '', $mark->building->zone->job->contract->Name) .
+                            '-' . str_replace(' ', '', $mark->building->zone->name) .
+                            '-' . str_replace(' ', '', $mark->name) .
+                            '-' . ($i),
+                        'created_by' => auth()->id(),
+                    ]);
+                }
+                DB::commit();
+            } catch (Exception $e) {
+                DB::rollBack();
+            }
+        }
     }
 
 }
