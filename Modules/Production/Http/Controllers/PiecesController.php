@@ -121,7 +121,7 @@ class PiecesController extends Controller
         DB::beginTransaction();
         try {
             $quantity = intval($request->quantity);
-            $start = $piece_mark_exist->pieces_count;
+            $start = $piece_mark_exist->pieces_count+1;
             for ($i = $start; $i <= $start+$quantity; $i++) {
                 $nextID = Piece::max('id')+1;
                 $piece = Piece::create([
