@@ -73,6 +73,8 @@ class ProductionController extends Controller
                     $colsArray[] = 'job_id';
                 }
 
+                $total_pieces_count =$piecesQuery->count();
+
                 $acceptedPieces = (clone $piecesQuery)
                     ->where(function ($q) {
                         $q->whereNull('preparation_qc_status_id')->orWhere('preparation_qc_status_id', '!=', 2);
@@ -143,11 +145,11 @@ class ProductionController extends Controller
                 $shippingQB = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
                 $deliveryQB = (clone $acceptedPieces)->where('status_id', 10)->select($colsArray);
 
-//            return response()->json($fitupQB->get());
                 $statuses = $qbuilder->get();
                 $statuses_rejected = $rejectedQBuilder->get();
                 $rejectedTotalWeight = $statuses_rejected->sum('total_weight');
                 $total_piece = $statuses->sum('pieces_count');
+
 
                 return response()->json(
                     [
@@ -186,6 +188,8 @@ class ProductionController extends Controller
                         'storingQB' => $storingQB->count(),
                         'shippingQB' => $shippingQB->count(),
                         'deliveryQB' => $deliveryQB->count(),
+
+                        'total_pieces_count' => $total_pieces_count
 
                     ]);
             }
