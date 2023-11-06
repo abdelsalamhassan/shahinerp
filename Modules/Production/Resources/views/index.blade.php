@@ -341,7 +341,7 @@
                         $('#pie_chart_legend').append(`
                             <div class="mb-">
                                 <span class="clabels inline-block mr-5" style="background-color: ${chartColors[value.name]}"></span>
-                                <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} ( Count : ${value.pieces_count} - Weight : ${value.total_weight} )</span>
+                                <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} ( Count : <span style="color:limegreen;font-weight: bold;"> ${value.pieces_count} </span> ( OF<span style="color:coral;font-weight: bold;"> ${data['total_pieces_count']})</span> - Weight : ${value.total_weight} )</span>
                             </div>
                         `);
 
@@ -379,16 +379,16 @@
                     $('#delivery_completed').text(parseFloat(`${data['Delivery']}`).toFixed(2)+'%');
                     $('#reject').text(parseFloat(`${data['Rejected']}`).toFixed(2)+'%');
 
-                    $('#prep_completed_number').text(`${data['preparationQB']}`);
-                    $('#fit_up_completed_number').text(`${data['fitupQB']}`);
-                    $('#welding_completed_number').text(`${data['weldingQB']}`);
-                    $('#galv_completed_number').text(`${data['galvanizedQB']}`);
-                    $('#paint_completed_number').text(`${data['paintQB']}`);
-                    $('#packing_completed_number').text(`${data['packingQB']}`);
-                    $('#storing_completed_number').text(`${data['storingQB']}`);
-                    $('#shipping_completed_number').text(`${data['shippingQB']}`);
-                    $('#delivery_completed_number').text(`${data['deliveryQB']}`);
-                    $('#rejected_number').text(`${data['statuses_reject_count']}`);
+                    $('#prep_completed_number').text(`(${data['total_pieces_count']}) ${data['preparationQB']}`);
+                    $('#fit_up_completed_number').text(`(${data['total_pieces_count']}) ${data['fitupQB']}`);
+                    $('#welding_completed_number').text(`(${data['total_pieces_count']}) ${data['weldingQB']}`);
+                    $('#galv_completed_number').text(`(${data['total_pieces_count']}) ${data['galvanizedQB']}`);
+                    $('#paint_completed_number').text(`(${data['total_pieces_count']}) ${data['paintQB']}`);
+                    $('#packing_completed_number').text(`(${data['total_pieces_count']}) ${data['packingQB']}`);
+                    $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
+                    $('#shipping_completed_number').text(`(${data['total_pieces_count']}) ${data['shippingQB']}`);
+                    $('#delivery_completed_number').text(`(${data['total_pieces_count']}) ${data['deliveryQB']}`);
+                    $('#rejected_number').text(`(${data['total_pieces_count']}) ${data['statuses_reject_count']}`);
 
                     $('#prep_completed_weight').text(`${data['preparationWeight']}`);
                     $('#fit_up_completed_weight').text(`${data['fitUpWeight']}`);
