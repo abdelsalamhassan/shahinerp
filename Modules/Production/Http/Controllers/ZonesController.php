@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Length;
+use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Zone;
 use Modules\Production\Http\Requests\UpdateZoneRequest;
 use Modules\Production\Http\Requests\ZoneRequest;
@@ -267,7 +268,11 @@ class ZonesController extends Controller
         /*if (!Auth::user()->hasPermission('Zones', 'Read')) {
             abort(403);
         }*/
-        return Job::find($request->id)->zones;
+        $zones      = Job::find($request->id)->zones;
+        $revisions  = Piece::whereHas('mark.building.zone',function($q)use($request){
+            $q->where('job_id',$request->id);
+        })->orderBy('revision','asc')->distinct('revision')->pluck('revision')->toArray();
+        return response()->json(compact('zones','revisions'));
     }
 
     public function restore(Request $request,$id)
