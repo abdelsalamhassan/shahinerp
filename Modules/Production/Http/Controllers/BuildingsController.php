@@ -30,7 +30,6 @@ class BuildingsController extends Controller
         }
         $pageTitle = __('production::production.All Buildings');
         $buildings = Building::with('user' ,'zone.job.contract');
-        $zones     = Job::latest()->first()->zones??[];
         $jobs      = Job::latest()->get();
         $lang      = app()->getLocale();
         $isSystemAdmin = Auth::user()->isSystemAdmin();
@@ -72,7 +71,7 @@ class BuildingsController extends Controller
                 ->addIndexColumn()
                 ->make(true);
             }
-        return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' , 'lang' ));
+        return view('production::buildings.index',compact('pageTitle', 'buildings' , 'jobs' , 'lang' ));
     }
 
     /**
