@@ -358,7 +358,7 @@ class PiecesController extends Controller
                                 }
                                 $piece->preparation_date = Carbon::now()->toDateTimeString();
                                 $piece->preparation_by = Auth::id();
-                                $piece->preparation_area_id = $request->area??Auth::user()->foreman->area[0]->id;
+                                $piece->preparation_area_id = $request->area??Auth::user()->foreman->areas[0]->id;
                             } else {
                                 throw new \Exception('No parts assigned to selected piece mark',663);
                             }
@@ -373,7 +373,7 @@ class PiecesController extends Controller
                         if (empty($piece->fit_up_date) && $piece->preparation_qc_status_id == 1) {
                             $piece->fit_up_date = Carbon::now()->toDateTimeString();
                             $piece->fit_up_by = Auth::id();
-                            $piece->fit_up_area_id = $request->area??Auth::user()->foreman->area[0]->id;
+                            $piece->fit_up_area_id = $request->area??Auth::user()->foreman->areas[0]->id;
                         } else {
                             throw new \Exception('Fit-Up operation is already complete or incorrect action performed',663);
                         }
@@ -385,7 +385,7 @@ class PiecesController extends Controller
                         if ((empty($piece->welding_date) && $piece->fit_up_qc_status_id == 1) || (empty($piece->welding_date) && !$piece->mark->is_fitup && $piece->preparation_qc_status_id == 1)) {
                             $piece->welding_date = Carbon::now()->toDateTimeString();
                             $piece->welding_by = Auth::id();
-                            $piece->welding_area_id = $request->area??Auth::user()->foreman->area[0]->id;
+                            $piece->welding_area_id = $request->area??Auth::user()->foreman->areas[0]->id;
                         } else {
                             throw new \Exception('Welding operation is already complete or incorrect action performed',663);
                         }
@@ -532,7 +532,7 @@ class PiecesController extends Controller
                         'item_type'  => 'Piece',
                         'status'     => $request->action,
                         'foremen_id' => Auth::id(),
-                        'area_id'    => $request->area??Auth::user()->foreman->area[0]->id
+                        'area_id'    => $request->area??Auth::user()->foreman->areas[0]->id
                     ]);
                 } elseif ($request->action == 'galvanization_send' || $request->action == 'galvanization_receive' || $request->action == 'paint')
                 {
