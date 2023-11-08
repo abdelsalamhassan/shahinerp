@@ -634,7 +634,7 @@
                     blockElement($('#job_id').closest('form'));
                 },
                 success: function(res) {
-                    $.each(res, function(key, value) {
+                    $.each(res.zones, function(key, value) {
                         $(zone_id).append($("<option/>", {
                             value: value.id,
                             text: value.name,
@@ -686,7 +686,7 @@
                     blockElement($('#job_id').closest('form'));
                 },
                 success: function(res) {
-                    $.each(res, function(key, value) {
+                    $.each(res.buildings, function(key, value) {
                         $(building_id).append($("<option/>", {
                             value: value.id,
                             text: value.name,

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
 use Modules\Production\Http\Requests\BuildingRequest;
@@ -267,8 +268,13 @@ class BuildingsController extends Controller
         $request->validate([
             'id'=>'required|integer|exists:zones'
         ]);
+        $buildings      = Zone::find($request->id)->buildings;
+        $revisions  = Piece::whereHas('mark.building',function($q)use($request){
+            $q->where('zone_id',$request->id);
+        })->orderBy('revision','asc')->distinct('revision')->pluck('revision')->toArray();
+        return response()->json(compact('buildings','revisions'));
 
-        return Zone::find($request->id)->buildings;
+//        return Zone::find($request->id)->buildings;
     }
 
     public function restore(Request $request,$id)
