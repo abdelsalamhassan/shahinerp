@@ -29,6 +29,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('pieceMarks' ,'PieceMarksController@update')->name('pieceMark.update');
     Route::delete('pieceMarks' ,'PieceMarksController@destroy')->name('pieceMark.delete');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMark.byBuilding');
+    Route::post('/pieces/getByMarkId/', 'PieceMarksController@getPieceRevisionByMarks')->name('piecesRevision.getByMarkId');
 
     Route::post('pieceMarks/{pieceMark}/assignPart' ,'PieceMarksController@addNewPart')->name('pieceMarks.assignPart');
     Route::post('partMarks/' ,'PieceMarksController@addNewPart')->name('partMarks.addNewPart');
