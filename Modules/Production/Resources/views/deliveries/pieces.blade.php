@@ -405,7 +405,7 @@
                                         blockElement($('body'));
                                     },
                                     success: function (res) {
-                                        $.each(res, function (key, value) {
+                                        $.each(res.buildings, function (key, value) {
                                             $('#building_id').append($("<option/>", {
                                                 value: value.id,
                                                 text: value.name,
