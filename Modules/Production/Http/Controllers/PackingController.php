@@ -76,7 +76,10 @@ class PackingController extends Controller
     public function show(Packing $packing)
     {
 
-        if ((!Auth::user()->hasPermission('Packing Piece', 'Read')) || (!Auth::user()->hasPermission('Packing Piece', 'Create'))) {
+        if (
+            (!Auth::user()->hasPermission('Packing Piece', 'Read')) && (!Auth::user()->hasPermission('Packing Piece', 'Create')) &&
+            (!Auth::user()->hasPermission('Packing Accessory', 'Read')) && (!Auth::user()->hasPermission('Packing Accessory', 'Create')) &&
+            (!Auth::user()->hasPermission('Packing Sandwich Panel', 'Read')) && (!Auth::user()->hasPermission('Packing Sandwich Panel', 'Create'))) {
             abort(403);
         }
         $pageTitle   = 'Add Items For Packing';
