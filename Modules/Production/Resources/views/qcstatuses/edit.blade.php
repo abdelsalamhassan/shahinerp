@@ -23,11 +23,11 @@
                 </div>
 
     <!-- Form Row -->
-   
+
     <!-- /Form Row -->
     <div  id="collapse_1" class="panel-wrapper collapse in">
         <div  class="panel-body">
-            <div class="form-wrap"> 
+            <div class="form-wrap">
 
               <form action="{{route('qcstatuses.update' , ['id' =>$qcstatuse->id])}}" method="post" enctype="multipart/form-data">
                @csrf
@@ -36,15 +36,15 @@
                      <div class="form-group col-md-4">
                        <label class="control-label mb-10 text-left">{{__('Status Name Ar')}}</label>
                        <input type="text" name="status_name_ar" class="form-control" value="{{$qcstatuse->status_name_ar}}" />
-               
+
                     </div>
                     <div class="form-group col-md-4">
                        <label class="control-label mb-10 text-left">{{__('Status Name En')}}</label>
                        <input type="text" name="status_name_en" class="form-control" value="{{$qcstatuse->status_name_en}}" />
                     </div>
                 </div>
-            
-        
+
+
 
     {{-- </div> --}}
                  <div class="form-group">
@@ -54,46 +54,12 @@
            </div>
        </div>
 
-    
+
 
 @endsection
 
 @section('addScripts')
 <script>
-    $(document).ready(function(){
-        $('#job_id').change(function() {
-            var job_id = $(this).val();
-            $("#zone_id").empty();
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ route('zones.byJob')}}",
-                dataType: 'json',
-                type: 'POST',
-                data: {
-                    id: job_id,
-                },
-                beforeSend: function() {
-                    blockElement($('body'));
-                },
-                success: function(res) {
-                    $.each(res, function(key, value) {
-                        $('#zone_id').append($("<option/>", {
-                            value: value.id,
-                            text: value.name,
-                        }));
-                    });
-                },
-                error: function() {
-                    showError('error','Unexpected error occurred');
-                },
-                complete:function(){
-                    $('body').unblock();
-                }
-            });
-        });
-    });
 </script>
 @endsection
 
