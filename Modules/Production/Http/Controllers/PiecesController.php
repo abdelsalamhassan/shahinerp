@@ -13,6 +13,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Length;
@@ -55,7 +56,10 @@ class PiecesController extends Controller
             ];
             $qbuilder = Piece::with(['mark.building.zone.job.contract','mark.building.zone.job','mark.building.zone','mark.building','mark.profileName','mark.profileSize','mark.length','mark.parts.buildingPart.profileSize','mark.parts.buildingPart.grade','mark.parts.buildingPart.length', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
 
-            if($request->mark_id) {
+            if($request->revision) {
+                $qbuilder->where('revision', $request->revision);
+
+            } elseif($request->mark_id) {
                 $qbuilder->whereHas('mark',function($query)use($request){
                     $query->where('id', $request->mark_id);
                 });
@@ -316,7 +320,8 @@ class PiecesController extends Controller
                                         $qty = $part->quantity - count($pieceParts[$part->part_id]);
                                     }
                                     if ($remain < $qty) {
-                                        throw new \Exception("Available prepared quantity is not enough", 663);
+                                        throw new \Exception("Available prepared quantity is not enough(Part: {$part->buildingpart->name}, Qty: {$part->quantity})",663);
+
                                     } else {
                                         foreach ($prepared as $prepItem) {
                                             if ($qty > 0) {

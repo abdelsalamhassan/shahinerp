@@ -216,7 +216,7 @@
                                                     </div>
                                                     <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('Piece Quantity')}}</label>
-                                                        <input name="piece_quantity" id="piece_quantity" type="number" min="0"  step="1" class="form-control input-sm" value="{{ old('piece_quantity')?:''}}" >
+                                                        <input name="piece_quantity" id="piece_quantity" type="number" min="0"  step="1" class="form-control input-sm" value="{{ old('piece_quantity')?:'0'}}" >
                                                     </div>
                                                 </div>
 
@@ -703,7 +703,7 @@
                         blockElement($('#job_id').closest('form'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.zones, function(key, value) {
                             $(zone_id).append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -752,7 +752,7 @@
                         blockElement($('#job_id').closest('form'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.buildings, function(key, value) {
                             $(building_id).append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
