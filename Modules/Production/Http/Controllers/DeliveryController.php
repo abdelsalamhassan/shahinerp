@@ -127,9 +127,7 @@ class DeliveryController extends Controller
 
         $deliveryPieces = Piece::whereHas('packing.deliveries', function ($q) use ($delivery) {
             $q->where('delivery_id',$delivery->id);
-        })->with(['mark','packing'=>function($q){
-            $q->groubBy();
-        }])->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as total'))->get();
+        })->with(['mark'])->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as total'))->get();
 //        $metals = MetalOut::has('packings', function ($q) use ($delivery) {
 //            $q->whereHas('deliveries', function ($q2) use ($delivery) {
 //                $q2->where('delivery_id', $delivery->id);
