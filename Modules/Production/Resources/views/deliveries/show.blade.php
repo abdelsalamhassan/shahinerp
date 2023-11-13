@@ -3,7 +3,7 @@
 @section('pageContent')
     @if(!$delivery->saved_at)
         <!-- /Form Row -->
-        <div class="row">
+       <div class="row">
             <div class="col-md-12">
                 <div class="panel panel-default card-view border-panel">
                     <div class="refresh-container">
@@ -57,6 +57,54 @@
         <!-- /Form Row -->
     @endif
         <!-- //DataTable Row-->
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark" style="direction: ltr !important;">Delivery Content :
+                            <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>, for Job
+                            : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table id="datable_1"
+                                       class="table table-condensed table-hover table-bordered display txt-center">
+                                    <thead class="bg-primary txt-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Mark Name</th>
+                                        <th>Piece Quantity</th>
+                                        <th>From Packing</th>
+                                        <th>Total Weight</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($deliveryPieces as $piece)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td> {{$piece->mark->name}}</td>
+                                            <td> {{$piece->total}}</td>
+                                            <td> {{--implode(', ',$piece->packing->pluck('packing_barcode')->toArray())--}}</td>
+                                            <td> {{($piece->total)*($piece->mark->weight)}}</td>
+                                        </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
         <div class="row">
             <div class="col-sm-12">
                 <div class="panel panel-default border-panel card-view">
@@ -66,6 +114,12 @@
                                 <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>, for Job
                                 : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
                         </div>
+{{--                        <div class="text-{{ App::getLocale() == 'ar' ? 'left' : 'right' }}">--}}
+{{--                            <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#packingModal">--}}
+{{--                                <span>{{ __('Add Packing') }}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>--}}
+{{--                            </button>--}}
+{{--                        </div>--}}
+
                         <div class="clearfix"></div>
                     </div>
                     <div class="panel-wrapper collapse in">
@@ -165,6 +219,7 @@
             </div>
         </div>
         <!-- /DataTable Row -->
+
 @endsection
 
 
@@ -226,18 +281,10 @@
             });
 
         });
-
+        $("#packingModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
 
     </script>
 @endsection
-{{--@section('addCustomScripts')--}}
-{{--    <script>--}}
-{{--        $(document).ready(function () {--}}
 
-{{--            $('i#showPackingDetailes').click(function () {--}}
-{{--                $('div#showPackingDetailes').modal();--}}
-{{--            });--}}
-{{--        });--}}
-
-{{--    </script>--}}
-{{--@endsection--}}

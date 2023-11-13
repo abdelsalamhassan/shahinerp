@@ -124,7 +124,25 @@ class DeliveryController extends Controller
         $pageTitle = 'Delivery Items';
         $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems','sandwichPanels')->get();
         $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems','packing.nonMetalItems');
-        return view('production::deliveries.show',compact('pageTitle','delivery','packing'));
+
+        $deliveryPieces = Piece::whereHas('packing.deliveries', function ($q) use ($delivery) {
+            $q->where('delivery_id',$delivery->id);
+        })->with(['mark','packing'=>function($q){
+            $q->groubBy();
+        }])->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as total'))->get();
+//        $metals = MetalOut::has('packings', function ($q) use ($delivery) {
+//            $q->whereHas('deliveries', function ($q2) use ($delivery) {
+//                $q2->where('delivery_id', $delivery->id);
+//            });
+//        })->get();
+//        $nonMetals = NonMetalOut::whereHas('packings.deliveries', function ($q) use ($delivery) {
+//            $q->where('delivery_id', $delivery->id);
+//        })->get();
+//        $sandwiches = BoardOut::whereHas('packings.deliveries', function ($q) use ($delivery) {
+//            $q->where('delivery_id', $delivery->id);
+//        })->get();
+//        $deliveryAccessories = $metals->merge($nonMetals);
+        return view('production::deliveries.show',compact('pageTitle','delivery','packing','deliveryPieces'));
     }
 
     public function addPackingDelivery(Request $request , Delivery $delivery)
