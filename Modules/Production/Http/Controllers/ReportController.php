@@ -6,8 +6,10 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Excel;
 use Modules\Management\Entities\User;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\QcLog;
@@ -43,6 +45,7 @@ class ReportController extends Controller
         }
         $start_date = Carbon::parse($request->start_date);
         $end_date = Carbon::parse($request->end_date)->endOfDay();
+
 
         $pieces = QcLog::where('item_type' , 'Piece')->whereBetween('created_at', [$start_date, $end_date])->with('qcBy','pieces.mark','qcStatus')->get();
 
@@ -94,6 +97,30 @@ class ReportController extends Controller
         $totalWeight = collect($pieces)->sum(function ($piece) {
             return $piece['pieces']['mark']['weight'];
         });
+        if ($request->export_xls) {
+            $exported_data = [[
+                'Piece Mark',
+                'QC Man',
+                'Check Date',
+                'Check Phase',
+                'Qc Action',
+                'Piece Barcode',
+                'Piece Weight',
+            ]];
+            foreach ($pieces as $piece) {
+                $exported_data[] = [
+                    $piece->pieces->mark->name,
+                    $piece->qcBy->name,
+                    $piece->created_at,
+                    $piece->status,
+                    $piece->qcStatus->status_name_en,
+                    $piece->pieces->barcode,
+                    $piece->pieces->mark->weight
+                ];
+            }
+            return (Collection::make($exported_data))->downloadExcel('QCReport.xlsx');
+
+        }
 
 
         return view('production::reports.qc',compact('start_date','end_date','pieces','totalWeight'));
