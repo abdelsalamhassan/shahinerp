@@ -80,7 +80,7 @@ class PiecesController extends Controller
             if($request->status_id){
                 $qbuilder->where('status_id',$request->status_id);
             }
-            $qbuilder->select('*');
+            $qbuilder->select('pieces.*');
             return DataTables::of($qbuilder)
                 ->addIndexColumn()
                 ->setRowAttr([

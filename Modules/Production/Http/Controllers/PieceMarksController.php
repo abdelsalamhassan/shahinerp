@@ -41,7 +41,7 @@ class PieceMarksController extends Controller
         }
         $pieceMarks = PieceMark::with(['profileName','profileSize','user','building.zone.job.contract','length','parts','pieces'=>function($q){
             $q->groupBy('mark_id')->distinct('mark_id', 'revision')->select('mark_id', 'revision');
-        }])->withCount('pieces')/*->select('piece_marks.*')*/;
+        }])->withCount('pieces');
         if($request->mark_id){
             $pieceMarks->where('id',$request->mark_id);
         }else if($request->building_id){
@@ -55,6 +55,7 @@ class PieceMarksController extends Controller
                 $q->where('job_id',$request->job_id);
             });
         }
+        $pieceMarks->select('piece_marks.*');
         if($request->ajax()){
             return DataTables::of($pieceMarks)
                 ->filterColumn('pieces_count',function($query,$keyword){

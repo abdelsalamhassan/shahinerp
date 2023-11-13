@@ -44,7 +44,7 @@ class TeklaFilesController extends Controller
             abort(403);
         }
         $pageTitle        = 'AMI Assembly List Files';
-        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building']);
+        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building'])->select('tekla_files.*');
         $strumisContracts = Contract::latest()->get();
         $lang             = app()->getLocale();
         if(request()->ajax()){

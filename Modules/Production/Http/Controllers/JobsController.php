@@ -34,6 +34,7 @@ class JobsController extends Controller
         if($isSystemAdmin){
             $jobs->withTrashed();
         }
+        $jobs->select('jobs.*');
         if(request()->ajax()){
             return DataTables::of($jobs)
                 ->addColumn('tbl_options' , function ($job){
