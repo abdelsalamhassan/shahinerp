@@ -96,8 +96,7 @@
                                             <div class="panel-body">
                                                 <div class="table-wrap">
                                                     <div class="table-responsive">
-                                                        <table id="datable_1"
-                                                               class="table table-condensed table-hover table-bordered display txt-center">
+                                                        <table class="table table-condensed table-hover table-bordered display txt-center print_table">
                                                             <thead class="bg-primary txt-light">
                                                             <tr>
                                                                 <th>#</th>
@@ -151,8 +150,8 @@
                                             <div class="panel-body">
                                                 <div class="table-wrap">
                                                     <div class="table-responsive">
-                                                        <table id="datable_1"
-                                                               class="table table-condensed table-hover table-bordered display txt-center">
+                                                        <table id="accessory_table"
+                                                               class="table table-condensed table-hover table-bordered display txt-center print_table">
                                                             <thead class="bg-primary txt-light">
                                                             <tr>
                                                                 <th>#</th>
@@ -240,8 +239,8 @@
                                             <div class="panel-body">
                                                 <div class="table-wrap">
                                                     <div class="table-responsive">
-                                                        <table id="datable_1"
-                                                               class="table table-condensed table-hover table-bordered display txt-center">
+                                                        <table id="datable_3"
+                                                               class="table table-condensed table-hover table-bordered display txt-center print_table">
                                                             <thead class="bg-primary txt-light">
                                                             <tr>
                                                                 <th>#</th>
@@ -300,7 +299,7 @@
                         <div class="panel-body">
                             <div class="table-wrap">
                                 <div class="table-responsive">
-                                    <table id="datable_1"
+                                    <table id="datable_5"
                                            class="table table-condensed table-hover table-bordered display txt-center">
                                         <thead class="bg-primary txt-light">
                                         <tr>
@@ -397,9 +396,21 @@
 @endsection
 
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function () {
+
+            $('table.print_table').DataTable( {
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'print',
+                        title: ' <h3 class="panel-title txt-dark" style="direction: ltr !important;"> ' +
+                            '<span class="text-danger bolder">  Job : {{$delivery->job->contract->Name}}</span> </h3>',
+                    }
+                ]
+            } );
+
             $('button.frm_del_vtype_submit').click(function () {
                 var clickedButton = $(this);
                 swal({
