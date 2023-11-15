@@ -79,7 +79,7 @@ class RetrievesController extends Controller
         $retrieve_file_name = $request->file('retrieve_file_name')->getClientOriginalName();
         $filePath = $request->file('retrieve_file_name')->store('retrieves');
         if(!$filePath){
-            return back()->withErrors(['error_msg'=>'Failed To Store Retrieve File']);
+            return back()->withErrors(['error_msg'=>__('production::production.Failed To Store Retrieve File')]);
         }
 
         $duplicate = Retrieve::where([
@@ -87,7 +87,7 @@ class RetrievesController extends Controller
             ])->first();
 
         if($duplicate){
-            return back()->withErrors(['error'=>'You already added this retrieve before.']);
+            return back()->withErrors(['error'=>__('production::production.You already added this retrieve before')]);
         }
 
 
@@ -113,9 +113,9 @@ class RetrievesController extends Controller
         ]);
 
         if ($retrieve) {
-            return back()->with(['success_msg' => 'Retrieve has been created successfully']);
+            return back()->with(['success_msg' => __('production::production.Retrieve has been created successfully')]);
         }else{
-            return back()->withErrors(['msg' => 'Failed to create Retrieve']);
+            return back()->withErrors(['msg' => __('production::production.Failed to create Retrieve')]);
         }
     }
 
@@ -141,7 +141,7 @@ class RetrievesController extends Controller
             abort(403);
         }
         if($retrieve->saved_at){
-            return back()->with(["error" => "Can't Edit this Retrieve because this Retrieve has been already Saved"]);
+            return back()->with(["error" => __('production::production.Can not Edit saved Retrieve')]);
         }
         $pageTitle = __('production::production.retrieves');
         $jobs = Job::with('contract.customer')->latest()->get();
@@ -163,11 +163,11 @@ class RetrievesController extends Controller
         }
 
         if($retrieve->saved_at){
-            return back()->with(["error" => "Can't update this Retrieve because it has already been saved."]);
+            return back()->with(["error" => __('production::production.Can not update saved Retrieve')]);
         }
 
         if($retrieve->created_by!=Auth::id()){
-            return back()->with(["error" => "Can't Update this Retrieve"]);
+            return back()->with(["error" => __('production::production.you can not Update this Retrieve')]);
         }
 
         $request->validate([
@@ -193,7 +193,7 @@ class RetrievesController extends Controller
             $retrieve->weight_on_load == $request->weight_on_load && $retrieve->return_reason == $request->return_reason)
         {
 
-            return back()->withErrors(['error' => 'You have no changes to be applied to this Retrieve']);
+            return back()->withErrors(['error' => __('production::production.You have no changes to be applied to this Retrieve')]);
         }
 
 
@@ -206,7 +206,7 @@ class RetrievesController extends Controller
             ->where('return_reason', $request->return_reason)->first();
 
         if($duplicate){
-            return back()->withErrors(['error'=> 'You already added this Retrieve before.']);
+            return back()->withErrors(['error'=> 'production::production.You already added this Retrieve before']);
         }
         $retrieve->job_id = $request->job_id;
         $retrieve->vehicle_id = $request->vehicle_id;
@@ -225,10 +225,10 @@ class RetrievesController extends Controller
         $retrieve->updated_by = auth()->user()->id;
 
         if($retrieve->save()){
-            return redirect(route('retrieves.index'))->with(['success_msg'=>"Retrieve has been updated"]);
+            return redirect(route('retrieves.index'))->with(['success_msg'=>__('production::production.Retrieve has been updated successfully')]);
         }
 
-        return back()->withErrors(["error" => "Failed To Update Retrieve"])->withInput();
+        return back()->withErrors(["error" => __('production::production.Failed To Update Retrieve')])->withInput();
     }
 
     /**
@@ -242,17 +242,17 @@ class RetrievesController extends Controller
             abort(403);
         }
         if($retrieve->saved_at){
-            return back()->with(["error" => "Can't Delete this Retrieve because This Retrieve has been already Saved"]);
+            return back()->with(["error" => __('production::production.Can not Delete Saved Retrieve')]);
         }
         if ($retrieve->created_by != Auth::id()) {
-            return back()->with(["error" => "Can't Delete this Retrieve"]);
+            return back()->with(["error" => __('production::production.Can not Delete this Retrieve')]);
         }
 
         if($retrieve->delete())
         {
-            return back()->with('success_msg','Retrieve has been deleted successfully');
+            return back()->with('success_msg','production::production.Retrieve has been deleted successfully');
         }
-        return back()->withErrors(['error' => 'Failed to delete Retrieve']);
+        return back()->withErrors(['error' => 'production::production.Failed to delete Retrieve']);
     }
 
     public function completedSaved(Request $request, Retrieve $retrieve)
@@ -266,45 +266,45 @@ class RetrievesController extends Controller
         ]);
 
         if($retrieve->created_by!=Auth::id()){
-            return back()->with(["error" => "You cannot delete an item that you did not create."]);
+            return back()->with(["error" => __('production::production.You can not delete item that you did not create')]);
         }
 
         if($retrieve->saved_at){
-            return back()->with(["error" => "Retrieve has been saved already"]);
+            return back()->with(["error" => __('production::production.Retrieve has been saved already')]);
         }
 
         if($retrieve->metalItems()->where(function($query){
             $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
         })->count())  //check column return_qc_status_id and get the count
         {
-            return back()->withErrors(['error'=>'Accessory Items must be accepted by QC to save retrieve']);
+            return back()->withErrors(['error'=>__('production::production.Accessory Items must be accepted by QC to save retrieve')]);
         }
 
         if($retrieve->nonMetalItems()->where(function($query){
             $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
         })->count())  //check column return_qc_status_id and get the count
         {
-            return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save retrieve']);
+            return back()->withErrors(['error'=>__('production::production.Accessory Items  must be accepted by QC to save retrieve')]);
         }
 
         if($retrieve->sandwichPanels()->where(function($query){
             $query->where('qc_status_id','!=',1)->orWhereNull('item_qc_check_by');
         })->count())  //check column sandwich panel qc status and get the count
         {
-            return back()->withErrors(['error'=>'Sandwich Panel  must be accepted by QC to save retrieve']);
+            return back()->withErrors(['error'=>'Sandwich Panels  must be accepted by QC to save retrieve']);
         }
 
         $retrieve->load('piecesRetrieves.piece.mark');
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 
         if(!$pieces){
-            return back()->withErrors(["error" => "Cannot save retrieve with Empty Pieces"]);
+            return back()->withErrors(["error" => __('production::production.Can not save retrieve with Empty Pieces')]);
         }
 
         $inCompleteCount = $pieces->where('piece.return_qc_status_id', '!=', 1)->count();
 
         if($inCompleteCount){
-            return back()->withErrors(["error" => "Cannot save retrieve with non accepted pieces"]);
+            return back()->withErrors(["error" => __('production::production.Cannot save retrieve with non accepted pieces')]);
         }
 
         $retrieve->notes            = $request->notes;
@@ -400,11 +400,11 @@ class RetrievesController extends Controller
         }
         if(!$retrieve->push())
         {
-            return back()->withErrors(["error"=>"Failed To Save Retrieve"])->withInput();
+            return back()->withErrors(["error"=>__('production::production.Failed To Save Retrieve')])->withInput();
         }
         else
         {
-            return back()->with(['success_msg' => 'Retrieve has been Saved successfully']);
+            return back()->with(['success_msg' => __('production::production.Retrieve has been Saved successfully')]);
         }
     }
 
@@ -415,7 +415,7 @@ class RetrievesController extends Controller
         }
 
         if ($retrieve->created_by != Auth::id()) {
-            return back()->with(["error" => "Can't print this Retrieve "]);
+            return back()->with(["error" => __('production::production.you Cannot print this Retrieve')]);
         }
         if ($retrieve->saved_at)
         {
@@ -434,6 +434,6 @@ class RetrievesController extends Controller
             return view('production::retrieves.print', compact('pageTitle','retrieve','pieces','sum_total_weight'));
         }
 
-        return back()->withErrors(["error" => "You Must Save This Retrieve First,Before Printing it"]);
+        return back()->withErrors(["error" => __('production::production.You Must Save This Retrieve First,Before Printing it')]);
     }
 }

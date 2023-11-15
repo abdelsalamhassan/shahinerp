@@ -84,7 +84,7 @@ class LengthsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
     }
@@ -138,7 +138,7 @@ class LengthsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
     }
@@ -175,7 +175,7 @@ class LengthsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
     }

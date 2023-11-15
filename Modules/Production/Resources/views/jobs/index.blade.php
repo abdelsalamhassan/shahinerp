@@ -97,8 +97,8 @@
               </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveJob" type="submit" form="jobForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+              <button type="button" style="background-color: #ccc;width: 90px;height: 50px;" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
+              <button id="saveJob" type="submit" form="jobForm" style="width: 90px;height: 50px;" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
             </div>
           </div>
         </div>
@@ -202,7 +202,7 @@
                     },
                     success: function (data) {
                         $('input#jobId').val(data.id);
-                        $('select#project_id').val(data.project_id).trigger('change',{jobID:data.project_id});;
+                        $('select#project_id').val(data.project_id).trigger('change',{jobID:data.project_id});
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
@@ -262,13 +262,13 @@
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: __('production::production.do you want to delete this record'),
+                    text: __('production::production.this Record will be permanently deleted from the system'),
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: __('production::production.delete Record'),
+                    cancelButtonText: __('production::production.cancel'),
                     closeOnConfirm: false
                 }, function (isConfirmed) {
                     if (isConfirmed) {
@@ -301,13 +301,13 @@
           $('body').on('click', 'button.btn_restore_item', function () {
               var clickedButton = $(this);
               swal({
-                  title: "{{__('Restore deleted record')}}",
-                  text: "{{__('Are you sure to restore this record')}}",
+                  title: "{{__('production::production.restore deleted record')}}",
+                  text: "{{__('production::production.are you sure to restore this record')}}",
                   type: "warning",
                   showCancelButton: true,
                   dangerMode: true,
-                  confirmButtonText: "{{__('Yes')}}",
-                  cancelButtonText: "{{__('No')}}",
+                  confirmButtonText: "{{__('production::production.Yes')}}",
+                  cancelButtonText: "{{__('production::production.No')}}",
                   closeOnConfirm: false
               }, function(isConfirmed){
                   if(isConfirmed){

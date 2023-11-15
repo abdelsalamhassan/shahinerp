@@ -95,7 +95,7 @@ class BuildingsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => $exists->trashed()?'Cannot re add a removed Building, kindly contact system admin':'Building already exists',
+                'message'   => $exists->trashed()?__('production::production.cannot re add a removed Building, kindly contact system admin'):__('production::production.you already added this Building before'),
             ],500);
         }
         $building = Building::create([

@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -15,7 +16,7 @@ class ProfileSizesController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse
      */
     public function index()
     {
@@ -86,7 +87,7 @@ class ProfileSizesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
                 'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
@@ -102,7 +103,7 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Update')) {
             abort(403);
         }
-        $pageTitle = "profile Size";
+       // $pageTitle = "profile Size";
         $profileSize = profileSize::findOrFail($request->id);
         return response()->json($profileSize);
     }
@@ -131,7 +132,7 @@ class ProfileSizesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية التعديل'],
-                'message'   => 'You already added this ProfileSize before',
+                'message'   => __('production::production.You already added this ProfileSize before'),
             ],500);
         }
 
