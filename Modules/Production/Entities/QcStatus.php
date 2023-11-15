@@ -12,9 +12,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class QcStatus extends Model
 {
-    //protected $fillable = [];
     use SoftDeletes;
     protected $guarded = [];
+    
     public function __construct()
     {
         $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();

@@ -93,7 +93,7 @@ class TeklaFilesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Failed To Store Data File',
+                'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
         $excelData = Excel::toArray(new RowsImport,$filePath,null, \Maatwebsite\Excel\Excel::XLSX);
@@ -102,7 +102,7 @@ class TeklaFilesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Wrong Structure, empty File, multiple sheets or file error found',
+                'message'   => __('production::production.Wrong Structure, empty File, multiple sheets or file error found'),
             ],500);
         }
         $date       = Date::excelToDateTimeObject($excelData[0][1][7]);
@@ -112,7 +112,7 @@ class TeklaFilesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Job Number Mismatch',
+                'message'   => __('production::production.Job Number Mismatch'),
             ],500);
         }
 

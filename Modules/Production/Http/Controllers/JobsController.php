@@ -88,7 +88,7 @@ class JobsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => $target->trashed()?'Cannot re add a removed job, kindly contact system admin':'You already added this job before',
+                'message'   => $target->trashed()?__('production::production.Cannot_readd_removed_job'):__('production::production.job_added_before'),
             ],500);
         }
         try{
@@ -101,14 +101,14 @@ class JobsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been added successfully'),
+                    'message'   => __('production::production.added_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => __('production::production.Adding has been failed'),
+                    'message'   => __('production::production.adding_failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -117,7 +117,7 @@ class JobsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.Adding has been failed'),
+                'message'   => __('production::production.adding_failed'),
             ],500);
         }
 
@@ -155,7 +155,7 @@ class JobsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية التعديل'],
-                'message'   => 'You have no changes to be applied to job',
+                'message'   => __('production::production.You have no changes to be applied to job'),
             ],500);
         }
 
@@ -207,7 +207,7 @@ class JobsController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => "Cannot delete Job with existing zones",
+                    'message'   => __('production::production.Cannot delete Job with existing zones'),
                 ],500);
             }
             if($job->delete())
@@ -249,7 +249,7 @@ class JobsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('Deleted job not found'),
+                'message'   => __('production::production.Deleted job not found'),
             ],500);
         }
         try {
@@ -258,14 +258,14 @@ class JobsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  __(' Deleted job has been restored successfully'),
+                    'message'   =>  __('production::production.Deleted job has been restored successfully'),
                 ],200);
             }else {
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [],
-                    'message'   => __('Failed to restore deleted job'),
+                    'message'   => __('production::production.Failed to restore deleted job'),
                 ],400);
             }
         }catch (\Throwable $e){
@@ -273,7 +273,7 @@ class JobsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => [__('production::production.unexpected_error')],
             ],500);
         }
     }
