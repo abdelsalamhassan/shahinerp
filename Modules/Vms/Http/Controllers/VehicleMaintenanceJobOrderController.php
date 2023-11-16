@@ -427,14 +427,20 @@ class VehicleMaintenanceJobOrderController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Cannot edit a closed Job Order',
+                'message'   => __('vms::vehicle.Cannot_edit_closed_Order'),
                 ],500);
         }
 
         $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
         $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->get();
         if(count($storeIssues) || count($maintenanceServices)){
-            return back()->withErrors(['error_msg'=>'Cannot edit Job Order with issues or services']);
+            //return back()->withErrors(['error_msg'=>'Cannot edit Job Order with issues or services']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Cannot_edit_Order_issues_services'),
+                ],500);
         }
 
 
@@ -448,20 +454,20 @@ class VehicleMaintenanceJobOrderController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'المركبة لديها أمر عمل مفتوح',
+                'message'   => __('vms::vehicle.vehicle_job_order_open'),
                 ],500);
         }
 
         if($request->hasFile('job_order_attachment')){
             $filePath = $request->file('job_order_attachment')->store('public/vehicle_job_orders');
             if($filePath){
-                $card->card_attachment = $filePath;
+                $card->job_order_attachment = $filePath;
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => 'فشلت عملية إضافة المرفق',
+                    'message'   => __('vms::vehicle.fail_add_folder'),
                     ],500);
             }
         }
@@ -513,7 +519,7 @@ class VehicleMaintenanceJobOrderController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Cannot edit a closed Job Order',
+                'message'   => __('vms::vehicle.Cannot_edit_closed_Order'),
                 ],500);
         }
         if($request->job_order_problem){

@@ -514,6 +514,10 @@ return [
     'cost_per_hour_of_work'                 => 'Cost per Hour of Work',
     'total_cost'                            => 'Total Cost',
     'purchase_request_number'               => 'Purchase Request Number',
+    'fail_add_folder'                       => 'Failed to Upload Folder',
+    'vehicle_job_order_open'                => 'Vehicle has opened job order',
+    'Cannot_edit_closed_Order'              => 'Cannot Edit a Closed Job Order',
+    'Cannot_edit_Order_issues_services'     => 'Cannot edit Job Order with issues or services',
 
 
 /////////////////////////////////////////////////////////////////////////////////
