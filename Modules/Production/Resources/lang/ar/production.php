@@ -192,11 +192,14 @@
     'add_piecesRetrieve' => 'اضف القطع',
     'There is no Pieces available to retrieve' => 'لا توجد قطع متاحة فى المرتجع',
     'You cannot add a piece to a Return that has already been saved' => 'لا يمكنك اضافة قطعة الى مرتجع تم حفظة بالفعل',
-    'you cannot Create new PieceRetrieve'                            => 'لا يمكنك اضافة مرتجع قطع جديد',
-    'Some pieces do not exist or pieces already added to retrieve' => 'بعض القطع غير موجودة أو تم اضافة القطع بالفعل الى المرتجع',
-    'Retrieve Pieces has been created successfully'                 => 'تم اضافة مرتجع القطع بنجاح',
-    'Failed to create Retrieve Pieces'                              => 'فشلت عملية اضافة مرتجع القطع',
-    'You cannot delete a piece in a saved Return'                 => 'لا يمكنك حذف قطعة فى مرتجع محفوظ بالفعل',
+    'you cannot Create new PieceRetrieve'                            => 'لا يمكنك اضافة  قطع مرتجع جديد',
+    'Some pieces do not exist or pieces already added to retrieve'  => 'بعض القطع غير موجودة أو تم اضافة القطع بالفعل الى المرتجع',
+    'Retrieve Pieces has been created successfully'                 => 'تم اضافة قطع المرتجع بنجاح',
+    'Failed to create Retrieve Pieces'                              => 'فشلت عملية اضافة قطع المرتجع',
+    'You cannot delete a piece in a saved Return'                 => 'لا يمكنك حذف قطعة موجودة فى مرتجع محفوظ بالفعل',
+    'you Cannot Delete this Retrieve Pieces'                      => 'لا يمكنك حذف قطع المرتجع',
+    'Retrieve Pieces has been deleted successfully'                 => 'تم حذف قطع المرتجع بنجاح',
+    'Failed to delete Retrieve Pieces'                              => 'فشلت عملية حذف قطع المرتجع',
 
 
       //lengths

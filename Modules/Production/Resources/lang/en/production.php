@@ -205,6 +205,9 @@
      'Retrieve Pieces has been created successfully'                => 'Retrieve Pieces has been created successfully',
      'Failed to create Retrieve Pieces'                             => 'Failed to create Retrieve Pieces',
      'You cannot delete a piece in a saved Return' => 'You cannot delete a piece in a Return that has already been saved',
+     'you Cannot Delete this Retrieve Pieces' => 'you Cannot Delete this Retrieve Pieces',
+     'Retrieve Pieces has been deleted successfully' => 'Retrieve Pieces has been deleted successfully',
+     'Failed to delete Retrieve Pieces' => 'Failed to delete Retrieve Pieces',
 
 
       //lengths

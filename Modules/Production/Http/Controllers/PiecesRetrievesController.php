@@ -130,10 +130,10 @@ class PiecesRetrievesController extends Controller
         }
 
         if($pieceRetrieve->retrieve->saved_at){
-            return back()->with(["error" => "You cannot delete a piece in a saved Return"]);
+            return back()->with(["error" => __('production::production.You cannot delete a piece in a saved Return')]);
         }
         if($pieceRetrieve->retrieve->created_by!=Auth::id()){
-            return back()->with(["error" => "Can't Delete this Retrieve Pieces"]);
+            return back()->with(["error" => __('production::production.you Cannot Delete this Retrieve Pieces')]);
         }
 
         DB::beginTransaction();
@@ -153,10 +153,10 @@ class PiecesRetrievesController extends Controller
             $pieceRetrieve->piece()->update($update_array);
             $pieceRetrieve->delete();
             DB::commit();
-            return back()->with('success_msg','Retrieve Pieces has been deleted successfully');
+            return back()->with('success_msg',__('production::production.Retrieve Pieces has been deleted successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error'=>'Failed to delete Retrieve Pieces ']);
+            return back()->withErrors(['error'=>__('production::production.Failed to delete Retrieve Pieces')]);
         }
     }
 
