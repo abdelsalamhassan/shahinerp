@@ -693,7 +693,7 @@
                         <tr>
                             <td>${index + 1}</td>
                             <td><input type="checkbox" class="chk_packing_piece" name="piece_id[]" value="${piece.id}"></td>
-                            <td>${piece.barcode}</td>
+                            <td style=" white-space: nowrap;direction: ltr !important;">${piece.barcode}</td>
                             <td>${piece.mark.name}</td>
                             <td>${piece.mark.profile_name.name}</td>
                             <td>${piece.mark.profile_size.name}</td>

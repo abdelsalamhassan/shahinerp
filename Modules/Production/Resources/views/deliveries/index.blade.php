@@ -139,6 +139,7 @@
                                                     <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </a>
+
                                                     @if($item->saved_at)
                                                     <a href="{{route('deliveries.printDelivery', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-print"></i>
