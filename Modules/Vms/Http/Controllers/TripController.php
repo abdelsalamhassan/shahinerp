@@ -92,11 +92,11 @@ class TripController extends Controller
                 ->editColumn('vehicle.vehicle_plate_char_ar', function($row)use($lang){
                     return $lang == 'en' ? $row->vehicle->vehicle_plate_char_en : $row->vehicle->vehicle_plate_char_ar;
                 })
-                ->editColumn('route.startLocation.location_name_ar', function($row)use($lang){
-                    return $lang == 'en' ? $row->route->startLocation->location_name_en : '';
-                })->editColumn('route.endLocation.location_name_ar', function($row)use($lang){
-                    return $lang == 'en' ? $row->route->endLocation->location_name_en :  '';
-                })
+//                ->editColumn('route.startLocation.location_name_ar', function($row)use($lang){
+//                    return $lang == 'en' ? $row->route->startLocation->location_name_en : '';
+//                })->editColumn('route.endLocation.location_name_ar', function($row)use($lang){
+//                    return $lang == 'en' ? $row->route->endLocation->location_name_en :  '';
+//                })
                 ->rawColumns(['options','vehicleDriver.employee_name_ar','vehicle.vehicle_plate_char_ar',
                                 'route.startLocation.location_name_ar','route.endLocation.location_name_ar'])
                 ->addIndexColumn()
