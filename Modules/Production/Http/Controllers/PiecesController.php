@@ -96,7 +96,7 @@ class PiecesController extends Controller
 
                 }
             }
-            $qbuilder->select('*');
+            $qbuilder->select('pieces.*');
             return DataTables::of($qbuilder)
                 ->addIndexColumn()
                 ->setRowAttr([
