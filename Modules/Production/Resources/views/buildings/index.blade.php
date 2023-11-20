@@ -84,9 +84,6 @@
                     <div style="width: 500px !important;"  class="form-group col-md-4">
                         <label class="control-label mb-10 text-left">{{__('production::production.Select Zone')}}</label>
                         <select  class="select2" required name="zone_id" id="zone_id" required style="width: 100% !important;">
-                        @foreach ($zones as $item)
-                            <option value="{{$item->id}}">{{$item->name}}</option>
-                        @endforeach
                         </select>
                     </div>
                 </div>
@@ -323,7 +320,7 @@
                         blockElement($('#job_id').closest('form'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.zones, function(key, value) {
                             $('#zone_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -389,10 +386,10 @@
               });
           });
 
-            $('.modal-dialog').draggable({
+        $('.modal-dialog').draggable({
                 handle: ".modal-header"
             });
-      });
+    });
    </script>
 @endsection
 

@@ -108,6 +108,12 @@
                                                 </select>
                                             </div>
                                             <div class="form-group  col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Revision')}}</label>
+                                                <select name="revision_by_mark_id" id="revision_by_mark_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group  col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('Status')}}</label>
                                                 <select name="status_id" id="status_id" class="select2">
                                                     <option value="">All</option>
@@ -115,6 +121,7 @@
                                                         <option value="{{$status->id}}">{{$status->name}}</option>
                                                     @empty
                                                     @endforelse
+                                                    <option value="11">Rejected</option>
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-2">
@@ -223,6 +230,7 @@
                 ajax: {
                     url:window.location.href,
                     data:function(d){
+                        d.revision   = $("#revision_by_mark_id").val();
                         d.mark_id   = $("#mark_by_building_id").val();
                         d.building_id           = $("#building_id").val();
                         d.zone_id               = $("#zone_id").val();
@@ -418,6 +426,7 @@
                 $("#zone_id").empty().append("<option/>");
                 $("#building_id").empty().append("<option/>");
                 $("#mark_by_building_id").empty().append("<option/>");
+                $("#revision_by_mark_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -432,10 +441,16 @@
                         blockElement($('body'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.zones, function(key, value) {
                             $('#zone_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
+                            }));
+                        });
+                        $.each(res.revisions, function(key, value) {
+                            $('#revision_by_mark_id').append($("<option/>", {
+                                value: value,
+                                text: value,
                             }));
                         });
                     },
@@ -455,6 +470,7 @@
                 }
                 $("#building_id").empty().append("<option/>");
                 $("#mark_by_building_id").empty().append("<option/>");
+                $("#revision_by_mark_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -469,10 +485,16 @@
                         blockElement($('body'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.buildings, function(key, value) {
                             $('#building_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
+                            }));
+                        });
+                        $.each(res.revisions, function(key, value) {
+                            $('#revision_by_mark_id').append($("<option/>", {
+                                value: value,
+                                text: value,
                             }));
                         });
                     },
@@ -491,6 +513,7 @@
                     return false;
                 }
                 $("#mark_by_building_id").empty().append("<option/>");
+                $("#revision_by_mark_id").empty().append("<option/>");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -505,10 +528,16 @@
                         blockElement($('body'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.marks, function(key, value) {
                             $('#mark_by_building_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
+                            }));
+                        });
+                        $.each(res.revisions, function(key, value) {
+                            $('#revision_by_mark_id').append($("<option/>", {
+                                value: value,
+                                text: value,
                             }));
                         });
                     },
@@ -520,6 +549,49 @@
                     }
                 });
             });
+
+            $('#mark_by_building_id').change(function(e,data) {
+                var mark_by_building_id = parseInt($(this).val());
+                if(isNaN(mark_by_building_id) || mark_by_building_id<1){
+                    return false;
+                }
+                $("#revision_by_mark_id").empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('piecesRevision.getByMarkId')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: mark_by_building_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        // $.each(res.pieces, function(key, value) {
+                        //     $('#mark_by_building_id').append($("<option/>", {
+                        //         value: value.id,
+                        //         text: value.name,
+                        //     }));
+                        // });
+                        $.each(res.revisions, function(key, value) {
+                            $('#revision_by_mark_id').append($("<option/>", {
+                                value: value,
+                                text: value,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+
 
 
             $('#get_pieces_btn').click(function() {
@@ -557,7 +629,7 @@
                         blockElement($('#frm_single_piece'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.zones, function(key, value) {
                             $('#sp_zone_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -595,7 +667,7 @@
                         blockElement($('#frm_single_piece'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.buildings, function(key, value) {
                             $('#sp_building_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -634,7 +706,7 @@
                         blockElement($('#frm_single_piece'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.marks, function(key, value) {
                             $('#sp_piece_mark_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,

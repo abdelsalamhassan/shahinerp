@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -18,6 +19,7 @@ use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Length;
 use Modules\Production\Entities\MarkPart;
 use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\PieceLog;
 use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
 use Modules\Production\Entities\ProfileSize;
@@ -37,11 +39,30 @@ class PieceMarksController extends Controller
         if (!Auth::user()->hasPermission('Piece Marks', 'Read') && !Auth::user()->hasPermission('Piece Marks', 'Create')) {
             abort(403);
         }
-        $pieceMarks = PieceMark::with('profileName','profileSize','user','building.zone.job.contract','length','parts')->withCount('pieces')/*->select('piece_marks.*')*/;
+        $pieceMarks = PieceMark::with(['profileName','profileSize','user','building.zone.job.contract','length','parts','pieces'=>function($q){
+            $q->groupBy('mark_id')->distinct('mark_id', 'revision')->select('mark_id', 'revision');
+        }])->withCount('pieces')/*->select('piece_marks.*')*/;
+        if($request->mark_id){
+            $pieceMarks->where('id',$request->mark_id);
+        }else if($request->building_id){
+            $pieceMarks->where('building_id',$request->building_id);
+        }else if($request->zone_id){
+            $pieceMarks->whereHas('building',function ($q)use($request){
+                $q->where('zone_id',$request->zone_id);
+            });
+        }else if($request->job_id){
+            $pieceMarks->whereHas('building.zone',function ($q)use($request){
+                $q->where('job_id',$request->job_id);
+            });
+        }
         if($request->ajax()){
             return DataTables::of($pieceMarks)
                 ->filterColumn('pieces_count',function($query,$keyword){
 
+                })
+                ->addColumn('revision' , function ($mark)
+                {
+                    return $mark->pieces->first()?->revision??0;
                 })
                 ->addColumn('options',function ($row){
                     return '
@@ -81,7 +102,7 @@ class PieceMarksController extends Controller
     /**
      * Store a newly created resource in storage.
      * @param Request $request
-     * @return Response
+     * @return JsonResponse
      */
     public function store(PieceMarkRequest $request)
     {
@@ -102,6 +123,7 @@ class PieceMarksController extends Controller
         $piecemark->created_by = Auth::id();
         try {
             if ($piecemark->save()) {
+                $this->addPieces($request , $piecemark);
                 return response()->json([
                     'success' => true,
                     'status' => 200,
@@ -135,7 +157,7 @@ class PieceMarksController extends Controller
         if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
-        $pieceMark  = PieceMark::with('profileName','profileSize','user','building.zone.job','length')->find($request->id);
+        $pieceMark  = PieceMark::with('profileName','profileSize','user','building.zone.job','length','pieces')->find($request->id);
         return response()->json($pieceMark);
     }
 
@@ -143,7 +165,7 @@ class PieceMarksController extends Controller
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
-     * @return Response
+     * @return JsonResponse
      */
     public function update(UpdatePieceMarkRequest $request)
     {
@@ -163,8 +185,25 @@ class PieceMarksController extends Controller
         $mark -> is_galvanized    = $request->is_galvanized;
         $mark -> is_fitup         = $request->is_fitup;
         $mark -> updated_by       = Auth::id();
+
             try {
                 if($mark->save()){
+                    $mark->pieces()->update([  'revision' =>  $request -> revision_num ]);
+                    $this->addPieces($request , $mark);
+
+                        foreach ($mark->pieces as $piece) {
+                            if ($request->revision_num) {
+                            $pieceLog = new PieceLog;
+                            $pieceLog->loggable_id = $piece->id;
+                            $pieceLog->loggable_type = 'Piece';
+                            $pieceLog->action_type = "New Revision Released";
+                            $pieceLog->action_description = "New Revision Released";
+                            $pieceLog->action_date = Carbon::now()->toDateTimeString();
+                            $pieceLog->additional_data = json_encode($piece);
+                            $pieceLog->user_id = Auth::id();
+                            $pieceLog->save();
+                        }
+                    }
                     return response()->json([
                         'success'   => true,
                         'status'    => 200,
@@ -247,12 +286,14 @@ class PieceMarksController extends Controller
        }
     }
 
-    public function getPieceMarksByBuilding(PieceMarksByBuildingRequest $request){
-
-        /*if (!Auth::user()->hasPermission('Piece Marks', 'Read')) {
-            abort(403);
-        }*/
-        return Building::find($request->id)->pieceMarks;
+    public function getPieceMarksByBuilding(PieceMarksByBuildingRequest $request)
+    {
+        $marks      = Building::find($request->id)->pieceMarks;
+        $revisions  = Piece::whereHas('mark',function($q)use($request){
+            $q->where('building_id',$request->id);
+        })->orderBy('revision','asc')->distinct('revision')->pluck('revision')->toArray();
+        return response()->json(compact('marks','revisions'));
+//        return Building::find($request->id)->pieceMarks;
     }
 
     public function addNewPart (Request $request)
@@ -343,6 +384,50 @@ class PieceMarksController extends Controller
             'message' => __('Failed to delete mark part'),
         ], 500);
 
+    }
+
+    public function getBuildingMarks(Request $request)
+    {
+        $request->validate([
+            'id'=>'required|integer|exists:buildings'
+        ]);
+        $marks = PieceMark::where('building_id',$request->id)->get();
+        return response()->json(['marks'=>$marks]);
+    }
+
+    public function getPieceRevisionByMarks(Request $request)
+    {
+        $request->validate([
+            'id'=>'required|integer|exists:piece_marks'
+        ]);
+        $revisions  = Piece::where('mark_id',$request->id)->orderBy('revision','asc')->distinct('revision')->pluck('revision')->toArray();
+        return response()->json(['revisions'=>$revisions]);
+    }
+
+    private function addPieces(Request $request,PieceMark $mark)
+    {
+        if ( intval($request->piece_quantity) > 0) {
+            $mark->load('building.zone.job.contract');
+            DB::beginTransaction();
+            try {
+                $quantity = intval($request->piece_quantity);
+                $start = $mark->pieces()->withTrashed()->count()+1;
+                for ($i = $start; $i < $start + $quantity; $i++) {
+                    $piece = Piece::create([
+                        'mark_id' => $mark->id,
+                        'revision' => $request->revision_num,
+                        'barcode' => str_replace(' ', '', $mark->building->zone->job->contract->Name) .
+                            '-' . str_replace(' ', '', $mark->building->zone->name) .
+                            '-' . str_replace(' ', '', $mark->name) .
+                            '-' . ($i),
+                        'created_by' => auth()->id(),
+                    ]);
+                }
+                DB::commit();
+            } catch (Exception $e) {
+                DB::rollBack();
+            }
+        }
     }
 
 }

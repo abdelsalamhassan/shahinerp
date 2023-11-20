@@ -139,6 +139,7 @@
                                                     <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </a>
+
                                                     @if($item->saved_at)
                                                     <a href="{{route('deliveries.printDelivery', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-print"></i>
@@ -203,7 +204,7 @@
                         blockElement($('body'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.zones, function(key, value) {
                             $('#zone_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -264,6 +265,14 @@
                 }
             });
 
+            $(".diff_load").on("keyup", function () {
+                let weight_on_load = parseInt($('#weight_on_load').val()) ;
+                let weight_no_load = parseInt($('#weight_no_load').val()) ;
+                if( !isNaN(weight_on_load) && !isNaN(weight_no_load))
+                {
+                    $('#diff_load_NoLoad').val  ( weight_on_load - weight_no_load);
+                }
+            });
 
         });
     </script>

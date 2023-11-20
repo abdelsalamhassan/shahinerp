@@ -1,7 +1,7 @@
 <form action="{{route('deliveries.store')}}" method="post" enctype="multipart/form-data">
     @csrf
     <div class="row">
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Job Number')}}</label>
             <select  class="optional" required name="job_id" id="job_id">
             @foreach ($job as $item)
@@ -10,33 +10,39 @@
             @endforeach
             </select>
         </div>
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Delivery Note Number')}}</label>
             <input type="number" name="delivery_note_number" class="form-control" value="{{old('delivery_note_number')}}" />
         </div>
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Delivery Date')}}</label>
             <input type="date"  name="delivery_date" class="form-control" value="{{old('delivery_date')}}"/>
         </div>
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Departure Date')}}</label>
             <input type="datetime-local" name="departure_date" class="form-control" value="{{old('departure_date')}}"/>
         </div>
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Departure kilometres')}}</label>
             <input type="number" name="departure_km" class="form-control" value="{{old('departure_km')}}"/>
         </div>
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Delivery Note File')}}</label>
             <input type="file" name="delivery_note_file" class="form-control" />
         </div>
-        <div class="form-group col-md-3">
-            <label class="control-label mb-10 text-left">{{__('production::production.Weight Onload')}}</label>
-            <input type="text" name="weight_onload" class="form-control" value="{{old('weight_onload')}}" />
-        </div>
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Weight Noload')}}</label>
-            <input type="text" name="weight_noload" class="form-control" value="{{old('weight_noload')}}"/>
+            <input type="text" name="weight_noload" id="weight_no_load" class="form-control diff_load" value="{{old('weight_noload')}}"/>
+        </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('production::production.Weight Onload')}}</label>
+            <input type="text" name="weight_onload" id="weight_on_load" class="form-control diff_load" value="{{old('weight_onload')}}" />
+        </div>
+
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Diff')}}</label>
+            <input type="text" name="diff_load_noLoad" id="diff_load_NoLoad" value="{{old('diff_load_noLoad')}}" class="form-control"
+                   disabled>
         </div>
     </div>
     <div class="row">

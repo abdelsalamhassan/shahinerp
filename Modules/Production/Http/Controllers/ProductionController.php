@@ -73,6 +73,8 @@ class ProductionController extends Controller
                     $colsArray[] = 'job_id';
                 }
 
+                $total_pieces_count =$piecesQuery->count();
+
                 $acceptedPieces = (clone $piecesQuery)
                     ->where(function ($q) {
                         $q->whereNull('preparation_qc_status_id')->orWhere('preparation_qc_status_id', '!=', 2);
@@ -134,21 +136,19 @@ class ProductionController extends Controller
                 $statuses_is_painted = (clone $statusPieces)->where('is_painted', 1)->get();
 
                 $preparationQB = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
-                $fitupQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 2)->select($colsArray);
+                $fitupQB = (clone $acceptedPieces)/*->where('is_fitup', 1)*/->where('status_id', '>', 2)->select($colsArray);
                 $weldingQB = (clone $acceptedPieces)->where('status_id', '>', 3)->select($colsArray);
                 $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)->orWhere('is_preGalvanized', 1)->where('status_id', '>', 4)->select($colsArray);
-                $paintQB = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
+                $paintQB = (clone $acceptedPieces)/*->where('is_painted', 1)*/->where('status_id', '>', 5)->select($colsArray);
                 $packingQB = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
                 $storingQB = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
                 $shippingQB = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
                 $deliveryQB = (clone $acceptedPieces)->where('status_id', 10)->select($colsArray);
 
-//            return response()->json($fitupQB->get());
                 $statuses = $qbuilder->get();
                 $statuses_rejected = $rejectedQBuilder->get();
                 $rejectedTotalWeight = $statuses_rejected->sum('total_weight');
                 $total_piece = $statuses->sum('pieces_count');
-
                 return response()->json(
                     [
                         'statuses' => $statuses,
@@ -186,6 +186,8 @@ class ProductionController extends Controller
                         'storingQB' => $storingQB->count(),
                         'shippingQB' => $shippingQB->count(),
                         'deliveryQB' => $deliveryQB->count(),
+
+                        'total_pieces_count' => $total_pieces_count
 
                     ]);
             }
