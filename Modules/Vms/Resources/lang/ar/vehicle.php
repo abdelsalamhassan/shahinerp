@@ -531,6 +531,7 @@ return [
 'vehicle_job_order_open'                => 'المركبة لديها أمر عمل مفتوح',
 'Cannot_edit_closed_Order'              => 'لا يمكنك تعديل امر عمل مغلق',
 'Cannot_edit_Order_issues_services'     => 'لا يمكنك تعديل امر العمل لديه مخرجات او خدمات',
+'job_order'                             => 'أوامر العمل',
 
 
 

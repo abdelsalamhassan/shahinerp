@@ -518,6 +518,7 @@ return [
     'vehicle_job_order_open'                => 'Vehicle has opened job order',
     'Cannot_edit_closed_Order'              => 'Cannot Edit a Closed Job Order',
     'Cannot_edit_Order_issues_services'     => 'Cannot edit Job Order with issues or services',
+    'job_order'                             => 'Job Order',
 
 
 /////////////////////////////////////////////////////////////////////////////////

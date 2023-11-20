@@ -38,7 +38,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->select('vehicle_maintenance_job_orders.*');
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
-        $pageTitle  = 'أوامر العمل';
+        $pageTitle  = __('vms::vehicle.job_order');
         $lang       = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($cards)
