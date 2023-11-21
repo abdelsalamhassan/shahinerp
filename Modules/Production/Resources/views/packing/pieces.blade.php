@@ -632,45 +632,98 @@
                 });
             });
 
-            $('#zone_id').change(function () {
-                var zone_id = $(this).val();
-                $("#building_id").empty();
-                if (zone_id) {
-                    $.ajax({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url: "{{ route('buildings.byZone')}}",
-                        dataType: 'json',
-                        type: 'POST',
-                        data: {
-                            id: zone_id,
-                        },
-                        beforeSend: function () {
-                            blockElement($('body'));
-                        },
-                        success: function (res) {
-                            $.each(res.buildings, function (key, value) {
-                                $('#building_id').append($("<option/>", {
-                                    value: value.id,
-                                    text: value.name,
-                                }));
-                            });
-                        },
-                        error: function () {
-                            showError('error', 'Unexpected error occurred');
-                        },
-                        complete: function () {
-                            $('body').unblock();
-                        }
-                    });
+            $('#zone_id').change(function(e,building) {
+                var zone_id = parseInt($(this).val());
+                let id = $(this).attr('id');
+                if(isNaN(zone_id) || zone_id<1){
+                    return false;
                 }
+
+                let building_id = '';
+                if (id=='zone_id') {
+                    building_id = '#building_id';
+                    mark_id     = '#mark_id';
+                }
+                $(building_id).empty().append("<option/>");
+                $(mark_id).empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('buildings.byZone')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: zone_id,
+                    },
+                    beforeSend: function () {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res.buildings, function(key, value) {
+                            $(building_id).append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(building)!=="undefined")
+                            $(building_id).val(building.id).trigger('change',building);
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
+            });
+            $('#building_id').change(function(e,building) {
+                var building_id = parseInt($(this).val());
+                let id = $(this).attr('id');
+                if(isNaN(building_id) || building_id<1){
+                    return false;
+                }
+
+                if (id=='building_id') {
+                    mark_id     = '#mark_id';
+                }
+                $(mark_id).empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('getBuildingMarks')}}",
+                    dataType: 'json',
+                    data: {
+                        id: building_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('#zone_id').closest('form'));
+                    },
+                    success: function(res) {
+                        $.each(res.marks, function(key, value) {
+                            $(mark_id).append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(piece_mark)!=="undefined")
+                            $(mark_id).val(piece_mark.id);
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('#zone_id').closest('form').unblock();
+                    }
+                });
             });
 
             $('#frmGetDvPieces').submit(function (e) {
                 e.preventDefault();
                 var url = $(this).attr('action');
                 var building_id = $('#building_id').val();
+                var mark_id = $('#mark_id').val();
                 if (building_id)
                     $.ajax({
                         headers: {
@@ -681,6 +734,7 @@
                         type: 'POST',
                         data: {
                             building_id,
+                            mark_id,
                         },
                         beforeSend: function () {
                             blockElement($('body'));
