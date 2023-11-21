@@ -278,5 +278,4 @@ class JobsController extends Controller
             ],500);
         }
     }
-
 }

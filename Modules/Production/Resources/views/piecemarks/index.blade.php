@@ -220,9 +220,9 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="row">
+                                                <div class="row" style="margin-left: 2px;">
                                                     <div class="form-group  mt-30 mr-30">
-                                                        <label class="control-label text-right block pull-left" style="margin-right: 15px;">
+                                                        <label class="control-label text-right block pull-left" style="margin-right: 35px;">
                                                             <ul>
                                                                 <li class="list-group-item node-permissions_treeview">
                                                                     <input name="is_painted" type="checkbox" id="is_painted" value="1">
@@ -233,7 +233,7 @@
                                                     </div>
 
                                                     <div class="form-group  mt-30 mr-30 ">
-                                                        <label class="control-label text-right block pull-left" style="margin-right: 20px;">
+                                                        <label class="control-label text-right block pull-left" style="margin-right: 35px;">
                                                             <ul>
                                                                 <li class="list-group-item node-permissions_treeview">
                                                                     <input name="is_galvanized" type="checkbox" id="is_galvanized" value="1">
@@ -262,10 +262,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" form="pieceMarkForm" id="saveBtn"
-                            class="btn btn-primary fa fa-plus">
-                    </button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                    <button type="submit" form="pieceMarkForm" id="saveBtn" style="height: 40px; width: 120px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="button" class="btn btn-default" style="height: 40px; width: 90px;" data-dismiss="modal">{{__('production::production.close')}}</button>
                 </div>
             </div>
         </div>

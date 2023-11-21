@@ -144,9 +144,10 @@ class PieceMarksController extends Controller
             return response()->json([
                 'success' => false,
                 'status' => 500,
-                'errors' => ['Unexpected error occured, kindly contact system admin'],
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ], 500);
-        }
+    }
     }
     /**
      * Show the form for editing the specified resource.
@@ -224,7 +225,8 @@ class PieceMarksController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                    'message' => __('production::production.unexpected error occured, kindly contact system admin'),
                 ],500);
             }
     }
@@ -245,7 +247,7 @@ class PieceMarksController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => __('PieceMark not Found'),
+                'message'   => __('production::production.this PieceMark not Found'),
             ],500);
         }
 
@@ -255,7 +257,7 @@ class PieceMarksController extends Controller
            return response()->json([
                'success'   => false,
                'status'    => 500,
-               'message'   => __('Piece Mark Used Can Not Deleted'),
+               'message'   => __('production::production.Can Not Delete Used PieceMark'),
            ],500);
        }else
        {
@@ -280,7 +282,7 @@ class PieceMarksController extends Controller
                return response()->json([
                    'success'   => false,
                    'status'    => 500,
-                   'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                   'errors'    => [__('production::production.unexpected error occured, kindly contact system admin')],
                    'message'   => __('production::production.delete_failed'),
                ],500);
            }
@@ -310,16 +312,14 @@ class PieceMarksController extends Controller
             return response()->json([
                 'success' => false,
                 'status' => 500,
-//                'errors' => ['Unexpected error occurred, kindly contact system admin'],
-                'message' => __('Some pieces have already passed preparation phase'),
+                'message' => __('production::production.Some pieces have already passed preparation phase'),
             ], 500);
         }
         if ($pieceMark->parts->where('part_id',$request->part_id)->count()) {
             return response()->json([
                 'success' => false,
                 'status' => 500,
-//                'errors' => ['Unexpected error occurred, kindly contact system admin'],
-                'message' => __('Part already exists on mark number'),
+                'message' => __('production::production.Part already exists on mark number'),
             ], 500);
         }
         $save = $pieceMark->parts()->save(new MarkPart([
@@ -335,15 +335,14 @@ class PieceMarksController extends Controller
                 'status'    => 200,
                 'errors'    => [],
                 'data'      => ['markParts'=> $markParts],
-                'message'   => __('Quantity Part Added Successfully'),
+                'message'   => __('production::production.Quantity Part Added Successfully'),
             ],200);
         }
 
         return response()->json([
             'success' => false,
             'status' => 500,
-//                'errors' => ['Unexpected error occurred, kindly contact system admin'],
-            'message' => __('Failed to add mark part'),
+            'message' => __('production::production.Failed to add mark part'),
         ], 500);
     }
 
@@ -362,7 +361,7 @@ class PieceMarksController extends Controller
             return response()->json([
                 'success' => false,
                 'status' => 500,
-                'message' => __('Some pieces have already passed preparation phase'),
+                'message' => __('production::production.Some pieces have already passed preparation phase'),
             ], 500);
         }
 
@@ -376,13 +375,13 @@ class PieceMarksController extends Controller
                 'status'    => 200,
                 'errors'    => [],
                 'data'      => ['markParts'=> $markParts],
-                'message'   => __('Quantity Part Deleted Successfully'),
+                'message'   => __('production::production.Quantity Part Deleted Successfully'),
             ],200);
         }
         return response()->json([
             'success' => false,
             'status' => 500,
-            'message' => __('Failed to delete mark part'),
+            'message' => __('production::production.Failed to delete mark part'),
         ], 500);
 
     }

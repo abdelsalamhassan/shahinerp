@@ -97,8 +97,8 @@
               </form>
             </div>
             <div class="modal-footer">
-              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveJob" type="submit" form="jobForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+              <button type="button" style="background-color: #ccc;width: 90px;height: 50px;" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
+              <button id="saveJob" type="submit" form="jobForm" style="width: 90px;height: 50px;" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
             </div>
           </div>
         </div>
@@ -202,7 +202,7 @@
                     },
                     success: function (data) {
                         $('input#jobId').val(data.id);
-                        $('select#project_id').val(data.project_id).trigger('change',{jobID:data.project_id});;
+                        $('select#project_id').val(data.project_id).trigger('change',{jobID:data.project_id});
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
