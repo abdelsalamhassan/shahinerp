@@ -89,7 +89,8 @@ class ProfileNamesController extends Controller
         return response()->json([
             'success'   => false,
             'status'    => 500,
-            'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
+            'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+            'message' => __('production::production.unexpected error occured, kindly contact system admin'),
         ],500);
     }
     }
@@ -128,7 +129,8 @@ class ProfileNamesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'   =>  __('production::production.You have no changes to be applied to ProfileName'),
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
 
@@ -167,7 +169,8 @@ class ProfileNamesController extends Controller
                 return response()->json([
                     'success' => false,
                     'status' => 500,
-                    'errors' => __('production::production.unexpected error occured, kindly contact system admin'),
+                    'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                    'message' => __('production::production.unexpected error occured, kindly contact system admin'),
                 ], 500);
             }
     }
@@ -212,7 +215,8 @@ class ProfileNamesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
     }
