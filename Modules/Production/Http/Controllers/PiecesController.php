@@ -78,7 +78,23 @@ class PiecesController extends Controller
             }
 
             if($request->status_id){
-                $qbuilder->where('status_id',$request->status_id);
+                if($request->status_id == 11)
+                {
+                    $qbuilder->where('preparation_qc_status_id', 2)
+                        ->orWhere('fit_up_qc_status_id', 2)
+                        ->orWhere('welding_qc_status_id', 2)
+                        ->orWhere('galvanize_send_qc_status_id', 2)
+                        ->orWhere('galvanize_receive_qc_status_id', 2)
+                        ->orWhere('paint_qc_status_id', 2)
+                        ->orWhere('packing_qc_status_id', 2)
+                        ->orWhere('storing_qc_status_id', 2)
+                        ->orWhere('delivery_qc_status_id', 2)
+                        ->orWhere('return_qc_status_id', 2);
+                }else
+                {
+                    $qbuilder->where('status_id',$request->status_id);
+
+                }
             }
             $qbuilder->select('pieces.*');
             return DataTables::of($qbuilder)

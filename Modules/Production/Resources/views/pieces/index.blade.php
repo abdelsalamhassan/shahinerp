@@ -121,6 +121,7 @@
                                                         <option value="{{$status->id}}">{{$status->name}}</option>
                                                     @empty
                                                     @endforelse
+                                                    <option value="11">Rejected</option>
                                                 </select>
                                             </div>
                                             <div class="form-group col-md-2">

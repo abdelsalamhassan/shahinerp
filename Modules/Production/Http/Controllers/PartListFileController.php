@@ -99,7 +99,7 @@ class PartListFileController extends Controller
             $fp = new \SplFileObject($path);
             $fp->seek(13);
             while (!$fp->eof()) {
-                $row = $fp->current();
+                $row = trim($fp->current());
                 if (
                     stripos($row, 'AL SHAHIN CO. FOR METAL INDUSTRIES LTD.') === false && stripos($row, 'P.O. BOX 99 RIYADH 11383, SAUDI ARABIA') === false &&
                     stripos($row, 'ASSEMBLY PART LIST') === false && stripos($row, '...........') === false &&

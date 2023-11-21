@@ -12,9 +12,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class QcStatus extends Model
 {
-    //protected $fillable = [];
     use SoftDeletes;
     protected $guarded = [];
+
     public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
@@ -25,9 +25,9 @@ class QcStatus extends Model
         return $this->belongsTo(User::class,'created_by');
     }
 
-    public function pieces(){
+/*    public function pieces(){
         return $this->hasMany(Piece::class);
-    }
+    }*/
 
 //
 //    public function metalItems()

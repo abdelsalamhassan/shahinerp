@@ -139,6 +139,7 @@
                                                     <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </a>
+
                                                     @if($item->saved_at)
                                                     <a href="{{route('deliveries.printDelivery', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-print"></i>
@@ -169,13 +170,13 @@
             $('body').on('click','button.frm_del_vtype_submit',function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: "{{__('production::production.delete_query')}}",
+                    text: "{{__('production::production.delete_body')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: "{{__('production::production.delete_element')}}",
+                    cancelButtonText: "{{__('production::production.cancel')}}",
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
