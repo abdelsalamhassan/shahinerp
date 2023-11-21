@@ -25,7 +25,7 @@ class LengthsController extends Controller
             abort(403);
         }
         $pageTitle= __('production::production.all_lengths');
-        $lengths= Length::with(['user']);
+        $lengths= Length::with(['user'])->select('lengths.*');
         if($request->ajax()){
             return DataTables::of($lengths)
                 ->addColumn('options',function ($row){

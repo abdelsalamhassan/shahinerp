@@ -27,7 +27,7 @@ class ProfileNamesController extends Controller
         }
 
         $pageTitle= __('production::production.profile_name');
-        $profileNames= ProfileName::with(['user']);
+        $profileNames= ProfileName::with(['user'])->select('profile_names.*');
         if($request->ajax()){
             return DataTables::of($profileNames)
                 ->addColumn('options',function ($row){

@@ -36,7 +36,7 @@ class PartListFileController extends Controller
             abort(403);
         }
         $pageTitle = __('production::production.all_ami_part_list_files');
-        $dataFiles = PartListFile::with(['user', 'building.zone.job.contract']);
+        $dataFiles = PartListFile::with(['user', 'building.zone.job.contract'])->select('part_list_files.*');
         $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
         if ($request->ajax()) {
             return DataTables::of($dataFiles)

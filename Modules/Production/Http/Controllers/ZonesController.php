@@ -35,6 +35,7 @@ class ZonesController extends Controller
         if($isSystemAdmin){
             $zones->withTrashed();
         }
+        $zones->select('zones.*');
         if($request->ajax()){
             return DataTables::of($zones)
                 ->addColumn('options',function ($row){

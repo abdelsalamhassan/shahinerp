@@ -44,7 +44,7 @@ class TeklaFilesController extends Controller
             abort(403);
         }
         $pageTitle        = __('production::production.AMI Assembly List Files');
-        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building']);
+        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building'])->select('tekla_files.*');
         $strumisContracts = Contract::latest()->get();
         $lang             = app()->getLocale();
         if(request()->ajax()){
@@ -335,8 +335,5 @@ class TeklaFilesController extends Controller
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
-
     }
-
-
 }

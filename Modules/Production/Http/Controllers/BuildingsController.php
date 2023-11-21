@@ -36,6 +36,7 @@ class BuildingsController extends Controller
         if($isSystemAdmin){
             $buildings->withTrashed();
         }
+        $buildings->select('buildings.*');
         if(request()->ajax()){
             return DataTables::of($buildings)
                 ->addColumn('tbl_options' , function ($building){

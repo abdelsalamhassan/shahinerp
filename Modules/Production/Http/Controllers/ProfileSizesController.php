@@ -24,7 +24,7 @@ class ProfileSizesController extends Controller
             abort(403);
         }
         $pageTitle     = __('production::production.All Profile Size');
-        $profileSizes  = ProfileSize::latest()->with('user')->get();
+        $profileSizes  = ProfileSize::latest()->with('user')->select('profile_sizes.*');
         $lang          = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($profileSizes)
@@ -65,7 +65,7 @@ class ProfileSizesController extends Controller
                 'name'       =>$request->name,
                 'created_by' => auth()->user()->id
             ]);
-    
+
             if ($profileSize) {
                 return response()->json([
                     'success'   => true,
@@ -91,7 +91,6 @@ class ProfileSizesController extends Controller
                 'message'   => __('production::production.adding_failed'),
             ],500);
         }
-       
     }
     /**
      * Show the form for editing the specified resource.
@@ -206,7 +205,5 @@ class ProfileSizesController extends Controller
                 'message'   => __('production::production.delete_failed'),
             ],500);
         }
-        
-       
     }
 }
