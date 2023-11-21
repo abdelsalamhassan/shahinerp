@@ -27,13 +27,13 @@ class BuildingPartController extends Controller
         if (!Auth::user()->hasPermission('Building Parts', 'Read')) {
         abort(403);
     }
-        $pageTitle    = __('Parts');
+        $pageTitle    = __('production::production.parts');
         $jobs         = Job::all();
         $parts        = BuildingPart::with('building.zone.job.contract','profileSize', 'length','grade' , 'user')->select('building_parts.*');
         $profileSizes = ProfileSize::all();
         $lengths      = Length::all();
         $grades       = Grade::all();
-        $lang       = app()->getLocale();
+        $lang         = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($parts)
                 ->addColumn('tbl_options' , function ($part){
@@ -110,14 +110,14 @@ class BuildingPartController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been added successfully'),
+                    'message'   => __('production::production.added_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => __('production::production.Adding has been failed'),
+                    'message'   => __('production::production.adding_failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -126,7 +126,7 @@ class BuildingPartController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occurred, kindly contact system admin'],
-                'message'   => __('Failed Adding New Part'),
+                'message'   => __('production::production.Failed_Adding_Part'),
             ],500);
         }
 
@@ -209,14 +209,14 @@ class BuildingPartController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('Record has been updated successfully'),
+                    'message'   => __('production::production.updated_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => __('Failed To Update Part'),
+                    'message'   => __('production::production.Failed_Update_Part'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -225,7 +225,7 @@ class BuildingPartController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occurred, kindly contact system admin'],
-                'message'   => __('Failed Edit Part'),
+                'message'   => __('production::production.Failed_Update_Part'),
             ],500);
         }
     }
@@ -249,7 +249,7 @@ class BuildingPartController extends Controller
             return response()->json([
                 'success' => false,
                 'status' => 500,
-                'message' => __('Some pieces have already passed preparation phase'),
+                'message' => __('production::production.passed_preparation'),
             ], 500);
         }
         try{
@@ -258,14 +258,14 @@ class BuildingPartController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  __('production::production.Record has been deleted successfully'),
+                    'message'   =>  __('production::production.deleted_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => __('Can not delete this item it is already in use'),
+                    'message'   => __('production::production.Can not delete this item it is already in use'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -274,7 +274,7 @@ class BuildingPartController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occurred, kindly contact system admin'],
-                'message'   => __('Cannot delete this item '),
+                'message'   => __('production::production.Cannot_delete'),
             ],500);
         }
 

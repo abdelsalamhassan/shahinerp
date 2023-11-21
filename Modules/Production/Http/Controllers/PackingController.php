@@ -47,7 +47,7 @@ class PackingController extends Controller
             'packing_note_number'   => 'required|integer|unique:packings',
             'packing_date'          => 'required|date|before_or_equal:today',
             'notes'                 => 'nullable',
-            'packing_attachment'    => 'required|file',
+            'packing_attachment'    => 'sometimes|required|file',
         ]);
 
         $job = Job::with('contract')->find($request->job_id);
@@ -55,15 +55,19 @@ class PackingController extends Controller
         if(!$invProj){
             return back()->withErrors(['error'=>'Project is not available on store projects']);
         }
-        $filePath = $request->file('packing_attachment')->store('production/packing');
+
         $nextID = Packing::max('id')+1;
         $packing = new Packing();
+        if ($request->hasFile('packing_attachment')){
+            $filePath = $request->file('packing_attachment')->store('production/packing');
+            $packing->packing_attachment  = $filePath;
+        }
         $packing->packing_barcode     = 'PACK'.str_pad($nextID,10,'0',STR_PAD_LEFT);
         $packing->job_id              = $request->job_id;
         $packing->packing_note_number = $request->packing_note_number;
         $packing->packing_date        = $request->packing_date;
         $packing->notes               = $request->notes;
-        $packing->packing_attachment  = $filePath;
+
         $packing->created_by          = Auth::id();
 
         if($packing->save()){
@@ -116,22 +120,28 @@ class PackingController extends Controller
         }
         $request->validate([
             'building_id'        => 'required|integer|exists:buildings,id',
+            'mark_id'            => 'integer|exists:piece_marks,id',
         ]);
 
-        $showPieace = Piece::with(['mark.profileName','mark.profileSize','mark.length'])->whereHas('mark' , function($query) use($request){
-            $query->where('building_id' , $request->building_id);
+        $showPieace = Piece::with(['mark.profileName', 'mark.profileSize', 'mark.length'])->whereHas('mark', function ($query) use ($request) {
+            if ($request->mark_id){
+                $query->where('building_id', $request->building_id)->where('id', $request->mark_id);
+            }else
+            {
+                $query->where('building_id', $request->building_id);
+            }
         })
-//            ->where('status_id',6)
-            ->where(['status_id' => Status::where('name','Packing')->first()->id])
-            ->where(function($query){
-                $query->whereNull('packing_qc_status_id')->orWhere('packing_qc_status_id','!=',2);
+            ->where(['status_id' => Status::where('name', 'Packing')->first()->id])
+            ->where(function ($query) {
+                $query->whereNull('packing_qc_status_id')->orWhere('packing_qc_status_id', '!=', 2);
             })
-            ->where(function($qq){
-                $qq->whereDoesntHave('packing',function($query){
+            ->where(function ($qq) {
+                $qq->whereDoesntHave('packing', function ($query) {
                     $query->whereNull('saved_at');
                 })/*->orWhereHas('piecesRetrieves.retrieve' , function($query){
                     $query->whereNotNull('saved_at');
-                })*/;
+                })*/
+                ;
             })->get();
         return response()->json( $showPieace );
     }
@@ -285,7 +295,7 @@ class PackingController extends Controller
 
     public function saveSandwichPanel(Request $request, Packing $packing)
     {
-        if ( !Auth::user()->hasPermission('Packing Accessory', 'Create')) {
+        if ( !Auth::user()->hasPermission('Packing Sandwich Panel', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -331,7 +341,7 @@ class PackingController extends Controller
 
     public function deleteSandwichPanel(Packing $packing, $id)
     {
-        if ( !Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
+        if ( !Auth::user()->hasPermission('Packing Sandwich Panel', 'Delete')) {
             abort(403);
         }
         if ($packing->created_by != Auth()->id()) {

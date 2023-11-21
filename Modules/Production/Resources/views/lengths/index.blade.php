@@ -65,7 +65,7 @@
                                             @csrf
                                             <input type="hidden" name="length_id" id="length_id" class="form-control">
                                             <div class="row">
-                                                <div class="form-group col-md-4">
+                                                <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('production::production.value')}}</label>
                                                     <input type="text" id="value" name="value"
                                                            value="{{old('value')}}" class="form-control"
@@ -80,8 +80,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn" form="lengthForm" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                    <button type="submit" id="saveBtn" form="lengthForm" style="width: 120px;height: 40px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="button" class="btn btn-default" style="width: 90px;height: 40px;" data-dismiss="modal">{{__('production::production.close')}}</button>
                 </div>
             </div>
         </div>
