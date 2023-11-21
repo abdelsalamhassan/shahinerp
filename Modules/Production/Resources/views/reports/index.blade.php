@@ -90,13 +90,26 @@
                                                             <input type='text' name="end_date" class="form-control"
                                                                    placeholder="{{__('maintenance::maintenance.report_end_date')}}"
                                                                    required/>
-                                                            <span class="input-group-addon"><span
-                                                                    class="glyphicon glyphicon-calendar"></span></span>
+                                                            <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
                                                         </div>
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-2">
+
+                                                <div class="col-sm-4">
+                                                    <div class='col-sm-4'>
+                                                        <div class="form-group">
+                                                            <div class="checkbox checkbox-success">
+                                                                <input id="checkbox3" type="checkbox" name="export_xls">
+                                                                <label for="checkbox3">
+                                                                    <span class="fa fa-file-excel-o" style="font-size: larger;color: chocolate">
+                                                                        {{__('maintenance::maintenance.excel')}}
+                                                                    </span>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
                                                     <div class="form-group">
                                                         <button
                                                             class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
@@ -107,24 +120,6 @@
                                                 </div>
                                             </div>
                                             <br/>
-                                            <div class="row">
-                                                {{--                                                <div class='col-sm-12'>--}}
-                                                {{--                                                    <div class="form-group">--}}
-                                                {{--                                                        <div class="checkbox checkbox-danger">--}}
-                                                {{--                                                            <input type="checkbox" name="export_xls" value='true'>--}}
-                                                {{--                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> {{__('maintenance::maintenance.excel')}}</span></label>--}}
-                                                {{--                                                        </div>--}}
-                                                {{--                                                    </div>--}}
-                                                {{--                                                    <div class="form-group">--}}
-                                                {{--                                                        <div class="checkbox checkbox-danger">--}}
-                                                {{--                                                            <input type="checkbox" id="check_total_qc"--}}
-                                                {{--                                                                   name="check_total_qc"--}}
-                                                {{--                                                                   value="1">--}}
-                                                {{--                                                            <label for="check_total_qc"> {{__('maintenance::maintenance.total_report')}} </label>--}}
-                                                {{--                                                        </div>--}}
-                                                {{--                                                    </div>--}}
-                                                {{--                                                </div>--}}
-                                            </div>
                                             <br>
                                             <!--------------------------------------------------------------------------------->
 
@@ -206,7 +201,7 @@
                                                         </button>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </>
                                             <br/>
                                             <div class="row">
                                                 {{--                                                <div class='col-sm-12'>--}}

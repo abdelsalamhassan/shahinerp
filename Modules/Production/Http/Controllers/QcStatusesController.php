@@ -20,8 +20,9 @@ class QcStatusesController extends Controller
         if (!Auth::user()->hasPermission('Qc Statuses', 'Read') && !Auth::user()->hasPermission('Qc Statuses', 'Create')) {
             abort(403);
         }
-        $pageTitle = "Qc Statuses";
-        $qcstatuses = QcStatus::all();
+        $pageTitle = __('production::production.Qc_Statuses');
+        $qcstatuses =  QcStatus::all();
+
         return view('production::qcstatuses.index' , compact('pageTitle' , 'qcstatuses'));
     }
 
@@ -106,13 +107,16 @@ class QcStatusesController extends Controller
         if (!Auth::user()->hasPermission('Qc Statuses', 'Delete')) {
             abort(403);
         }
-        $qcstatuse = QcStatus::findOrFail($id);
-        $pieceMarks = $qcstatuse->pieces;
+        $qcstatus = QcStatus::findOrFail($id);
+        /*$pieceMarks = $qcstatuse->pieces;
         if(count( $pieceMarks))
         {
             return back()->withErrors(['Error'=>"Cannot Delete Statuses With Existsing Pieces"]);
+        }*/
+        if($qcstatus->delete()){
+            return back()->with(['success_msg'=>'Status has been deleted successfully']);
+        }else{
+            return back()->withErrors(['error'=>'Failed to delete this ststus']);
         }
-        $qcstatuse->delete();
-        return back()->with(['success_msg'=>'Status has been deleted successfully']);
     }
 }

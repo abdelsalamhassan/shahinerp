@@ -103,7 +103,7 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => $duplicate->trashed()?__('Cannot re add a removed foreman kindly contact system admin'):__('you already added this Foreman before'),
+                'message'   => $duplicate->trashed()?__('production::production.Cannot re add a removed foreman kindly contact system admin'):__('production::production.you already added this Foreman before'),
             ],500);
         }
 
@@ -181,7 +181,7 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 500,
                  'errors'    => [],
-                'message'   => __('You have no change to be applied to Foreman'),
+                'message'   => __('production::production.You have no change to be applied to Foreman'),
             ],500);
         }
 
@@ -192,7 +192,7 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 500,
                  'errors'    => [],
-                'message'   => __('you already added that Foreman before'),
+                'message'   => __('production::production.you already added that Foreman before'),
             ],500);
         }
         DB::beginTransaction();
@@ -241,7 +241,7 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 500,
                  'errors'    => [],
-                'message'   => __('Foreman not Found'),
+                'message'   => __('production::production.Foreman not Found'),
             ],500);
         }
         try {
@@ -265,7 +265,8 @@ class FormenController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
     }
@@ -281,7 +282,7 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 500,
                  'errors'    => [],
-                'message'   => __('Deleted foreman not found'),
+                'message'   => __('production::production.Deleted foreman not found'),
             ],500);
         }
         try {
@@ -290,14 +291,14 @@ class FormenController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  __(' Deleted foreman has been restored successfully'),
+                    'message'   =>  __('production::production.Deleted foreman has been restored successfully'),
                 ],200);
             }else {
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => __('Failed to restore deleted foreman'),
+                    'message'   => __('production::production.Failed to restore deleted foreman'),
                 ],400);
             }
         }catch (\Throwable $e){
@@ -305,7 +306,8 @@ class FormenController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
     }
@@ -318,7 +320,7 @@ class FormenController extends Controller
                 'success'   => false,
                 'status'    => 404,
                 'errors'    => ['Error'],
-                'message'   => __('User is not a foreman or has no assigned areas'),
+                'message'   => __('production::production.User is not a foreman or has no assigned areas'),
             ],404);
         }
 

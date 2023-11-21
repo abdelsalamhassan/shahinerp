@@ -179,9 +179,10 @@
         <div class="form-group col-md-2">
             <div class="form-actions">
                 <div class="form-group mt-30 mr-30">
-                    <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                    <button type="submit" style="height: 40px; width: 120px;" class="btn btn-primary btn-icon btn-icon-anim">
                         <span>{{__('production::production.add_data')}}</span>&nbsp;<i class="fa fa-upload"></i>
                     </button>
+                    {{--<button type="button" class="btn btn-default" style="height: 40px; width: 90px;" data-dismiss="modal">{{__('production::production.close')}}</button>--}}
                 </div>
             </div>
         </div>

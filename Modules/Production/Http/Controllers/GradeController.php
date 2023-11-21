@@ -22,7 +22,7 @@ class GradeController extends Controller
             abort(403);
         }
         $pageTitle = __('production::production.All Grades');
-        $grades = Grade::with('user');
+        $grades = Grade::with('user')->select('grades.*');
         $lang      = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($grades)

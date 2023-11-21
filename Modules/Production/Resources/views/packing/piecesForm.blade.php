@@ -17,6 +17,11 @@
             <select  class="select2" required name="building_id" id="building_id">
             </select>
         </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Piece Mark')}}</label>
+            <select  class="select2 optional"  name="mark_id" id="mark_id">
+            </select>
+        </div>
         <div class="form-group col-md-2">
             <button type="submit" class="btn btn-primary btn-icon-anim mt-30">{{__('production::production.Show')}}</button>
         </div>
@@ -30,7 +35,7 @@
         <div class="col-md-12">
             <div class="table-wrap hide" id="packing_pieces_div">
                 <div class="table-responsive">
-                    <table class="table table-condensed table-hover table-bordered display txt-center" >
+                    <table id="packing_pieces_table" class="table table-condensed table-hover table-bordered display txt-center" >
                         <thead class="bg-primary txt-light">
                         <tr>
                             <th>#</th>

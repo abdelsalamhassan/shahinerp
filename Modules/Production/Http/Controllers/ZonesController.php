@@ -35,6 +35,7 @@ class ZonesController extends Controller
         if($isSystemAdmin){
             $zones->withTrashed();
         }
+        $zones->select('zones.*');
         if($request->ajax()){
             return DataTables::of($zones)
                 ->addColumn('options',function ($row){
@@ -92,7 +93,7 @@ class ZonesController extends Controller
            return response()->json([
                'success'   => false,
                'status'    => 500,
-               'message'   =>  $duplicate->trashed()?__('Cannot re add a removed zone, kindly contact system admin'):'You already added this zone before, for this Job',
+               'message'   =>  $duplicate->trashed()?__('production::production.cannot re add a removed zone, kindly contact system admin'):__('production::production.you already added this zone before, for this Job'),
            ],500);
         }
         try {
@@ -164,7 +165,7 @@ class ZonesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   =>  __('You have no changes to be applied to zone'),
+                'message'   =>  __('production::production.you have no changes to be applied to zone'),
             ],500);
 
         }
@@ -176,7 +177,7 @@ class ZonesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   =>  __('You already added this zone before.'),
+                'message'   =>  __('production::production.you already added this zone before.'),
             ],500);
         }
 
@@ -226,7 +227,7 @@ class ZonesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => __('Zone not Found'),
+                'message'   => __('production::production.zone not Found'),
             ],500);
         }
         $buildings = $zone->buildings;
@@ -234,7 +235,7 @@ class ZonesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => __('Cannot delete Zone with existing buildings'),
+                'message'   => __('production::production.can not delete Zone with existing buildings'),
             ],500);
         }
          try {
@@ -258,7 +259,8 @@ class ZonesController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'errors'    => [__('production::production.unexpected error occured, kindly contact system admin')],
+                    'message'    => __('production::production.unexpected error occured, kindly contact system admin'),
                 ],500);
             }
         }
@@ -286,7 +288,7 @@ class ZonesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('Deleted job not found'),
+                'message'   => __('production::production.deleted zone not found'),
             ],500);
         }
         try {
@@ -295,14 +297,14 @@ class ZonesController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  __(' Deleted job has been restored successfully'),
+                    'message'   =>  __('production::production.deleted zone has been restored successfully'),
                 ],200);
             }else {
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [],
-                    'message'   => __('Failed to restore deleted job'),
+                    'message'   => __('production::production.failed to restore deleted zone'),
                 ],400);
             }
         }catch (\Throwable $e){
@@ -310,7 +312,8 @@ class ZonesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
     }
