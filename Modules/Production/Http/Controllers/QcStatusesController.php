@@ -107,11 +107,11 @@ class QcStatusesController extends Controller
             abort(403);
         }
         $qcstatuse = QcStatus::findOrFail($id);
-        $pieceMarks = $qcstatuse->pieces;
+        /*$pieceMarks = $qcstatuse->pieces;
         if(count( $pieceMarks))
         {
             return back()->withErrors(['Error'=>"Cannot Delete Statuses With Existsing Pieces"]);
-        }
+        }*/
         $qcstatuse->delete();
         return back()->with(['success_msg'=>'Status has been deleted successfully']);
     }

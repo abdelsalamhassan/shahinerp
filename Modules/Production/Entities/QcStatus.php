@@ -15,8 +15,9 @@ class QcStatus extends Model
     //protected $fillable = [];
     use SoftDeletes;
     protected $guarded = [];
-    public function __construct()
+    public function __construct(array $attributes = [])
     {
+        parent::__construct($attributes);
         $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
     }
 
