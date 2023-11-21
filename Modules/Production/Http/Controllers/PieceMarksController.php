@@ -144,9 +144,10 @@ class PieceMarksController extends Controller
             return response()->json([
                 'success' => false,
                 'status' => 500,
-                'errors' => __('production::production.unexpected error occured, kindly contact system admin'),
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ], 500);
-        }
+    }
     }
     /**
      * Show the form for editing the specified resource.
@@ -224,7 +225,8 @@ class PieceMarksController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
+                    'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                    'message' => __('production::production.unexpected error occured, kindly contact system admin'),
                 ],500);
             }
     }
