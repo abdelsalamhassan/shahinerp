@@ -43,8 +43,8 @@ class TeklaFilesController extends Controller
         if (!Auth::user()->hasPermission('Tekla Files', 'Read') && !Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
-        $pageTitle        = 'AMI Assembly List Files';
-        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building']);
+        $pageTitle        = __('production::production.AMI Assembly List Files');
+        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building'])->select('tekla_files.*');
         $strumisContracts = Contract::latest()->get();
         $lang             = app()->getLocale();
         if(request()->ajax()){
@@ -93,7 +93,7 @@ class TeklaFilesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Failed To Store Data File',
+                'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
         $excelData = Excel::toArray(new RowsImport,$filePath,null, \Maatwebsite\Excel\Excel::XLSX);
@@ -102,7 +102,7 @@ class TeklaFilesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Wrong Structure, empty File, multiple sheets or file error found',
+                'message'   => __('production::production.Wrong Structure, empty File, multiple sheets or file error found'),
             ],500);
         }
         $date       = Date::excelToDateTimeObject($excelData[0][1][7]);
@@ -112,7 +112,7 @@ class TeklaFilesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Job Number Mismatch',
+                'message'   => __('production::production.Job Number Mismatch'),
             ],500);
         }
 
@@ -335,8 +335,5 @@ class TeklaFilesController extends Controller
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
-
     }
-
-
 }

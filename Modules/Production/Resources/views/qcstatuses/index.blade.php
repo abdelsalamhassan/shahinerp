@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Insert Quality Statuses</h6>
+                        <h6 class="panel-title txt-dark"> {{__('production::production.insert_quality_statuses')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -41,11 +41,11 @@
 
     <!-- DataTable Row -->
     <div class="row">
-        <div class="col-sm-12">"
+        <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">All Jobs</h6>
+                        <h6 class="panel-title txt-dark">{{__('production::production.All_Status')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -58,10 +58,10 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>Status Name Ar</th>
-                                        <th>status Name En</th>
-                                        <th>Created By</th>
-                                        <th>Options</th>
+                                        <th>{{__('production::production.Status_Name_Ar')}}</th>
+                                        <th>{{__('production::production.status_Name_En')}}</th>
+                                        <th>{{__('production::production.created_by')}}</th>
+                                        <th>{{__('production::production.Options')}}</th>
                                         {{-- <th>Created At</th>
                                         <th>Updated At</th> --}}
                                     </tr>
@@ -110,13 +110,13 @@
             $('button.frm_del_vtype_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: "{{__('production::production.delete_query')}}",
+                    text: "{{__('production::production.delete_body')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: "{{__('production::production.delete_element')}}",
+                    cancelButtonText: "{{__('production::production.cancel')}}",
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
