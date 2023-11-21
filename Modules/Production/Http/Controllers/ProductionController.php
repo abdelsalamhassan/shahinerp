@@ -138,7 +138,7 @@ class ProductionController extends Controller
                 $preparationQB = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
                 $fitupQB = (clone $acceptedPieces)/*->where('is_fitup', 1)*/->where('status_id', '>', 2)->select($colsArray);
                 $weldingQB = (clone $acceptedPieces)->where('status_id', '>', 3)->select($colsArray);
-                $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)->orWhere('is_preGalvanized', 1)->where('status_id', '>', 4)->select($colsArray);
+                $galvanizedQB = (clone $acceptedPieces)/*->where('is_galvanized', 1)->orWhere('is_preGalvanized', 1)*/->where('status_id', '>', 4)->select($colsArray);
                 $paintQB = (clone $acceptedPieces)/*->where('is_painted', 1)*/->where('status_id', '>', 5)->select($colsArray);
                 $packingQB = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
                 $storingQB = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);

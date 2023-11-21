@@ -122,21 +122,29 @@ class PackingController extends Controller
             'building_id'        => 'required|integer|exists:buildings,id',
         ]);
 
-        $showPieace = Piece::with(['mark.profileName','mark.profileSize','mark.length'])->whereHas('mark' , function($query) use($request){
-            $query->where('building_id' , $request->building_id);
+
+        $showPieace = Piece::with(['mark.profileName', 'mark.profileSize', 'mark.length'])->whereHas('mark', function ($query) use ($request) {
+            if ($request->mark_id){
+                $query->where('building_id', $request->building_id)->where('id', $request->mark_id);
+            }else
+            {
+                $query->where('building_id', $request->building_id);
+            }
         })
-//            ->where('status_id',6)
-            ->where(['status_id' => Status::where('name','Packing')->first()->id])
-            ->where(function($query){
-                $query->whereNull('packing_qc_status_id')->orWhere('packing_qc_status_id','!=',2);
+            ->where(['status_id' => Status::where('name', 'Packing')->first()->id])
+            ->where(function ($query) {
+                $query->whereNull('packing_qc_status_id')->orWhere('packing_qc_status_id', '!=', 2);
             })
-            ->where(function($qq){
-                $qq->whereDoesntHave('packing',function($query){
+            ->where(function ($qq) {
+                $qq->whereDoesntHave('packing', function ($query) {
                     $query->whereNull('saved_at');
                 })/*->orWhereHas('piecesRetrieves.retrieve' , function($query){
                     $query->whereNotNull('saved_at');
-                })*/;
+                })*/
+                ;
             })->get();
+
+
         return response()->json( $showPieace );
     }
 
