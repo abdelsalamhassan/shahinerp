@@ -36,7 +36,7 @@ class PartListFileController extends Controller
             abort(403);
         }
         $pageTitle = __('production::production.all_ami_part_list_files');
-        $dataFiles = PartListFile::with(['user', 'building.zone.job.contract']);
+        $dataFiles = PartListFile::with(['user', 'building.zone.job.contract'])->select('part_list_files.*');
         $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
         if ($request->ajax()) {
             return DataTables::of($dataFiles)
@@ -99,7 +99,7 @@ class PartListFileController extends Controller
             $fp = new \SplFileObject($path);
             $fp->seek(13);
             while (!$fp->eof()) {
-                $row = $fp->current();
+                $row = trim($fp->current());
                 if (
                     stripos($row, 'AL SHAHIN CO. FOR METAL INDUSTRIES LTD.') === false && stripos($row, 'P.O. BOX 99 RIYADH 11383, SAUDI ARABIA') === false &&
                     stripos($row, 'ASSEMBLY PART LIST') === false && stripos($row, '...........') === false &&

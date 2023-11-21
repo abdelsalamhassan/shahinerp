@@ -12,7 +12,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">الملفات الموردة</h6>
+                        <h6 class="panel-title txt-dark">{{__('production::production.Imported_files')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#teklaFileModal" >
@@ -262,13 +262,13 @@
         e.preventDefault();
         var clickedButton = $(this);
         swal({
-            title: "هل تريد حقا حذف العنصر ؟",
-            text: "سيتم حذف العنصر نهائيا من النظام",
+            title: "{{__('production::production.delete_query')}}",
+            text: "{{__('production::production.delete_body')}}",
             type: "warning",
             showCancelButton: true,
             dangerMode: true,
-            confirmButtonText: "حذف العنصر",
-            cancelButtonText: "إلغاء",
+            confirmButtonText: "{{__('production::production.delete_element')}}",
+            cancelButtonText: "{{__('production::production.cancel')}}",
             closeOnConfirm: false
         }, function (isConfirmed) {
             if (isConfirmed) {
