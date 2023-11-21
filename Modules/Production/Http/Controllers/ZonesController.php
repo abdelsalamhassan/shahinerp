@@ -260,7 +260,7 @@ class ZonesController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [__('production::production.unexpected error occured, kindly contact system admin')],
-                    'message'    => [__('production::production.unexpected error occured, kindly contact system admin')],
+                    'message'    => __('production::production.unexpected error occured, kindly contact system admin'),
                 ],500);
             }
         }
