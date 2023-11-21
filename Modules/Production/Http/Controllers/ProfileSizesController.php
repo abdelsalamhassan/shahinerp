@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -15,7 +16,7 @@ class ProfileSizesController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse
      */
     public function index()
     {
@@ -86,11 +87,10 @@ class ProfileSizesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
                 'message'   => __('production::production.adding_failed'),
             ],500);
         }
-
     }
     /**
      * Show the form for editing the specified resource.
@@ -102,7 +102,7 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Update')) {
             abort(403);
         }
-        $pageTitle = "profile Size";
+        $pageTitle = __('production::production.Profile Size');
         $profileSize = profileSize::findOrFail($request->id);
         return response()->json($profileSize);
     }
@@ -164,9 +164,6 @@ class ProfileSizesController extends Controller
         }
     }
 
-
-
-
     /**
      * Remove the specified resource from storage.
      * @param int $id
@@ -208,7 +205,5 @@ class ProfileSizesController extends Controller
                 'message'   => __('production::production.delete_failed'),
             ],500);
         }
-
-
     }
 }

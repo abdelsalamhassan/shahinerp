@@ -41,6 +41,7 @@
     'Customer Name'         => 'اسم العميل',
     'Select Project'        => 'اختر المشروع',
 
+
     ///////////Building//////////////////
     'All Buildings'                   => 'كل المبانى',
     'Add Building'                    => 'اضف المبنى',
@@ -51,6 +52,8 @@
     'Building'                        => 'المبنى',
     'Cannot_readd_removed_building'   => 'لا يمكن اعاده مبنى تمت حذفه يرجى الاتصال بمسؤول النظام',
     'building_exists'                 => 'Building already exists',
+    'cannot re add a removed Building, kindly contact system admin' => 'لا يمكن اعادة اضافة مبنى تم حذفة بالفعل,الرجاء التواصل مع نظام الادمن',
+    'you already added this Building before' => 'تم اضافة هذا المبنى من قبل',
 
 
 
@@ -115,6 +118,12 @@
     'update_failed'                     => 'فشلت عملية التعديل',
     'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
     'delete_failed'                     => 'فشلت عملية الحذف',
+      'do you want to delete this record'                      => 'هل تريد حقا حذف العنصر ؟',
+      'this Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+      'unexpected error occured, kindly contact system admin'        => 'خطأ غير متوقع,الرجاء التواصل مع نظام الأدمن',
+      'delete Record'                                          => 'حذف العنصر',
+      'Yes'                                                 => 'نعم',
+      'No'                                                 => 'لا',
 
 
       //Retrieve
@@ -143,7 +152,31 @@
     'all_retrieves' => 'كل المرتجعات',
     'expected_weight' => 'وزن الحموله المتوقع',
     'actual_weight' => 'وزن الحموله الفعلى',
-    'notes' => 'ملاحظات',
+    'notes'         => 'ملاحظات',
+    'Failed To Store Retrieve File'          => 'فشلت عملية تخزين ملف المرتجع',
+    'You already added this retrieve before' => 'لقد تم اضافة هذا المرتجع بالفعل',
+    'Retrieve has been created successfully' => 'تم اضافة المرتجع بنجاح',
+    'Failed to create Retrieve'              => 'فشلت عملية اضافة المرتجع',
+    'Can not Edit saved Retrieve'              => 'لا يمكن تعديل مرتجع تم حفظة',
+    'Can not update saved Retrieve'              => 'لا يمكن تحديث مرتجع تم حفظة',
+    'you Can not Update this Retrieve'              => 'ليس لديك الصلاحية لتعديل هذا المرتجع',
+    'You have no changes to be applied to this Retrieve'=> ' لم تقم بعمل أى تعديلات على هذا المرتجع',
+    'You already added this Retrieve before'=> 'لقد قمت باضافة هذا المرتجع من قبل',
+    'Retrieve has been updated successfully'=> 'تم تعديل المرتجع بنجاح',
+    'Failed To Update Retrieve'=> 'فشلت عملية تعديل المرتجع',
+    'Can not Delete Saved Retrieve'=> 'لا يمكن حذف مرتجع تم حفظة',
+    'Retrieve has been deleted successfully'=> 'تم حذف المرتجع بنجاح',
+    'Failed to delete Retrieve'=> 'فشلت عملية حذف المرتجع',
+    'You can not delete item that you did not create'=> 'لا يمكنك حذف عنصر لم تقم بادخالة',
+    'Retrieve has been saved already'=> 'المرتجع محفوظ بالفعل',
+    'Accessory Items must be accepted by QC to save retrieve'=> 'يجب أن يتم الموافقة علي الملحقات من قبل مهندس الجودة ليتم حفظ المرتجع',
+    'Sandwich Panels  must be accepted by QC to save retrieve'=>'يجب أن يتم الموافقة علي ألواح العزل من قبل مهندس الجودة ليتم حفظ المرتجع',
+    'Can not save retrieve with Empty Pieces'=>'لا يمكن حفظ مرتجع ليس له قطع',
+    'Cannot save retrieve with non accepted pieces'=>'لا يمكن حفظ مرتجع يوجد به قطع غير مقبولة',
+    'Failed To Save Retrieve'=>'فشلت عملية حفظ المرتجع',
+    'Retrieve has been Saved successfully'=>'تم حفظ المرتجع بنجاح',
+    'you Cannot print this Retrieve'=>'لا يمكنك طباعة هذا المرتجع',
+    'You Must Save This Retrieve First,Before Printing it'=>'يجب عليك حفظ المرتجع أولا قبل عمل طباعة له',
 
     //PiecesRetrieve
     'piecesRetrieves' => 'القطع المرتجعه',
@@ -163,6 +196,16 @@
     'building' => 'المبنى',
     'return_qc' => 'فحص ال QC',
     'add_piecesRetrieve' => 'اضف القطع',
+    'There is no Pieces available to retrieve' => 'لا توجد قطع متاحة فى المرتجع',
+    'You cannot add a piece to a Return that has already been saved' => 'لا يمكنك اضافة قطعة الى مرتجع تم حفظة بالفعل',
+    'you cannot Create new PieceRetrieve'                            => 'لا يمكنك اضافة  قطع مرتجع جديد',
+    'Some pieces do not exist or pieces already added to retrieve'  => 'بعض القطع غير موجودة أو تم اضافة القطع بالفعل الى المرتجع',
+    'Retrieve Pieces has been created successfully'                 => 'تم اضافة قطع المرتجع بنجاح',
+    'Failed to create Retrieve Pieces'                              => 'فشلت عملية اضافة قطع المرتجع',
+    'You cannot delete a piece in a saved Return'                 => 'لا يمكنك حذف قطعة موجودة فى مرتجع محفوظ بالفعل',
+    'you Cannot Delete this Retrieve Pieces'                      => 'لا يمكنك حذف قطع المرتجع',
+    'Retrieve Pieces has been deleted successfully'                 => 'تم حذف قطع المرتجع بنجاح',
+    'Failed to delete Retrieve Pieces'                              => 'فشلت عملية حذف قطع المرتجع',
 
 
       //lengths
@@ -172,18 +215,40 @@
       'edit_length'       => 'تغيير الطول',
 
 
+      //////////////// Jobs ///////////////////////////////////////////////////////////////
+      'Cannot re add a removed job, kindly contact system admin'     => 'لا يمكن اعادة اضافة مشروع تم حذفة بالفعل',
+      'You have no changes to be applied to job'        => 'لم تقم بأى تعديل على المشروع',
+      'Cannot delete Job with existing zones'        => 'لا يمكن حذف مشروع مرتبط بمناطق مستخدمة',
+      'deleted job not found'        => 'لا يوجد مشروع تم حذفه من قبل',
+      'deleted job has been restored successfully'        => 'تم ارجاع المشروع الذى تم حذفه بنجاح',
+      'failed to restore deleted job'        => 'فشلت عملية اعاده المشروع الذى تم حذفه',
+
+
+
       //Zones
-      'all_zones' =>'جميع المناطق',
-      'name' => 'المنطقه',
+      'all_zones'       =>'جميع المناطق',
+      'name'            => 'المنطقه',
       'adding_new_zone' => 'اضافة منطقه جديده',
       'edit_zone'       => 'تغيير المنطقه',
+      'cannot re add a removed zone, kindly contact system admin'  => 'لا يمكن اعادة اضافة منطقة محذوفة من قبل,الرجاء التواصل مع نظام الادمن',
+      'you already added this zone before, for this Job'       => 'تم اضافة هذة المنطقة الى المشروع من قبل',
+      'you have no changes to be applied to zone'       => 'لم تقم بعمل أى تغييرات على المنطقة',
+      'you already added this zone before'            => 'تم اضافة هذة المنطقة من قبل',
+      'zone not Found'                                => 'هذه المنطقة غير موجودة',
+      'can not delete Zone with existing buildings'   => 'لا يمكن حذف منطقة لها مبانى بالفعل',
+      'deleted zone not found'   => 'لا يوجد منطقة تم حذفها من قبل',
+      'deleted zone has been restored successfully'   => 'تم ارجاع المنطقة الذى تم حذفها بنجاح',
+      'failed to restore deleted zone'   => 'فشلت عملية اعادة المنطقة التى تم حذفها',
 
 
       //ProfileName
-      'all_profileNames' =>'جميع اسماءالمواد',
-      'add_new_profileName' => 'اضافة ماده جديده',
-      'profile_name' => 'اسم الماده',
-      'edit_profileName'       => 'تغيير اسم الماده',
+      'all_profileNames'                                        =>'جميع أسماءالمواد',
+      'add_new_profileName'                                     => 'اضافة مادة جديدة',
+      'profile_name'                                            => 'اسم المادة',
+      'edit_profileName'                                        => 'تغيير اسم المادة',
+      'You have no changes to be applied to ProfileName'        => 'لم تقم بعمل أى تغييرات على هذة المادة',
+      'You already added this ProfileName before'               => 'لقد قمت باضافة اسم المادة من قبل',
+      'ProfileName not Found'                                   => 'هذة المادة غير موجودة',
 
       //PieceMarks
       'all_pieceMarks'    => 'جميع ارقام القطع',
@@ -200,6 +265,14 @@
       'painting'    => 'دهان',
       'galvanization'    => 'جلفنه',
       'fit-Up'    => 'تصنيع',
+      'this PieceMark not Found' => 'رقم القطعة غير موجودة',
+      'Can Not Delete Used PieceMark' => 'لا يمكن حذف رقم قطعة مستخدم بالفعل',
+      'Some pieces have already passed preparation phase' => 'هذة القطع تجاوزت مرحلة الاعداد',
+      'Part already exists on mark number' => 'هذا الجزء من القطعة موجودة بالفعل',
+      'Quantity Part Added Successfully' => 'تم اضافة القطعة بنجاح',
+      'Failed to add mark part' => 'فشلت عملية اضافة القطعة',
+      'Quantity Part Deleted Successfully' => 'تم حذف القطعة بنجاح',
+      'Failed to delete mark part' => 'فشلت عملية حذف القطعة',
 
 
       ////////////////////Grades///////////////////
@@ -221,6 +294,8 @@
       'Enter your ProfileSize Here!' => 'ادخل المواصفات هنا!',
       'added_ProfileSize_before'     => 'انت اضفت هذا المقاس من قبل',
 
+    //////////////// Profile Size ////////
+    'You already added this ProfileSize before'  => 'لقد قمت باضافة حجم المادة من قبل ',
 
       /////////////// Preperation ///////////
       'Add Material'         => 'اضافه الماده',
@@ -251,11 +326,7 @@
 
         ////////////Messages/////////////////////////
 
-      'deleted_successfully'                                    => 'تمت عملية الحذف بنجاح',
-      'delete_failed'                                           => 'فشلت عملية الحذف',
-      'updated_successfully'                                    => 'تمت عملية التعديل بنجاح',
       'Updating_failed'                                         => 'فشلت عملية التعديل',
-      'added_successfully'                                      => 'تمت عملية الاضافه بنجاح',
       'adding_failed'                                           => 'فشلت عملية الاضافه',
       'want_delete_record'                                      => 'هل تريد حقا حذف العنصر ؟',
       'The item will be permanently deleted from the system'    => 'سيتم حذف العنصر نهائيا من النظام',
@@ -269,21 +340,10 @@
       'You Can not Update This Record'                          => 'لا يمكنك التعديل على هذا العنصر',
       'delete_query'                                            => 'هل تريد حقا حذف العنصر ؟',
       'delete_body'                                             => 'سيتم حذف العنصر نهائيا من النظام',
-      'delete_element'                                          => 'حذف العنصر',
-      'cancel'                                                  => 'إلغاء',
-      'Yes'                                                     => 'نعم',
-      'No'                                                      => 'لا',
       'restore_record?'                                         => 'هل انت متأكد من استعاده هذا الملف؟',
       'Restore_deleted_record'                                  => 'استعاده الملف المحذوف',
       'unexpected_error'                                        => ' خطأ غير متوقع , رجاء الاتصال بالادمن',
       'Cannot_delete'                                           => 'لا يمكن حذف هذا العنصر',
-
-     
-
-
-
-
-
 
 
         //Foremen
@@ -294,6 +354,14 @@
       'select_area' => 'اختر منطقه',
       'area_name' => 'اسم المنطقه',
       'edit_foreman'    => 'تغيير رئيس العمال',
+      'Cannot re add a removed foreman kindly contact system admin'    => 'لا يمكن اعادة اضافة رئيس عمال تم حذفة,الرجاء التواصل مع نظام الادمن',
+      'you already added this Foreman before'                          => 'تمت اضافة رئيس العمال هذا من قبل',
+      'You have no change to be applied to Foreman'                         => 'لم تقم بعمل أى تغييرات على رئيس العمال',
+      'Foreman not Found'                                                   => 'رئيس العمال غير موجود',
+      'Deleted foreman not found'                                           => 'لا يوجد رئيس عمال تم حذفه من قبل',
+      'Deleted foreman has been restored successfully'                      => 'تم اعادة رئيس العمال الذى تم حذفة من قبل',
+      'Failed to restore deleted foreman'                                   => 'فشلت عملية اعادة رئيس العمال الذى تم حذفة من قبل',
+      'User is not a foreman or has no assigned areas'                      => 'لست رئيس عمال أو أنت غير مرتبط بمنطقة',
 
       //PartListFiles
       'all_ami_part_list_files'    => 'جميع الملفات',
@@ -319,8 +387,6 @@
 
 
       //Job
-      'You have no changes to be applied to job'   => 'ليس لديك أي تغييرات لتطبيقها على الوظيفة',
-      'Cannot delete Job with existing zones'      => 'لا يمكنك حذف هذا المشروع والمناطق التابعه له',
       'Deleted job not found'                      => 'المشروع المحذوف غير موجود',
       'Deleted job has been restored successfully' => 'تم استعاده المشروع الذى تم حذفه',
       'Failed to restore deleted job'              => 'فشل استعاده المشروع الذى تم حذفه',
@@ -333,24 +399,15 @@
 
 
       ///////////Qc Statuses/////////////
-      'Qc_Statuses'             => 'حاله الجوده' ,  
+      'Qc_Statuses'             => 'حاله الجوده' ,
       'All_Status'              => 'كل الحالات',
       'Status_Name_Ar'          => 'الحاله بالعربى',
       'status_Name_En'          => 'الحاله بالانجليزيه',
-      'insert_quality_statuses' => 'أدخل حاله الجوده',     
-      'All_Status'              => 'كل الحالات',
+      'insert_quality_statuses' => 'أدخل حاله الجوده',
 
       ///////////Building Part//////////////////
       'Failed_Adding_Part'      => 'فشل حذف القطعه المكمله',
       'Failed_Update_Part'      => 'فشل تعديل القطعه المكمله',
       'passed_preparation'      => 'لقد مرت هذه القطعة بالفعل بمرحلة التحضير',
       'Can not delete this item it is already in use' => 'لا يمكن حذف هذا العنصر فهو قيد الاستخدام',
-
-
-
-
-
-
-
-
 ];

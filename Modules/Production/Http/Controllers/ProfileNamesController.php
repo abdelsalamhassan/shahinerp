@@ -89,7 +89,8 @@ class ProfileNamesController extends Controller
         return response()->json([
             'success'   => false,
             'status'    => 500,
-            'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+            'message' => __('production::production.unexpected error occured, kindly contact system admin'),
         ],500);
     }
     }
@@ -128,7 +129,8 @@ class ProfileNamesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'   =>  __('You have no changes to be applied to ProfileName'),
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
 
@@ -138,7 +140,7 @@ class ProfileNamesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   =>  __('You already added this ProfileName before.'),
+                'message'   =>  __('production::production.You already added this ProfileName before'),
             ],500);
         }
 
@@ -167,7 +169,8 @@ class ProfileNamesController extends Controller
                 return response()->json([
                     'success' => false,
                     'status' => 500,
-                    'errors' => ['Unexpected error occured, kindly contact system admin'],
+                    'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                    'message' => __('production::production.unexpected error occured, kindly contact system admin'),
                 ], 500);
             }
     }
@@ -188,7 +191,7 @@ class ProfileNamesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => __('ProfileName not Found'),
+                'message'   => __('production::production.ProfileName not Found'),
             ],500);
         }
         try {
@@ -212,7 +215,8 @@ class ProfileNamesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors' => [__('production::production.unexpected error occured, kindly contact system admin')],
+                'message' => __('production::production.unexpected error occured, kindly contact system admin'),
             ],500);
         }
     }
