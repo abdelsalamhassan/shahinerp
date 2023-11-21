@@ -103,7 +103,7 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Update')) {
             abort(403);
         }
-       // $pageTitle = "profile Size";
+        $pageTitle = __('production::production.Profile Size');
         $profileSize = profileSize::findOrFail($request->id);
         return response()->json($profileSize);
     }

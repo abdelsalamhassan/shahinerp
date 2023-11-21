@@ -206,7 +206,7 @@ class RetrievesController extends Controller
             ->where('return_reason', $request->return_reason)->first();
 
         if($duplicate){
-            return back()->withErrors(['error'=> 'production::production.You already added this Retrieve before']);
+            return back()->withErrors(['error'=> __('production::production.You already added this Retrieve before')]);
         }
         $retrieve->job_id = $request->job_id;
         $retrieve->vehicle_id = $request->vehicle_id;
@@ -250,9 +250,9 @@ class RetrievesController extends Controller
 
         if($retrieve->delete())
         {
-            return back()->with('success_msg','production::production.Retrieve has been deleted successfully');
+            return back()->with('success_msg',__('production::production.Retrieve has been deleted successfully'));
         }
-        return back()->withErrors(['error' => 'production::production.Failed to delete Retrieve']);
+        return back()->withErrors(['error' => __('production::production.Failed to delete Retrieve')]);
     }
 
     public function completedSaved(Request $request, Retrieve $retrieve)
@@ -291,7 +291,7 @@ class RetrievesController extends Controller
             $query->where('qc_status_id','!=',1)->orWhereNull('item_qc_check_by');
         })->count())  //check column sandwich panel qc status and get the count
         {
-            return back()->withErrors(['error'=>'Sandwich Panels  must be accepted by QC to save retrieve']);
+            return back()->withErrors(['error'=>__('production::production.Sandwich Panels  must be accepted by QC to save retrieve')]);
         }
 
         $retrieve->load('piecesRetrieves.piece.mark');

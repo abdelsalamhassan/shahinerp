@@ -92,7 +92,7 @@ class ZonesController extends Controller
            return response()->json([
                'success'   => false,
                'status'    => 500,
-               'message'   =>  $duplicate->trashed()?__('production::production.cannot re add a removed zone, kindly contact system admin'):'production::production.you already added this zone before, for this Job',
+               'message'   =>  $duplicate->trashed()?__('production::production.cannot re add a removed zone, kindly contact system admin'):__('production::production.you already added this zone before, for this Job'),
            ],500);
         }
         try {
@@ -310,7 +310,7 @@ class ZonesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['production::production.unexpected error occured, kindly contact system admin'],
+                'errors'    => [__('production::production.unexpected error occured, kindly contact system admin')],
             ],500);
         }
     }
