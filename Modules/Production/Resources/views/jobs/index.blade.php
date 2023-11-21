@@ -262,13 +262,13 @@
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
-                    title: __('production::production.do you want to delete this record'),
-                    text: __('production::production.this Record will be permanently deleted from the system'),
+                    title: "{{__('production::production.delete_query')}}",
+                    text: "{{__('production::production.delete_body')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: __('production::production.delete Record'),
-                    cancelButtonText: __('production::production.cancel'),
+                    confirmButtonText: "{{__('production::production.delete_element')}}",
+                    cancelButtonText: "{{__('production::production.cancel')}}",
                     closeOnConfirm: false
                 }, function (isConfirmed) {
                     if (isConfirmed) {
@@ -301,8 +301,8 @@
           $('body').on('click', 'button.btn_restore_item', function () {
               var clickedButton = $(this);
               swal({
-                  title: "{{__('production::production.restore deleted record')}}",
-                  text: "{{__('production::production.are you sure to restore this record')}}",
+                  title: "{{__('production::production.Restore_deleted_record')}}",
+                  text: "{{__('production::production.restore_record?')}}",
                   type: "warning",
                   showCancelButton: true,
                   dangerMode: true,
@@ -331,7 +331,7 @@
                               if(typeof error.responseJSON.message !== "undefined"){
                                   showError('error', error.responseJSON.message);
                               }else{
-                                  showError('error', 'Unexpected error occurred');
+                                  showError('error', "{{__('production::production.unexpected_error')}}");
                               }
                           },
                           complete: function () {
