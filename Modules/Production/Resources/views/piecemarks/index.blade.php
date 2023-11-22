@@ -563,7 +563,7 @@
                     {data:'profile_size.name',name:'profileSize.name'},
                     {data:'length.value',name:'length.value'},
                     {data:'name',name:'name'},
-                    {data:'pieces_count',name:'pieces_count'},
+                    {data:'count',name:'count',orderable:false,searchable:false},
                     {data:'area',name:'area'},
                     {data:'weight',name:'weight'},
                     {data:'is_painted',name:'is_painted'},
