@@ -41,7 +41,10 @@ class PieceMarksController extends Controller
         }
         $pieceMarks = PieceMark::with(['profileName','profileSize','user','building.zone.job.contract','length','parts','pieces'=>function($q){
             $q->groupBy('mark_id')->distinct('mark_id', 'revision')->select('mark_id', 'revision');
-        }])->withCount('pieces');
+        },'pieces2'=>function($q){
+            $q->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as pieces_count'));
+        }]);//->withCount('pieces');
+
         if($request->mark_id){
             $pieceMarks->where('id',$request->mark_id);
         }else if($request->building_id){
@@ -58,8 +61,8 @@ class PieceMarksController extends Controller
         $pieceMarks->select('piece_marks.*');
         if($request->ajax()){
             return DataTables::of($pieceMarks)
-                ->filterColumn('pieces_count',function($query,$keyword){
-
+                ->addColumn('count',function($mark){
+                    return $mark->pieces2->first()?->pieces_count??0;
                 })
                 ->addColumn('revision' , function ($mark)
                 {
@@ -80,7 +83,8 @@ class PieceMarksController extends Controller
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>';
-                })->editColumn('is_painted',function($mark){
+                })
+                ->editColumn('is_painted',function($mark){
                     return $mark->is_painted?'<i class="fa fa-lg fa-check-circle text-success"></i>':'<i class="fa fa-lg fa-times-circle text-danger"></i>';
                 })->editColumn('is_galvanized',function($mark){
                     return $mark->is_galvanized?'<i class="fa fa-lg fa-check-circle text-success"></i>':'<i class="fa fa-lg fa-times-circle text-danger"></i>';

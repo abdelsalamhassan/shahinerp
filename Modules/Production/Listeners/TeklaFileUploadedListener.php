@@ -30,9 +30,18 @@ class TeklaFileUploadedListener
     {
         $teklaFile = $event->teklaFile;
         $teklaFile->load('building.zone.job.contract');
-        $users = User::where('is_active',1)->whereHas('groups.sections.page.unit.module' , function ($query){
+        $users = User::where([
+            ['is_active','=',1],
+            ['id','!=',1]
+        ])->whereHas('groups.sections.page.unit.module' , function ($query){
             $query->where('module_name' , 'production');
         })->pluck('email')->toArray();
+        $users = array_merge($users,[
+            'gm@alshahin.com',
+            'muzamil@alshahin.com',
+            'ias1@alshahinmail.com',
+            'CAE@RNR.sa',
+            ]);
 
             $job_number= $teklaFile->building->zone->job->contract->Name;
             $zone_name= $teklaFile->building->zone->name;
