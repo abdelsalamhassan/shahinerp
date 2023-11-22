@@ -320,6 +320,9 @@
                     case 403:
                             showError('Unauthorized action', 'Sorry, you do not have permission to view this data');
                         break;
+                    case 503:
+                        showError('Service Unavailable', 'System is under maintenance, kindly try again later');
+                        break;
                     case 419:
                             swal({
                             title: "OOPS",
@@ -341,6 +344,7 @@
                         break;
                     default:
                         showError('Unexpected error', 'Unexpected error occurred, kindly contact system admin');
+                        console.log(msg)
                 }
             }
         };
