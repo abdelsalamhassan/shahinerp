@@ -757,13 +757,6 @@
                 })
             });
 
-            function resetSinglePieceForm(){
-                $('#frm_single_piece')[0].reset();
-                $('#sp_building_id').val('').trigger('change');
-                $('#sp_zone_id').val('').trigger('change');
-                $('#sp_job_id').val('').trigger('change');
-                $('#sp_piece_mark_id').val('').trigger('change');
-            }
         });
 
 
@@ -773,6 +766,14 @@
             table.draw('page');
         }
 
+        function resetSinglePieceForm(){
+            $('#frm_single_piece')[0].reset();
+            $('#frm_single_piece #single_piece_id').val('');
+            $('#sp_building_id').val('').trigger('change');
+            $('#sp_zone_id').val('').trigger('change');
+            $('#sp_job_id').val('').trigger('change');
+            $('#sp_piece_mark_id').val('').trigger('change');
+        }
     </script>
 
     @include('production::pieces.jscript')
