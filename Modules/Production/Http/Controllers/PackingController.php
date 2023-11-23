@@ -120,7 +120,7 @@ class PackingController extends Controller
         }
         $request->validate([
             'building_id'        => 'required|integer|exists:buildings,id',
-            'mark_id'            => 'integer|exists:piece_marks,id',
+//            'mark_id'            => 'sometimes|integer|exists:piece_marks,id',
         ]);
 
         $showPieace = Piece::with(['mark.profileName', 'mark.profileSize', 'mark.length'])->whereHas('mark', function ($query) use ($request) {

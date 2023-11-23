@@ -134,7 +134,7 @@ class PiecesController extends Controller
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
             'quantity'         => 'required|integer|min:1'
         ]);
-        $piece_mark_exist = PieceMark::withCount(['pieces'=>function ($q){
+        $piece_mark_exist = PieceMark::with('building.zone.job.contract')->withCount(['pieces'=>function ($q){
             $q->withTrashed();
         }])->find($request->piece_mark_id);
 
@@ -215,8 +215,17 @@ class PiecesController extends Controller
             'building_id' => 'required|integer|exists:buildings,id',
             'piece_mark_id' => 'required|integer|exists:piece_marks,id',
         ]);
-        $piece_mark_exist = PieceMark::find($request->piece_mark_id);
+        $piece_mark_exist = PieceMark::with('building.zone.job.contract')->withCount(['pieces'=>function ($q){
+            $q->withTrashed();
+        }])->find($request->piece_mark_id);
 
+        if($piece_mark_exist->id!=$piece->mark_id){
+            $start = $piece_mark_exist->pieces_count+1;
+            $piece->barcode = str_replace(' ', '',$piece_mark_exist->building->zone->job->contract->Name).
+                        '-'.str_replace(' ', '',$piece_mark_exist->building->zone->name).
+                        '-'.str_replace(' ', '',$piece_mark_exist->name).
+                        '-'.($start);
+        }
         $piece->mark_id = $piece_mark_exist->id;
         $piece->revision = $request->revision_num;
         $origPiece = $piece->fresh();
