@@ -362,6 +362,8 @@
       'Deleted foreman has been restored successfully'                      => 'تم اعادة رئيس العمال الذى تم حذفة من قبل',
       'Failed to restore deleted foreman'                                   => 'فشلت عملية اعادة رئيس العمال الذى تم حذفة من قبل',
       'User is not a foreman or has no assigned areas'                      => 'لست رئيس عمال أو أنت غير مرتبط بمنطقة',
+      'Restore deleted record'                                              => 'تم استعادة العنصر الذى تم حذفة من قبل',
+      'Are you sure to restore this record'                                              => 'هل أنت متأكد من أنك تريد استعادة هذا العنصر',
 
       //PartListFiles
       'all_ami_part_list_files'    => 'جميع الملفات',
