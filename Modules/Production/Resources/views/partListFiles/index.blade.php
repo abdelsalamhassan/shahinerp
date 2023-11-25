@@ -180,7 +180,7 @@
             $('#job_id').change(function() {
                 var job_id = parseInt($(this).val());
                  //$('select#job_id').val('');
-                $("#zone_id").empty().append("<option><option/>");
+                $("#zone_id").empty().append("<option/>");
                 if(isNaN(job_id)){
                     return false;
                 }
@@ -198,7 +198,7 @@
                         blockElement($('#partListForm'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.zones, function(key, value) {
                             $('#zone_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -216,7 +216,7 @@
             $('#zone_id').change(function() {
                // $('select#zone_id').val('');
                 var zone_id = parseInt($(this).val());
-                $("#building_id").empty().append("<option><option/>");
+                $("#building_id").empty().append("<option/>");
                 if(isNaN(zone_id)){
                     return false;
                 }
@@ -235,7 +235,7 @@
                         blockElement($('#partListForm'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.buildings, function(key, value) {
                             $('#building_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,

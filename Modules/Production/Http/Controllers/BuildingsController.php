@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
 use Modules\Production\Http\Requests\BuildingRequest;
@@ -29,13 +30,13 @@ class BuildingsController extends Controller
         }
         $pageTitle = __('production::production.All Buildings');
         $buildings = Building::with('user' ,'zone.job.contract');
-        $zones     = Job::latest()->first()->zones??[];
         $jobs      = Job::latest()->get();
         $lang      = app()->getLocale();
         $isSystemAdmin = Auth::user()->isSystemAdmin();
         if($isSystemAdmin){
             $buildings->withTrashed();
         }
+        $buildings->select('buildings.*');
         if(request()->ajax()){
             return DataTables::of($buildings)
                 ->addColumn('tbl_options' , function ($building){
@@ -71,7 +72,7 @@ class BuildingsController extends Controller
                 ->addIndexColumn()
                 ->make(true);
             }
-        return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' , 'lang' ));
+        return view('production::buildings.index',compact('pageTitle', 'buildings' , 'jobs' , 'lang' ));
     }
 
     /**
@@ -95,7 +96,7 @@ class BuildingsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => $exists->trashed()?'Cannot re add a removed Building, kindly contact system admin':'Building already exists',
+                'message'   => $exists->trashed()?__('production::production.Cannot_readd_removed_building'):__('production::production.building_exists'),
             ],500);
         }
         $building = Building::create([
@@ -110,7 +111,7 @@ class BuildingsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been added successfully'),
+                    'message'   => __('production::production.added_successfully'),
                 ],200);
 
             }else{
@@ -118,7 +119,7 @@ class BuildingsController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => __('production::production.Adding has been failed'),
+                    'message'   => __('production::production.adding_failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -127,7 +128,7 @@ class BuildingsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.Adding has been failed'),
+                'message'   => __('production::production.adding_failed'),
             ],500);
         }
     }
@@ -172,7 +173,7 @@ class BuildingsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Building already exists',
+                'message'   => __('production::production.building_exists'),
             ],500);
         }
         $building=Building::findOrFail($request->id);
@@ -185,14 +186,14 @@ class BuildingsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been updated successfully'),
+                    'message'   => __('production::production.updated_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية التعديل'],
-                    'message'   => __('production::production.Updating has been failed'),
+                    'message'   => __('production::production.Updating_failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -201,7 +202,7 @@ class BuildingsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.Updating has been failed'),
+                'message'   => __('production::production.Updating_failed'),
             ],500);
         }
 
@@ -223,7 +224,7 @@ class BuildingsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => __('production::production.This Record Not Found'),
+                'message'   => __('production::production.Record_not_found'),
             ],404);
         }
 
@@ -232,7 +233,7 @@ class BuildingsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => "Cannot delete Job with existing zones",
+                'message'   => __('production::production.Cannot_delete_Job_with_existing_zones'),
             ],500);
         }
         try{
@@ -240,13 +241,13 @@ class BuildingsController extends Controller
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
-                    'message'   =>  __('production::production.Record has been deleted successfully'),
+                    'message'   =>  __('production::production.deleted_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'message'   => __('production::production.The deletion has been failed'),
+                    'message'   => __('production::production.delete_failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -254,21 +255,26 @@ class BuildingsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => __('production::production.The deletion has been failed'),
+                'message'   => __('production::production.delete_failed'),
             ],500);
         }
 
     }
 
     public function getBuildingsByZone(Request $request){
-        if (!Auth::user()->hasPermission('Buildings', 'Read')) {
+        /*if (!Auth::user()->hasPermission('Buildings', 'Read')) {
             abort(403);
-        }
+        }*/
         $request->validate([
             'id'=>'required|integer|exists:zones'
         ]);
+        $buildings      = Zone::find($request->id)->buildings;
+        $revisions  = Piece::whereHas('mark.building',function($q)use($request){
+            $q->where('zone_id',$request->id);
+        })->orderBy('revision','asc')->distinct('revision')->pluck('revision')->toArray();
+        return response()->json(compact('buildings','revisions'));
 
-        return Zone::find($request->id)->buildings;
+//        return Zone::find($request->id)->buildings;
     }
 
     public function restore(Request $request,$id)
@@ -282,7 +288,7 @@ class BuildingsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('Deleted job not found'),
+                'message'   => __('production::production.Deleted_job_not_found'),
             ],500);
         }
         try {
@@ -291,14 +297,14 @@ class BuildingsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  __(' Deleted job has been restored successfully'),
+                    'message'   =>  __('production::production.restored_successfully'),
                 ],200);
             }else {
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => [],
-                    'message'   => __('Failed to restore deleted job'),
+                    'message'   => __('production::production.restored_Failed'),
                 ],400);
             }
         }catch (\Throwable $e){
@@ -306,7 +312,7 @@ class BuildingsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+                'errors'    => [__('production::production.unexpected_error')],
             ],500);
         }
     }

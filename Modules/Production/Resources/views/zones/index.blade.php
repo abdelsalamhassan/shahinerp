@@ -105,8 +105,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn" form="zoneForm" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                    <button type="submit" id="saveBtn" form="zoneForm" style="width: 130px;height: 50px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="button" class="btn btn-default" style="width: 90px;height: 50px;" data-dismiss="modal">{{__('production::production.close')}}</button>
                 </div>
             </div>
         </div>
@@ -327,13 +327,13 @@
             $('body').on('click', 'button.btn_restore_item', function () {
                 var clickedButton = $(this);
                 swal({
-                    title: "{{__('Restore deleted record')}}",
-                    text: "{{__('Are you sure to restore this record')}}",
+                    title: "{{__('production::production.restore deleted record')}}",
+                    text: "{{__('production::production.are you sure to restore this record')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "{{__('Yes')}}",
-                    cancelButtonText: "{{__('No')}}",
+                    confirmButtonText: "{{__('production::production.Yes')}}",
+                    cancelButtonText: "{{__('production::production.No')}}",
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){

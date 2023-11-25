@@ -554,12 +554,14 @@
                 <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${piece.barcode}')">
                     <i class="fa fa-qrcode"></i>
                 </button>
-                @if(auth()->user()->isSystemAdmin())
+                @if(auth()->user()->hasPermission('Pieces', 'Update'))
                     <a href="{{route('pieces.edit','' )}}/${piece.id}" class="btn_edit_single_piece" title="Edit Piece Data">
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                 <i class="fa fa-pencil"></i>
                             </button>
                     </a>
+                @endif
+                @if(auth()->user()->hasPermission('Pieces', 'Delete'))
                     <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${piece.id} ">
                         @csrf
                         @method('DELETE')
@@ -782,7 +784,26 @@
                 closeOnConfirm: false
             }, function (isConfirmed) {
                 if (isConfirmed) {
-                    clickedButton.closest('form').submit();
+                    let actionUrl = clickedButton.closest('form').attr('action');
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: actionUrl,
+                        dataType: 'json',
+                        type: 'delete',
+                        success: function (data) {
+                            showSuccess('Success', data.message);
+                            $('table#pieces_table').DataTable().draw();
+                        },
+                        error: function (data) {
+                            //showError('error', data.message);
+                            if (typeof (data.responseJSON.message) !== "undefined")
+                                showError('error', data.responseJSON.message);
+                            else
+                                showError('error', 'Unexpected error occurred');
+                        }
+                    });
                 } else {
                     return false;
                 }

@@ -14,7 +14,7 @@ class PieceMarksByBuildingRequest extends FormRequest
     public function rules()
     {
         return [
-            'id'=>'required|integer|exists:piece_marks'
+            'id'=>'required|integer|exists:buildings'
         ];
     }
 

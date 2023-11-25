@@ -73,6 +73,8 @@ class ProductionController extends Controller
                     $colsArray[] = 'job_id';
                 }
 
+                $total_pieces_count =$piecesQuery->count();
+
                 $acceptedPieces = (clone $piecesQuery)
                     ->where(function ($q) {
                         $q->whereNull('preparation_qc_status_id')->orWhere('preparation_qc_status_id', '!=', 2);
@@ -129,26 +131,25 @@ class ProductionController extends Controller
                 })
                     ->select($colsArray);
                 /**********         get total piece count and weight when piece need galvanization    **********/
-                $statuses_is_galv = (clone $statusPieces)->where('is_galvanized', 1)->orWhere('is_preGalvanized', 1)->get();
+                $statuses_is_galv = (clone $statusPieces)->where('is_galvanized', 1)/*->orWhere('is_preGalvanized', 1)*/->get();
                 /**********         get total piece count and weight when piece need paint    **********/
                 $statuses_is_painted = (clone $statusPieces)->where('is_painted', 1)->get();
 
                 $preparationQB = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
-                $fitupQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 2)->select($colsArray);
+                $fitupQB = (clone $acceptedPieces)/*->where('is_fitup', 1)*/->where('status_id', '>', 2)->select($colsArray);
                 $weldingQB = (clone $acceptedPieces)->where('status_id', '>', 3)->select($colsArray);
-                $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)->orWhere('is_preGalvanized', 1)->where('status_id', '>', 4)->select($colsArray);
-                $paintQB = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
+                $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)/*->orWhere('is_preGalvanized', 1)*/->where('status_id', '>', 4)->select($colsArray);
+                $paintQB = (clone $acceptedPieces)/*->where('is_painted', 1)*/->where('status_id', '>', 5)->select($colsArray);
                 $packingQB = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
                 $storingQB = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
                 $shippingQB = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
                 $deliveryQB = (clone $acceptedPieces)->where('status_id', 10)->select($colsArray);
 
-//            return response()->json($fitupQB->get());
                 $statuses = $qbuilder->get();
                 $statuses_rejected = $rejectedQBuilder->get();
                 $rejectedTotalWeight = $statuses_rejected->sum('total_weight');
                 $total_piece = $statuses->sum('pieces_count');
-
+                $galvanized_pieces_count = $statuses_is_galv->sum('pieces_count');
                 return response()->json(
                     [
                         'statuses' => $statuses,
@@ -169,7 +170,7 @@ class ProductionController extends Controller
                         'Preparation' => ($preparationQB->count() * 100) / $total_piece,
                         'Fit-Up' => ($fitupQB->count() * 100) / $total_piece,
                         'Welding' => ($weldingQB->count() * 100) / $total_piece,
-                        'Galvanization' => ($galvanizedQB->count() * 100) / $statuses_is_galv->sum('pieces_count'),
+                        'Galvanization' => ($galvanized_pieces_count>0)?($galvanizedQB->count() * 100) / $galvanized_pieces_count:0,
                         'Painting' => ($paintQB->count() * 100) / $statuses_is_painted->sum('pieces_count'),
                         'Packing' => ($packingQB->count() * 100) / $total_piece,
                         'Storing' => ($storingQB->count() * 100) / $total_piece,
@@ -186,6 +187,8 @@ class ProductionController extends Controller
                         'storingQB' => $storingQB->count(),
                         'shippingQB' => $shippingQB->count(),
                         'deliveryQB' => $deliveryQB->count(),
+
+                        'total_pieces_count' => $total_pieces_count
 
                     ]);
             }
