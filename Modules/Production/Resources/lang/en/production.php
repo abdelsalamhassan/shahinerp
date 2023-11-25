@@ -362,6 +362,8 @@
       'Deleted foreman has been restored successfully'                 => 'Deleted foreman has been restored successfully',
       'Failed to restore deleted foreman'                              => 'Failed to restore deleted foreman',
       'User is not a foreman or has no assigned areas'                 => 'User is not a foreman or has no assigned areas',
+      'Restore deleted record'                                          => 'Restore deleted record',
+      'Are you sure to restore this record'                                          => 'Are you sure to restore this record?',
 
 
       //PartListFiles
