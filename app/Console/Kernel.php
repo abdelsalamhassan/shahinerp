@@ -4,6 +4,7 @@ namespace App\Console;
 
 use App\Console\Commands\RequestExpire;
 use Illuminate\Console\Scheduling\Schedule;
+use Modules\Production\Console\UpdateNoFitupPieces;
 use Modules\Production\Console\UpdatePiecesBarcodes;
 use Modules\Strumis\Console\ConsumeAttachments;
 use Modules\Strumis\Console\AttachmentTypeConsume;
@@ -28,7 +29,8 @@ class Kernel extends ConsoleKernel
         AuthorizationNotify::class,
         TransferStrumisData::class,
         FetchDrivers::class,
-        UpdatePiecesBarcodes::class
+        UpdatePiecesBarcodes::class,
+        UpdateNoFitupPieces::class
     ];
 
     /**
