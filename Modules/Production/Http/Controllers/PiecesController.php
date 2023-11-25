@@ -472,7 +472,7 @@ class PiecesController extends Controller
                             abort(403);
                         }
                         $pieces = Piece::whereHas('packing', function ($q) use ($request) {
-                            $q->where('packing_id', $request->packing_id)->whereNotNull('saved_at')->where('out_qc_check', 1);
+                            $q->where('packing_id', $request->packing_id)->whereNotNull('saved_at')/*->where('out_qc_check', 1)*/;
                         })->get();
                         $packing = Packing::where('id', $request->packing_id)->first();
 

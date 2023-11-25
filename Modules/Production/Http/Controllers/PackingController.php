@@ -174,11 +174,11 @@ class PackingController extends Controller
         ]);
         DB::beginTransaction();
         try {
-            $packing->pieces()->attach($request->piece_id);
-            Piece::whereIn('id',$request->piece_id)->update([
-                'packing_date' => Carbon::now()->toDateTimeString(),
-                'packing_by'   => Auth()->id()
-            ]);    // update query -> update colume packing_date and packing_by in pieces table with value of packing_date and packing_by in delivery table
+//          Piece::whereIn('id',$request->piece_id)->update([
+//                'packing_date' => Carbon::now()->toDateTimeString(),
+//                'packing_by'   => Auth()->id()
+//            ]);
+            // update query -> update column packing_date and packing_by in pieces table with value of packing_date and packing_by in delivery table
 
             //   foreach($request->piece_id as $piece)
 //            {
@@ -430,35 +430,36 @@ class PackingController extends Controller
         else if( count($packing->pieces)==0  && count($packing->metalItems )==0 && count($packing->nonMetalItems)==0   &&   count($packing->sandwichPanels)==0 ){
             return back()->withErrors(['error'=>'Cannot save empty packing']);
         }
-//dd(count($packing->pieces)  , count($packing->metalItems)  , count($packing->nonMetalItems)   ,   count($packing->sandwichPanels));
         if($packing->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'You cannot save this packing']);
         }
 
-        if($packing->pieces()->where(function($query){
-            $query->where('packing_qc_status_id','!=',1)->orWhereNull('packing_qc_status_id');
-        })->count())  //check column packing_qc_status_id and get the count
-        {
-            return back()->withErrors(['error'=>'Pieces must be accepted to save packing']);
-        }
-        if($packing->metalItems()->where(function($query){
-            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
-        })->count())  //check column packing_qc_status_id and get the count
-        {
-            return back()->withErrors(['error'=>'Accessory Items must be accepted by QC to save packing']);
-        }
-        if($packing->nonMetalItems()->where(function($query){
-            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
-        })->count())  //check column packing_qc_status_id and get the count
-        {
-            return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save packing']);
-        }
-        if($packing->sandwichPanels()->where(function($query){
-            $query->where('qc_status_id','!=',1)->orWhereNull('qc_status_id');
-        })->count())  //check column packing_qc_status_id and get the count
-        {
-            return back()->withErrors(['error'=>'Sandwich panels must be accepted to save packing']);
-        }
+        // Block Code before edit to check qc for every piece or accessory before save packing
+//        if($packing->pieces()
+//            ->where(function($query){
+//            $query->where('packing_qc_status_id','!=',1)->orWhereNull('packing_qc_status_id');
+//        })->count())  //check column packing_qc_status_id and get the count
+//        {
+//            return back()->withErrors(['error'=>'Pieces must be accepted to save packing']);
+//        }
+//        if($packing->metalItems()->where(function($query){
+//            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+//        })->count())  //check column packing_qc_status_id and get the count
+//        {
+//            return back()->withErrors(['error'=>'Accessory Items must be accepted by QC to save packing']);
+//        }
+//        if($packing->nonMetalItems()->where(function($query){
+//            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+//        })->count())  //check column packing_qc_status_id and get the count
+//        {
+//            return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save packing']);
+//        }
+//        if($packing->sandwichPanels()->where(function($query){
+//            $query->where('qc_status_id','!=',1)->orWhereNull('qc_status_id');
+//        })->count())  //check column packing_qc_status_id and get the count
+//        {
+//            return back()->withErrors(['error'=>'Sandwich panels must be accepted to save packing']);
+//        }
         $dvPieces = $packing->pieces()->with('mark')->get();  //get collection of pieces with its marks
 
         DB::beginTransaction();
@@ -468,18 +469,32 @@ class PackingController extends Controller
             $packing->saved_by         = Auth()->id();
             $packing->save();
 
-            $packing->pieces()->update(['status_id' => Status::where('name','Storing')->first()->id]);
+            $packing->pieces()->update([
+                'status_id' => Status::where('name','Storing')->first()->id ,
+                'packing_date' => Carbon::now()->toDateTimeString(),
+                'packing_by'   => Auth()->id()
+            ]);
 
            if (count($packing->pieces) > 0 )
            {
+
                foreach ($dvPieces as $piece)
                {
-                   ForemenLog::create([
+                  ForemenLog::create([
                        'item_id' => $piece->id,
                        'item_type' => 'Piece',
                        'status' => 'packing',
                        'foremen_id' => Auth::id(),
                    ]);
+                  PieceLog::create([
+                      'loggable_id' =>  $piece->id,
+                      'loggable_type' => 'Piece',
+                      'action_type' => 'Finish Packing Piece',
+                      'action_description' => 'Finish Packing Piece',
+                      'action_date' => Carbon::now()->toDateTimeString(),
+                      'additional_data' =>json_encode($piece),
+                      'user_id' => Auth::id(),
+                  ]);
                }
            }
             if (count($packing->metalItems) > 0 ) {

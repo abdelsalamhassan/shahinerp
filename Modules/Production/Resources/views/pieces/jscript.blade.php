@@ -324,34 +324,34 @@
             }
 
             //Packing QC check
-            if (piece.packing_qc_status_id === null) {
-                fieldsArr.push(piece.packing_date ? `
-                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled>
-                        <i class="fa fa-check"></i>
-                    </button>` : `
-                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                        <i class="fa fa-hourglass-half"></i>
-                    </button>`)
-            } else if (piece.packing_qc_status_id == 1) {
-                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
-                   title="QC Accepted at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"></i>`)
-            } else if (piece.packing_qc_status_id == 2) {
-                fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" disabled
-                   title="QC Rejected at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"></i>`)
-            } else if (piece.packing_qc_status_id == 3) {
-                fieldsArr.push(`
-                    <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled
-                            title="QC put piece Onhold at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}">
-                        <i class="fa fa-pause"></i>
-                    </button>`)
-            } else if (piece.packing_qc_status_id == 4) {
-                fieldsArr.push(`
-                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled
-                            title="QC returned piece to packing at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"
-                            ${piece.paint_date ? '' : 'disabled'}>
-                    <i class="fa fa-repeat"></i>
-                    </button>`)
-            }
+            // if (piece.packing_qc_status_id === null) {
+            //     fieldsArr.push(piece.packing_date ? `
+            //         <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled>
+            //             <i class="fa fa-check"></i>
+            //         </button>` : `
+            //         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+            //             <i class="fa fa-hourglass-half"></i>
+            //         </button>`)
+            // } else if (piece.packing_qc_status_id == 1) {
+            //     fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
+            //        title="QC Accepted at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"></i>`)
+            // } else if (piece.packing_qc_status_id == 2) {
+            //     fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" disabled
+            //        title="QC Rejected at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"></i>`)
+            // } else if (piece.packing_qc_status_id == 3) {
+            //     fieldsArr.push(`
+            //         <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled
+            //                 title="QC put piece Onhold at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}">
+            //             <i class="fa fa-pause"></i>
+            //         </button>`)
+            // } else if (piece.packing_qc_status_id == 4) {
+            //     fieldsArr.push(`
+            //         <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled
+            //                 title="QC returned piece to packing at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"
+            //                 ${piece.paint_date ? '' : 'disabled'}>
+            //         <i class="fa fa-repeat"></i>
+            //         </button>`)
+            // }
 
 
         return fieldsArr;
@@ -392,7 +392,7 @@
             }
 
             //Storing QC check
-            if (piece.storing_qc_status_id === null) {
+           /* if (piece.storing_qc_status_id === null) {
                 fieldsArr.push(piece.storing_out_date ? `
                     <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_qc" disabled>
                          <!--     <i class="fa fa-check"></i>-->
@@ -420,7 +420,7 @@
                             ${piece.storing_out_date ? '' : 'disabled'}>
                     <i class="fa fa-repeat"></i>
                     </button>`)
-            }
+            }*/
 
 
         return fieldsArr;
@@ -687,11 +687,11 @@
                 actionType = 'galvanization_receive';
             } else if ($(this).hasClass('btn_paint_qc')) {
                 actionType = 'paint';
-            } else if ($(this).hasClass('btn_packing_qc')) {
+            } /*else if ($(this).hasClass('btn_packing_qc')) {
                 actionType = 'packing';
             } else if ($(this).hasClass('btn_storing_qc')) {
                 actionType = 'storing';
-            } else if ($(this).hasClass('btn_delivery_qc')) {
+            }*/ else if ($(this).hasClass('btn_delivery_qc')) {
                 actionType = 'delivery';
             } else if ($(this).hasClass('btn_return_qc')) {
                 actionType = 'return';

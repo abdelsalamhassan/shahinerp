@@ -163,10 +163,10 @@
                                                         <th class="bg-primary txt-light">{{__('Packing')}}</th>
                                                         <td></td>
                                                     </tr>
-                                                    <tr>
-                                                        <th class="bg-primary txt-light">{{__('Packing QC')}}</th>
-                                                        <td></td>
-                                                    </tr>
+{{--                                                    <tr>--}}
+{{--                                                        <th class="bg-primary txt-light">{{__('Packing QC')}}</th>--}}
+{{--                                                        <td></td>--}}
+{{--                                                    </tr>--}}
                                                     <tr>
                                                         <th class="bg-primary txt-light">{{__('Shipping Storing In')}}</th>
                                                         <td></td>
@@ -175,10 +175,10 @@
                                                         <th class="bg-primary txt-light">{{__('Shipping Storing Out')}}</th>
                                                         <td></td>
                                                     </tr>
-                                                    <tr>
-                                                        <th class="bg-primary txt-light">{{__('Shipping Storing Out QC')}}</th>
-                                                        <td></td>
-                                                    </tr>
+{{--                                                    <tr>--}}
+{{--                                                        <th class="bg-primary txt-light">{{__('Shipping Storing Out QC')}}</th>--}}
+{{--                                                        <td></td>--}}
+{{--                                                    </tr>--}}
                                                     <tr>
                                                         <th class="bg-primary txt-light">{{__('Shipping Received')}}</th>
                                                         <td></td>
@@ -408,34 +408,34 @@
             //Packing
             let packArray = getPackingStatus(piece);
             $('table#piece_table tbody tr:eq(24) td').html(packArray[0]);
-            $('table#piece_table tbody tr:eq(25) td').html(packArray[1]);
+            // $('table#piece_table tbody tr:eq(25) td').html(packArray[1]);
 
             //StoringIn
             let storeInArray = getStoringInStatus(piece);
-            $('table#piece_table tbody tr:eq(26) td').html(storeInArray[0]);
+            $('table#piece_table tbody tr:eq(25) td').html(storeInArray[0]);
 
             //Packing
             let storeOutArray = getStoringOutStatus(piece);
-            $('table#piece_table tbody tr:eq(27) td').html(storeOutArray[0]);
-            $('table#piece_table tbody tr:eq(28) td').html(storeOutArray[1]);
+            $('table#piece_table tbody tr:eq(26) td').html(storeOutArray[0]);
+            // $('table#piece_table tbody tr:eq(28) td').html(storeOutArray[1]);
 
             //Shipping
             let shippingArray = getShippingStatus(piece);
-            $('table#piece_table tbody tr:eq(29) td').html(shippingArray[0]);
+            $('table#piece_table tbody tr:eq(27) td').html(shippingArray[0]);
 
             //Delivery
             let deliveryArray = getDeliveryStatus(piece);
-            $('table#piece_table tbody tr:eq(30) td').html(deliveryArray[0]);
-            $('table#piece_table tbody tr:eq(31) td').html(deliveryArray[1]);
+            $('table#piece_table tbody tr:eq(28) td').html(deliveryArray[0]);
+            $('table#piece_table tbody tr:eq(29) td').html(deliveryArray[1]);
 
             //Return
             let returnArray = getReturnStatus(piece);
-            $('table#piece_table tbody tr:eq(32) td').html(returnArray[0]);
-            $('table#piece_table tbody tr:eq(33) td').html(returnArray[1]);
+            $('table#piece_table tbody tr:eq(30) td').html(returnArray[0]);
+            $('table#piece_table tbody tr:eq(31) td').html(returnArray[1]);
 
             //Options
             let options = getPieceOptions(piece);
-            $('table#piece_table tbody tr:eq(34) td').html(options);
+            $('table#piece_table tbody tr:eq(32) td').html(options);
             $('table#piece_table').removeClass('hide').slideDown('slow');
         }
     </script>
