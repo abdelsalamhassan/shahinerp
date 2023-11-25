@@ -55,7 +55,7 @@
     <!-- /DataTable Row -->
 
     <div class="modal fade" id="vehicleAuthorizationsModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
           <div class="modal-content">
             <div class="modal-header">
               <table style="width:100%">
@@ -71,7 +71,18 @@
                   </tr>
               </table>
             </div>
-            <div class="modal-body">
+              <!-- Form Row -->
+              <div class="row" style="margin: auto;">
+                  <div class="col-md-12">
+                      <div class="panel panel-default card-view border-panel">
+                          <div class="refresh-container">
+                              <div class="la-anim-1"></div>
+                          </div>
+
+                          <div >
+                              <div  class="panel-body">
+                                  <div class="form-wrap">
+                                      <div class="form-body">
               <form id="vehicleAuthorizationsForm" method="POST" role="form">
                   @csrf
                   <input type="hidden" name="vehicleAuthorizationsId" id="vehicleAuthorizationsId" class="form-control" value="0">
@@ -135,6 +146,12 @@
                 </div>
                 </div>
               </form>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc;width: 90px;height: 40px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
