@@ -319,7 +319,7 @@ class FormenController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'errors'    => ['Error'],
+                'errors'    => [__('production::production.User is not a foreman or has no assigned areas')],
                 'message'   => __('production::production.User is not a foreman or has no assigned areas'),
             ],404);
         }
