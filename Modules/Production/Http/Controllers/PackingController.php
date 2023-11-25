@@ -120,8 +120,8 @@ class PackingController extends Controller
         }
         $request->validate([
             'building_id'        => 'required|integer|exists:buildings,id',
+//            'mark_id'            => 'sometimes|integer|exists:piece_marks,id',
         ]);
-
 
         $showPieace = Piece::with(['mark.profileName', 'mark.profileSize', 'mark.length'])->whereHas('mark', function ($query) use ($request) {
             if ($request->mark_id){
@@ -143,8 +143,6 @@ class PackingController extends Controller
                 })*/
                 ;
             })->get();
-
-
         return response()->json( $showPieace );
     }
 
@@ -297,7 +295,7 @@ class PackingController extends Controller
 
     public function saveSandwichPanel(Request $request, Packing $packing)
     {
-        if ( !Auth::user()->hasPermission('Packing Accessory', 'Create')) {
+        if ( !Auth::user()->hasPermission('Packing Sandwich Panel', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -343,7 +341,7 @@ class PackingController extends Controller
 
     public function deleteSandwichPanel(Packing $packing, $id)
     {
-        if ( !Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
+        if ( !Auth::user()->hasPermission('Packing Sandwich Panel', 'Delete')) {
             abort(403);
         }
         if ($packing->created_by != Auth()->id()) {
