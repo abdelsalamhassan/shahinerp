@@ -136,6 +136,7 @@ class CustomersController extends Controller
                 $customer->businessCustomer()->save(new BusinessCustomer([
                     'cr_number'             => $request->cr_number,
                     'vat_no'                => $request->vat_no,
+                    'group_vat_no'                => $request->group_vat_no,
                     'contact_person_name'   => $request->contact_person_name,
                     'contact_person_job'    => $request->contact_person_job,
                     'contact_person_phone'  => $request->contact_person_phone,
@@ -312,6 +313,7 @@ class CustomersController extends Controller
                 foreach ($business_customers as $business_customer) {
                    $business_customer->cr_number              = $request->cr_number;
                    $business_customer->vat_no                = $request->vat_no;
+                   $business_customer->group_vat_no                = $request->group_vat_no;
                    $business_customer->contact_person_name   = $request->contact_person_name;
                    $business_customer->contact_person_job    = $request->contact_person_job;
                    $business_customer->contact_person_phone  = $request->contact_person_phone;
