@@ -15,11 +15,11 @@ class PreparedPartsRequest extends FormRequest
     public function rules()
     {
         return [
-            'job_id' =>[
+            'building_id' =>[
                 'bail',
                 'required',
                 'integer' ,
-                'exists:jobs,id'
+                'exists:buildings,id'
             ],
             'part_id'=>[
                 'required',

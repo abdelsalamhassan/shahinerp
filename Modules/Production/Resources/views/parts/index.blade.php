@@ -9,11 +9,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('Add New Part')}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('production::production.add_new_part')}}</h6>
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#partModal" >
-                            <span>{{__('Add Part')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                            <span>{{__('production::production.add_part')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
 
@@ -34,7 +34,7 @@
                                         <th>{{__('production::production.Profile')}}</th>
                                         <th>{{__('production::production.Length')}}</th>
                                         <th>{{__('production::production.Grade')}}</th>
-                                        <th>{{__('Name')}}</th>
+                                        <th>{{__('production::production.Name')}}</th>
                                         <th>{{__('production::production.weight')}}</th>
                                         <th>{{__('production::production.Created By')}}</th>
                                         <th>{{__('production::production.Created At')}}</th>
@@ -173,7 +173,7 @@
                 if(isNaN(job_id) || job_id<1){
                     return false;
                 }
-                $("#zone_id").empty().append("<option><option/>");
+                $("#zone_id").empty().append("<option/>");
                 $.ajax({
                     url: "{{ route('zones.byJob')}}",
                     dataType: 'json',
@@ -185,7 +185,7 @@
                         blockElement($('body'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.zones, function(key, value) {
                             $('#zone_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -208,7 +208,7 @@
                 if(isNaN(zone_id) || zone_id<1){
                     return false;
                 }
-                $("#building_id").empty().append("<option><option/>");
+                $("#building_id").empty().append("<option/>");
                 $.ajax({
                     url: "{{ route('buildings.byZone')}}",
                     dataType: 'json',
@@ -220,7 +220,7 @@
                         blockElement($('body'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.buildings, function(key, value) {
                             $('#building_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -411,13 +411,13 @@
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: "{{__('production::production.delete_query')}}",
+                    text: "{{__('production::production.delete_body')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: "{{__('production::production.delete_element')}}",
+                    cancelButtonText: "{{__('production::production.cancel')}}",
                     closeOnConfirm: false
                 }, function (isConfirmed) {
                     if (isConfirmed) {

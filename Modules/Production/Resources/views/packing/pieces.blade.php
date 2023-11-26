@@ -7,19 +7,26 @@
                     <div class="panel-body">
                         <div class="pills-struct " id="Tab">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded">
-                                <li class="active" role="presentation"><a
-                                        aria-expanded="true" data-toggle="tab" role="tab"
-                                        href="#tab_add_piece">Add Piece</a></li>
+                                @if(Auth::user()->hasPermission('Packing Piece', 'Create'))
+                                    <li class="active" role="presentation"><a
+                                            aria-expanded="true" data-toggle="tab" role="tab"
+                                            href="#tab_add_piece">Add Piece</a></li>
+                                @endif
+                                @if(Auth::user()->hasPermission('Packing Accessory', 'Create'))
                                 <li role="presentation"><a
                                         data-toggle="tab" role="tab"
                                         href="#tab_add_accessory"
                                         aria-expanded="false">Add Accessory</a></li>
+                                @endif
+                                @if(Auth::user()->hasPermission('Packing Sandwich Panel', 'Create'))
                                 <li role="presentation"><a
                                         data-toggle="tab" role="tab"
                                         href="#tab_add_sandwich_panel"
                                         aria-expanded="false">Add Sandwich Panel</a></li>
+                                @endif
                             </ul>
                             <div class="tab-content">
+                                @if(Auth::user()->hasPermission('Packing Piece', 'Create'))
                                 {{-- Start Add Piece --}}
                                 <div id="tab_add_piece" class="tab-pane fade @if(!old('service_description')) active in @endif"
                                      role="tabpanel">
@@ -57,6 +64,8 @@
                                         <!-- /Form Row -->
                                     </div>
                                 </div>
+                                @endif
+                                @if(Auth::user()->hasPermission('Packing Accessory', 'Create'))
                                 {{-- Start Add Accessory --}}
                                 <div id="tab_add_accessory"
                                      class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel"
@@ -80,7 +89,9 @@
                                     </div>
                                 </div>
                                 {{--End Added Accessory --}}
-                                {{-- Start Add Accessory --}}
+                                @endif
+                                @if(Auth::user()->hasPermission('Packing Sandwich Panel', 'Create'))
+                                {{-- Start Add Sandwich Panel --}}
                                 <div id="tab_add_sandwich_panel"
                                      class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel"
                                      id="free_quantities_table_tab">
@@ -102,7 +113,8 @@
                                         <!-- /Form Row -->
                                     </div>
                                 </div>
-                                {{--End Added Accessory --}}
+                                {{--End Added Sandwich Panel --}}
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -111,19 +123,26 @@
 
             <div class="pills-struct " id="Tab">
                 <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                    @if(Auth::user()->hasPermission('Packing Piece', 'Read'))
                     <li class="active" role="presentation"><a
                             aria-expanded="true" data-toggle="tab" role="tab"
                             href="#table_added_pieces">Pieces</a></li>
+                    @endif
+                    @if(Auth::user()->hasPermission('Packing Accessory', 'Read'))
                     <li role="presentation"><a
                             data-toggle="tab" role="tab"
                             href="#table_added_accessories"
                             aria-expanded="false">Accessories</a></li>
+                    @endif
+                    @if(Auth::user()->hasPermission('Packing Sandwich Panel', 'Read'))
                     <li role="presentation"><a
                             data-toggle="tab" role="tab"
                             href="#table_added_sandwich_panels"
                             aria-expanded="false">Sandwich Panels</a></li>
+                    @endif
                 </ul>
                 <div class="tab-content">
+                    @if(Auth::user()->hasPermission('Packing Piece', 'Read'))
                     <div id="table_added_pieces" class="tab-pane fade active in" role="tabpanel">
 
                         <!-- //DataTable Pieces Row-->
@@ -241,6 +260,8 @@
                         </div>
                         <!-- /DataTable Row -->
                     </div>
+                    @endif
+                    @if(Auth::user()->hasPermission('Packing Accessory', 'Read'))
                     <div id="table_added_accessories" class="tab-pane fade" role="tabpanel">
                         <!-- //DataTable Accessory Row-->
                         <div class="row">
@@ -343,6 +364,8 @@
                         <!-- /DataTable Row -->
 
                     </div>
+                    @endif
+                    @if(Auth::user()->hasPermission('Packing Sandwich Panel', 'Read'))
                     <div id="table_added_sandwich_panels" class="tab-pane fade" role="tabpanel">
                         <!-- //DataTable Sandwich Panel Row-->
                         <div class="row">
@@ -442,6 +465,7 @@
                         </div>
                         <!-- /DataTable Row -->
                     </div>
+                    @endif
                 </div>
             </div>
 
@@ -455,6 +479,11 @@
                             <div class="panel-body">
                                 {{--   Save Packing Items --}}
                                 @if(!$packing->saved_at )
+                                    @if(
+                                        Auth::user()->hasPermission('Packing Piece', 'Create') ||
+                                        Auth::user()->hasPermission('Packing Accessory', 'Create') ||
+                                        Auth::user()->hasPermission('Packing Sandwich Panel', 'Create')
+                                    )
                                     <form action="{{route('packing.savePacking' , $packing->id)}}" method="post"
                                           id="frmGetDvPieces">
                                         @csrf
@@ -472,6 +501,7 @@
                                             </div>
                                         </div>
                                     </form>
+                                    @endif
                                 @else
                                     <div class="row">
                                         <div class="col-md-3"></div>
@@ -602,45 +632,98 @@
                 });
             });
 
-            $('#zone_id').change(function () {
-                var zone_id = $(this).val();
-                $("#building_id").empty();
-                if (zone_id) {
-                    $.ajax({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url: "{{ route('buildings.byZone')}}",
-                        dataType: 'json',
-                        type: 'POST',
-                        data: {
-                            id: zone_id,
-                        },
-                        beforeSend: function () {
-                            blockElement($('body'));
-                        },
-                        success: function (res) {
-                            $.each(res, function (key, value) {
-                                $('#building_id').append($("<option/>", {
-                                    value: value.id,
-                                    text: value.name,
-                                }));
-                            });
-                        },
-                        error: function () {
-                            showError('error', 'Unexpected error occurred');
-                        },
-                        complete: function () {
-                            $('body').unblock();
-                        }
-                    });
+            $('#zone_id').change(function(e,building) {
+                var zone_id = parseInt($(this).val());
+                let id = $(this).attr('id');
+                if(isNaN(zone_id) || zone_id<1){
+                    return false;
                 }
+
+                let building_id = '';
+                if (id=='zone_id') {
+                    building_id = '#building_id';
+                    mark_id     = '#mark_id';
+                }
+                $(building_id).empty().append("<option/>");
+                $(mark_id).empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('buildings.byZone')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: zone_id,
+                    },
+                    beforeSend: function () {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res.buildings, function(key, value) {
+                            $(building_id).append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(building)!=="undefined")
+                            $(building_id).val(building.id).trigger('change',building);
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
+            });
+            $('#building_id').change(function(e,building) {
+                var building_id = parseInt($(this).val());
+                let id = $(this).attr('id');
+                if(isNaN(building_id) || building_id<1){
+                    return false;
+                }
+
+                if (id=='building_id') {
+                    mark_id     = '#mark_id';
+                }
+                $(mark_id).empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('getBuildingMarks')}}",
+                    dataType: 'json',
+                    data: {
+                        id: building_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('#zone_id').closest('form'));
+                    },
+                    success: function(res) {
+                        $.each(res.marks, function(key, value) {
+                            $(mark_id).append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        if(typeof(piece_mark)!=="undefined")
+                            $(mark_id).val(piece_mark.id);
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('#zone_id').closest('form').unblock();
+                    }
+                });
             });
 
             $('#frmGetDvPieces').submit(function (e) {
                 e.preventDefault();
                 var url = $(this).attr('action');
                 var building_id = $('#building_id').val();
+                var mark_id = $('#mark_id').val();
                 if (building_id)
                     $.ajax({
                         headers: {
@@ -651,6 +734,7 @@
                         type: 'POST',
                         data: {
                             building_id,
+                            mark_id,
                         },
                         beforeSend: function () {
                             blockElement($('body'));
@@ -663,7 +747,7 @@
                         <tr>
                             <td>${index + 1}</td>
                             <td><input type="checkbox" class="chk_packing_piece" name="piece_id[]" value="${piece.id}"></td>
-                            <td>${piece.barcode}</td>
+                            <td style=" white-space: nowrap;direction: ltr !important;">${piece.barcode}</td>
                             <td>${piece.mark.name}</td>
                             <td>${piece.mark.profile_name.name}</td>
                             <td>${piece.mark.profile_size.name}</td>

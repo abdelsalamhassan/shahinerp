@@ -84,9 +84,6 @@
                     <div style="width: 500px !important;"  class="form-group col-md-4">
                         <label class="control-label mb-10 text-left">{{__('production::production.Select Zone')}}</label>
                         <select  class="select2" required name="zone_id" id="zone_id" required style="width: 100% !important;">
-                        @foreach ($zones as $item)
-                            <option value="{{$item->id}}">{{$item->name}}</option>
-                        @endforeach
                         </select>
                     </div>
                 </div>
@@ -266,13 +263,13 @@
             e.preventDefault();
             var clickedButton = $(this);
             swal({
-                title: "هل تريد حقا حذف العنصر ؟",
-                text: "سيتم حذف العنصر نهائيا من النظام",
+                title: "{{__('production::production.delete_query')}}",
+                text: "{{__('production::production.delete_body')}}",
                 type: "warning",
                 showCancelButton: true,
                 dangerMode: true,
-                confirmButtonText: "حذف العنصر",
-                cancelButtonText: "إلغاء",
+                confirmButtonText: "{{__('production::production.delete_element')}}",
+                cancelButtonText: "{{__('production::production.cancel')}}",
                 closeOnConfirm: false
             }, function (isConfirmed) {
                 if (isConfirmed) {
@@ -323,7 +320,7 @@
                         blockElement($('#job_id').closest('form'));
                     },
                     success: function(res) {
-                        $.each(res, function(key, value) {
+                        $.each(res.zones, function(key, value) {
                             $('#zone_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
@@ -346,13 +343,13 @@
         $('body').on('click', 'button.btn_restore_item', function () {
               var clickedButton = $(this);
               swal({
-                  title: "{{__('Restore deleted record')}}",
-                  text: "{{__('Are you sure to restore this record')}}",
+                  title: "{{__('production::production.Restore_deleted_record')}}",
+                  text:  "{{__('production::production.restore_record?')}}",
                   type: "warning",
                   showCancelButton: true,
                   dangerMode: true,
-                  confirmButtonText: "{{__('Yes')}}",
-                  cancelButtonText: "{{__('No')}}",
+                  confirmButtonText: "{{__('production::production.Yes')}}",
+                  cancelButtonText: "{{__('production::production.No')}}",
                   closeOnConfirm: false
               }, function(isConfirmed){
                   if(isConfirmed){
@@ -376,7 +373,7 @@
                               if(typeof error.responseJSON.message !== "undefined"){
                                   showError('error', error.responseJSON.message);
                               }else{
-                                  showError('error', 'Unexpected error occurred');
+                                  showError('error', "{{__('production::production.unexpected_error')}}");
                               }
                           },
                           complete: function () {
@@ -389,10 +386,10 @@
               });
           });
 
-            $('.modal-dialog').draggable({
+        $('.modal-dialog').draggable({
                 handle: ".modal-header"
             });
-      });
+    });
    </script>
 @endsection
 

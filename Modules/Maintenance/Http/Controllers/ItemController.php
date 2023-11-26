@@ -31,7 +31,7 @@ class ItemController extends Controller
         $machines = MaintenanceMachine::all();
         $types = MaintenanceType::all();
         $users = User::all();
-        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit','machines', 'types', 'users']);
+        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit','machines', 'types', 'users'])->select('maintenance_items.*');
         $lifeSpans = ['0' => 'Short', '1' => 'Long', '' => 'Not Specified'];
         $spacifications = ['G' => 'General', 'M' => 'Machine', 'PL' => 'Plumper'];
 
@@ -189,10 +189,14 @@ class ItemController extends Controller
              abort(403);
         }
         $pageTitle = 'حصر المواد';
-        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries'])->get();
-        
+        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries'])->select('maintenance_items.*');
+
         if(request()->ajax()){
             return DataTables::of($items)
+                ->filterColumn('item_name', function($query, $keyword) {
+                    $query->where('item_name_ar','Like',"%$keyword%")
+                        ->orWhere('item_name_en','Like',"%$keyword%");
+                })
                 ->editColumn('item_name', function($item){
                     return $item->item_name_ar.' / '.$item->item_name_en;
                 })

@@ -127,7 +127,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
 
     /* Store Items Allocation  */
-    Route::get('entries', 'MaintenanceEntriesController@index');
+    Route::get('entries', 'MaintenanceEntriesController@index')->name('maintenanceEntries.index');
     Route::post('entries/details/{entry}', 'MaintenanceEntriesController@show');
 
     /* Issue Orders */

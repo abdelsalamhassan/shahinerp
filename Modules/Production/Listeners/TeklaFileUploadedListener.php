@@ -29,13 +29,30 @@ class TeklaFileUploadedListener
     public function handle(TeklaFileUploaded $event)
     {
         $teklaFile = $event->teklaFile;
-
-        $users = User::where('is_active',1)->whereHas('groups.sections.page.unit.module' , function ($query){
+        $teklaFile->load('building.zone.job.contract');
+        $users = User::where([
+            ['is_active','=',1],
+            ['id','!=',1]
+        ])->whereHas('groups.sections.page.unit.module' , function ($query){
             $query->where('module_name' , 'production');
         })->pluck('email')->toArray();
+        $users = array_merge($users,[
+            'gm@alshahin.com',
+            'muzamil@alshahin.com',
+            'ias1@alshahinmail.com',
+            'CAE@RNR.sa',
+            ]);
 
-        dispatch(function()use($users){
-            Mail::send('production::files.teklaFileMail', [], function ($message) use ($users) {
+            $job_number= $teklaFile->building->zone->job->contract->Name;
+            $zone_name= $teklaFile->building->zone->name;
+            $building_name= $teklaFile->building->name;
+
+        dispatch(function () use ($users,$job_number, $zone_name, $building_name) {
+            Mail::send('production::files.teklaFileMail', [
+                'job_number'=>$job_number ,
+                'zone_name'=>$zone_name ,
+                'building_name'=>$building_name
+            ], function ($message) use ($users) {
                 $message->to($users)->subject('New Assembly List');
             });
         });

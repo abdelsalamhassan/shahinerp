@@ -123,8 +123,21 @@ class DeliveryController extends Controller
         }
         $pageTitle = 'Delivery Items';
         $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems','sandwichPanels')->get();
-        $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems','packing.nonMetalItems');
-        return view('production::deliveries.show',compact('pageTitle','delivery','packing'));
+        $delivery->load('packing.pieces');
+
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->packing()->first()->job->contract->Name))->first();
+
+        $deliveryPieces = Piece::whereHas('packing.deliveries', function ($q) use ($delivery) {
+            $q->where('delivery_id',$delivery->id);
+        })->with(['mark'])->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as total'))->get();
+
+        $accessories= Packing::with(['metalItems.product', 'nonMetalItems.product','sandwichPanels'])
+            ->whereHas('deliveries', function ($query) use ($delivery) {
+                $query->where('delivery_id', $delivery->id);
+            })->get();
+
+
+        return view('production::deliveries.show',compact('pageTitle','delivery','packing','deliveryPieces','accessories'));
     }
 
     public function addPackingDelivery(Request $request , Delivery $delivery)
@@ -376,6 +389,7 @@ class DeliveryController extends Controller
 
     public function destroy($id)
     {
+        dd('fdlgbfnd');
         if (!Auth::user()->hasPermission('Delivery', 'Delete')) {
             abort(403);
         }

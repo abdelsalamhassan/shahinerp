@@ -35,6 +35,8 @@ class UpdatePieceMarkRequest extends FormRequest
             'is_painted'       => 'sometimes|required|boolean',
             'is_galvanized'    => 'sometimes|required|boolean',
             'is_fitup'         => 'sometimes|required|boolean',
+            'revision_num'     => 'required|integer|min:0',
+            'piece_quantity'  => 'integer|min:0'
         ];
     }
 
