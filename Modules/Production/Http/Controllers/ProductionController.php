@@ -74,6 +74,9 @@ class ProductionController extends Controller
                 }
 
                 $total_pieces_count =$piecesQuery->count();
+                $total_fitup_welding_pieces_count =(clone $piecesQuery)->where('is_fitup', true)->count();
+                $total_galv_pieces_count =(clone $piecesQuery)->where('is_galvanized', true)->count();
+                $total_paint_pieces_count =(clone $piecesQuery)->where('is_painted', true)->count();
 
                 $acceptedPieces = (clone $piecesQuery)
                     ->where(function ($q) {
@@ -136,10 +139,10 @@ class ProductionController extends Controller
                 $statuses_is_painted = (clone $statusPieces)->where('is_painted', 1)->get();
 
                 $preparationQB = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
-                $fitupQB = (clone $acceptedPieces)/*->where('is_fitup', 1)*/->where('status_id', '>', 2)->select($colsArray);
-                $weldingQB = (clone $acceptedPieces)->where('status_id', '>', 3)->select($colsArray);
+                $fitupQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 2)->select($colsArray);
+                $weldingQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 3)->select($colsArray);
                 $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)/*->orWhere('is_preGalvanized', 1)*/->where('status_id', '>', 4)->select($colsArray);
-                $paintQB = (clone $acceptedPieces)/*->where('is_painted', 1)*/->where('status_id', '>', 5)->select($colsArray);
+                $paintQB = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
                 $packingQB = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
                 $storingQB = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
                 $shippingQB = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
@@ -168,10 +171,10 @@ class ProductionController extends Controller
 
                         'rejectedTotalWeight' => $rejectedTotalWeight,
                         'Preparation' => ($preparationQB->count() * 100) / $total_piece,
-                        'Fit-Up' => ($fitupQB->count() * 100) / $total_piece,
-                        'Welding' => ($weldingQB->count() * 100) / $total_piece,
-                        'Galvanization' => ($galvanized_pieces_count>0)?($galvanizedQB->count() * 100) / $galvanized_pieces_count:0,
-                        'Painting' => ($paintQB->count() * 100) / $statuses_is_painted->sum('pieces_count'),
+                        'Fit-Up' => ($fitupQB->count() * 100) / $total_fitup_welding_pieces_count,
+                        'Welding' => ($weldingQB->count() * 100) / $total_fitup_welding_pieces_count,
+                        'Galvanization' => ($galvanized_pieces_count>0)?($galvanizedQB->count() * 100) / $total_galv_pieces_count:0,
+                        'Painting' => ($paintQB->count() * 100) / $total_paint_pieces_count,
                         'Packing' => ($packingQB->count() * 100) / $total_piece,
                         'Storing' => ($storingQB->count() * 100) / $total_piece,
                         'Shipping' => ($shippingQB->count() * 100) / $total_piece,
@@ -188,7 +191,10 @@ class ProductionController extends Controller
                         'shippingQB' => $shippingQB->count(),
                         'deliveryQB' => $deliveryQB->count(),
 
-                        'total_pieces_count' => $total_pieces_count
+                        'total_pieces_count' => $total_pieces_count,
+                        'total_fitup_welding_pieces_count' => $total_fitup_welding_pieces_count,
+                        'total_galv_pieces_count' => $total_galv_pieces_count,
+                        'total_paint_pieces_count' => $total_paint_pieces_count
 
                     ]);
             }

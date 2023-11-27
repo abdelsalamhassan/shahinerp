@@ -419,7 +419,7 @@ class PiecesController extends Controller
                         if (!Auth::user()->hasPermission('Send To Galvanization', 'Update')) {
                             abort(403);
                         }
-                        if (empty($piece->galvanize_send_date) && $piece->mark->is_galvanized && $piece->welding_qc_status_id == 1) {
+                        if (empty($piece->galvanize_send_date) && $piece->mark->is_galvanized && ($piece->welding_qc_status_id == 1 || ($piece->preparation_qc_status_id == 1 && !$piece->mark->is_fitup))) {
                             $piece->galvanize_send_date = Carbon::now()->toDateTimeString();
                             $piece->galvanize_send_by = Auth::id();
                         } else {
@@ -441,7 +441,7 @@ class PiecesController extends Controller
                         if (!Auth::user()->hasPermission('Painting', 'Update')) {
                             abort(403);
                         }
-                        if (empty($piece->paint_date) && $piece->mark->is_painted && (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1) || ($piece->welding_qc_status_id == 1 && !$piece->mark->is_galvanized))) {
+                        if (empty($piece->paint_date) && $piece->mark->is_painted && (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1) || (($piece->welding_qc_status_id == 1 || ($piece->preparation_qc_status_id == 1 && !$piece->mark->is_fitup)) && !$piece->mark->is_galvanized))) {
                             $piece->paint_date = Carbon::now()->toDateTimeString();
                             $piece->paint_by = Auth::id();
                         } else {
@@ -457,7 +457,7 @@ class PiecesController extends Controller
                             (
                                 ($piece->mark->is_painted && $piece->paint_qc_status_id == 1) ||
                                 ($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->mark->is_painted) ||
-                                ($piece->welding_qc_date && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
+                                (($piece->welding_qc_date || ($piece->preparation_qc_status_id == 1 && !$piece->mark->is_fitup)) && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
                             )
                         ) {
 
@@ -544,7 +544,6 @@ class PiecesController extends Controller
                         break;
                     default:
                         throw new \Exception('Incorrect action performed',663);
-//                    break;
                 }
                 if (!$request->packing_id)
                 {
@@ -622,7 +621,13 @@ class PiecesController extends Controller
                             if ($piece->mark->is_fitup) {
                                 $piece->status_id = Status::where('name', 'Fit-Up')->first()->id;
                             } else {
-                                $piece->status_id = Status::where('name', 'Welding')->first()->id;
+                                if ($piece->mark->is_galvanized) {
+                                    $piece->status_id = Status::where('name', 'Galvanization')->first()->id;
+                                } else if ($piece->mark->is_painted) {
+                                    $piece->status_id = Status::where('name', 'Painting')->first()->id;
+                                } else {
+                                    $piece->status_id = Status::where('name', 'Packing')->first()->id;
+                                }
                             }
                         } else if ($request->inspection == 4) {
                             $piece->preparation_date = null;
@@ -834,7 +839,6 @@ class PiecesController extends Controller
                     break;
                 default:
                     throw new \Exception('Incorrect action performed',663);
-                    break;
             }
 
             if ( (!$request->packing_id) &&  $data['success']) {
