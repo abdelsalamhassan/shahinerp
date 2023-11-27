@@ -103,7 +103,7 @@
 {{--                                                        <i class="ti-more"></i>--}}
 {{--                                                    </button>--}}
 {{--                                                    <div class="tbl_options_div hidden">--}}
-                                                        @if (!$pack->is_delivered)
+                                                    @if (!$pack->saved_at && Auth::user()->hasPermission('Packing Accessory', 'Delete'))
                                                         <form class="inline-block frm_del_vtype" method="post"
                                                               action="{{route('packing.destroy',$pack->id)}}">
                                                             @csrf
@@ -112,8 +112,6 @@
                                                                 <i class="fa fa-trash"></i>
                                                             </button>
                                                         </form>
-                                                        @endif
-                                                        @if (!$pack->saved_at)
                                                             <a href="{{ route('packing.edit', $pack->id) }}">
                                                                 <button
                                                                     class="btn btn-success btn-icon-anim btn-square btn-xsm">

@@ -174,7 +174,9 @@ class PackingController extends Controller
         ]);
         DB::beginTransaction();
         try {
-//          Piece::whereIn('id',$request->piece_id)->update([
+            $packing->pieces()->attach($request->piece_id);
+
+            //          Piece::whereIn('id',$request->piece_id)->update([
 //                'packing_date' => Carbon::now()->toDateTimeString(),
 //                'packing_by'   => Auth()->id()
 //            ]);

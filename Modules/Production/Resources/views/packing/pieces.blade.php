@@ -232,7 +232,8 @@
 {{--                                                                        @endif--}}
 {{--                                                                </td>--}}
                                                                 <td>
-                                                                    @if(!$packing->saved_at)
+                                                                    @if(Auth::user()->isSystemAdmin())
+{{--                                                                    @if(!$packing->saved_at)--}}
                                                                         <form class="inline-block frm_del_vtype_submit" method="post"
                                                                               action="{{route('packingPiece.deletePiece',[$packing->id,$item->id])}}">
                                                                             @csrf
