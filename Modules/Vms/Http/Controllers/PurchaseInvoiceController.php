@@ -454,7 +454,8 @@ class PurchaseInvoiceController extends Controller
                         $options = '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode(\''.$item->storeItem->item_code.'\',\''.$item->storeItem->item_description.'\')">
                                         <i class="fa fa-barcode"></i>
                                     </button>';
-                        if (!$purchaseInvoice->saved_by):
+
+                        if (!$purchaseInvoice->saved_by || !$purchaseInvoice->is_saved ):
                             $options .= '
                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="' . route('PurchaseInvoice.deleteItem', $item->id) . '">'
@@ -536,7 +537,7 @@ class PurchaseInvoiceController extends Controller
                         });
                     })
                     ->addColumn('options', function ($service) use ($purchaseInvoice) {
-                        if (!$purchaseInvoice->saved_by):
+                        if (!$purchaseInvoice->saved_by || !$purchaseInvoice->is_saved ):
                             return $options = '
                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="' . route('PurchaseInvoice.deleteService', $service->id) . '">'
