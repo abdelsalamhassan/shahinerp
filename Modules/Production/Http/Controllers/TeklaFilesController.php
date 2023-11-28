@@ -64,7 +64,7 @@ class TeklaFilesController extends Controller
                             </form>'
                         ;
                 })
-               ->editColumn('is_imported' , function($dataFile){
+                ->editColumn('is_imported' , function($dataFile){
                 return ($dataFile->is_imported)?'<i class="fa fa-lg  fa-check-circle text-success"></i>':'<i class="fa fa-lg fa-times-circle text-danger"></i>';
                })
                 ->rawColumns(['tbl_options' , 'is_imported'])
@@ -81,6 +81,7 @@ class TeklaFilesController extends Controller
      */
     public function store(TeklaFileRequest $request)
     {
+        dd($request);
         if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
@@ -92,8 +93,8 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => __('production::production.Adding has been failed'),
+                'errors'    => ['فشلت عملية رفع الملف'],
+                'message'   => __('Failed to upload file'),
             ],500);
         }
         $excelData = Excel::toArray(new RowsImport,$filePath,null, \Maatwebsite\Excel\Excel::XLSX);
@@ -111,7 +112,7 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
+                'errors'    => ['بيانات المشروع غير متطابقة'],
                 'message'   => __('production::production.Job Number Mismatch'),
             ],500);
         }
@@ -178,7 +179,7 @@ class TeklaFilesController extends Controller
                 $quantity       = intval($row[1]);
                 $profileName    = $row[2];
                 $profileSize    = $row[3];
-                $lengthVal  = intval($row[4]);
+                $lengthVal      = intval($row[4]);
                 $area           = floatval($row[5]);
                 $weight         = floatval($row[6]);
                 $isPainted      = !empty($row[7]);
