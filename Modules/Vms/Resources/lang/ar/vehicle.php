@@ -412,8 +412,9 @@ return [
     'please_remove_discount_before_adding_service' => 'الرجاء ازالة الخصم قبل اضافة الصنف',
     'service_added_before' => 'تمت إضافة هذة الخدمة مسبقا للفاتورة',
     'purchaseInvoice_does_not_belongs_to_you' => 'الفاتورة غير خاصة بك',
-    'updated_accepting_purchaseInvoice' => 'تمت الموافقة على فاتورة الشراء من قبل الادارة المالية',
-    'failed_update_accepting_purchaseInvoice' => 'فشلت عملية تعديل حالة الموافقة على فاتورة الشراء',
+    'accepting_purchaseInvoice' => 'تمت الموافقة على فاتورة الشراء من قبل الادارة المالية',
+    'failed_accepting_purchaseInvoice' => 'تم رفض فاتورة الشراء من قبل الادارة المالية',
+    'unexpected error occured, kindly contact system admin' => 'حدث خطأ ما,الرجاء التواصل مع مسئول النظام',
     'can_not_delete_saved_invoice' => 'لا يمكن حذف فاتورة تم حفظها من قبل',
     'total_discount_can_not_be_larger_than_total_invoice_amount' => 'لا يمكن أن يكون قيمة الخصم أكبر من القيمة الكلية للفاتورة',
 

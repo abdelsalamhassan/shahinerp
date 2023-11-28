@@ -883,27 +883,39 @@ class PurchaseInvoiceController extends Controller
                         ]);
                         $maintenanceService->save();
                     }
-                }else{
-                    $purchaseInvoice->is_saved = false;
                 }
-                $purchaseInvoice->save();
+//                else{
+//                    $purchaseInvoice->is_saved = false;
+//                }
+//                $purchaseInvoice->save();
             }
+
+            if ($purchaseInvoice->save()){
             DB::commit();
 
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
                 'errors'    => [],
-                'message'   => __('vms::vehicle.updated_accepting_purchaseInvoice'),
+                'message'   => __('vms::vehicle.accepting_purchaseInvoice'),
             ],200);
+            }
+            else{
+                $purchaseInvoice->is_saved = false;
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [ __('vms::vehicle.failed_accepting_purchaseInvoice')],
+                    'message'   => __('vms::vehicle.failed_accepting_purchaseInvoice'),
+                ],500);
+            }
         } catch (Exception $e) {
             DB::rollBack();
 
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Failed Update Accepting PurchaseInvoice'],
-                'message'   => __('vms::vehicle.failed_update_accepting_purchaseInvoice'),
+                'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
             ],500);
         }
     }

@@ -375,8 +375,9 @@ return [
     'please_remove_discount_before_adding_service' => 'Please Remove Discount Before Adding Service',
     'service_added_before' => 'Service Added Before',
     'purchaseInvoice_does_not_belongs_to_you' => 'PurchaseInvoice Does NOT Belongs TO You',
-    'updated_accepting_purchaseInvoice' => 'Updated Accepting PurchaseInvoice',
-    'failed_update_accepting_purchaseInvoice' => 'Failed Update Accepting PurchaseInvoice',
+    'accepting_purchaseInvoice' => 'Accepting PurchaseInvoice By Financial Management',
+    'failed_accepting_purchaseInvoice' => 'Failed Accepting PurchaseInvoice By Financial Management',
+    'unexpected error occured, kindly contact system admin' => 'Unexpected error occured, kindly contact system admin',
     'can_not_delete_saved_invoice' => 'Can Not Delete Saved Invoice',
     'total_discount_can_not_be_larger_than_total_invoice_amount' => 'Total Discount Can Not be Larger Than Total Invoice Amount',
 
