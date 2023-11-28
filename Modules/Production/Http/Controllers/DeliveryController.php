@@ -134,13 +134,16 @@ class DeliveryController extends Controller
             $q->where('delivery_id',$delivery->id);
         })->with(['mark'])->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as total'))->get();
 
+        $total_delivery_weight = $delivery->packing()->with(['pieces.mark'])->get()
+            ->pluck('pieces')->flatten()->pluck('mark')->sum('weight');
+
         $accessories= Packing::with(['metalItems.product', 'nonMetalItems.product','sandwichPanels'])
             ->whereHas('deliveries', function ($query) use ($delivery) {
                 $query->where('delivery_id', $delivery->id);
             })->get();
 
 
-        return view('production::deliveries.show',compact('pageTitle','delivery','packing','deliveryPieces','accessories'));
+        return view('production::deliveries.show',compact('pageTitle','delivery','packing','deliveryPieces','accessories','total_delivery_weight'));
     }
 
     public function addPackingDelivery(Request $request , Delivery $delivery)

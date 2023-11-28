@@ -79,15 +79,15 @@
 
                                                     @if (!$pack->saved_at)
                                                         <span class="label label-success">{{ __('production::production.Open') }}</span>
-                                                    @elseif ($pack->saved_at && $pack->is_storing == 0 && $pack->in_store == 0 )
-                                                        <span class="label label-success"  style="background: #00aff0;color: black">Waiting To Shipping Store</span>
-                                                    @elseif($pack->saved_at && $pack->is_storing == 1 && $pack->out_of_store == 0  && $pack->out_qc_check == 0 )
-                                                        <span class="label label-default">Waiting To Issue</span>
+{{--                                                    @elseif ($pack->saved_at && $pack->is_storing == 0 && $pack->in_store == 0 )--}}
+{{--                                                        <span class="label label-success"  style="background: #00aff0;color: black">Waiting To Shipping Store</span>--}}
+{{--                                                    @elseif($pack->saved_at && $pack->is_storing == 1 && $pack->out_of_store == 0  && $pack->out_qc_check == 0 )--}}
+{{--                                                        <span class="label label-default">Waiting To Issue</span>--}}
 {{--                                                    @elseif($pack->saved_at && $pack->out_of_store == 1 && $pack->out_qc_check == 0 )--}}
 {{--                                                        <span class="label label-danger" style="background: #9e1847;">Waiting Qc Check For Issue </span>--}}
-                                                    @elseif($pack->saved_at  && $pack->out_qc_check == 2 )
-                                                        <span class="label label-danger"> Qc Check Issue Rejected</span>
-                                                    @elseif($pack->saved_at  && $pack->out_qc_check == 1  && $pack->is_shipping == 0 )
+{{--                                                    @elseif($pack->saved_at  && $pack->out_qc_check == 2 )--}}
+{{--                                                        <span class="label label-danger"> Qc Check Issue Rejected</span>--}}
+                                                    @elseif($pack->saved_at  /*&& $pack->out_qc_check == 1*/  && $pack->is_shipping == 0 )
                                                         <span class="label label-primary" style="background: #778890;">Waiting For Shipping</span>
                                                     @elseif($pack->saved_at && $pack->is_shipping == 1 && $pack->is_delivered == 0 )
                                                         <span class="label label-info" style="background: #b2c326;color: black">Waiting For Delivery</span>

@@ -168,8 +168,8 @@
                                             <th>{{__('Paint QC')}}</th>
                                             <th>{{__('Packing')}}</th>
 {{--                                            <th>{{__('Packing QC')}}</th>--}}
-                                            <th>{{__('Shipping Store In')}}</th>
-                                            <th>{{__('Shipping Store Out')}}</th>
+{{--                                            <th>{{__('Shipping Store In')}}</th>--}}
+{{--                                            <th>{{__('Shipping Store Out')}}</th>--}}
 {{--                                            <th>{{__('Shipping Store Out QC')}}</th>--}}
                                             <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
@@ -351,20 +351,20 @@
                     //     searchable: false,
                     //     orderable: false
                     // },
-                    {
-                        render: function (data, type, row) {
-                            return getStoringInStatus(row)[0];
-                        },
-                        searchable: false,
-                        orderable: false
-                    },
-                    {
-                        render: function (data, type, row) {
-                            return getStoringOutStatus(row)[0];
-                        },
-                        searchable: false,
-                        orderable: false
-                    },
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getStoringInStatus(row)[0];
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getStoringOutStatus(row)[0];
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
                     // {
                     //     render: function (data, type, row) {
                     //         return getStoringOutStatus(row)[1];

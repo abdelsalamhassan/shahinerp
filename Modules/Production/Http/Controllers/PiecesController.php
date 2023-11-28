@@ -484,7 +484,7 @@ class PiecesController extends Controller
                                     ($piece->welding_qc_date && $piece->storing_qc_date && $piece->packing_qc_date && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
                                 )
                             ) {
-                                if ($piece->storing_out_date) {
+                                if ($piece->packing_date) {
                                     $piece->shipping_date = Carbon::now()->toDateTimeString();
                                     $piece->shipping_by = Auth::id();
                                     $piece->status_id = Status::where('name', 'Delivery')->first()->id;
@@ -762,7 +762,7 @@ class PiecesController extends Controller
                         throw new \Exception('Packing operation is already complete or incorrect action performed',663);
                     }
                     break;
-                case 'storing':
+              /*  case 'storing':
                     if (!Auth::user()->hasPermission('Storing Out QC', 'Update')) {
                         abort(403);
                     }
@@ -793,7 +793,7 @@ class PiecesController extends Controller
                         $packing->update(['out_of_store' => 0, 'out_qc_check' => 4]);
                     }
 
-                    break;
+                    break;*/
                 case 'delivery':
                     if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
                         abort(403);

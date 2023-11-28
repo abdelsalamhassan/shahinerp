@@ -514,29 +514,29 @@
                                     <div class="row">
                                         <div class="col-md-12 text-center">
                                     {{--    Insert Packing From The Store --}}
-                                    @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )
-                                        @if (Auth::user()->hasPermission('Packing Storing ', 'Update'))
-                                            <form class="inline-block frm_del_insert_vtype_submit" method="post"
-                                                  action="{{route('storing.insertPacking',$packing->id)}}">
-                                                @csrf
-                                                <button
-                                                    class="btn btn-primary btn-icon-anim frm_del_insert_vtype_submit"
-                                                    title="Insert Packing To The Store"> Shipping Store Packing
-                                                </button>
-                                            </form>
-                                        @endif
-                                    @elseif($packing->saved_at && $packing->in_store == 1 && $packing->is_storing == 1 && $packing->out_of_store == 0)
-                                        @if (Auth::user()->hasPermission('Packing Issue ', 'Update'))
-                                            <form class="inline-block frm_del_vtype" method="post"
-                                                  action="{{route('storing.issuePacking',$packing->id)}}">
-                                                @csrf
-                                                <button
-                                                    class="btn btn-primary btn-icon-anim frm_del_out_vtype_submit"
-                                                    title="Issue Packing From The Store By Store Keeper">
-                                                    Issue Packing
-                                                </button>
-                                            </form>
-                                        @endif
+{{--                                    @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )--}}
+{{--                                        @if (Auth::user()->hasPermission('Packing Storing ', 'Update'))--}}
+{{--                                            <form class="inline-block frm_del_insert_vtype_submit" method="post"--}}
+{{--                                                  action="{{route('storing.insertPacking',$packing->id)}}">--}}
+{{--                                                @csrf--}}
+{{--                                                <button--}}
+{{--                                                    class="btn btn-primary btn-icon-anim frm_del_insert_vtype_submit"--}}
+{{--                                                    title="Insert Packing To The Store"> Shipping Store Packing--}}
+{{--                                                </button>--}}
+{{--                                            </form>--}}
+{{--                                        @endif--}}
+{{--                                    @elseif($packing->saved_at && $packing->in_store == 1 && $packing->is_storing == 1 && $packing->out_of_store == 0)--}}
+{{--                                        @if (Auth::user()->hasPermission('Packing Issue ', 'Update'))--}}
+{{--                                            <form class="inline-block frm_del_vtype" method="post"--}}
+{{--                                                  action="{{route('storing.issuePacking',$packing->id)}}">--}}
+{{--                                                @csrf--}}
+{{--                                                <button--}}
+{{--                                                    class="btn btn-primary btn-icon-anim frm_del_out_vtype_submit"--}}
+{{--                                                    title="Issue Packing From The Store By Store Keeper">--}}
+{{--                                                    Issue Packing--}}
+{{--                                                </button>--}}
+{{--                                            </form>--}}
+{{--                                        @endif--}}
                                             {{--   Block Code To Check All Pieces After Storing Out --}}
 {{--                                    @elseif( ($packing->out_qc_check == 0 || $packing->out_qc_check == 3 ) /*&& $piece_storing_qc >= 1 */)--}}
 {{--                                        @if (Auth::user()->hasPermission('Storing Out Qc', 'Update'))--}}
@@ -546,7 +546,8 @@
 {{--                                                    Issue Qc Check--}}
 {{--                                                </button>--}}
 {{--                                        @endif--}}
-                                    @elseif($packing->saved_at && $packing->out_of_store == 1 /*&& $packing->out_qc_check == 1*/ && $packing->is_shipping == 0)
+{{--                                    @elseif($packing->saved_at /*&& $packing->out_of_store == 1 && $packing->out_qc_check == 1*/ && $packing->is_shipping == 0)--}}
+                                    @if($packing->saved_at /*&& $packing->out_of_store == 1 && $packing->out_qc_check == 1*/ && $packing->is_shipping == 0)
                                         @if (Auth::user()->hasPermission('Shipping', 'Update'))
 
                                                 <button data-packing_id="{{$packing->id}}"
