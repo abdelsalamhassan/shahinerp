@@ -403,9 +403,7 @@ class DeliveryController extends Controller
         if($deliveries->saved_at){
             return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot delete saved delivery']);
         }
-        if($deliveries->created_by!=Auth()->id()){
-            return back()->withErrors(['error'=>' you Cannot delete this delivery']);
-        }
+
         if($deliveries->delete()){
             return back()->with(['success_msg'=>"Delivering has been deleted success"]);
         }

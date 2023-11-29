@@ -215,27 +215,27 @@ class PackingController extends Controller
         DB::beginTransaction();
         try {
             $packing->pieces()->updateExistingPivot($piece->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);//detach($piece->id);
-            $piece->update([
-                'packing_date'         => null,
-                'packing_by'           => null,
-            ]);
-             if($piece->packing_qc_status_id!=2){
-                $piece->update([
-                    'packing_qc_status_id' => null,
-                    'packing_qc_date'      => null,
-                    'packing_qc_by'        => null,
-                    'packing_qc_note'      => null
-                ]);
-            }
-            $piecehistory                      = new PieceLog();
-            $piecehistory ->loggable_id        = $piece->id;
-            $piecehistory ->loggable_type      = 'Piece';
-            $piecehistory ->action_type        = "Piece Deleted From Packing List";
-            $piecehistory ->action_description = "Piece Deleted From Packing List";
-            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
-            $piecehistory ->additional_data    = json_encode( $piece);
-            $piecehistory ->user_id            = Auth::id();
-            $piecehistory ->save();
+//            $piece->update([
+//                'packing_date'         => null,
+//                'packing_by'           => null,
+//            ]);
+//             if($piece->packing_qc_status_id!=2){
+//                $piece->update([
+//                    'packing_qc_status_id' => null,
+//                    'packing_qc_date'      => null,
+//                    'packing_qc_by'        => null,
+//                    'packing_qc_note'      => null
+//                ]);
+//            }
+//            $piecehistory                      = new PieceLog();
+//            $piecehistory ->loggable_id        = $piece->id;
+//            $piecehistory ->loggable_type      = 'Piece';
+//            $piecehistory ->action_type        = "Piece Deleted From Packing List";
+//            $piecehistory ->action_description = "Piece Deleted From Packing List";
+//            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+//            $piecehistory ->additional_data    = json_encode( $piece);
+//            $piecehistory ->user_id            = Auth::id();
+//            $piecehistory ->save();
             DB::commit();
             return back()->with(['success_msg'=>"Piece has been deleted success"]);
         } catch (\Exception $e) {
@@ -489,8 +489,8 @@ class PackingController extends Controller
                   PieceLog::create([
                       'loggable_id' =>  $piece->id,
                       'loggable_type' => 'Piece',
-                      'action_type' => 'Finish Packing Piece',
-                      'action_description' => 'Finish Packing Piece',
+                      'action_type' => 'Packing Complete',
+                      'action_description' => 'Packing Complete',
                       'action_date' => Carbon::now()->toDateTimeString(),
                       'additional_data' =>json_encode($piece),
                       'user_id' => Auth::id(),
@@ -542,7 +542,28 @@ class PackingController extends Controller
 
     public function destroy(Packing $packing)
     {
-        dd($packing);
+        if (!Auth::user()->hasPermission('Packing', 'Delete')) {
+            abort(403);
+        }
+
+       if($packing->saved_at ){
+            return redirect()->back()->withErrors(['error_msg'=> 'Can Not Delete Saved Packing']);
+       }
+       else {
+           DB::beginTransaction();
+           try {
+               $packing->pieces()->sync([]);
+               $packing->metalItems()->sync([]);
+               $packing->nonMetalItems()->sync([]);
+               $packing->sandwichPanels()->sync([]);
+               $packing->delete();
+               DB::commit();
+               return back()->with(['success_msg'=>"Packing have been deleted success"]);
+           } catch (\Exception $e) {
+               DB::rollBack();
+               return back()->withErrors(['error'=>"Failed to remove packing "]);
+           }
+       }
     }
 
     public function downloadFile(Packing $fileName)
