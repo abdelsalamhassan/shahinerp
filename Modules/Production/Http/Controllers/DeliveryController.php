@@ -139,15 +139,10 @@ class DeliveryController extends Controller
             return $piece->total * $piece->mark->weight;
         });
 
-
-        $accessories= Packing::with(['metalItems.product', 'nonMetalItems.product','sandwichPanels'])
+        $accessories = Packing::with(['metalItems.product', 'nonMetalItems.product', 'sandwichPanels'])
             ->whereHas('deliveries', function ($query) use ($delivery) {
                 $query->where('delivery_id', $delivery->id);
             })->get();
-
-
-
-//       dd($total_delivery_pieces_weight );
 
         return view('production::deliveries.show',compact('pageTitle','delivery','packing','deliveryPieces','accessories','total_delivery_pieces_weight'));
     }
