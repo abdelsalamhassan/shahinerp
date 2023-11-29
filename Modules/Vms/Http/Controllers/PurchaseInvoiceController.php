@@ -455,7 +455,7 @@ class PurchaseInvoiceController extends Controller
                                         <i class="fa fa-barcode"></i>
                                     </button>';
 
-                        if (!$purchaseInvoice->saved_by || !$purchaseInvoice->is_saved ):
+                        if (!$purchaseInvoice->is_saved):
                             $options .= '
                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="' . route('PurchaseInvoice.deleteItem', $item->id) . '">'
@@ -537,7 +537,7 @@ class PurchaseInvoiceController extends Controller
                         });
                     })
                     ->addColumn('options', function ($service) use ($purchaseInvoice) {
-                        if (!$purchaseInvoice->saved_by || !$purchaseInvoice->is_saved ):
+                        if (!$purchaseInvoice->is_saved):
                             return $options = '
                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="' . route('PurchaseInvoice.deleteService', $service->id) . '">'
