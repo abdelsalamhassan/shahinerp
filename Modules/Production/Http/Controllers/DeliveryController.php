@@ -128,7 +128,7 @@ class DeliveryController extends Controller
 
         $delivery->load('packing.pieces');
 
-        $invProj = InventoryProject::where('project_number',str_replace(' ','', 109230483/*$delivery->packing()->first()->job->contract->Name*/))->first();
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->packing()->first()->job->contract->Name))->first();
 
         $deliveryPieces = Piece::whereHas('packing.deliveries', function ($q) use ($delivery) {
             $q->where('delivery_id',$delivery->id);
@@ -147,7 +147,7 @@ class DeliveryController extends Controller
 
 
 
-       dd($total_delivery_pieces_weight );
+//       dd($total_delivery_pieces_weight );
 
         return view('production::deliveries.show',compact('pageTitle','delivery','packing','deliveryPieces','accessories','total_delivery_pieces_weight'));
     }
