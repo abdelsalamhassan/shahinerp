@@ -35,7 +35,7 @@ class ProductionController extends Controller
                 'Galvanization' => '#72720D',
                 'Painting' => 'slateblue',
                 'Packing' => '#34568B',
-                'Storing' => '#ea7d7d',
+//                'Storing' => '#ea7d7d',
                 'Shipping' => '#778890',
                 'Delivery' => '#b2c326',
                 'Delivered' => 'Green',

@@ -108,7 +108,7 @@ class PiecesController extends Controller
         }else{
             $pageTitle  = "Pieces";
             $jobs       = Job::with('zones.buildings','contract')->latest()->get();
-            $statuses   = Status::all();
+            $statuses = Status::whereNotIn('name', ['storing'])->get();
             $qc_statuses   = QcStatus::all();
             $dataFiles = [];
 
@@ -1071,7 +1071,7 @@ class PiecesController extends Controller
         $pageTitle      = "Track Piece";
         $qc_statuses    = QcStatus::all();
         $jobs           = Job::with('zones.buildings','contract')->latest()->get();
-        $statuses       = Status::all();
+        $statuses       =  Status::whereNotIn('name', ['storing'])->get();
         return view('production::pieces.track',compact('pageTitle','qc_statuses','jobs','statuses'));
     }
 
