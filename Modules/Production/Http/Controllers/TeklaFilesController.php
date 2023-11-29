@@ -117,32 +117,53 @@ class TeklaFilesController extends Controller
             ],500);
         }
 
-        DB::beginTransaction();
-        try{
-            $job = Job::where('project_id', $request->contract_id)->first()?:Job::create([
+        $job = Job::where('project_id', $request->contract_id)->first();
+        if(!$job){
+            $job = new Job([
                 'project_id'    => $request->contract_id,
                 'created_by'    => auth()->id(),
             ]);
+        }
 
+        if($job->exists()){
+            if($request->zone_id!=-1){
+                $zone = Zone::where('job_id', $job->id)->find($request->zone_id);
+            }else {
+                $zone = Zone::where([
+                    ['job_id', '=', $job->id],
+                    ['name', '=', $request->zone_name],
+                ])->first();
+            }
+        }
 
-            $zone = Zone::where([
-                ['job_id', '=', $job->id],
-                ['name'  , '=', $request->zone_name],
-            ])->first()?:Zone::create([
-                'job_id'        => $job->id,
+        if(!isset($zone)){
+            $zone = new Zone([
                 'name'          => $request->zone_name,
                 'created_by'    => auth()->id()
             ]);
+        }
 
-            $building = Building::where([
-                ['zone_id', '=', $zone->id],
-                ['name'   , '=', $request->building_name],
-            ])->first()?:Building::create([
-                'zone_id'       => $zone->id,
+        if($zone->exists()){
+
+            if ($request->building_id!=-1) {
+                $building = Building::where('zone_id', $zone->id)->find($request->building_id);
+            } else {
+                $building = Building::where([
+                    ['zone_id', '=', $zone->id],
+                    ['name', '=', $request->building_name],
+                ])->first();
+            }
+        }
+
+        if(!isset($building)){
+            $building = new Building([
                 'name'          => $request->building_name,
                 'created_by'    => auth()->id()
             ]);
+        }
 
+        DB::beginTransaction();
+        try{
             $fileExists = TeklaFile::where('building_id',$building->id)->latest()->first();
             if($fileExists){
                 throw new \Exception("Building assembly list has been uploaded before");
