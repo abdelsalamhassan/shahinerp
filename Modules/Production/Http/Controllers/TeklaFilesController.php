@@ -6,6 +6,7 @@ use App\Imports\RowsImport;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -81,7 +82,6 @@ class TeklaFilesController extends Controller
      */
     public function store(TeklaFileRequest $request)
     {
-        dd($request);
         if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
@@ -102,7 +102,7 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
+                'errors'    => ['خطأ فى تنسيق الملف'],
                 'message'   => __('production::production.Wrong Structure, empty File, multiple sheets or file error found'),
             ],500);
         }
@@ -116,6 +116,9 @@ class TeklaFilesController extends Controller
                 'message'   => __('production::production.Job Number Mismatch'),
             ],500);
         }
+
+        $old_data = null;
+        $new_data = collect();
 
         $job = Job::where('project_id', $request->contract_id)->first();
         if(!$job){
@@ -162,54 +165,57 @@ class TeklaFilesController extends Controller
             ]);
         }
 
-        DB::beginTransaction();
-        try{
-            $fileExists = TeklaFile::where('building_id',$building->id)->latest()->first();
-            if($fileExists){
-                throw new \Exception("Building assembly list has been uploaded before");
+        if ($building->exists()) {
+            $fileExists = TeklaFile::where('building_id', $building->id)->latest()->first();
+            if ($fileExists) {
+                $old_data = $building->pieceMarks()->with(['profileName','profileSize','length'])->withCount('pieces')->get();
             }
-            $dataFile = new TeklaFile([
-                'building_id'       => $building->id,
-                'original_file_name'=> $org_file_name,
-                'file_path'         => $filePath,
-                'notes'             => $request->tekla_file_notes,
-                'created_by'        => auth()->id()
-            ]);
+        }
 
-            $dataFile->save();
-            for($index = 5;$index < count($excelData[0])-1;$index++){
+        /*$profile_names   = ProfileName::all();
+        $profile_sizes   = ProfileSize::all();
+        $lengths         = Length::all();*/
+        $profile_names_arr   = [];
+        $profile_sizes_arr   = [];
+        $lengths_arr         = [];
+
+        try {
+            for ($index = 5; $index < count($excelData[0]) - 1; $index++) {
                 $row = $excelData[0][$index];
-                if(empty($row)){
-                    throw new \Exception("Empty data rows found at row ({$index})");
+                if (empty($row)) {
+                    throw new \Exception("Empty data rows found at row ({$index})", 663);
                 }
-                if(empty($row[0]) || empty($row[1]) || empty($row[2]) || empty($row[3]) || empty($row[4]) || empty($row[5]) || empty($row[6])){
-                    throw new \Exception("Empty row fields found at row ({$index})");
+                if (empty($row[0]) || empty($row[1]) || empty($row[2]) || empty($row[3]) || empty($row[4]) || empty($row[5]) || empty($row[6])) {
+                    throw new \Exception("Empty row fields found at row ({$index})", 663);
                 }
-                if(
-                    (!is_string($row[0]))   ||
-                    (!is_integer($row[1]))  ||
-                    (!is_string($row[2]))   ||
-                    (!is_string($row[3]))   ||
-                    (!is_integer($row[4]))  ||
-                    (!is_float($row[5]) && !is_integer($row[5]))    ||
+                if (
+                    (!is_string($row[0])) ||
+                    (!is_integer($row[1])) ||
+                    (!is_string($row[2])) ||
+                    (!is_string($row[3])) ||
+                    (!is_integer($row[4])) ||
+                    (!is_float($row[5]) && !is_integer($row[5])) ||
                     (!is_float($row[6]) && !is_integer($row[6]))
-                ){
-                    throw new \Exception("Incorrect fields data found at row ({$index})");
+                ) {
+                    throw new \Exception("Incorrect fields data found at row ({$index})", 663);
                 }
-                $name           = $row[0];
-                $quantity       = intval($row[1]);
-                $profileName    = $row[2];
-                $profileSize    = $row[3];
-                $lengthVal      = intval($row[4]);
-                $area           = floatval($row[5]);
-                $weight         = floatval($row[6]);
-                $isPainted      = !empty($row[7]);
-                $isGalvanized   = !empty($row[8]);
+                $name = $row[0];
+                $quantity = intval($row[1]);
+                $profileName = $row[2];
+                $profileSize = $row[3];
+                $lengthVal = intval($row[4]);
+                $area = floatval($row[5]);
+                $weight = floatval($row[6]);
+                $isPainted = !empty($row[7]);
+                $isGalvanized = !empty($row[8]);
                 $isPreGalvanized = !empty($row[9]);
-                $isFitUp        = empty($row[10]);
+                $isFitUp = empty($row[10]);
+                $profile_names_arr[] = $profileName;
+                $profile_sizes_arr[] = $profileSize;
+                $lengths_arr[] = $lengthVal;
 
 
-                $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
+                /*$profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
                     'name'      => $profileName,
                     'created_by'=> auth()->id()
                 ]);
@@ -220,36 +226,74 @@ class TeklaFilesController extends Controller
                 $length         = Length::where('value', $lengthVal)->first()?:Length::create([
                     'value'     => $lengthVal,
                     'created_by'=> auth()->id()
+                ]);*/
+                $pieceMark = new PieceMark([
+                                    'building_id'       => $building->id,
+//                                    'profile_name_id'   => $profile_names->id,
+                    'profileName' => $profileName,
+                    //                'profile_size_id'   => $profile_size->id,
+                    'profile_size' => $profileSize,
+                    'name' => $name,
+                    //                'length_id'         => $length->id,
+                    'length' => $lengthVal,
+                    'pieces_count' => $quantity,
+                    'area' => $area,
+                    'weight' => $weight,
+                    'is_preGalvanized' => $isPreGalvanized,
+                    'is_galvanized' => $isGalvanized,
+                    'is_painted' => $isPainted,
+                    'is_fitup' => $isFitUp,
+                    'created_by' => auth()->id()
                 ]);
-                $pieceMark = PieceMark::create([
-                    'building_id'       => $building->id,
-                    'profile_name_id'   => $profile_name->id,
-                    'profile_size_id'   => $profile_size->id,
-                    'name'              => $name,
-                    'length_id'         => $length->id,
-                    'area'              => $area,
-                    'weight'            => $weight,
-                    'is_preGalvanized'  => $isPreGalvanized,
-                    'is_galvanized'     => $isGalvanized,
-                    'is_painted'        => $isPainted,
-                    'is_fitup'          => $isFitUp,
-                    'created_by'        => auth()->id()
-                ]);
+                $new_data->add($pieceMark);
 
-                for($i=1;$i<=$quantity;$i++){
+                /*for($i=1;$i<=$quantity;$i++){
                     Piece::create([
                         'file_id'       => $dataFile->id,
                         'barcode'       =>str_replace(' ', '',$job->contract->Name).
-                                          '-'.str_replace(' ', '',$zone->name).
-                                          '-'.str_replace(' ', '',$pieceMark->name).
-                                          '-'.($i),
+                            '-'.str_replace(' ', '',$zone->name).
+                            '-'.str_replace(' ', '',$pieceMark->name).
+                            '-'.($i),
                         'mark_id'       => $pieceMark->id,
                         'created_by'    => auth()->id()
                     ]);
                 }
                 $dataFile->is_imported = true;
-                $dataFile->save();
+                $dataFile->save();*/
             }
+        } catch (\Exception $e) {
+            if ($e->getCode()==663){
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Error'],
+                    'message'   => $e->getMessage(),
+                ],500);
+
+            }else{
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occurred'],
+                    'message'   => __('Unexpected error occurred'),
+                ],500);
+            }
+        }
+        dd($new_data);
+        dd($old_data->first(),$new_data->first());
+        DB::beginTransaction();
+        try{
+
+            $dataFile = new TeklaFile([
+                'building_id'       => $building->id,
+                'original_file_name'=> $org_file_name,
+                'file_path'         => $filePath,
+                'notes'             => $request->tekla_file_notes,
+                'created_by'        => auth()->id()
+            ]);
+
+            $dataFile->save();
 
             DB::commit();
             TeklaFileUploaded::dispatch($dataFile);
