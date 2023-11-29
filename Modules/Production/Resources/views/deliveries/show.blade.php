@@ -400,16 +400,19 @@
     <script>
         $(document).ready(function () {
 
-            $('table.print_table').DataTable( {
+            $('table.print_table').DataTable({
                 dom: 'Bfrtip',
                 buttons: [
                     {
                         extend: 'print',
-                        title: ' <h3 class="panel-title txt-dark" style="direction: ltr !important;"> ' +
-                            '<span class="text-danger bolder">  Job : {{$delivery->job->contract->Name}}-- Total Pieces Weight : {{$total_delivery_pieces_weight}}</span> </h3>',
+                        title: '<h3 class="panel-title txt-dark" style="direction: ltr !important;">' +
+                            '<span class="text-danger bolder">  Job: {{$delivery->job->contract->Name}} @if ($total_delivery_pieces_weight) -- Total Pieces Weight: {{$total_delivery_pieces_weight}}@endif</span></h3>',
+                        customize: function (win) {
+                            $(win.document.body).find('h3').css('text-align', 'center');
+                        }
                     }
                 ]
-            } );
+            });
 
             $('button.frm_del_vtype_submit').click(function () {
                 var clickedButton = $(this);
