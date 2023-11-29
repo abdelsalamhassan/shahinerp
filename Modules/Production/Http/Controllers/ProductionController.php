@@ -35,7 +35,7 @@ class ProductionController extends Controller
                 'Galvanization' => '#72720D',
                 'Painting' => 'slateblue',
                 'Packing' => '#34568B',
-                'Storing' => '#ea7d7d',
+//                'Storing' => '#ea7d7d',
                 'Shipping' => '#778890',
                 'Delivery' => '#b2c326',
                 'Delivered' => 'Green',
@@ -144,7 +144,7 @@ class ProductionController extends Controller
                 $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)/*->orWhere('is_preGalvanized', 1)*/->where('status_id', '>', 4)->select($colsArray);
                 $paintQB = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
                 $packingQB = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
-                $storingQB = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
+//                $storingQB = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
                 $shippingQB = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
                 $deliveryQB = (clone $acceptedPieces)->where('status_id', 10)->select($colsArray);
 
@@ -164,7 +164,7 @@ class ProductionController extends Controller
                         'galvanizedWeight' => $galvanizedQB->get()->sum('total_weight'),
                         'paintWeight' => $paintQB->get()->sum('total_weight'),
                         'packingWeight' => $packingQB->get()->sum('total_weight'),
-                        'storingWeight' => $storingQB->get()->sum('total_weight'),
+//                        'storingWeight' => $storingQB->get()->sum('total_weight'),
                         'shippingWeight' => $shippingQB->get()->sum('total_weight'),
                         'deliveryWeight' => $deliveryQB->get()->sum('total_weight'),
                         'rejectedWeight' => $rejectedTotalWeight,
@@ -176,7 +176,7 @@ class ProductionController extends Controller
                         'Galvanization' => ($galvanized_pieces_count>0)?($galvanizedQB->count() * 100) / $total_galv_pieces_count:0,
                         'Painting' => ($paintQB->count() * 100) / $total_paint_pieces_count,
                         'Packing' => ($packingQB->count() * 100) / $total_piece,
-                        'Storing' => ($storingQB->count() * 100) / $total_piece,
+//                        'Storing' => ($storingQB->count() * 100) / $total_piece,
                         'Shipping' => ($shippingQB->count() * 100) / $total_piece,
                         'Delivery' => ($deliveryQB->count() * 100) / $total_piece,
                         'Rejected' => ($statuses_rejected->sum('pieces_count') * 100) / ($total_piece + $statuses_rejected->sum('pieces_count')),
@@ -187,7 +187,7 @@ class ProductionController extends Controller
                         'galvanizedQB' => $galvanizedQB->count(),
                         'paintQB' => $paintQB->count(),
                         'packingQB' => $packingQB->count(),
-                        'storingQB' => $storingQB->count(),
+//                        'storingQB' => $storingQB->count(),
                         'shippingQB' => $shippingQB->count(),
                         'deliveryQB' => $deliveryQB->count(),
 

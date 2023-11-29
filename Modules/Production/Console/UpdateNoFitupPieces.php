@@ -44,17 +44,18 @@ class UpdateNoFitupPieces extends Command
      */
     public function handle()
     {
-        $bar = $this->output->createProgressBar(Piece::count());
+        $builder = Piece::with('mark')->whereHas('mark', function ($q) {
+            $q->where('is_fitup', false);
+        })->where([
+            ['status_id', '=', 3],
+        ]);
+        $bar = $this->output->createProgressBar($builder->count());
         $this->info("Start updating pieces statuses");
         $bar->start();
         DB::beginTransaction();
         try {
             $counter = 0;
-            Piece::with('mark')->whereHas('mark',function ($q){
-                $q->where('is_fitup',false);
-            })->where([
-                ['status_id','=',3],
-            ])->chunkById(100,function($pieces)use($bar,&$counter){
+            $builder->chunkById(100,function($pieces)use($bar,&$counter){
                 foreach ($pieces as $piece) {
                     if ($piece->mark->is_galvanized) {
                         $piece->status_id = 4;//Galvanization
