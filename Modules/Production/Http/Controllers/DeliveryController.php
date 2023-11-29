@@ -134,8 +134,6 @@ class DeliveryController extends Controller
             $q->where('delivery_id',$delivery->id);
         })->with(['mark'])->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as total'))->get();
 
-        $total_delivery_weight = $delivery->packing()->with(['pieces.mark'])->get();
-//            ->pluck('pieces')->flatten()->pluck('mark')->sum('weight');
 
         $total_delivery_pieces_weight = Piece::whereHas('packing', function ($q) use ($delivery) {
             $q->whereHas('deliveries', function ($q2) use ($delivery) {
