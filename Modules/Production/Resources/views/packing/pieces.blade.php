@@ -288,6 +288,7 @@
                                                             <th>Item Description</th>
                                                             <th>Item Type</th>
                                                             <th>Issue Quantity</th>
+                                                            <th>Wight</th>
 {{--                                                            <th>Qc Check</th>--}}
                                                             <th style="width: 10%">Options</th>
                                                         </tr>
@@ -300,6 +301,7 @@
                                                                 <td>{{$accessory->product->description}}</td>
                                                                 <td>{{$accessory->pivot->item_type}}</td>
                                                                 <td>{{$accessory->pivot->issue_quantity}}</td>
+                                                                <td>{{($accessory->pivot->issue_quantity)*($accessory->product->weight)}}</td>
 {{--                                                                <td>--}}
 {{--                                                                    @if ($accessory->pivot->qc_status_id=== null )--}}
 {{--                                                                        @if($packing->packing_date)--}}
