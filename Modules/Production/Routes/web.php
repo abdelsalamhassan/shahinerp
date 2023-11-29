@@ -168,9 +168,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/sandwichPanel/completeSandwichPanelQCAction','PiecesController@completeSandwichPanelQCAction')->name('sandwichPanel.completeSandwichPanelQCAction');
 
     // Storing Route
-    Route::post('/insertPacking/{packing}','PackingController@insertPacking')->name('storing.insertPacking'); // Insert packing to store
-    Route::post('/issuePacking/{packing}','PackingController@issuePacking')->name('storing.issuePacking');  // Issue packing from store
-    Route::post('/storingOutQcCheck/{packing}','PackingController@storingOutQcCheck')->name('storing.storingOutQcCheck');  // Issue packing from store
+//    Route::post('/insertPacking/{packing}','PackingController@insertPacking')->name('storing.insertPacking'); // Insert packing to store
+//    Route::post('/issuePacking/{packing}','PackingController@issuePacking')->name('storing.issuePacking');  // Issue packing from store
+//    Route::post('/storingOutQcCheck/{packing}','PackingController@storingOutQcCheck')->name('storing.storingOutQcCheck');  // Issue packing from store
 
 
     /* Deliveries*/

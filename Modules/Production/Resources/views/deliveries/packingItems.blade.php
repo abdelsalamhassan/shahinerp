@@ -47,7 +47,7 @@
                                                             <th>{{__('production::production.Length')}}</th>
                                                             <th>{{__('production::production.Area')}}</th>
                                                             <th>{{__('production::production.Weight')}}</th>
-                                                            <th>{{__('production::production.Qc Action')}}</th>
+{{--                                                            <th>{{__('production::production.Qc Action')}}</th>--}}
                                                             <th style="width: 10%">{{__('production::production.Options')}}</th>
                                                         </tr>
                                                         </thead>
@@ -63,41 +63,41 @@
                                                                 <td>{{$item->mark->length->value}}</td>
                                                                 <td>{{$item->mark->area}}</td>
                                                                 <td>{{$item->mark->weight}}</td>
-                                                                <td>
-                                                                    @if ($item->packing_qc_status_id === null )
-                                                                        @if($item->packing_date && $item->status_id == 6)
-                                                                            <button data-piece_id="{{$item->id}}"
-                                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc">
-                                                                                <i class="fa fa-check"></i>
-                                                                            </button>
-                                                                        @else
-                                                                            <button
-                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm"
-                                                                                disabled>
-                                                                                <i class="fa fa-hourglass-half"></i>
-                                                                            </button>
-                                                                        @endif
-                                                                    @elseif ($item->packing_qc_status_id == 1)
-                                                                        <i class="fa fa-check-circle fa-2x text-success"
-                                                                           title="QC Accepted at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>
-                                                                    @elseif ($item->packing_qc_status_id == 2)
-                                                                        <i class="fa fa-times-circle fa-2x text-danger"
-                                                                           title="QC Rejected at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>
-                                                                    @elseif ($item->packing_qc_status_id == 3)
-                                                                        <button data-piece_id="{{$item->id}}"
-                                                                                class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc"
-                                                                                title="QC put piece Onhold at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}">
-                                                                            <i class="fa fa-pause"></i>
-                                                                        </button>
-                                                                    @elseif ($item->packing_qc_status_id == 4)
-                                                                        <button data-piece_id="{{$item->id}}"
-                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc"
-                                                                                title="QC returned piece to packing at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"
-                                                                            {{$item->packing_date ? '' : 'disabled'}}>
-                                                                            <i class="fa fa-repeat"></i>
-                                                                        </button>
-                                                                    @endif
-                                                                </td>
+{{--                                                                <td>--}}
+{{--                                                                    @if ($item->packing_qc_status_id === null )--}}
+{{--                                                                        @if($item->packing_date && $item->status_id == 6)--}}
+{{--                                                                            <button data-piece_id="{{$item->id}}"--}}
+{{--                                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc">--}}
+{{--                                                                                <i class="fa fa-check"></i>--}}
+{{--                                                                            </button>--}}
+{{--                                                                        @else--}}
+{{--                                                                            <button--}}
+{{--                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm"--}}
+{{--                                                                                disabled>--}}
+{{--                                                                                <i class="fa fa-hourglass-half"></i>--}}
+{{--                                                                            </button>--}}
+{{--                                                                        @endif--}}
+{{--                                                                    @elseif ($item->packing_qc_status_id == 1)--}}
+{{--                                                                        <i class="fa fa-check-circle fa-2x text-success"--}}
+{{--                                                                           title="QC Accepted at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>--}}
+{{--                                                                    @elseif ($item->packing_qc_status_id == 2)--}}
+{{--                                                                        <i class="fa fa-times-circle fa-2x text-danger"--}}
+{{--                                                                           title="QC Rejected at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"></i>--}}
+{{--                                                                    @elseif ($item->packing_qc_status_id == 3)--}}
+{{--                                                                        <button data-piece_id="{{$item->id}}"--}}
+{{--                                                                                class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc"--}}
+{{--                                                                                title="QC put piece Onhold at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}">--}}
+{{--                                                                            <i class="fa fa-pause"></i>--}}
+{{--                                                                        </button>--}}
+{{--                                                                    @elseif ($item->packing_qc_status_id == 4)--}}
+{{--                                                                        <button data-piece_id="{{$item->id}}"--}}
+{{--                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc"--}}
+{{--                                                                                title="QC returned piece to packing at {{$item->packing_qc_date}}, by {{$item->packingQcInspector->name}}, Notes : {{$item->packing_qc_note}}"--}}
+{{--                                                                            {{$item->packing_date ? '' : 'disabled'}}>--}}
+{{--                                                                            <i class="fa fa-repeat"></i>--}}
+{{--                                                                        </button>--}}
+{{--                                                                    @endif--}}
+{{--                                                                </td>--}}
                                                                 <td>
                                                                     @if(!$packing->saved_at)
                                                                         <form class="inline-block frm_del_vtype" method="post"
@@ -132,7 +132,7 @@
                                                             <th>Item Description</th>
                                                             <th>Item Type</th>
                                                             <th>Issue Quantity</th>
-                                                            <th>Qc Check</th>
+{{--                                                            <th>Qc Check</th>--}}
                                                             <th style="width: 10%">Options</th>
                                                         </tr>
                                                         </thead>
@@ -144,39 +144,39 @@
                                                                 <td>{{$accesory->product->description}}</td>
                                                                 <td>{{$accesory->pivot->item_type}}</td>
                                                                 <td>{{$accesory->pivot->issue_quantity}}</td>
-                                                                <td>
-                                                                    @if ($accesory->pivot->qc_status_id=== null )
-                                                                        @if($packing->packing_date)
-                                                                            <button data-accessory_id="{{$accesory->id}}"
-                                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
-                                                                                <i class="fa fa-check"></i>
-                                                                            </button>
-                                                                        @else
-                                                                            <button
-                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm"
-                                                                                disabled>
-                                                                                <i class="fa fa-hourglass-half"></i>
-                                                                            </button>
-                                                                        @endif
-                                                                    @elseif ($accesory->pivot->qc_status_id== 1)
-                                                                        <i class="fa fa-check-circle fa-2x text-success"
-                                                                           title="QC Accepted"></i>
-                                                                    @elseif ($accesory->pivot->qc_status_id== 2)
-                                                                        <i class="fa fa-times-circle fa-2x text-danger"
-                                                                           title="QC Rejected "></i>
-                                                                    @elseif ($accesory->pivot->qc_status_id== 3)
-                                                                        <button data-accessory_id="{{$accesory->id}}"
-                                                                                class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_accessory_qc"
-                                                                                title="QC put piece Onhold ">
-                                                                            <i class="fa fa-pause"></i>
-                                                                        </button>
-                                                                    @elseif ($accesory->pivot->qc_status_id == 4)
-                                                                        <button data-accessory_id="{{$accesory->id}}"
-                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
-                                                                            <i class="fa fa-repeat"></i>
-                                                                        </button>
-                                                                    @endif
-                                                                </td>
+{{--                                                                <td>--}}
+{{--                                                                    @if ($accesory->pivot->qc_status_id=== null )--}}
+{{--                                                                        @if($packing->packing_date)--}}
+{{--                                                                            <button data-accessory_id="{{$accesory->id}}"--}}
+{{--                                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">--}}
+{{--                                                                                <i class="fa fa-check"></i>--}}
+{{--                                                                            </button>--}}
+{{--                                                                        @else--}}
+{{--                                                                            <button--}}
+{{--                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm"--}}
+{{--                                                                                disabled>--}}
+{{--                                                                                <i class="fa fa-hourglass-half"></i>--}}
+{{--                                                                            </button>--}}
+{{--                                                                        @endif--}}
+{{--                                                                    @elseif ($accesory->pivot->qc_status_id== 1)--}}
+{{--                                                                        <i class="fa fa-check-circle fa-2x text-success"--}}
+{{--                                                                           title="QC Accepted"></i>--}}
+{{--                                                                    @elseif ($accesory->pivot->qc_status_id== 2)--}}
+{{--                                                                        <i class="fa fa-times-circle fa-2x text-danger"--}}
+{{--                                                                           title="QC Rejected "></i>--}}
+{{--                                                                    @elseif ($accesory->pivot->qc_status_id== 3)--}}
+{{--                                                                        <button data-accessory_id="{{$accesory->id}}"--}}
+{{--                                                                                class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_accessory_qc"--}}
+{{--                                                                                title="QC put piece Onhold ">--}}
+{{--                                                                            <i class="fa fa-pause"></i>--}}
+{{--                                                                        </button>--}}
+{{--                                                                    @elseif ($accesory->pivot->qc_status_id == 4)--}}
+{{--                                                                        <button data-accessory_id="{{$accesory->id}}"--}}
+{{--                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">--}}
+{{--                                                                            <i class="fa fa-repeat"></i>--}}
+{{--                                                                        </button>--}}
+{{--                                                                    @endif--}}
+{{--                                                                </td>--}}
 
                                                                 <td>
                                                                     @if(!$packing->saved_at)
@@ -211,7 +211,7 @@
                                                             <th>#</th>
                                                             <th>Item Description</th>
                                                             <th>Issue Quantity</th>
-                                                            <th>Qc Check</th>
+{{--                                                            <th>Qc Check</th>--}}
                                                             <th style="width: 10%">Options</th>
                                                         </tr>
                                                         </thead>
@@ -222,39 +222,39 @@
                                                                 <td>{{$loop->iteration}}</td>
                                                                 <td>{{$sandwich->product->title_ar}}</td>
                                                                 <td>{{$accesory->pivot->issue_quantity}}</td>
-                                                                <td>
-                                                                    @if ($accesory->pivot->qc_status_id=== null )
-                                                                        @if($packing->packing_date)
-                                                                            <button data-accessory_id="{{$sandwich->id}}"
-                                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_sandwich_qc">
-                                                                                <i class="fa fa-check"></i>
-                                                                            </button>
-                                                                        @else
-                                                                            <button
-                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm"
-                                                                                disabled>
-                                                                                <i class="fa fa-hourglass-half"></i>
-                                                                            </button>
-                                                                        @endif
-                                                                    @elseif ($sandwich->pivot->qc_status_id== 1)
-                                                                        <i class="fa fa-check-circle fa-2x text-success"
-                                                                           title="QC Accepted"></i>
-                                                                    @elseif ($sandwich->pivot->qc_status_id== 2)
-                                                                        <i class="fa fa-times-circle fa-2x text-danger"
-                                                                           title="QC Rejected "></i>
-                                                                    @elseif ($sandwich->pivot->qc_status_id== 3)
-                                                                        <button data-accessory_id="{{$sandwich->id}}"
-                                                                                class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_accessory_qc"
-                                                                                title="QC put piece Onhold ">
-                                                                            <i class="fa fa-pause"></i>
-                                                                        </button>
-                                                                    @elseif ($sandwich->pivot->qc_status_id == 4)
-                                                                        <button data-accessory_id="{{$sandwich->id}}"
-                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
-                                                                            <i class="fa fa-repeat"></i>
-                                                                        </button>
-                                                                    @endif
-                                                                </td>
+{{--                                                                <td>--}}
+{{--                                                                    @if ($accesory->pivot->qc_status_id=== null )--}}
+{{--                                                                        @if($packing->packing_date)--}}
+{{--                                                                            <button data-accessory_id="{{$sandwich->id}}"--}}
+{{--                                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_sandwich_qc">--}}
+{{--                                                                                <i class="fa fa-check"></i>--}}
+{{--                                                                            </button>--}}
+{{--                                                                        @else--}}
+{{--                                                                            <button--}}
+{{--                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm"--}}
+{{--                                                                                disabled>--}}
+{{--                                                                                <i class="fa fa-hourglass-half"></i>--}}
+{{--                                                                            </button>--}}
+{{--                                                                        @endif--}}
+{{--                                                                    @elseif ($sandwich->pivot->qc_status_id== 1)--}}
+{{--                                                                        <i class="fa fa-check-circle fa-2x text-success"--}}
+{{--                                                                           title="QC Accepted"></i>--}}
+{{--                                                                    @elseif ($sandwich->pivot->qc_status_id== 2)--}}
+{{--                                                                        <i class="fa fa-times-circle fa-2x text-danger"--}}
+{{--                                                                           title="QC Rejected "></i>--}}
+{{--                                                                    @elseif ($sandwich->pivot->qc_status_id== 3)--}}
+{{--                                                                        <button data-accessory_id="{{$sandwich->id}}"--}}
+{{--                                                                                class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_accessory_qc"--}}
+{{--                                                                                title="QC put piece Onhold ">--}}
+{{--                                                                            <i class="fa fa-pause"></i>--}}
+{{--                                                                        </button>--}}
+{{--                                                                    @elseif ($sandwich->pivot->qc_status_id == 4)--}}
+{{--                                                                        <button data-accessory_id="{{$sandwich->id}}"--}}
+{{--                                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">--}}
+{{--                                                                            <i class="fa fa-repeat"></i>--}}
+{{--                                                                        </button>--}}
+{{--                                                                    @endif--}}
+{{--                                                                </td>--}}
 
                                                                 <td>
                                                                     @if(!$packing->saved_at)

@@ -406,7 +406,7 @@
                     {
                         extend: 'print',
                         title: ' <h3 class="panel-title txt-dark" style="direction: ltr !important;"> ' +
-                            '<span class="text-danger bolder">  Job : {{$delivery->job->contract->Name}}</span> </h3>',
+                            '<span class="text-danger bolder">  Job : {{$delivery->job->contract->Name}}-- Total Weight : {{$total_delivery_weight}}</span> </h3>',
                     }
                 ]
             } );
