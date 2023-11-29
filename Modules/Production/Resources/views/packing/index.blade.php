@@ -79,15 +79,15 @@
 
                                                     @if (!$pack->saved_at)
                                                         <span class="label label-success">{{ __('production::production.Open') }}</span>
-                                                    @elseif ($pack->saved_at && $pack->is_storing == 0 && $pack->in_store == 0 )
-                                                        <span class="label label-success"  style="background: #00aff0;color: black">Waiting To Shipping Store</span>
-                                                    @elseif($pack->saved_at && $pack->is_storing == 1 && $pack->out_of_store == 0  && $pack->out_qc_check == 0 )
-                                                        <span class="label label-default">Waiting To Issue</span>
-                                                    @elseif($pack->saved_at && $pack->out_of_store == 1 && $pack->out_qc_check == 0 )
-                                                        <span class="label label-danger" style="background: #9e1847;">Waiting Qc Check For Issue </span>
-                                                    @elseif($pack->saved_at  && $pack->out_qc_check == 2 )
-                                                        <span class="label label-danger"> Qc Check Issue Rejected</span>
-                                                    @elseif($pack->saved_at  && $pack->out_qc_check == 1  && $pack->is_shipping == 0 )
+{{--                                                    @elseif ($pack->saved_at && $pack->is_storing == 0 && $pack->in_store == 0 )--}}
+{{--                                                        <span class="label label-success"  style="background: #00aff0;color: black">Waiting To Shipping Store</span>--}}
+{{--                                                    @elseif($pack->saved_at && $pack->is_storing == 1 && $pack->out_of_store == 0  && $pack->out_qc_check == 0 )--}}
+{{--                                                        <span class="label label-default">Waiting To Issue</span>--}}
+{{--                                                    @elseif($pack->saved_at && $pack->out_of_store == 1 && $pack->out_qc_check == 0 )--}}
+{{--                                                        <span class="label label-danger" style="background: #9e1847;">Waiting Qc Check For Issue </span>--}}
+{{--                                                    @elseif($pack->saved_at  && $pack->out_qc_check == 2 )--}}
+{{--                                                        <span class="label label-danger"> Qc Check Issue Rejected</span>--}}
+                                                    @elseif($pack->saved_at  /*&& $pack->out_qc_check == 1*/  && $pack->is_shipping == 0 )
                                                         <span class="label label-primary" style="background: #778890;">Waiting For Shipping</span>
                                                     @elseif($pack->saved_at && $pack->is_shipping == 1 && $pack->is_delivered == 0 )
                                                         <span class="label label-info" style="background: #b2c326;color: black">Waiting For Delivery</span>
@@ -98,12 +98,20 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <button
-                                                        class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                                        <i class="ti-more"></i>
-                                                    </button>
-                                                    <div class="tbl_options_div hidden">
-                                                        @if (!$pack->saved_at)
+{{--                                                    <button--}}
+{{--                                                        class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">--}}
+{{--                                                        <i class="ti-more"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                    <div class="tbl_options_div hidden">--}}
+                                                    @if (!$pack->saved_at && Auth::user()->hasPermission('Packing Accessory', 'Delete'))
+                                                        <form class="inline-block frm_del_vtype" method="post"
+                                                              action="{{route('packing.destroy',$pack->id)}}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </form>
                                                             <a href="{{ route('packing.edit', $pack->id) }}">
                                                                 <button
                                                                     class="btn btn-success btn-icon-anim btn-square btn-xsm">
@@ -111,14 +119,6 @@
                                                                 </button>
                                                             </a>
 
-                                                            <form class="inline-block frm_del_vtype" method="post"
-                                                                  action="{{route('packing.destroy',$pack->id)}}">
-                                                                @csrf
-                                                                @method('DELETE')
-                                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                                    <i class="fa fa-trash"></i>
-                                                                </button>
-                                                            </form>
 
                                                         @endif
                                                         <button type="button"
@@ -137,7 +137,7 @@
                                                             class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
                                                         </a>
-                                                    </div>
+{{--                                                    </div>--}}
                                                 </td>
                                             </tr>
                                         @endforeach
