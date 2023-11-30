@@ -571,12 +571,12 @@ class PiecesController extends Controller
             } catch (\Exception $e) {
                 DB::rollBack();
                 $data['success']= false;
-                ErrorLog::error($e->getMessage());
-                ErrorLog::error($e->getFile().' : '.$e->getLine());
                 if($e->getCode()==663){
                     $data['message']= $e->getMessage();
                 }else{
                     $data['message']= "Failed to perform action";
+                    ErrorLog::error($e->getMessage());
+                    ErrorLog::error($e->getFile().' : '.$e->getLine());
                 }
             }
         }
