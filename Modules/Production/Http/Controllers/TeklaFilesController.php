@@ -248,8 +248,6 @@ class TeklaFilesController extends Controller
                 ],500);
             }
         }
-        dd($new_data);
-        dd($old_data->first(),$new_data->first());
 
         $profile_names   = ProfileName::whereIn('name', $profile_names_arr)->get();
         $profile_sizes   = ProfileSize::whereIn('name', $profile_sizes_arr)->get();
