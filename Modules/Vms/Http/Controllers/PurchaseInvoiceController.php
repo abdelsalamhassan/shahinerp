@@ -263,7 +263,7 @@ class PurchaseInvoiceController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
+                'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                 'message'   => __('vms::vehicle.add_failed'),
             ],500);
         }
@@ -351,7 +351,7 @@ class PurchaseInvoiceController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
+                'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                 'message'   => __('vms::vehicle.add_failed'),
             ],500);
         }
@@ -668,7 +668,7 @@ class PurchaseInvoiceController extends Controller
             return response()->json([
             'success'   => false,
             'status'    => 500,
-            'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
             ],500);
             }
     }
@@ -705,7 +705,7 @@ class PurchaseInvoiceController extends Controller
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
-                        'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                        'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                     ],500);
                 }
         }else{
@@ -757,7 +757,7 @@ class PurchaseInvoiceController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
+                    'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                     'message'   => __('vms::vehicle.delete_failed'),
                 ],500);
             }
@@ -808,7 +808,7 @@ class PurchaseInvoiceController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
+                    'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                     'message'   => __('vms::vehicle.delete_failed'),
                 ],500);
             }
@@ -1009,7 +1009,7 @@ class PurchaseInvoiceController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية اضافة الخصم على الفاتورة'],
+                    'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                     'message'   =>  __('vms::vehicle.failed_adding_discount_on_purchaseInvoice'),
                 ],500);
             }
@@ -1075,11 +1075,10 @@ class PurchaseInvoiceController extends Controller
                     ],200);
                 } catch (Exception $e) {
                     DB::rollBack();
-
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
-                        'errors'    => ['فشلت عملية الغاء الخصم على الفاتورة'],
+                        'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                         'message'   =>  __('vms::vehicle.failed_cancelling_discount_on_purchaseInvoice'),
                     ],500);
                 }
