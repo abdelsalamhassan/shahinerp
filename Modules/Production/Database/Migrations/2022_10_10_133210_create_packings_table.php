@@ -15,7 +15,7 @@ class CreatePackingsTable extends Migration
     {
         Schema::create('packings', function (Blueprint $table) {
             $table->id();
-            $table->string('packing_barcode');
+            $table->string('packing_barcode')->unique();
             $table->string('packing_date');
             $table->integer('job_id')->unsigned();
             $table->string('packing_note_number')->nullable();
