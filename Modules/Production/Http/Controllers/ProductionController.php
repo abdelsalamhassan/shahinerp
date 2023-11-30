@@ -171,10 +171,10 @@ class ProductionController extends Controller
 
                         'rejectedTotalWeight' => $rejectedTotalWeight,
                         'Preparation' => ($preparationQB->count() * 100) / $total_piece,
-                        'Fit-Up' => ($fitupQB->count() * 100) / $total_fitup_welding_pieces_count,
-                        'Welding' => ($weldingQB->count() * 100) / $total_fitup_welding_pieces_count,
+                        'Fit-Up' => ($total_fitup_welding_pieces_count>0)?($fitupQB->count() * 100) / $total_fitup_welding_pieces_count:0,
+                        'Welding' => ($total_fitup_welding_pieces_count>0)?($weldingQB->count() * 100) / $total_fitup_welding_pieces_count:0,
                         'Galvanization' => ($galvanized_pieces_count>0)?($galvanizedQB->count() * 100) / $total_galv_pieces_count:0,
-                        'Painting' => ($paintQB->count() * 100) / $total_paint_pieces_count,
+                        'Painting' => ($total_paint_pieces_count>0) ?($paintQB->count() * 100) / $total_paint_pieces_count:0,
                         'Packing' => ($packingQB->count() * 100) / $total_piece,
 //                        'Storing' => ($storingQB->count() * 100) / $total_piece,
                         'Shipping' => ($shippingQB->count() * 100) / $total_piece,
