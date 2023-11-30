@@ -94,7 +94,8 @@ class PartListFileController extends Controller
         $currPm = '';
         $profileIndex = 0;
         $gradeIndex = 0;
-        DB::beginTransaction();
+
+
         try {
             $fp = new \SplFileObject($path);
             $fp->seek(13);
@@ -147,7 +148,11 @@ class PartListFileController extends Controller
                 $counter++;
                 $fp->next();
             }
+        } catch (\Exception $e) {
+        }
 
+        DB::beginTransaction();
+        try {
             $building = Building::with(['partFiles', 'pieceMarks' => function ($q) {
                 $q->withCount('pieces');
             }])->find($request->building_id);
