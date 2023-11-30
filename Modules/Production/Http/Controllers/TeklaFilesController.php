@@ -382,11 +382,11 @@ class TeklaFilesController extends Controller
             }
 
             //delete marks code
-            /*$removed_marks = $old_data->whereNotIn('name',$new_data->pluck('name'))->all();
+            $removed_marks = $old_data->whereNotIn('name',$new_data->pluck('name'))->all();
             foreach ($removed_marks as $removed_mark){
                 $removed_mark->pieces()->delete();
                 $removed_mark->delete();
-            }*/
+            }
 
             $dataFile->is_imported = true;
             $dataFile->save();
