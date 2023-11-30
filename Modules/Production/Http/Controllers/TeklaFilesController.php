@@ -117,7 +117,7 @@ class TeklaFilesController extends Controller
             ],500);
         }
 
-        $old_data = null;
+        $old_data = collect();
         $new_data = collect();
         $auth_id = auth()->id();
 
@@ -129,7 +129,7 @@ class TeklaFilesController extends Controller
             ]);
         }
 
-        if($job->exists()){
+        if($job->id){
             if($request->zone_id!=-1){
                 $zone = Zone::where('job_id', $job->id)->find($request->zone_id);
             }else {
@@ -147,7 +147,7 @@ class TeklaFilesController extends Controller
             ]);
         }
 
-        if($zone->exists()){
+        if($zone->id){
 
             if ($request->building_id!=-1) {
                 $building = Building::where('zone_id', $zone->id)->find($request->building_id);
@@ -166,7 +166,7 @@ class TeklaFilesController extends Controller
             ]);
         }
 
-        if ($building->exists()) {
+        if ($building->id) {
             $fileExists = TeklaFile::where('building_id', $building->id)->latest()->first();
             if ($fileExists) {
                 $old_data = $building->pieceMarks()->with(['profileName','profileSize','length'])->withCount('pieces')->get();
@@ -188,13 +188,23 @@ class TeklaFilesController extends Controller
                 }
                 if (
                     (!is_string(trim($row[0]))) ||
-                    (!is_integer(trim($row[1]))) ||
+                    (!is_integer(($row[1]))) ||
                     (!is_string(trim($row[2]))) ||
                     (!is_string(trim($row[3]))) ||
-                    (!is_integer(trim($row[4]))) ||
-                    (!is_float(trim($row[5])) && !is_integer(trim($row[5]))) ||
-                    (!is_float(trim($row[6])) && !is_integer(trim($row[6])))
+                    (!is_integer(($row[4]))) ||
+                    (!is_float(($row[5])) && !is_integer(($row[5]))) ||
+                    (!is_float(($row[6])) && !is_integer(($row[6])))
                 ) {
+
+                    dd($row
+                        ,trim($row[0])
+                        ,trim($row[1])
+                        ,trim($row[2])
+                        ,trim($row[3])
+                        ,trim($row[4])
+                        ,trim($row[5])
+                        ,trim($row[6])
+                    );
                     throw new \Exception("Incorrect fields data found at row ({$index})", 663);
                 }
 
@@ -229,6 +239,8 @@ class TeklaFilesController extends Controller
                 ]);
                 $new_data->add($pieceMark);
             }
+//            dd(count($new_data),$new_data->take(-10),$new_data->pluck('name'));
+//            dd($new_data->take(-10));
         } catch (\Exception $e) {
             if ($e->getCode()==663){
                 return response()->json([
@@ -255,14 +267,15 @@ class TeklaFilesController extends Controller
 
         DB::beginTransaction();
         try{
-            if(!$job->exists()){
+            if(!$job->id){
                 $job->save();
             }
-            if(!$zone->exists()){
-               $zone->job_id = $job->id;
-               $zone->save();
+            if(!$zone->id){
+                $zone->job_id = $job->id;
+                $zone->save();
             }
-            if(!$building->exists()){
+            if(!$building->id){
+                $building->zone_id = $zone->id;
                 $building->save();
             }
             $dataFile = new TeklaFile([
@@ -359,7 +372,7 @@ class TeklaFilesController extends Controller
                             'file_id'       => $dataFile->id,
                             'barcode'       =>str_replace(' ', '',$contract->Name).
                                 '-'.str_replace(' ', '',$zone->name).
-                                '-'.str_replace(' ', '',$pieceMark->name).
+                                '-'.str_replace(' ', '',$mark->name).
                                 '-'.($i),
                             'created_by'    => $auth_id
                         ]);
