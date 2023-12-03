@@ -129,7 +129,7 @@ class TeklaFilesController extends Controller
             ]);
         }
 
-        if($job->id){
+        if($job->exists){
             if($request->zone_id!=-1){
                 $zone = Zone::where('job_id', $job->id)->find($request->zone_id);
             }else {
@@ -147,7 +147,7 @@ class TeklaFilesController extends Controller
             ]);
         }
 
-        if($zone->id){
+        if($zone->exists){
 
             if ($request->building_id!=-1) {
                 $building = Building::where('zone_id', $zone->id)->find($request->building_id);
@@ -166,7 +166,7 @@ class TeklaFilesController extends Controller
             ]);
         }
 
-        if ($building->id) {
+        if ($building->exists) {
             $fileExists = TeklaFile::where('building_id', $building->id)->latest()->first();
             if ($fileExists) {
                 $old_data = $building->pieceMarks()->with(['profileName','profileSize','length'])->withCount('pieces')->get();
@@ -239,8 +239,6 @@ class TeklaFilesController extends Controller
                 ]);
                 $new_data->add($pieceMark);
             }
-//            dd(count($new_data),$new_data->take(-10),$new_data->pluck('name'));
-//            dd($new_data->take(-10));
         } catch (\Exception $e) {
             if ($e->getCode()==663){
                 return response()->json([
@@ -267,14 +265,14 @@ class TeklaFilesController extends Controller
 
         DB::beginTransaction();
         try{
-            if(!$job->id){
+            if(!$job->exists){
                 $job->save();
             }
-            if(!$zone->id){
+            if(!$zone->exists){
                 $zone->job_id = $job->id;
                 $zone->save();
             }
-            if(!$building->id){
+            if(!$building->exists){
                 $building->zone_id = $zone->id;
                 $building->save();
             }

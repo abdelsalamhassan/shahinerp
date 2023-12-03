@@ -8,11 +8,10 @@
 
     @if(true)
         <!-- Form Row -->
-        <div class="modal fade" id="partListModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
-            <div class="modal-dialog ">
+        <div class="modal fade" id="partListModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-lg">
                 <div class="modal-content ">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                         <h5 class="modal-title" id="modalHeading"></h5>
                     </div>
                     <!-- Form Row -->
@@ -28,7 +27,7 @@
                                                 <div class="form-body ">
                                                     <div class="row ">
                                                         <input type="hidden" name="pieceMark_id" id="partList_id" class="form-control">
-                                                        <div class="form-group col-md-2" style="width: 500px !important;">
+                                                        <div class="form-group col-md-4">
                                                             <label class="control-label mb-10 text-left">{{__('production::production.job_number')}}</label>
                                                             <select name="job_id" id="job_id" class="optional" required>
                                                                 <option value=""></option>
@@ -38,25 +37,19 @@
                                                                 @endforelse
                                                             </select>
                                                         </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="form-group col-md-2" style="width: 500px !important;">
+                                                        <div class="form-group col-md-4">
                                                             <label class="control-label mb-10 text-left">{{__('production::production.zone_name')}}</label>
                                                             <select name="zone_id" id="zone_id" class="optional" required>
                                                                 <option value=""></option>
                                                             </select>
                                                         </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="form-group  col-md-2" style="width: 500px !important;">
+                                                        <div class="form-group col-md-4">
                                                             <label class="control-label mb-10 text-left">{{__('production::production.building_name')}}</label>
                                                             <select name="building_id" id="building_id" class="optional" required>
                                                                 <option value=""></option>
                                                             </select>
                                                         </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="form-group col-md-6" style="width: 500px !important;">
+                                                        <div class="form-group col-md-12">
                                                             <label for="part_list_file" class="control-label mb-10">{{__('production::production.part_list_file')}}:</label>
                                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                                 <div class="form-control" data-trigger="fileinput">
@@ -77,7 +70,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="row">
-                                                        <div class="form-group col-md-6" style="width: 500px !important;">
+                                                        <div class="form-group col-md-12">
                                                             <label class="control-label mb-10 text-left">Notes</label>
 
                                                             <textarea name="part_list_file_notes" id="part_list_file_notes" class="form-control" rows="3" style="resize: none;"></textarea>
@@ -96,7 +89,7 @@
                         <button type="submit" form="partListForm" class="btn btn-primary btn-icon btn-icon-anim">
                             <span>{{__('Upload Data File')}}</span><i class="fa fa-upload"></i>
                         </button>
-                        <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                        <button type="button" id="close_part_file_modal" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
                     </div>
                 </div>
             </div>
@@ -261,6 +254,7 @@
                     contentType: false,
                     cache: false,
                     beforeSend: function () {
+                        $('button#close_part_file_modal').attr('disabled', true);
                         blockElement($('#partListForm'));
                     },
                     success: function (data) {
@@ -282,6 +276,7 @@
                             showError('error', err.errors[0]);
                     },
                     complete:function(){
+                        $('button#close_part_file_modal').removeAttr('disabled');
                         $('#partListForm').unblock();
                     }
                 });

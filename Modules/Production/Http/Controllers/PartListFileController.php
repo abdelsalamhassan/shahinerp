@@ -77,7 +77,6 @@ class PartListFileController extends Controller
         if (!Auth::user()->hasPermission('Part List Files', 'Create')) {
             abort(403);
         }
-        $contract = Contract::find($request->contract_id);
         $org_file_name = $request->file('part_list_file')->getClientOriginalName();
         $filePath = $request->file('part_list_file')->store('partList');
         if (!$filePath) {
@@ -88,12 +87,26 @@ class PartListFileController extends Controller
                 'message' => __('production::production.Failed_To_Store_Data_File'),
             ], 500);
         }
+
+        $old_data = collect();
+        $building_parts = collect();
+
+        $building = Building::with(['partFiles', 'pieceMarks' => function ($q) {
+            $q->withCount('pieces');
+        }])->find($request->building_id);
+
+        if ($building->partFiles->count()) {
+            $old_data = $building->pieceMarks()->with(['parts.buildingPart.profileSize','parts.buildingPart.grade','parts.buildingPart.length'])->get();
+            $building_parts = $building->buildingParts()->with(['profileSize','grade','length'])->get();
+        }
+
         $partList = [];
         $path = storage_path('app/' . $filePath);
         $counter = 1;
         $currPm = '';
         $profileIndex = 0;
         $gradeIndex = 0;
+        $auth_id = auth()->id();
 
 
         try {
@@ -144,65 +157,134 @@ class PartListFileController extends Controller
                         }
                         $partList[$currPm]['parts'][] = $part_arr;
                     }
+
+                    $mark = $building->pieceMarks->where('name', $currPm)->first();
+                    if (!$mark || $mark->pieces_count != $partList[$currPm][1]) {
+                        throw new \Exception('Part List Mark Quantity Does Not Match Assembly Mark Quantity for Mark : ' . $currPm, 663);
+                    }
                 }
                 $counter++;
                 $fp->next();
             }
         } catch (\Exception $e) {
+            if ($e->getCode()==663){
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Error'],
+                    'message'   => $e->getMessage(),
+                ],500);
+            }else{
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occurred'],
+                    'message'   => __('Unexpected error occurred'),
+                ],500);
+            }
         }
 
+        if ($building->pieceMarks()->count() != count($partList)) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['Error'],
+                'message'   => 'Part List Marks Count Does Not Match Assembly List Marks Count ' . $building->pieceMarks()->count() . ':' . count($partList),
+            ],500);
+        }
+
+//        dd($partList,$old_data);
+
+        $grades = Grade::all();
+        $lengths = Length::all();
+        $profileSizes = ProfileSize::all();
         DB::beginTransaction();
         try {
-            $building = Building::with(['partFiles', 'pieceMarks' => function ($q) {
-                $q->withCount('pieces');
-            }])->find($request->building_id);
-            if ($building->partFiles->count()) {
-                throw new \Exception('Part List Has been already imported for this building ', 663);
-            }
-            if ($building->pieceMarks()->count() != count($partList)) {
-                throw new \Exception('Part List Marks Count Does Not Match Assembly List Marks Count ' . $building->pieceMarks()->count() . ':' . count($partList), 663);
-            }
             $dataFile = PartListFile::create([
                 'building_id' => $building->id,
                 'original_file_name' => $org_file_name,
                 'file_path' => $filePath,
                 'notes' => $request->part_list_file_notes,
-                'created_by' => auth()->id()
+                'created_by' => $auth_id
             ]);
+
             foreach ($partList as $markName => $markData) {
-                $mark = $building->pieceMarks->where('name', $markName)->first();
-                if (!$mark || $mark->pieces_count != $markData[1]) {
-                    throw new \Exception('Part List Mark Quantity Does Not Match Assembly Mark Quantity for Mark : ' . $markName, 663);
-                }
+                $mark = $old_data->where('name', $markName)->first();
+                $bool_is_mark_revision = false;
                 if (isset($markData['parts']) && is_array($markData['parts']) && !empty($markData['parts'])) {
                     foreach ($markData['parts'] as $partData) {
-                        $grade = Grade::where('name', $partData[3])->first() ?: Grade::create([
-                            'name' => $partData[3],
-                            'created_by' => auth()->id()
-                        ]);
-                        $profileSize = ProfileSize::where('name', $partData[2])->first() ?: ProfileSize::create([
-                            'name' => $partData[2],
-                            'created_by' => auth()->id()
-                        ]);
+                        $part_exists = $mark->parts->filter(function ($part) use($partData){
+                            return $part->buildingPart->name == $partData[0];
+                        })->first();
 
-                        $length = Length::where('value', $partData[4])->first() ?: Length::create([
-                            'value' => $partData[4],
-                            'created_by' => auth()->id()
-                        ]);
-                        $part = BuildingPart::where([
-                            'building_id' => $building->id,
-                            'name' => $partData[0]
-                        ])->first() ?: BuildingPart::create([
-                            'building_id' => $building->id,
-                            'part_file_id' => $dataFile->id,
-                            'profile_size_id' => $profileSize->id,
-                            'grade_id' => $grade->id,
-                            'name' => $partData[0],
-                            'length_id' => $length->id,
-                            'weight' => $partData[5],
-                            'created_by' => auth()->id()
-                        ]);
-                        $mark->parts()->save(new MarkPart(['part_id' => $part->id, 'quantity' => $partData[1], 'created_by' => auth()->id()]));
+                        $grade = $grades->where('name', $partData[3])->first();
+                        if(!$grade){
+                            $grade = Grade::create([
+                                'name' => $partData[3],
+                                'created_by' => $auth_id
+                            ]);
+                            $grades->add($grade);
+                        }
+                        $length = $lengths->where('value', $partData[4])->first();
+                        if (!$length) {
+                            $length = Length::create([
+                                'value' => $partData[4],
+                                'created_by' => $auth_id
+                            ]);
+                            $lengths->add($length);
+                        }
+                        $profileSize = $profileSizes->where('name', $partData[2])->first();
+                        if (!$profileSize) {
+                            $profileSize = ProfileSize::create([
+                                'name' => $partData[2],
+                                'created_by' => $auth_id
+                            ]);
+                            $profileSizes->add($profileSize);
+                        }
+
+                        if($part_exists){
+                            $quantity = $part_exists->quantity;
+                            if($quantity != $partData[1]){
+                                $bool_is_mark_revision = true;
+                                $part_exists->quantity = $partData[1];
+                                $part_exists->save();
+                            }
+                        }
+                        else{
+                            $part = $building_parts->where('name',$partData[0])->first();
+                            if(!$part){
+                                $part = BuildingPart::create([
+                                    'building_id' => $building->id,
+                                    'part_file_id' => $dataFile->id,
+                                    'profile_size_id' => $profileSize->id,
+                                    'grade_id' => $grade->id,
+                                    'name' => $partData[0],
+                                    'length_id' => $length->id,
+                                    'weight' => $partData[5],
+                                    'created_by' => $auth_id
+                                ]);
+                                $building_parts->add($part);
+                            }
+
+                            if(count($mark->parts)){
+                                $bool_is_mark_revision = true;
+                            }
+                            $mark->parts()->save(new MarkPart(['part_id' => $part->id, 'quantity' => $partData[1], 'created_by' => $auth_id]));
+                        }
+                    }
+
+                    $removed_parts =  $mark->parts->filter(function ($part) use($markData){
+                        return !in_array($part->buildingPart->name,array_map('reset', $markData['parts']));
+                    })->all();
+                    if(count($removed_parts)){
+                        $bool_is_mark_revision = true;
+                        $mark->parts()->whereIn('id',$removed_parts->pluck('id'))->delete();
+                    }
+
+                    if($bool_is_mark_revision){
+                        $mark->revision+=1;
+                        $mark->save();
                     }
                 }
             }

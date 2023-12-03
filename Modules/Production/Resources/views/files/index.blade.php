@@ -161,7 +161,6 @@
 @endsection
 
 @section('addCustomScripts')
-
     <script>
         function resetForm() {
             $("#teklaForm")[0].reset();
