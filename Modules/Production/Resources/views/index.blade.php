@@ -350,6 +350,20 @@
 
                         option1.series[0].data.push({value:value.pieces_count, name:value.name})
                     });
+                    // $.each(data.statuses, function(key, value) {
+                    //     console.log(value)
+                    //     if(!(value.name == 'Storing')){
+                    //         $('#pie_chart_legend').append(`
+                    //         <div class="mb-">
+                    //             <span class="clabels inline-block mr-5" style="background-color: ${chartColors[value.name]}"></span>
+                    //             <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} ( Count : <span style="color:limegreen;font-weight: bold;"> ${value.pieces_count} </span> ( OF<span style="color:coral;font-weight: bold;"> ${data['total_pieces_count']})</span> - Weight : ${value.total_weight} )</span>
+                    //         </div>
+                    //     `);
+                    //     }
+                    //
+                    //
+                    //     option1.series[0].data.push({value:value.pieces_count, name:value.name})
+                    // });
                     $('#pie_chart_legend').append(`
                         <div class="mb-">
                             <span class="clabels inline-block mr-5" style="background-color: Red"></span>
