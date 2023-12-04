@@ -207,6 +207,7 @@
         $('#job_id').change(function() {
             var job_id = $(this).val();
             $("#zone_id").empty().append("<option/>");
+            $("#building_id").empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
