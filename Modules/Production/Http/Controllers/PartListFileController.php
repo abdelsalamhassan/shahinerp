@@ -250,11 +250,21 @@ class PartListFileController extends Controller
                                 $part_exists->quantity = $partData[1];
                                 $part_exists->save();
                             }
+
+                            $building_part = $part_exists->buildingPart;
+                            if(
+                                ($building_part->profile_size_id!=$profileSize->id) ||
+                                ($building_part->grade_id!=$grade->id) ||
+                                ($building_part->length_id!=$length->id)
+                            ){
+                                $bool_is_mark_revision = true;
+                                $building_part->save();
+                            }
                         }
                         else{
-                            $part = $building_parts->where('name',$partData[0])->first();
-                            if(!$part){
-                                $part = BuildingPart::create([
+                            $building_part = $building_parts->where('name',$partData[0])->first();
+                            if(!$building_part){
+                                $building_part = BuildingPart::create([
                                     'building_id' => $building->id,
                                     'part_file_id' => $dataFile->id,
                                     'profile_size_id' => $profileSize->id,
@@ -264,13 +274,13 @@ class PartListFileController extends Controller
                                     'weight' => $partData[5],
                                     'created_by' => $auth_id
                                 ]);
-                                $building_parts->add($part);
+                                $building_parts->add($building_part);
                             }
 
                             if(count($mark->parts)){
                                 $bool_is_mark_revision = true;
                             }
-                            $mark->parts()->save(new MarkPart(['part_id' => $part->id, 'quantity' => $partData[1], 'created_by' => $auth_id]));
+                            $mark->parts()->save(new MarkPart(['part_id' => $building_part->id, 'quantity' => $partData[1], 'created_by' => $auth_id]));
                         }
                     }
 
@@ -285,6 +295,7 @@ class PartListFileController extends Controller
                     if($bool_is_mark_revision){
                         $mark->revision+=1;
                         $mark->save();
+                        $mark->pieces()->update(['revision'=>$mark->revision]);;
                     }
                 }
             }

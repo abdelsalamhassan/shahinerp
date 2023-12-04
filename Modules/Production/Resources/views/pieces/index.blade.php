@@ -241,7 +241,7 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},
-                    {data: 'revision', name: 'revision'},
+                    {data: 'mark.revision', name: 'mark.revision'},
                     {data: 'barcode', name: 'barcode',className:'noWrap'},
                     {data: 'mark.name', name: 'mark.name'},
                     {

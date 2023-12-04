@@ -288,7 +288,7 @@ class TeklaFilesController extends Controller
                 $profile_name = $profile_names->where('name',$mark->profileName)->first();
                 if(!$profile_name){
                     $profile_name = ProfileName::create([
-                        'name'      => $profileName,
+                        'name'      => $mark->profileName,
                         'created_by'=> $auth_id
                     ]);
                     $profile_names->add($profile_name);
@@ -297,16 +297,16 @@ class TeklaFilesController extends Controller
                 $profile_size = $profile_sizes->where('name',$mark->profileSize)->first();
                 if(!$profile_size){
                     $profile_size = ProfileSize::create([
-                        'name'      => $profileSize,
+                        'name'      => $mark->profileSize,
                         'created_by'=> $auth_id
                     ]);
                     $profile_sizes->add($profile_size);
                 }
 
-                $length = $lengths->where('value', $lengthVal)->first();
+                $length = $lengths->where('value', $mark->length)->first();
                 if(!$length){
                     $length = Length::create([
-                        'value'     => $lengthVal,
+                        'value'     => $mark->length,
                         'created_by'=> $auth_id
                     ]);
                     $lengths->add($length);
@@ -328,13 +328,14 @@ class TeklaFilesController extends Controller
                     }
                     if($old_mark->pieces_count!=$mark->pieces_count){
                         $bool_new_revision = true;
+                        $new_revision_number = $old_mark->revision + 1;
                         $pieces_diff = $mark->pieces_count-$old_mark->pieces_count;
                         if($pieces_diff > 0){
                             $pieces = [];
                             $start = $old_mark->pieces()->withTrashed()->count()+1;
                             for ($i = $start; $i < $start + $pieces_diff; $i++) {
                                 $pieces[] = new Piece([
-                                    'revision' => $old_mark->revision+1,
+                                    'revision' => $new_revision_number,
                                     'barcode' => str_replace(' ', '', $contract->Name) .
                                         '-' . str_replace(' ', '', $zone->name) .
                                         '-' . str_replace(' ', '', $mark->name) .
@@ -344,13 +345,14 @@ class TeklaFilesController extends Controller
                             }
                             $old_mark->pieces()->saveMany($pieces);
                         }else{
-                            $old_mark->pieces()->latest()->take(abs($pieces_diff))->delete();
+                            $old_mark->pieces()->orderByDesc('id')->take(abs($pieces_diff))->delete();
                         }
 
                     }
                     if($bool_new_revision){
                         $old_mark->revision+=1;
                         $old_mark->save();
+                        $old_mark->pieces()->update(['revision'=>$old_mark->revision]);
                     }
                 }else{
                     $mark->building_id = $building->id;

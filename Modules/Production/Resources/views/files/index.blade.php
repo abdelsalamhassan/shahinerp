@@ -270,6 +270,7 @@
                         contentType: false,
                         beforeSend: function () {
                             $('button#close_material').attr('disabled', true);
+                            $('button#saveFile').attr('disabled', true);
                             blockElement($('#teklaForm'));
                         },
                         success: function (data) {
@@ -285,6 +286,7 @@
                         },
                         complete: function () {
                             $('button#close_material').removeAttr('disabled');
+                            $('button#saveFile').removeAttr('disabled');
                             $('#teklaForm').unblock();
                         }
 
@@ -467,6 +469,7 @@
                     }
                 } else {
                     $('div#new_building_element input').removeAttr('required');
+                    $('div#new_building_element').addClass('hide');
                 }
             });
 
