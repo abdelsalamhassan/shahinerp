@@ -22,14 +22,16 @@ class ReturnStatusPiecesController extends Controller
 
     public function index()
     {
-        $pageTitle = 'Return Piece Status';
+        if ((!Auth::user()->hasPermission('Return Piece Status', 'Read')) || (!Auth::user()->hasPermission('Return Status Piece', 'Create'))) {
+            abort(403);
+        }
 
+        $pageTitle = 'Return Piece Status';
         $jobs = Job::all();
         $statuses = Status::whereNotIn('name', ['storing', 'Delivery', 'Delivered'])->get();
 
         return view('production::returnStatus.index',compact('pageTitle','jobs','statuses'));
     }
-
 
     public function showPieces(Request $request)
     {

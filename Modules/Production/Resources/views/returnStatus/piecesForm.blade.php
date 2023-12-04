@@ -55,7 +55,7 @@
                         </tbody>
                     </table>
                 </div>
-                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Add</button>
+                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Update</button>
             </div>
         </div>
     </div>
