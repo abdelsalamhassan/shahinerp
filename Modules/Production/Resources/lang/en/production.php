@@ -377,6 +377,7 @@
       'create_time' => 'Create Time',
       'job_number' => 'Job Number',
       'part_list_file' => 'Part List File',
+      'assembly_list_file' => 'Assembly List File',
       'Failed_To_Store_Data_File' => 'Failed To Store Data File',
       'Data_File_Has_Been_Uploaded_Successfully' => 'Data File Has Been Uploaded Successfully',
       'Failed_To_Upload_Data_File' => 'Failed To Upload Data File',
