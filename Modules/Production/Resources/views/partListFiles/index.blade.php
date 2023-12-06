@@ -26,7 +26,7 @@
                                                 @csrf
                                                 <div class="form-body ">
                                                     <div class="row ">
-                                                        <input type="hidden" name="pieceMark_id" id="partList_id" class="form-control">
+                                                        <input type="hidden" name="partList_id" id="partList_id" class="form-control">
                                                         <div class="form-group col-md-4">
                                                             <label class="control-label mb-10 text-left">{{__('production::production.job_number')}}</label>
                                                             <select name="job_id" id="job_id" class="optional" required>
@@ -86,7 +86,7 @@
                     </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" form="partListForm" class="btn btn-primary btn-icon btn-icon-anim">
+                        <button type="submit" id="save_part_file" form="partListForm" class="btn btn-primary btn-icon btn-icon-anim">
                             <span>{{__('Upload Data File')}}</span><i class="fa fa-upload"></i>
                         </button>
                         <button type="button" id="close_part_file_modal" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
@@ -254,6 +254,7 @@
                     contentType: false,
                     cache: false,
                     beforeSend: function () {
+                        $('button#save_part_file').attr('disabled', true);
                         $('button#close_part_file_modal').attr('disabled', true);
                         blockElement($('#partListForm'));
                     },
@@ -276,6 +277,7 @@
                             showError('error', err.errors[0]);
                     },
                     complete:function(){
+                        $('button#save_part_file').removeAttr('disabled');
                         $('button#close_part_file_modal').removeAttr('disabled');
                         $('#partListForm').unblock();
                     }

@@ -93,12 +93,12 @@ class PartListFileController extends Controller
 
         $building = Building::with(['partFiles', 'pieceMarks' => function ($q) {
             $q->withCount('pieces');
-        }])->find($request->building_id);
+        },'pieceMarks.parts.buildingPart.profileSize','pieceMarks.parts.buildingPart.grade','pieceMarks.parts.buildingPart.length'])->find($request->building_id);
 
         if ($building->partFiles->count()) {
-            $old_data = $building->pieceMarks()->with(['parts.buildingPart.profileSize','parts.buildingPart.grade','parts.buildingPart.length'])->get();
             $building_parts = $building->buildingParts()->with(['profileSize','grade','length'])->get();
         }
+        $old_data = $building->pieceMarks;
 
         $partList = [];
         $path = storage_path('app/' . $filePath);
@@ -194,7 +194,7 @@ class PartListFileController extends Controller
             ],500);
         }
 
-//        dd($partList,$old_data);
+//        dd(($partList));
 
         $grades = Grade::all();
         $lengths = Length::all();
@@ -213,7 +213,9 @@ class PartListFileController extends Controller
                 $mark = $old_data->where('name', $markName)->first();
                 $bool_is_mark_revision = false;
                 if (isset($markData['parts']) && is_array($markData['parts']) && !empty($markData['parts'])) {
+                    $part_names = [];
                     foreach ($markData['parts'] as $partData) {
+                        $part_names[]=$partData[0];
                         $part_exists = $mark->parts->filter(function ($part) use($partData){
                             return $part->buildingPart->name == $partData[0];
                         })->first();
@@ -258,6 +260,9 @@ class PartListFileController extends Controller
                                 ($building_part->length_id!=$length->id)
                             ){
                                 $bool_is_mark_revision = true;
+                                $building_part->profile_size_id=$profileSize->id;
+                                $building_part->grade_id=$grade->id;
+                                $building_part->length_id=$length->id;
                                 $building_part->save();
                             }
                         }
@@ -284,12 +289,14 @@ class PartListFileController extends Controller
                         }
                     }
 
-                    $removed_parts =  $mark->parts->filter(function ($part) use($markData){
-                        return !in_array($part->buildingPart->name,array_map('reset', $markData['parts']));
-                    })->all();
-                    if(count($removed_parts)){
-                        $bool_is_mark_revision = true;
-                        $mark->parts()->whereIn('id',$removed_parts->pluck('id'))->delete();
+                    if (count($mark->parts)) {
+                        $removed_parts = $mark->parts->filter(function ($part) use ($part_names) {
+                            return !in_array($part->buildingPart->name, $part_names);
+                        })->all();
+                        if (count($removed_parts)) {
+                            $bool_is_mark_revision = true;
+                            $mark->parts()->whereIn('id', $removed_parts->pluck('id'))->delete();
+                        }
                     }
 
                     if($bool_is_mark_revision){
@@ -314,6 +321,7 @@ class PartListFileController extends Controller
             DB::rollBack();
             Storage::delete($filePath);
             Log::error($e->getMessage());
+            Log::error($e->getTraceAsString());
             if ($e->getCode() == 663) {
                 return response()->json([
                     'success' => false,

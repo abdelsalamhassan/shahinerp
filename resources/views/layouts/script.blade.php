@@ -302,7 +302,14 @@
         });
 
         $(document).ajaxError(function myErrorHandler(event, xhr, ajaxOptions, thrownError) {
-            handleAjaxErrors(xhr.status,thrownError);
+            let msg = null;
+            if (typeof xhr.responseJSON !== "undefined") {
+                if (typeof xhr.responseJSON.message !== "undefined")
+                    msg =  xhr.responseJSON.message;
+                else if (typeof xhr.responseJSON.errors)
+                    msg =  xhr.responseJSON.errors[0];
+            }
+            handleAjaxErrors(xhr.status,msg);
         });
 
         $.fn.dataTable.ext.errMode = function (settings, tn, msg) {
@@ -359,7 +366,10 @@
                 });
                 break;
             default:
-                showError('Unexpected error', 'Unexpected error occurred, kindly contact system admin');
+                if(msg)
+                    showError('Error', msg);
+                else
+                    showError('Unexpected error', 'Unexpected error occurred, kindly contact system admin');
                 console.log(msg)
         }
     }
