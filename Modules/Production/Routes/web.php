@@ -234,4 +234,11 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/reports/qc','ReportController@QcReport')->name('report.qc');
     Route::post('/reports/foremen','ReportController@foremenReport')->name('report.foremen');
 
+    /*        Return Status Piece        */
+    Route::get('/returnStatus','ReturnStatusPiecesController@index')->name('ReturnStatus.index');
+    Route::post('/returnStatusPieces', 'ReturnStatusPiecesController@showPieces')->name('returnStatus.showPieces');
+    Route::post('/returnStatus/edit','ReturnStatusPiecesController@editPieces')->name('returnStatus.editPieces');
+
+
+
 });
