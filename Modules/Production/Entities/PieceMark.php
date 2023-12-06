@@ -23,11 +23,6 @@ class PieceMark extends Model
         return $this->hasMany(Piece::class,'mark_id');
     }
 
-    public function pieces2()
-    {
-        return $this->hasMany(Piece::class,'mark_id');
-    }
-
     public function building()
     {
         return $this->belongsTo(Building::class);

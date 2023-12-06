@@ -139,20 +139,38 @@ class ProductionController extends Controller
                 $statuses_is_painted = (clone $statusPieces)->where('is_painted', 1)->get();
 
                 $preparationQB = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
+                $preparationQCQB = (clone $acceptedPieces)->where('status_id', 1)->whereNotNull('preparation_date')->whereNull('preparation_qc_date')->select($colsArray);
                 $fitupQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 2)->select($colsArray);
+                $fitupQCQB = (clone $acceptedPieces)->where('status_id', 2)->whereNotNull('fit_up_date')->whereNull('fit_up_qc_date')->select($colsArray);
+
                 $weldingQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 3)->select($colsArray);
+                $weldingQCQB = (clone $acceptedPieces)->where('status_id', 3)->whereNotNull('welding_date')->whereNull('welding_qc_date')->select($colsArray);
+
                 $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)/*->orWhere('is_preGalvanized', 1)*/->where('status_id', '>', 4)->select($colsArray);
+                $galvanizedSendQCQB = (clone $acceptedPieces)->where('is_galvanized', 1)->where('status_id', 4)
+                                  ->whereNotNull('galvanize_send_date')->whereNull('galvanize_send_qc_date')->select($colsArray);
+                $galvanizedReceiveQCQB = (clone $acceptedPieces)->where('is_galvanized', 1)->where('status_id', 4)
+                                  ->whereNotNull('galvanize_send_qc_date')->whereNotNull('galvanize_receive_date')
+                                 ->whereNull('galvanize_receive_qc_date')->select($colsArray);
+
                 $paintQB = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
+                $paintQCQB = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', 5)
+                     ->whereNotNull('paint_date')->whereNull('paint_qc_date')->select($colsArray);
+
                 $packingQB = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
 //                $storingQB = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
+
                 $shippingQB = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
+
                 $deliveryQB = (clone $acceptedPieces)->where('status_id', 10)->select($colsArray);
+                $deliveryQCQB = (clone $acceptedPieces)->where('status_id', 9)->whereNotNull('delivery_date')->whereNull('delivery_qc_date')->select($colsArray);
 
                 $statuses = $qbuilder->get();
                 $statuses_rejected = $rejectedQBuilder->get();
                 $rejectedTotalWeight = $statuses_rejected->sum('total_weight');
                 $total_piece = $statuses->sum('pieces_count');
                 $galvanized_pieces_count = $statuses_is_galv->sum('pieces_count');
+
                 return response()->json(
                     [
                         'statuses' => $statuses,
@@ -182,19 +200,26 @@ class ProductionController extends Controller
                         'Rejected' => ($statuses_rejected->sum('pieces_count') * 100) / ($total_piece + $statuses_rejected->sum('pieces_count')),
 
                         'preparationQB' => $preparationQB->count(),
+                        'preparationQCQB' => $preparationQCQB->count(),
                         'fitupQB' => $fitupQB->count(),
+                        'fitupQCQB' => $fitupQCQB->count(),
                         'weldingQB' => $weldingQB->count(),
+                        'weldingQCQB' => $weldingQCQB->count(),
                         'galvanizedQB' => $galvanizedQB->count(),
+                        'galvanizedSendQCQB' => $galvanizedSendQCQB->count(),
+                        'galvanizedReceiveQCQB' => $galvanizedReceiveQCQB->count(),
                         'paintQB' => $paintQB->count(),
+                        'paintQCQB' => $paintQCQB->count(),
                         'packingQB' => $packingQB->count(),
 //                        'storingQB' => $storingQB->count(),
                         'shippingQB' => $shippingQB->count(),
                         'deliveryQB' => $deliveryQB->count(),
+                        'deliveryQCQB' => $deliveryQCQB->count(),
 
                         'total_pieces_count' => $total_pieces_count,
                         'total_fitup_welding_pieces_count' => $total_fitup_welding_pieces_count,
                         'total_galv_pieces_count' => $total_galv_pieces_count,
-                        'total_paint_pieces_count' => $total_paint_pieces_count
+                        'total_paint_pieces_count' => $total_paint_pieces_count,
 
                     ]);
             }

@@ -63,6 +63,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('zones','ZonesController@update')->name('zone.update');
     Route::delete('zones','ZonesController@delete')->name('zone.delete');
     Route::post('/zones/getByJobId/', 'ZonesController@getZonesByJob')->name('zones.byJob');
+    Route::post('/zones/getByContractId/', 'ZonesController@getZonesByContract')->name('zones.byContract');
     Route::put('zones/restore/{id}','ZonesController@restore')->name('zone.restore');
 
     /* Buildings */
@@ -232,5 +233,12 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/reports','ReportController@index')->name('production.report');
     Route::post('/reports/qc','ReportController@QcReport')->name('report.qc');
     Route::post('/reports/foremen','ReportController@foremenReport')->name('report.foremen');
+
+    /*        Return Status Piece        */
+    Route::get('/returnStatus','ReturnStatusPiecesController@index')->name('ReturnStatus.index');
+    Route::post('/returnStatusPieces', 'ReturnStatusPiecesController@showPieces')->name('returnStatus.showPieces');
+    Route::post('/returnStatus/edit','ReturnStatusPiecesController@editPieces')->name('returnStatus.editPieces');
+
+
 
 });
