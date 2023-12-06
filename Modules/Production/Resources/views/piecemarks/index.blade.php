@@ -73,6 +73,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>id</th>
+                                        <th>{{__('production::production.mark_name')}}</th>
                                         <th>{{__('revision')}}</th>
                                         <th>{{__('production::production.job')}}</th>
                                         <th>{{__('production::production.zone')}}</th>
@@ -80,7 +81,6 @@
                                         <th>{{__('production::production.profile_name')}}</th>
                                         <th>{{__('production::production.profile_size')}}</th>
                                         <th>{{__('production::production.length')}}</th>
-                                        <th>{{__('production::production.mark_name')}}</th>
                                         <th>{{__('production::production.count')}}</th>
                                         <th>{{__('production::production.area')}}</th>
                                         <th>{{__('production::production.weight')}}</th>
@@ -555,6 +555,7 @@
                 columns:[
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data:'id',name:'id',visible:false},
+                    {data:'name',name:'name'},
                     {data:'revision',name:'revision'},
                     {data:'building.zone.job.contract.Name',name:'building.zone.job.contract.Name'},
                     {data:'building.zone.name',name:'building.zone.name'},
@@ -562,7 +563,6 @@
                     {data:'profile_name.name',name:'profileName.name'},
                     {data:'profile_size.name',name:'profileSize.name'},
                     {data:'length.value',name:'length.value'},
-                    {data:'name',name:'name'},
                     {data:'count',name:'count',orderable:false,searchable:false},
                     {data:'area',name:'area'},
                     {data:'weight',name:'weight'},

@@ -295,60 +295,84 @@
             allowClear: true
         });
 
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            }
+        });
+
+        $(document).ajaxError(function myErrorHandler(event, xhr, ajaxOptions, thrownError) {
+            let msg = null;
+            if (typeof xhr.responseJSON !== "undefined") {
+                if (typeof xhr.responseJSON.message !== "undefined")
+                    msg =  xhr.responseJSON.message;
+                else if (typeof xhr.responseJSON.errors)
+                    msg =  xhr.responseJSON.errors[0];
+            }
+            handleAjaxErrors(xhr.status,msg);
+        });
+
         $.fn.dataTable.ext.errMode = function (settings, tn, msg) {
             if (settings && settings.jqXHR) {
-                switch (settings.jqXHR.status){
-                    case 401:
-                            swal({
-                            title: "OOPS",
-                            text: 'it looks like you already signed out, please login again',
-                            type: "warning",
-                            showCancelButton: true,
-                            dangerMode: true,
-                            confirmButtonText: "Login",
-                            confirmButtonColor: "green",
-                            cancelButtonText: "Cancel",
-                            closeOnConfirm: false
-                        }, function(isConfirmed){
-                            if(isConfirmed){
-                                window.location.reload();
-                            }else{
-                                return false;
-                            }
-                        });
-                        break;
-                    case 403:
-                            showError('Unauthorized action', 'Sorry, you do not have permission to view this data');
-                        break;
-                    case 503:
-                        showError('Service Unavailable', 'System is under maintenance, kindly try again later');
-                        break;
-                    case 419:
-                            swal({
-                            title: "OOPS",
-                            text: 'it looks like your page already expired, kindly reload the page?',
-                            type: "warning",
-                            showCancelButton: true,
-                            dangerMode: true,
-                            confirmButtonText: "reload page",
-                            confirmButtonColor: "green",
-                            cancelButtonText: "Cancel",
-                            closeOnConfirm: false
-                        }, function(isConfirmed){
-                            if(isConfirmed){
-                                window.location.reload();
-                            }else{
-                                return false;
-                            }
-                        });
-                        break;
-                    default:
-                        showError('Unexpected error', 'Unexpected error occurred, kindly contact system admin');
-                        console.log(msg)
-                }
+                handleAjaxErrors(settings.jqXHR.status,msg);
             }
         };
-    })
+    });
+
+    function handleAjaxErrors(code, msg=null){
+        switch (code){
+            case 401:
+                swal({
+                    title: "OOPS",
+                    text: 'it looks like you already signed out, please login again',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "Login",
+                    confirmButtonColor: "green",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        window.location.reload();
+                    }else{
+                        return false;
+                    }
+                });
+                break;
+            case 403:
+                showError('Unauthorized action', 'Sorry, you do not have permission to view this data');
+                break;
+            case 503:
+                showError('Service Unavailable', 'System is under maintenance, kindly try again later');
+                break;
+            case 419:
+                swal({
+                    title: "OOPS",
+                    text: 'it looks like your page already expired, kindly reload the page?',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "reload page",
+                    confirmButtonColor: "green",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        window.location.reload();
+                    }else{
+                        return false;
+                    }
+                });
+                break;
+            default:
+                if(msg)
+                    showError('Error', msg);
+                else
+                    showError('Unexpected error', 'Unexpected error occurred, kindly contact system admin');
+                console.log(msg)
+        }
+    }
 </script>
 
 <!-- add additional Custom JS Code -->
