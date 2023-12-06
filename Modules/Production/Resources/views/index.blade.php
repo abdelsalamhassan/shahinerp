@@ -351,48 +351,62 @@
 
                         option1.series[0].data.push({value:value.pieces_count, name:value.name})
                     });
-                    $('#pie_chart_legend').append(`
-                        <div class="mb-">
-                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
-                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Preparation QC (  Count :<span style="color:limegreen;font-weight: bold;">  ${data.preparationQCQB}  )</span>
-                        </div>
-                    `);
-                    $('#pie_chart_legend').append(`
-                        <div class="mb-">
-                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
-                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Fit-Up QC (  Count :<span style="color:limegreen;font-weight: bold;">  ${data.fitupQCQB}  )</span>
-                        </div>
-                    `);
-                    $('#pie_chart_legend').append(`
-                        <div class="mb-">
-                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
-                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Welding QC (  Count :<span style="color:limegreen;font-weight: bold;">  ${data.weldingQCQB}  )</span>
-                        </div>
-                    `);
-                    $('#pie_chart_legend').append(`
-                        <div class="mb-">
-                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
-                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Galvanization Send QC (  Count :<span style="color:limegreen;font-weight: bold;">  ${data.galvanizedSendQCQB}  )</span>
-                        </div>
-                    `);
-                    $('#pie_chart_legend').append(`
-                        <div class="mb-">
-                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
-                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Galvanization Receive QC (  Count : <span style="color:limegreen;font-weight: bold;"> ${data.galvanizedReceiveQCQB}  )</span>
-                        </div>
-                    `);
-                    $('#pie_chart_legend').append(`
-                        <div class="mb-">
-                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
-                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Painting QC (  Count : <span style="color:limegreen;font-weight: bold;"> ${data.paintQCQB}  )</span>
-                        </div>
-                    `);
-                    $('#pie_chart_legend').append(`
-                        <div class="mb-">
-                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
-                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Delivery QC (  Count : <span style="color:limegreen;font-weight: bold;"> ${data.deliveryQCQB}  )</span>
-                        </div>
-                    `);
+
+                    // To Add Pieces Count That Still In Qc
+                    function appendQcStatus(label, data, color) {
+                        const count = data.count;
+                        const html = `  <div class="mb-">
+                              <span class="clabels inline-block mr-5" style="background-color: ${color};"></span>
+                              <span class="clabels-text font-12 inline-block txt-dark capitalize-font">
+                                ${label} (  Count :<span style="color:limegreen;font-weight: bold;"> ${count}  )</span>
+                              </span>
+                            </div>`;
+
+                        $('#pie_chart_legend').append(html);
+                    }
+                    const qcStatus = [
+                        {
+                            label: "Preparation QC",
+                            data: {count: data.preparationQCQB},
+                            color: "#34abeb"
+                        },
+                        {
+                            label: "Fit-Up QC",
+                            data: {count: data.fitupQCQB},
+                            color: "orange"
+                        },
+                        {
+                            label: "Welding QC",
+                            data: {count: data.weldingQCQB},
+                            color: "#DD1144"
+                        },
+                        {
+                            label: "Galvanization Send QC",
+                            data: {count: data.galvanizedSendQCQB},
+                            color: "#72720D"
+                        },
+                        {
+                            label: "Galvanization Receive QC",
+                            data: {count: data.galvanizedReceiveQCQB},
+                            color: "#72720D"
+                        },
+                        {
+                            label: "Painting QC",
+                            data: {count: data.paintQCQB},
+                            color: "slateblue"
+                        },
+                        {
+                            label: "Delivery QC",
+                            data: {count: data.deliveryQCQB},
+                            color: "Green"
+                        },
+
+                    ];
+                    qcStatus.forEach(stage => {
+                        appendQcStatus(stage.label, stage.data, stage.color);
+                    });
+
+
 
                     $('#pie_chart_legend').append(`
                         <div class="mb-">
