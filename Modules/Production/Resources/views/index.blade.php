@@ -104,11 +104,11 @@
                                                 <td id="packing_completed_number" style="text-align: center" >0</td>
                                                 <td style="text-align: center" ><span  id="packing_completed_weight" class="label" style="background: #34568B;color: white">0</span></td>
                                             </tr>
-                                            <tr>
-                                                <td><span class="font-12 head-font txt-dark">Storing Completed<span id="storing_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="storing_percentage"></div></td>
-                                                <td id="storing_completed_number" style="text-align: center" >0</td>
-                                                <td style="text-align: center" ><span  id="storing_completed_weight" class="label" style="background:  #ea7d7d">0</span></td>
-                                            </tr>
+{{--                                            <tr>--}}
+{{--                                                <td><span class="font-12 head-font txt-dark">Storing Completed<span id="storing_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="storing_percentage"></div></td>--}}
+{{--                                                <td id="storing_completed_number" style="text-align: center" >0</td>--}}
+{{--                                                <td style="text-align: center" ><span  id="storing_completed_weight" class="label" style="background:  #ea7d7d">0</span></td>--}}
+{{--                                            </tr>--}}
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Shipping Completed<span id="shipping_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="shipping_percentage"></div></td>
                                                 <td id="shipping_completed_number" style="text-align: center" >0</td>
@@ -307,7 +307,7 @@
                     $('#galv_percentage').empty();
                     $('#paint_percentage').empty();
                     $('#packing_percentage').empty();
-                    $('#storing_percentage').empty();
+                    // $('#storing_percentage').empty();
                     $('#shipping_percentage').empty();
                     $('#delivery_percentage').empty();
                     $('#rejected_percentage').empty();
@@ -318,7 +318,7 @@
                     $('#galv_completed').empty();
                     $('#paint_completed').empty();
                     $('#packing_completed').empty();
-                    $('#storing_completed').empty();
+                    // $('#storing_completed').empty();
                     $('#shipping_completed').empty();
                     $('#delivery_completed').empty();
                     $('#reject').empty();
@@ -330,7 +330,7 @@
                     $('#galv_completed_weight').empty();
                     $('#paint_completed_weight').empty();
                     $('#packing_completed_weight').empty();
-                    $('#storing_completed_weight').empty();
+                    // $('#storing_completed_weight').empty();
                     $('#shipping_completed_weight').empty();
                     $('#delivery_completed_weight').empty();
                     $('#rejected_weight').empty();
@@ -338,12 +338,15 @@
                 success: function(data) {
                     $.each(data.statuses, function(key, value) {
                         console.log(value)
-                        $('#pie_chart_legend').append(`
+                        if(!(value.name == 'Storing')){
+                            $('#pie_chart_legend').append(`
                             <div class="mb-">
                                 <span class="clabels inline-block mr-5" style="background-color: ${chartColors[value.name]}"></span>
                                 <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} ( Count : <span style="color:limegreen;font-weight: bold;"> ${value.pieces_count} </span> ( OF<span style="color:coral;font-weight: bold;"> ${data['total_pieces_count']})</span> - Weight : ${value.total_weight} )</span>
                             </div>
                         `);
+                        }
+
 
                         option1.series[0].data.push({value:value.pieces_count, name:value.name})
                     });
@@ -363,7 +366,7 @@
                     $('#galv_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #72720D ;width:  ${data['Galvanization']}%"></div>`);
                     $('#paint_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: slateblue ;width:  ${data['Painting']}%"></div> `);
                     $('#packing_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #34568B ;width:  ${data['Packing']}%"></div> `);
-                    $('#storing_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #ea7d7d ;width:  ${data['Storing']}%"></div> `);
+                    // $('#storing_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #ea7d7d ;width:  ${data['Storing']}%"></div> `);
                     $('#shipping_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #778890 ;width: ${data['Shipping']}%"></div> `);
                     $('#delivery_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Green ;width:${data['Delivery']}%"></div> `);
                     $('#rejected_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Red ;width:${data['Rejected']}%"></div> `);
@@ -374,7 +377,7 @@
                     $('#galv_completed').text(parseFloat(`${data['Galvanization']}`).toFixed(2)+'%');
                     $('#paint_completed').text(parseFloat(`${data['Painting']}`).toFixed(2)+'%');
                     $('#packing_completed').text(parseFloat(`${data['Packing']}`).toFixed(2)+'%');
-                    $('#storing_completed').text(parseFloat(`${data['Storing']}`).toFixed(2)+'%');
+                    // $('#storing_completed').text(parseFloat(`${data['Storing']}`).toFixed(2)+'%');
                     $('#shipping_completed').text(parseFloat(`${data['Shipping']}`).toFixed(2)+'%');
                     $('#delivery_completed').text(parseFloat(`${data['Delivery']}`).toFixed(2)+'%');
                     $('#reject').text(parseFloat(`${data['Rejected']}`).toFixed(2)+'%');
@@ -385,7 +388,7 @@
                     $('#galv_completed_number').text(`(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}`);
                     $('#paint_completed_number').text(`(${data['total_paint_pieces_count']}) ${data['paintQB']}`);
                     $('#packing_completed_number').text(`(${data['total_pieces_count']}) ${data['packingQB']}`);
-                    $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
+                    // $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
                     $('#shipping_completed_number').text(`(${data['total_pieces_count']}) ${data['shippingQB']}`);
                     $('#delivery_completed_number').text(`(${data['total_pieces_count']}) ${data['deliveryQB']}`);
                     $('#rejected_number').text(`(${data['total_pieces_count']}) ${data['statuses_reject_count']}`);
@@ -396,7 +399,7 @@
                     $('#galv_completed_weight').text(`${data['galvanizedWeight']}`);
                     $('#paint_completed_weight').text(`${data['paintWeight']}`);
                     $('#packing_completed_weight').text(`${data['packingWeight']}`);
-                    $('#storing_completed_weight').text(`${data['packingWeight']}`);
+                    // $('#storing_completed_weight').text(`${data['packingWeight']}`);
                     $('#shipping_completed_weight').text(`${data['shippingWeight']}`);
                     $('#delivery_completed_weight').text(`${data['deliveryWeight']}`);
                     $('#rejected_weight').text(`${data['rejectedWeight']}`);

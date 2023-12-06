@@ -23,7 +23,7 @@ class CreateDeliveriesTable extends Migration
             $table->string('delivery_note_file');
             $table->dateTime('departure_date');
             $table->dateTime('arrival_date');
-            $table->integer('departure_km');
+            $table->integer('departure_km')->nullable();
             $table->integer('arrival_km');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);

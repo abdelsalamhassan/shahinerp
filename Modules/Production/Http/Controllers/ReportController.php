@@ -34,7 +34,7 @@ class ReportController extends Controller
             $q->where('group_name','like','%Foreman%')->orWhere('group_name' , 'Production Engineer')->orWhere('group_name' , 'Production Manager');
         })->get();
         $users = User::where('is_active',1)->get();
-        $statuses = Status::all();
+        $statuses = Status::whereNotIn('name', ['storing'])->get();
         return view('production::reports.index', compact('pageTitle','qc_engineers','users','statuses','foremans'));
     }
 
