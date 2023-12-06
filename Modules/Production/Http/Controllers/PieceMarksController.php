@@ -40,8 +40,6 @@ class PieceMarksController extends Controller
             abort(403);
         }
         $pieceMarks = PieceMark::with(['profileName','profileSize','user','building.zone.job.contract','length','parts','pieces'=>function($q){
-            $q->groupBy('mark_id')->distinct('mark_id', 'revision')->select('mark_id', 'revision');
-        },'pieces2'=>function($q){
             $q->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as pieces_count'));
         }]);//->withCount('pieces');
 
@@ -62,11 +60,7 @@ class PieceMarksController extends Controller
         if($request->ajax()){
             return DataTables::of($pieceMarks)
                 ->addColumn('count',function($mark){
-                    return $mark->pieces2->first()?->pieces_count??0;
-                })
-                ->addColumn('revision' , function ($mark)
-                {
-                    return $mark->pieces->first()?->revision??0;
+                    return $mark->pieces->first()?->pieces_count??0;
                 })
                 ->addColumn('options',function ($row){
                     return '
