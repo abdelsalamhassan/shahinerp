@@ -351,20 +351,49 @@
 
                         option1.series[0].data.push({value:value.pieces_count, name:value.name})
                     });
-                    // $.each(data.statuses, function(key, value) {
-                    //     console.log(value)
-                    //     if(!(value.name == 'Storing')){
-                    //         $('#pie_chart_legend').append(`
-                    //         <div class="mb-">
-                    //             <span class="clabels inline-block mr-5" style="background-color: ${chartColors[value.name]}"></span>
-                    //             <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} ( Count : <span style="color:limegreen;font-weight: bold;"> ${value.pieces_count} </span> ( OF<span style="color:coral;font-weight: bold;"> ${data['total_pieces_count']})</span> - Weight : ${value.total_weight} )</span>
-                    //         </div>
-                    //     `);
-                    //     }
-                    //
-                    //
-                    //     option1.series[0].data.push({value:value.pieces_count, name:value.name})
-                    // });
+                    $('#pie_chart_legend').append(`
+                        <div class="mb-">
+                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Preparation QC (  Count :<span style="color:limegreen;font-weight: bold;">  ${data.preparationQCQB}  )</span>
+                        </div>
+                    `);
+                    $('#pie_chart_legend').append(`
+                        <div class="mb-">
+                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Fit-Up QC (  Count :<span style="color:limegreen;font-weight: bold;">  ${data.fitupQCQB}  )</span>
+                        </div>
+                    `);
+                    $('#pie_chart_legend').append(`
+                        <div class="mb-">
+                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Welding QC (  Count :<span style="color:limegreen;font-weight: bold;">  ${data.weldingQCQB}  )</span>
+                        </div>
+                    `);
+                    $('#pie_chart_legend').append(`
+                        <div class="mb-">
+                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Galvanization Send QC (  Count :<span style="color:limegreen;font-weight: bold;">  ${data.galvanizedSendQCQB}  )</span>
+                        </div>
+                    `);
+                    $('#pie_chart_legend').append(`
+                        <div class="mb-">
+                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Galvanization Receive QC (  Count : <span style="color:limegreen;font-weight: bold;"> ${data.galvanizedReceiveQCQB}  )</span>
+                        </div>
+                    `);
+                    $('#pie_chart_legend').append(`
+                        <div class="mb-">
+                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Painting QC (  Count : <span style="color:limegreen;font-weight: bold;"> ${data.paintQCQB}  )</span>
+                        </div>
+                    `);
+                    $('#pie_chart_legend').append(`
+                        <div class="mb-">
+                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Delivery QC (  Count : <span style="color:limegreen;font-weight: bold;"> ${data.deliveryQCQB}  )</span>
+                        </div>
+                    `);
+
                     $('#pie_chart_legend').append(`
                         <div class="mb-">
                             <span class="clabels inline-block mr-5" style="background-color: Red"></span>
