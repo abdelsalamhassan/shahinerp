@@ -2,17 +2,18 @@
 <html>
 <body>
 
-<p>Dear gentlemen</p>
+<p>Dear Gentlemen</p>
 
-<p>New assembly list uploaded, Please check the new dashboard for details..</p>
+<p> @if($updateTekla) An update to @else A new @endif assembly list has been uploaded,</p>
 
 <p style="font-weight: bold ; color: black">Job Number: {{ $job_number }}</p>
 <p style="font-weight: bold; color: black">Zone Name: {{ $zone_name }}</p>
 <p style="font-weight: bold; color: black">Building Name: {{ $building_name }}</p>
+@if($tekla_note)<p style="font-weight: bold; color: black">Note: {{ $tekla_note }}</p>@endif
 
-<button class="btn btn-info"><a href="https://mis.alshahinmail.com/ShahinERP/production/pieces" >Go To System</a></button>
+<p> kindly check production dashboard from <a href="https://mis.alshahinmail.com/ShahinERP/production/pieces" >here</a> for more details...</p>
 
-<p>Thanks,</p>
-<p>The MIS Team</p>
+<p>Regards,</p>
+<p>MIS Team</p>
 </body>
 </html>
