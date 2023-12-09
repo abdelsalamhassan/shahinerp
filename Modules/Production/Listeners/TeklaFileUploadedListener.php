@@ -46,14 +46,18 @@ class TeklaFileUploadedListener
             $job_number= $teklaFile->building->zone->job->contract->Name;
             $zone_name= $teklaFile->building->zone->name;
             $building_name= $teklaFile->building->name;
+            $updateTekla = $teklaFile->building->teklaFiles()->count()>1;
+            $tekla_note= $teklaFile->notes;
 
-        dispatch(function () use ($users,$job_number, $zone_name, $building_name) {
+        dispatch(function () use ($users,$job_number, $zone_name, $building_name,$tekla_note,$updateTekla) {
             Mail::send('production::files.teklaFileMail', [
                 'job_number'=>$job_number ,
                 'zone_name'=>$zone_name ,
-                'building_name'=>$building_name
+                'building_name'=>$building_name,
+                'tekla_note'=>$tekla_note,
+                'updateTekla'=>$updateTekla
             ], function ($message) use ($users) {
-                $message->to($users)->subject('New Assembly List');
+                $message->to($users)->subject('Assembly List');
             });
         });
     }
