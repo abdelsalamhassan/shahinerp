@@ -94,7 +94,7 @@ class PiecesController extends Controller
                 }
             }
 
-            if($request->has('revision')) {
+            if($request->has('revision') && !is_null($request->revision)) {
                 $qbuilder->where('pieces.revision', $request->revision);
 
             }
