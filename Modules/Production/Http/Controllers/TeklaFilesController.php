@@ -385,6 +385,7 @@ class TeklaFilesController extends Controller
             $removed_marks = $old_data->whereNotIn('name',$new_data->pluck('name'))->all();
             foreach ($removed_marks as $removed_mark){
                 $removed_mark->pieces()->delete();
+                $removed_mark->parts()->delete();
                 $removed_mark->delete();
             }
 

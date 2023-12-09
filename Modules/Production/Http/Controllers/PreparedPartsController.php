@@ -368,7 +368,7 @@ class PreparedPartsController extends Controller
     {
         $markParts = MarkPart::whereHas('buildingPart',function($q)use($part){
             $q->where('id',$part->part_id);
-        })->with(['mark'=>function($q){
+        })->has('mark')->with(['mark'=>function($q){
             $q->withCount('pieces');
         }])->get();
 
