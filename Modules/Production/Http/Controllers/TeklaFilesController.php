@@ -326,6 +326,22 @@ class TeklaFilesController extends Controller
                         $old_mark->length_id = $length->id;
                         $bool_new_revision = true;
                     }
+                    if($old_mark->is_preGalvanized!=$mark->is_preGalvanized){
+                        $old_mark->is_preGalvanized = $mark->is_preGalvanized;
+                        $bool_new_revision = true;
+                    }
+                    if($old_mark->is_galvanized!=$mark->is_galvanized){
+                        $old_mark->is_galvanized = $mark->is_galvanized;
+                        $bool_new_revision = true;
+                    }
+                    if($old_mark->is_painted!=$mark->is_painted){
+                        $old_mark->is_painted = $mark->is_painted;
+                        $bool_new_revision = true;
+                    }
+                    if($old_mark->is_fitup!=$mark->is_fitup){
+                        $old_mark->is_fitup = $mark->is_fitup;
+                        $bool_new_revision = true;
+                    }
                     if($old_mark->pieces_count!=$mark->pieces_count){
                         $bool_new_revision = true;
                         $new_revision_number = $old_mark->revision + 1;

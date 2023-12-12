@@ -257,7 +257,7 @@ class PartListFileController extends Controller
                             if(
                                 ($building_part->profile_size_id!=$profileSize->id) ||
                                 ($building_part->grade_id!=$grade->id) ||
-                                ($building_part->length_id!=$length->id && (abs($building_part->length->value-$length->value) > 1))
+                                ($building_part->length_id!=$length->id && (abs(intval($building_part->length->value)-intval($length->value)) > 1))
                             ){
                                 $bool_is_mark_revision = true;
                                 $building_part->profile_size_id=$profileSize->id;
