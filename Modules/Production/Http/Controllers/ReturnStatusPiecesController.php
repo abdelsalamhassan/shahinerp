@@ -61,6 +61,7 @@ class ReturnStatusPiecesController extends Controller
             abort(403);
         }
         $request->validate([
+            'status_id' => 'required|exists:statuses,id',
             'piece_id' => 'required|array',
             'piece_id.*' => [
                 'required',
