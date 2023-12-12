@@ -270,7 +270,7 @@ class ReturnStatusPiecesController extends Controller
                             return back()->withErrors(['error_msg'=>'Piece Already Pre Galvanized Please Select Correct Status']);
                         }else
                         {
-                            return back()->withErrors(['error_msg'=>'Piece No Need Welding Please Select Correct Status']);
+                            return back()->withErrors(['error_msg'=>'Piece No Need Galvanized Please Select Correct Status']);
                         }
 
                         break;
