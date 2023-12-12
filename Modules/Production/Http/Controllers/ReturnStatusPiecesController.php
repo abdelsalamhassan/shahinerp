@@ -50,7 +50,7 @@ class ReturnStatusPiecesController extends Controller
             {
                 $query->where('building_id', $request->building_id);
             }
-        })->get();
+        })->where('status_id','!=',10)->get();
         return response()->json( $showPieace );
     }
 
