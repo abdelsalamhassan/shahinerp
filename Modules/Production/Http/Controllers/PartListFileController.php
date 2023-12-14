@@ -88,6 +88,7 @@ class PartListFileController extends Controller
             ], 500);
         }
 
+        $bool_no_revision = $request->check_no_revision;
         $old_data = collect();
         $building_parts = collect();
 
@@ -300,7 +301,9 @@ class PartListFileController extends Controller
                     }
 
                     if($bool_is_mark_revision){
-                        $mark->revision+=1;
+                        if (!$bool_no_revision) {
+                            $mark->revision += 1;
+                        }
                         $mark->save();
                         $mark->pieces()->update(['revision'=>$mark->revision]);;
                     }
