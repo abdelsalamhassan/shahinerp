@@ -117,6 +117,7 @@ class ProductionController extends Controller
                     $join->on('statuses.id', '=', 'pieces_totals.status_id');
                 }, null, null, 'left')
                     ->select('statuses.name', DB::raw('coalesce(total_weight,0) As total_weight'), DB::raw("coalesce(pieces_count,0) as pieces_count"))
+                    ->whereNotIn('statuses.name', ['Storing'])
                     ->orderBy('statuses.id', 'asc');
 
                 /**********         get total piece count and weight in rejected status    **********/

@@ -23,6 +23,11 @@
             <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="foremen_tab" class="nav-link" role="tab" href="#foremen" aria-expanded="false"> Foremen </a>
             </li>
+            @if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read'))
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="pieces_summary_tab" class="nav-link" role="tab" href="#pieces_summary" aria-expanded="false"> Pieces </a>
+            </li>
+            @endif
 
         </ul>
         <div class="row">
@@ -188,9 +193,6 @@
                                                     </div>
                                                 </div>
 
-                                                {{--                                            </div>--}}
-                                                {{--                                            <br>--}}
-                                                {{--                                            <div class="row">--}}
 
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
@@ -201,7 +203,7 @@
                                                         </button>
                                                     </div>
                                                 </div>
-                                            </>
+
                                             <br/>
                                             <div class="row">
                                                 {{--                                                <div class='col-sm-12'>--}}
@@ -222,7 +224,116 @@
                                                 {{--                                                </div>--}}
                                             </div>
                                             <br>
-                     {{-- ---------------------------------------------------------------------------------  --}}
+                                            </div>
+                                        </form>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              @if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read'))
+                <div id="pieces_summary" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark"> Pieces Summary </h6>
+                                </div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15" data-toggle="" href=""
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix"></div>
+
+                            </div>
+                            <br>
+                            <div class="panel-wrapper " id="">
+                                <div class="panel-body">
+                                    <div align="center">
+                                        <form class="form-inline" method="post" action="{{route('report.pieces')}}">
+                                            @csrf
+                                            <div class="row">
+                                                <div class="form-group col-md-3">
+                                                    <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                    <select name="job_id" id="job_id" class="optional" required>
+                                                        <option value=""></option>
+                                                        @forelse($jobs as $job)
+                                                            <option value="{{$job->id}}">{{$job->contract->Name}}</option>
+                                                        @empty
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col-md-3">
+                                                    <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                                                    <select name="zone_id" id="zone_id" class="optional" >
+                                                        <option value=""></option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group  col-md-3">
+                                                    <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                                                    <select name="building_id" id="building_id" class="optional" >
+                                                        <option value=""></option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-group  col-md-3">
+                                                    <label class="control-label mb-10 text-left">{{__('Mark Name')}}</label>
+                                                    <select name="mark_id" id="mark_id" class="optional" >
+                                                        <option value=""></option>
+                                                    </select>
+                                                </div>
+{{--                                                <div class='form-group  col-md-3'>--}}
+
+{{--                                                    <div class='input-group  datetimepicker1'>--}}
+{{--                                                        <label class="control-label mb-10 text-lef">Start Date</label>--}}
+{{--                                                        <input type='text' name="start_date" class="form-control"--}}
+{{--                                                               placeholder="{{__('maintenance::maintenance.report_start_date')}}"--}}
+{{--                                                               />--}}
+{{--                                                    </div>--}}
+
+{{--                                                </div>--}}
+{{--                                                <div class='form-group  col-md-3'>--}}
+{{--                                                    <div class='input-group  datetimepicker1'>--}}
+{{--                                                        <label class="control-label mb-10 text-lef">End Date</label>--}}
+{{--                                                        <input type='text' name="end_date" class="form-control"--}}
+{{--                                                               placeholder="{{__('maintenance::maintenance.report_end_date')}}"--}}
+{{--                                                               />--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+
+                                            </div>
+                                            <br>
+                                            <br>
+                                            <div class="row">
+
+{{--                                                <div class="form-group  col-md-3">--}}
+{{--                                                    <div class="checkbox checkbox-success">--}}
+{{--                                                        <input id="checkbox3" type="checkbox" name="export_xls">--}}
+{{--                                                        <label for="checkbox3">--}}
+{{--                                                                    <span class="fa fa-file-excel-o"--}}
+{{--                                                                          style="font-size: larger;color: chocolate">--}}
+{{--                                                                        {{__('maintenance::maintenance.excel')}}--}}
+{{--                                                                    </span>--}}
+{{--                                                        </label>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+
+                                                <div class="form-group col-md-3">
+                                                    <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim ">
+                                                        <span class="btn-text"> Pieces Summary</span>
+                                                        <span class="fa fa-file-text"></span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <br/>
+                                            <br>
+
                                         </form>
                                     </div>
 
@@ -231,6 +342,8 @@
                         </div>
                     </div>
                 </div>
+                @endif
+
             </div>
         </div>
     </div>
@@ -265,7 +378,136 @@
                     $(this).siblings("div.row").hide();
                 }
             });
+
+            $('#job_id').change(function() {
+                var job_id = parseInt($(this).val());
+                if(isNaN(job_id) || job_id<1){
+                    return false;
+                }
+                $("#zone_id").empty().append("<option/>");
+                $("#building_id").empty().append("<option/>");
+                $("#mark_by_building_id").empty().append("<option/>");
+                $("#revision_by_mark_id").empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('zones.byJob')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: job_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res.zones, function(key, value) {
+                            $('#zone_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        $.each(res.revisions, function(key, value) {
+                            $('#revision_by_mark_id').append($("<option/>", {
+                                value: value,
+                                text: value,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+
+            $('#zone_id').change(function() {
+                var zone_id = parseInt($(this).val());
+                if(isNaN(zone_id) || zone_id<1){
+                    return false;
+                }
+                $("#building_id").empty().append("<option/>");
+                $("#mark_by_building_id").empty().append("<option/>");
+                $("#revision_by_mark_id").empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('buildings.byZone')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: zone_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res.buildings, function(key, value) {
+                            $('#building_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                        $.each(res.revisions, function(key, value) {
+                            $('#revision_by_mark_id').append($("<option/>", {
+                                value: value,
+                                text: value,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+
+            $('#building_id').change(function(e,data) {
+                var building_id = parseInt($(this).val());
+                if(isNaN(building_id) || building_id<1){
+                    return false;
+                }
+                $("#mark_id").empty().append("<option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieceMark.byBuilding')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: building_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res.marks, function(key, value) {
+                            $('#mark_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+
+
         });
+
     </script>
 
 @endsection

@@ -50,7 +50,7 @@ class ReturnStatusPiecesController extends Controller
             {
                 $query->where('building_id', $request->building_id);
             }
-        })->get();
+        })->where('status_id','!=',10)->get();
         return response()->json( $showPieace );
     }
 
@@ -61,6 +61,7 @@ class ReturnStatusPiecesController extends Controller
             abort(403);
         }
         $request->validate([
+            'status_id' => 'required|exists:statuses,id',
             'piece_id' => 'required|array',
             'piece_id.*' => [
                 'required',
@@ -92,10 +93,10 @@ class ReturnStatusPiecesController extends Controller
             $q->whereIn('id', $request->piece_id);
         });
 
-        $needFitUp = $pieceQuery->where('is_fitup', 1)->count();
-        $needGalvanize = $pieceQuery->where('is_galvanized', 1)->count();
-        $preGalvanize = $pieceQuery->where('is_preGalvanized', 1)->count();
-        $needPainting = $pieceQuery->where('is_painted', 1)->count();
+        $needFitUp = (clone $pieceQuery)->where('is_fitup', 1)->count();
+        $needGalvanize = (clone $pieceQuery)->where('is_galvanized', 1)->count();
+        $preGalvanize = (clone $pieceQuery)->where('is_preGalvanized', 1)->count();
+        $needPainting =(clone $pieceQuery)->where('is_painted', 1)->count();
 
 
         DB::beginTransaction();
@@ -270,7 +271,7 @@ class ReturnStatusPiecesController extends Controller
                             return back()->withErrors(['error_msg'=>'Piece Already Pre Galvanized Please Select Correct Status']);
                         }else
                         {
-                            return back()->withErrors(['error_msg'=>'Piece No Need Welding Please Select Correct Status']);
+                            return back()->withErrors(['error_msg'=>'Piece No Need Galvanized Please Select Correct Status']);
                         }
 
                         break;

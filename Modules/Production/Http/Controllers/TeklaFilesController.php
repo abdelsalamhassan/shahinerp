@@ -116,7 +116,7 @@ class TeklaFilesController extends Controller
                 'message'   => __('production::production.Job Number Mismatch'),
             ],500);
         }
-
+        $bool_no_revision = $request->check_no_revision;
         $old_data = collect();
         $new_data = collect();
         $auth_id = auth()->id();
@@ -344,7 +344,7 @@ class TeklaFilesController extends Controller
                     }
                     if($old_mark->pieces_count!=$mark->pieces_count){
                         $bool_new_revision = true;
-                        $new_revision_number = $old_mark->revision + 1;
+                        $new_revision_number = (!$bool_no_revision)?$old_mark->revision + 1:$old_mark->revision;
                         $pieces_diff = $mark->pieces_count-$old_mark->pieces_count;
                         if($pieces_diff > 0){
                             $pieces = [];
@@ -366,7 +366,9 @@ class TeklaFilesController extends Controller
 
                     }
                     if($bool_new_revision){
-                        $old_mark->revision+=1;
+                        if(!$bool_no_revision) {
+                            $old_mark->revision += 1;
+                        }
                         $old_mark->save();
                         $old_mark->pieces()->update(['revision'=>$old_mark->revision]);
                     }
