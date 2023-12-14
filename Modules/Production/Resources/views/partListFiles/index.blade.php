@@ -75,6 +75,15 @@
 
                                                             <textarea name="part_list_file_notes" id="part_list_file_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                                         </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="control-label mb-10 text-left"></label>
+                                                            <div class="checkbox checkbox-primary">
+                                                                <input id="check_no_revision" name="check_no_revision" value="1" type="checkbox" >
+                                                                <label for="check_no_revision">
+                                                                    Don't change revision number
+                                                                </label>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </form>

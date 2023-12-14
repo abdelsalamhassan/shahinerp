@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Excel;
 use Modules\Management\Entities\User;
+use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\QcLog;
 use Modules\Production\Entities\Status;
@@ -34,8 +35,9 @@ class ReportController extends Controller
             $q->where('group_name','like','%Foreman%')->orWhere('group_name' , 'Production Engineer')->orWhere('group_name' , 'Production Manager');
         })->get();
         $users = User::where('is_active',1)->get();
-        $statuses = Status::whereNotIn('name', ['storing'])->get();
-        return view('production::reports.index', compact('pageTitle','qc_engineers','users','statuses','foremans'));
+        $statuses = Status::whereNotIn('name', ['Storing'])->get();
+        $jobs = Job::with('zones.buildings', 'contract')->latest()->get();
+        return view('production::reports.index', compact('pageTitle','qc_engineers','users','statuses','foremans','jobs'));
     }
 
     public function QcReport(Request $request)
@@ -212,36 +214,169 @@ class ReportController extends Controller
         return view('production::reports.foremen',compact('start_date','end_date','pieces','totalWeight'));
     }
 
-
-    public function create()
+    public function piecesReport(Request $request ,$jobId=null)
     {
-        return view('production::create');
+        if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read')) {
+            abort(403);
+        }
+        $colsArray = [DB::raw('SUM(piece_marks.weight) As total_weight'), DB::raw("count(pieces.id) as pieces_count")];
+        $piecesQuery = DB::table('pieces')//, ,'left'
+        ->join('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
+            ->join('buildings', 'buildings.id', '=', 'piece_marks.building_id')
+            ->join('zones', 'zones.id', '=', 'buildings.zone_id')
+            ->join('jobs', 'jobs.id', '=', 'zones.job_id')
+            ->whereNull('pieces.deleted_at')
+            ->whereNull('piece_marks.deleted_at')
+            ->whereNull('buildings.deleted_at')
+            ->whereNull('zones.deleted_at')
+            ->whereNull('jobs.deleted_at');
+
+        if ($request->mark_id) {
+            $piecesQuery->groupBy('mark_id');
+            $piecesQuery->Where('mark_id', $request->mark_id);
+            $colsArray[] = 'mark_id';
+        }
+        elseif ($request->building_id) {
+            $piecesQuery->groupBy('building_id');
+            $piecesQuery->Where('building_id', $request->building_id);
+            $colsArray[] = 'building_id';
+        }
+        else if ($request->zone_id) {
+            $piecesQuery->groupBy('zone_id');
+            $piecesQuery->Where('zone_id', $request->zone_id);
+            $colsArray[] = 'zone_id';
+        }
+        else if ($request->job_id) {
+            $piecesQuery->groupBy('job_id');
+            $piecesQuery->Where('job_id', $request->job_id);
+            $colsArray[] = 'job_id';
+        }
+
+        $total_pieces_count =$piecesQuery->count();
+        $total_fitup_welding_pieces_count =(clone $piecesQuery)->where('is_fitup', true)->count();
+        $total_galv_pieces_count =(clone $piecesQuery)->where('is_galvanized', true)->count();
+        $total_paint_pieces_count =(clone $piecesQuery)->where('is_painted', true)->count();
+        $acceptedPieces = (clone $piecesQuery)
+            ->where(function ($q) {
+                $q->whereNull('preparation_qc_status_id')->orWhere('preparation_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('fit_up_qc_status_id')->orWhere('fit_up_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('welding_qc_status_id')->orWhere('welding_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('galvanize_send_qc_status_id')->orWhere('galvanize_send_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('galvanize_receive_qc_status_id')->orWhere('galvanize_receive_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('paint_qc_status_id')->orWhere('paint_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('packing_qc_status_id')->orWhere('packing_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('storing_qc_status_id')->orWhere('storing_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id', '!=', 2);
+            })
+            ->where(function ($q) {
+                $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id', '!=', 2);
+            });
+        $statusPieces = (clone $acceptedPieces)
+            ->groupBy('status_id')
+            ->select(array_merge($colsArray, ['status_id']));
+
+        $qbuilder = DB::table('statuses')->joinSub($statusPieces, 'pieces_totals', function ($join) {
+            $join->on('statuses.id', '=', 'pieces_totals.status_id');
+        }, null, null, 'left')
+            ->select('statuses.name', DB::raw('coalesce(total_weight,0) As total_weight'), DB::raw("coalesce(pieces_count,0) as pieces_count"))
+            ->whereNotIn('name', ['Storing'])
+            ->orderBy('statuses.id', 'asc');
+
+        /**********         get total piece count and weight in rejected status    **********/
+        $rejectedQBuilder = (clone $piecesQuery)->where(function ($query) {
+            $query->where('preparation_qc_status_id', '=', 2)
+                ->orWhere('fit_up_qc_status_id', '=', 2)
+                ->orWhere('welding_qc_status_id', '=', 2)
+                ->orWhere('galvanize_send_qc_status_id', '=', 2)
+                ->orWhere('galvanize_receive_qc_status_id', '=', 2)
+                ->orWhere('paint_qc_status_id', '=', 2)
+                ->orWhere('packing_qc_status_id', '=', 2)
+                ->orWhere('storing_qc_status_id', '=', 2)
+                ->orWhere('delivery_qc_status_id', '=', 2)
+                ->orWhere('return_qc_status_id', '=', 2);
+        })
+            ->select($colsArray);
+        /**********         get total piece count and weight when piece need galvanization    **********/
+        $statuses_is_galv = (clone $statusPieces)->where('is_galvanized', 1)/*->orWhere('is_preGalvanized', 1)*/->get();
+
+        $preparationQB = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
+        $preparationQCQB = (clone $acceptedPieces)->where('status_id', 1)->whereNotNull('preparation_date')->whereNull('preparation_qc_date')->select($colsArray);
+        $fitupQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 2)->select($colsArray);
+        $fitupQCQB = (clone $acceptedPieces)->where('status_id', 2)->whereNotNull('fit_up_date')->whereNull('fit_up_qc_date')->select($colsArray);
+
+        $weldingQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 3)->select($colsArray);
+        $weldingQCQB = (clone $acceptedPieces)->where('status_id', 3)->whereNotNull('welding_date')->whereNull('welding_qc_date')->select($colsArray);
+
+        $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)/*->orWhere('is_preGalvanized', 1)*/->where('status_id', '>', 4)->select($colsArray);
+        $galvanizedSendQCQB = (clone $acceptedPieces)->where('is_galvanized', 1)->where('status_id', 4)
+            ->whereNotNull('galvanize_send_date')->whereNull('galvanize_send_qc_date')->select($colsArray);
+        $galvanizedReceiveQCQB = (clone $acceptedPieces)->where('is_galvanized', 1)->where('status_id', 4)
+            ->whereNotNull('galvanize_send_qc_date')->whereNotNull('galvanize_receive_date')
+            ->whereNull('galvanize_receive_qc_date')->select($colsArray);
+
+        $paintQB = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
+        $paintQCQB = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', 5)
+            ->whereNotNull('paint_date')->whereNull('paint_qc_date')->select($colsArray);
+
+        $packingQB = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
+
+        $shippingQB = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
+
+        $deliveryQB = (clone $acceptedPieces)->where('status_id', 10)->select($colsArray);
+        $deliveryQCQB = (clone $acceptedPieces)->where('status_id', 9)->whereNotNull('delivery_date')->whereNull('delivery_qc_date')->select($colsArray);
+
+        $statuses = $qbuilder->get();
+        $statuses_rejected = $rejectedQBuilder->get();
+        $rejectedTotalWeight = $statuses_rejected->sum('total_weight');
+        $total_piece = $statuses->sum('pieces_count');
+        $galvanized_pieces_count = $statuses_is_galv->sum('pieces_count');
+
+       $pieces_report_array = [ 'preparationWeight' => $preparationQB->get()->sum('total_weight'),
+           'fitUpWeight' => $fitupQB->get()->sum('total_weight'),
+           'weldingWeight' => $weldingQB->get()->sum('total_weight'),
+           'galvanizedWeight' => $galvanizedQB->get()->sum('total_weight'),
+           'paintWeight' => $paintQB->get()->sum('total_weight'),
+           'packingWeight' => $packingQB->get()->sum('total_weight'),
+           'shippingWeight' => $shippingQB->get()->sum('total_weight'),
+           'deliveryWeight' => $deliveryQB->get()->sum('total_weight'),
+           'rejectedWeight' => $rejectedTotalWeight,
+           'rejectedTotalWeight' => $rejectedTotalWeight,
+           'Preparation' => ($preparationQB->count() * 100) / $total_piece,
+           'preparationQB' => $preparationQB->count(),
+           'preparationQCQB' => $preparationQCQB->count(),
+           'fitupQB' => $fitupQB->count(),
+           'fitupQCQB' => $fitupQCQB->count(),
+           'weldingQB' => $weldingQB->count(),
+           'weldingQCQB' => $weldingQCQB->count(),
+           'galvanizedQB' => $galvanizedQB->count(),
+           'galvanizedSendQCQB' => $galvanizedSendQCQB->count(),
+           'galvanizedReceiveQCQB' => $galvanizedReceiveQCQB->count(),
+           'paintQB' => $paintQB->count(),
+           'paintQCQB' => $paintQCQB->count(),
+           'packingQB' => $packingQB->count(),
+           'shippingQB' => $shippingQB->count(),
+           'deliveryQB' => $deliveryQB->count(),
+           'deliveryQCQB' => $deliveryQCQB->count(),
+       ];
+
+        return view('production::reports.summaryPieces',compact('statuses','total_pieces_count','total_fitup_welding_pieces_count','total_galv_pieces_count','total_paint_pieces_count','pieces_report_array'));
     }
 
 
-    public function store(Request $request)
-    {
-        //
-    }
-
-    public function show($id)
-    {
-        return view('production::show');
-    }
-
-
-    public function edit($id)
-    {
-        return view('production::edit');
-    }
-
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
-    }
 }
