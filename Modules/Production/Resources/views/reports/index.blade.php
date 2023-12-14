@@ -312,17 +312,17 @@
                                             <br>
                                             <div class="row">
 
-                                                <div class="form-group  col-md-3">
-                                                    <div class="checkbox checkbox-success">
-                                                        <input id="checkbox3" type="checkbox" name="export_xls">
-                                                        <label for="checkbox3">
-                                                                    <span class="fa fa-file-excel-o"
-                                                                          style="font-size: larger;color: chocolate">
-                                                                        {{__('maintenance::maintenance.excel')}}
-                                                                    </span>
-                                                        </label>
-                                                    </div>
-                                                </div>
+{{--                                                <div class="form-group  col-md-3">--}}
+{{--                                                    <div class="checkbox checkbox-success">--}}
+{{--                                                        <input id="checkbox3" type="checkbox" name="export_xls">--}}
+{{--                                                        <label for="checkbox3">--}}
+{{--                                                                    <span class="fa fa-file-excel-o"--}}
+{{--                                                                          style="font-size: larger;color: chocolate">--}}
+{{--                                                                        {{__('maintenance::maintenance.excel')}}--}}
+{{--                                                                    </span>--}}
+{{--                                                        </label>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
 
                                                 <div class="form-group col-md-3">
                                                     <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim ">
