@@ -413,4 +413,5 @@
       'Failed_Update_Part'      => 'فشل تعديل القطعه المكمله',
       'passed_preparation'      => 'لقد مرت هذه القطعة بالفعل بمرحلة التحضير',
       'Can not delete this item it is already in use' => 'لا يمكن حذف هذا العنصر فهو قيد الاستخدام',
+      'assembly_has_been_uploaded' => 'تم رفع الملف بنجاح',
 ];

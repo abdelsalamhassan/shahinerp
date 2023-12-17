@@ -440,7 +440,7 @@ class TeklaFilesController extends Controller
                 'success'   => true,
                 'status'    => 200,
                 'errors'    => [],
-                'message'   => __('production::production.Record has been added successfully'),
+                'message'   => __('production::production.assembly_has_been_uploaded'),
             ],200);
         }catch (\Exception $e){
             DB::rollBack();
