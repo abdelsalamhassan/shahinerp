@@ -6,9 +6,13 @@
         <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
             <thead>
             <tr>
-                <th colspan="7 " class="head_table" style="text-align:center;">
+                <th colspan="7" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;"> Project Summary Report -- تقرير كامل للمشروع </p>
-                    <p > Under Working </p>
+                </th>
+            </tr>
+            <tr>
+                <th colspan="7" style="background-color: chocolate">
+                    <p> Under Working </p>
                 </th>
             </tr>
             <tr style="background:#eee;">
