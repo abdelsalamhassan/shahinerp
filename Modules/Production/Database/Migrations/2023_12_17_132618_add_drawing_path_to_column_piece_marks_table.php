@@ -26,7 +26,7 @@ return new class extends Migration
     public function down()
     {
         Schema::table('piece_marks', function (Blueprint $table) {
-
+            $table->dropColumn('drawing_path');
         });
     }
 };
