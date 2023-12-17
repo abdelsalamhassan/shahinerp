@@ -463,7 +463,7 @@ class PieceMarksController extends Controller
             try{
 //                // Delete the old file if it exists
                 if ($pieceMarks->drawing_path ) {
-                    Storage::delete('/storage/app/'.$pieceMarks->drawing_path);
+                    Storage::delete($pieceMarks->drawing_path);
                 }
 
                 $pieceMarks->drawing_path = $filePath;
