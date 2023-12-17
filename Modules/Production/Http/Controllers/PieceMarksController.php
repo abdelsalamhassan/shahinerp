@@ -450,31 +450,52 @@ class PieceMarksController extends Controller
             $filePath = $request->file('file')->store('piece_mark_drawing');
 
             $pieceMarks = PieceMark::where('building_id', $request->drawing_building_id)->where('name', $org_file_name)->first();
-            if (!$pieceMarks){
+            if (!$pieceMarks) {
                 return response()->json([
                     'success' => false,
                     'status' => 500,
-                    'errors' => ['فشلت عملية الإضافة '],
+                    'errors' => ['فشلت عملية الإضافة'],
                     'message' => __('Piece Mark Does Not Exist In This Building or Zones Or Job'),
                 ], 500);
             }
-            $pieceMarks->drawing_path = $filePath;
-            if ($pieceMarks->save()) {
-                return response()->json([
-                    'success' => true,
-                    'status' => 200,
-                    'errors' => [],
-                    'message' => __('Drawing Uploaded Successfully'),
-                ], 200);
-            } else {
-                return response()->json([
-                    'success' => false,
-                    'status' => 500,
-                    'errors' => ['فشلت عملية الإضافة '],
-                    'message' => __('Failed To Upload Drawing'),
-                ], 500);
-            }
 
+            DB::beginTransaction();
+            try{
+//                // Delete the old file if it exists
+                if ($pieceMarks->drawing_path ) {
+                    Storage::delete('/storage/app/'.$pieceMarks->drawing_path);
+                }
+
+                $pieceMarks->drawing_path = $filePath;
+
+                if ($pieceMarks->save()) {
+                    DB::commit();
+                    return response()->json([
+                        'success' => true,
+                        'status' => 200,
+                        'errors' => [],
+                        'message' => __('Drawing Uploaded Successfully'),
+                    ], 200);
+                } else {
+                    return response()->json([
+                        'success' => false,
+                        'status' => 500,
+                        'errors' => ['فشلت عملية الإضافة'],
+                        'message' => __('Failed To Upload Drawing'),
+                    ], 500);
+                }
+
+            }catch (\Exception $e){
+                DB::rollBack();
+                Storage::delete($filePath);
+                Log::error($e->getMessage());
+//                return response()->json([
+//                    'success'   => false,
+//                    'status'    => 500,
+//                    'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+//                    'message'   => __('production::production.Adding has been failed'),
+//                ],500);
+            }
         }
 
     }
@@ -485,6 +506,7 @@ class PieceMarksController extends Controller
             abort(403);
         }
         if ($drawing->drawing_path) {
+
             return Storage::download($drawing->drawing_path);
         } else {
             return back()->withErrors(['error_message', 'Drawing not available for download.']);

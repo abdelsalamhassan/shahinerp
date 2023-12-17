@@ -568,15 +568,22 @@
                             </button>
                     </a>
                 @endif
-                @if(auth()->user()->hasPermission('Pieces', 'Delete'))
-                    <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${piece.id} ">
-                        @csrf
-                        @method('DELETE')
-                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" title="Delete Piece">
-                            <i class="fa fa-trash"></i>
+                @if(auth()->user()->hasPermission('Piece Marks Drawing', 'Read'))
+                 <a href="{{ route('pieceMarks.downloadDrawing','') }}/${piece.mark.id}" target="_blank">
+                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Download Piece Mark Drawing">
+                            <i class="fa fa-download"></i>
                         </button>
-                    </form>
-                @endif
+                  </a>
+            @endif
+            @if(auth()->user()->hasPermission('Pieces', 'Delete'))
+            <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${piece.id} ">
+                        @csrf
+            @method('DELETE')
+            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" title="Delete Piece">
+                <i class="fa fa-trash"></i>
+            </button>
+        </form>
+@endif
                 <button type="button" class="btn btn-warning btn-icon-anim btn-square btn-xsm" title="Piece Details" onclick="showPieceDetails(
                 '${piece.barcode}',
                     '${piece.mark.profile_name.name}',
