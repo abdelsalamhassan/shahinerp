@@ -414,4 +414,5 @@
       'Failed_Update_Part' => 'Failed To Update Part',
       'passed_preparation' => 'This piece have already passed preparation phase',
       'Can not delete this item it is already in use' => 'Can not delete this item it is already in use',
+      'assembly_has_been_uploaded' => 'Record has been added successfully',
 ];
