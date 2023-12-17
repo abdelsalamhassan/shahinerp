@@ -195,16 +195,6 @@ class TeklaFilesController extends Controller
                     (!is_float(($row[5])) && !is_integer(($row[5]))) ||
                     (!is_float(($row[6])) && !is_integer(($row[6])))
                 ) {
-
-                    dd($row
-                        ,trim($row[0])
-                        ,trim($row[1])
-                        ,trim($row[2])
-                        ,trim($row[3])
-                        ,trim($row[4])
-                        ,trim($row[5])
-                        ,trim($row[6])
-                    );
                     throw new \Exception("Incorrect fields data found at row ({$index})", 663);
                 }
 
@@ -313,6 +303,11 @@ class TeklaFilesController extends Controller
                 }
                 $old_mark = $old_data->where('name',$mark->name)->first();
                 if ($old_mark){
+                    $changes = [
+                        'is_fitup' => 0,
+                        'is_galvanized' => 0,
+                        'is_painted' => 0
+                    ];
                     $bool_new_revision = false;
                     if($old_mark->profileName->name!=$mark->profileName){
                         $old_mark->profile_name_id = $profile_name->id;
@@ -333,14 +328,17 @@ class TeklaFilesController extends Controller
                     if($old_mark->is_galvanized!=$mark->is_galvanized){
                         $old_mark->is_galvanized = $mark->is_galvanized;
                         $bool_new_revision = true;
+                        $changes['is_galvanized'] = 1;
                     }
                     if($old_mark->is_painted!=$mark->is_painted){
                         $old_mark->is_painted = $mark->is_painted;
                         $bool_new_revision = true;
+                        $changes['is_painted'] = 1;
                     }
                     if($old_mark->is_fitup!=$mark->is_fitup){
                         $old_mark->is_fitup = $mark->is_fitup;
                         $bool_new_revision = true;
+                        $changes['is_fitup'] = 1;
                     }
                     if($old_mark->pieces_count!=$mark->pieces_count){
                         $bool_new_revision = true;
@@ -371,6 +369,33 @@ class TeklaFilesController extends Controller
                         }
                         $old_mark->save();
                         $old_mark->pieces()->update(['revision'=>$old_mark->revision]);
+                        if($changes['is_fitup'] && !$old_mark->is_fitup){
+                            $old_status = [2,3];//Fitup
+                            if($old_mark->is_galvanized){
+                                $new_status = 4;//Galvanization
+                            }else{
+                                if($old_mark->is_painted){
+                                    $new_status = 5;//Painting
+                                }else{
+                                    $new_status = 6;//Packing
+                                }
+                            }
+                            $old_mark->pieces()->whereIn('status_id',$old_status)->update(['status_id'=>$new_status]);
+                        }
+                        if($changes['is_galvanized'] && !$old_mark->is_galvanized){
+                            $old_status = [4];//Galvanization
+                            if($old_mark->is_painted){
+                                $new_status = 5;//Painting
+                            }else{
+                                $new_status = 6;//Packing
+                            }
+                            $old_mark->pieces()->whereIn('status_id',$old_status)->update(['status_id'=>$new_status]);
+                        }
+                        if($changes['is_painted'] && !$old_mark->is_painted){
+                            $old_status = [5];//Painting
+                            $new_status = 6;//Packing
+                            $old_mark->pieces()->whereIn('status_id',$old_status)->update(['status_id'=>$new_status]);
+                        }
                     }
                 }else{
                     $mark->building_id = $building->id;
@@ -424,7 +449,7 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
                 'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
