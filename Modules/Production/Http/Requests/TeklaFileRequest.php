@@ -22,7 +22,8 @@ class TeklaFileRequest extends FormRequest
             'tekla_file'        => 'required|file|mimes:xlsx,doc,pdf|max:1024',
             /*'tekla_file'        => 'required_without:part_list_file|file|mimes:xlsx,doc,pdf|max:1024',
             'part_list_file'    => 'required_without:tekla_file|file|mimetypes:text/plain|max:1024',*/
-            'tekla_file_notes'  => 'string|nullable'
+            'tekla_file_notes'  => 'string|nullable',
+            'check_no_revision'  => 'sometimes|boolean'
         ];
     }
 
