@@ -143,7 +143,7 @@ class PartListFileController extends Controller
                             if ($gradeIndex > 0) {
                                 $newGradeIndex = strpos($row, $part_arr[3]);
                                 if ($gradeIndex > $newGradeIndex) {
-                                    throw new \Exception('Failed to identify item grade please make sure that first part record contains grade clearly', 663);
+                                    throw new \Exception('Failed to identify item grade please make sure that first part record contains grade clearly for line No.:' . $fp->key()." , ($gradeIndex:$newGradeIndex)", 663);
                                 } else {
                                     $lengthIndex = strpos($row, $part_arr[4], $gradeIndex);
                                     $profile = trim(substr($row, $profileIndex, $gradeIndex - $profileIndex));
