@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Validator;
 use Modules\Vms\Entities\JobOrderWork;
 use Modules\Vms\Entities\PurchaseInvoice;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
@@ -181,7 +182,8 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Read')){
             abort(403);
         }
-        $pageTitle = __('vms::vehicle.Job order details');
+
+        $pageTitle           = __('vms::vehicle.Job order details');
         $storeItems          = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
         $itemsFreeQuantities = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $vehicles            = Collection::make([$card->vehicle]);
@@ -190,9 +192,12 @@ class VehicleMaintenanceJobOrderController extends Controller
         })->with('supplier')->where('is_finance_approved','=',1)->latest()->get();
         $issued_for_type     = 'JobOrder';
         $storeIssues         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
+        $total_issue_price         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->sum('total_price');
         $works               = $card->works()->with(['employee','user'])->latest();
+      //  $total_work_Price    = $card->works()->with(['employee','user'])->sum('');
         $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->select('vehicle_maintenance_services.*');
-        $lang      = app()->getLocale();
+        $total_services_price = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->sum('total_price');
+        $lang                = app()->getLocale();
 
 
         if(request()->ajax()){
@@ -390,7 +395,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             'emp_on_job'    => true
         ])->orderBy('employee_number','ASC')->get();
 
-        return view('vms::JobOrders.show', compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices','employees','works' , 'lang',]));
+        return view('vms::JobOrders.show', compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices','employees','works' ,'total_issue_price', 'total_services_price','lang',]));
     }
 
     /**

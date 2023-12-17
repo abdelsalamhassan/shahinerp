@@ -532,6 +532,8 @@ return [
 'Cannot_edit_closed_Order'              => 'لا يمكنك تعديل امر عمل مغلق',
 'Cannot_edit_Order_issues_services'     => 'لا يمكنك تعديل امر العمل لديه مخرجات او خدمات',
 'job_order'                             => 'أوامر العمل',
+'Total_Issues_Price'                    => 'اجمالى سعر المستخرجات',
+'Servise_Total_Price'                   => 'اجمال تكلفه الصيانه',
 
 
 

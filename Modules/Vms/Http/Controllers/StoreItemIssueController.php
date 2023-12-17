@@ -33,10 +33,13 @@ class StoreItemIssueController extends Controller
      */
     public function index()
     {
+       // dd($total_price);
         if(!Auth::user()->hasPermission('Store Issues','Read') && !Auth::user()->hasPermission('Store Issues','Create')){
             abort(403);
         }
         $storeIssues    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->select(['store_item_issues.*']);
+        $total_issue_price    = StoreItemIssue::sum('total_price');
+
         $pageTitle      = __('vms::vehicle.store_issues');
         if(request()->ajax()){
             return DataTables::of($storeIssues)
@@ -110,7 +113,7 @@ class StoreItemIssueController extends Controller
                 ->make(true);
         }
 
-        return view('vms::storeIssues.index',['pageTitle'=>$pageTitle,'storeIssues'=>$storeIssues]);
+        return view('vms::storeIssues.index',['pageTitle'=>$pageTitle,'storeIssues'=>$storeIssues , 'total_issue_price'=>$total_issue_price]);
 
     }
 

@@ -35,6 +35,12 @@
             <tbody>
             </tbody>
         </table>
+
+        <br>
+            <div class="form-group col-md-6">
+                <h6 class="panel-title txt-dark">{{__('vms::vehicle.Servise_Total_Price')}}</h6>
+                <input name="total_services_price" id="total_price" type="number" min="1" class="form-control input-sm" value="{{$total_services_price}}" >
+            </div>
     </div>
 </div>
                 </div>
