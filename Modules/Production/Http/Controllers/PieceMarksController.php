@@ -507,7 +507,7 @@ class PieceMarksController extends Controller
         }
         if ($drawing->drawing_path) {
 
-            return Storage::download($drawing->drawing_path,$drawing->name.' Drawing');
+            return Storage::download($drawing->drawing_path,$drawing->name.' Drawing.'.'pdf');
         } else {
             return back()->withErrors(['error_message', 'Drawing not available for download.']);
         }
