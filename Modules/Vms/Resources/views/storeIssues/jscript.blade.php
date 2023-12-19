@@ -250,4 +250,5 @@
         $('form#frm_add_issue_attachment').attr('action',action_url);
         $('div#issue_attachment_modal').modal();
     }
-</script>
+    
+ </script>
