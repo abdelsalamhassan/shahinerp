@@ -5,6 +5,7 @@ namespace Modules\Production\Console;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Modules\Production\Entities\MarkPart;
 use Modules\Production\Entities\PiecePart;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\InputArgument;
@@ -42,20 +43,32 @@ class RestoreIssuedPartsForDeletedPieces extends Command
      */
     public function handle()
     {
-        $builder = PiecePart::with('preparedPart')->whereHas('piece',function ($q){
-            $q->onlyTrashed();
-        });
+//        $builder = PiecePart::with('preparedPart')->whereHas('piece',function ($q){
+//            $q->onlyTrashed();
+//        });
+
+        $builder = MarkPart::onlyTrashed();
+
         $count = $builder->count();
         $bar = $this->output->createProgressBar($count);
         $this->info("Start restore prepared parts");
         $bar->start();
         DB::beginTransaction();
         try {
-            $builder->chunkById(100,function($piece_parts)use($bar){
-                foreach ($piece_parts as $piece_part) {
-                    $piece_part->preparedPart->remaining+=1;
-                    $piece_part->preparedPart->save();
-                    $piece_part->delete();
+            $builder->chunkById(100,function($mark_parts)use($bar){
+                foreach ($mark_parts as $mark_part) {
+//                    $piece_part->preparedPart->remaining+=1;
+//                    $piece_part->preparedPart->save();
+//                    $piece_part->delete();
+//                    $bar->advance();
+                        $pieceParts = PiecePart::with('preparedPart')->whereHas('piece', function ($q) use ($mark_part) {
+                            $q->where('mark_id', $mark_part->mark_id);
+                        })->get();
+                        foreach ($pieceParts as $piecePart) {
+                            $piecePart->preparedPart->remaining +=1;
+                            $piecePart->preparedPart->save();
+                            $piecePart->delete();
+                        }
                     $bar->advance();
                 }
             });
