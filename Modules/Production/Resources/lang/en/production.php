@@ -6,7 +6,7 @@
     'deliveries'            => 'Deliveries',
     'delivering'            => 'Delivering',
     'Job Number'            => 'Job Number',
-    'Vechile plate No.'      => 'Vechile Plate No.',
+    'Vechile plate No.'     => 'Vechile Plate No.',
     'Driver Name'           => 'Driver Name',
     'Delivery Note Number'  => 'Delivery Note Number',
     'Delivery Date'         => 'Delivery Date',
@@ -15,7 +15,7 @@
     'Delivery Note File'    => 'Delivery Note File',
     'Weight Onload'         => 'Weight Onload',
     'Weight Noload'         => 'Weight Noload',
-    'Delivery Notes'        => 'Delivery Notes' ,
+    'Delivery Notes'        => 'Delivery Notes',
     'add'                   => 'Add',
 
     //table
@@ -24,7 +24,7 @@
     'vechile'               => 'Vechile',
     'driver'                => 'Driver' ,
     'arrival_date'          => 'Arrival Date',
-    'arrival_kilometres'    => 'Arrival Kilometres' ,
+    'arrival_kilometres'    => 'Arrival Kilometres',
     'update'                => 'Update',
     'All Deliveries'        => 'All Deliveries',
     'Created By'            => 'Created By',
@@ -37,20 +37,21 @@
     'Open'                  => 'Open',
     'Update'                => 'Update',
     'Edit Arrival'          =>'Edit Arrival',
-    'All Jobs'              => 'All Jobs',
-    'Add Job'               => 'Add Job',
-    'Job Name'              => 'Job Name',
-    'Customer Name'         => 'Customer Name',
-    'Select Project'        => 'Select Project',
+
+
 
     ///////////Building//////////////////
-    'All Buildings'          => 'All Buildings',
-    'Add Building'          => 'Add Building',
-    'Insert New Building'   => 'Insert New Building',
-    'Building Name'         => 'Building Name' ,
-    'Job'                   => 'Job',
-    'Zone'                  => 'Zone',
-    'Building'              => 'Building',
+    'All Buildings'                    => 'All Buildings',
+    'Add Building'                     => 'Add Building',
+    'Insert New Building'              => 'Insert New Building',
+    'Building Name'                    => 'Building Name' ,
+    'Job'                              => 'Job',
+    'Zone'                             => 'Zone',
+    'Building'                         => 'Building',
+    'Cannot_readd_removed_building'    => 'Cannot readd a removed Building, kindly contact system admin',
+    'building_exists'                  => 'Building already exists',
+    'cannot re add a removed Building, kindly contact system admin' => 'Cannot re add a removed Building, kindly contact system admin',
+    'you already added this Building before' => 'you already added this Building before',
 
 
 
@@ -100,7 +101,6 @@
     'opened' => 'Opened',
     'closed' => 'Closed',
     'edit_retrieve' => 'Edit Retrieve',
-    'update' => 'Update',
     'delivery_number' => 'Delivery Number',
     'completedSave' => 'CompletedSave',
     'cancel' => 'Cancel',
@@ -118,6 +118,12 @@
     'deleted_successfully'    => 'Deleted Successfully',
     'delete_failed'           => 'Failed To Delete',
     'close'                   => 'Close',
+      'do you want to delete this record'                      => 'Do you want to delete this record ؟',
+      'this Record will be permanently deleted from the system' => 'This Record will be permanently deleted from the system',
+      'unexpected error occured, kindly contact system admin'        => 'Unexpected error occured, kindly contact system admin',
+      'delete Record'                                          => 'Delete Record',
+      'Yes'                                                 => 'Yes',
+      'No'                                                 => 'No',
 
 
 
@@ -147,6 +153,30 @@
     'expected_weight' => 'Expected Weight',
     'actual_weight' => 'Actual Weight',
     'notes' => 'Notes',
+    'Failed To Store Retrieve File' => 'Failed To Store Retrieve File',
+    'You already added this retrieve before' => 'You already added this retrieve before',
+    'Retrieve has been created successfully' => 'Retrieve has been created successfully',
+    'Failed to create Retrieve'              => 'Failed to create Retrieve',
+    'Can not Edit saved Retrieve'            => 'Can not Edit saved Retrieve',
+    'Can not update saved Retrieve'            => 'Can not update saved Retrieve',
+    'you can not Update this Retrieve'            => 'you can not Update this Retrieve',
+    'You have no changes to be applied to this Retrieve'=> 'You have no changes to be applied to this Retrieve',
+    'You already added this Retrieve before'=> 'You already added this Retrieve before',
+    'Retrieve has been updated successfully'=> 'Retrieve has been updated successfully',
+    'Failed To Update Retrieve'=> 'Failed To Update Retrieve',
+    'Can not Delete Saved Retrieve'=> 'Can not Delete Saved Retrieve',
+    'Retrieve has been deleted successfully'=> 'Retrieve has been deleted successfully',
+    'Failed to delete Retrieve'=> 'Failed to delete Retrieve',
+    'You can not delete item that you did not create'=> 'You can not delete item that you did not create it',
+    'Retrieve has been saved already'=> 'Retrieve has been saved already',
+    'Accessory Items must be accepted by QC to save retrieve'=> 'Accessory Items must be accepted by QC to save retrieve',
+    'Sandwich Panels  must be accepted by QC to save retrieve'=> 'Sandwich Panels  must be accepted by QC to save retrieve',
+    'Can not save retrieve with Empty Pieces'=> 'Can not save retrieve with Empty Pieces',
+    'Cannot save retrieve with non accepted pieces'=> 'Cannot save retrieve with non accepted pieces',
+    'Failed To Save Retrieve'=> 'Failed To Save Retrieve',
+    'Retrieve has been Saved successfully'=> 'Retrieve has been Saved successfully',
+    'you Cannot print this Retrieve'=> 'you Cannot print this Retrieve',
+    'You Must Save This Retrieve First,Before Printing it'=> 'You Must Save This Retrieve First,Before Printing it',
 
 
     //PiecesRetrieve
@@ -167,6 +197,16 @@
     'building' => 'Building',
     'return_qc' => 'Return QC',
     'add_piecesRetrieve' => 'Add PiecesRetrieve',
+    'There is no Pieces available to retrieve' => 'There is no Pieces available to retrieve',
+    'You cannot add a piece to a Return that has already been saved' => 'You cannot add a piece to a Return that has already been saved',
+    'you cannot Create new PieceRetrieve' => 'you cannot Create new PieceRetrieve',
+     'Some pieces do not exist or pieces already added to retrieve' => 'Some pieces do not exist or pieces already added to retrieve',
+     'Retrieve Pieces has been created successfully'                => 'Retrieve Pieces has been created successfully',
+     'Failed to create Retrieve Pieces'                             => 'Failed to create Retrieve Pieces',
+     'You cannot delete a piece in a saved Return' => 'You cannot delete a piece in a Return that has already been saved',
+     'you Cannot Delete this Retrieve Pieces' => 'you Cannot Delete this Retrieve Pieces',
+     'Retrieve Pieces has been deleted successfully' => 'Retrieve Pieces has been deleted successfully',
+     'Failed to delete Retrieve Pieces' => 'Failed to delete Retrieve Pieces',
 
 
       //lengths
@@ -176,34 +216,69 @@
       'edit_length'       => 'Edit Length',
 
 
+      /////////////////// Jobs ////////////////////////////
+      'All Jobs'              => 'All Jobs',
+      'Add Job'               => 'Add Job',
+      'Job Name'              => 'Job Name',
+      'Customer Name'         => 'Customer Name',
+      'Select Project'        => 'Select Project',
+      'Cannot re add a removed job, kindly contact system admin' => 'Cannot re add a removed job, kindly contact system admin',
+      'You have no changes to be applied to job'        => 'You have no changes to be applied to job',
+      'Cannot delete Job with existing zones'        => 'Cannot delete Job with existing zones',
+      'deleted job not found'        => 'Deleted job not found',
+      'deleted job has been restored successfully'        => 'Deleted job has been restored successfully',
+      'failed to restore deleted job'        => 'Failed to restore deleted job',
+
+
       //Zones
       'all_zones' =>'All Zones',
       'name' => 'Name',
       'adding_new_zone' => 'Add new Zone',
       'edit_zone'       => 'Edit Zone',
+      'cannot re add a removed zone, kindly contact system admin'       => 'Cannot re add a removed zone, kindly contact system admin',
+      'you already added this zone before, for this Job'       => 'You already added this zone before, for this Job',
+      'you have no changes to be applied to zone'           => 'You have no changes to be applied to zone',
+      'you already added this zone before'                  => 'You already added this zone before',
+      'zone not Found'                                      => 'Zone not Found',
+      'can not delete Zone with existing buildings'         => 'Can not delete Zone with existing buildings',
+      'deleted zone not found'                               => 'deleted zone not found',
+      'deleted zone has been restored successfully'          => 'deleted zone has been restored successfully',
+      'failed to restore deleted zone'                       => 'failed to restore deleted zone',
 
 
       //ProfileName
-      'all_profileNames' =>'All ProfileNames',
-      'add_new_profileName' => 'Add new ProfileName',
-      'profile_name' => 'Profile Name',
-      'edit_profileName'       => 'Edit ProfileName',
+      'all_profileNames'                                        =>'All ProfileNames',
+      'add_new_profileName'                                     => 'Add new ProfileName',
+      'profile_name'                                            => 'Profile Name',
+      'edit_profileName'                                        => 'Edit ProfileName',
+      'You have no changes to be applied to ProfileName'       => 'You have no changes to be applied to ProfileName',
+      'You already added this ProfileName before'              => 'You already added this ProfileName before',
+      'ProfileName not Found'                                  => 'ProfileName not Found',
 
+    //PieceMarks
+    'all_pieceMarks'    => 'All PieceMarks',
+    'add_new_pieceMark' => 'Add New PieceMark',
+    'edit_pieceMark'    => 'Edit PieceMark',
+    'building_name'    => 'Building Name',
+    'profile_size'    => 'Profile Size',
+    'length (mm/Piece)'    => 'Length(MM/Piece)',
+    'area (M2/Piece)'    => 'Area(M2/Piece)',
+    'weight (KG/Piece)'    => 'Weight(KG/Piece)',
+    'need_painting'    => 'Need Painting',
+    'need_galvanization'    => 'Need Galvanization',
+    'need_fit-Up'    => 'Need Fit UP',
+    'painting'    => 'Paint',
+    'galvanization'    => 'Galvanize',
+    'fit-Up'    => 'Fit-UP',
       //PieceMarks
-      'all_pieceMarks'    => 'All PieceMarks',
-      'add_new_pieceMark' => 'Add New PieceMark',
-      'edit_pieceMark'    => 'Edit PieceMark',
-      'building_name'    => 'Building Name',
-      'profile_size'    => 'Profile Size',
-      'length (mm/Piece)'    => 'Length(MM/Piece)',
-      'area (M2/Piece)'    => 'Area(M2/Piece)',
-      'weight (KG/Piece)'    => 'Weight(KG/Piece)',
-      'need_painting'    => 'Need Painting',
-      'need_galvanization'    => 'Need Galvanization',
-      'need_fit-Up'    => 'Need Fit UP',
-      'painting'    => 'Paint',
-      'galvanization'    => 'Galvanize',
-      'fit-Up'    => 'Fit-UP',
+      'this PieceMark not Found'=> 'This PieceMark not Found',
+      'Can Not Delete Used PieceMark'=> 'Can Not Delete Used PieceMark',
+      'Some pieces have already passed preparation phase'=> 'Some pieces have already passed preparation phase',
+      'Part already exists on mark number'=> 'Part already exists on Mark Number',
+      'Quantity Part Added Successfully'=> 'Quantity Part Added Successfully',
+      'Failed to add mark part'=> 'Failed to add mark part',
+      'Quantity Part Deleted Successfully'=> 'Quantity Part Deleted Successfully',
+      'Failed to delete mark part'=> 'Failed to delete mark part',
 
 
     ////////////////////Grades///////////////////
@@ -217,10 +292,12 @@
     'Close'        => 'Close',
 
     //////////////// Profile Size ////////
-    'Add Profile Size' => 'Add Profile Size',
-    'Profile Size'     => 'Profile Size',
-    'All Profile Size' => 'All Profile Size',
+    'Add Profile Size'             => 'Add Profile Size',
+    'Profile Size'                 => 'Profile Size',
+    'All Profile Size'             => 'All Profile Size',
     'Enter your ProfileSize Here!' => 'Enter your ProfileSize Here!',
+    'added_ProfileSize_before'     => 'You already added this ProfileSize before',
+    'You already added this ProfileSize before'         => 'You already added this ProfileSize before',
 
 
     /////////////// Preperation ///////////
@@ -234,26 +311,39 @@
     'Save Material'        => 'Save Material',
 
 //////////////Tekla File////////////
-    'Upload File'   => 'Upload File',
-    'File Name'     => 'File Name',
-    'Notes'         => 'Notes',
-    'Import Status' =>'Import Status',
-    'Zone Name'     => 'Zone Name',
+    'Upload File'             => 'Upload File',
+    'File Name'               => 'File Name',
+    'Notes'                   => 'Notes',
+    'Import Status'           =>'Import Status',
+    'Zone Name'               => 'Zone Name',
+    'AMI Assembly List Files' => 'AMI Assembly List Files',
+    'Imported_files'          => 'Imported Files',
+    'Wrong Structure, empty File, multiple sheets or file error found' => 'Wrong Structure, empty File, multiple sheets or file error found',
+    'Job Number Mismatch'     => 'Job Number Mismatch',
 
 
 
 
 
-     ////////////Messages/////////////////////////
+        ////////////Messages/////////////////////////
 
-  'Record has been deleted successfully'                 => 'Record has been deleted successfully',
-  'The deletion has been failed'                         => 'The deletion has been failed',
-  'Record has been updated successfully'                 => 'Record has been updated successfully',
-  'Updating has been failed'                             => 'Updating has been failed',
-  'Record has been added successfully'                   => 'Record has been added successfully',
-  'Adding has been failed'                               => 'Adding has been failed',
-  'Do you want to delete this record'                    => 'Do you want to delete this record',
-  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system',
+    'Updating_failed'                                         => 'Updating has been failed',
+    'adding_failed'                                           => 'Adding has been failed',
+    'want_delete_record'                                      => 'Do you want to delete this record',
+    'The item will be permanently deleted from the system'    => 'The item will be permanently deleted from the system',
+    'Record_not_found'                                        => 'This Record Not Found',
+    'Do You Want To Delete This Record?'                      => 'Do You Want To Delete This Record?',
+    'This Record will be permanently deleted from the system' => 'The Record will be permanently deleted from the system',
+    'Delete Record'                                           => 'Delete Record',
+    'Cancel'                                                  => 'Cancel',
+    'You Can not Delete This Record'                          => 'You Can not Delete This Record',
+    'You Can not Update This Record'                          => 'You Can not Update This Record',
+    'delete_query'                                            => 'Are you Sure You Want Delete This Element',
+    'delete_body'                                             => 'This Item Will Be Deleted Permanently From System ',
+    'restore_record?'                                         => 'Are you sure to restore this record?',
+    'Restore_deleted_record'                                  => 'Restore Deleted Record',
+    'unexpected_error'                                        => 'Unexpected error occurred , kindly contact system admin',
+    'Cannot_delete'                                           => 'Cannot delete this item',
 
 
       //Foremen
@@ -264,6 +354,16 @@
       'select_area' => 'Select Area',
       'area_name' => 'Area Name',
       'edit_foreman'    => 'Edit Foreman',
+      'Cannot re add a removed foreman kindly contact system admin'    => 'Cannot re add a removed foreman kindly contact system admin',
+      'you already added this Foreman before'                          => 'you already added this Foreman before',
+      'You have no change to be applied to Foreman'                    => 'You have no change to be applied to Foreman',
+      'Foreman not Found'                                              => 'Foreman not Found',
+      'Deleted foreman not found'                                      => 'Deleted foreman not found',
+      'Deleted foreman has been restored successfully'                 => 'Deleted foreman has been restored successfully',
+      'Failed to restore deleted foreman'                              => 'Failed to restore deleted foreman',
+      'User is not a foreman or has no assigned areas'                 => 'User is not a foreman or has no assigned areas',
+      'Restore deleted record'                                          => 'Restore deleted record',
+      'Are you sure to restore this record'                                          => 'Are you sure to restore this record?',
 
 
       //PartListFiles
@@ -277,6 +377,7 @@
       'create_time' => 'Create Time',
       'job_number' => 'Job Number',
       'part_list_file' => 'Part List File',
+      'assembly_list_file' => 'Assembly List File',
       'Failed_To_Store_Data_File' => 'Failed To Store Data File',
       'Data_File_Has_Been_Uploaded_Successfully' => 'Data File Has Been Uploaded Successfully',
       'Failed_To_Upload_Data_File' => 'Failed To Upload Data File',
@@ -285,4 +386,33 @@
       'can_not_delete_imported_file' => 'Can Not Delete Imported File',
       'This Record Not Found' =>  'This Record Not Found',
       'count' =>  'Count',
+      'parts'   => 'Parts',
+      'add_part' => 'Add Part',
+      'add_new_part' => 'Add New Part',
+
+
+      //Job///////////
+      'Deleted job not found'                      => 'Deleted job not found',
+      'Deleted job has been restored successfully' => 'Deleted job has been restored successfully',
+      'Failed to restore deleted job'              => 'Failed to restore deleted job',
+      'Cannot_readd_removed_job'                   => 'Cannot readd a removed job, kindly contact system admin',
+      'job_added_before'                           => 'You already added this job before',
+      'Cannot_delete_Job_with_existing_zones'      => 'Cannot delete Job with existing zones',
+      'Deleted_job_not_found'                      => 'Deleted job not found',
+      'restored_successfully'                      => 'Deleted job has been restored successfully',
+      'restored_Failed'                            => 'Failed to restore deleted job',
+
+      ///////////Qc Statuses/////////////
+      'Qc_Statuses'             => 'Qc Statuses',
+      'All_Status'              => 'All Status',
+      'Status_Name_Ar'          => 'Status Name Ar',
+      'status_Name_En'          => 'status Name En',
+      'insert_quality_statuses' => 'Insert Quality Statuses',
+
+      ///////////Building Part//////////////////
+      'Failed_Adding_Part' => 'Failed Adding New Part',
+      'Failed_Update_Part' => 'Failed To Update Part',
+      'passed_preparation' => 'This piece have already passed preparation phase',
+      'Can not delete this item it is already in use' => 'Can not delete this item it is already in use',
+      'assembly_has_been_uploaded' => 'Record has been added successfully',
 ];

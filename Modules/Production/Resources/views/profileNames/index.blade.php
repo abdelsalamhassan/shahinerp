@@ -66,7 +66,7 @@
                                             @csrf
                                             <input type="hidden" name="profileName_id" id="profileName_id" class="form-control">
                                             <div class="row">
-                                                <div class="form-group col-md-4">
+                                                <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('production::production.profile_name')}}</label>
                                                     <input type="text" id="name" name="name"
                                                            value="{{old('name')}}" class="form-control"
@@ -81,8 +81,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                    <button type="submit" id="saveBtn" form="profileNameForm" style="height: 40px; width: 120px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="button" style="height: 40px; width: 90px;" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
                 </div>
             </div>
         </div>
@@ -222,7 +222,7 @@
             $('table#tbl_profileName').on('click', ".edit_profileName_btn", function () {
                 var currentID = profileNameTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
                 $("#modalHeading").html("{{__('production::production.edit_profileName')}}");
-                $("#saveBtn").html("{{__('production::production.update')}}");
+                $("#saveBtn").html(" {{__('production::production.update')}}");
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

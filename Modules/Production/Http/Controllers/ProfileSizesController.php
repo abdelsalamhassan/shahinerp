@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -15,7 +16,7 @@ class ProfileSizesController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse
      */
     public function index()
     {
@@ -23,7 +24,7 @@ class ProfileSizesController extends Controller
             abort(403);
         }
         $pageTitle     = __('production::production.All Profile Size');
-        $profileSizes  = ProfileSize::latest()->with('user')->get();
+        $profileSizes  = ProfileSize::latest()->with('user')->select('profile_sizes.*');
         $lang          = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($profileSizes)
@@ -64,20 +65,20 @@ class ProfileSizesController extends Controller
                 'name'       =>$request->name,
                 'created_by' => auth()->user()->id
             ]);
-    
+
             if ($profileSize) {
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been added successfully'),
+                    'message'   => __('production::production.added_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => __('production::production.Adding has been failed'),
+                    'message'   => __('production::production.adding_failed'),
                 ],500);
             }
 
@@ -86,11 +87,10 @@ class ProfileSizesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.Adding has been failed'),
+                'errors'    => __('production::production.unexpected error occured, kindly contact system admin'),
+                'message'   => __('production::production.adding_failed'),
             ],500);
         }
-       
     }
     /**
      * Show the form for editing the specified resource.
@@ -102,7 +102,7 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Update')) {
             abort(403);
         }
-        $pageTitle = "profile Size";
+        $pageTitle = __('production::production.Profile Size');
         $profileSize = profileSize::findOrFail($request->id);
         return response()->json($profileSize);
     }
@@ -123,7 +123,7 @@ class ProfileSizesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => __('production::production.This Record Not Found'),
+                'message'   => __('production::production.Record_not_found'),
             ],404);
         }
         if($profileSize->name == $request->name){
@@ -131,7 +131,7 @@ class ProfileSizesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية التعديل'],
-                'message'   => 'You already added this ProfileSize before',
+                'message'   => __('production::production.added_ProfileSize_before'),
             ],500);
         }
 
@@ -143,14 +143,14 @@ class ProfileSizesController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been updated successfully'),
+                    'message'   => __('production::production.updated_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية التعديل'],
-                    'message'   => __('production::production.Updating has been failed'),
+                    'message'   => __('production::production.Updating_failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -159,13 +159,10 @@ class ProfileSizesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('production::production.Updating has been failed'),
+                'message'   => __('production::production.Updating_failed'),
             ],500);
         }
     }
-       
-
-
 
     /**
      * Remove the specified resource from storage.
@@ -182,7 +179,7 @@ class ProfileSizesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   => __('production::production.This Record Not Found'),
+                'message'   => __('production::production.Record_not_found'),
             ],404);
         }
         try{
@@ -191,13 +188,13 @@ class ProfileSizesController extends Controller
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
-                'message'   =>  __('production::production.Record has been deleted successfully'),
+                'message'   =>  __('production::production.deleted_successfully'),
             ],200);
            }else{
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => __('production::production.The deletion has been failed'),
+                'message'   => __('production::production.delete_failed'),
             ],500);
           }
         }catch(\Throwable $e){
@@ -205,10 +202,8 @@ class ProfileSizesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'message'   => __('production::production.The deletion has been failed'),
+                'message'   => __('production::production.delete_failed'),
             ],500);
         }
-        
-       
     }
 }

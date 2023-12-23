@@ -18,8 +18,9 @@ class Packing extends Model
     protected $connection = 'mysql';
     protected $table ='packings';
 
-    public function __construct()
+    public function __construct(array $attributes = [])
     {
+        parent::__construct($attributes);
         $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
     }
 

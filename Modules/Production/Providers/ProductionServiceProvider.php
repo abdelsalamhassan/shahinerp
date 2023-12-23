@@ -31,9 +31,7 @@ class ProductionServiceProvider extends ServiceProvider
         $this->registerViews();
         $this->registerFactories();
         $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
-
         Piece::Created(function ($piece) {
-
             $piecehistory                       = new PieceLog();
             $inspection                         = $this->app->request->inspection;
             $piecehistory ->loggable_id         = $piece->id;
@@ -44,7 +42,6 @@ class ProductionServiceProvider extends ServiceProvider
             $piecehistory ->additional_data     = json_encode( $piece);
             $piecehistory ->user_id             = Auth::id();
             $piecehistory ->save();
-            $piecehistory ->save();
 
         });
         Piece::Updated(function ($piece) {
@@ -52,7 +49,6 @@ class ProductionServiceProvider extends ServiceProvider
             $inspection                      = $this->app->request->inspection;
             $piecehistory ->loggable_id      = $piece->id;
             $piecehistory ->loggable_type    = 'Piece';
-//dd( $this->app->request->action  , $this->app->request->inspection , $piece->id );
             switch ( $this->app->request->action ){
                 case 'preparation':
                     if($inspection){
@@ -378,7 +374,9 @@ class ProductionServiceProvider extends ServiceProvider
                 $piecehistory->user_id = Auth::id();
                 $piecehistory->save();
             }
+
         });
+
 
         Piece::deleted(function ($piece){
             $piecehistory  = new PieceLog();

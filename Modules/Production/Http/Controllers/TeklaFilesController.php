@@ -6,6 +6,7 @@ use App\Imports\RowsImport;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -43,8 +44,8 @@ class TeklaFilesController extends Controller
         if (!Auth::user()->hasPermission('Tekla Files', 'Read') && !Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
-        $pageTitle        = 'AMI Assembly List Files';
-        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building']);
+        $pageTitle        = __('production::production.AMI Assembly List Files');
+        $dataFiles        = TeklaFile::with(['user','building.zone.job.contract', 'building.zone' , 'building'])->select('tekla_files.*');
         $strumisContracts = Contract::latest()->get();
         $lang             = app()->getLocale();
         if(request()->ajax()){
@@ -64,7 +65,7 @@ class TeklaFilesController extends Controller
                             </form>'
                         ;
                 })
-               ->editColumn('is_imported' , function($dataFile){
+                ->editColumn('is_imported' , function($dataFile){
                 return ($dataFile->is_imported)?'<i class="fa fa-lg  fa-check-circle text-success"></i>':'<i class="fa fa-lg fa-times-circle text-danger"></i>';
                })
                 ->rawColumns(['tbl_options' , 'is_imported'])
@@ -92,8 +93,8 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Failed To Store Data File',
+                'errors'    => ['فشلت عملية رفع الملف'],
+                'message'   => __('Failed to upload file'),
             ],500);
         }
         $excelData = Excel::toArray(new RowsImport,$filePath,null, \Maatwebsite\Excel\Excel::XLSX);
@@ -101,8 +102,8 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Wrong Structure, empty File, multiple sheets or file error found',
+                'errors'    => ['خطأ فى تنسيق الملف'],
+                'message'   => __('production::production.Wrong Structure, empty File, multiple sheets or file error found'),
             ],500);
         }
         $date       = Date::excelToDateTimeObject($excelData[0][1][7]);
@@ -111,129 +112,335 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Job Number Mismatch',
+                'errors'    => ['بيانات المشروع غير متطابقة'],
+                'message'   => __('production::production.Job Number Mismatch'),
             ],500);
         }
+        $bool_no_revision = $request->check_no_revision;
+        $old_data = collect();
+        $new_data = collect();
+        $auth_id = auth()->id();
+
+        $job = Job::where('project_id', $request->contract_id)->first();
+        if(!$job){
+            $job = new Job([
+                'project_id'    => $request->contract_id,
+                'created_by'    => $auth_id,
+            ]);
+        }
+
+        if($job->exists){
+            if($request->zone_id!=-1){
+                $zone = Zone::where('job_id', $job->id)->find($request->zone_id);
+            }else {
+                $zone = Zone::where([
+                    ['job_id', '=', $job->id],
+                    ['name', '=', $request->zone_name],
+                ])->first();
+            }
+        }
+
+        if(!isset($zone)){
+            $zone = new Zone([
+                'name'          => $request->zone_name,
+                'created_by'    => $auth_id
+            ]);
+        }
+
+        if($zone->exists){
+
+            if ($request->building_id!=-1) {
+                $building = Building::where('zone_id', $zone->id)->find($request->building_id);
+            } else {
+                $building = Building::where([
+                    ['zone_id', '=', $zone->id],
+                    ['name', '=', $request->building_name],
+                ])->first();
+            }
+        }
+
+        if(!isset($building)){
+            $building = new Building([
+                'name'          => $request->building_name,
+                'created_by'    => $auth_id
+            ]);
+        }
+
+        if ($building->exists) {
+            $fileExists = TeklaFile::where('building_id', $building->id)->latest()->first();
+            if ($fileExists) {
+                $old_data = $building->pieceMarks()->with(['profileName','profileSize','length'])->withCount('pieces')->get();
+            }
+        }
+        $profile_names_arr   = [];
+        $profile_sizes_arr   = [];
+        $lengths_arr         = [];
+
+        try {
+            for ($index = 5; $index < count($excelData[0]) - 1; $index++) {
+                $row = $excelData[0][$index];
+                if (empty($row)) {
+                    throw new \Exception("Empty data rows found at row ({$index})", 663);
+                }
+
+                if (empty(trim($row[0])) || empty(trim($row[1])) || empty(trim($row[2])) || empty(trim($row[3])) || empty(trim($row[4])) || empty(trim($row[5])) || empty(trim($row[6]))) {
+                    throw new \Exception("Empty row fields found at row ({$index})", 663);
+                }
+                if (
+                    (!is_string(trim($row[0]))) ||
+                    (!is_integer(($row[1]))) ||
+                    (!is_string(trim($row[2]))) ||
+                    (!is_string(trim($row[3]))) ||
+                    (!is_integer(($row[4]))) ||
+                    (!is_float(($row[5])) && !is_integer(($row[5]))) ||
+                    (!is_float(($row[6])) && !is_integer(($row[6])))
+                ) {
+                    throw new \Exception("Incorrect fields data found at row ({$index})", 663);
+                }
+
+
+                $name = trim($row[0]);
+                $quantity = intval(trim($row[1]));
+                $profileName = trim($row[2]);
+                $profileSize = trim($row[3]);
+                $lengthVal = intval(trim($row[4]));
+                $area = floatval(trim($row[5]));
+                $weight = floatval(trim($row[6]));
+                $isPainted = !empty(trim($row[7]));
+                $isGalvanized = !empty(trim($row[8]));
+                $isPreGalvanized = !empty(trim($row[9]));
+                $isFitUp = empty(trim($row[10]));
+                $profile_names_arr[] = $profileName;
+                $profile_sizes_arr[] = $profileSize;
+                $lengths_arr[] = $lengthVal;
+                $pieceMark = new PieceMark([
+                    'profileName' => $profileName,
+                    'profileSize' => $profileSize,
+                    'name' => $name,
+                    'length' => $lengthVal,
+                    'pieces_count' => $quantity,
+                    'area' => $area,
+                    'weight' => $weight,
+                    'is_preGalvanized' => $isPreGalvanized,
+                    'is_galvanized' => $isGalvanized,
+                    'is_painted' => $isPainted,
+                    'is_fitup' => $isFitUp,
+                    'created_by' => $auth_id
+                ]);
+                $new_data->add($pieceMark);
+            }
+        } catch (\Exception $e) {
+            if ($e->getCode()==663){
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Error'],
+                    'message'   => $e->getMessage(),
+                ],500);
+
+            }else{
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occurred'],
+                    'message'   => __('Unexpected error occurred'),
+                ],500);
+            }
+        }
+
+        $profile_names   = ProfileName::whereIn('name', $profile_names_arr)->get();
+        $profile_sizes   = ProfileSize::whereIn('name', $profile_sizes_arr)->get();
+        $lengths         = Length::whereIn('value', $lengths_arr)->get();
 
         DB::beginTransaction();
         try{
-            $job = Job::where('project_id', $request->contract_id)->first()?:Job::create([
-                'project_id'    => $request->contract_id,
-                'created_by'    => auth()->id(),
-            ]);
-
-
-            $zone = Zone::where([
-                ['job_id', '=', $job->id],
-                ['name'  , '=', $request->zone_name],
-            ])->first()?:Zone::create([
-                'job_id'        => $job->id,
-                'name'          => $request->zone_name,
-                'created_by'    => auth()->id()
-            ]);
-
-            $building = Building::where([
-                ['zone_id', '=', $zone->id],
-                ['name'   , '=', $request->building_name],
-            ])->first()?:Building::create([
-                'zone_id'       => $zone->id,
-                'name'          => $request->building_name,
-                'created_by'    => auth()->id()
-            ]);
-
-            $fileExists = TeklaFile::where('building_id',$building->id)->latest()->first();
-            if($fileExists){
-                throw new \Exception("Building assembly list has been uploaded before");
+            if(!$job->exists){
+                $job->save();
+            }
+            if(!$zone->exists){
+                $zone->job_id = $job->id;
+                $zone->save();
+            }
+            if(!$building->exists){
+                $building->zone_id = $zone->id;
+                $building->save();
             }
             $dataFile = new TeklaFile([
                 'building_id'       => $building->id,
                 'original_file_name'=> $org_file_name,
                 'file_path'         => $filePath,
                 'notes'             => $request->tekla_file_notes,
-                'created_by'        => auth()->id()
+                'created_by'        => $auth_id
             ]);
-
             $dataFile->save();
-            for($index = 5;$index < count($excelData[0])-1;$index++){
-                $row = $excelData[0][$index];
-                if(empty($row)){
-                    throw new \Exception("Empty data rows found at row ({$index})");
-                }
-                if(empty($row[0]) || empty($row[1]) || empty($row[2]) || empty($row[3]) || empty($row[4]) || empty($row[5]) || empty($row[6])){
-                    throw new \Exception("Empty row fields found at row ({$index})");
-                }
-                if(
-                    (!is_string($row[0]))   ||
-                    (!is_integer($row[1]))  ||
-                    (!is_string($row[2]))   ||
-                    (!is_string($row[3]))   ||
-                    (!is_integer($row[4]))  ||
-                    (!is_float($row[5]) && !is_integer($row[5]))    ||
-                    (!is_float($row[6]) && !is_integer($row[6]))
-                ){
-                    throw new \Exception("Incorrect fields data found at row ({$index})");
-                }
-                $name           = $row[0];
-                $quantity       = intval($row[1]);
-                $profileName    = $row[2];
-                $profileSize    = $row[3];
-                $lengthVal  = intval($row[4]);
-                $area           = floatval($row[5]);
-                $weight         = floatval($row[6]);
-                $isPainted      = !empty($row[7]);
-                $isGalvanized   = !empty($row[8]);
-                $isPreGalvanized = !empty($row[9]);
-                $isFitUp        = empty($row[10]);
-
-
-                $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
-                    'name'      => $profileName,
-                    'created_by'=> auth()->id()
-                ]);
-                $profile_size   = ProfileSize::where('name', $profileSize)->first()?:ProfileSize::create([
-                    'name'      => $profileSize,
-                    'created_by'=> auth()->id()
-                ]);
-                $length         = Length::where('value', $lengthVal)->first()?:Length::create([
-                    'value'     => $lengthVal,
-                    'created_by'=> auth()->id()
-                ]);
-                $pieceMark = PieceMark::create([
-                    'building_id'       => $building->id,
-                    'profile_name_id'   => $profile_name->id,
-                    'profile_size_id'   => $profile_size->id,
-                    'name'              => $name,
-                    'length_id'         => $length->id,
-                    'area'              => $area,
-                    'weight'            => $weight,
-                    'is_preGalvanized'  => $isPreGalvanized,
-                    'is_galvanized'     => $isGalvanized,
-                    'is_painted'        => $isPainted,
-                    'is_fitup'          => $isFitUp,
-                    'created_by'        => auth()->id()
-                ]);
-
-                for($i=1;$i<=$quantity;$i++){
-                    $nextID = Piece::max('id')+1;
-                    Piece::create([
-                        'file_id'       => $dataFile->id,
-                        'barcode'       => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
-                        'mark_id'       => $pieceMark->id,
-                        'created_by'    => auth()->id()
+            foreach ($new_data as $mark){
+                $profile_name = $profile_names->where('name',$mark->profileName)->first();
+                if(!$profile_name){
+                    $profile_name = ProfileName::create([
+                        'name'      => $mark->profileName,
+                        'created_by'=> $auth_id
                     ]);
+                    $profile_names->add($profile_name);
                 }
-                $dataFile->is_imported = true;
-                $dataFile->save();
+
+                $profile_size = $profile_sizes->where('name',$mark->profileSize)->first();
+                if(!$profile_size){
+                    $profile_size = ProfileSize::create([
+                        'name'      => $mark->profileSize,
+                        'created_by'=> $auth_id
+                    ]);
+                    $profile_sizes->add($profile_size);
+                }
+
+                $length = $lengths->where('value', $mark->length)->first();
+                if(!$length){
+                    $length = Length::create([
+                        'value'     => $mark->length,
+                        'created_by'=> $auth_id
+                    ]);
+                    $lengths->add($length);
+                }
+                $old_mark = $old_data->where('name',$mark->name)->first();
+                if ($old_mark){
+                    $changes = [
+                        'is_fitup' => 0,
+                        'is_galvanized' => 0,
+                        'is_painted' => 0
+                    ];
+                    $bool_new_revision = false;
+                    if($old_mark->profileName->name!=$mark->profileName){
+                        $old_mark->profile_name_id = $profile_name->id;
+                        $bool_new_revision = true;
+                    }
+                    if($old_mark->profileSize->name!=$mark->profileSize){
+                        $old_mark->profile_size_id = $profile_size->id;
+                        $bool_new_revision = true;
+                    }
+                    if($old_mark->length->value!=$mark->length){
+                        $old_mark->length_id = $length->id;
+                        $bool_new_revision = true;
+                    }
+                    if($old_mark->is_preGalvanized!=$mark->is_preGalvanized){
+                        $old_mark->is_preGalvanized = $mark->is_preGalvanized;
+                        $bool_new_revision = true;
+                    }
+                    if($old_mark->is_galvanized!=$mark->is_galvanized){
+                        $old_mark->is_galvanized = $mark->is_galvanized;
+                        $bool_new_revision = true;
+                        $changes['is_galvanized'] = 1;
+                    }
+                    if($old_mark->is_painted!=$mark->is_painted){
+                        $old_mark->is_painted = $mark->is_painted;
+                        $bool_new_revision = true;
+                        $changes['is_painted'] = 1;
+                    }
+                    if($old_mark->is_fitup!=$mark->is_fitup){
+                        $old_mark->is_fitup = $mark->is_fitup;
+                        $bool_new_revision = true;
+                        $changes['is_fitup'] = 1;
+                    }
+                    if($old_mark->pieces_count!=$mark->pieces_count){
+                        $bool_new_revision = true;
+                        $new_revision_number = (!$bool_no_revision)?$old_mark->revision + 1:$old_mark->revision;
+                        $pieces_diff = $mark->pieces_count-$old_mark->pieces_count;
+                        if($pieces_diff > 0){
+                            $pieces = [];
+                            $start = $old_mark->pieces()->withTrashed()->count()+1;
+                            for ($i = $start; $i < $start + $pieces_diff; $i++) {
+                                $pieces[] = new Piece([
+                                    'revision' => $new_revision_number,
+                                    'barcode' => str_replace(' ', '', $contract->Name) .
+                                        '-' . str_replace(' ', '', $zone->name) .
+                                        '-' . str_replace(' ', '', $mark->name) .
+                                        '-' . ($i),
+                                    'created_by' => $auth_id,
+                                ]);
+                            }
+                            $old_mark->pieces()->saveMany($pieces);
+                        }else{
+                            $old_mark->pieces()->orderByDesc('id')->take(abs($pieces_diff))->delete();
+                        }
+
+                    }
+                    if($bool_new_revision){
+                        if(!$bool_no_revision) {
+                            $old_mark->revision += 1;
+                        }
+                        $old_mark->save();
+                        $old_mark->pieces()->update(['revision'=>$old_mark->revision]);
+                        if($changes['is_fitup'] && !$old_mark->is_fitup){
+                            $old_status = [2,3];//Fitup
+                            if($old_mark->is_galvanized){
+                                $new_status = 4;//Galvanization
+                            }else{
+                                if($old_mark->is_painted){
+                                    $new_status = 5;//Painting
+                                }else{
+                                    $new_status = 6;//Packing
+                                }
+                            }
+                            $old_mark->pieces()->whereIn('status_id',$old_status)->update(['status_id'=>$new_status]);
+                        }
+                        if($changes['is_galvanized'] && !$old_mark->is_galvanized){
+                            $old_status = [4];//Galvanization
+                            if($old_mark->is_painted){
+                                $new_status = 5;//Painting
+                            }else{
+                                $new_status = 6;//Packing
+                            }
+                            $old_mark->pieces()->whereIn('status_id',$old_status)->update(['status_id'=>$new_status]);
+                        }
+                        if($changes['is_painted'] && !$old_mark->is_painted){
+                            $old_status = [5];//Painting
+                            $new_status = 6;//Packing
+                            $old_mark->pieces()->whereIn('status_id',$old_status)->update(['status_id'=>$new_status]);
+                        }
+                    }
+                }else{
+                    $mark->building_id = $building->id;
+                    $mark->profile_name_id = $profile_name->id;
+                    $mark->profile_size_id = $profile_size->id;
+                    $mark->length_id = $length->id;
+
+                    unset($mark->profileName);
+                    unset($mark->profileSize);
+                    unset($mark->length);
+                    $pieces_count = $mark->pieces_count;
+                    unset($mark->pieces_count);
+                    $mark->save();
+                    $pieces = [];
+                    for($i=1;$i<=$pieces_count;$i++){
+                        $pieces[] = new Piece([
+                            'file_id'       => $dataFile->id,
+                            'barcode'       =>str_replace(' ', '',$contract->Name).
+                                '-'.str_replace(' ', '',$zone->name).
+                                '-'.str_replace(' ', '',$mark->name).
+                                '-'.($i),
+                            'created_by'    => $auth_id
+                        ]);
+                    }
+                    $mark->pieces()->saveMany($pieces);
+                }
             }
 
+            //delete marks code
+            $removed_marks = $old_data->whereNotIn('name',$new_data->pluck('name'))->all();
+            foreach ($removed_marks as $removed_mark){
+                $removed_mark->pieces()->delete();
+                $removed_mark->parts()->delete();
+                $removed_mark->delete();
+            }
+
+            $dataFile->is_imported = true;
+            $dataFile->save();
             DB::commit();
             TeklaFileUploaded::dispatch($dataFile);
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
                 'errors'    => [],
-                'message'   => __('production::production.Record has been added successfully'),
+                'message'   => __('production::production.assembly_has_been_uploaded'),
             ],200);
         }catch (\Exception $e){
             DB::rollBack();
@@ -242,7 +449,7 @@ class TeklaFilesController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
                 'message'   => __('production::production.Adding has been failed'),
             ],500);
         }
@@ -275,6 +482,7 @@ class TeklaFilesController extends Controller
      */
     public function destroy(Request $request)
     {
+        abort(404);
         if (!Auth::user()->hasPermission('Tekla Files', 'Delete')) {
             abort(403);
         }
@@ -285,8 +493,7 @@ class TeklaFilesController extends Controller
             if($file){
                 Piece::whereHas('mark', function ($q) use ($file) {
                    $q->where('building_id', $file->building_id);
-               })->forceDelete();
-//                dd('dlknsd');
+                })->forceDelete();
 
                 $file->building->pieceMarks()->delete();                  // Get pieaces marks that related with building in this tekala file and delete it
 
@@ -333,8 +540,5 @@ class TeklaFilesController extends Controller
                 'message'   => __('production::production.The deletion has been failed'),
             ],500);
         }
-
     }
-
-
 }

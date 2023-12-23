@@ -27,13 +27,13 @@ class BuildingPartController extends Controller
         if (!Auth::user()->hasPermission('Building Parts', 'Read')) {
         abort(403);
     }
-        $pageTitle    = __('Parts');
+        $pageTitle    = __('production::production.parts');
         $jobs         = Job::all();
         $parts        = BuildingPart::with('building.zone.job.contract','profileSize', 'length','grade' , 'user')->select('building_parts.*');
         $profileSizes = ProfileSize::all();
         $lengths      = Length::all();
         $grades       = Grade::all();
-        $lang       = app()->getLocale();
+        $lang         = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($parts)
                 ->addColumn('tbl_options' , function ($part){
@@ -57,15 +57,6 @@ class BuildingPartController extends Controller
                 ->make(true);
         }
         return view('production::parts.index', compact(['pageTitle', 'jobs' ,'lang', 'parts','profileSizes','lengths','grades']));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('production::create');
     }
 
     /**
@@ -93,13 +84,7 @@ class BuildingPartController extends Controller
        ]);
         $part = BuildingPart::whereHas('building',function ($q)use($request){
             $q->where('id',$request->building_id);
-        })->where(function ($q)use($request){
-            $q->where([
-                ['profile_size_id',$request->profile_size_id],
-                ['length_id',$request->length_id],
-                ['grade_id',$request->grade_id]
-            ])->orWhere('name',$request->name);
-        })->first();
+        })->where('name',$request->name)->first();
 
         if($part){
             return response()->json([
@@ -125,14 +110,14 @@ class BuildingPartController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been added successfully'),
+                    'message'   => __('production::production.added_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => __('production::production.Adding has been failed'),
+                    'message'   => __('production::production.adding_failed'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -141,20 +126,10 @@ class BuildingPartController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occurred, kindly contact system admin'],
-                'message'   => __('Failed Adding New Part'),
+                'message'   => __('production::production.Failed_Adding_Part'),
             ],500);
         }
 
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('production::show');
     }
 
     /**
@@ -164,7 +139,6 @@ class BuildingPartController extends Controller
      */
     public function edit(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Building Parts', 'Update')) {
             abort(403);
         }
@@ -196,6 +170,7 @@ class BuildingPartController extends Controller
             abort(403);
         }
         $request->validate([
+            'id' => ['required', 'integer', 'exists:building_parts'],
             'building_id' => ['required', 'integer', 'exists:buildings,id'],
             'profile_size_id' => ['required', 'integer', 'exists:profile_sizes,id'],
             'length_id' => ['required', 'integer', 'exists:lengths,id',],
@@ -203,39 +178,45 @@ class BuildingPartController extends Controller
             'name' => ['required','string'],  // Need More Validation
             'weight' => ['required']
         ]);
-                if(BuildingPart::where('name' , $request->name)->first())
-                {
-                    return response()->json([
-                        'success'   => false,
-                        'status'    => 500,
-                        'errors'    => ['فشلت عملية التعديل'],
-                        'message'   => 'A part with same name or specifications already exists',
-                    ],500);
-                }
-                $part = BuildingPart::findOrFail($request->id);
-                $part->building_id     = $request->building_id;
-                $part->profile_size_id = $request->profile_size_id;
-                $part->length_id       = $request->length_id;
-                $part->grade_id        = $request->grade_id;
-                $part->name            = $request->name;
-                $part->weight          =$request->weight;
-                $part->updated_at      = Auth::id();
 
+        $partExists = BuildingPart::whereHas('building',function ($q)use($request){
+            $q->where('id',$request->building_id);
+        })->where([
+            ['id','!=',$request->id],
+            ['name','=',$request->name]
+        ])->first();
 
+        if($partExists)
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => 'A part with same name already exists',
+            ],500);
+        }
+        $part = BuildingPart::find($request->id);
+        $part->building_id     = $request->building_id;
+        $part->profile_size_id = $request->profile_size_id;
+        $part->length_id       = $request->length_id;
+        $part->grade_id        = $request->grade_id;
+        $part->name            = $request->name;
+        $part->weight          =$request->weight;
+        $part->updated_at      = Auth::id();
         try{
             if($part->save()){
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('Record has been updated successfully'),
+                    'message'   => __('production::production.updated_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => __('Failed To Update Part'),
+                    'message'   => __('production::production.Failed_Update_Part'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -244,7 +225,7 @@ class BuildingPartController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occurred, kindly contact system admin'],
-                'message'   => __('Failed Edit Part'),
+                'message'   => __('production::production.Failed_Update_Part'),
             ],500);
         }
     }
@@ -268,7 +249,7 @@ class BuildingPartController extends Controller
             return response()->json([
                 'success' => false,
                 'status' => 500,
-                'message' => __('Some pieces have already passed preparation phase'),
+                'message' => __('production::production.passed_preparation'),
             ], 500);
         }
         try{
@@ -277,14 +258,14 @@ class BuildingPartController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  __('production::production.Record has been deleted successfully'),
+                    'message'   =>  __('production::production.deleted_successfully'),
                 ],200);
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => __('Can not delete this item it is already in use'),
+                    'message'   => __('production::production.Can not delete this item it is already in use'),
                 ],500);
             }
         }catch(\Throwable $e){
@@ -293,7 +274,7 @@ class BuildingPartController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occurred, kindly contact system admin'],
-                'message'   => __('Cannot delete this item '),
+                'message'   => __('production::production.Cannot_delete'),
             ],500);
         }
 

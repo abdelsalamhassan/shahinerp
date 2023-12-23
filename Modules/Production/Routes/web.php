@@ -29,11 +29,16 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('pieceMarks' ,'PieceMarksController@update')->name('pieceMark.update');
     Route::delete('pieceMarks' ,'PieceMarksController@destroy')->name('pieceMark.delete');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMark.byBuilding');
+    Route::post('/pieces/getByMarkId/', 'PieceMarksController@getPieceRevisionByMarks')->name('piecesRevision.getByMarkId');
 
     Route::post('pieceMarks/{pieceMark}/assignPart' ,'PieceMarksController@addNewPart')->name('pieceMarks.assignPart');
     Route::post('partMarks/' ,'PieceMarksController@addNewPart')->name('partMarks.addNewPart');
     Route::delete('partMarks/{partID}' ,'PieceMarksController@destroyPart')->name('partMarks.destroyPart');
+    Route::get('pieceMarks/getProjectMarks', 'PieceMarksController@getBuildingMarks')->name('getBuildingMarks');
 
+    // Upload and Download Drawings
+    Route::post('pieceMarkDrawings' ,'PieceMarksController@storeDrawing')->name('pieceMark.storeDrawing');
+    Route::get('pieceMarks/drawing/{drawing}/', 'PieceMarksController@downloadDrawing')->name('pieceMarks.downloadDrawing');
 
 
 
@@ -62,6 +67,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('zones','ZonesController@update')->name('zone.update');
     Route::delete('zones','ZonesController@delete')->name('zone.delete');
     Route::post('/zones/getByJobId/', 'ZonesController@getZonesByJob')->name('zones.byJob');
+    Route::post('/zones/getByContractId/', 'ZonesController@getZonesByContract')->name('zones.byContract');
     Route::put('zones/restore/{id}','ZonesController@restore')->name('zone.restore');
 
     /* Buildings */
@@ -118,13 +124,17 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('lengths' ,'LengthsController@destroy')->name('length.delete');
 
     /*  Preparation   */
-    Route::get('/preparation', 'PreparedPartsController@index');
+    Route::get('/preparation', 'PreparedPartsController@index')->name('preparation.index');
     Route::post('/preparation', 'PreparedPartsController@store')->name('preparation.store');
     Route::get('editPreparation' ,'PreparedPartsController@edit')->name('preparation.edit');
     Route::post('/updatePreparation', 'PreparedPartsController@update')->name('preparation.update');
     Route::delete('/deletePreparation', 'PreparedPartsController@destroy')->name('preparation.delete');
 
-    Route::get('getProjectParts', 'PreparedPartsController@getProjectParts')->name('getProjParts');
+
+    Route::get('getProjectParts', 'PreparedPartsController@getBuildingParts')->name('getBuildingParts');
+    Route::get('/preparedSummary', 'PreparedPartsController@preparedSummary')->name('preparedSummary');
+    Route::post('/preparedSummary/details', 'PreparedPartsController@getDetailesByPartId')->name('preparedSummary.details');
+
 
     /* Pieces */
     Route::get('/pieces', 'PiecesController@index')->name('pieces.index');
@@ -163,9 +173,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/sandwichPanel/completeSandwichPanelQCAction','PiecesController@completeSandwichPanelQCAction')->name('sandwichPanel.completeSandwichPanelQCAction');
 
     // Storing Route
-    Route::post('/insertPacking/{packing}','PackingController@insertPacking')->name('storing.insertPacking'); // Insert packing to store
-    Route::post('/issuePacking/{packing}','PackingController@issuePacking')->name('storing.issuePacking');  // Issue packing from store
-    Route::post('/storingOutQcCheck/{packing}','PackingController@storingOutQcCheck')->name('storing.storingOutQcCheck');  // Issue packing from store
+//    Route::post('/insertPacking/{packing}','PackingController@insertPacking')->name('storing.insertPacking'); // Insert packing to store
+//    Route::post('/issuePacking/{packing}','PackingController@issuePacking')->name('storing.issuePacking');  // Issue packing from store
+//    Route::post('/storingOutQcCheck/{packing}','PackingController@storingOutQcCheck')->name('storing.storingOutQcCheck');  // Issue packing from store
 
 
     /* Deliveries*/
@@ -227,5 +237,15 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/reports','ReportController@index')->name('production.report');
     Route::post('/reports/qc','ReportController@QcReport')->name('report.qc');
     Route::post('/reports/foremen','ReportController@foremenReport')->name('report.foremen');
+    Route::post('/reports/pieces','ReportController@piecesReport')->name('report.pieces');
+
+    /*        Return Status Piece        */
+    Route::get('/returnStatus','ReturnStatusPiecesController@index')->name('ReturnStatus.index');
+    Route::post('/returnStatusPieces', 'ReturnStatusPiecesController@showPieces')->name('returnStatus.showPieces');
+    Route::post('/returnStatus/edit','ReturnStatusPiecesController@editPieces')->name('returnStatus.editPieces');
+
+
+
+
 
 });

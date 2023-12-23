@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Modules\Maintenance\Entities\MaintenanceIssue;
 use Modules\Management\Entities\Tax;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceEntry;
@@ -18,30 +19,112 @@ use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Http\Requests\CreateInvoiceItemRequest;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequestItem;
+use Yajra\DataTables\Facades\DataTables;
 
 class MaintenanceEntriesController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function index()
+    public function index(Request $request)
     {
-        if (!Auth::user()->hasPermission('Maintenance Store Entries', 'Read')) {
+        if ((!Auth::user()->hasPermission('Maintenance Store Entries', 'Read') && (!$request->ajax())) ) {
             abort(403);
         }
         $pageTitle = 'Maintenance Entries';
+
+        $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
+        $employees = Employee::where(['current_state' => 1, 'emp_on_job' => true,])->orderBy('employee_number', 'ASC')->get();
+        $services = MaintenanceServices::all();
         $entries = MaintenanceEntry::whereHas(
             'MaintenanceInvoice', function ($query) {
-                $query->where('is_finance_approved', 1);
+            $query->where('is_finance_approved', 1);
+        }
+        )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice','storage','user'])->where(function ($q) use($request){
+            if ( $request->issue){
+                return $q->where('available_secondary_quantity' ,'>' , 0);
             }
-        )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
-        $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
-      $employees = Employee::where(['current_state' => 1, 'emp_on_job' => true,])->orderBy('employee_number', 'ASC')->get();
+        })->select('maintenance_entries.*');
+        if ($request->ajax()) {
+            return DataTables::of($entries)
+                ->editColumn('item.item_name_en',function ($entry){
+                    return $entry->item->item_name_ar." / ".$entry->item->item_name_en;
+                })
+                ->editColumn('available_secondary_quantity', function ($entry){
+                    return $entry->available_secondary_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en;
+                })
+                ->editColumn('secondary_unit_quantity', function ($entry){
+                    return $entry->secondary_unit_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en;
+                })
+                ->editColumn('storage.storage_name_en',function ($entry){
+                    return $entry->storage->storage_name_en ."/". $entry->shelve->shelve_name_en;
+                })
+                ->addColumn('tbl_options', function ($entry) use ($maintenance_requests,$request) {
+                    $options = '';
+                    if (count($entry->issues) || count($entry->allocations)) {
+                        $options .= '
+                        <form class="inline-block frm_del_vClassification " method="post"
+                              action="' . url('/maintenance') . '/entries/details/' . $entry->id . '" >'
+                            . csrf_field()
+                            . method_field('post') . '
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                <i class="fa-spin fa fa-info-circle "></i>
+                            </button>
+                        </form>';
+                    }
 
+                    if ($entry->available_secondary_quantity > 0.01 && $entry->entry_code) {
+                        $options .= '
+                        <form onsubmit="return false" class="inline-block">
+                            <input type="hidden" class="entry_id" value="'. $entry->id.'">
+                            <input type="hidden" class="entry_code" value="'.$entry->item->item_description.'">
+                            <input type="hidden" class="code" value="'.$entry->code.'">
+                            <input type="hidden" class="code" value="'.$entry->item->alpha_code.'">
+                            <button class="btn btn-warning btn-icon-anim btn-square btn-xsm print" >
+                                <i class="glyphicon glyphicon-barcode"></i>
+                            </button>
+                        </form>';
+                    }
 
-        $services = MaintenanceServices::all();
+                    if ($entry->available_secondary_quantity > 0.01 && count($maintenance_requests)) {
+                        $options .= '
+                        <form onsubmit="return false" class="inline-block">
+                            <input type="hidden" class="entry_allocated"
+                                   value="'.$entry->id .'">
+                            <input type="hidden" class="allocated_qty"
+                                   value="'.$entry->available_secondary_quantity.'">
+                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm btn_allocate">
+                                <i class="fa fa-lock"></i>
+                            </button>
+                        </form>';
+                    }
+
+                    if ($entry->available_secondary_quantity && $request->issue) {
+                        $options .= '<form onsubmit="return false" class="inline-block">
+                            <input type="hidden" class="hid_entry_id"
+                                   value="'.$entry->id.'">
+                            <input type="hidden" class="hid_free_qty"
+                                   value="'.$entry->available_secondary_quantity.'">
+                            <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_free_qty">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                        </form>';
+                    }
+
+                    $options .= '<a href="' . url('/maintenance') . '/Invoices/' . $entry->MaintenanceInvoice->id . '/download" target="_blank">
+                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                            <i class="fa fa-download"></i>
+                        </button>
+                    </a>';
+
+                    return $options;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
 
         return view('maintenance::entries.index', compact('pageTitle', 'entries', 'maintenance_requests', 'services','employees'));
     }

@@ -70,6 +70,7 @@ class MetalOut extends Model
     {
         return $this->setConnection('mysql')->belongsToMany(Packing::class,$this->getConnection('mysql')->getDatabaseName().'.accessory_packing','accessory_id','packing_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
+
     public function deliveries()
     {
         return $this->setConnection('mysql')->belongsToMany(Delivery::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
