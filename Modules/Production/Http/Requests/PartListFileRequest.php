@@ -16,7 +16,8 @@ class PartListFileRequest extends FormRequest
         return [
             'building_id' => 'required|integer|exists:buildings,id',
             'part_list_file' => 'required|file|mimetypes:text/plain|max:1024',//|mimes:xlsx
-            'part_list_file_notes' => 'string|nullable'
+            'part_list_file_notes' => 'string|nullable',
+            'check_no_revision'  => 'sometimes|boolean'
         ];
     }
 

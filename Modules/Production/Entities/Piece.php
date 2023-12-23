@@ -220,10 +220,10 @@ class Piece extends Model
         return $this->belongsTo(User::class,'delivery_qc_by');
     }
 
-    public function deliveries()
+    /*public function deliveries()
     {
         return $this->belongsToMany(Delivery::class,'delivery_piece')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
-    }
+    }*/
 
     /******** Return Actions ********/
     public function returnUser()

@@ -3,7 +3,7 @@
 @section('pageContent')
     @if(!$delivery->saved_at)
         <!-- /Form Row -->
-        <div class="row">
+       <div class="row">
             <div class="col-md-12">
                 <div class="panel panel-default card-view border-panel">
                     <div class="refresh-container">
@@ -56,7 +56,228 @@
         </div>
         <!-- /Form Row -->
     @endif
-        <!-- //DataTable Row-->
+    <div id="collapse_1" class="panel-wrapper collapse in">
+        <div class="panel-body">
+            <div class="pills-struct " id="Tab">
+                <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                    <li role="presentation"><a
+                            aria-expanded="true" data-toggle="tab" role="tab"
+                            href="#tab_pieces"> Pieces </a></li>
+                    <li role="presentation"><a
+                            data-toggle="tab" role="tab"
+                            href="#tab_accessory"
+                            aria-expanded="false"> Accessory </a></li>
+                    <li role="presentation"><a
+                            data-toggle="tab" role="tab"
+                            href="#tab_sandwich_panel"
+                            aria-expanded="false"> Sandwich Panel </a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="tab_pieces" class="tab-pane fade"
+                         role="tabpanel">
+                        <div class="form-wrap">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="panel panel-default border-panel card-view">
+                                        <div class="panel-heading">
+                                            <div class="pull-left">
+                                                <h6 class="panel-title txt-dark" style="direction: ltr !important;">
+                                                    Delivery Content Pieces :
+                                                    <span
+                                                        class="text-danger bolder">{{$delivery->delivery_note_number}}</span>,
+                                                    for Job
+                                                    : <span
+                                                        class="text-danger bolder">{{$delivery->job->contract->Name}}</span>
+                                                </h6>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                        <div class="panel-wrapper collapse in">
+                                            <div class="panel-body">
+                                                <div class="table-wrap">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-condensed table-hover table-bordered display txt-center print_table">
+                                                            <thead class="bg-primary txt-light">
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Mark Name</th>
+                                                                <th>Piece Quantity</th>
+                                                                <th>From Packing</th>
+                                                                <th>Total Weight</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                            @foreach($deliveryPieces as $piece)
+                                                                <tr>
+                                                                    <td>{{$loop->iteration}}</td>
+                                                                    <td> {{$piece->mark->name}}</td>
+                                                                    <td> {{$piece->total}}</td>
+                                                                    <td> {{--implode(', ',$piece->packing->pluck('packing_barcode')->toArray())--}}</td>
+                                                                    <td> {{($piece->total)*($piece->mark->weight)}}</td>
+                                                                </tr>
+                                                            @endforeach
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab_accessory" class="tab-pane fade "
+                         role="tabpanel">
+                        <div class="form-wrap">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="panel panel-default border-panel card-view">
+                                        <div class="panel-heading">
+                                            <div class="pull-left">
+                                                <h6 class="panel-title txt-dark" style="direction: ltr !important;">
+                                                    Delivery Content Accessory:
+                                                    <span
+                                                        class="text-danger bolder">{{$delivery->delivery_note_number}}</span>,
+                                                    for Job
+                                                    : <span
+                                                        class="text-danger bolder">{{$delivery->job->contract->Name}}</span>
+                                                </h6>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                        <div class="panel-wrapper collapse in">
+                                            <div class="panel-body">
+                                                <div class="table-wrap">
+                                                    <div class="table-responsive">
+                                                        <table id="accessory_table"
+                                                               class="table table-condensed table-hover table-bordered display txt-center print_table">
+                                                            <thead class="bg-primary txt-light">
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Accessory Name</th>
+                                                                <th>Accessory Type</th>
+                                                                <th>Count Of Product</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                            @php
+                                                                $iteration = 1;
+                                                                $metalItemsGrouped = collect();
+                                                                $nonMetalItemsGrouped = collect();
+
+                                                                foreach ($accessories as $packing) {
+                                                                    if (isset($packing->metalItems)) {
+                                                                        $metalItemsGrouped = $metalItemsGrouped->concat($packing->metalItems);
+                                                                    }
+                                                                    if (isset($packing->nonMetalItems)) {
+                                                                        $nonMetalItemsGrouped = $nonMetalItemsGrouped->concat($packing->nonMetalItems);
+                                                                    }
+                                                                }
+
+                                                                $metalItemsGrouped = $metalItemsGrouped->groupBy('pro_id');
+                                                                $nonMetalItemsGrouped = $nonMetalItemsGrouped->groupBy('pro_id');
+                                                            @endphp
+
+                                                            @foreach ($metalItemsGrouped as $proId => $metalItems)
+                                                                <tr>
+                                                                    <td>{{ $iteration }}</td>
+                                                                    <td>{{ $metalItems[0]->product->description }}</td>
+                                                                    <td>Metal</td>
+                                                                    <td>{{ $metalItems->sum('count_of_pro') }}</td>
+                                                                </tr>
+                                                                @php
+                                                                    $iteration++;
+                                                                @endphp
+                                                            @endforeach
+
+                                                            @foreach ($nonMetalItemsGrouped as $proId => $nonMetalItems)
+                                                                <tr>
+                                                                    <td>{{ $iteration }}</td>
+                                                                    <td>{{ $nonMetalItems[0]->product->description }}</td>
+                                                                    <td>Non Metal</td>
+                                                                    <td>{{ $nonMetalItems->sum('count_of_pro') }}</td>
+                                                                </tr>
+                                                                @php
+                                                                    $iteration++;
+                                                                @endphp
+                                                            @endforeach
+
+
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab_sandwich_panel" class="tab-pane fade"
+                         role="tabpanel">
+                        <div class="form-wrap">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="panel panel-default border-panel card-view">
+                                        <div class="panel-heading">
+                                            <div class="pull-left">
+                                                <h6 class="panel-title txt-dark" style="direction: ltr !important;">
+                                                    Delivery Content Sandwich Panel:
+                                                    <span
+                                                        class="text-danger bolder">{{$delivery->delivery_note_number}}</span>,
+                                                    for Job
+                                                    : <span
+                                                        class="text-danger bolder">{{$delivery->job->contract->Name}}</span>
+                                                </h6>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                        <div class="panel-wrapper collapse in">
+                                            <div class="panel-body">
+                                                <div class="table-wrap">
+                                                    <div class="table-responsive">
+                                                        <table id="datable_3"
+                                                               class="table table-condensed table-hover table-bordered display txt-center print_table">
+                                                            <thead class="bg-primary txt-light">
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Description</th>
+                                                                <th>Issue Quantity</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                            @foreach ($accessories as $packing)
+                                                                @if (isset($packing->sandwichPanels))
+                                                                    @foreach ($packing->sandwichPanels as $sand)
+                                                                        <tr>
+                                                                            <td>{{$loop->iteration}}</td>
+                                                                            <td>{{$sand->product->description}}</td>
+                                                                            <td>{{$sand->count_of_pro}}</td>
+                                                                        </tr>
+                                                                    @endforeach
+                                                                @endif
+                                                            @endforeach
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
         <div class="row">
             <div class="col-sm-12">
                 <div class="panel panel-default border-panel card-view">
@@ -66,13 +287,19 @@
                                 <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>, for Job
                                 : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
                         </div>
+{{--                        <div class="text-{{ App::getLocale() == 'ar' ? 'left' : 'right' }}">--}}
+{{--                            <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#packingModal">--}}
+{{--                                <span>{{ __('Add Packing') }}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>--}}
+{{--                            </button>--}}
+{{--                        </div>--}}
+
                         <div class="clearfix"></div>
                     </div>
                     <div class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="table-wrap">
                                 <div class="table-responsive">
-                                    <table id="datable_1"
+                                    <table id="datable_5"
                                            class="table table-condensed table-hover table-bordered display txt-center">
                                         <thead class="bg-primary txt-light">
                                         <tr>
@@ -165,12 +392,28 @@
             </div>
         </div>
         <!-- /DataTable Row -->
+
 @endsection
 
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function () {
+
+            $('table.print_table').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'print',
+                        title: '<h3 class="panel-title txt-dark" style="direction: ltr !important;">' +
+                            '<span class="text-danger bolder">  Job: {{$delivery->job->contract->Name}} @if ($total_delivery_pieces_weight) -- Total Pieces Weight: {{$total_delivery_pieces_weight}}@endif</span></h3>',
+                        customize: function (win) {
+                            $(win.document.body).find('h3').css('text-align', 'center');
+                        }
+                    }
+                ]
+            });
+
             $('button.frm_del_vtype_submit').click(function () {
                 var clickedButton = $(this);
                 swal({
@@ -225,19 +468,19 @@
                 });
             });
 
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                var targetTab = $(e.target).attr('href');
+                localStorage.setItem('activeTab', targetTab);
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+                console.log(activeTab)
+                $('a[href="' + activeTab + '"]').tab('show');
+                $('div.tab-pane').removeClass('active').removeClass('in');
+                $('div.tab-pane'+activeTab).addClass('active').addClass('in');
+            }
         });
-
 
     </script>
 @endsection
-{{--@section('addCustomScripts')--}}
-{{--    <script>--}}
-{{--        $(document).ready(function () {--}}
 
-{{--            $('i#showPackingDetailes').click(function () {--}}
-{{--                $('div#showPackingDetailes').modal();--}}
-{{--            });--}}
-{{--        });--}}
-
-{{--    </script>--}}
-{{--@endsection--}}
