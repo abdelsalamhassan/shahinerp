@@ -277,6 +277,21 @@ class ZonesController extends Controller
         return response()->json(compact('zones','revisions'));
     }
 
+
+    public function getZonesByContract(Request $request){
+
+        /*if (!Auth::user()->hasPermission('Zones', 'Read')) {
+            abort(403);
+        }*/
+
+        $request->validate([
+            'id'=>'required|integer|exists:contract,ContractID'
+        ]);
+        $job        = Job::with('zones')->where('project_id',$request->id)->first();
+        $zones      = $job?$job->zones:[];
+        return response()->json(compact('zones'));
+    }
+
     public function restore(Request $request,$id)
     {
         if (!Auth::user()->isSystemAdmin()) {

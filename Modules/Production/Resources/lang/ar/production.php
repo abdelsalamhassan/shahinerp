@@ -362,6 +362,8 @@
       'Deleted foreman has been restored successfully'                      => 'تم اعادة رئيس العمال الذى تم حذفة من قبل',
       'Failed to restore deleted foreman'                                   => 'فشلت عملية اعادة رئيس العمال الذى تم حذفة من قبل',
       'User is not a foreman or has no assigned areas'                      => 'لست رئيس عمال أو أنت غير مرتبط بمنطقة',
+      'Restore deleted record'                                              => 'تم استعادة العنصر الذى تم حذفة من قبل',
+      'Are you sure to restore this record'                                              => 'هل أنت متأكد من أنك تريد استعادة هذا العنصر',
 
       //PartListFiles
       'all_ami_part_list_files'    => 'جميع الملفات',
@@ -373,7 +375,8 @@
       'import_status' => 'توريد البيانات',
       'create_time' => 'تاريخ الانشاء',
       'job_number' => 'رقم المشروع',
-      'part_list_file' => 'اسم الملف',
+      'part_list_file' => 'Part List File',
+      'assembly_list_file' => 'Assembly List File',
       'Failed_To_Store_Data_File' => 'فشلت عملية تخزين الملف',
       'Data_File_Has_Been_Uploaded_Successfully' => 'تم تحميل الملف بنجاح',
       'Failed_To_Upload_Data_File' => 'فشلت عملية تحميل الملف',
@@ -410,4 +413,5 @@
       'Failed_Update_Part'      => 'فشل تعديل القطعه المكمله',
       'passed_preparation'      => 'لقد مرت هذه القطعة بالفعل بمرحلة التحضير',
       'Can not delete this item it is already in use' => 'لا يمكن حذف هذا العنصر فهو قيد الاستخدام',
+      'assembly_has_been_uploaded' => 'تم رفع الملف بنجاح',
 ];

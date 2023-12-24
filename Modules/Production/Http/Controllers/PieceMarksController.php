@@ -40,8 +40,6 @@ class PieceMarksController extends Controller
             abort(403);
         }
         $pieceMarks = PieceMark::with(['profileName','profileSize','user','building.zone.job.contract','length','parts','pieces'=>function($q){
-            $q->groupBy('mark_id')->distinct('mark_id', 'revision')->select('mark_id', 'revision');
-        },'pieces2'=>function($q){
             $q->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as pieces_count'));
         }]);//->withCount('pieces');
 
@@ -62,11 +60,7 @@ class PieceMarksController extends Controller
         if($request->ajax()){
             return DataTables::of($pieceMarks)
                 ->addColumn('count',function($mark){
-                    return $mark->pieces2->first()?->pieces_count??0;
-                })
-                ->addColumn('revision' , function ($mark)
-                {
-                    return $mark->pieces->first()?->revision??0;
+                    return $mark->pieces->first()?->pieces_count??0;
                 })
                 ->addColumn('options',function ($row){
                     return '
@@ -74,7 +68,13 @@ class PieceMarksController extends Controller
                               <i class="fa fa-plus"></i> </button>
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_pieceMark_btn" >
                               <i class="fa fa-pencil"></i> </button>
+
                               ' . '
+                               '.($row->drawing_path?'
+                            <a href="'. route('pieceMarks.downloadDrawing',['drawing' => $row->id]) . '" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Download Piece Mark Drawing"><i class="fa fa-download" ></i></button>
+                            </a> ': '').'
+
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('pieceMark.delete', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -431,6 +431,85 @@ class PieceMarksController extends Controller
             } catch (Exception $e) {
                 DB::rollBack();
             }
+        }
+    }
+
+    public function storeDrawing(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Piece Marks Drawing', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'drawing_building_id' => 'required|exists:buildings,id',
+            'file'                => 'nullable|mimes:pdf|max:2048',
+        ]);
+
+
+        if ($request->hasFile('file')) {
+            $org_file_name = pathinfo($request->file('file')->getClientOriginalName(), PATHINFO_FILENAME);
+            $filePath = $request->file('file')->store('piece_mark_drawing');
+
+            $pieceMarks = PieceMark::where('building_id', $request->drawing_building_id)->where('name', $org_file_name)->first();
+            if (!$pieceMarks) {
+                return response()->json([
+                    'success' => false,
+                    'status' => 500,
+                    'errors' => ['فشلت عملية الإضافة'],
+                    'message' => __('Piece Mark Does Not Exist In This Building or Zones Or Job'),
+                ], 500);
+            }
+
+            DB::beginTransaction();
+            try{
+//                // Delete the old file if it exists
+                if ($pieceMarks->drawing_path ) {
+                    Storage::delete($pieceMarks->drawing_path);
+                }
+
+                $pieceMarks->drawing_path = $filePath;
+
+                if ($pieceMarks->save()) {
+                    DB::commit();
+                    return response()->json([
+                        'success' => true,
+                        'status' => 200,
+                        'errors' => [],
+                        'message' => __('Drawing Uploaded Successfully'),
+                    ], 200);
+                } else {
+                    return response()->json([
+                        'success' => false,
+                        'status' => 500,
+                        'errors' => ['فشلت عملية الإضافة'],
+                        'message' => __('Failed To Upload Drawing'),
+                    ], 500);
+                }
+
+            }catch (\Exception $e){
+                DB::rollBack();
+                Storage::delete($filePath);
+                Log::error($e->getMessage());
+//                return response()->json([
+//                    'success'   => false,
+//                    'status'    => 500,
+//                    'errors'    => ['Unexpected error occurred, kindly contact system admin'],
+//                    'message'   => __('production::production.Adding has been failed'),
+//                ],500);
+            }
+        }
+
+    }
+
+    public function downloadDrawing(PieceMark $drawing)
+    {
+        if (!Auth::user()->hasPermission('Piece Marks Drawing', 'Read')) {
+            abort(403);
+        }
+        if ($drawing->drawing_path) {
+
+            return Storage::download($drawing->drawing_path,$drawing->name.' Drawing.'.'pdf');
+        } else {
+            return back()->withErrors(['error_message', 'Drawing not available for download.']);
         }
     }
 

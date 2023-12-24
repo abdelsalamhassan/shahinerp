@@ -77,17 +77,17 @@
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Preparation Completed<span  id="prep_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="prep_percentage"></div></td>
                                                 <td id="prep_completed_number" style="text-align: center">0</td>
-                                                <td style="text-align: center"><span  id="prep_completed_weight" class="label" style="background: #34abeb;color: #0f0f0f">0</span></td>
+                                                <td style="text-align: center"><span  id="prep_completed_weight" class="label" style="background: #34abeb;">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">FitUp Completed<span  id="fit_up_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="fit_up_percentage"></div></td>
                                                 <td id="fit_up_completed_number" style="text-align: center">0</td>
-                                                <td style="text-align: center"><span  id="fit_up_completed_weight" class="label" style="background: orange;color: #0f0f0f">0</span></td>
+                                                <td style="text-align: center"><span  id="fit_up_completed_weight" class="label" style="background: orange;font-weight: bold;">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Welding Completed<span id="welding_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="welding_percentage"></div></td>
                                                 <td id="welding_completed_number" style="text-align: center">0</td>
-                                                <td style="text-align: center"><span id="welding_completed_weight" class="label" style="background: #DD1144;color: Brown;color: black">0</span></td>
+                                                <td style="text-align: center"><span id="welding_completed_weight" class="label" style="background: #DD1144;">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Galvanization Completed<span  id="galv_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="galv_percentage"></div></td>
@@ -104,11 +104,11 @@
                                                 <td id="packing_completed_number" style="text-align: center" >0</td>
                                                 <td style="text-align: center" ><span  id="packing_completed_weight" class="label" style="background: #34568B;color: white">0</span></td>
                                             </tr>
-                                            <tr>
-                                                <td><span class="font-12 head-font txt-dark">Storing Completed<span id="storing_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="storing_percentage"></div></td>
-                                                <td id="storing_completed_number" style="text-align: center" >0</td>
-                                                <td style="text-align: center" ><span  id="storing_completed_weight" class="label" style="background:  #ea7d7d">0</span></td>
-                                            </tr>
+{{--                                            <tr>--}}
+{{--                                                <td><span class="font-12 head-font txt-dark">Storing Completed<span id="storing_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="storing_percentage"></div></td>--}}
+{{--                                                <td id="storing_completed_number" style="text-align: center" >0</td>--}}
+{{--                                                <td style="text-align: center" ><span  id="storing_completed_weight" class="label" style="background:  #ea7d7d">0</span></td>--}}
+{{--                                            </tr>--}}
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Shipping Completed<span id="shipping_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="shipping_percentage"></div></td>
                                                 <td id="shipping_completed_number" style="text-align: center" >0</td>
@@ -207,6 +207,7 @@
         $('#job_id').change(function() {
             var job_id = $(this).val();
             $("#zone_id").empty().append("<option/>");
+            $("#building_id").empty().append("<option/>");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -307,7 +308,7 @@
                     $('#galv_percentage').empty();
                     $('#paint_percentage').empty();
                     $('#packing_percentage').empty();
-                    $('#storing_percentage').empty();
+                    // $('#storing_percentage').empty();
                     $('#shipping_percentage').empty();
                     $('#delivery_percentage').empty();
                     $('#rejected_percentage').empty();
@@ -318,7 +319,7 @@
                     $('#galv_completed').empty();
                     $('#paint_completed').empty();
                     $('#packing_completed').empty();
-                    $('#storing_completed').empty();
+                    // $('#storing_completed').empty();
                     $('#shipping_completed').empty();
                     $('#delivery_completed').empty();
                     $('#reject').empty();
@@ -330,7 +331,7 @@
                     $('#galv_completed_weight').empty();
                     $('#paint_completed_weight').empty();
                     $('#packing_completed_weight').empty();
-                    $('#storing_completed_weight').empty();
+                    // $('#storing_completed_weight').empty();
                     $('#shipping_completed_weight').empty();
                     $('#delivery_completed_weight').empty();
                     $('#rejected_weight').empty();
@@ -338,15 +339,75 @@
                 success: function(data) {
                     $.each(data.statuses, function(key, value) {
                         console.log(value)
-                        $('#pie_chart_legend').append(`
+                        if(!(value.name == 'Storing')){
+                            $('#pie_chart_legend').append(`
                             <div class="mb-">
                                 <span class="clabels inline-block mr-5" style="background-color: ${chartColors[value.name]}"></span>
                                 <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} ( Count : <span style="color:limegreen;font-weight: bold;"> ${value.pieces_count} </span> ( OF<span style="color:coral;font-weight: bold;"> ${data['total_pieces_count']})</span> - Weight : ${value.total_weight} )</span>
                             </div>
                         `);
+                        }
+
 
                         option1.series[0].data.push({value:value.pieces_count, name:value.name})
                     });
+
+                    // To Add Pieces Count That Still In Qc
+                    // function appendQcStatus(label, data, color) {
+                    //     const count = data.count;
+                    //     const html = `  <div class="mb-">
+                    //           <span class="clabels inline-block mr-5" style="background-color: ${color};"></span>
+                    //           <span class="clabels-text font-12 inline-block txt-dark capitalize-font">
+                    //             ${label} (  Count :<span style="color:limegreen;font-weight: bold;"> ${count}  )</span>
+                    //           </span>
+                    //         </div>`;
+                    //
+                    //     $('#pie_chart_legend').append(html);
+                    // }
+                    // const qcStatus = [
+                    //     {
+                    //         label: "Preparation QC",
+                    //         data: {count: data.preparationQCQB},
+                    //         color: "#34abeb"
+                    //     },
+                    //     {
+                    //         label: "Fit-Up QC",
+                    //         data: {count: data.fitupQCQB},
+                    //         color: "orange"
+                    //     },
+                    //     {
+                    //         label: "Welding QC",
+                    //         data: {count: data.weldingQCQB},
+                    //         color: "#DD1144"
+                    //     },
+                    //     {
+                    //         label: "Galvanization Send QC",
+                    //         data: {count: data.galvanizedSendQCQB},
+                    //         color: "#72720D"
+                    //     },
+                    //     {
+                    //         label: "Galvanization Receive QC",
+                    //         data: {count: data.galvanizedReceiveQCQB},
+                    //         color: "#72720D"
+                    //     },
+                    //     {
+                    //         label: "Painting QC",
+                    //         data: {count: data.paintQCQB},
+                    //         color: "slateblue"
+                    //     },
+                    //     {
+                    //         label: "Delivery QC",
+                    //         data: {count: data.deliveryQCQB},
+                    //         color: "Green"
+                    //     },
+                    //
+                    // ];
+                    // qcStatus.forEach(stage => {
+                    //     appendQcStatus(stage.label, stage.data, stage.color);
+                    // });
+
+
+
                     $('#pie_chart_legend').append(`
                         <div class="mb-">
                             <span class="clabels inline-block mr-5" style="background-color: Red"></span>
@@ -359,11 +420,11 @@
 
                     $('#prep_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #34abeb ;width: ${data['Preparation']}%"> </div> `);
                     $('#fit_up_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: orange ;width: ${data['Fit-Up']}%"> </div> `);
-                    $('#welding_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: wheat ;width:  ${data['Welding']}%"></div> `);
+                    $('#welding_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #DD1144 ;width:  ${data['Welding']}%"></div> `);
                     $('#galv_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #72720D ;width:  ${data['Galvanization']}%"></div>`);
                     $('#paint_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: slateblue ;width:  ${data['Painting']}%"></div> `);
                     $('#packing_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #34568B ;width:  ${data['Packing']}%"></div> `);
-                    $('#storing_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #ea7d7d ;width:  ${data['Storing']}%"></div> `);
+                    // $('#storing_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #ea7d7d ;width:  ${data['Storing']}%"></div> `);
                     $('#shipping_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #778890 ;width: ${data['Shipping']}%"></div> `);
                     $('#delivery_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Green ;width:${data['Delivery']}%"></div> `);
                     $('#rejected_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Red ;width:${data['Rejected']}%"></div> `);
@@ -374,18 +435,18 @@
                     $('#galv_completed').text(parseFloat(`${data['Galvanization']}`).toFixed(2)+'%');
                     $('#paint_completed').text(parseFloat(`${data['Painting']}`).toFixed(2)+'%');
                     $('#packing_completed').text(parseFloat(`${data['Packing']}`).toFixed(2)+'%');
-                    $('#storing_completed').text(parseFloat(`${data['Storing']}`).toFixed(2)+'%');
+                    // $('#storing_completed').text(parseFloat(`${data['Storing']}`).toFixed(2)+'%');
                     $('#shipping_completed').text(parseFloat(`${data['Shipping']}`).toFixed(2)+'%');
                     $('#delivery_completed').text(parseFloat(`${data['Delivery']}`).toFixed(2)+'%');
                     $('#reject').text(parseFloat(`${data['Rejected']}`).toFixed(2)+'%');
 
                     $('#prep_completed_number').text(`(${data['total_pieces_count']}) ${data['preparationQB']}`);
-                    $('#fit_up_completed_number').text(`(${data['total_pieces_count']}) ${data['fitupQB']}`);
-                    $('#welding_completed_number').text(`(${data['total_pieces_count']}) ${data['weldingQB']}`);
-                    $('#galv_completed_number').text(`(${data['total_pieces_count']}) ${data['galvanizedQB']}`);
-                    $('#paint_completed_number').text(`(${data['total_pieces_count']}) ${data['paintQB']}`);
+                    $('#fit_up_completed_number').text(`(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}`);
+                    $('#welding_completed_number').text(`(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}`);
+                    $('#galv_completed_number').text(`(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}`);
+                    $('#paint_completed_number').text(`(${data['total_paint_pieces_count']}) ${data['paintQB']}`);
                     $('#packing_completed_number').text(`(${data['total_pieces_count']}) ${data['packingQB']}`);
-                    $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
+                    // $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
                     $('#shipping_completed_number').text(`(${data['total_pieces_count']}) ${data['shippingQB']}`);
                     $('#delivery_completed_number').text(`(${data['total_pieces_count']}) ${data['deliveryQB']}`);
                     $('#rejected_number').text(`(${data['total_pieces_count']}) ${data['statuses_reject_count']}`);
@@ -396,7 +457,7 @@
                     $('#galv_completed_weight').text(`${data['galvanizedWeight']}`);
                     $('#paint_completed_weight').text(`${data['paintWeight']}`);
                     $('#packing_completed_weight').text(`${data['packingWeight']}`);
-                    $('#storing_completed_weight').text(`${data['packingWeight']}`);
+                    // $('#storing_completed_weight').text(`${data['packingWeight']}`);
                     $('#shipping_completed_weight').text(`${data['shippingWeight']}`);
                     $('#delivery_completed_weight').text(`${data['deliveryWeight']}`);
                     $('#rejected_weight').text(`${data['rejectedWeight']}`);

@@ -362,6 +362,8 @@
       'Deleted foreman has been restored successfully'                 => 'Deleted foreman has been restored successfully',
       'Failed to restore deleted foreman'                              => 'Failed to restore deleted foreman',
       'User is not a foreman or has no assigned areas'                 => 'User is not a foreman or has no assigned areas',
+      'Restore deleted record'                                          => 'Restore deleted record',
+      'Are you sure to restore this record'                                          => 'Are you sure to restore this record?',
 
 
       //PartListFiles
@@ -375,6 +377,7 @@
       'create_time' => 'Create Time',
       'job_number' => 'Job Number',
       'part_list_file' => 'Part List File',
+      'assembly_list_file' => 'Assembly List File',
       'Failed_To_Store_Data_File' => 'Failed To Store Data File',
       'Data_File_Has_Been_Uploaded_Successfully' => 'Data File Has Been Uploaded Successfully',
       'Failed_To_Upload_Data_File' => 'Failed To Upload Data File',
@@ -411,4 +414,5 @@
       'Failed_Update_Part' => 'Failed To Update Part',
       'passed_preparation' => 'This piece have already passed preparation phase',
       'Can not delete this item it is already in use' => 'Can not delete this item it is already in use',
+      'assembly_has_been_uploaded' => 'Record has been added successfully',
 ];

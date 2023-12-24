@@ -167,10 +167,10 @@
                                             <th>{{__('Paint')}}</th>
                                             <th>{{__('Paint QC')}}</th>
                                             <th>{{__('Packing')}}</th>
-                                            <th>{{__('Packing QC')}}</th>
-                                            <th>{{__('Shipping Store In')}}</th>
-                                            <th>{{__('Shipping Store Out')}}</th>
-                                            <th>{{__('Shipping Store Out QC')}}</th>
+{{--                                            <th>{{__('Packing QC')}}</th>--}}
+{{--                                            <th>{{__('Shipping Store In')}}</th>--}}
+{{--                                            <th>{{__('Shipping Store Out')}}</th>--}}
+{{--                                            <th>{{__('Shipping Store Out QC')}}</th>--}}
                                             <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
                                             <th>{{__('Delivery QC')}}</th>
@@ -241,7 +241,7 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                     {data: 'id', name: 'id', visible: false},
-                    {data: 'revision', name: 'revision'},
+                    {data: 'mark.revision', name: 'mark.revision'},
                     {data: 'barcode', name: 'barcode',className:'noWrap'},
                     {data: 'mark.name', name: 'mark.name'},
                     {
@@ -344,34 +344,34 @@
                         searchable: false,
                         orderable: false
                     },
-                    {
-                        render: function (data, type, row) {
-                            return getPackingStatus(row)[1];
-                        },
-                        searchable: false,
-                        orderable: false
-                    },
-                    {
-                        render: function (data, type, row) {
-                            return getStoringInStatus(row)[0];
-                        },
-                        searchable: false,
-                        orderable: false
-                    },
-                    {
-                        render: function (data, type, row) {
-                            return getStoringOutStatus(row)[0];
-                        },
-                        searchable: false,
-                        orderable: false
-                    },
-                    {
-                        render: function (data, type, row) {
-                            return getStoringOutStatus(row)[1];
-                        },
-                        searchable: false,
-                        orderable: false
-                    },
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getPackingStatus(row)[1];
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getStoringInStatus(row)[0];
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getStoringOutStatus(row)[0];
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getStoringOutStatus(row)[1];
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
                     {
                         render: function (data, type, row) {
                             return getShippingStatus(row)[0];

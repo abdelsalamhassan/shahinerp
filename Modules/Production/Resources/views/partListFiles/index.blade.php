@@ -8,99 +8,97 @@
 
     @if(true)
         <!-- Form Row -->
-        <div class="modal fade" id="partListModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
-            <div class="modal-dialog ">
+        <div class="modal fade" id="partListModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static" data-keyboard="false">
+            <div class="modal-dialog modal-lg">
                 <div class="modal-content ">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                         <h5 class="modal-title" id="modalHeading"></h5>
                     </div>
-                    <!--  <div class="modal-body" > --!>
-                          <!-- Form Row -->
-                    {{--<div class="row" style="margin: auto;">--}}
-
-        <div class="row" style="margin: auto;">
-            <div class="col-md-12">
-                <div id="add_tekla_file_panel" class="panel panel-default card-view border-panel">
-                    <div  id="collapse_1" class="panel-wrapper collapse in">
-                        <div  class="panel-body">
-                            <div id="add_vehicle_form_tab" class="tab-pane fade active in" role="tabpanel">
-                                <div class="form-wrap">
-                                    {{--<form action="{{url('/production')}}/partList" method="post" enctype="multipart/form-data">--}}
-                                    <form id="partListForm" method="post" role="form" enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="form-body ">
-                                            <div class="row ">
-                                                <input type="hidden" name="pieceMark_id" id="partList_id" class="form-control">
-                                                <div class="form-group col-md-2" style="width: 500px !important;">
-                                                    <label class="control-label mb-10 text-left">{{__('production::production.job_number')}}</label>
-                                                    <select name="job_id" id="job_id" class="optional" required>
-                                                        <option value=""></option>
-                                                        @forelse($jobs as $job)
-                                                            <option value="{{$job->id}}">{{$job->contract->Name}}</option>
-                                                        @empty
-                                                        @endforelse
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="form-group col-md-2" style="width: 500px !important;">
-                                                    <label class="control-label mb-10 text-left">{{__('production::production.zone_name')}}</label>
-                                                    <select name="zone_id" id="zone_id" class="optional" required>
-                                                        <option value=""></option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="form-group  col-md-2" style="width: 500px !important;">
-                                                    <label class="control-label mb-10 text-left">{{__('production::production.building_name')}}</label>
-                                                    <select name="building_id" id="building_id" class="optional" required>
-                                                        <option value=""></option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="form-group col-md-6" style="width: 500px !important;">
-                                                    <label for="part_list_file" class="control-label mb-10">{{__('production::production.part_list_file')}}:</label>
-                                                    <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                                        <div class="form-control" data-trigger="fileinput">
-                                                            <i class="glyphicon glyphicon-file fileinput-exists"></i>
-                                                            <span class="fileinput-filename"></span>
+                    <!-- Form Row -->
+                    <div class="row" style="margin: auto;">
+                        <div class="col-md-12">
+                        <div id="add_tekla_file_panel" class="panel panel-default card-view border-panel">
+                            <div  id="collapse_1" class="panel-wrapper collapse in">
+                                <div  class="panel-body">
+                                    <div id="add_vehicle_form_tab" class="tab-pane fade active in" role="tabpanel">
+                                        <div class="form-wrap">
+                                            <form id="partListForm" method="post" role="form" enctype="multipart/form-data">
+                                                @csrf
+                                                <div class="form-body ">
+                                                    <div class="row ">
+                                                        <input type="hidden" name="partList_id" id="partList_id" class="form-control">
+                                                        <div class="form-group col-md-4">
+                                                            <label class="control-label mb-10 text-left">{{__('production::production.job_number')}}</label>
+                                                            <select name="job_id" id="job_id" class="optional" required>
+                                                                <option value=""></option>
+                                                                @forelse($jobs as $job)
+                                                                    <option value="{{$job->id}}">{{$job->contract->Name}}</option>
+                                                                @empty
+                                                                @endforelse
+                                                            </select>
                                                         </div>
-                                                        <span class="input-group-addon fileupload btn btn-default btn-anim btn-file">
-                                                        <i class="fa fa-upload"></i>
-                                                        <span class="fileinput-new btn-text">Select File</span>
-                                                        <span class="fileinput-exists btn-text">Change File</span>
-                                                        <input type="file" name="part_list_file" id="part_list_file" class="upload">
-                                                    </span>
-                                                        <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput">
-                                                            <i class="fa fa-trash"></i>
-                                                            <span class="btn-text">Remove File</span>
-                                                        </a>
+                                                        <div class="form-group col-md-4">
+                                                            <label class="control-label mb-10 text-left">{{__('production::production.zone_name')}}</label>
+                                                            <select name="zone_id" id="zone_id" class="optional" required>
+                                                                <option value=""></option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group col-md-4">
+                                                            <label class="control-label mb-10 text-left">{{__('production::production.building_name')}}</label>
+                                                            <select name="building_id" id="building_id" class="optional" required>
+                                                                <option value=""></option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label for="part_list_file" class="control-label mb-10">{{__('production::production.part_list_file')}}:</label>
+                                                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                                                <div class="form-control" data-trigger="fileinput">
+                                                                    <i class="glyphicon glyphicon-file fileinput-exists"></i>
+                                                                    <span class="fileinput-filename"></span>
+                                                                </div>
+                                                                <span class="input-group-addon fileupload btn btn-default btn-anim btn-file">
+                                                                <i class="fa fa-upload"></i>
+                                                                <span class="fileinput-new btn-text">Select File</span>
+                                                                <span class="fileinput-exists btn-text">Change File</span>
+                                                                <input type="file" name="part_list_file" id="part_list_file" class="upload">
+                                                            </span>
+                                                                <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput">
+                                                                    <i class="fa fa-trash"></i>
+                                                                    <span class="btn-text">Remove File</span>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-md-12">
+                                                            <label class="control-label mb-10 text-left">Notes</label>
+
+                                                            <textarea name="part_list_file_notes" id="part_list_file_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="control-label mb-10 text-left"></label>
+                                                            <div class="checkbox checkbox-primary">
+                                                                <input id="check_no_revision" name="check_no_revision" value="1" type="checkbox" >
+                                                                <label for="check_no_revision">
+                                                                    Don't change revision number
+                                                                </label>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="form-group col-md-6" style="width: 500px !important;">
-                                                    <label class="control-label mb-10 text-left">Notes</label>
-
-                                                    <textarea name="part_list_file_notes" id="part_list_file_notes" class="form-control" rows="3" style="resize: none;"></textarea>
-                                                </div>
-                                            </div>
+                                            </form>
                                         </div>
-                                    </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
+                    </div>
                     <div class="modal-footer">
-                        <button type="submit" form="partListForm" class="btn btn-primary btn-icon btn-icon-anim">
+                        <button type="submit" id="save_part_file" form="partListForm" class="btn btn-primary btn-icon btn-icon-anim">
                             <span>{{__('Upload Data File')}}</span><i class="fa fa-upload"></i>
                         </button>
-                        <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                        <button type="button" id="close_part_file_modal" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
                     </div>
                 </div>
             </div>
@@ -213,6 +211,7 @@
                     }
                 });
             });
+
             $('#zone_id').change(function() {
                // $('select#zone_id').val('');
                 var zone_id = parseInt($(this).val());
@@ -220,7 +219,7 @@
                 if(isNaN(zone_id)){
                     return false;
                 }
-                 //$('select#zone_id').val('');
+
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -264,6 +263,8 @@
                     contentType: false,
                     cache: false,
                     beforeSend: function () {
+                        $('button#save_part_file').attr('disabled', true);
+                        $('button#close_part_file_modal').attr('disabled', true);
                         blockElement($('#partListForm'));
                     },
                     success: function (data) {
@@ -285,6 +286,8 @@
                             showError('error', err.errors[0]);
                     },
                     complete:function(){
+                        $('button#save_part_file').removeAttr('disabled');
+                        $('button#close_part_file_modal').removeAttr('disabled');
                         $('#partListForm').unblock();
                     }
                 });
@@ -362,6 +365,7 @@
                 ],
                 order: [[ 1, "desc" ]]
             });
+
             $('body').on('click', 'button.frm_del_vClassification_submit', function () {
                 var clickedButton = $(this);
                 swal({
