@@ -100,7 +100,7 @@
     $('form#issueReservedMaterialForm').submit(function(e){
         e.preventDefault();
         let itemsVehicleQuantitiesTable = $('table#itemsVehicleQuantitiesTable').DataTable();
-        let externalMaintenanceTbl      = $('table#externalMaintenanceTable').DataTable();
+        let storeItemIssuesTbl         = $('table#tblStoreItemIssues').DataTable();
         var formData                    = new FormData($('#issueReservedMaterialForm')[0]);
         formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
         let url = $(this).attr('action');
@@ -119,7 +119,7 @@
                 if (data.success) {
                     showSuccess("Success", data.message);
                     itemsVehicleQuantitiesTable.draw();
-                    externalMaintenanceTbl.draw();
+                    storeItemIssuesTbl.draw();
                     resetIssueReservedMaterialForm();
                     $('.modal').modal('hide');
                 }
