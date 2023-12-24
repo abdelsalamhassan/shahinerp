@@ -114,6 +114,7 @@
             e.preventDefault();
             let itemsFreeQuantitiesTbl = $('table#itemsFreeQuantitiesTable').DataTable();
             let storeItemIssuesTbl = $('table#tblStoreItemIssues').DataTable();
+            let totalIssuePriceTbl = $('table#total_issue_price').DataTable();
             var formData = new FormData($('#issueFreeMaterialForm')[0]);
             formData.set('_token',$('meta[name="csrf-token"]').attr('content'));
             let url = $(this).attr('action');
@@ -133,6 +134,18 @@
                         showSuccess("Success", data.message);
                         itemsFreeQuantitiesTbl.draw();
                         storeItemIssuesTbl.draw();
+                      //  totalIssuePriceTbl.draw();
+                        //$('#total_issue_price').val();
+                        // $('#total_issue_price').change(function(){
+                        //     $('#total_issue_price').val();
+                        // })
+                       // console.log(data);
+                       // $('#total_issue_price').text($("input[name = 'total_issue_price']").val());
+                        $('#change1').change(function(){
+                            var l = $(this).val();
+                        $('#total_issue_price').text(l);
+                        });
+                       console.log(data);
                         resetFreeMaterialForm();
                         $('.modal').modal('hide');
                     }

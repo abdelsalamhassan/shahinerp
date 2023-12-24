@@ -192,7 +192,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         })->with('supplier')->where('is_finance_approved','=',1)->latest()->get();
         $issued_for_type     = 'JobOrder';
         $storeIssues         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
-        $total_issue_price         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->sum('total_price');
+        $total_issue_price   = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->sum('total_price');
         $works               = $card->works()->with(['employee','user'])->latest();
       //  $total_work_Price    = $card->works()->with(['employee','user'])->sum('');
         $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->select('vehicle_maintenance_services.*');
