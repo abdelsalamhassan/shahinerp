@@ -138,6 +138,8 @@
                             if($('table#itemsVehicleQuantitiesTable').length){
                                 $('table#itemsVehicleQuantitiesTable').DataTable().draw();
                             }
+                            let current_price =  $('#total_issue_price').text();
+                            $('#total_issue_price').text(parseFloat(current_price) - parseFloat(data.issue.total_price));
                         },
                         error: function (data) {
                             showError('error', data.responseJSON.message);

@@ -134,18 +134,8 @@
                         showSuccess("Success", data.message);
                         itemsFreeQuantitiesTbl.draw();
                         storeItemIssuesTbl.draw();
-                      //  totalIssuePriceTbl.draw();
-                        //$('#total_issue_price').val();
-                        // $('#total_issue_price').change(function(){
-                        //     $('#total_issue_price').val();
-                        // })
-                       // console.log(data);
-                       // $('#total_issue_price').text($("input[name = 'total_issue_price']").val());
-                        $('#change1').change(function(){
-                            var l = $(this).val();
-                        $('#total_issue_price').text(l);
-                        });
-                       console.log(data);
+                        let current_total_price =  $('#total_issue_price').text();
+                        $('#total_issue_price').text(parseFloat(current_total_price) + parseFloat(data.issues.total_price));
                         resetFreeMaterialForm();
                         $('.modal').modal('hide');
                     }

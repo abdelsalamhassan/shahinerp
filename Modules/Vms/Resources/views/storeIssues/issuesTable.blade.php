@@ -41,10 +41,7 @@
                         <br>
                         <div class="form-group col-md-6">
                             <h6 class="panel-title txt-dark">{{__('vms::vehicle.Total_Issues_Price')}}</h6>
-                            {{-- <!--<input name="total_issue_price" id="total_issue_price" type="text"  class="form-control input-sm" value="{{$total_issue_price}}" >--> --}}
-                            {{-- <table id="total_issue_price"><tr><td>{{$total_issue_price}}</td></tr></table> --}}
-                            <input type="hidden" id="change1"/><br/>
-                            <label id="total_issue_price">{{$total_issue_price}}</label>
+                            <label style="font-weight:bold;" id="total_issue_price">{{$total_issue_price}} </label><label style="font-weight:bold;">&nbsp;SAR</label>
                         </div>
                     </div>
                 </div>

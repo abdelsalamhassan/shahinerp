@@ -470,7 +470,10 @@ return [
     'Store Entry'     => 'Store Entry',
     'Amount'          => 'Amount',
 
+////////////////////////Store Issues//////////////////////////////////
 
+'Cannot_delete_closed_job_order'                         => 'Cannot delete issues of a closed Job Order',
+'The Issued Quantity is Greater Than the Avaliable Stook'=> 'The Issued Quantity is Greater Than the Avaliable Stook',
 
 /////////////////////////////////////////////////////////////////////////////////
 

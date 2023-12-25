@@ -194,7 +194,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         $storeIssues         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
         $total_issue_price   = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->sum('total_price');
         $works               = $card->works()->with(['employee','user'])->latest();
-      //  $total_work_Price    = $card->works()->with(['employee','user'])->sum('');
         $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->select('vehicle_maintenance_services.*');
         $total_services_price = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->sum('total_price');
         $lang                = app()->getLocale();

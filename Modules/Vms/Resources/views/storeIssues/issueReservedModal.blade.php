@@ -120,6 +120,8 @@
                     showSuccess("Success", data.message);
                     itemsVehicleQuantitiesTable.draw();
                     storeItemIssuesTbl.draw();
+                    let current_reserved_total_price =  $('#total_issue_price').text();
+                    $('#total_issue_price').text(parseFloat(current_reserved_total_price) + parseFloat(data.issue.total_price));
                     resetIssueReservedMaterialForm();
                     $('.modal').modal('hide');
                 }
