@@ -115,7 +115,7 @@ class VehicleController extends Controller
         $vehicleKeyTypes            = VehicleKeyType::all();
         $vehicleAccessoryTypes      = VehicleAccessoryType::all();
         $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
-        $pageTitle  = 'المركبات';
+        $pageTitle  = __('vms::vehicle.vehicle');
         $lang      = app()->getLocale();
         return view('vms::vehicles.index',compact([
             'pageTitle','vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
