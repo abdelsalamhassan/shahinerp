@@ -35,6 +35,12 @@
             <tbody>
             </tbody>
         </table>
+
+        <br>
+            <div class="form-group col-md-6">
+                <h6 class="panel-title txt-dark">{{__('vms::vehicle.Servise_Total_Price')}}</h6>
+                <label style="font-weight:bold " id="total_services_price">{{$total_services_price}}</label><label style="font-weight:bold">&nbsp;SAR</label>
+            </div>
     </div>
 </div>
                 </div>
