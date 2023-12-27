@@ -33,10 +33,12 @@ class StoreItemIssueController extends Controller
      */
     public function index()
     {
+       // dd($total_price);
         if(!Auth::user()->hasPermission('Store Issues','Read') && !Auth::user()->hasPermission('Store Issues','Create')){
             abort(403);
         }
-        $storeIssues    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->select(['store_item_issues.*']);
+        $storeIssues          = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->select(['store_item_issues.*']);
+        $total_issue_price    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->sum('total_price');
         $pageTitle      = __('vms::vehicle.store_issues');
         if(request()->ajax()){
             return DataTables::of($storeIssues)
@@ -110,7 +112,7 @@ class StoreItemIssueController extends Controller
                 ->make(true);
         }
 
-        return view('vms::storeIssues.index',['pageTitle'=>$pageTitle,'storeIssues'=>$storeIssues]);
+        return view('vms::storeIssues.index',['pageTitle'=>$pageTitle,'storeIssues'=>$storeIssues , 'total_issue_price'=>$total_issue_price]);
 
     }
 
@@ -165,7 +167,7 @@ class StoreItemIssueController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'الكمية المصروفة أكبر من الكمية بالمستودع',
+                'message'   => __('vms::vehicle.The Issued Quantity is Greater Than the Avaliable Stook'),
             ],500);
         }else{
             $issueQuantity   = $request->quantity;
@@ -280,7 +282,7 @@ class StoreItemIssueController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => 'تمت عملية صرف المواد بنجاح',
-
+                    'issues'    => $issue,
                 ],200);
 
             }catch (Exception $e){
@@ -404,6 +406,7 @@ class StoreItemIssueController extends Controller
                     'status'    => 200,
                     'errors'    => [],
                     'message'   => 'تمت عملية صرف المواد بنجاح',
+                    'issue'     => $issue,
 
                 ],200);
             }catch (Exception $e){
@@ -503,7 +506,7 @@ class StoreItemIssueController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Cannot delete issues of a closed Job Order',
+                'message'   => __('vms::vehicle.Cannot_delete_closed_job_order'),
             ],500);
         }
         try{
@@ -519,6 +522,7 @@ class StoreItemIssueController extends Controller
                 'success'   => true,
                 'status'    => 200,
                 'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                'issue'     => $storeItemIssue,
             ],200);
         }catch (Exception $e){
             DB::rollBack();

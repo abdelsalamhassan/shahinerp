@@ -621,11 +621,37 @@ class PurchaseRequestController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requests','Delete')){
             abort(403);
         }
-        if($purchaseRequest->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        if(!$purchaseRequest->is_saved){
+            try{
+                if($purchaseRequest->delete()){
+                    //return back()->with('success_msg','تمت عملية الحذف بنجاح');
+                     return response()->json([
+                        'success'   => true,
+                        'status'    => 200,
+                        'errors'    => [],
+                        'message'   => __('vms::vehicle.Record has been deleted successfully'),
+                    ],200);
+                }else{
+                   // return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                    return response()->json([
+                        'success'   => false,
+                        'status'    => 500,
+                        'errors'    => ['فشلت عملية الحذف'],
+                        'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                    ],500);
+                }
+            }catch(\Throwable $e){
+                Log::error($e->getMessage());
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                    'message'   =>  __('vms::vehicle.The deletion has been failed'),
+                ],500);
+            }
         }
+       
+       
     }
 
     public function deleteItem(PurchaseRequestItem $purchaseRequestItem){

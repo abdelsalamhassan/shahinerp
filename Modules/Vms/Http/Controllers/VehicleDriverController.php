@@ -189,7 +189,7 @@ class VehicleDriverController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   =>  __('Can not delete used vehicle driver'),
+                'message'   =>  __('vms::vehicle.Can not delete used vehicle driver'),
             ],404);
         }
         if(!$vehicleDriver){
