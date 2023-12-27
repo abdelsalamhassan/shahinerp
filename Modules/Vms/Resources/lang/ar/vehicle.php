@@ -4,6 +4,8 @@ return [
     ////////////////////vehicle////////////////////////////
     'vehicles_colors' => 'ألوان المركبات',
     'add_new_vehicle' => 'إضافة مركبة جديدة',
+    'adding_vehicle'  => 'إضافة مركبة',
+    'add_external_vehicle' => 'إضافة مركبة جديدة',
     'adding_vehicle' => 'إضافة مركبة',
     'add_external_vehicle' => 'إضافة مركبة خارجية',
     'this_vehiclePlate_has_been_added_before' => 'لوحة المركبة تم تسجيلها من قبل',
@@ -56,6 +58,44 @@ return [
     'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
     'delete_failed'                     => 'فشلت عملية الحذف',
     'vehicle'                           => 'المركبه',
+    'Vehicles_data'                     => 'بيانات المركبة',
+    'Sold_vehicle_data'                 => 'بيانات السيارة المباعة',
+    'Stolen_vehicle_data'               => 'بيانات السيارة المسروقة',
+    'External_vehicle_data'             => 'بيانات السيارة الخارجية',
+    'Status'                            => 'الحاله',
+    'Model'                             => 'الطراز',
+    'Color'                             => 'اللون',
+    'Type'                              => 'النوع',
+    'Classification'                    => 'التصنيف',
+    'vehicle_plate'                     => 'رقم اللوحه',
+    'manufacturing_year'                => 'سنه الصنع',
+    'vehicle_weight(Kg)'                => 'وزن المركبة(كجم)' ,     
+    'inspection_end'                    => 'انتهاء الفحص',
+    'Current_driver'                    => 'السائق الحالي',
+    'owner'                             => 'المالك',
+    'service_location'                  => 'مكان الخدمة',
+    'Ownership_status'                  => 'حاله الملكيه',
+    'insurance_type'                    => 'نوع التأمين',
+    'serial_number'                     => 'الرقم التسلسلي',
+    'vehicle_value'                     => 'قيمه السياره',
+    'Engine_number'                     => 'رقم المحرك',
+    'Vin_No'                            => 'رقم الشاص',
+    'Attachment_Type'                   => 'نوع المرفق',
+    'download'                          => 'تنزيل',
+    'Accessory_Type'                    =>'نوع الملحق',
+    'vehicles_Key'                      => 'مفاتيح المركبه',
+    'Received'                          => 'المستلم',
+    'number_keys'                       => 'عدد المفاتيح',
+    'add_key'                           => 'اضافه مفتاح',
+    'key_type'                          => 'نوع المفاتيح',
+    'Vehicle_authorizations'            => 'التفاويض على المركبة',   
+    'Modifying_the_vehicle_value'       => 'تعديل قيمة المركبة',
+                       
+
+
+
+
+
 
     //Vehicles Colors
     'adding_vehicleColor' => 'إضافة لون للمركبة',
@@ -442,6 +482,9 @@ return [
     'Amount'           => 'الكميه',
     'store_issues'     => 'مخرجات المستودع' ,
 
+////////////////////////Store Issues//////////////////////////////////
+'Cannot_delete_closed_job_order'                         => 'لا يمكن حذف امر عمل مغلق',
+'The Issued Quantity is Greater Than the Avaliable Stook'=> 'الكمية المصروفة أكبر من الكمية بالمستودع',
 
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -487,6 +530,15 @@ return [
 'cost_per_hour_of_work'                 => 'تكلفه ساعه العمل',
 'total_cost'                            => 'اجمالى التكلفه',
 'purchase_request_number'               => 'رقم طلب الشراء',
+'fail_add_folder'                       => 'فشلت عملية إضافة المرفق',
+'vehicle_job_order_open'                => 'المركبة لديها أمر عمل مفتوح',
+'Cannot_edit_closed_Order'              => 'لا يمكنك تعديل امر عمل مغلق',
+'Cannot_edit_Order_issues_services'     => 'لا يمكنك تعديل امر العمل لديه مخرجات او خدمات',
+'job_order'                             => 'أوامر العمل',
+'Total_Issues_Price'                    => 'اجمالى سعر المستخرجات',
+'Servise_Total_Price'                   => 'اجمال تكلفه الصيانه',
+
+
 
 
 
@@ -572,6 +624,8 @@ return [
 'Job Number'               => 'الرقم الوظيفى',
 'Vehicles Drivers'         => 'سائقى المركبات',
 'This Driver Not Found'         => 'السائق غير موجود',
+'Can not delete used vehicle driver' => 'لا يمكنك حذف هذا السائق',
+
 
 
 /////////////////Vehicle Attachment/////////////////////////
@@ -580,6 +634,8 @@ return [
 'Vehicles Attachments'         => 'مرفقات المركبات',
 'Add Vehicle Attachment Type'  => 'إضافة نوع مرفق مركبة',
 'Vehicles Attachments Types'   => 'أنواع ملحقات المركبات',
+'Can not delete used attachment type' => 'لا يمكن حذف نوع المرفق المستخدم',
+
 
 ///////////////Vehicle Accessory////////////////////////
 'Vehicles Accessories'        => 'ملحقات المركبات',
@@ -587,6 +643,8 @@ return [
 'Vehicles Accessories Types'  => 'أنواع ملحقات المركبات',
 'Accessories Types - Arabic'  => 'نوع الملحق - عربى',
 'Accessories Types - English' => 'نوع الملحق - انجليزى',
+'Can not delete used accessory type' => 'لا يمكن حذف نوع الملحق المستخدم',
+
 
 ///////////////Vehicle Key///////////////////////////
 'Add Vehicle Key Type'  => 'إضافة نوع مفتاح مركبة',
@@ -655,7 +713,10 @@ return [
 'Do You Want To Delete This Record?'                     => 'هل تريد حقا حذف العنصر ؟',
 'This Record will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
 'Delete Record'                                          => 'حذف العنصر',
-'Cancel'                                                 => 'إلغاء'
+'Cancel'                                                 => 'إلغاء',
+'You Can not Delete This Record'                         => 'لا يمكنك حذف هذا العنصر',
+'You Can not Update This Record'                         => 'لا يمكنك التعديل على هذا العنصر',
+
 
 
 

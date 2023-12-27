@@ -47,10 +47,10 @@
                         @if(Auth::user()->hasPermission('Vehicles Data','Create'))
                             <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                                 <button type="button" id="addVehicle" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#" >
-                                    <span>اضافه مركبة</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                                    <span>{{__('vms::vehicle.adding_vehicle')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                                 </button>
                                 <button type="button" id="addExternalVehicle" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#" >
-                                    <span>اضافه مركبة خارجية</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                                    <span>{{__('vms::vehicle.add_external_vehicle')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                                 </button>
                             </div>
                         @endif
@@ -61,10 +61,10 @@
                     <div class="panel-body">
                         <div  class="pills-struct">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="vehicles_tables_tab_menu">
-                                <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="vehicles_table_tab_lnk" href="#vehicles_table_tab">بيانات المركبات</a></li>
-                                <li role="presentation"><a  data-toggle="tab" id="sold_vehicles_table_lnk" role="tab" href="#sold_vehicles_table_tab" aria-expanded="false">بيانات المركبات المباعة</a></li>
-                                <li role="presentation"><a  data-toggle="tab" id="stolen_vehicles_table_lnk" role="tab" href="#stolen_vehicles_table_tab" aria-expanded="false">بيانات المركبات المسروقة</a></li>
-                                <li role="presentation"><a  data-toggle="tab" id="external_vehicles_table_lnk" role="tab" href="#external_vehicles_table_tab" aria-expanded="false">بيانات المركبات خارجية</a></li>
+                                <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="vehicles_table_tab_lnk" href="#vehicles_table_tab">{{__('vms::vehicle.Vehicles_data')}}</a></li>
+                                <li role="presentation"><a  data-toggle="tab" id="sold_vehicles_table_lnk" role="tab" href="#sold_vehicles_table_tab" aria-expanded="false">{{__('vms::vehicle.Sold_vehicle_data')}}</a></li>
+                                <li role="presentation"><a  data-toggle="tab" id="stolen_vehicles_table_lnk" role="tab" href="#stolen_vehicles_table_tab" aria-expanded="false">{{__('vms::vehicle.Stolen_vehicle_data')}}</a></li>
+                                <li role="presentation"><a  data-toggle="tab" id="external_vehicles_table_lnk" role="tab" href="#external_vehicles_table_tab" aria-expanded="false">{{__('vms::vehicle.External_vehicle_data')}}</a></li>
                             </ul>
                             <div class="tab-content" id="vehicles_tables_tab">
                                 <div id="vehicles_table_tab" class="tab-pane fade active in" role="tabpanel">
@@ -119,13 +119,13 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">مرفقات المركبة</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.Vehicles Attachments')}}</h5>
                 </div>
                 <div class="modal-body">
                     <form id="frm_add_vehicle_attachment">
                         <input type="hidden" name="attachment_vehicle_id" id="attachment_vehicle_id" />
                         <div class="form-group">
-                            <label  for ="attachment_type_id" class="control-label mb-10">نوع المرفق :</label>
+                            <label  for ="attachment_type_id" class="control-label mb-10">{{__('vms::vehicle.Attachment_Type')}}:</label>
                             <select name="attachment_type_id" id="attachment_type_id" class="select2" required>
                                 @forelse($vehicleAttachmentTypes as $attachmentType)
                                     <option value="{{$attachmentType->id}}">{{ $attachmentType->attachment_type_ar }}</option>
@@ -134,20 +134,20 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                            <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}:</label>
                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">Select file</span> <span class="fileinput-exists btn-text">Change</span>
+                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.Select File')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                 <input type="file" name="vehicle_attachment" id="vehicle_attachment" class="upload">
-                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> Remove</span></a>
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.Remove')}}</span></a>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="attachment_notes" class="control-label mb-10">الملاحظات:</label>
+                            <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.notes')}}:</label>
                             <textarea class="form-control" name="attachment_notes" id="attachment_notes" style="resize: vertical; "></textarea>
                         </div>
                         <div class="form-group">
-                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_attachment')}}</button>
                         </div>
                     </form>
                     <hr class="light-grey-hr" />
@@ -155,11 +155,11 @@
                         <thead class="bg-primary txt-light">
                         <tr>
                             <th>م</th>
-                            <th>نوع المرفق</th>
-                            <th>الملاحظات</th>
-                            <th>أضيف بواسطة</th>
-                            <th>أضيف بتاريخ</th>
-                            <th>تنزيل</th>
+                            <th>{{__('vms::vehicle.Attachment_Type')}}</th>
+                            <th>{{__('vms::vehicle.notes')}}</th>
+                            <th>{{__('vms::vehicle.Created By')}}</th>
+                            <th>{{__('vms::vehicle.Created Time')}}</th>
+                            <th>{{__('vms::vehicle.download')}}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -167,7 +167,7 @@
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -179,13 +179,13 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">ملحقات المركبة</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.Vehicles Accessories')}}</h5>
                 </div>
                 <div class="modal-body">
                     <form id="frm_add_vehicle_accessory">
                         <input type="hidden" name="accessory_vehicle_id" id="accessory_vehicle_id" />
                         <div class="form-group">
-                            <label  for ="accessory_type_id" class="control-label mb-10">نوع الملحق :</label>
+                            <label  for ="accessory_type_id" class="control-label mb-10">{{__('vms::vehicle.Accessory_Type')}}:</label>
                             <select name="accessory_type_id" id="accessory_type_id" class="select2" required>
                                 @forelse($vehicleAccessoryTypes as $accessoryType)
                                     <option value="{{$accessoryType->id}}">{{ $accessoryType->accessory_type_ar }}</option>
@@ -194,15 +194,15 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="accessory_qty" class="control-label mb-10">الكمية:</label>
+                            <label for="accessory_qty" class="control-label mb-10">{{__('vms::vehicle.Amount')}}:</label>
                             <input type="number" class="form-control" min="1" value="1" name="accessory_quantity" id="accessory_quantity" />
                         </div>
                         <div class="form-group">
-                            <label for="accessory_notes" class="control-label mb-10">الملاحظات:</label>
+                            <label for="accessory_notes" class="control-label mb-10">{{__('vms::vehicle.notes')}}:</label>
                             <textarea class="form-control" name="accessory_notes" id="accessory_notes" style="resize: vertical; "></textarea>
                         </div>
                         <div class="form-group">
-                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة الملحق</button>
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_attachment')}}</button>
                         </div>
                     </form>
                     <hr class="light-grey-hr" />
@@ -210,11 +210,11 @@
                         <thead class="bg-primary txt-light">
                         <tr>
                             <th>م</th>
-                            <th>نوع الملحق</th>
-                            <th>الكمية</th>
-                            <th>الملاحظات</th>
-                            <th>أضيف بواسطة</th>
-                            <th>أضيف بتاريخ</th>
+                            <th>{{__('vms::vehicle.Accessory_Type')}}</th>
+                            <th>{{__('vms::vehicle.Amount')}}</th>
+                            <th>{{__('vms::vehicle.notes')}}</th>
+                            <th>{{__('vms::vehicle.Created By')}}</th>
+                            <th>{{__('vms::vehicle.Created Time')}}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -222,7 +222,7 @@
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -234,13 +234,13 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">مفاتيح المركبة</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.vehicles_Key')}}</h5>
                 </div>
                 <div class="modal-body">
                     <form id="frm_add_vehicle_key">
                         <input type="hidden" name="key_vehicle_id" id="key_vehicle_id" />
                         <div class="form-group">
-                            <label  for ="key_type_id" class="control-label mb-10">نوع المفاتيح :</label>
+                            <label  for ="key_type_id" class="control-label mb-10">{{__('vms::vehicle.key_type')}} :</label>
                             <select name="key_type_id" id="key_type_id" class="select2" required>
                                 @forelse($vehicleKeyTypes as $keyType)
                                     <option value="{{$keyType->id}}">{{ $keyType->key_type_ar }}</option>
@@ -249,11 +249,11 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="key_count" class="control-label mb-10">عدد المفاتيح :</label>
+                            <label for="key_count" class="control-label mb-10">{{__('vms::vehicle.number_keys')}} :</label>
                             <input type="number" class="form-control" min="1" value="1" name="key_count" id="key_count" />
                         </div>
                         <div class="form-group">
-                            <label  for ="key_received_by" class="control-label mb-10">المستلم :</label>
+                            <label  for ="key_received_by" class="control-label mb-10">{{__('vms::vehicle.Received')}} :</label>
                             <select name="key_received_by" id="key_received_by">
                                 <option></option>
                                 @forelse($vehicleDrivers as $vehicleDriver)
@@ -263,11 +263,11 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="key_notes" class="control-label mb-10">الملاحظات:</label>
+                            <label for="key_notes" class="control-label mb-10">{{__('vms::vehicle.notes')}}:</label>
                             <textarea class="form-control" name="key_notes" id="key_notes" style="resize: vertical; "></textarea>
                         </div>
                         <div class="form-group">
-                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المفتاح</button>
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_key')}}</button>
                         </div>
                     </form>
                     <hr class="light-grey-hr" />
@@ -275,12 +275,12 @@
                         <thead class="bg-primary txt-light">
                         <tr>
                             <th>م</th>
-                            <th>نوع المفاتيح</th>
-                            <th>عدد المفاتيح</th>
-                            <th>المستلم</th>
-                            <th>الملاحظات</th>
-                            <th>أضيف بواسطة</th>
-                            <th>أضيف بتاريخ</th>
+                            <th>{{__('vms::vehicle.Vehicles Keys Types')}}</th>
+                            <th>{{__('vms::vehicle.number_keys')}}</th>
+                            <th>{{__('vms::vehicle.Received')}}</th>
+                            <th>{{__('vms::vehicle.notes')}}</th>
+                            <th>{{__('vms::vehicle.Created By')}}</th>
+                            <th>{{__('vms::vehicle.Created Time')}}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -288,7 +288,7 @@
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
                 </div>
             </div>
         </div>
@@ -300,7 +300,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">التفاويض على المركبة</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.Vehicle_authorizations')}}</h5>
                 </div>
                 <div class="modal-body">
                     <form id="frm_add_vehicle_authorization" class="form-inline">
@@ -315,13 +315,13 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <button type="submit" class="btn btn-primary btn-icon-anim">تعديل قيمة المركبة</button>
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.Modifying_the_vehicle_value')}}</button>
                         </div>
                     </form>
                 </div>
                 <hr class="light-grey-hr" />
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
                 </div>
             </div>
         </div>
@@ -1263,6 +1263,7 @@
                       if (data.success) {
                           $('#externalVehicleForm')[0].reset();
                           $('input#externalVehicle_id').val('');
+
 
                           $('select#ex_vehicle_type_id').trigger('change');
                           $('select#ex_vehicle_trademark_id').trigger('change');

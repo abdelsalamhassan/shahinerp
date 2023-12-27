@@ -156,48 +156,47 @@ $(document).ready(function(){
         }
     });
 
-    function format ( d ) {
-        console.log(d)
+    function format ( d, table ) {
         // `d` is the original data object for the row
         var html= '\
             <div class="datatable_div_slider">\
                 <table cellpadding="5" cellspacing="0" border="0" class="table table-bordered table_vehicle_details" style="padding-left:50px;">\
                     <tr>\
-                        <th class="bg-primary">سيريال جهاز التعقب</th>\
+                        <th class="bg-primary">'+$(table.column(18).header()).html()+'</th>\
                         <td>'+(d.vehicle_GPS_serial??'')+'</td>\
-                        <th class="bg-primary">بوليصة التأمين</th>\
+                        <th class="bg-primary">'+$(table.column(19).header()).html()+'</th>\
                         <td>'+((typeof(d.insurance_policy)!=="undefined" && typeof(d.insurance_policy.insurance_company)!=="undefined")?d.insurance_policy.insurance_company.vehicle_insurance_company_ar:'')+'</td>\
-                        <th class="bg-primary">حالة المركبة</th>\
+                        <th class="bg-primary">'+$(table.column(20).header()).html()+'</th>\
                         <td>'+(typeof(d.vehicle_status)!=="undefined"?d.vehicle_status.vehicle_status_ar:'')+'</td>\
-                        <th class="bg-primary">حالة الملكية</th>\
+                        <th class="bg-primary">'+$(table.column(21).header()).html()+'</th>\
                         <td>'+(typeof(d.vehicle_ownership_status)!=="undefined"?d.vehicle_ownership_status.vehicle_ownership_status_ar:'')+'</td>\
                     </tr>\
                     <tr>\
-                        <th class="bg-primary">رقم الشاص</th>\
+                        <th class="bg-primary">'+$(table.column(22).header()).html()+'</th>\
                         <td>'+(d.vehicle_chassis_number??'')+'</td>\
-                        <th class="bg-primary">رقم المحرك</th>\
+                        <th class="bg-primary">'+$(table.column(23).header()).html()+'</th>\
                         <td>'+(d.vehicle_engine_number??'')+'</td>\
-                        <th class="bg-primary">رقم الجير</th>\
+                        <th class="bg-primary">'+$(table.column(24).header()).html()+'</th>\
                         <td>'+(d.vehicle_gear_number??'')+'</td>\
-                        <th class="bg-primary">نوع التأمين</th>\
+                        <th class="bg-primary">'+$(table.column(27).header()).html()+'</th>\
                         <td>'+(typeof(d.insurance_type)!=="undefined"?d.insurance_type.vehicle_insurance_type_ar:'')+'</td>\
                     </tr>\
                     <tr>\
-                        <th class="bg-primary">تاريخ بداية كارت الميزان</th>\
+                        <th class="bg-primary">'+$(table.column(25).header()).html()+'</th>\
                         <td>'+(d.vehicle_balance_card_start_date??'')+'</td>\
-                        <th class="bg-primary">تاريخ إنتهاء كارت الميزان</th>\
+                        <th class="bg-primary">'+$(table.column(26).header()).html()+'</th>\
                         <td>'+(d.vehicle_balance_card_end_date??'')+'</td>\
-                        <th class="bg-primary">قيمة المركبة</th>\
+                        <th class="bg-primary">'+$(table.column(28).header()).html()+'</th>\
                         <td>'+(d.vehicle_current_price??'')+'</td>\
-                        <th class="bg-primary">أضيف بواسطة</th>\
+                        <th class="bg-primary">'+$(table.column(31).header()).html()+'</th>\
                         <td>'+(d.user.name??'')+'</td>\
                     </tr>\
                     <tr>\
-                        <th class="bg-primary">الرقم التسلسلي</th>\
+                        <th class="bg-primary">'+$(table.column(29).header()).html()+'</th>\
                         <td>'+(d.vehicle_serial_number??'')+'</td>\
-                        <th class="bg-primary">الملاحظات</th>\
+                        <th class="bg-primary">'+$(table.column(30).header()).html()+'</th>\
                         <td colspan="3">'+(d.vehicle_notes??'')+'</td>\
-                        <th class="bg-primary">أضيف بتاريخ</th>\
+                        <th class="bg-primary">'+$(table.column(32).header()).html()+'</th>\
                         <td>'+(d.created_at??'')+'</td>\
                     </tr>\
                 </table>\
@@ -208,20 +207,18 @@ $(document).ready(function(){
     // Add event listener for opening and closing details
     $('table.extra-details-table tbody').on('click', 'td.details-control', function () {
         var tr = $(this).closest('tr');
-        var row = /*vehiclesTable*/$(this).closest('table.extra-details-table').DataTable().row( tr );
-
+        var table = $(this).closest('table.extra-details-table').DataTable();
+        var row = table.row( tr );
         if ( row.child.isShown() ) {
             // This row is already open - close it
             $('div.datatable_div_slider', row.child()).slideUp( function () {
                 row.child.hide();
                 tr.removeClass('shown');
             } );
-            /*row.child.hide();
-            tr.removeClass('shown');*/
         }
         else {
             // Open this row
-            row.child( format(row.data()) ).show();
+            row.child( format(row.data(), table) ).show();
             tr.addClass('shown');
             $('div.datatable_div_slider', row.child()).slideDown();
         }
