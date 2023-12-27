@@ -33,11 +33,13 @@ class VehicleMaintenanceServiceController extends Controller
         if(!Auth::user()->hasPermission('External Maintenance','Read') && !Auth::user()->hasPermission('External Maintenance','Create')){
             abort(403);
         }
-        $invoices            = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
-        $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
-        $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->select('vehicle_maintenance_services.*');
-        $pageTitle           = __('vms::vehicle.ext_maintenance');
+        $invoices             = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
+        $requests             = PurchaseRequest::where('is_approved','=','1')->latest()->get();
+        $vehicles             = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
+        $maintenanceServices  = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseRequest','purchaseInvoiceService.invoice','purchaseInvoiceService.unit','is_for','user'])->select('vehicle_maintenance_services.*');
+        $pageTitle            = __('vms::vehicle.ext_maintenance');
+        $total_services_price = VehicleMaintenanceService::sum('total_price');
+
         $lang                = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($maintenanceServices)
@@ -108,7 +110,7 @@ class VehicleMaintenanceServiceController extends Controller
             ->addIndexColumn()
             ->make(true);
         }
-        return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices' , 'lang']));
+        return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices' ,'total_services_price', 'lang']));
     }
 
     public function getPurchaseInvoiceServices(Request $request)

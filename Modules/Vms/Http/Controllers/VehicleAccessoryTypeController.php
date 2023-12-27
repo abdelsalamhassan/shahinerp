@@ -184,7 +184,7 @@ class VehicleAccessoryTypeController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   =>  __('Can not delete used accessory type'),
+                'message'   =>  __('vms::vehicle.Can not delete used accessory type'),
             ],404);
         }
         if(!$vehicleAccessoryType){
