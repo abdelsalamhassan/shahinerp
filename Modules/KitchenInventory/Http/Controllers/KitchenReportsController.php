@@ -582,15 +582,17 @@ class KitchenReportsController extends Controller
 
         // dd($items);
         foreach ($items as $item) {
-            array_push($data, (object) ([
+            $data[] = (object)([
                 'item' => $item->item_description_ar . '/' . $item->item_description_en,
                 'itemUnit' => $item->itemSecondaryUnit->item_unit_ar . '/' . $item->itemSecondaryUnit->item_unit_en,
                 'issuePrice' => $item->itemsIssues->sum('total_price'),
                 'issueQuantity' => $item->itemsIssues->sum('total_secondary_quantity'),
-                'entryPrice' => $item->itemsEntries->sum('total_price'),
+//                'entryPrice' => $item->itemsEntries->sum('total_price'),
+                'entryPrice' => $item->itemsEntries->sum(function ($entry) {
+                    return $entry->secondary_unit_quantity * $entry->secondary_unit_price;
+                }),
                 'entryQuantity' => $item->itemsEntries->sum('secondary_unit_quantity'),
-            ])
-            );
+            ]);
         }
 
         $data = collect($data);
