@@ -42,12 +42,18 @@
                                             <option value=""></option>
                                         </select>
                                     </div>
+
                                     <div class="form-group col-md-2">
                                         <div class="form-actions">
                                             <div class="form-group mt-30 mr-30">
                                                 <button id="get_pieces_btn" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Find Data')}}</span>&nbsp;<i class="fa fa-search"></i> </button>
                                             </div>
                                         </div>
+                                    </div>
+
+                                    <div class="form-group col-md-3 text-center">
+                                        <label class="control-label mb-10" >{{__('Released Date')}}</label>
+                                        <input  id="released_at" type="text" readonly class="form-control input-sm text-center" >
                                     </div>
                                 </div>
                             </div>
@@ -70,7 +76,7 @@
                                             <tr>
                                                 <th style="text-align: center">Progress</th>
                                                 <th style="text-align: center">Completed pieces</th>
-                                                <th style="text-align: center"> Pieces Weight</th>
+                                                <th style="text-align: center">Completed Weight</th>
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -335,6 +341,7 @@
                     $('#shipping_completed_weight').empty();
                     $('#delivery_completed_weight').empty();
                     $('#rejected_weight').empty();
+                    $('#released_at').empty();
                 },
                 success: function(data) {
                     $.each(data.statuses, function(key, value) {
@@ -461,6 +468,8 @@
                     $('#shipping_completed_weight').text(`${data['shippingWeight']}`);
                     $('#delivery_completed_weight').text(`${data['deliveryWeight']}`);
                     $('#rejected_weight').text(`${data['rejectedWeight']}`);
+
+                    $('#released_at').val(`${data['released_at']}`);
 
 
                 },
