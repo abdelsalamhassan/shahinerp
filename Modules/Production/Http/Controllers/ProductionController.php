@@ -47,6 +47,11 @@ class ProductionController extends Controller
                     'building_id' => 'sometimes|required|exists:buildings,id'
                 ]);
 
+                if ($request->building_id){
+                    $released_at = Building::where('id',$request->building_id)->select('created_at');
+                }elseif($request->job_id){
+                   $released_at = Job::where('id',$request->job_id)->select('created_at');
+                }
                 /**********         get total piece count and weight in each status     **********/
                 $colsArray = [DB::raw('SUM(piece_marks.weight) As total_weight'), DB::raw("count(pieces.id) as pieces_count")];
                 $piecesQuery = DB::table('pieces')//, ,'left'
@@ -221,6 +226,8 @@ class ProductionController extends Controller
                         'total_fitup_welding_pieces_count' => $total_fitup_welding_pieces_count,
                         'total_galv_pieces_count' => $total_galv_pieces_count,
                         'total_paint_pieces_count' => $total_paint_pieces_count,
+
+                        'released_at' => $released_at,
 
                     ]);
             }
