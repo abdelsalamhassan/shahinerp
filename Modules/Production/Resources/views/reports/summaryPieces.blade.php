@@ -28,7 +28,8 @@
                 </th>
 
                 <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:14px;font-family:Droidkufi;"> Pieces Weight </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:14px;font-family:Droidkufi;"> Pieces Weight ( KG ) </p>
+                    <p>Total Weight :{{'( ' .$total_pro_pieces_weight.' )'}}</p>
                     <p></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
@@ -60,7 +61,7 @@
             <thead>
             <tr>
                 <th colspan="7 "  style="text-align:center;background-color: mediumspringgreen">
-                    <p> Completed </p>
+                    <p> Finished Work </p>
                 </th>
             </tr>
             </thead>
