@@ -13,6 +13,7 @@ use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\Status;
+use Modules\Production\Entities\Zone;
 
 class ProductionController extends Controller
 {
@@ -47,11 +48,7 @@ class ProductionController extends Controller
                     'building_id' => 'sometimes|required|exists:buildings,id'
                 ]);
 
-                if ($request->building_id){
-                    $released_at = Building::where('id',$request->building_id)->select('created_at');
-                }elseif($request->job_id){
-                   $released_at = Job::where('id',$request->job_id)->select('created_at');
-                }
+
                 /**********         get total piece count and weight in each status     **********/
                 $colsArray = [DB::raw('SUM(piece_marks.weight) As total_weight'), DB::raw("count(pieces.id) as pieces_count")];
                 $piecesQuery = DB::table('pieces')//, ,'left'
@@ -68,14 +65,17 @@ class ProductionController extends Controller
                     $piecesQuery->groupBy('building_id');
                     $piecesQuery->Where('building_id', $request->building_id);
                     $colsArray[] = 'building_id';
+                    $released_at = Building::where('id', $request->building_id)->pluck('created_at')->first()->toDateString();
                 } else if ($request->has('zone_id')) {
                     $piecesQuery->groupBy('zone_id');
                     $piecesQuery->Where('zone_id', $request->zone_id);
                     $colsArray[] = 'zone_id';
+                    $released_at = Zone::where('id', $request->zone_id)->pluck('created_at')->first()->toDateString();;
                 } else if ($request->has('job_id')) {
                     $piecesQuery->groupBy('job_id');
                     $piecesQuery->Where('job_id', $request->job_id);
                     $colsArray[] = 'job_id';
+                    $released_at = Job::where('id', $request->job_id)->pluck('created_at')->first()->toDateString();;
                 }
 
                 $total_pieces_count =$piecesQuery->count();
@@ -179,6 +179,7 @@ class ProductionController extends Controller
 
                 return response()->json(
                     [
+
                         'statuses' => $statuses,
                         'statuses_reject_count' => $statuses_rejected->sum('pieces_count'),
 
@@ -226,7 +227,6 @@ class ProductionController extends Controller
                         'total_fitup_welding_pieces_count' => $total_fitup_welding_pieces_count,
                         'total_galv_pieces_count' => $total_galv_pieces_count,
                         'total_paint_pieces_count' => $total_paint_pieces_count,
-
                         'released_at' => $released_at,
 
                     ]);
