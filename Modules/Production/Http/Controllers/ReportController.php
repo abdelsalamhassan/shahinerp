@@ -346,6 +346,7 @@ class ReportController extends Controller
         $rejectedTotalWeight = $statuses_rejected->sum('total_weight');
         $total_piece = $statuses->sum('pieces_count');
         $galvanized_pieces_count = $statuses_is_galv->sum('pieces_count');
+        $total_pro_pieces_weight =$piecesQuery->sum('weight');
 
        $pieces_report_array = [ 'preparationWeight' => $preparationQB->get()->sum('total_weight'),
            'fitUpWeight' => $fitupQB->get()->sum('total_weight'),
@@ -375,7 +376,7 @@ class ReportController extends Controller
            'deliveryQCQB' => $deliveryQCQB->count(),
        ];
 
-        return view('production::reports.summaryPieces',compact('statuses','total_pieces_count','total_fitup_welding_pieces_count','total_galv_pieces_count','total_paint_pieces_count','pieces_report_array'));
+        return view('production::reports.summaryPieces',compact('statuses','total_pieces_count','total_fitup_welding_pieces_count','total_galv_pieces_count','total_paint_pieces_count','total_pro_pieces_weight','pieces_report_array'));
     }
 
 
