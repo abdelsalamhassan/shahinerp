@@ -76,7 +76,7 @@
                                             <tr>
                                                 <th style="text-align: center">Progress</th>
                                                 <th style="text-align: center">Completed pieces</th>
-                                                <th style="text-align: center">Completed Weight</th>
+                                                <th style="text-align: center">Completed Weight (KG)</th>
                                             </tr>
                                             </thead>
                                             <tbody>
