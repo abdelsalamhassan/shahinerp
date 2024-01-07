@@ -17,12 +17,16 @@
     <div class="pills-struct vertical-pills mt-40 nav nav-tabs " id="myTab">
         <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left col-sm-2"
             @else class="nav nav-pills ver-nav-pills  pull-left col-sm-2" @endif  id="myTabs_10">
+            @if (!Auth::user()->hasPermission('QC Reports', 'Read'))
             <li class="active" role="presentation">
                 <a aria-expanded="true" class="nav-link active" data-toggle="tab" role="tab" id="qc_tab" href="#qc">QC Report</a>
             </li>
+            @endif
+           @if (!Auth::user()->hasPermission('Foremen Reports', 'Read'))
             <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="foremen_tab" class="nav-link" role="tab" href="#foremen" aria-expanded="false"> Foremen </a>
             </li>
+             @endif
             @if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read'))
             <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="pieces_summary_tab" class="nav-link" role="tab" href="#pieces_summary" aria-expanded="false"> Pieces </a>
@@ -32,6 +36,7 @@
         </ul>
         <div class="row">
             <div class="tab-content" id="myTabContent_10">
+                @if (!Auth::user()->hasPermission('QC Reports', 'Read'))
                 <div id="qc" class="tab-pane fade active in" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
@@ -136,6 +141,8 @@
                         </div>
                     </div>
                 </div>
+                @endif
+                    @if (!Auth::user()->hasPermission('Foremen Reports', 'Read'))
                 <div id="foremen" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
@@ -234,6 +241,7 @@
                         </div>
                     </div>
                 </div>
+                    @endif
               @if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read'))
                 <div id="pieces_summary" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
