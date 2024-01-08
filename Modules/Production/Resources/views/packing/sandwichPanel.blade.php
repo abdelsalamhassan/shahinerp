@@ -1,5 +1,5 @@
 
-<form action="{{route('packingSandwichPanel.saveSandwichPanel',$packing->id)}}" method="post" id="frmGetDvPieces">
+<form action="{{route('packingSandwichPanel.saveSandwichPanel',$packing->id)}}" method="post" >
     @csrf
     <div class="row">
         <div id="sandwich_select" class="col-md-8">
@@ -15,7 +15,7 @@
             </select>
         </div>
         <div class="form-group pt-30 col-md-2">
-            <button type="submit" id = "save_quantity" class="btn btn-primary btn-icon-anim">إضافة</button>
+            <button type="submit"  class="btn btn-primary btn-icon-anim">{{__('production::production.add')}}</button>
         </div>
     </div>
 
