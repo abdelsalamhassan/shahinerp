@@ -27,7 +27,7 @@ class PackingController extends Controller
 
     public function index()
     {
-        if ((!Auth::user()->hasPermission('Packing Piece', 'Read')) || (!Auth::user()->hasPermission('Packing Piece', 'Create'))) {
+        if ((!Auth::user()->hasPermission('Packing', 'Read')) || (!Auth::user()->hasPermission('Packing', 'Create'))) {
             abort(403);
         }
         $pageTitle   = 'Packing';
@@ -305,7 +305,7 @@ class PackingController extends Controller
         if ($packing->saved_at) {
             return back()->withErrors(['error_msg' => 'Can Not Add Item To Saved Packing']);
         }
-        $sp_exist = DB::table('sandwich_panel_packing')->where('item_id', $request->sp_item_id)->first();
+        $sp_exist = DB::table('sandwich_panel_packing')->where('item_id', $request->sp_item_id)->whereNull('deleted_at')->first();
         if ($sp_exist) {
             return back()->withErrors(['error_msg' => 'Item Already Exist']);
         }
@@ -324,9 +324,7 @@ class PackingController extends Controller
         if ( !Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
             abort(403);
         }
-        if ($packing->created_by != Auth()->id()) {
-            return back()->withErrors(['error' => ' you Cannot delete this item in this packing']);
-        } else if ($packing->saved_at) {
+        if ($packing->saved_at) {
             return back()->withErrors(['error' => 'you Cannot remove items from saved packing']);
         }
 
@@ -344,9 +342,7 @@ class PackingController extends Controller
         if ( !Auth::user()->hasPermission('Packing Sandwich Panel', 'Delete')) {
             abort(403);
         }
-        if ($packing->created_by != Auth()->id()) {
-            return back()->withErrors(['error' => ' you Cannot delete this item in this packing']);
-        } else if ($packing->saved_at) {
+         if ($packing->saved_at) {
             return back()->withErrors(['error' => 'you Cannot remove items from saved packing']);
         }
 

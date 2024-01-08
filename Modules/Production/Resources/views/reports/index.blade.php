@@ -160,16 +160,18 @@
                                         <form class="form-inline" method="post" action="{{route('report.foremen')}}">
                                             @csrf
                                             <div class="row">
-                                                <div class="col-sm-3">
+                                                <div class="col-sm-4">
                                                     <select name="foremen_id" class="select2 form-control">
                                                         <option value="all">All Foremen</option>
-                                                        @foreach($foremans as $foremen)
-                                                            <option value="{{$foremen->id}}">{{$foremen->name}}</option>
+                                                        @foreach ($foremans as $foreman)
+                                                            <option
+                                                                value="{{ $foreman->id }}" {{ old('foremen_id') == $foreman->id ? 'selected' : '' }}>
+                                                                {{ $foreman->name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
 
-                                                <div class='col-sm-3'>
+                                                <div class='col-sm-4'>
                                                     <div class="form-group">
                                                         <div class='input-group  datetimepicker1'>
                                                             <input type='text' name="start_date" class="form-control"
@@ -181,7 +183,21 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class='col-sm-3'>
+                                            </div>
+                                            <br>
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <select name="status_id" class="select2 form-control">
+                                                        <option value="all">All Status</option>
+                                                        @foreach($statuses as $status)
+                                                            <option value="{{$status->id}}">{{$status->name}}</option>
+                                                        @endforeach
+{{--                                                        <option value="preparation">Preparation Only</option>--}}
+{{--                                                        <option value="fitUp">Fit-Up Only</option>--}}
+                                                        <option value="return">Retrieve</option>
+                                                    </select>
+                                                </div>
+                                                <div class='col-sm-4'>
                                                     <div class="form-group">
                                                         <div class='input-group  datetimepicker1'>
                                                             <input type='text' name="end_date" class="form-control"
@@ -192,9 +208,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
-
-                                                <div class="col-sm-3">
+                                                <div class="col-sm-4">
                                                     <div class="form-group">
                                                         <button
                                                             class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
@@ -203,7 +217,7 @@
                                                         </button>
                                                     </div>
                                                 </div>
-
+                                            </div>
                                             <br/>
                                             <div class="row">
                                                 {{--                                                <div class='col-sm-12'>--}}
@@ -224,7 +238,6 @@
                                                 {{--                                                </div>--}}
                                             </div>
                                             <br>
-                                            </div>
                                         </form>
 
                                     </div>
