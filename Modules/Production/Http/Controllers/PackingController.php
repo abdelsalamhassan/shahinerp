@@ -27,7 +27,7 @@ class PackingController extends Controller
 
     public function index()
     {
-        if ((!Auth::user()->hasPermission('Packing Piece', 'Read')) || (!Auth::user()->hasPermission('Packing Piece', 'Create'))) {
+        if ((!Auth::user()->hasPermission('Packing', 'Read')) || (!Auth::user()->hasPermission('Packing', 'Create'))) {
             abort(403);
         }
         $pageTitle   = 'Packing';
