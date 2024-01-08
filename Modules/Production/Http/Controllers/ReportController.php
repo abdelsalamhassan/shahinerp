@@ -176,8 +176,44 @@ class ReportController extends Controller
             ->whereBetween('return_date', [$start_date, $end_date])
             ->get();
 
-        if ($request->foremen_id != 'all' )
-        {
+        if ($request->foremen_id != 'all' && $request->status_id != 'all'){
+            switch ($request->status_id){
+                case 1 :
+                    $pieces = $prepPiece->whereNotNull('preparation_date')->where('preparation_by', $request->foremen_id);
+                    break;
+                case 2 :
+                    $pieces = $fitUpPiece->whereNotNull('fit_up_date')->where('fit_up_by', $request->foremen_id);
+                    break;
+                case 3 :
+                    $pieces = $weldingPiece->whereNotNull('welding_date')->where('welding_by', $request->foremen_id);
+                    break;
+                case 4 :
+                    $galvanizationSendPiece = $galvanizationSendPiece->where(function($query) use ($request) {
+                        $query->whereNotNull('galvanize_send_date')->where('galvanize_send_by', $request->foremen_id);
+                    });
+                    $galvanizationReceivePiece = $galvanizationReceivePiece->where(function($query) use ($request) {
+                        $query->whereNotNull('galvanize_receive_date')->where('galvanize_receive_by', $request->foremen_id);
+                    });
+                   $pieces = $galvanizationSendPiece->concat($galvanizationReceivePiece);
+                    break;
+                case 5 :
+                    $pieces = $paintingPiece->whereNotNull('paint_date')->where('paint_by', $request->foremen_id);
+                    break;
+                case 6 :
+                    $pieces = $packingPiece->whereNotNull('packing_date')->where('packing_by', $request->foremen_id);
+                    break;
+                case 8 :
+                    $pieces = $shippingPiece->whereNotNull('shipping_date')->where('shipping_by', $request->foremen_id);
+                    break;
+                case 9 :
+                    $pieces = $deliveryPiece->whereNotNull('delivery_date')->where('delivery_by', $request->foremen_id);
+                    break;
+                case 'return' :
+                    $pieces = $returnPiece->whereNotNull('return_date')->where('return_by', $request->foremen_id);
+                    break;
+            }
+        }
+        else if ($request->foremen_id != 'all' && $request->status_id == 'all'){
             $prepPiece          = $prepPiece->where('preparation_by', $request->foremen_id);
             $fitUpPiece         = $fitUpPiece->where('fit_up_by', $request->foremen_id);
             $weldingPiece       = $weldingPiece->where('welding_by', $request->foremen_id);
@@ -189,12 +225,60 @@ class ReportController extends Controller
             });
             $paintingPiece      = $paintingPiece->where('paint_by', $request->foremen_id);
             $packingPiece       = $packingPiece->where('packing_by', $request->foremen_id);
-            $storingInPiece     = $storingInPiece->where('storing_in_by', $request->foremen_id);
-            $storingOutPiece    = $storingOutPiece->where('storing_out_by', $request->foremen_id);
+//            $storingInPiece     = $storingInPiece->where('storing_in_by', $request->foremen_id);
+//            $storingOutPiece    = $storingOutPiece->where('storing_out_by', $request->foremen_id);
             $shippingPiece      = $shippingPiece->where('shipping_by', $request->foremen_id);
             $deliveryPiece      = $deliveryPiece->where('delivery_by', $request->foremen_id);
             $returnPiece        = $returnPiece->where('return_by', $request->foremen_id);
+
+            $pieces = $prepPiece->concat($fitUpPiece)
+                ->concat($weldingPiece)
+                ->concat($galvanizationSendPiece)
+                ->concat($galvanizationReceivePiece)
+                ->concat($paintingPiece)
+                ->concat($packingPiece)
+                ->concat($shippingPiece)
+                ->concat($deliveryPiece)
+                ->concat($returnPiece);
         }
+        else if ($request->foremen_id == 'all' && $request->status_id != 'all'){
+            switch ($request->status_id){
+                case '1' :
+                    $pieces = $prepPiece->whereNotNull('preparation_date');
+                    break;
+                case '2' :
+                    $pieces = $fitUpPiece->whereNotNull('fit_up_date');
+                    break;
+                case '3' :
+                    $pieces = $weldingPiece->whereNotNull('welding_date');
+                    break;
+                case '4' :
+                    $galvanizationSendPiece = $galvanizationSendPiece->where(function($query) use ($request) {
+                        $query->wherewhereNotNull('galvanize_send_date');
+                    });
+                    $galvanizationReceivePiece = $galvanizationReceivePiece->where(function($query) use ($request) {
+                        $query->whereNotNull('galvanize_receive_date');
+                    });
+                    $pieces = $galvanizationSendPiece->concat($galvanizationReceivePiece);
+                    break;
+                case '5' :
+                    $pieces = $paintingPiece->whereNotNull('paint_date');
+                    break;
+                case '6' :
+                    $pieces = $packingPiece->whereNotNull('packing_date');
+                    break;
+                case '8' :
+                    $pieces = $shippingPiece->whereNotNull('shipping_date');
+                    break;
+                case '9' :
+                    $pieces = $deliveryPiece->whereNotNull('delivery_date');
+                    break;
+                case 'return' :
+                    $pieces = $returnPiece->whereNotNull('return_date');
+                    break;
+            }
+        }
+        else if ($request->foremen_id == 'all' && $request->status_id == 'all'){
             $pieces = $prepPiece->concat($fitUpPiece)
                 ->concat($weldingPiece)
                 ->concat($galvanizationSendPiece)
@@ -206,6 +290,8 @@ class ReportController extends Controller
                 ->concat($shippingPiece)
                 ->concat($deliveryPiece)
                 ->concat($returnPiece);
+        }
+
 
         $totalWeight = collect($pieces)->sum(function ($piece) {
             return $piece['mark']['weight'];
