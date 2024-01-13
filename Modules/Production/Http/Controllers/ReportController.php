@@ -459,7 +459,18 @@ class ReportController extends Controller
 
         $colsArray = [DB::raw('SUM(piece_marks.weight) As total_weight'), DB::raw("count(pieces.id) as pieces_count")];
         $piecesQuery = DB::table('pieces')//, ,'left'
-            ->select('piece_marks.*',
+            ->join('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
+            ->join('buildings', 'buildings.id', '=', 'piece_marks.building_id')
+            ->join('zones', 'zones.id', '=', 'buildings.zone_id')
+            ->join('jobs', 'jobs.id', '=', 'zones.job_id')
+            ->join('profile_names', 'piece_marks.profile_name_id', '=', 'profile_names.id')
+            ->join('profile_sizes', 'piece_marks.profile_size_id', '=', 'profile_sizes.id')
+            ->join('lengths', 'piece_marks.length_id', '=', 'lengths.id')
+            ->whereNull('pieces.deleted_at')
+            ->whereNull('piece_marks.deleted_at')
+            ->whereNull('buildings.deleted_at')
+            ->whereNull('zones.deleted_at')
+            ->whereNull('jobs.deleted_at')->select('piece_marks.*',
             'profile_names.name AS profile_name', 'profile_sizes.name AS profile_size', 'lengths.value AS length_value',
             DB::raw('COUNT(pieces.id) AS pieces_count'),
             DB::raw('SUM(piece_marks.weight) AS total_weight'),
@@ -489,20 +500,7 @@ class ReportController extends Controller
 
             DB::raw('CASE WHEN pieces.delivery_qc_date IS NOT NULL THEN COUNT(pieces.id) ELSE "0" END AS complete_delivery_count'),
             DB::raw('CASE WHEN pieces.delivery_qc_date IS NOT NULL THEN SUM(piece_marks.weight) ELSE "0" END AS complete_delivery_weight')
-        )
-        ->join('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
-            ->join('buildings', 'buildings.id', '=', 'piece_marks.building_id')
-            ->join('zones', 'zones.id', '=', 'buildings.zone_id')
-            ->join('jobs', 'jobs.id', '=', 'zones.job_id')
-            ->join('profile_names', 'piece_marks.profile_name_id', '=', 'profile_names.id')
-            ->join('profile_sizes', 'piece_marks.profile_size_id', '=', 'profile_sizes.id')
-            ->join('lengths', 'piece_marks.length_id', '=', 'lengths.id')
-            ->whereNull('pieces.deleted_at')
-            ->whereNull('piece_marks.deleted_at')
-            ->whereNull('buildings.deleted_at')
-            ->whereNull('zones.deleted_at')
-            ->whereNull('jobs.deleted_at')
-           /* ->groupBy('piece_marks.id')*/;
+        )/* ->groupBy('piece_marks.id')*/;
 
 
         $colsArray = $this->getArr($request, $piecesQuery, $colsArray);
@@ -568,7 +566,6 @@ class ReportController extends Controller
             ->select($colsArray);
 
         $preparationQB = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
-        $preparationQCQB = (clone $acceptedPieces)->where('status_id', 1)->whereNotNull('preparation_date')->whereNull('preparation_qc_date')->select($colsArray);
         $fitupQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 2)->select($colsArray);
         $weldingQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 3)->select($colsArray);
         $galvanizedQB = (clone $acceptedPieces)->where('is_galvanized', 1)/*->orWhere('is_preGalvanized', 1)*/->where('status_id', '>', 4)->select($colsArray);
@@ -588,28 +585,6 @@ class ReportController extends Controller
         $paintWeight = $paintQB->get()->sum('total_weight');
         $deliveryWeight = $deliveryQB->get()->sum('total_weight');
 
-        $pieces_report_array = [
-            'preparationWeight' => $preparationQB->get()->sum('total_weight'),
-            'fitUpWeight' => $fitupQB->get()->sum('total_weight'),
-            'weldingWeight' => $weldingQB->get()->sum('total_weight'),
-            'galvanizedWeight' => $galvanizedQB->get()->sum('total_weight'),
-            'paintWeight' => $paintQB->get()->sum('total_weight'),
-            'packingWeight' => $packingQB->get()->sum('total_weight'),
-            'shippingWeight' => $shippingQB->get()->sum('total_weight'),
-            'deliveryWeight' => $deliveryQB->get()->sum('total_weight'),
-            'rejectedWeight' => $rejectedTotalWeight,
-            'rejectedTotalWeight' => $rejectedTotalWeight,
-            'Preparation' => ($preparationQB->count() * 100) / $total_piece,
-            'preparationQB' => $preparationQB->count(),
-            'preparationQCQB' => $preparationQCQB->count(),
-            'fitupQB' => $fitupQB->count(),
-            'weldingQB' => $weldingQB->count(),
-            'galvanizedQB' => $galvanizedQB->count(),
-            'paintQB' => $paintQB->count(),
-            'packingQB' => $packingQB->count(),
-            'shippingQB' => $shippingQB->count(),
-            'deliveryQB' => $deliveryQB->count(),
-        ];
 
         $buildingName = '';
         $release_date = '';

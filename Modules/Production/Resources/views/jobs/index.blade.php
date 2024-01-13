@@ -28,6 +28,7 @@
                                         <th>id</th>
                                         <th>{{__('production::production.Job Name')}}</th>
                                         <th>{{__('production::production.Customer Name')}}</th>
+                                        <th>{{__('Notes')}}</th>
                                         <th>{{__('production::production.Created by')}}</th>
                                         <th>{{__('production::production.Created Time')}}</th>
                                         <th>{{__('production::production.OPTIONS')}}</th>
@@ -63,39 +64,48 @@
                     </tr>
                 </table>
             </div>
-            <div  class="modal-body">
-              <form id="jobForm" method="POST" role="form">
-                  @csrf
-                  <input type="hidden" name="jobId" id="jobId" class="form-control"
-                  value="0">
-                  <div style="width: 500px !important;" class="form-group col-md-4">
+              <div class="modal-body">
+                  <form id="jobForm" method="POST" role="form">
+                      @csrf
+                      <input type="hidden" name="jobId" id="jobId" class="form-control"
+                             value="0">
+                      <div style="width: 500px !important;" class="form-group col-md-12">
 
-                    <label class="control-label mb-10 text-left">{{__('production::production.Select Project')}}</label>
+                          <label
+                              class="control-label mb-10 text-left">{{__('production::production.Select Project')}}</label>
 
-                    <select name="project_id" id="project_id" class="optional" required style="width: 100% !important;">
-                        <option value=""></option>
-                        @forelse($contracts as $contract)
+                          <select name="project_id" id="project_id" class="optional" required
+                                  style="width: 100% !important;">
+                              <option value=""></option>
+                              @forelse($contracts as $contract)
 
-                            <option value="{{$contract->ContractID}}"
+                                  <option value="{{$contract->ContractID}}"
 
-                                    @if($contract->ContractID == old('contract_id'))
+                                          @if($contract->ContractID == old('contract_id'))
 
-                                        selected
-                                    @endif>
+                                              selected
+                                      @endif>
 
-                                {{ $contract->Name }}
+                                      {{ $contract->Name }}
 
-                                @if($contract->customer)
+                                      @if($contract->customer)
 
-                                    - {{$contract->customer->Name}}
-                                @endif
-                            </option>
-                        @empty
-                        @endforelse
-                    </select>
-                </div>
-              </form>
-            </div>
+                                          - {{$contract->customer->Name}}
+                                      @endif
+                                  </option>
+                              @empty
+                              @endforelse
+                          </select>
+                      </div>
+                      <div>
+                          <div class="form-group col-md-12">
+                              <label class="control-label mb-10 text-left" for="project_notes">Project Note</label>
+                              <textarea name="project_notes" id="project_notes" class="form-control"
+                                        placeholder="Notes"></textarea>
+                          </div>
+                      </div>
+                  </form>
+              </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc;width: 90px;height: 50px;" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
               <button id="saveJob" type="submit" form="jobForm" style="width: 90px;height: 50px;" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
@@ -109,10 +119,6 @@
 @section('addCustomScripts')
     <script>
 
-    function resetForm(){
-            $("#jobForm")[0].reset();
-            $('#project_id').trigger('change');
-        }
 
       $(document).ready(function(){
        //Yajra Table
@@ -177,6 +183,7 @@
                {data: 'id', name: 'id', visible: false},
                {data: 'contract.Name', name: 'contract.Name'},
                {data: 'contract.customer.Name', name: 'contract.customer.Name'},
+               {data: 'project_notes', name: 'project_notes'},
                {data: 'user.name', name: 'user.name'},
                {data: 'created_at', name: 'created_at'},
                {data: 'tbl_options', name: 'tbl_options'}
@@ -203,6 +210,7 @@
                     success: function (data) {
                         $('input#jobId').val(data.id);
                         $('select#project_id').val(data.project_id).trigger('change',{jobID:data.project_id});
+                        $('textarea#project_notes').val(data.project_notes);
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
@@ -226,9 +234,10 @@
             type: 'post',
             url : (!isNaN(jobId)) && jobId > 0 ? '{{ route('jobs.update')}}' : "{{ route('jobs.store') }}" ,
             data: {
-                '_token'       : "{{csrf_token()}}" ,
-                'id'           : $("input[name = 'jobId']").val(),
-                'project_id'   : $("select[name = 'project_id']").val(),
+                '_token'        : "{{csrf_token()}}" ,
+                'id'            : $("input[name = 'jobId']").val(),
+                'project_id'    : $("select[name = 'project_id']").val(),
+                'project_notes' : $("textarea[name = 'project_notes']").val(),
             },
             success: function(data){
                   if (data.success) {
@@ -347,6 +356,11 @@
 
       })
 
-
+      function resetForm() {
+          $("#jobForm")[0].reset();
+          $('input#jobId').val('');
+          $('select#project_id').val('').trigger('change');
+          $('textarea#project_notes').val('');
+      }
    </script>
 @endsection
