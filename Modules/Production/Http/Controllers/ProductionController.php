@@ -70,12 +70,12 @@ class ProductionController extends Controller
                     $piecesQuery->groupBy('zone_id');
                     $piecesQuery->Where('zone_id', $request->zone_id);
                     $colsArray[] = 'zone_id';
-                    $released_at = Zone::where('id', $request->zone_id)->pluck('created_at')->first()->toDateString();;
+                    $released_at = Zone::where('id', $request->zone_id)->pluck('created_at')->first()->toDateString();
                 } else if ($request->has('job_id')) {
                     $piecesQuery->groupBy('job_id');
                     $piecesQuery->Where('job_id', $request->job_id);
                     $colsArray[] = 'job_id';
-                    $released_at = Job::where('id', $request->job_id)->pluck('created_at')->first()->toDateString();;
+                    $released_at = Job::where('id', $request->job_id)->pluck('created_at')->first()->toDateString();
                 }
 
                 $total_pieces_count =$piecesQuery->count();
