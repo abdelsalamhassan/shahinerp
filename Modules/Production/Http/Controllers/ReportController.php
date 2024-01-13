@@ -452,7 +452,7 @@ class ReportController extends Controller
 
     public function piecesSummaryDetailsReport(Request $request , $jobId=null )
     {
-        dd('Coming Soon...');
+//        dd('Coming Soon...');
         if (!Auth::user()->hasPermission('Pieces Summary Details Reports', 'Read')) {
             abort(403);
         }
@@ -626,7 +626,9 @@ class ReportController extends Controller
            $buildingName = '';
             $release_date = Job::where('id', $request->job_id)->pluck('created_at')->first()->toDateString();
         }
-        if ($request->export_xls) {
+
+        if ($request->exportSummary_xls) {
+//            dd('Welcome to Excel');
             $fitupTotalBAL =0 ;
             $weldingTotalBAL = 0;
             $paintTotalBAL = 0;

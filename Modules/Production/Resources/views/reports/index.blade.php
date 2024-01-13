@@ -24,11 +24,11 @@
                 <a data-toggle="tab" id="foremen_tab" class="nav-link" role="tab" href="#foremen" aria-expanded="false"> Foremen </a>
             </li>
 {{--            @if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read'))--}}
+{{--            <li role="presentation" class="nav-item">--}}
+{{--                <a data-toggle="tab" id="pieces_summary_tab" class="nav-link" role="tab" href="#pieces_summary" aria-expanded="false"> Pieces </a>--}}
+{{--            </li>--}}
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="pieces_summary_tab" class="nav-link" role="tab" href="#pieces_summary" aria-expanded="false"> Pieces </a>
-            </li>
-            <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="pieces_summary_details_tab" class="nav-link" role="tab" href="#pieces_summary_details" aria-expanded="false"> Pieces Summary Details </a>
+                <a data-toggle="tab" id="pieces_summary_details_tab" class="nav-link" role="tab" href="#pieces_summary_details" aria-expanded="false"> Pieces Summary </a>
             </li>
 {{--            @endif--}}
 
@@ -434,24 +434,27 @@
                                             </div>
                                             <br>
                                             <br>
-                                            <div class="row">
+                                            <div class="row text-center">
 
-{{--                                                <div class="form-group  col-md-3">--}}
-{{--                                                    <div class="checkbox checkbox-success">--}}
-{{--                                                        <input id="checkbox3" type="checkbox" name="export_xls">--}}
-{{--                                                        <label for="checkbox3">--}}
-{{--                                                                    <span class="fa fa-file-excel-o"--}}
-{{--                                                                          style="font-size: larger;color: chocolate">--}}
-{{--                                                                        {{__('maintenance::maintenance.excel')}}--}}
-{{--                                                                    </span>--}}
-{{--                                                        </label>--}}
-{{--                                                    </div>--}}
-{{--                                                </div>--}}
 
-                                                <div class="form-group col-md-3">
+                                                <div class='col-sm-2 '>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-success">
+                                                            <input id="piecesSummary" type="checkbox" name="exportSummary_xls">
+                                                            <label for="piecesSummary">
+                                                                    <span class="fa fa-file-excel-o" style="font-size: larger;color: chocolate">
+                                                                        {{__('maintenance::maintenance.excel')}}
+                                                                    </span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group col-md-4 ">
                                                     <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim ">
-                                                        <span class="btn-text"> Pieces Summary</span>
                                                         <span class="fa fa-file-text"></span>
+                                                        <span class="btn-text"> Pieces Summary</span>
+
                                                     </button>
                                                 </div>
                                             </div>
