@@ -480,7 +480,6 @@ class ReportController extends Controller
 
             DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_fitup = 1 THEN piece_marks.weight END) END AS total_need_fitup_weight'),
 
-
             DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE COUNT(CASE WHEN piece_marks.is_fitup = 1 AND pieces.fit_up_qc_date IS NOT NULL THEN pieces.id END) END AS complete_fitup_count'),
             DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_fitup = 1 AND pieces.fit_up_qc_date IS NOT NULL THEN piece_marks.weight END) END AS complete_fitup_weight'),
 
