@@ -741,9 +741,9 @@ class ReportController extends Controller
         return (Collection::make($exported_data))->downloadExcel('markReport.xlsx');
         }
 
-        dd($piecesGroupByMarkQuery , $qbuilder->get());
+//        dd($piecesGroupByMarkQuery , $qbuilder->get());
 
-        return view('production::reports.summaryDetails',compact('piecesGroupByMarkQuery'));
+        return view('production::reports.summaryDetails',compact('piecesGroupByMarkQuery','total_pro_pieces_weight','fitUpWeight','weldingWeight','paintWeight','deliveryWeight'));
 
 
     }
