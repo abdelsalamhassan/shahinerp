@@ -474,8 +474,12 @@ class ReportController extends Controller
             'profile_names.name AS profile_name', 'profile_sizes.name AS profile_size', 'lengths.value AS length_value',
             DB::raw('COUNT(pieces.id) AS pieces_count'),
             DB::raw('SUM(piece_marks.weight) AS total_weight'),
+
             DB::raw('CASE WHEN pieces.preparation_date IS NOT NULL THEN COUNT(pieces.id) ELSE "0" END AS complete_prep_count'),
             DB::raw('CASE WHEN pieces.preparation_date IS NOT NULL THEN SUM(piece_marks.weight) ELSE "0" END AS complete_prep_weight'),
+
+            DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_fitup = 1 THEN piece_marks.weight END) END AS total_need_fitup_weight'),
+
 
             DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE COUNT(CASE WHEN piece_marks.is_fitup = 1 AND pieces.fit_up_qc_date IS NOT NULL THEN pieces.id END) END AS complete_fitup_count'),
             DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_fitup = 1 AND pieces.fit_up_qc_date IS NOT NULL THEN piece_marks.weight END) END AS complete_fitup_weight'),
@@ -483,14 +487,17 @@ class ReportController extends Controller
             DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE COUNT(CASE WHEN piece_marks.is_fitup = 1 AND pieces.welding_qc_date IS NOT NULL THEN pieces.id END) END AS complete_welding_count'),
             DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_fitup = 1 AND pieces.welding_qc_date IS NOT NULL THEN piece_marks.weight END) END AS complete_welding_weight'),
 
+            DB::raw('CASE WHEN piece_marks.is_galvanized = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_galvanized = 1
+             THEN piece_marks.weight END) END AS complete_need_galvanization_weight'),
+
             DB::raw('CASE WHEN piece_marks.is_galvanized = 0 THEN "" ELSE COUNT(CASE WHEN piece_marks.is_galvanized = 1
             AND pieces.galvanize_send_qc_date IS NOT NULL AND pieces.galvanize_receive_qc_date IS NOT NULL THEN pieces.id END) END AS complete_galvanization_count'),
-
             DB::raw('CASE WHEN piece_marks.is_galvanized = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_galvanized = 1
             AND pieces.galvanize_send_qc_date IS NOT NULL AND pieces.galvanize_receive_qc_date IS NOT NULL THEN piece_marks.weight END) END AS complete_galvanization_weight'),
 
             DB::raw('CASE WHEN piece_marks.is_painted = 0 THEN "" ELSE COUNT(CASE WHEN piece_marks.is_painted = 1 AND pieces.paint_qc_date IS NOT NULL THEN pieces.id END) END AS complete_paint_count'),
             DB::raw('CASE WHEN piece_marks.is_painted = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_painted = 1 AND pieces.paint_qc_date IS NOT NULL THEN piece_marks.weight END) END AS complete_paint_weight'),
+            DB::raw('CASE WHEN piece_marks.is_painted = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_painted = 1  THEN piece_marks.weight END) END AS total_need_paint_weight'),
 
             DB::raw('CASE WHEN pieces.packing_date IS NOT NULL THEN COUNT(pieces.id) ELSE "0" END AS complete_packing_count'),
             DB::raw('CASE WHEN pieces.packing_date IS NOT NULL THEN SUM(piece_marks.weight) ELSE "0" END AS complete_packing_weight'),
@@ -508,6 +515,9 @@ class ReportController extends Controller
         $piecesGroupByMarkQuery = (clone $piecesQuery)->groupBy('piece_marks.id')->get();
 
         $total_pieces_count =(clone$piecesQuery)->count();
+        $total_fitup_welding_pieces_weight =(clone $piecesQuery)->where('is_fitup', true)->get()->sum('total_weight');
+        $total_galv_pieces_weight =(clone $piecesQuery)->where('is_galvanized', true)->get()->sum('total_weight');
+        $total_paint_pieces_weight =(clone $piecesQuery)->where('is_painted', true)->get()->sum('total_weight');
 
         $acceptedPieces = (clone $piecesQuery)
             ->where(function ($q) {
@@ -588,7 +598,7 @@ class ReportController extends Controller
 
         $buildingName = '';
         $release_date = '';
-        $projectName =Job::where('id', $request->job_id)->with(['contract.customer',])->first();
+        $projectName =Job::where('id', $request->job_id)->with('contract.customer')->first();
        if ($request->building_id) {
            $release_date = Building::where('id', $request->building_id)->pluck('created_at')->first()->toDateString();
            $building = Building::where('id', $request->building_id)->select('name')->first();
@@ -743,7 +753,11 @@ class ReportController extends Controller
 
 //        dd($piecesGroupByMarkQuery , $qbuilder->get());
 
-        return view('production::reports.summaryDetails',compact('piecesGroupByMarkQuery','total_pro_pieces_weight','fitUpWeight','weldingWeight','paintWeight','deliveryWeight'));
+        return view('production::reports.summaryDetails',compact('piecesGroupByMarkQuery',
+            'total_pro_pieces_weight','total_pieces_count',
+                       'fitUpWeight','weldingWeight','paintWeight','deliveryWeight',
+                       'release_date','buildingName','projectName',
+                      'total_fitup_welding_pieces_weight','total_galv_pieces_weight','total_paint_pieces_weight'));
 
 
     }

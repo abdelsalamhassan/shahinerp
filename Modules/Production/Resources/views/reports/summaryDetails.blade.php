@@ -26,19 +26,19 @@
 <table align="left" class="inventory address_table">
     <tr>
         <th style="width:100px;"><span>CLIENT</span></th>
-        <td><span>MARAMER CONTRACTING COMPANY</span></td>
+        <td><span>{{$projectName->contract->customer->Name}}</span></td>
         <th><span>DATE</span></th>
-        <td><span>11/07/2023</span></td>
+        <td><span>{{$release_date}}</span></td>
     </tr>
     <tr>
         <th><span>JOB NO.</span></th>
-        <td><span>109230484</span></td>
+        <td><span>{{$projectName->contract->Name}}</span></td>
         <th><span>REVISION</span></th>
-        <td><span>00</span></td>
+        <td><span></span></td>
     </tr>
     <tr>
         <th><span>PROJECT</span></th>
-        <td><span>PUMP ROOM</span></td>
+        <td><span>{{$buildingName}}</span></td>
         <th><span>DETAILER</span></th>
         <td><span>AMI</span></td>
     </tr>
@@ -49,15 +49,18 @@
         <thead>
         <tr>
             <th style="width:40px;"><span>MARK</span></th>
-            <th style="width:20px;"><span>QTY</span></th>
+            <th style="width:35px;"><span>QTY</span></th>
             <th style="width:100px;"><span>NAME</span></th>
             <th style="width:100px;"><span>PROFILE</span></th>
             <th style="width:40px;"><span>LENGTH<br/>(mm)</span></th>
             <th style="width:30px;"><span>AREA<br/>(m2)</span></th>
             <th style="width:70px;"><span>WT(KG)</span></th>
             <th style="width:60px;"><span>FITUP<br/>KG</span></th>
+{{--            <th style="width:60px;"><span>BAL<br/>KG</span></th>--}}
             <th style="width:60px;"><span>WELDING<br/>KG</span></th>
+{{--            <th style="width:60px;"><span>BAL<br/>KG</span></th>--}}
             <th style="width:60px;"><span>PAINT<br/>KG</span></th>
+{{--            <th style="width:60px;"><span>BAL<br/>KG</span></th>--}}
             <th style="width:60px;" ><span>DELIVERY<br/>KG</span></th>
         </tr>
         </thead>
@@ -72,7 +75,9 @@
                 <td><span>{{$mark->area}}</span></td>
                 <td><span>{{$mark->total_weight}}</span></td>
                 <td><span>{{$mark->complete_fitup_weight}}</span></td>
+{{--                <td><span>{{ floatval($mark->total_fitup_weight) - floatval($mark->complete_fitup_weight) }}</span></td>--}}
                 <td><span>{{$mark->complete_welding_weight}}</span></td>
+{{--                <td><span>{{floatval($mark->total_fitup_weight) - floatval($mark->complete_welding_weight)}}</span></td>--}}
                 <td><span>{{$mark->complete_paint_weight}}</span></td>
                 <td><span>{{$mark->complete_delivery_weight}}</span></td>
             </tr>
@@ -81,7 +86,7 @@
         <tfoot>
         <tr>
             <td colspan="1">TOTAL</td>
-            <td colspan="1">180</td>
+            <td colspan="1">{{$total_pieces_count}}</td>
             <td colspan="4"></td>
             <td colspan="1">{{$total_pro_pieces_weight}}</td>
             <td colspan="1">{{$fitUpWeight}}</td>
@@ -94,7 +99,7 @@
 </article>
 <footer>
     <address style="float:right;margin-right:0px;">
-        <img alt="" style="margin: 0 auto;width: 8.5in;" src="footer.png" />
+        <img alt="" style="margin: 0 auto;width: 8.5in;" src="{{asset("img/reports/footer.png")}}" />
     </address>
 </footer>
 </body>

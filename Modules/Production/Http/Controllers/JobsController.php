@@ -169,7 +169,7 @@ class JobsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been updated successfully'),
+                    'message'   => __('Job has been updated successfully'),
                 ],200);
             }else{
                 return response()->json([
@@ -184,7 +184,7 @@ class JobsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
                 'message'   => __('production::production.Updating has been failed'),
             ],500);
         }
