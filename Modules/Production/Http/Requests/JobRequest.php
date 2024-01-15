@@ -17,8 +17,9 @@ class JobRequest extends FormRequest
             'project_id'=>[
                 'required',
                 'exists:Contract,ContractID'
-            ]
-            
+            ],
+            'project_notes' => 'string|nullable'
+
         ];
     }
 
