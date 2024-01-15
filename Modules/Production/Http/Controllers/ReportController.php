@@ -452,7 +452,7 @@ class ReportController extends Controller
 
     public function piecesSummaryDetailsReport(Request $request , $jobId=null )
     {
-//        dd('Coming Soon...');
+        dd('Coming Soon...');
         if (!Auth::user()->hasPermission('Pieces Summary Details Reports', 'Read')) {
             abort(403);
         }
