@@ -437,18 +437,18 @@
                                             <div class="row text-center">
 
 
-                                                <div class='col-sm-2 '>
-                                                    <div class="form-group">
-                                                        <div class="checkbox checkbox-success">
-                                                            <input id="piecesSummary" type="checkbox" name="exportSummary_xls">
-                                                            <label for="piecesSummary">
-                                                                    <span class="fa fa-file-excel-o" style="font-size: larger;color: chocolate">
-                                                                        {{__('maintenance::maintenance.excel')}}
-                                                                    </span>
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </div>
+{{--                                                <div class='col-sm-2 '>--}}
+{{--                                                    <div class="form-group">--}}
+{{--                                                        <div class="checkbox checkbox-success">--}}
+{{--                                                            <input id="piecesSummary" type="checkbox" name="exportSummary_xls">--}}
+{{--                                                            <label for="piecesSummary">--}}
+{{--                                                                    <span class="fa fa-file-excel-o" style="font-size: larger;color: chocolate">--}}
+{{--                                                                        {{__('maintenance::maintenance.excel')}}--}}
+{{--                                                                    </span>--}}
+{{--                                                            </label>--}}
+{{--                                                        </div>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
 
                                                 <div class="form-group col-md-4 ">
                                                     <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim ">
