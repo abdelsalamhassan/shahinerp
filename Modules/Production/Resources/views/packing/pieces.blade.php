@@ -472,8 +472,6 @@
                 </div>
             </div>
 
-
-
             <!-- //DataTable Save packing Row-->
             <div class="row">
                 <div class="col-sm-12">
@@ -483,12 +481,11 @@
                                 {{--   Save Packing Items --}}
                                 @if(!$packing->saved_at )
                                     @if(
-                                        Auth::user()->hasPermission('Packing Piece', 'Create') ||
+                                        Auth::user()->hasPermission('Packing', 'Create') ||
                                         Auth::user()->hasPermission('Packing Accessory', 'Create') ||
                                         Auth::user()->hasPermission('Packing Sandwich Panel', 'Create')
                                     )
-                                    <form action="{{route('packing.savePacking' , $packing->id)}}" method="post"
-                                          id="frmGetDvPieces">
+                                    <form action="{{route('packing.savePacking' , $packing->id)}}" method="post">
                                         @csrf
                                         <div class="row">
                                             <div class="col-md-3"></div>
@@ -797,15 +794,15 @@
 
             });
 
-            $('body').on('click', 'button.btn_packing_qc', function () {
-                let actionType = 'packing';
-                let piece_id = $(this).data('piece_id');
-                $('input#inscpect_piece_id').val(piece_id);
-                $('input#inscpect_action').val(actionType);
-                $('div#piece_qc_inspection_modal').modal();
-            });
+            // $('body').on('click', 'button.btn_packing_qc', function () {
+            //     let actionType = 'packing';
+            //     let piece_id = $(this).data('piece_id');
+            //     $('input#inscpect_piece_id').val(piece_id);
+            //     $('input#inscpect_action').val(actionType);
+            //     $('div#piece_qc_inspection_modal').modal();
+            // });
 
-            $('body').on('click', 'button.btn_accessory_qc', function () {
+           /* $('body').on('click', 'button.btn_accessory_qc', function () {
                 let actionType = 'packing';
                 let accessory_id = $(this).data('accessory_id');
                 $('input#inscpect_item_id').val(accessory_id);
@@ -815,9 +812,9 @@
                     $('button#btn_submit_accessory_inspect_action').removeClass('Sandwich_Pack_QC');
                 }
                 $('button#btn_submit_accessory_inspect_action').addClass('Accessory_Pack_QC');
-            });
+            });*/
 
-            $('body').on('click', 'button.btn_sandwich_qc', function () {
+          /*    $('body').on('click', 'button.btn_sandwich_qc', function () {
                 let actionType = 'packing';
                 let sandwich_id = $(this).data('sandwich_id');
                 $('input#inscpect_item_id').val(sandwich_id);
@@ -827,7 +824,7 @@
                     $('button#btn_submit_accessory_inspect_action').removeClass('Accessory_Pack_QC');
                 }
                 $('button#btn_submit_accessory_inspect_action').addClass('Sandwich_Pack_QC');
-            });
+            });*/
 
             $('button#btn_submit_accessory_inspect_action').click(function () {
                 let dataObj = {
@@ -918,13 +915,13 @@
                 });
             });
 
-            $('body').on('click', 'button.btn_storing_qc', function () {
-                let actionType = 'storing';
-                let packing_id = $(this).data('packing_id');
-                $('input#inscpect_packing_id').val(packing_id);
-                $('input#packing_inscpect_action').val(actionType);
-                $('div#packing_qc_inspection_modal').modal();
-            });
+            // $('body').on('click', 'button.btn_storing_qc', function () {
+            //     let actionType = 'storing';
+            //     let packing_id = $(this).data('packing_id');
+            //     $('input#inscpect_packing_id').val(packing_id);
+            //     $('input#packing_inscpect_action').val(actionType);
+            //     $('div#packing_qc_inspection_modal').modal();
+            // });
 
             $('button#btn_submit_packing_inspect_action').click(function () {
                 let dataObj = {

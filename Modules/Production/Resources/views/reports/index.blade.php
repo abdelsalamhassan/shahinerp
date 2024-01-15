@@ -24,8 +24,11 @@
                 <a data-toggle="tab" id="foremen_tab" class="nav-link" role="tab" href="#foremen" aria-expanded="false"> Foremen </a>
             </li>
 {{--            @if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read'))--}}
+{{--            <li role="presentation" class="nav-item">--}}
+{{--                <a data-toggle="tab" id="pieces_summary_tab" class="nav-link" role="tab" href="#pieces_summary" aria-expanded="false"> Pieces </a>--}}
+{{--            </li>--}}
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="pieces_summary_tab" class="nav-link" role="tab" href="#pieces_summary" aria-expanded="false"> Pieces </a>
+                <a data-toggle="tab" id="pieces_summary_details_tab" class="nav-link" role="tab" href="#pieces_summary_details" aria-expanded="false"> Pieces Summary </a>
             </li>
 {{--            @endif--}}
 
@@ -248,12 +251,120 @@
                     </div>
                 </div>
 {{--              @if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read'))--}}
-                <div id="pieces_summary" class="tab-pane fade" role="tabpanel">
+{{--                <div id="pieces_summary" class="tab-pane fade" role="tabpanel">--}}
+{{--                    <div class="col-md-12">--}}
+{{--                        <div class="panel panel-default border-panel card-view">--}}
+{{--                            <div class="panel-heading">--}}
+{{--                                <div class="pull-left">--}}
+{{--                                    <h6 class="panel-title txt-dark"> Pieces Summary </h6>--}}
+{{--                                </div>--}}
+{{--                                <div class="pull-right">--}}
+{{--                                    <a class="pull-left inline-block mr-15" data-toggle="" href=""--}}
+{{--                                       aria-expanded="true">--}}
+{{--                                        <i class="zmdi zmdi-chevron-down"></i>--}}
+{{--                                        <i class="zmdi zmdi-chevron-up"></i>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
+{{--                                <div class="clearfix"></div>--}}
+
+{{--                            </div>--}}
+{{--                            <br>--}}
+{{--                            <div class="panel-wrapper " id="">--}}
+{{--                                <div class="panel-body">--}}
+{{--                                    <div align="center">--}}
+{{--                                        <form class="form-inline" method="post" action="{{route('report.pieces')}}">--}}
+{{--                                            @csrf--}}
+{{--                                            <div class="row">--}}
+{{--                                                <div class="form-group col-md-3">--}}
+{{--                                                    <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>--}}
+{{--                                                    <select name="job_id" id="job_id" class="optional" required>--}}
+{{--                                                        <option value=""></option>--}}
+{{--                                                        @forelse($jobs as $job)--}}
+{{--                                                            <option value="{{$job->id}}">{{$job->contract->Name}}</option>--}}
+{{--                                                        @empty--}}
+{{--                                                        @endforelse--}}
+{{--                                                    </select>--}}
+{{--                                                </div>--}}
+{{--                                                <div class="form-group col-md-3">--}}
+{{--                                                    <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>--}}
+{{--                                                    <select name="zone_id" id="zone_id" class="optional" >--}}
+{{--                                                        <option value=""></option>--}}
+{{--                                                    </select>--}}
+{{--                                                </div>--}}
+{{--                                                <div class="form-group  col-md-3">--}}
+{{--                                                    <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>--}}
+{{--                                                    <select name="building_id" id="building_id" class="optional" >--}}
+{{--                                                        <option value=""></option>--}}
+{{--                                                    </select>--}}
+{{--                                                </div>--}}
+
+{{--                                                <div class="form-group  col-md-3">--}}
+{{--                                                    <label class="control-label mb-10 text-left">{{__('Mark Name')}}</label>--}}
+{{--                                                    <select name="mark_id" id="mark_id" class="optional" >--}}
+{{--                                                        <option value=""></option>--}}
+{{--                                                    </select>--}}
+{{--                                                </div>--}}
+{{--                                                <div class='form-group  col-md-3'>--}}
+
+{{--                                                    <div class='input-group  datetimepicker1'>--}}
+{{--                                                        <label class="control-label mb-10 text-lef">Start Date</label>--}}
+{{--                                                        <input type='text' name="start_date" class="form-control"--}}
+{{--                                                               placeholder="{{__('maintenance::maintenance.report_start_date')}}"--}}
+{{--                                                               />--}}
+{{--                                                    </div>--}}
+
+{{--                                                </div>--}}
+{{--                                                <div class='form-group  col-md-3'>--}}
+{{--                                                    <div class='input-group  datetimepicker1'>--}}
+{{--                                                        <label class="control-label mb-10 text-lef">End Date</label>--}}
+{{--                                                        <input type='text' name="end_date" class="form-control"--}}
+{{--                                                               placeholder="{{__('maintenance::maintenance.report_end_date')}}"--}}
+{{--                                                               />--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+
+{{--                                            </div>--}}
+{{--                                            <br>--}}
+{{--                                            <br>--}}
+{{--                                            <div class="row">--}}
+
+{{--                                                <div class="form-group  col-md-3">--}}
+{{--                                                    <div class="checkbox checkbox-success">--}}
+{{--                                                        <input id="checkbox3" type="checkbox" name="export_xls">--}}
+{{--                                                        <label for="checkbox3">--}}
+{{--                                                                    <span class="fa fa-file-excel-o"--}}
+{{--                                                                          style="font-size: larger;color: chocolate">--}}
+{{--                                                                        {{__('maintenance::maintenance.excel')}}--}}
+{{--                                                                    </span>--}}
+{{--                                                        </label>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+
+{{--                                                <div class="form-group col-md-3">--}}
+{{--                                                    <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim ">--}}
+{{--                                                        <span class="btn-text"> Pieces Summary</span>--}}
+{{--                                                        <span class="fa fa-file-text"></span>--}}
+{{--                                                    </button>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+{{--                                            <br/>--}}
+{{--                                            <br>--}}
+
+{{--                                        </form>--}}
+{{--                                    </div>--}}
+
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+
+                <div id="pieces_summary_details" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
                                 <div class="pull-left">
-                                    <h6 class="panel-title txt-dark"> Pieces Summary </h6>
+                                    <h6 class="panel-title txt-dark"> Pieces Summary Details</h6>
                                 </div>
                                 <div class="pull-right">
                                     <a class="pull-left inline-block mr-15" data-toggle="" href=""
@@ -269,7 +380,7 @@
                             <div class="panel-wrapper " id="">
                                 <div class="panel-body">
                                     <div align="center">
-                                        <form class="form-inline" method="post" action="{{route('report.pieces')}}">
+                                        <form class="form-inline" method="post" action="{{route('report.piecesSummaryDetails')}}">
                                             @csrf
                                             <div class="row">
                                                 <div class="form-group col-md-3">
@@ -323,24 +434,27 @@
                                             </div>
                                             <br>
                                             <br>
-                                            <div class="row">
+                                            <div class="row text-center">
 
-{{--                                                <div class="form-group  col-md-3">--}}
-{{--                                                    <div class="checkbox checkbox-success">--}}
-{{--                                                        <input id="checkbox3" type="checkbox" name="export_xls">--}}
-{{--                                                        <label for="checkbox3">--}}
-{{--                                                                    <span class="fa fa-file-excel-o"--}}
-{{--                                                                          style="font-size: larger;color: chocolate">--}}
-{{--                                                                        {{__('maintenance::maintenance.excel')}}--}}
-{{--                                                                    </span>--}}
-{{--                                                        </label>--}}
-{{--                                                    </div>--}}
-{{--                                                </div>--}}
 
-                                                <div class="form-group col-md-3">
+                                                <div class='col-sm-2 '>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-success">
+                                                            <input id="piecesSummary" type="checkbox" name="exportSummary_xls">
+                                                            <label for="piecesSummary">
+                                                                    <span class="fa fa-file-excel-o" style="font-size: larger;color: chocolate">
+                                                                        {{__('maintenance::maintenance.excel')}}
+                                                                    </span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group col-md-4 ">
                                                     <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim ">
-                                                        <span class="btn-text"> Pieces Summary</span>
                                                         <span class="fa fa-file-text"></span>
+                                                        <span class="btn-text"> Pieces Summary</span>
+
                                                     </button>
                                                 </div>
                                             </div>

@@ -1,0 +1,125 @@
+*
+{
+    border: 0;
+    box-sizing: content-box;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    vertical-align: top;
+}
+
+/* content editable */
+
+*[contenteditable] { border-radius: 0.25em; min-width: 1em; outline: 0; }
+
+*[contenteditable] { cursor: pointer; }
+
+*[contenteditable]:hover, *[contenteditable]:focus, td:hover *[contenteditable], td:focus *[contenteditable], img.hover { background: #DEF; box-shadow: 0 0 1em 0.5em #DEF; }
+
+span[contenteditable] { display: inline-block; }
+
+/* heading */
+
+h1 { font: bold 100% sans-serif; }
+
+/* table */
+
+table { font-size: 75%; table-layout: fixed; width: 100%; }
+table { border-collapse: separate; border-spacing: 1px; }
+th, td { border-width: 1px; padding: 0.5em; position: relative; text-align: left; }
+th, td { border-radius: 0.25em; border-style: solid; }
+th { background: #EEE; border-color: #BBB; }
+td { border-color: #DDD; }
+
+/* page */
+
+html { font: 16px/1 'Open Sans', sans-serif; overflow: auto; padding: 0.5in; }
+html { background: #999; cursor: default; }
+
+body { box-sizing: border-box; margin: 0 auto; overflow: hidden; padding: 20px; width: 8.5in; }
+body { background: #FFF; border-radius: 1px; box-shadow: 0 0 1in -0.25in rgba(0, 0, 0, 0.5); }
+
+/* header */
+
+header { margin: 0 0 0.5em;height: 50px;}
+/*header:after { clear: both; content: ""; display: table; }*/
+
+/* header h1 { background: #000; border-radius: 0.25em; color: #FFF; margin: 0 0 1em; padding: 0.5em 0; } */
+header address { float: left; font-size: 80%; font-style: normal; line-height: 1.25; margin: 0 1em 1em 0; }
+header address p { margin: 0 0 0.25em; }
+header span, header img { display: block; float: right; }
+header span { margin: 0 0 1em 1em; max-height: 25%; max-width: 60%; position: relative; }
+header img { max-height: 100%; max-width: 100%; }
+header input { cursor: pointer; -ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)"; height: 100%; left: 0; opacity: 0; position: absolute; top: 0; width: 100%; }
+
+/* article */
+
+article, article address { margin: 0 0 3em; }
+article:after { clear: both; content: ""; display: table; }
+article h1 { clip: rect(0 0 0 0); position: absolute; }
+
+article address { float: left; font-size: 125%; font-weight: bold; }
+
+/* table items */
+table.address_table{width:100%;margin:auto;height:70px;}
+table.address_table tr th{text-align:center !important;font-size:11px;vertical-align:middle;padding:2px !important;}
+table.address_table tr td{text-align:center !important;font-size:11px;vertical-align:middle;padding:2px !important;}
+table.custom_datatable tbody tr:nth-child(even) td {background-color: #f0f8ff;}
+table.custom_datatable tbody tr:nth-child(odd) td {background-color: #fff;}
+table.custom_datatable tbody tr:nth-child(42n) td {page-break-after: always;}
+table.custom_datatable thead tr th{vertical-align:middle;padding:2px !important;text-align:center !important;font-size:11px;}
+table.custom_datatable tbody tr td{vertical-align:middle;padding:2px !important;text-align:center !important;font-size:11px;}
+table.custom_datatable tfoot tr td{text-align:center !important;font-weight: bold;}
+table.custom_datatable tfoot tr{background:#ddd;}
+table.custom_datatable {margin-top: 60px;}
+table.inventory { clear: both; width: 100%; }
+table.inventory th { font-weight: bold; text-align: center; }
+
+table.inventory td:nth-child(1) { width: 26%; }
+table.inventory td:nth-child(2) { width: 38%; }
+table.inventory td:nth-child(3) { text-align: right; width: 12%; }
+table.inventory td:nth-child(4) { text-align: right; width: 12%; }
+table.inventory td:nth-child(5) { text-align: right; width: 12%; }
+
+@media print {
+    * { -webkit-print-color-adjust: exact; }
+    html { background: none; padding: 0; }
+    body { box-shadow: none; margin: 0px 0px 0px 0px;}
+    span:empty { display: none; }
+    header {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        right: 0;
+        height: 50px;
+    }
+    footer{
+        position: fixed;
+        bottom: 20px;
+        left: 0;
+        right: 10px;
+    }
+    table.address_table{
+        position: relative;
+        width: 100%;
+        top:55px;
+        left:0px;
+        right:0px;
+    }
+    table.custom_datatable{
+        position: relative;
+        width: 100%;
+        top:75px;
+        left:0px;
+        right:0px;
+    }
+}
+
+@page { margin:0px; }
