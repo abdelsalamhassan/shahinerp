@@ -55,9 +55,9 @@
                                         <label class="control-label mb-10" >{{__('Released Date')}}</label>
                                         <input  id="released_at" type="text" readonly class="form-control input-sm text-center" >
                                     </div>
-                                    <div class="form-group col-md-4 text-center">
-                                        <label class="control-label mb-10" >{{__('Notes')}}</label>
-                                        <input  id="jobNotes" type="text" readonly class="form-control input-sm text-center" >
+                                    <div class="form-group col-md-4 text-center"  id="jobNotes">
+{{--                                        <label class="control-label mb-10" >{{__('Notes')}}</label>--}}
+{{--                                        <input  id="jobNotes" type="text" readonly class="form-control input-sm text-center" >--}}
                                     </div>
                                 </div>
                             </div>
@@ -475,7 +475,15 @@
                     $('#rejected_weight').text(`${data['rejectedWeight']}`);
 
                     $('#released_at').val(`${data['released_at']}`);
-                    $('#jobNotes').val(`${data['jobNotes']}`);
+                    // $('#jobNotes').val(`${data['jobNotes']}`);
+                    if (data['jobNotes']) {
+                           $('#jobNotes').append(`
+
+                                  <label class="control-label mb-10">{{__('Notes')}}</label>
+                                  <input id="jobNotes" type="text" readonly class="form-control input-sm text-center" value="${data['jobNotes']}">
+
+                              `);
+                    }
 
 
                 },
