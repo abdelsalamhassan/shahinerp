@@ -82,7 +82,6 @@ class JobsController extends Controller
         if (!Auth::user()->hasPermission('Jobs', 'Create')) {
             abort(403);
         }
-
         $target = Job::withTrashed()->where('project_id', $request->project_id)->first();
         if($target){
             return response()->json([
@@ -94,8 +93,9 @@ class JobsController extends Controller
         }
         try{
             $job = Job::create([
-                'project_id' => request('project_id'),
-                'created_by' => auth()->user()->id
+                'project_id'    => request('project_id'),
+                'project_notes' => request('project_notes'),
+                'created_by'    => auth()->user()->id
             ]);
             if($job){
                 return response()->json([
@@ -143,7 +143,7 @@ class JobsController extends Controller
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
-     * @return Response
+     * @return JsonResponse
      */
     public function update(JobRequest $request)//, Job $job)
     {
@@ -151,25 +151,25 @@ class JobsController extends Controller
             abort(403);
         }
         $job = Job::findOrFail($request->id);
-        if($job->project_id == $request->project_id){
-            return response()->json([
-                'success'   => false,
-                'status'    => 500,
-                'errors'    => ['فشلت عملية التعديل'],
-                'message'   => __('production::production.You have no changes to be applied to job'),
-            ],500);
-        }
+//        if($job->project_id == $request->project_id){
+//            return response()->json([
+//                'success'   => false,
+//                'status'    => 500,
+//                'errors'    => ['فشلت عملية التعديل'],
+//                'message'   => __('production::production.You have no changes to be applied to job'),
+//            ],500);
+//        }
 
-
-        $job->project_id = $request->project_id;
-        $job->updated_by = auth()->user()->id;
+        $job->project_id    = $request->project_id;
+        $job->project_notes = $request->project_notes;
+        $job->updated_by    = auth()->user()->id;
         try{
             if($job->save()){
                 return response()->json([
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('production::production.Record has been updated successfully'),
+                    'message'   => __('Job has been updated successfully'),
                 ],200);
             }else{
                 return response()->json([
@@ -184,7 +184,7 @@ class JobsController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                'errors'    => ['Unexpected error occurred, kindly contact system admin'],
                 'message'   => __('production::production.Updating has been failed'),
             ],500);
         }
