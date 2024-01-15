@@ -77,7 +77,8 @@ class ProductionController extends Controller
                     $colsArray[] = 'job_id';
                     $released_at = Job::where('id', $request->job_id)->pluck('created_at')->first()->toDateString();
                 }
-                $jobNotes = Job::where('id', $request->job_id)->pluck('project_notes')->first();
+                $jobNotes = Job::where('id', $request->job_id)->pluck('project_notes')->first() ?? '';
+
                 $total_pieces_count =$piecesQuery->count();
                 $total_fitup_welding_pieces_count =(clone $piecesQuery)->where('is_fitup', true)->count();
                 $total_galv_pieces_count =(clone $piecesQuery)->where('is_galvanized', true)->count();
