@@ -127,8 +127,8 @@ class DeliveryController extends Controller
             ->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems','sandwichPanels')->get();
 
         $delivery->load('packing.pieces');
-
-        $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->packing()->first()->job->contract->Name))->first();
+//      $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->packing()->first()->job->contract->Name))->first();
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->job->contract->Name))->first();
 
         $deliveryPieces = Piece::whereHas('packing.deliveries', function ($q) use ($delivery) {
             $q->where('delivery_id',$delivery->id);
