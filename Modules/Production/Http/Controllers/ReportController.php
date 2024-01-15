@@ -452,7 +452,7 @@ class ReportController extends Controller
 
     public function piecesSummaryDetailsReport(Request $request , $jobId=null )
     {
-        dd('Coming Soon...');
+//        dd('Coming Soon...');
         if (!Auth::user()->hasPermission('Pieces Summary Details Reports', 'Read')) {
             abort(403);
         }
@@ -612,17 +612,11 @@ class ReportController extends Controller
         }
 
         if ($request->exportSummary_xls) {
-//            dd('Welcome to Excel');
-            $fitupTotalBAL =0 ;
-            $weldingTotalBAL = 0;
-            $paintTotalBAL = 0;
-            $deliveryTotalBAL = 0;
-
             $header = [
                     [
                         'AL SHAHIN CO.',
-                        'FOR METAL INDUSTRIES LTD.',
-                        '',
+                        'FOR METAL ',
+                        'INDUSTRIES LTD.',
                         'P.O. BOX 99 RIYADH 11383',
                         ', SAUDI ARABIA',
                         ''
@@ -682,26 +676,17 @@ class ReportController extends Controller
                 'Area',
                 'WT.(KG)',
                 'FitUp',
-//                'BAL',
+                'BAL',
                 'Welding',
-//                'BAL',
+                'BAL',
                 'Painting',
-//                'BAL',
+                'BAL',
                 'Delivery',
-//                'BAL',
+                'BAL',
             ];
             $table_data = [];
 
         foreach ($piecesGroupByMarkQuery as $mark) {
-//            $fitupWeightBalance = $mark->is_fitup ? ($mark->total_weight - floatval($mark->complete_fitup_weight)) : '';
-//            $weldingWeightBalance = $mark->is_fitup ? ($mark->total_weight - floatval($mark->complete_welding_weight)) : '';
-//            $paintWeightBalance = $mark->is_painted ? ($mark->total_weight - floatval($mark->complete_paint_weight)) : '';
-//            $deliveryWeightBalance =  ($mark->total_weight - floatval($mark->complete_delivery_weight));
-
-            //            $fitupTotalBAL += $fitupWeightBalance;
-            //            $weldingTotalBAL +=$weldingWeightBalance;
-            //            $paintTotalBAL += $paintWeightBalance;
-            //            $deliveryTotalBAL += $mark->total_weight - floatval($mark->complete_delivery_weight);
 
             $table_data[] = [
                 $mark->name,
@@ -712,13 +697,14 @@ class ReportController extends Controller
                 $mark->area,
                 $mark->total_weight,
                 $mark->complete_fitup_weight,
-//                $fitupWeightBalance,
+               abs(floatval($mark->total_need_fitup_weight) - floatval($mark->complete_fitup_weight)),
                 $mark->complete_welding_weight,
-//                $weldingWeightBalance,
+                abs(floatval($mark->total_need_fitup_weight) - floatval($mark->complete_welding_weight)),
                 $mark->complete_paint_weight,
-//                $paintWeightBalance,
+                abs(floatval($mark->total_need_paint_weight) - floatval($mark->complete_paint_weight)),
                 $mark->complete_delivery_weight,
-//                $deliveryWeightBalance,
+                $mark->total_weight - $mark->complete_delivery_weight,
+
             ];
 
         }
@@ -731,13 +717,13 @@ class ReportController extends Controller
             '',
             $total_pro_pieces_weight,
             $fitUpWeight,
-//            $fitupTotalBAL,
+            abs(floatval($mark->total_need_fitup_weight) - floatval($fitUpWeight)),
             $weldingWeight,
-//            $weldingTotalBAL,
+            abs(floatval($mark->total_need_fitup_weight) - floatval($weldingWeight)),
             $paintWeight,
-//            $paintTotalBAL,
+            abs(floatval($mark->total_need_paint_weight) - floatval($paintWeight)),
             $deliveryWeight,
-//            $deliveryTotalBAL,
+            abs(floatval($total_pro_pieces_weight) - floatval($deliveryWeight)),
 
         ];
         $exported_data = collect()
@@ -749,8 +735,6 @@ class ReportController extends Controller
         $exported_data = array_merge($header, [$table_headings], $table_data, [$calTotal]);
         return (Collection::make($exported_data))->downloadExcel('markReport.xlsx');
         }
-
-//        dd($piecesGroupByMarkQuery , $qbuilder->get());
 
         return view('production::reports.summaryDetails',compact('piecesGroupByMarkQuery',
             'total_pro_pieces_weight','total_pieces_count',
