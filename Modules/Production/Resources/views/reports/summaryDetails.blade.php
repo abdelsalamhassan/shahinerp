@@ -49,12 +49,13 @@
         <thead>
         <tr>
             <th style="width:40px;"><span>MARK</span></th>
-            <th style="width:35px;"><span>QTY</span></th>
+            <th style="width:34px;"><span>QTY</span></th>
             <th style="width:100px;"><span>NAME</span></th>
-            <th style="width:100px;"><span>PROFILE</span></th>
-            <th style="width:40px;"><span>LENGTH<br/>(mm)</span></th>
+            <th style="width:90px;"><span>PROFILE</span></th>
+            <th style="width:45px;"><span>LENGTH<br/>(mm)</span></th>
             <th style="width:30px;"><span>AREA<br/>(m2)</span></th>
-            <th style="width:70px;"><span>WT(KG)</span></th>
+            <th style="width:60px;"><span>WT(KG)</span></th>
+            <th style="width:60px;"><span>PREP<br/>KG</span></th>
             <th style="width:60px;"><span>FITUP<br/>KG</span></th>
 {{--            <th style="width:60px;"><span>BAL<br/>KG</span></th>--}}
             <th style="width:60px;"><span>WELDING<br/>KG</span></th>
@@ -74,7 +75,8 @@
                 <td><span>{{$mark->length_value}}</span></td>
                 <td><span>{{$mark->area}}</span></td>
                 <td><span>{{$mark->total_weight}}</span></td>
-                <td><span>{{$mark->complete_fitup_weight}}</span></td>
+                <td><span>{{$mark->total_weight}}</span></td>
+                <td><span>{{$mark->complete_prep_weight}}</span></td>
 {{--                <td><span>{{ floatval($mark->total_need_fitup_weight) - floatval($mark->complete_fitup_weight) }}</span></td>--}}
                 <td><span>{{$mark->complete_welding_weight}}</span></td>
 {{--                <td><span>{{floatval($mark->total_need_fitup_weight) - floatval($mark->complete_welding_weight)}}</span></td>--}}
@@ -90,6 +92,7 @@
             <td colspan="1">{{$total_pieces_count}}</td>
             <td colspan="4"></td>
             <td colspan="1">{{$total_pro_pieces_weight}}</td>
+            <td colspan="1">{{$prepWeight}}</td>
             <td colspan="1">{{$fitUpWeight}}</td>
             <td colspan="1">{{$weldingWeight}}</td>
             <td colspan="1">{{$paintWeight}}</td>
