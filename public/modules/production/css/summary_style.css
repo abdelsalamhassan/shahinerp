@@ -76,7 +76,7 @@ table.custom_datatable tbody tr:nth-child(odd) td {background-color: #fff;}
 table.custom_datatable tbody tr:nth-child(42n) td {page-break-after: always;}
 table.custom_datatable thead tr th{vertical-align:middle;padding:2px !important;text-align:center !important;font-size:11px;}
 table.custom_datatable tbody tr td{vertical-align:middle;padding:2px !important;text-align:center !important;font-size:11px;}
-table.custom_datatable tfoot tr td{text-align:center !important;font-weight: bold;}
+table.custom_datatable tfoot tr td{text-align:center !important;font-weight: bold;padding-left: 0 !important;padding-right: 0 !important;}
 table.custom_datatable tfoot tr{background:#ddd;}
 table.custom_datatable {margin-top: 60px;}
 table.inventory { clear: both; width: 100%; }
