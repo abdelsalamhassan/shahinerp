@@ -475,8 +475,8 @@ class ReportController extends Controller
             DB::raw('COUNT(pieces.id) AS pieces_count'),
             DB::raw('SUM(piece_marks.weight) AS total_weight'),
 
-            DB::raw('CASE WHEN pieces.preparation_date IS NOT NULL THEN COUNT(pieces.id) ELSE "0" END AS complete_prep_count'),
-            DB::raw('CASE WHEN pieces.preparation_date IS NOT NULL THEN SUM(piece_marks.weight) ELSE "0" END AS complete_prep_weight'),
+            DB::raw('CASE WHEN pieces.preparation_qc_date  IS NOT NULL THEN COUNT(pieces.id) ELSE "0" END AS complete_prep_count'),
+            DB::raw('CASE WHEN pieces.preparation_qc_date  IS NOT NULL THEN SUM(piece_marks.weight) ELSE "0" END AS complete_prep_weight'),
 
             DB::raw('CASE WHEN piece_marks.is_fitup = 0 THEN "" ELSE SUM(CASE WHEN piece_marks.is_fitup = 1 THEN piece_marks.weight END) END AS total_need_fitup_weight'),
 
@@ -589,6 +589,7 @@ class ReportController extends Controller
         $total_piece = $statuses->sum('pieces_count');
         $total_pro_pieces_weight =(clone$piecesQuery)->sum('weight');
 
+        $prepWeight = $preparationQB->get()->sum('total_weight');
         $fitUpWeight = $fitupQB->get()->sum('total_weight');
         $weldingWeight = $weldingQB->get()->sum('total_weight');
         $paintWeight = $paintQB->get()->sum('total_weight');
@@ -738,7 +739,8 @@ class ReportController extends Controller
 
         return view('production::reports.summaryDetails',compact('piecesGroupByMarkQuery',
             'total_pro_pieces_weight','total_pieces_count',
-                       'fitUpWeight','weldingWeight','paintWeight','deliveryWeight',
+                       'prepWeight','fitUpWeight','weldingWeight',
+                        'paintWeight','deliveryWeight',
                        'release_date','buildingName','projectName',
                       'total_fitup_welding_pieces_weight','total_galv_pieces_weight','total_paint_pieces_weight'));
 
