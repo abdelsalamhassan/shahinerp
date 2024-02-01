@@ -483,7 +483,7 @@ class PiecesController extends Controller
                                 (
                                     ($piece->mark->is_painted && $piece->paint_qc_status_id == 1) ||
                                     ($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->mark->is_painted) ||
-                                    ($piece->mark->is_fitup && $piece->welding_qc_date /*&& $piece->storing_qc_date && $piece->packing_qc_date*/ && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
+                                    ($piece->welding_qc_date /*&& $piece->storing_qc_date && $piece->packing_qc_date */ && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
                                 )
                             ) {
                                 if ($piece->packing_date) {
