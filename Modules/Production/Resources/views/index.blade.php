@@ -78,6 +78,17 @@
                                         <table class="table table-hover mb-0">
                                             <thead>
                                             <tr>
+                                                <th class=" col-sm-4"></th>
+                                                <th style="text-align: center" class="col-md-4">
+                                                    <div class="form-group  text-center">
+                                                        <input  id="pro_total_weight" type="text" readonly class="form-control input-sm text-center"
+                                                                style="background-color: lightblue;color: darkblue;font-size: medium;font-weight: bold" >
+                                                    </div>
+                                                </th>
+                                                <th></th>
+                                            </tr>
+
+                                            <tr>
                                                 <th style="text-align: center">Progress</th>
                                                 <th style="text-align: center">Completed pieces</th>
                                                 <th style="text-align: center">Completed Weight (KG)</th>
@@ -475,10 +486,10 @@
                     $('#rejected_weight').text(`${data['rejectedWeight']}`);
 
                     $('#released_at').val(`${data['released_at']}`);
+                    $('#pro_total_weight').val(`Total Weight : ${data['total_pro_pieces_weight']}`);
                     // $('#jobNotes').val(`${data['jobNotes']}`);
                     if (data['jobNotes']) {
                            $('#jobNotes').append(`
-
                                   <label class="control-label mb-10">{{__('Notes')}}</label>
                                   <input id="jobNotes" type="text" readonly class="form-control input-sm text-center" value="${data['jobNotes']}">
 
