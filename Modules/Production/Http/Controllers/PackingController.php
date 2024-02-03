@@ -239,6 +239,11 @@ class PackingController extends Controller
         DB::beginTransaction();
         try {
             $packing->pieces()->updateExistingPivot($piece->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);//detach($piece->id);
+            Piece::where('id' , $piece->id)->update([
+                'status_id' => 6
+            ]);
+
+
 //            $piece->update([
 //                'packing_date'         => null,
 //                'packing_by'           => null,
