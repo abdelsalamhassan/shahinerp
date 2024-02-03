@@ -21,6 +21,7 @@ use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\QcStatus;
 use Modules\Production\Entities\Status;
+use Yajra\DataTables\Facades\DataTables;
 
 class PackingController extends Controller
 {
@@ -34,6 +35,29 @@ class PackingController extends Controller
         $jobs        = Job::get();
         $packing     =  Packing::get();
         $qc_statuses = QcStatus::all();
+
+        // Yajra Table
+//        $packing->select('packings.*');
+//        if(request()->ajax()){
+//            return DataTables::of($jobs)
+//                ->addColumn('tbl_options' , function ($packing){
+//                    return '
+//                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_packing_btn" >
+//                        <i class="fa fa-pencil"></i> </button>
+//                         ' . '
+//                          <form class="inline-block frm_del_vClassification"   method="post"
+//                             action="' . route('packings.delete', ['id' => $packing->id]) . '" >'
+//                                . csrf_field()
+//                                . method_field('delete') . '
+//                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deletePacking">
+//                                 <i class="fa fa-trash"></i>
+//                                </button>
+//                           </form>';
+//                })
+//                ->rawColumns(['tbl_options'])
+//                ->addIndexColumn()
+//                ->make(true);
+//        }
         return view('production::packing.index' , compact('pageTitle' , 'packing' , 'jobs','qc_statuses'));
     }
 
