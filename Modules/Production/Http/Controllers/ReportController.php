@@ -586,7 +586,7 @@ class ReportController extends Controller
         $statuses_rejected = $rejectedQBuilder->get();
         $rejectedTotalWeight = $statuses_rejected->sum('total_weight');
         $total_piece = $statuses->sum('pieces_count');
-        $total_pro_pieces_weight =(clone$piecesQuery)->sum('weight');
+        $total_pro_pieces_weight =(clone $piecesQuery)->sum('weight');
 
         $prepWeight = $preparationQB->get()->sum('total_weight');
         $fitUpWeight = $fitupQB->get()->sum('total_weight');
