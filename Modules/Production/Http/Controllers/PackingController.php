@@ -404,11 +404,6 @@ class PackingController extends Controller
             return redirect(route('Packing.index'))->withErrors(['error'=>'Cannot edit saved packing']);
         }
 
-        if($packing->created_by!=Auth()->id())
-        {
-            return back()->withErrors(['error'=>'You cannot update this packing']);
-        }
-
         $request->validate([
             'job_id'                => 'required|integer|exists:jobs,id',
             'packing_note_number'   =>
