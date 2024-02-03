@@ -178,6 +178,8 @@ class ProductionController extends Controller
                 $total_piece = $statuses->sum('pieces_count');
                 $galvanized_pieces_count = $statuses_is_galv->sum('pieces_count');
 
+                $total_pro_pieces_weight =(clone $piecesQuery)->sum('weight');
+
                 return response()->json(
                     [
 
@@ -224,6 +226,7 @@ class ProductionController extends Controller
                         'deliveryQB' => $deliveryQB->count(),
                         'deliveryQCQB' => $deliveryQCQB->count(),
 
+                        'total_pro_pieces_weight' => $total_pro_pieces_weight,
                         'total_pieces_count' => $total_pieces_count,
                         'total_fitup_welding_pieces_count' => $total_fitup_welding_pieces_count,
                         'total_galv_pieces_count' => $total_galv_pieces_count,
