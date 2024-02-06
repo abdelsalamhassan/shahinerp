@@ -75,9 +75,10 @@
                 <td><span>{{$mark->length_value}}</span></td>
                 <td><span>{{$mark->area}}</span></td>
                 <td><span>{{$mark->total_weight}}</span></td>
-                <td><span>{{$mark->total_weight}}</span></td>
+{{--                <td><span>{{$mark->total_weight}}</span></td>--}}
                 <td><span>{{$mark->complete_prep_weight}}</span></td>
 {{--                <td><span>{{ floatval($mark->total_need_fitup_weight) - floatval($mark->complete_fitup_weight) }}</span></td>--}}
+                <td><span>{{$mark->complete_fitup_weight}}</span></td>
                 <td><span>{{$mark->complete_welding_weight}}</span></td>
 {{--                <td><span>{{floatval($mark->total_need_fitup_weight) - floatval($mark->complete_welding_weight)}}</span></td>--}}
                 <td><span>{{$mark->complete_paint_weight}}</span></td>
