@@ -42,7 +42,7 @@ class PackingController extends Controller
             return DataTables::of($packing)
                 ->addColumn('tbl_options', function ($pack) {
                     $buttons = '';
-                       if (!$pack->saved_at && Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
+                       if (!$pack->saved_at && Auth::user()->hasPermission('Packing', 'Delete')) {
                           $buttons .= '
                              <a href="' . route('packing.edit', ['packing' => $pack->id]) . '">
                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
