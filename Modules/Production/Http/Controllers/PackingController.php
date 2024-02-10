@@ -33,31 +33,68 @@ class PackingController extends Controller
         }
         $pageTitle   = 'Packing';
         $jobs        = Job::get();
-        $packing     =  Packing::get();
+//        $packing     =  Packing::get();
         $qc_statuses = QcStatus::all();
 
         // Yajra Table
-//        $packing->select('packings.*');
-//        if(request()->ajax()){
-//            return DataTables::of($jobs)
-//                ->addColumn('tbl_options' , function ($packing){
-//                    return '
-//                       <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_packing_btn" >
-//                        <i class="fa fa-pencil"></i> </button>
-//                         ' . '
-//                          <form class="inline-block frm_del_vClassification"   method="post"
-//                             action="' . route('packings.delete', ['id' => $packing->id]) . '" >'
-//                                . csrf_field()
-//                                . method_field('delete') . '
-//                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deletePacking">
-//                                 <i class="fa fa-trash"></i>
-//                                </button>
-//                           </form>';
-//                })
-//                ->rawColumns(['tbl_options'])
-//                ->addIndexColumn()
-//                ->make(true);
-//        }
+        $packing = Packing::with('job.contract', 'user')->select('packings.*');
+        if(request()->ajax()){
+            return DataTables::of($packing)
+                ->addColumn('tbl_options', function ($pack) {
+                    $buttons = '';
+                       if (!$pack->saved_at && Auth::user()->hasPermission('Packing Accessory', 'Delete')) {
+                          $buttons .= '
+                             <a href="' . route('packing.edit', ['packing' => $pack->id]) . '">
+                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                   <i class="fa fa-pencil"></i>
+                                </button>
+                             </a>
+
+                             <form class="inline-block frm_del_vClassification" method="post"
+                                action="' . route('packing.destroy', ['packing' => $pack->id]) . '">
+                                ' . csrf_field() . '
+                                ' . method_field('delete') . '
+                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit deletePacking">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                             </form>';
+                       }
+                         $buttons .= '
+                            <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm btnPrntBarcode"
+                                data-barcode="' . $pack->packing_barcode . '" title="Print Packing Barcode">
+                                <i class="fa fa-barcode"></i>
+                            </button>
+                            <a href="' . route('packing.show', $pack->id) . '">
+                                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                    <i class="fa fa-folder-open"></i>
+                                </button>
+                            </a>';
+                         if ($pack->packing_attachment) {
+                              $buttons .= '
+                             <a href="' . route('packing.download', $pack->id) . '" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                               <i class="fa fa-download"></i>
+                             </a>';
+                          }
+
+                    return $buttons;
+                })
+                ->addColumn('packing_status', function ($pack) {
+                    if (!$pack->saved_at) :
+                        return '<span class="label label-success">Open</span>';
+                    elseif ($pack->saved_at && $pack->is_shipping == 0) :
+                        return '<span class="label label-primary" style="background: #778890;">Waiting For Shipping</span>';
+                    elseif ($pack->saved_at && $pack->is_shipping == 1 && $pack->is_delivered == 0) :
+                        return '<span class="label label-info" style="background: #b2c326;color: black">Waiting For Delivery</span>';
+                   elseif ($pack->saved_at && $pack->is_delivered == 1 && $pack->is_returned == 1) :
+                        return '<span class="label label-primary">Returned</span>';
+                   elseif ($pack->saved_at && $pack->is_delivered == 1) :
+                        return '<span class="label label-success" style="background: #00B050;color: black">Packing Is Delivered</span>';
+                   endif;
+                })
+                ->rawColumns(['tbl_options','packing_status'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('production::packing.index' , compact('pageTitle' , 'packing' , 'jobs','qc_statuses'));
     }
 
@@ -403,19 +440,19 @@ class PackingController extends Controller
         if($packing->saved_at){
             return redirect(route('Packing.index'))->withErrors(['error'=>'Cannot edit saved packing']);
         }
-
         $request->validate([
             'job_id'                => 'required|integer|exists:jobs,id',
             'packing_note_number'   =>
                 [
                     'required',
                     'integer',
-                    Rule::unique('packings')->ignore($packing->id),
+                    Rule::unique('packings')->ignore($packing->id)->whereNull('deleted_at'),
                 ],
             'packing_date'         => 'required|date|before_or_equal:today',
             'notes'                => 'nullable|string',
             'packing_attachment'   => 'nullable|file',
         ]);
+
         if ($request->has('packing_attachment')){
             $filePath = $request->file('packing_attachment')->store('production/packing');
             $packing->packing_attachment  = $filePath;
