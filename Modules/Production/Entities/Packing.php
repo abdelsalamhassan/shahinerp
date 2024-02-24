@@ -24,6 +24,11 @@ class Packing extends Model
         $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
     }
 
+    protected function serializeDate(\DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
+
     public function pieces()
     {
         return $this->belongsToMany(Piece::class,'packing_pieces')->withTimestamps()->withPivot(['id' , 'packing_id','piece_id'])->wherePivot('deleted_at',null);
