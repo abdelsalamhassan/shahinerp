@@ -51,57 +51,56 @@ class ReportController extends Controller
         $start_date = Carbon::parse($request->start_date);
         $end_date = Carbon::parse($request->end_date)->endOfDay();
 
-
-        $pieces = QcLog::where('item_type' , 'Piece')->whereBetween('created_at', [$start_date, $end_date])->with('qcBy','pieces.mark','qcStatus')->get();
+        $pieces = DB::table('qc_logs')
+            ->select('qc_logs.item_type', 'qc_logs.status', 'qc_logs.created_at AS action_date', 'pieces.barcode',
+                'piece_marks.name AS mark_name', 'piece_marks.weight', 'qc_statuses.status_name_en', 'users.name')
+            ->leftJoin('pieces', 'pieces.id', '=', 'qc_logs.item_id')
+            ->leftJoin('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
+            ->leftJoin('qc_statuses', 'qc_statuses.id', '=', 'qc_logs.qc_status_id')
+            ->leftJoin('users', 'users.id', '=', 'qc_logs.qc_by_id')
+            ->whereBetween('qc_logs.created_at', [$start_date, $end_date]);
 
       if ($request->qc_engineer_id != 'all' && $request->status_id == 'all')
         {
-            $pieces = $pieces->where('qc_by_id',$request->qc_engineer_id);
+            $pieces = $pieces->where('qc_by_id',$request->qc_engineer_id)->get();
 
         }elseif ($request->qc_engineer_id == 'all' && $request->status_id != 'all')
         {
             switch ($request->status_id) {
-                case 'all': $pieces ;break;
-                case 1: $pieces =  $pieces->where('status','preparation'); break;
-                case 2: $pieces =  $pieces->where('status','fitup'); break;
-                case 3: $pieces =  $pieces->where('status','welding'); break;
-                case 4: $pieces = $pieces->where(function ($query) {$query->where('status', 'galvanization_send')->orWhere('status', 'galvanization_receive'); }) ;break;
-                case 5: $pieces =  $pieces->where('status','paint'); break;
-                case 6: $pieces =  $pieces->where('status','packing'); break;
-                case 7: $pieces =  $pieces->where('status','storing'); break;
-                case 8: $pieces =  $pieces->where('status','shipping'); break;
-                case 9:
-                case 10: $pieces =  $pieces->where('status','delivery'); break;
-                case 'return':  $pieces->where('status','return'); break;
+                case 1 :  $pieces->where('status','preparation')->get(); break;
+                case 2 :  $pieces->where('status','fitup')->get(); break;
+                case 3 :  $pieces->where('status','welding'); break;
+                case 4 :  $pieces->where(function ($query) {$query->where('status', 'galvanization_send')->orWhere('status', 'galvanization_receive'); })->get() ;break;
+                case 5 :  $pieces->where('status','paint')->get(); break;
+                case 6 :  $pieces->where('status','packing')->get(); break;
+                case 8 :  $pieces->where('status','shipping')->get(); break;
+                case 10:  $pieces->where('status','delivery')->get(); break;
+                case 'return':  $pieces->where('status','return')->get(); break;
                 default: return back()->withErrors(['error_msg' => 'Invalid status ID']);
             }
         }elseif ($request->qc_engineer_id != 'all' && $request->status_id != 'all')
         {
+            $pieces = $pieces->where('qc_by_id', $request->qc_engineer_id);
             switch ($request->status_id) {
-                case 'all': $pieces->where('qc_by_id',$request->qc_engineer_id) ;break;
-                case 1: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','preparation'); break;
-                case 2: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','fitup'); break;
-                case 3: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','welding'); break;
-                case 4: $pieces = $pieces->where('qc_by_id',$request->qc_engineer_id)
-                    ->where(function ($query) {
-                        $query->where('status', 'galvanization_send')
-                            ->orWhere('status', 'galvanization_receive');
-                    }) ;break;
-                case 5: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','paint'); break;
-                case 6: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','packing'); break;
-                case 7: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','storing'); break;
-                case 8: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','shipping'); break;
-                case 9:
-                case 10: $pieces =  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','delivery'); break;
-                case 'return':  $pieces->where('qc_by_id',$request->qc_engineer_id)->where('status','return'); break;
+                case 1: $pieces->where('status', 'preparation'); break;
+                case 2: $pieces->where('status', 'fitup'); break;
+                case 3: $pieces->where('status', 'welding'); break;
+                case 4: $pieces->where(function ($query) {
+                    $query->where('status', 'galvanization_send')
+                        ->orWhere('status', 'galvanization_receive');
+                }); break;
+                case 5: $pieces->where('status', 'paint'); break;
+                case 6: $pieces->where('status', 'packing'); break;
+                case 8: $pieces->where('status', 'shipping'); break;
+                case 10: $pieces->where('status', 'delivery'); break;
+                case 'return': $pieces->where('status', 'return'); break;
                 default: return back()->withErrors(['error_msg' => 'Invalid status ID']);
             }
         }
+        $pieces = $pieces->get();
 
+        $totalWeight =($pieces->sum('weight'));
 
-        $totalWeight = collect($pieces)->sum(function ($piece) {
-            return $piece['pieces']['mark']['weight'];
-        });
         if ($request->export_xls) {
             $exported_data = [[
                 'Piece Mark',
@@ -114,19 +113,18 @@ class ReportController extends Controller
             ]];
             foreach ($pieces as $piece) {
                 $exported_data[] = [
-                    $piece->pieces->mark->name,
-                    $piece->qcBy->name,
-                    $piece->created_at,
+                    $piece->mark_name,
+                    $piece->name,
+                    $piece->action_date,
                     $piece->status,
-                    $piece->qcStatus->status_name_en,
-                    $piece->pieces->barcode,
-                    $piece->pieces->mark->weight
+                    $piece->status_name_en,
+                    $piece->barcode,
+                    $piece->weight
                 ];
             }
             return (Collection::make($exported_data))->downloadExcel('QCReport.xlsx');
 
         }
-
 
         return view('production::reports.qc',compact('start_date','end_date','pieces','totalWeight'));
     }
@@ -139,166 +137,250 @@ class ReportController extends Controller
         $start_date = Carbon::parse($request->start_date);
         $end_date = Carbon::parse($request->end_date)->endOfDay();
 
-        $prepPiece = Piece::with('mark','preparationUser','preparationArea')
-            ->whereBetween('preparation_date', [$start_date, $end_date])
-            ->get();
+        //        $prepPiece = Piece::with('mark','preparationUser','preparationArea')
+//            ->whereBetween('preparation_date', [$start_date, $end_date])
+//            ->get();
+//
+//        $fitUpPiece = Piece::with('mark','fitUpUser','fitUpArea')
+//            ->whereBetween('fit_up_date', [$start_date, $end_date])
+//            ->get();
+//        $weldingPiece = Piece::with('mark','weldingUser','weldingArea')
+//            ->whereBetween('welding_date', [$start_date, $end_date])
+//            ->get();
+//        $galvanizationSendPiece= Piece::with('mark','galvanizeSendUser')
+//            ->whereBetween('galvanize_send_date', [$start_date, $end_date])
+//            ->get();
+//        $galvanizationReceivePiece= Piece::with('mark','galvanizeReceiveUser')
+//            ->orWhereBetween('galvanize_receive_date', [$start_date, $end_date])
+//            ->get();
+//        $paintingPiece = Piece::with('mark','paintUser')
+//            ->whereBetween('paint_date', [$start_date, $end_date])
+//            ->get();
+//
+//        $packingPiece = Piece::with('mark','packingUser')
+//            ->whereBetween('packing_date', [$start_date, $end_date])
+//            ->get();
+//
+//        $storingInPiece = Piece::with('mark','storingInUser')
+//            ->whereBetween('storing_in_date', [$start_date, $end_date])
+//            ->get();
+//        $storingOutPiece = Piece::with('mark','storingOutUser')
+//            ->whereBetween('storing_out_date', [$start_date, $end_date])
+//            ->get();
+//        $shippingPiece = Piece::with('mark','shippingUser')
+//            ->whereBetween('shipping_date', [$start_date, $end_date])
+//            ->get();
+//        $deliveryPiece = Piece::with('mark','deliveryUser')
+//            ->whereBetween('delivery_date', [$start_date, $end_date])
+//            ->get();
+//        $returnPiece = Piece::with('mark','returnUser')
+//            ->whereBetween('return_date', [$start_date, $end_date])
+//            ->get();
+        //
+//        if ($request->foremen_id != 'all' && $request->status_id != 'all'){
+//            switch ($request->status_id){
+//                case 1 :
+//                    $pieces->where('status','preparation')->where('foremen_id', $request->foremen_id)->get();
+//                    break;
+//                case 2 :
+//                    $pieces->where('status','fitup')->where('foremen_id', $request->foremen_id)->get();
+//                    break;
+//                case 3 :
+//                    $pieces->where('status','welding')->where('foremen_id', $request->foremen_id)->get();
+//                    break;
+//                case 4 :
+//                    $galvanizationSendPiece = (clone $pieces)->where(function($query) use ($request) {
+//                        $query->where('status','galvanization_send')->where('foremen_id', $request->foremen_id)->get();
+//                    });
+//                    $galvanizationReceivePiece =  (clone $pieces)->where(function($query) use ($request) {
+//                        $query->where('status','galvanization_receive')->where('foremen_id', $request->foremen_id)->get();
+//                    });
+//                   $pieces = $galvanizationSendPiece->concat($galvanizationReceivePiece);
+//                    break;
+//                case 5 :
+//                    $pieces->where('status','paint')->where('foremen_id', $request->foremen_id)->get();
+//                    break;
+//                case 6 :
+//                    $pieces->where('status','packing')->where('foremen_id', $request->foremen_id)->get();
+//                    break;
+//                case 8 :
+//                    $pieces->where('status','Shipping Receive')->where('foremen_id', $request->foremen_id)->get();
+//                    break;
+//                case 9 :
+//                    $pieces->where('status','delivery')->where('foremen_id', $request->foremen_id)->get();
+//                    break;
+//                case 'return' :
+//                    $pieces->where('status','return')->where('foremen_id', $request->foremen_id)->get();
+//                    break;
+//            }
+//        }
+//        else if ($request->foremen_id != 'all' && $request->status_id == 'all'){
+//            $pieces->where('foremen_id',$request->foremen_id)->get();
+//          /*            $prepPiece          = $prepPiece->where('preparation_by', $request->foremen_id);
+//            $fitUpPiece         = $fitUpPiece->where('fit_up_by', $request->foremen_id);
+//            $weldingPiece       = $weldingPiece->where('welding_by', $request->foremen_id);
+//            $galvanizationSendPiece = $galvanizationSendPiece->where(function($query) use ($request) {
+//                $query->where('galvanize_send_by', $request->foremen_id);
+//            });
+//            $galvanizationReceivePiece = $galvanizationReceivePiece->where(function($query) use ($request) {
+//                $query->where('galvanize_receive_by', $request->foremen_id);
+//            });
+//            $paintingPiece      = $paintingPiece->where('paint_by', $request->foremen_id);
+//            $packingPiece       = $packingPiece->where('packing_by', $request->foremen_id);
+////            $storingInPiece     = $storingInPiece->where('storing_in_by', $request->foremen_id);
+////            $storingOutPiece    = $storingOutPiece->where('storing_out_by', $request->foremen_id);
+//            $shippingPiece      = $shippingPiece->where('shipping_by', $request->foremen_id);
+//            $deliveryPiece      = $deliveryPiece->where('delivery_by', $request->foremen_id);
+//            $returnPiece        = $returnPiece->where('return_by', $request->foremen_id);
+//
+//            $pieces = $prepPiece->concat($fitUpPiece)
+//                ->concat($weldingPiece)
+//                ->concat($galvanizationSendPiece)
+//                ->concat($galvanizationReceivePiece)
+//                ->concat($paintingPiece)
+//                ->concat($packingPiece)
+//                ->concat($shippingPiece)
+//                ->concat($deliveryPiece)
+//                ->concat($returnPiece);*/
+//        }
+//        else if ($request->foremen_id == 'all' && $request->status_id != 'all'){
+//            switch ($request->status_id){
+//                case '1' :
+//                    $pieces->where('status','preparation')->get();
+//                    break;
+//                case '2' :
+//                   $pieces->where('status','fitup')->get();
+//                    break;
+//                case '3' :
+//                   $pieces->where('status','welding')->get();
+//                    break;
+//                case '4' :
+//                    $galvanizationSendPiece = (clone $pieces)->where(function($query) use ($request) {
+//                        $query->where('status','galvanization_send')->get();
+//                    });
+//                    $galvanizationReceivePiece =  (clone $pieces)->where(function($query) use ($request) {
+//                        $query->where('status','galvanization_receive');
+//                    });
+//                    $pieces = $galvanizationSendPiece->concat($galvanizationReceivePiece);
+//                    break;
+//                case '5' :
+//                       $pieces->where('status','paint')->get();
+//                    break;
+//                case '6' :
+//                    $pieces->where('status','packing')->get();
+//                    break;
+//                case '8' :
+//                     $pieces->where('status','Shipping Receive')->get();
+//                    break;
+//                case '9' :
+//                    $pieces->where('status','delivery')->get();
+//                    break;
+//                case 'return' :
+//                   $pieces->where('status','return')->get();
+//                    break;
+//            }
+//        }
+//        else if ($request->foremen_id == 'all' && $request->status_id == 'all'){
+//          /*  $pieces = $prepPiece->concat($fitUpPiece)
+//                ->concat($weldingPiece)
+//                ->concat($galvanizationSendPiece)
+//                ->concat($galvanizationReceivePiece)
+//                ->concat($paintingPiece)
+//                ->concat($packingPiece)
+//                ->concat($storingInPiece)
+//                ->concat($storingOutPiece)
+//                ->concat($shippingPiece)
+//                ->concat($deliveryPiece)
+//                ->concat($returnPiece);*/
+//            $pieces;
+//        }
+//        $pieces =  $pieces->get();
+//
+////        $totalWeight = collect($pieces)->sum(function ($piece) {
+////            return $piece['mark']['weight'];
+////        });
+//        $totalWeight = $pieces->sum('weight');
 
-        $fitUpPiece = Piece::with('mark','fitUpUser','fitUpArea')
-            ->whereBetween('fit_up_date', [$start_date, $end_date])
-            ->get();
-        $weldingPiece = Piece::with('mark','weldingUser','weldingArea')
-            ->whereBetween('welding_date', [$start_date, $end_date])
-            ->get();
-        $galvanizationSendPiece= Piece::with('mark','galvanizeSendUser')
-            ->whereBetween('galvanize_send_date', [$start_date, $end_date])
-            ->get();
-        $galvanizationReceivePiece= Piece::with('mark','galvanizeReceiveUser')
-            ->orWhereBetween('galvanize_receive_date', [$start_date, $end_date])
-            ->get();
-        $paintingPiece = Piece::with('mark','paintUser')
-            ->whereBetween('paint_date', [$start_date, $end_date])
-            ->get();
+        $pieces = DB::table('foremen_logs')
+            ->select('foremen_logs.item_type', 'foremen_logs.status', 'foremen_logs.created_at AS action_date', 'pieces.*',
+                'piece_marks.name AS mark_name', 'piece_marks.weight', 'users.name')
+            ->leftJoin('pieces', 'pieces.id', '=', 'foremen_logs.item_id')
+            ->leftJoin('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
+            ->leftJoin('users', 'users.id', '=', 'foremen_logs.foremen_id')
+            ->whereBetween('foremen_logs.created_at', [$start_date, $end_date]);
 
-        $packingPiece = Piece::with('mark','packingUser')
-            ->whereBetween('packing_date', [$start_date, $end_date])
-            ->get();
+        if ($request->foremen_id != 'all' && $request->status_id != 'all') {
+            $status = $request->status_id;
+            $pieces = $pieces->where('foremen_id', $request->foremen_id);
+            switch ($status) {
+                case 1:
+                    $pieces = $pieces->where('status', 'preparation');
+                    break;
+                case 2:
+                    $pieces = $pieces->where('status', 'fitup');
+                    break;
+                case 3:
+                    $pieces = $pieces->where('status', 'welding');
+                    break;
+                case 4:
+                    $pieces = $pieces->whereIn('status', ['galvanization_send', 'galvanization_receive']);
+                    break;
+                case 5:
+                    $pieces = $pieces->where('status', 'paint');
+                    break;
+                case 6:
+                    $pieces = $pieces->where('status', 'packing');
+                    break;
+                case 8:
+                    $pieces = $pieces->where('status', 'Shipping Receive');
+                    break;
+                case 9:
+                    $pieces = $pieces->where('status', 'delivery');
+                    break;
+                case 'return':
+                    $pieces = $pieces->where('status', 'return');
+                    break;
+            }
+        } elseif ($request->foremen_id != 'all' && $request->status_id == 'all') {
+            $pieces = $pieces->where('foremen_id', $request->foremen_id);
+        } elseif ($request->foremen_id == 'all' && $request->status_id != 'all') {
 
-        $storingInPiece = Piece::with('mark','storingInUser')
-            ->whereBetween('storing_in_date', [$start_date, $end_date])
-            ->get();
-        $storingOutPiece = Piece::with('mark','storingOutUser')
-            ->whereBetween('storing_out_date', [$start_date, $end_date])
-            ->get();
-        $shippingPiece = Piece::with('mark','shippingUser')
-            ->whereBetween('shipping_date', [$start_date, $end_date])
-            ->get();
-        $deliveryPiece = Piece::with('mark','deliveryUser')
-            ->whereBetween('delivery_date', [$start_date, $end_date])
-            ->get();
-        $returnPiece = Piece::with('mark','returnUser')
-            ->whereBetween('return_date', [$start_date, $end_date])
-            ->get();
-
-        if ($request->foremen_id != 'all' && $request->status_id != 'all'){
-            switch ($request->status_id){
-                case 1 :
-                    $pieces = $prepPiece->whereNotNull('preparation_date')->where('preparation_by', $request->foremen_id);
+            $status = $request->status_id;
+            switch ($status) {
+                case '1':
+                    $pieces = $pieces->where('status', 'preparation');
                     break;
-                case 2 :
-                    $pieces = $fitUpPiece->whereNotNull('fit_up_date')->where('fit_up_by', $request->foremen_id);
+                case '2':
+                    $pieces = $pieces->where('status', 'fitup');
                     break;
-                case 3 :
-                    $pieces = $weldingPiece->whereNotNull('welding_date')->where('welding_by', $request->foremen_id);
+                case '3':
+                    $pieces = $pieces->where('status', 'welding');
                     break;
-                case 4 :
-                    $galvanizationSendPiece = $galvanizationSendPiece->where(function($query) use ($request) {
-                        $query->whereNotNull('galvanize_send_date')->where('galvanize_send_by', $request->foremen_id);
-                    });
-                    $galvanizationReceivePiece = $galvanizationReceivePiece->where(function($query) use ($request) {
-                        $query->whereNotNull('galvanize_receive_date')->where('galvanize_receive_by', $request->foremen_id);
-                    });
-                   $pieces = $galvanizationSendPiece->concat($galvanizationReceivePiece);
+                case '4':
+                    $pieces = $pieces->whereIn('status', ['galvanization_send', 'galvanization_receive']);
                     break;
-                case 5 :
-                    $pieces = $paintingPiece->whereNotNull('paint_date')->where('paint_by', $request->foremen_id);
+                case '5':
+                    $pieces = $pieces->where('status', 'paint');
                     break;
-                case 6 :
-                    $pieces = $packingPiece->whereNotNull('packing_date')->where('packing_by', $request->foremen_id);
+                case '6':
+                    $pieces = $pieces->where('status', 'packing');
                     break;
-                case 8 :
-                    $pieces = $shippingPiece->whereNotNull('shipping_date')->where('shipping_by', $request->foremen_id);
+                case '8':
+                    $pieces = $pieces->where('status', 'Shipping Receive');
                     break;
-                case 9 :
-                    $pieces = $deliveryPiece->whereNotNull('delivery_date')->where('delivery_by', $request->foremen_id);
+                case '9':
+                    $pieces = $pieces->where('status', 'delivery');
                     break;
-                case 'return' :
-                    $pieces = $returnPiece->whereNotNull('return_date')->where('return_by', $request->foremen_id);
+                case 'return':
+                    $pieces = $pieces->where('status', 'return');
                     break;
             }
         }
-        else if ($request->foremen_id != 'all' && $request->status_id == 'all'){
-            $prepPiece          = $prepPiece->where('preparation_by', $request->foremen_id);
-            $fitUpPiece         = $fitUpPiece->where('fit_up_by', $request->foremen_id);
-            $weldingPiece       = $weldingPiece->where('welding_by', $request->foremen_id);
-            $galvanizationSendPiece = $galvanizationSendPiece->where(function($query) use ($request) {
-                $query->where('galvanize_send_by', $request->foremen_id);
-            });
-            $galvanizationReceivePiece = $galvanizationReceivePiece->where(function($query) use ($request) {
-                $query->where('galvanize_receive_by', $request->foremen_id);
-            });
-            $paintingPiece      = $paintingPiece->where('paint_by', $request->foremen_id);
-            $packingPiece       = $packingPiece->where('packing_by', $request->foremen_id);
-//            $storingInPiece     = $storingInPiece->where('storing_in_by', $request->foremen_id);
-//            $storingOutPiece    = $storingOutPiece->where('storing_out_by', $request->foremen_id);
-            $shippingPiece      = $shippingPiece->where('shipping_by', $request->foremen_id);
-            $deliveryPiece      = $deliveryPiece->where('delivery_by', $request->foremen_id);
-            $returnPiece        = $returnPiece->where('return_by', $request->foremen_id);
 
-            $pieces = $prepPiece->concat($fitUpPiece)
-                ->concat($weldingPiece)
-                ->concat($galvanizationSendPiece)
-                ->concat($galvanizationReceivePiece)
-                ->concat($paintingPiece)
-                ->concat($packingPiece)
-                ->concat($shippingPiece)
-                ->concat($deliveryPiece)
-                ->concat($returnPiece);
-        }
-        else if ($request->foremen_id == 'all' && $request->status_id != 'all'){
-            switch ($request->status_id){
-                case '1' :
-                    $pieces = $prepPiece->whereNotNull('preparation_date');
-                    break;
-                case '2' :
-                    $pieces = $fitUpPiece->whereNotNull('fit_up_date');
-                    break;
-                case '3' :
-                    $pieces = $weldingPiece->whereNotNull('welding_date');
-                    break;
-                case '4' :
-                    $galvanizationSendPiece = $galvanizationSendPiece->where(function($query) use ($request) {
-                        $query->wherewhereNotNull('galvanize_send_date');
-                    });
-                    $galvanizationReceivePiece = $galvanizationReceivePiece->where(function($query) use ($request) {
-                        $query->whereNotNull('galvanize_receive_date');
-                    });
-                    $pieces = $galvanizationSendPiece->concat($galvanizationReceivePiece);
-                    break;
-                case '5' :
-                    $pieces = $paintingPiece->whereNotNull('paint_date');
-                    break;
-                case '6' :
-                    $pieces = $packingPiece->whereNotNull('packing_date');
-                    break;
-                case '8' :
-                    $pieces = $shippingPiece->whereNotNull('shipping_date');
-                    break;
-                case '9' :
-                    $pieces = $deliveryPiece->whereNotNull('delivery_date');
-                    break;
-                case 'return' :
-                    $pieces = $returnPiece->whereNotNull('return_date');
-                    break;
-            }
-        }
-        else if ($request->foremen_id == 'all' && $request->status_id == 'all'){
-            $pieces = $prepPiece->concat($fitUpPiece)
-                ->concat($weldingPiece)
-                ->concat($galvanizationSendPiece)
-                ->concat($galvanizationReceivePiece)
-                ->concat($paintingPiece)
-                ->concat($packingPiece)
-                ->concat($storingInPiece)
-                ->concat($storingOutPiece)
-                ->concat($shippingPiece)
-                ->concat($deliveryPiece)
-                ->concat($returnPiece);
-        }
+        $pieces = $pieces->get();
 
-
-        $totalWeight = collect($pieces)->sum(function ($piece) {
-            return $piece['mark']['weight'];
-        });
+        $totalWeight = $pieces->sum('weight');
+        $totalWeight = round($totalWeight, 3);
 
         return view('production::reports.foremen',compact('start_date','end_date','pieces','totalWeight'));
     }

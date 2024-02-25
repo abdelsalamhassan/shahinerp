@@ -619,6 +619,7 @@
         }
 
         $('body').on('click', 'button.btn_preparation_complete,button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_packing_complete,button.btn_shipping_received,button.btn_delivery_complete,button.btn_return_complete', function () {
+            $(this).prop('disabled', true);
             let actionType  = '';
             let piece_id    = $(this).data('piece_id');
             if ($(this).hasClass('btn_preparation_complete')) {
@@ -677,11 +678,13 @@
                     },
                     complete: function () {
                         $('body').unblock();
+                        $(this).prop('disabled', false);
                     }
                 });
             }else{
                 perform_piece_action(piece_id,actionType);
             }
+
         })
 
         $('body').on('click', 'button.btn_preparation_qc,button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,button.btn_packing_qc,button.btn_delivery_qc,button.btn_return_qc', function () {
@@ -716,6 +719,7 @@
         });
 
         $('button#btn_submit_inspect_action').click(function () {
+            $(this).prop('disabled', true);
             let dataObj = {
                 id: $('input#inscpect_piece_id').val(),
                 action: $('input#inscpect_action').val(),
@@ -759,6 +763,7 @@
                     $('div#piece_qc_inspection_modal').unblock();
                 }
             });
+            $(this).prop('disabled', false);
         });
 
         $('button#btn_submit_foreman_action').click(function () {
@@ -847,7 +852,7 @@
                             $('<td>').text(i+1),
                             $('<td>').text(item.action_type ),
                             $('<td>').text(item.action_description),
-                            $('<td>').text( item.user.name),
+                            $('<td>').text( item.name),
                             $('<td>').text(item.action_date)
                         ).appendTo('#history');
                     });
