@@ -47,13 +47,13 @@
             @foreach ($pieces as $piece)
                 <tr>
                     <td class="tbl_td">{{ $loop->iteration }}</td>
-                    <td class="tbl_td">{{ $piece->pieces->mark->name}}</td>
-                    <td class="tbl_td">{{ $piece->qcBy->name }} </td>
-                    <td class="tbl_td">{{ $piece->created_at }} </td>
+                    <td class="tbl_td">{{ $piece->mark_name}}</td>
+                    <td class="tbl_td">{{ $piece->name }} </td>
+                    <td class="tbl_td">{{ $piece->action_date }} </td>
                     <td class="tbl_td">{{ $piece->status }} </td>
-                    <td class="tbl_td">{{ $piece->qcStatus->status_name_en}} </td>
-                    <td class="tbl_td">{{ $piece->pieces->barcode }}</td>
-                    <td class="tbl_td">{{ $piece->pieces->mark->weight}}</td>
+                    <td class="tbl_td">{{ $piece->status_name_en }} </td>
+                    <td class="tbl_td">{{ $piece->barcode }}</td>
+                    <td class="tbl_td">{{ $piece->weight}}</td>
                 </tr>
             @endforeach
             </tbody>
