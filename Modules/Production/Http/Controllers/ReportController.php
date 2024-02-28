@@ -35,7 +35,7 @@ class ReportController extends Controller
             $q->where('group_name','like','%QC%');
         })->get();
         $foremans = User::whereHas('groups',function ($q){
-            $q->where('group_name','like','%Foreman%')->orWhere('group_name' , 'Production Engineer')->orWhere('group_name' , 'Production Manager');
+            $q->where('group_name','like','%Foreman%')->orWhere('group_name' , 'Shipping Supervisor')->orWhere('group_name' , 'Production Engineer')->orWhere('group_name' , 'Production Manager');
         })->get();
         $users = User::where('is_active',1)->get();
         $statuses = Status::whereNotIn('name', ['Storing'])->get();
