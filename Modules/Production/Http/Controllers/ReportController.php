@@ -14,6 +14,7 @@ use Modules\Management\Entities\User;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\QcLog;
 use Modules\Production\Entities\Status;
 
@@ -826,6 +827,65 @@ class ReportController extends Controller
                       'total_fitup_welding_pieces_weight','total_galv_pieces_weight','total_paint_pieces_weight'));
 
 
+    }
+
+    public function technicalReport(Request $request,$jobId=null){
+        if (!Auth::user()->hasPermission('Technical Reports', 'Read')) {
+            abort(403);
+        }
+        $start_date = Carbon::parse($request->start_date);
+        $end_date = Carbon::parse($request->end_date)->endOfDay();
+
+//        $marksQuery = PieceMark::query()
+//            ->select(
+//                'piece_marks.*',
+//                'contract.Name AS job_name',
+//                'zones.name AS zone_name',
+//                'buildings.name AS building_name',
+//                DB::raw('COUNT(pieces.id) AS piece_count'),
+//                DB::raw('SUM(piece_marks.weight) AS total_weight')
+//            )
+//            ->leftJoin('buildings', 'buildings.id', '=', 'piece_marks.building_id')
+//            ->leftJoin('zones', 'zones.id', '=', 'buildings.zone_id')
+//            ->leftJoin('jobs', 'jobs.id', '=', 'zones.job_id')
+//            ->leftJoin('contract', 'contract.ContractID', '=', 'jobs.project_id')
+//            ->leftJoin('pieces', 'pieces.mark_id', '=', 'piece_marks.id')
+//            ->whereNull('piece_marks.deleted_at')
+//            ->whereBetween('piece_marks.created_at', [$start_date, $end_date])
+//            ->groupBy('piece_marks.id')
+//            ->orderBy('piece_marks.id');
+
+//        if ($request->mark_id) {
+//            $marksQuery->where('piece_marks.mark_id', $request->mark_id);
+//        } elseif ($request->building_id) {
+//            $marksQuery->where('piece_marks.building_id', $request->building_id);
+//        } elseif ($request->zone_id) {
+//            $marksQuery->where('zones.id', $request->zone_id);
+//        } elseif ($request->job_id) {
+//            $marksQuery->where('jobs.id', $request->job_id);
+//        }
+
+        $marksQuery = PieceMark::select(
+                'contract.Name AS job_name','jobs.created_at',
+                DB::raw('SUM(piece_marks.weight) AS total_weight'),
+                DB::raw('COUNT(pieces.id) AS piece_count')
+            )
+            ->leftJoin('buildings', 'buildings.id', '=', 'piece_marks.building_id')
+            ->leftJoin('zones', 'zones.id', '=', 'buildings.zone_id')
+            ->leftJoin('jobs', 'jobs.id', '=', 'zones.job_id')
+            ->leftJoin('contract', 'contract.ContractID', '=', 'jobs.project_id')
+            ->leftJoin('pieces', 'pieces.mark_id', '=', 'piece_marks.id')
+            ->whereNull('piece_marks.deleted_at')
+            ->whereBetween('piece_marks.created_at', [$start_date, $end_date])
+            ->groupBy('jobs.id')
+            ->orderBy('jobs.id');
+
+        $marks = $marksQuery->get();
+
+        $totalWeight = $marks->sum('total_weight');
+        $total_pieces_count = $marks->sum('piece_count');
+
+        return view('production::reports.technical',compact('start_date','end_date','marks','totalWeight','total_pieces_count'));
     }
 
     /**
