@@ -469,42 +469,31 @@ class PiecesController extends Controller
                             throw new \Exception('Packing operation is already complete or incorrect action performed',663);
                         }
                         break;
-                    case 'shipping':
-                        if (!Auth::user()->hasPermission('Shipping', 'Update')) {
-                            abort(403);
-                        }
+                    case 'shipping': if (!Auth::user()->hasPermission('Shipping', 'Update')) {
+                        abort(403);
+                    }
                         $pieces = Piece::whereHas('packing', function ($q) use ($request) {
                             $q->where('packing_id', $request->packing_id)->whereNotNull('saved_at')/*->where('out_qc_check', 1)*/;
                         })->get();
                         $packing = Packing::where('id', $request->packing_id)->first();
 
                         foreach ($pieces as $piece) {
-                            if (empty($piece->shipping_date) &&
-                                (
-                                    ($piece->mark->is_painted && $piece->paint_qc_status_id == 1) ||
-                                    ($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->mark->is_painted) ||
-                                    ($piece->welding_qc_date /*&& $piece->storing_qc_date && $piece->packing_qc_date */ && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
-                                )
-                            ) {
-                                if ($piece->packing_date) {
-                                    $piece->shipping_date = Carbon::now()->toDateTimeString();
-                                    $piece->shipping_by = Auth::id();
-                                    $piece->status_id = Status::where('name', 'Delivery')->first()->id;
-                                    $piece->save();
-
-                                    ForemenLog::create([
-                                        'item_id' => $piece->id,
-                                        'item_type' => 'Piece',
-                                        'status' => 'Shipping Receive',
-                                        'foremen_id' => Auth::id(),
-                                    ]);
-                                }
+                            if ($piece->packing_date &&  empty($piece->shipping_date) && !$packing->is_shipping ) {
+                                $piece->shipping_date = Carbon::now()->toDateTimeString();
+                                $piece->shipping_by = Auth::id();
+                                $piece->status_id = Status::where('name', 'Delivery')->first()->id;
+                                $piece->save();
+                                ForemenLog::create([
+                                    'item_id' => $piece->id,
+                                    'item_type' => 'Piece',
+                                    'status' => 'Shipping Receive',
+                                    'foremen_id' => Auth::id(),
+                                ]);
+                                $packing->update([
+                                    'is_shipping' => 1,
+                                ]);
                             }
                         }
-                        $packing->update([
-                            'is_shipping' => 1,
-                        ]);
-
                         // Get Project and there accessory and sandwich panel to add log for them
                         $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
                         $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
