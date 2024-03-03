@@ -38,7 +38,7 @@
             <th style="width:100px;"><span>Project</span></th>
             <th style="width:34px;"><span>Pieces QTY</span></th>
             <th style="width:100px;"><span>Total Weight(KG)</span></th>
-            <th style="width:100px;"><span>Released Date</span></th>
+{{--            <th style="width:100px;"><span>Released Date</span></th>--}}
         </tr>
         </thead>
         <tbody>
@@ -49,7 +49,7 @@
                 <td><span>{{$mark->job_name}}</span></td>
                 <td><span>{{$mark->piece_count}}</span></td>
                 <td><span>{{$mark->total_weight}}</span></td>
-                <td><span>{{$mark->created_at}}</span></td>
+{{--                <td><span>{{$mark->created_at}}</span></td>--}}
             </tr>
         @endforeach
         </tbody>
@@ -59,7 +59,7 @@
             <td colspan="1"></td>
             <td colspan="1">{{$total_pieces_count}}</td>
             <td colspan="1">{{$totalWeight}}</td>
-            <td colspan="1"></td>
+{{--            <td colspan="1"></td>--}}
 {{--            <td colspan="1"></td>--}}
         </tr>
         </tfoot>
