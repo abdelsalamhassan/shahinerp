@@ -221,7 +221,7 @@
                                                             <tr>
                                                                 <td>{{$loop->iteration}}</td>
                                                                 <td>{{$sandwich->product->title_ar}}</td>
-                                                                <td>{{$accesory->pivot->issue_quantity}}</td>
+                                                                <td>{{$sandwich->pivot->issue_quantity}}</td>
 {{--                                                                <td>--}}
 {{--                                                                    @if ($accesory->pivot->qc_status_id=== null )--}}
 {{--                                                                        @if($packing->packing_date)--}}
