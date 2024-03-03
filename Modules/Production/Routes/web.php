@@ -239,6 +239,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/reports/foremen','ReportController@foremenReport')->name('report.foremen');
     Route::post('/reports/pieces','ReportController@piecesReport')->name('report.pieces');
     Route::post('/reports/piecesSummaryDetails','ReportController@piecesSummaryDetailsReport')->name('report.piecesSummaryDetails');
+    Route::post('/reports/technical','ReportController@technicalReport')->name('report.technical');
 
     /*        Return Status Piece        */
     Route::get('/returnStatus','ReturnStatusPiecesController@index')->name('ReturnStatus.index');
