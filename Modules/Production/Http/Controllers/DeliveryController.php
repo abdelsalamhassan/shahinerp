@@ -251,9 +251,9 @@ class DeliveryController extends Controller
         if($delivery->saved_at){
             return redirect(route('deliveries.packingItems'))->withErrors(['error'=>'Cannot delete saved delivery']);
         }
-        if($packing->created_by!=Auth()->id()){
-            return back()->withErrors(['error'=>' you Cannot delete this packing']);
-        }
+//        if($packing->created_by!=Auth()->id()){
+//            return back()->withErrors(['error'=>' you Cannot delete this packing']);
+//        }
         $packingPieces = Piece::whereHas('packing' , function ($query) use ($packing){
             $query->where('packing_id' , $packing->id);
         })->where('status_id' , 9)->get();
