@@ -124,7 +124,7 @@
             html5QrCode = new Html5Qrcode("barcode_reader");
             onScan.attachTo(document, {
                 reactToPaste:true,
-                // ignoreIfFocusOn: 'input#piece_barcode',
+                // ignoreIfFocusOn: 'input#packing_barcode',
                 onScan: function(sCode)
                 {
                     $('input#packing_barcode').val(sCode).trigger('change');
@@ -184,17 +184,17 @@
             });
 
             $('button#btn_barcode_capture').click(function (){
-                $('div#piece_barcode_reader_modal').modal({});
+                $('div#packing_barcode_reader_modal').modal({});
             });
 
             const qrCodeSuccessCallback = (decodedText, decodedResult) => {
-                $('div#piece_barcode_reader_modal').modal('hide');
-                $('input#piece_barcode').val(decodedText).trigger('change');
+                $('div#packing_barcode_reader_modal').modal('hide');
+                $('input#packing_barcode').val(decodedText).trigger('change');
                 html5QrCode.clear();
             };
             const config = { fps: 195, qrbox: 195 };
 
-            $('div#piece_barcode_reader_modal').on('hidden.bs.modal',function(e){
+            $('div#packing_barcode_reader_modal').on('hidden.bs.modal',function(e){
                 if(html5QrCode && html5QrCode.isScanning){
                     html5QrCode.stop().then((ignore) => {
                         // QR Code scanning is stopped.
@@ -207,7 +207,7 @@
                 html5QrCode.clear();
             });
 
-            $('div#piece_barcode_reader_modal').on('shown.bs.modal',function(e){
+            $('div#packing_barcode_reader_modal').on('shown.bs.modal',function(e){
                 html5QrCode.clear();
                 if(html5QrCode && !html5QrCode.isScanning){
                     html5QrCode.start({ facingMode: "environment" }, config, qrCodeSuccessCallback).catch((err) => {
