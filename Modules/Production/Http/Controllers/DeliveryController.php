@@ -524,4 +524,38 @@ class DeliveryController extends Controller
 
     }
 
+    public function packingDetails(Packing $packing)
+    {
+        if (!Auth::user()->hasPermission('Delivery Packing Scan', 'Read')) {
+            abort(403);
+        }
+        $pageTitle  = __('Packing Details');
+//        $packing = Packing::where('id',$packing->id)->with('pieces','metalItems','nonMetalItems','sandwichPanels')->first();
+        return view('production::deliveries.packingDetailsScan',compact('pageTitle'));
+    }
+
+    public function packingDetailsScan(Packing $packing,request $request)
+    {
+        if (!Auth::user()->hasPermission('Delivery Packing Scan', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'packing_barcode' => 'required|exists:packings,packing_barcode'
+        ]);
+        $data = [
+            'success'   => true,
+            'message'   => "Data Has been retrieved successfully",
+        ];
+        $pieces = Piece::whereHas('packing', function ($query) use ($request) {
+            $query->where('packing_barcode', $request->packing_barcode);
+        })->select('pieces.barcode', 'piece_marks.name', 'piece_marks.weight', 'piece_marks.area', 'profile_names.name as profile_name', 'profile_sizes.name as profile_size')
+            ->join('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
+            ->join('profile_names', 'piece_marks.profile_name_id', '=', 'profile_names.id')
+            ->join('profile_sizes', 'piece_marks.profile_size_id', '=', 'profile_sizes.id');
+        $data['pieces'] = $pieces->get();
+        return response()->json($data);
+    }
+
+
+
 }

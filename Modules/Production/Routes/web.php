@@ -203,6 +203,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('/deliveryAccessory/{delivery}/destroy/{id}/{type}', 'DeliveryAccessoriesController@destroy')->name('deliveryAccessory.destroy');
     Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 
+    Route::get('/packingDetails', 'DeliveryController@packingDetails')->name('deliveries.packingDetails');
+    Route::post('/packingDetailsScan', 'DeliveryController@packingDetailsScan')->name('deliveries.packingDetailsScan');
+
 
     /* Retrieves */
     Route::get('retrieves','RetrievesController@index')->name('retrieves.index');
