@@ -25,29 +25,50 @@
                     <div id="collapse_1" class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="form-wrap">
-                                <form action="{{route('deliveries.addPackingDelivery',$delivery->id)}}"
-                                      method="post" id="frmGetDvPieces">
-                                    @csrf
+                                <div class="form-body">
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">Choose
-                                                Packing</label>
-                                            <select class="optional" required name="packing_id"
-                                                    id="packing_id">
-                                                <option value=""></option>
-                                                @foreach ($packing as $pack)
-                                                    <option
-                                                        value="{{$pack->id}}">{{$pack->packing_barcode}}</option>
-                                                @endforeach
-                                            </select>
+                                            <label class="control-label mb-10 text-left">{{__('Barcode  :')}}</label>
+                                            <input id="packing_barcode" name="packing_barcode" type="text" class="form-control input-sm border-light" tabindex="1" autofocus />
+                                            <input type="hidden"  id="delivery_id" name="delivery_id" value="{{$delivery->id}}">
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <button type="submit"
-                                                    class="btn btn-primary btn-icon-anim mt-30"> Add
-                                            </button>
+                                            <div class="form-actions">
+                                                <div class="form-group mt-30 mr-30">
+                                                    <button id="btn_barcode_submit" class="btn btn-primary btn-icon btn-icon-anim btn-small">
+                                                        <span></span><i class="fa fa-search"></i>
+                                                    </button>
+                                                    <button id="btn_barcode_capture" class="btn btn-primary btn-icon btn-icon-anim btn-small">
+                                                        <span></span><i class="fa fa-camera"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </form>
+                                </div>
+{{--                                <form action="{{route('deliveries.addPackingDelivery',$delivery->id)}}"--}}
+{{--                                      method="post" id="frmGetDvPieces">--}}
+{{--                                    @csrf--}}
+{{--                                    <div class="row">--}}
+{{--                                        <div class="form-group col-md-4">--}}
+{{--                                            <label class="control-label mb-10 text-left">Choose--}}
+{{--                                                Packing</label>--}}
+{{--                                            <select class="optional" required name="packing_id"--}}
+{{--                                                    id="packing_id">--}}
+{{--                                                <option value=""></option>--}}
+{{--                                                @foreach ($packing as $pack)--}}
+{{--                                                    <option--}}
+{{--                                                        value="{{$pack->id}}">{{$pack->packing_barcode}}</option>--}}
+{{--                                                @endforeach--}}
+{{--                                            </select>--}}
+{{--                                        </div>--}}
+{{--                                        <div class="form-group col-md-2">--}}
+{{--                                            <button type="submit"--}}
+{{--                                                    class="btn btn-primary btn-icon-anim mt-30"> Add--}}
+{{--                                            </button>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </form>--}}
                             </div>
                         </div>
                     </div>
@@ -55,6 +76,25 @@
             </div>
         </div>
         <!-- /Form Row -->
+
+        <!-- Piece Cam Barcode Scan Modal -->
+        <div id="packing_barcode_reader_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h5 class="modal-title">Scan Barcode</h5>
+                    </div>
+                    <div class="modal-body">
+                        <div id="barcode_reader"></div>
+                    </div>
+                    <hr class="light-grey-hr" />
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     @endif
     <div id="collapse_1" class="panel-wrapper collapse in">
         <div class="panel-body">
@@ -96,7 +136,7 @@
                                             <div class="panel-body">
                                                 <div class="table-wrap">
                                                     <div class="table-responsive">
-                                                        <table class="table table-condensed table-hover table-bordered display txt-center print_table">
+                                                        <table id="delivery_pieces_table" class="table table-condensed table-hover table-bordered display txt-center print_table">
                                                             <thead class="bg-primary txt-light">
                                                             <tr>
                                                                 <th>#</th>
@@ -112,7 +152,12 @@
                                                                     <td>{{$loop->iteration}}</td>
                                                                     <td> {{$piece->mark->name}}</td>
                                                                     <td> {{$piece->total}}</td>
-                                                                    <td> {{--implode(', ',$piece->packing->pluck('packing_barcode')->toArray())--}}</td>
+                                                                    <td>
+                                                                        @php
+                                                                            $uniqueBarcodes = array_unique(explode(',', $piece->packing_barcodes));
+                                                                        @endphp
+                                                                        {{ implode(' , ', $uniqueBarcodes) }}
+                                                                    </td>
                                                                     <td> {{($piece->total)*($piece->mark->weight)}}</td>
                                                                 </tr>
                                                             @endforeach
@@ -158,10 +203,11 @@
                                                                 <th>Accessory Name</th>
                                                                 <th>Accessory Type</th>
                                                                 <th>Count Of Product</th>
+                                                                <th>Weight</th>
                                                             </tr>
                                                             </thead>
                                                             <tbody>
-                                                            @php
+                                                            {{--@php
                                                                 $iteration = 1;
                                                                 $metalItemsGrouped = collect();
                                                                 $nonMetalItemsGrouped = collect();
@@ -201,9 +247,17 @@
                                                                 @php
                                                                     $iteration++;
                                                                 @endphp
+                                                            @endforeach--}}
+
+                                                            @foreach ($groupedMetalAndNonMetalItems as $item)
+                                                                <tr>
+                                                                    <td>{{$loop->iteration}}</td>
+                                                                    <td>{{ $item['item_description'] }}</td>
+                                                                    <td>{{$item['type']}}</td>
+                                                                    <td>{{$item['total_count_of_pro']}}</td>
+                                                                    <td>{{$item['item_weight']}}</td>
+                                                                </tr>
                                                             @endforeach
-
-
 
                                                             </tbody>
                                                         </table>
@@ -246,20 +300,30 @@
                                                                 <th>#</th>
                                                                 <th>Description</th>
                                                                 <th>Issue Quantity</th>
+                                                                <th>Weight</th>
                                                             </tr>
                                                             </thead>
                                                             <tbody>
-                                                            @foreach ($accessories as $packing)
-                                                                @if (isset($packing->sandwichPanels))
-                                                                    @foreach ($packing->sandwichPanels as $sand)
-                                                                        <tr>
-                                                                            <td>{{$loop->iteration}}</td>
-                                                                            <td>{{$sand->product->description}}</td>
-                                                                            <td>{{$sand->count_of_pro}}</td>
-                                                                        </tr>
-                                                                    @endforeach
-                                                                @endif
+                                                            @foreach ($groupedSandwichPanels as $sandwichPanel)
+                                                                <tr>
+                                                                    <td>{{$loop->iteration}}</td>
+                                                                    <td>{{ $sandwichPanel['item_description'] }}</td>
+                                                                    <td>{{$sandwichPanel['total_count_of_pro']}}</td>
+                                                                    <td>{{$sandwichPanel['item_weight']}}</td>
+                                                                </tr>
                                                             @endforeach
+
+{{--                                                            @foreach ($accessories as $packing)--}}
+{{--                                                                @if (isset($packing->sandwichPanels))--}}
+{{--                                                                    @foreach ($packing->sandwichPanels as $sand)--}}
+{{--                                                                        <tr>--}}
+{{--                                                                            <td>{{$loop->iteration}}</td>--}}
+{{--                                                                            <td>{{$sand->product->title_ar}}</td>--}}
+{{--                                                                            <td>{{$sand->count_of_pro}}</td>--}}
+{{--                                                                        </tr>--}}
+{{--                                                                    @endforeach--}}
+{{--                                                                @endif--}}
+{{--                                                            @endforeach--}}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -300,7 +364,7 @@
                             <div class="table-wrap">
                                 <div class="table-responsive">
                                     <table id="datable_5"
-                                           class="table table-condensed table-hover table-bordered display txt-center">
+                                           class="table table-condensed table-hover table-bordered display txt-center delivery_packing_table">
                                         <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
@@ -393,6 +457,7 @@
         </div>
         <!-- /DataTable Row -->
 
+
 @endsection
 
 
@@ -482,5 +547,153 @@
         });
 
     </script>
+
+        <script src="{{asset('dist/js/html5-qrcode.min.js')}}"></script>
+        <script src="{{asset('dist/js/qrcode.min.js')}}"></script>
+        <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
+        <script>
+            let badgeColors = [
+                'label-default',
+                'label-primary',
+                'label-warning',
+                'label-danger',
+                'label-success',
+                'label-info',
+                'label-primary'
+            ];
+            $(document).ready(function () {
+                html5QrCode = new Html5Qrcode("barcode_reader");
+                if (!html5QrCode) {
+                    console.error("Failed to initialize Html5Qrcode.");
+                    return;
+                }
+                onScan.attachTo(document, {
+                    reactToPaste:true,
+                    // ignoreIfFocusOn: 'input#packing_barcode',
+                    onScan: function(sCode)
+                    {
+                        $('input#packing_barcode').val(sCode).trigger('change');
+                    },
+                    onScanError:function (data){
+                        console.log(data)
+                    },
+                    keyCodeMapper: function(oEvent) {
+                        // Look for special keycodes or other event properties specific to
+                        // your scanner
+                        if (oEvent.which == 189) {
+                            return '-';
+                        }
+                        // Fall back to the default decoder in all other cases
+                        return onScan.decodeKeyEvent(oEvent);
+                    }
+                });
+                $('button#btn_barcode_submit').click(function(event) {
+                    event.preventDefault();
+                    var packing_barcode = $('input#packing_barcode').val();
+                    var delivery_id = $('input#delivery_id').val();
+
+                    if (packing_barcode.length < 1) {
+                        showError("Error", 'Kindly provide a valid barcode');
+                        return false;
+                    }
+
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: "{{ route('deliveries.addPackingDelivery',$delivery->id)}}",
+                        dataType: 'json',
+                        type: 'POST',
+                        data: {
+                            packing_barcode: packing_barcode
+                        },
+                        // beforeSend: function() {
+                        //     blockElement($('body'));
+                        //     $('table#piece_table').slideUp('slow').addClass('hide');
+                        // },
+                        success: function(data) {
+                            showSuccess('Success', data.message);
+                            location.reload();
+                        },
+
+                        error: function(data) {
+                            if (data.responseJSON && data.responseJSON.errors) {
+                                let errMsg = '';
+                                for (let key in data.responseJSON.errors) {
+                                    errMsg = data.responseJSON.errors[key][0];
+                                    break;
+                                }
+                                showError('Error', errMsg);
+                            } else {
+                                showError('Error', 'An unexpected error occurred');
+                            }
+                        },
+                        complete: function() {
+                            $('body').unblock();
+                        }
+                    });
+                });
+
+                $('button#btn_barcode_capture').click(function (){
+                    $('div#packing_barcode_reader_modal').modal({});
+                });
+
+                const qrCodeSuccessCallback = (decodedText, decodedResult) => {
+                    $('div#packing_barcode_reader_modal').modal('hide');
+                    $('input#packing_barcode').val(decodedText).trigger('change');
+                    html5QrCode.clear();
+                };
+                const config = { fps: 195, qrbox: 195 };
+
+                $('div#packing_barcode_reader_modal').on('hidden.bs.modal',function(e){
+                    if(html5QrCode && html5QrCode.isScanning){
+                        html5QrCode.stop().then((ignore) => {
+                            // QR Code scanning is stopped.
+                            console.log('Stopped Scanning');
+                        }).catch((err) => {
+                            showError('Error','Failed to stop scanning process')
+                        });
+                    }
+
+                    html5QrCode.clear();
+                });
+
+                $('div#packing_barcode_reader_modal').on('shown.bs.modal',function(e){
+                    html5QrCode.clear();
+                    if(html5QrCode && !html5QrCode.isScanning){
+                        html5QrCode.start({ facingMode: "environment" }, config, qrCodeSuccessCallback).catch((err) => {
+                            showError('Error','Failed to start scan')
+                        });
+                    }
+                });
+
+                $('input#packing_barcode').change(function() {
+                    var packing_barcode = $(this).val();
+                    if(packing_barcode.length>0){
+                        $('button#btn_barcode_submit').trigger('click')
+                    }
+                });
+            });
+            function reloadPiecetable(pieces) {
+                var tableBody = $('table#delivery_pieces_table tbody');
+                // tableBody.empty(); // Clear existing table rows
+                //
+                // pieces.forEach(function(piece, index) {
+                //     var row = $('<tr>');
+                //     row.append($('<td>').text(index + 1));
+                //     row.append($('<td>').text(piece.barcode));
+                //     row.append($('<td>').text(piece.name));
+                //     row.append($('<td>').text(piece.profile_name));
+                //     row.append($('<td>').text(piece.profile_size));
+                //     row.append($('<td>').text(piece.area));
+                //     row.append($('<td>').text(piece.weight));
+                //
+                //     tableBody.append(row);
+                // });
+
+                $('table#piece_table').removeClass('hide').slideDown('slow');
+            }
+        </script>
+
 @endsection
 

@@ -102,7 +102,6 @@
             </div>
         </div>
 
-        @include('production::pieces.barcodeModal')
     @endif
 @endsection
 
@@ -122,6 +121,10 @@
         ];
         $(document).ready(function () {
             html5QrCode = new Html5Qrcode("barcode_reader");
+            if (!html5QrCode) {
+                console.error("Failed to initialize Html5Qrcode.");
+                return;
+            }
             onScan.attachTo(document, {
                 reactToPaste:true,
                 // ignoreIfFocusOn: 'input#packing_barcode',
@@ -156,7 +159,7 @@
                     dataType: 'json',
                     type: 'POST',
                     data: {
-                        packing_barcode
+                        packing_barcode: packing_barcode
                     },
                     beforeSend: function() {
                         blockElement($('body'));
@@ -243,5 +246,4 @@
             $('table#piece_table').removeClass('hide').slideDown('slow');
         }
     </script>
-    @include('production::pieces.jscript')
 @endsection
