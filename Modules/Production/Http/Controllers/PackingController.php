@@ -487,9 +487,9 @@ class PackingController extends Controller
         else if( count($packing->pieces)==0  && count($packing->metalItems )==0 && count($packing->nonMetalItems)==0   &&   count($packing->sandwichPanels)==0 ){
             return back()->withErrors(['error'=>'Cannot save empty packing']);
         }
-        if($packing->created_by!=Auth()->id()){
-            return back()->withErrors(['error'=>'You cannot save this packing']);
-        }
+//        if($packing->created_by!=Auth()->id()){
+//            return back()->withErrors(['error'=>'You cannot save this packing']);
+//        }
 
         // Block Code before edit to check qc for every piece or accessory before save packing
 //        if($packing->pieces()
