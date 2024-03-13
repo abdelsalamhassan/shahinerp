@@ -852,7 +852,7 @@
                             $('<td>').text(i+1),
                             $('<td>').text(item.action_type ),
                             $('<td>').text(item.action_description),
-                            $('<td>').text( item.name),
+                            $('<td>').text( item.user.name),
                             $('<td>').text(item.action_date)
                         ).appendTo('#history');
                     });
