@@ -489,9 +489,7 @@ class PiecesController extends Controller
                                     'status' => 'Shipping Receive',
                                     'foremen_id' => Auth::id(),
                                 ]);
-                                $packing->update([
-                                    'is_shipping' => 1,
-                                ]);
+
                             }
                         }
                         // Get Project and there accessory and sandwich panel to add log for them
@@ -505,6 +503,7 @@ class PiecesController extends Controller
                         $sandwiches = BoardOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
                             $query->where('packing_id' , $request->packing_id);
                         })->has('product')->with(['product'])->latest()->get();
+
                         foreach ($metals as $metal)
                         {
                             ForemenLog::create([
@@ -532,6 +531,9 @@ class PiecesController extends Controller
                                 'foremen_id' => Auth::id(),
                             ]);
                         }
+                        $packing->update([
+                            'is_shipping' => 1,
+                        ]);
                         break;
                     default:
                         throw new \Exception('Incorrect action performed',663);
@@ -802,6 +804,7 @@ class PiecesController extends Controller
                             $piece->save();
                         }
                     }
+
                     if ($request->inspection == 1) {
                         $packing->update(['is_delivered' => 1, 'delivery_qc_status_id' => 1]);
                     } else {

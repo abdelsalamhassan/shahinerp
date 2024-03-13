@@ -131,116 +131,199 @@ class DeliveryController extends Controller
         $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->job->contract->Name))->first();
 
         $deliveryPieces = Piece::whereHas('packing.deliveries', function ($q) use ($delivery) {
-            $q->where('delivery_id',$delivery->id);
-        })->with(['mark'])->groupBy('mark_id')->select('mark_id',DB::raw('count(*) as total'))->get();
+            $q->where('delivery_id', $delivery->id);
+        })->with(['mark'])->groupBy('mark_id')
+            ->select('mark_id', DB::raw('count(*) as total'), DB::raw('GROUP_CONCAT(packings.packing_barcode SEPARATOR \',\') as packing_barcodes'))
+            ->join('packing_pieces', 'pieces.id', '=', 'packing_pieces.piece_id')
+            ->join('packings', 'packing_pieces.packing_id', '=', 'packings.id')
+            ->get();
+
 
 
         $total_delivery_pieces_weight = $deliveryPieces->sum(function ($piece) {
             return $piece->total * $piece->mark->weight;
         });
 
-        $accessories = Packing::with(['metalItems.product', 'nonMetalItems.product', 'sandwichPanels'])
+        $accessories = Packing::with(['metalItems.product', 'nonMetalItems.product', 'sandwichPanels.product'])
             ->whereHas('deliveries', function ($query) use ($delivery) {
                 $query->where('delivery_id', $delivery->id);
             })->get();
 
-        return view('production::deliveries.show',compact('pageTitle','delivery','packing','deliveryPieces','accessories','total_delivery_pieces_weight'));
+        $groupedMetalAndNonMetalItems = collect([]);
+        $groupedSandwichPanels = collect([]);
+        foreach ($accessories as $packing) {
+            $metalItems = $packing->metalItems ?? collect([]);
+            $nonMetalItems = $packing->nonMetalItems ?? collect([]);
+            $sandwichPanels = $packing->sandwichPanels ?? collect([]);
+
+            $groupedMetalAndNonMetalItemsForPacking = $metalItems->groupBy(function ($item) {
+                return $item->product->id;
+            })->map(function ($items) {
+                $totalCount = $items->sum('count_of_pro');
+                $totalWeight = $items->sum(function ($item) {
+                    return $item->count_of_pro * $item->product->weight;
+                });
+                $itemDescription = $items->first()->product->description;
+                $type = 'Metal';
+
+                return [
+                    'total_count_of_pro' => $totalCount,
+                    'item_description' => $itemDescription,
+                    'item_weight' => $totalWeight,
+                    'type' => $type,
+                ];
+            })->concat(
+                $nonMetalItems->groupBy(function ($item) {
+                    return $item->product->id;
+                })->map(function ($items) {
+                    $totalCount = $items->sum('count_of_pro');
+                    $totalWeight = $items->sum(function ($item) {
+                        return $item->count_of_pro * $item->product->weight;
+                    });
+                    $itemDescription = $items->first()->product->description;
+                    $type = 'Non Metal';
+
+                    return [
+                        'total_count_of_pro' => $totalCount,
+                        'item_description' => $itemDescription,
+                        'item_weight' => $totalWeight,
+                        'type' => $type,
+                    ];
+                })
+            );
+
+            $groupedSandwichPanelsForPacking = $sandwichPanels->groupBy(function ($sandwichPanel) {
+                return $sandwichPanel->product->id;
+            })->map(function ($items) {
+                $totalCount = $items->sum('count_of_pro');
+                $totalWeight = $items->sum(function ($item) {
+                    return $item->count_of_pro * $item->product->weight;
+                });
+                $itemDescription = $items->first()->product->title_ar;
+                return [
+                    'total_count_of_pro' => $totalCount,
+                    'item_description' => $itemDescription,
+                    'item_weight' => $totalWeight,
+                ];
+            });
+
+            // Concatenate the grouped items into their respective collections
+            $groupedMetalAndNonMetalItems = $groupedMetalAndNonMetalItems->concat($groupedMetalAndNonMetalItemsForPacking);
+            $groupedSandwichPanels = $groupedSandwichPanels->concat($groupedSandwichPanelsForPacking);
+        }
+
+
+        return view('production::deliveries.show', compact('pageTitle', 'delivery', 'packing', 'deliveryPieces', 'accessories',
+            'total_delivery_pieces_weight','groupedMetalAndNonMetalItems','groupedSandwichPanels'));
     }
 
-    public function addPackingDelivery(Request $request , Delivery $delivery)
+    public function addPackingDelivery(Request $request, Delivery $delivery)
     {
         if ((!Auth::user()->hasPermission('Delivery Packing', 'Read')) || (!Auth::user()->hasPermission('Delivery Packing', 'Create'))) {
             abort(403);
         }
+
         $request->validate([
-            'packing_id'           => 'required|integer|exists:packings,id',
+            'packing_barcode' => 'required|exists:packings,packing_barcode'
         ]);
-        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->find($request->packing_id);
-        if(!$packing){
-            return back()->withErrors(['error'=>'Invalid packing']);
+
+        $data = [
+            'success' => true,
+            'message' => "Data has been updated successfully",
+        ];
+        $packing_id = Packing::where('packing_barcode', $request->packing_barcode)->first()->id;
+        $packing = Packing::whereNotNull('saved_at')
+            ->where('is_shipping', 1)
+            ->where('job_id', $delivery->job_id)
+            ->whereDoesntHave('deliveries')
+            ->where('packing_barcode', $request->packing_barcode)
+            ->first();
+
+        if (!$packing) {
+            return response()->json(['message' => 'Already Added To This Delivery Or To Another Delivery'], 422);
         }
-        // Check if same packing with same delivery exist
-        $packing_exists = DB::table('delivery_packing')->where('packing_id' , $request->packing_id)->where('delivery_id' , $delivery->id)->whereNull('deleted_at')->count();
-        if($delivery->saved_at){
-            return back()->withErrors(['error'=>'Can Not Add Packing For This Delivered , It Is Already Saved']);
+        $packing_exists = DB::table('delivery_packing')->where('packing_id' , $packing_id)
+            ->where('delivery_id' , $delivery->id)->whereNull('deleted_at')->count();
+
+        if ($delivery->saved_at) {
+            return response()->json(['message' => 'Cannot add packing to saved delivery'], 422);
         }
 
         // Pieces That Belong To This Packing and Finished From Shipping
-        $packingPieces = Piece::whereHas('packing' , function ($query) use ($request){
-            $query->where('packing_id' , $request->packing_id);
+        $packingPieces = Piece::whereHas('packing' , function ($query) use ($packing_id){
+            $query->where('packing_id' , $packing_id);
         })->where('status_id' , 9)->get();
 
-        $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
-        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
-               $query->where('packing_id' , $request->packing_id);
-        })->has('product')->with(['product'])->latest()->get();
-        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
-            $query->where('packing_id' , $request->packing_id);
-        })->has('product')->with(['product'])->latest()->get();
-        $sandwiches = BoardOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
-            $query->where('packing_id' , $request->packing_id);
-        })->has('product')->with(['product'])->latest()->get();
-
-        if($packing_exists) {
-            return back()->withErrors(['error'=>'Packing Already Exist']);
-        }else{
-            DB::beginTransaction();
+        if ($packing_exists) {
+            return response()->json(['message' => 'Packing already exists for this delivery'], 422);
+        }
+        else{
             try {
-                foreach ($packingPieces as $piece)
-                {
-                    $piece->delivery_date     = date('Y-m-d H:i:s');//Carbon::now()->toDateTimeString();
-                    $piece->delivery_by       = Auth()->id();
+                DB::beginTransaction();
+
+                $invProj = InventoryProject::where('project_number', str_replace(' ', '', $packing->job->contract->Name))->first();
+
+                $metals = MetalOut::where('project_number', $invProj->id)->where('count_of_pro', '>', 0)->whereHas('packings', function ($query) use ($packing_id) {
+                        $query->where('packing_id', $packing_id);
+                    })
+                    ->has('product')->with(['product'])->latest()->get();
+
+                $nonMetals = NonMetalOut::where('project_number', $invProj->id)->where('count_of_pro', '>', 0)->whereHas('packings', function ($query) use ($packing_id) {
+                        $query->where('packing_id', $packing_id);
+                    })
+                    ->has('product')->with(['product'])->latest()->get();
+
+                $sandwiches = BoardOut::where('project_number', $invProj->id)->where('count_of_pro', '>', 0)->whereHas('packings', function ($query) use ($packing_id) {
+                        $query->where('packing_id', $packing_id);
+                    })
+                    ->has('product')->with(['product'])->latest()->get();
+
+                foreach ($packingPieces as $piece) {
+                    $piece->delivery_date = date('Y-m-d H:i:s');
+                    $piece->delivery_by = Auth()->id();
                     $piece->save();
                 }
-                $delivery->packing()->attach($request->packing_id);
-//                    foreach ($packingPieces as $piece)
-//                    {
-//                        ForemenLog::create([
-//                            'item_id' => $piece->id,
-//                            'item_type' => 'Piece',
-//                            'status' => 'Delivery',
-//                            'foremen_id' => Auth::id(),
-//                        ]);
-//                    }
 
-                    foreach ($metals as $metal)
-                    {
-                        ForemenLog::create([
-                            'item_id' => $metal->id,
-                            'item_type' => 'Accessory Metal',
-                            'status' => 'Delivery',
-                            'foremen_id' => Auth::id(),
-                        ]);
-                    }
+                $delivery->packing()->attach($packing_id);
 
-                    foreach ($nonMetals as $nonMetal)
-                    {
-                        ForemenLog::create([
-                            'item_id' => $nonMetal->id,
-                            'item_type' => 'Accessory Non Metal',
-                            'status' => 'Delivery',
-                            'foremen_id' => Auth::id(),
-                        ]);
-                    }
+                foreach ($metals as $metal) {
+                    ForemenLog::create([
+                        'item_id' => $metal->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'Delivery',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
 
-                    foreach ($sandwiches as $sandwich)
-                    {
-                        ForemenLog::create([
-                            'item_id' => $sandwich->id,
-                            'item_type' => 'SandwichPanel',
-                            'status' => 'Delivery',
-                            'foremen_id' => Auth::id(),
-                        ]);
-                    }
+                foreach ($nonMetals as $nonMetal) {
+                    ForemenLog::create([
+                        'item_id' => $nonMetal->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'Delivery',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+
+                foreach ($sandwiches as $sandwich) {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'Delivery',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
 
                 DB::commit();
-                return back()->with(['success_msg'=>'Packing have been added to delivery successfully']);
+                return response()->json($data);
             } catch (Exception $e) {
                 DB::rollBack();
-                return back()->withErrors(['error'=>'Failed To Add Packing For This Delivery'])->withInput();
+                $data['message'] = 'Failed to add packing for this delivery';
+                return response()->json($data, 500);
             }
         }
+
     }
+
 
     // delete packing from delivery
     public function deletePacking(Delivery $delivery ,Packing $packing )
@@ -453,13 +536,17 @@ class DeliveryController extends Controller
             return back()->withErrors(['error'=>'Cannot save empty delivery']);
         }
 
-        if($delivery->created_by!=Auth()->id()){
-            return back()->withErrors(['error'=>'You cannot save this delivery']);
-        }
+//        if($delivery->created_by!=Auth()->id()){
+//            return back()->withErrors(['error'=>'You cannot save this delivery']);
+//        }
 
-        if($delivery->packing()->whereHas('pieces',function($query){
-            $query->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id');
-        })->count())  //check column delivery_qc_status_id and get the count
+        // if($delivery->packing()->whereHas('pieces',function($query){
+        //     $query->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id');
+        // })->count())  //check column delivery_qc_status_id and get the count
+        // {
+        //     return back()->withErrors(['error'=>'Packing Pieces Must Be Accepted To Save Delivery']);
+        // }
+        if( $delivery->packing()->where('delivery_qc_status_id','=',1)->count() != $delivery->packing()->count()) //check column delivery_qc_status_id and get the count
         {
             return back()->withErrors(['error'=>'Packing Pieces Must Be Accepted To Save Delivery']);
         }
@@ -475,7 +562,7 @@ class DeliveryController extends Controller
 //            //check column delivery_qc_status_id and get the count
 //        {
 //            return back()->withErrors(['error'=>'Packing Accessory Items  must be accepted by QC to save delivery']);
-//        }cfde
+//        }
 
         $dvPieces = Piece::whereHas('packing' , function ($query) use($delivery){
            $query->whereHas('deliveries' , function ($query2) use($delivery){
@@ -490,7 +577,7 @@ class DeliveryController extends Controller
             $delivery->saved_at         = date('Y-m-d H:i:s');//Carbon::now()->toDateTimeString();
             $delivery->saved_by         = Auth()->id();
             $delivery->expected_weight  = $dvPieces->sum('mark.weight'); // sum collections of pieces weight use collection function (sum)
-            $delivery->save();;
+            $delivery->save();
             Piece::whereHas('packing' , function ($query) use($delivery){
                 $query->whereHas('deliveries' , function ($query2) use($delivery){
                     $query2->where('delivery_id' , $delivery->id);
@@ -526,17 +613,16 @@ class DeliveryController extends Controller
 
     public function packingDetails(Packing $packing)
     {
-        if (!Auth::user()->hasPermission('Delivery Packing Scan', 'Read')) {
+        if (!Auth::user()->hasPermission('Packing Details', 'Read')) {
             abort(403);
         }
         $pageTitle  = __('Packing Details');
-//        $packing = Packing::where('id',$packing->id)->with('pieces','metalItems','nonMetalItems','sandwichPanels')->first();
         return view('production::deliveries.packingDetailsScan',compact('pageTitle'));
     }
 
     public function packingDetailsScan(Packing $packing,request $request)
     {
-        if (!Auth::user()->hasPermission('Delivery Packing Scan', 'Create')) {
+        if (!Auth::user()->hasPermission('Packing Details', 'Create')) {
             abort(403);
         }
         $request->validate([
