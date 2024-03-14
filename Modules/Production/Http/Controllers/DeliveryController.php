@@ -123,8 +123,12 @@ class DeliveryController extends Controller
             abort(403);
         }
         $pageTitle = 'Delivery Items';
-        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)
-            ->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems','sandwichPanels')->get();
+        $packings = Packing::whereNotNull('saved_at')
+            ->where('is_shipping', 1)
+            ->where('job_id', $delivery->job_id)
+            ->doesntHave('deliveries')
+            ->with('pieces', 'metalItems', 'nonMetalItems', 'sandwichPanels')
+            ->get();
 
         $delivery->load('packing.pieces');
 //      $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->packing()->first()->job->contract->Name))->first();
@@ -212,8 +216,7 @@ class DeliveryController extends Controller
             $groupedSandwichPanels = $groupedSandwichPanels->concat($groupedSandwichPanelsForPacking);
         }
 
-
-        return view('production::deliveries.show', compact('pageTitle', 'delivery', 'packing', 'deliveryPieces', 'accessories',
+        return view('production::deliveries.show', compact('pageTitle', 'delivery', 'packings', 'deliveryPieces', 'accessories',
             'total_delivery_pieces_weight','groupedMetalAndNonMetalItems','groupedSandwichPanels'));
     }
 
@@ -222,8 +225,95 @@ class DeliveryController extends Controller
         if ((!Auth::user()->hasPermission('Delivery Packing', 'Read')) || (!Auth::user()->hasPermission('Delivery Packing', 'Create'))) {
             abort(403);
         }
-
         $request->validate([
+            'packing_id'           => 'required|integer|exists:packings,id',
+        ]);
+        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->where('job_id',$delivery->job_id)->doesntHave('deliveries')->find($request->packing_id);
+        if(!$packing){
+            return back()->withErrors(['error'=>'Invalid packing']);
+        }
+        // Check if same packing with same delivery exist
+        $packing_exists = DB::table('delivery_packing')->where('packing_id' , $request->packing_id)->where('delivery_id' , $delivery->id)->whereNull('deleted_at')->count();
+        if($delivery->saved_at){
+            return back()->withErrors(['error'=>'Can Not Add Packing For This Delivered , It Is Already Saved']);
+        }
+
+        // Pieces That Belong To This Packing and Finished From Shipping
+        $packingPieces = Piece::whereHas('packing' , function ($query) use ($request){
+            $query->where('packing_id' , $request->packing_id);
+        })->where('status_id' , 9)->get();
+
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $packing->job->contract->Name))->first();
+        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+            $query->where('packing_id' , $request->packing_id);
+        })->has('product')->with(['product'])->latest()->get();
+        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+            $query->where('packing_id' , $request->packing_id);
+        })->has('product')->with(['product'])->latest()->get();
+        $sandwiches = BoardOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->whereHas('packings' ,function ($query) use ($request){
+            $query->where('packing_id' , $request->packing_id);
+        })->has('product')->with(['product'])->latest()->get();
+
+        if($packing_exists) {
+            return back()->withErrors(['error'=>'Packing Already Exist']);
+        }else{
+            DB::beginTransaction();
+            try {
+                foreach ($packingPieces as $piece)
+                {
+                    $piece->delivery_date     = date('Y-m-d H:i:s');//Carbon::now()->toDateTimeString();
+                    $piece->delivery_by       = Auth()->id();
+                    $piece->save();
+                }
+                $delivery->packing()->attach($request->packing_id);
+//                    foreach ($packingPieces as $piece)
+//                    {
+//                        ForemenLog::create([
+//                            'item_id' => $piece->id,
+//                            'item_type' => 'Piece',
+//                            'status' => 'Delivery',
+//                            'foremen_id' => Auth::id(),
+//                        ]);
+//                    }
+
+                foreach ($metals as $metal)
+                {
+                    ForemenLog::create([
+                        'item_id' => $metal->id,
+                        'item_type' => 'Accessory Metal',
+                        'status' => 'Delivery',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+
+                foreach ($nonMetals as $nonMetal)
+                {
+                    ForemenLog::create([
+                        'item_id' => $nonMetal->id,
+                        'item_type' => 'Accessory Non Metal',
+                        'status' => 'Delivery',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+
+                foreach ($sandwiches as $sandwich)
+                {
+                    ForemenLog::create([
+                        'item_id' => $sandwich->id,
+                        'item_type' => 'SandwichPanel',
+                        'status' => 'Delivery',
+                        'foremen_id' => Auth::id(),
+                    ]);
+                }
+
+                DB::commit();
+                return back()->with(['success_msg'=>'Packing have been added to delivery successfully']);
+            } catch (Exception $e) {
+                DB::rollBack();
+                return back()->withErrors(['error'=>'Failed To Add Packing For This Delivery'])->withInput();
+            }
+        }
+     /*   $request->validate([
             'packing_barcode' => 'required|exists:packings,packing_barcode'
         ]);
 
@@ -320,7 +410,7 @@ class DeliveryController extends Controller
                 $data['message'] = 'Failed to add packing for this delivery';
                 return response()->json($data, 500);
             }
-        }
+        }*/
 
     }
 
