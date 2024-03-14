@@ -25,50 +25,48 @@
                     <div id="collapse_1" class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="form-wrap">
-                                <div class="form-body">
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('Barcode  :')}}</label>
-                                            <input id="packing_barcode" name="packing_barcode" type="text" class="form-control input-sm border-light" tabindex="1" autofocus />
-                                            <input type="hidden"  id="delivery_id" name="delivery_id" value="{{$delivery->id}}">
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <div class="form-actions">
-                                                <div class="form-group mt-30 mr-30">
-                                                    <button id="btn_barcode_submit" class="btn btn-primary btn-icon btn-icon-anim btn-small">
-                                                        <span></span><i class="fa fa-search"></i>
-                                                    </button>
-                                                    <button id="btn_barcode_capture" class="btn btn-primary btn-icon btn-icon-anim btn-small">
-                                                        <span></span><i class="fa fa-camera"></i>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-{{--                                <form action="{{route('deliveries.addPackingDelivery',$delivery->id)}}"--}}
-{{--                                      method="post" id="frmGetDvPieces">--}}
-{{--                                    @csrf--}}
+{{--                                <div class="form-body">--}}
 {{--                                    <div class="row">--}}
 {{--                                        <div class="form-group col-md-4">--}}
-{{--                                            <label class="control-label mb-10 text-left">Choose--}}
-{{--                                                Packing</label>--}}
-{{--                                            <select class="optional" required name="packing_id"--}}
-{{--                                                    id="packing_id">--}}
-{{--                                                <option value=""></option>--}}
-{{--                                                @foreach ($packing as $pack)--}}
-{{--                                                    <option--}}
-{{--                                                        value="{{$pack->id}}">{{$pack->packing_barcode}}</option>--}}
-{{--                                                @endforeach--}}
-{{--                                            </select>--}}
+{{--                                            <label class="control-label mb-10 text-left">{{__('Barcode  :')}}</label>--}}
+{{--                                            <input id="packing_barcode" name="packing_barcode" type="text" class="form-control input-sm border-light" tabindex="1" autofocus />--}}
+{{--                                            <input type="hidden"  id="delivery_id" name="delivery_id" value="{{$delivery->id}}">--}}
 {{--                                        </div>--}}
 {{--                                        <div class="form-group col-md-2">--}}
-{{--                                            <button type="submit"--}}
-{{--                                                    class="btn btn-primary btn-icon-anim mt-30"> Add--}}
-{{--                                            </button>--}}
+{{--                                            <div class="form-actions">--}}
+{{--                                                <div class="form-group mt-30 mr-30">--}}
+{{--                                                    <button id="btn_barcode_submit" class="btn btn-primary btn-icon btn-icon-anim btn-small">--}}
+{{--                                                        <span></span><i class="fa fa-search"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                    <button id="btn_barcode_capture" class="btn btn-primary btn-icon btn-icon-anim btn-small">--}}
+{{--                                                        <span></span><i class="fa fa-camera"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
 {{--                                        </div>--}}
 {{--                                    </div>--}}
-{{--                                </form>--}}
+{{--                                </div>--}}
+                                <form action="{{route('deliveries.addPackingDelivery',$delivery->id)}}"
+                                      method="post" id="frmGetDvPieces">
+                                    @csrf
+                                    <div class="row">
+                                        <div class="form-group col-md-4">
+                                            <label for="packing_id" class="control-label mb-10 text-left">Choose
+                                                Packing</label>
+                                            <select class="optional" required name="packing_id" id="packing_id">
+                                                <option value=""></option>
+                                                @foreach ($packings as $pack)
+                                                    <option value="{{$pack->id}}">{{$pack->packing_barcode}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-icon-anim mt-30"> Add
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
