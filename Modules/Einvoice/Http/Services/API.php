@@ -8,6 +8,7 @@ use stdClass;
 class API
 {
     private string $sandbox_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal';
+    //private string $sandbox_url = "https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation";
     private string $version = 'V2';
 
     private function getAuthHeaders($certificate, $secret): array
@@ -36,6 +37,7 @@ class API
                 'Content-Type: application/json'
             ];
 
+
             $curl = curl_init($this->sandbox_url . '/compliance');
 
             curl_setopt_array($curl, array(
@@ -53,9 +55,14 @@ class API
             $response = curl_exec($curl);
             $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
             curl_close($curl);
-            dd($curl);
+            $response_log = $response;
 
             $response = json_decode($response);
+            info("http_code ".$http_code);
+            info("response ");
+            info(json_decode($response_log,true));
+            info("binary security toekn");
+            //info(json_decode($response_log,true));
             if ($http_code != 200) throw new Exception('Error issuing a compliance certificate.');
 
             $issued_certificate = base64_decode($response->binarySecurityToken);
@@ -93,7 +100,8 @@ class API
             $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
             curl_close($curl);
             $response = json_decode($response);
-            dd($response);
+            info("check invoice invoices is ");
+            info(json_encode($response,true));
             if ($http_code != 200) throw new Exception('Error in compliance check.');
             return $response;
         };

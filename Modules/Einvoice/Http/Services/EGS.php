@@ -64,8 +64,8 @@ class EGS
 
         $csr = "-----BEGIN CERTIFICATE REQUEST-----$result";
 
-        unlink($private_key_file_name);
-        unlink($csr_config_file_name);
+        //unlink($private_key_file_name);
+        //unlink($csr_config_file_name);
 
         return $csr;
     }
@@ -143,6 +143,7 @@ class EGS
 
         list($hash, $issuer, $serialNumber, $public_key, $signature)
             = $zatca_simplified_tax_invoice->getCertificateInfo($certificate);
+
 
         $digital_signature = $zatca_simplified_tax_invoice->createInvoiceDigitalSignature($invoice_hash, $private_key);
 

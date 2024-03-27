@@ -1,0 +1,52 @@
+# ------------------------------------------------------------------
+# Default section for "req" command options
+# ------------------------------------------------------------------
+[req]
+
+# Password for reading in existing private key file
+# input_password = SET_PRIVATE_KEY_PASS
+
+# Prompt for DN field values and CSR attributes in ASCII
+prompt = no
+utf8 = no
+
+# Section pointer for DN field options
+distinguished_name = my_req_dn_prompt
+
+# Extensions
+req_extensions = v3_req
+
+[ v3_req ]
+#basicConstraints=CA:FALSE
+#keyUsage = digitalSignature, keyEncipherment
+# Production or Testing Template (TSTZATCA-Code-Signing - ZATCA-Code-Signing)
+1.3.6.1.4.1.311.20.2 = ASN1:UTF8String:TSTZATCA-Code-Signing
+subjectAltName=dirName:dir_sect
+
+[ dir_sect ]
+# EGS Serial number (1-SolutionName|2-ModelOrVersion|3-serialNumber)
+SN = 1-solution_name|2-Windows|3-938832ab-ea88-4c59-bb98-5718b2007895
+# VAT Registration number of TaxPayer (Organization identifier [15 digits begins with 3 and ends with 3])
+UID = 300050381300003
+# Invoice type (TSCZ)(1 = supported, 0 not supported) (Tax, Simplified, future use, future use)
+title = 0100
+# Location (branch address or website)
+registeredAddress = 6379 -, الرياض
+# Industry (industry sector name)
+businessCategory = Steel struture
+
+# ------------------------------------------------------------------
+# Section for prompting DN field values to create "subject"
+# ------------------------------------------------------------------
+[my_req_dn_prompt]
+# Common name (EGS TaxPayer PROVIDED ID [FREE TEXT])
+commonName = EGS1-886431145
+
+# Organization Unit (Branch name)
+organizationalUnitName = ALSHAHIN CO. FOR METAL INDUSTRIES
+
+# Organization name (Tax payer name)
+organizationName = شركة الشاهين للصناعات المعدنية
+
+# ISO2 country code is required with US as default
+countryName = SA

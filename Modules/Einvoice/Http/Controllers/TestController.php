@@ -15,12 +15,13 @@ class TestController extends Controller
     {
         $invoice = $this->showInvoice();
 
+        //AccountingSupplierParty
         $egs_unit = [
             'uuid' => $invoice['unique_id'],
             'custom_id' => 'EGS1-886431145', //saber
             'model' => 'Windows',
             'CRN_number' => '1010071668',
-            'VAT_name' => 'Qr',  //saber
+            'VAT_name' => 'شركة الشاهين للصناعات المعدنية',  //saber
             'VAT_number' => '300050381300003',
             'location' => [
                 'city' => 'الرياض',
@@ -38,35 +39,37 @@ class TestController extends Controller
             ],
         ];
 
-        $invoice['seller'] = [
+        //AccountingCustomerParty
+        $invoice['customer'] = [
             'model' => 'Windows',
-            'CRN_number' => '1010071666',
-            'VAT_name' => 'شركة نماذج فاتورة المحدودة | Fatoora Samples LTD',  //saber
-            'VAT_number' => '399999999800003',
+            'CRN_number' => $invoice['customer']['business_customer']['cr_number'],
+            'VAT_name' => $invoice['customer']['name_ar'] ." | ".$invoice['customer']['name_en'],  //saber
+            'VAT_number' => $invoice['customer']['business_customer']['vat_no'],
             'location' => [
-                'city' => 'الرياض | Riyadh',
-                'city_subdivision' => 'المروج | Al-Murooj',
-                'street' => 'صلاح الدين | Salah Al-Din',
-                'plot_identification' => '4082',
-                'building' => '1111',
-                'postal_zone' => '12222',
+                'city' => $invoice['customer']['address']['city']['city_name_en'] ." | ".$invoice['customer']['address']['city']['city_name_ar'],
+                'city_subdivision' => $invoice['customer']['address']['district_name'],
+                'street' => $invoice['customer']['address']['street_name'] ,//'صلاح الدين | Salah Al-Din',
+                'plot_identification' => $invoice['customer']['address']['po_box_number'],//'4082',
+                'building' => $invoice['customer']['address']['building_number'],
+                'postal_zone' => $invoice['customer']['address']['postal_code'],
             ]
         ];
 
 
         $egs = new EGS($egs_unit);
 
-        $egs->production = false;
+        $egs->production = true;
+
+        $otp = '621346';//'12345';
+        $solution_name = 'solution_name';
 
         // New Keys & CSR for the EGS
-        list($private_key, $csr) = $egs->generateNewKeysAndCSR('solution_name');
+        list($private_key, $csr) = $egs->generateNewKeysAndCSR($solution_name);
 
         // Issue a new compliance cert for the EGS
-        list($request_id, $binary_security_token, $secret) = $egs->issueComplianceCertificate('123345', $csr);
-
+        list($request_id, $binary_security_token, $secret) = $egs->issueComplianceCertificate($otp, $csr);
         // Sign invoice
         list($signed_invoice_string, $invoice_hash, $qr,$test_file) = $egs->signInvoice($invoice, $egs_unit, $binary_security_token, $private_key);
-
         // Check invoice compliance
         echo($egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret));
         echo PHP_EOL;
@@ -83,8 +86,10 @@ class TestController extends Controller
             'invoiceItems.amountCurrency',
             'invoiceItems.vatCurrency',
             'notices',
-            'companyBankAccount.bank'
-        ])->where('company_id',1)->where('id', 1462)->first();
+            'companyBankAccount.bank',
+            'customer.businessCustomer',
+            'customer.address.city'
+        ])->where('company_id',1)->where('id', 1444)->first();
 
 
         $invoiceData = [
@@ -94,9 +99,11 @@ class TestController extends Controller
             'issue_time' => $invoice->created_at->format('H:i:s'), // Adjust if there's a specific issue time field
             'previous_invoice_hash' => $this->generateHash($invoice), // Assuming 'hash' is the previous invoice hash
             'line_items' => [],
-            'unique_id'=> $invoice->unique_id
+            'unique_id'=> $invoice->unique_id,
+            'supply_date'=> $invoice->supply_date,
+            'po_number'=>$invoice->po_number,
+            'customer'=> $invoice->customer->toArray()
         ];
-
         // Assuming 'invoiceItems' is the correct relationship method name for fetching line items
         if ($invoice->relationLoaded('invoiceItems') && $invoice->invoiceItems->isNotEmpty()) {
             $invoiceData['line_items'] = $invoice->invoiceItems->map(function ($item) {
@@ -105,11 +112,12 @@ class TestController extends Controller
                     'name' => $item->service_description, // Assuming this is the field for name
                     'quantity' => (float) $item->quantity,
                     'tax_exclusive_price' => (float) $item->unit_price,
-                    'VAT_percent' => (float) $item->vat_percentage,
+                    'VAT_percent' => 0.15,
                     'other_taxes' => [], // Add logic here if applicable
                     'discounts' => [], // Add logic here if applicable
                 ];
             })->toArray();
+
         }
         return $invoiceData;
     }

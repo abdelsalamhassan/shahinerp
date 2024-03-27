@@ -96,6 +96,9 @@ return /* XML */
             </cac:PartyLegalEntity>
         </cac:Party>
     </cac:AccountingCustomerParty>
+    <cac:Delivery>
+		<cbc:ActualDeliveryDate>SET_SUPPLY_DATE</cbc:ActualDeliveryDate>
+	</cac:Delivery>
     PARSE_LINE_ITEMS
 </Invoice>
 XML;

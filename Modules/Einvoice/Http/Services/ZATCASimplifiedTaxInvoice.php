@@ -43,6 +43,8 @@ class ZATCASimplifiedTaxInvoice
         $populated_template = str_replace('SET_PREVIOUS_INVOICE_HASH', $invoice['previous_invoice_hash'], $populated_template);
         $populated_template = str_replace('SET_INVOICE_COUNTER_NUMBER', $invoice['invoice_counter_number'], $populated_template);
         $populated_template = str_replace('SET_COMMERCIAL_REGISTRATION_NUMBER', $egs_unit['CRN_number'], $populated_template);
+        $populated_template = str_replace('SET_PO_NUMBER', $invoice['po_number'], $populated_template);
+
 
         $populated_template = str_replace('SET_STREET_NAME', $egs_unit['location']['street'], $populated_template);
         $populated_template = str_replace('SET_BUILDING_NUMBER', $egs_unit['location']['building'], $populated_template);
@@ -55,18 +57,18 @@ class ZATCASimplifiedTaxInvoice
         $populated_template = str_replace('SET_VAT_NAME', $egs_unit['VAT_name'], $populated_template);
 
 
-         // Updating customer information placeholders with values from $invoice['seller']
+         // Updating customer information placeholders with values from $invoice['customer']
         // Ensure this matches exactly the structure and data you're expecting.
-        $customerStreetName = $invoice['seller']['location']['street']; // This should pull 'صلاح الدين | Salah Al-Din'
-        $customerBuildingNumber = $invoice['seller']['location']['building'];
-        $customerPlotIdentification = $invoice['seller']['location']['plot_identification'];
-        $customerCitySubdivision = $invoice['seller']['location']['city_subdivision'];
-        $customerCity = $invoice['seller']['location']['city'];
-        $customerPostalZone = $invoice['seller']['location']['postal_zone'];
-        $customerVatNumber = $invoice['seller']['VAT_number'];
-        $customerVatName = $invoice['seller']['VAT_name'];
+        $customerStreetName = $invoice['customer']['location']['street']; // This should pull 'صلاح الدين | Salah Al-Din'
+        $customerBuildingNumber = $invoice['customer']['location']['building'];
+        $customerPlotIdentification = $invoice['customer']['location']['plot_identification'];
+        $customerCitySubdivision = $invoice['customer']['location']['city_subdivision'];
+        $customerCity = $invoice['customer']['location']['city'];
+        $customerPostalZone = $invoice['customer']['location']['postal_zone'];
+        $customerVatNumber = $invoice['customer']['VAT_number'];
+        $customerVatName = $invoice['customer']['VAT_name'];
 
-        // Replace placeholders with actual values from $invoice['seller']
+        // Replace placeholders with actual values from $invoice['customer']
         $populated_template = str_replace('CUSTOMER_STREET_NAME', $customerStreetName, $populated_template);
         $populated_template = str_replace('CUSTOMER_BUILDING_NUMBER', $customerBuildingNumber, $populated_template);
         $populated_template = str_replace('CUSTOMER_PLOT_IDENTIFICATION', $customerPlotIdentification, $populated_template);
@@ -76,7 +78,8 @@ class ZATCASimplifiedTaxInvoice
         $populated_template = str_replace('CUSTOMER_VAT_NUMBER', $customerVatNumber, $populated_template);
         $populated_template = str_replace('CUSTOMER_VAT_NAME', $customerVatName, $populated_template);
 
-
+        // add supply date
+        $populated_template = str_replace('SET_SUPPLY_DATE', $invoice['supply_date'], $populated_template);
 
         $parseLineItems = $this->parseLineItems($invoice['line_items']);
         $populated_template = str_replace('PARSE_LINE_ITEMS', $parseLineItems, $populated_template);
@@ -435,14 +438,16 @@ class ZATCASimplifiedTaxInvoice
 
         $invoice_line = '';
         foreach ($invoice_line_items as $item) {
+            $unit_price_before_tax = $item['cbc:LineExtensionAmount']['#text'] / $item['cbc:InvoicedQuantity']['#text'];
+            $unit_price_before_tax = number_format($unit_price_before_tax, 2, '.', '');
 
             $invoice_line_template_copy = $invoice_line_template['invoice_line'];
-
             $invoice_line_template_copy = str_replace('__ID', $item['cbc:ID'], $invoice_line_template_copy);
             $invoice_line_template_copy = str_replace('__InvoicedQuantity', $item['cbc:InvoicedQuantity']['#text'], $invoice_line_template_copy);
             $invoice_line_template_copy = str_replace('__LineExtensionAmount', $item['cbc:LineExtensionAmount']['#text'], $invoice_line_template_copy);
             $invoice_line_template_copy = str_replace('__TaxAmount', $item['cac:TaxTotal']['cbc:TaxAmount']['#text'], $invoice_line_template_copy);
             $invoice_line_template_copy = str_replace('__RoundingAmount', $item['cac:TaxTotal']['cbc:RoundingAmount']['#text'], $invoice_line_template_copy);
+            $invoice_line_template_copy = str_replace('__UnitPriceBeforeTax', $unit_price_before_tax, $invoice_line_template_copy); // Adding replacement for UnitPriceBeforeTax
 
             $invoice_line_template_copy = str_replace('__Name', $item['cac:Item']['cbc:Name'], $invoice_line_template_copy);
 
@@ -512,6 +517,7 @@ class ZATCASimplifiedTaxInvoice
                     ],
                     'cac:AllowanceCharge' => $cacAllowanceCharges
                 ]
+
             ],
             /*'line_item_totals' => */ [
                 'taxes_total' => $line_item_total_taxes,
@@ -533,7 +539,7 @@ class ZATCASimplifiedTaxInvoice
         $VAT = [
             'cbc:ID' => $line_item['VAT_percent'] ? 'S' : 'O',
             // BT-120, KSA-121
-            'cbc:Percent' => 15,
+            'cbc:Percent' => number_format($line_item['VAT_percent'] ? ($line_item['VAT_percent'] * 100) : 0, 2, '.', ''),
             'cac:TaxScheme' => [
                 'cbc:ID' => 'VAT'
             ],
@@ -567,7 +573,7 @@ class ZATCASimplifiedTaxInvoice
 
             $cacClassifiedTaxCategories[] = [
                 'cbc:ID' => 'S',
-                'cbc:Percent' => 15,
+                'cbc:Percent' => number_format($tax['percent_amount'] * 100, 2, '.', ''),
                 'cac:TaxScheme' => [
                     'cbc:ID' => 'VAT'
                 ]
@@ -652,7 +658,7 @@ class ZATCASimplifiedTaxInvoice
                         '@_schemeID' => 'UN/ECE 5305',
                         '#text' => $tax_percent ? 'S' : 'O'
                     ],
-                    'cbc:Percent' => 15,
+                    'cbc:Percent' => number_format((float)$tax_percent * 100.00, 2, '.', ''),
                     // BR-O-10
                     'cbc:TaxExemptionReason' => $tax_percent ? '' : 'Not subject to VAT',
                     'cac:TaxScheme' => [

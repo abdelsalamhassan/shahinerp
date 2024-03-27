@@ -11,7 +11,7 @@
 |
  */
 
-Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
+Route::prefix('einvoice')->middleware([])->group(function () {
     Route::get('/', 'EinvoiceController@index');
     // Cities Route
     Route::get('/cities', 'CitiesController@index');
@@ -137,5 +137,6 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
      Route::get('/paymentTerms/{term}/edit', 'PaymentTermController@edit');
      Route::put('/paymentTerms/{term}', 'PaymentTermController@update');
 
+    Route::get('/test-invoice', 'TestController@test');
 
 });
