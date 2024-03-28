@@ -25,6 +25,12 @@ return /* XML */
     <cbc:InvoiceTypeCode name="0100000">SET_INVOICE_TYPE</cbc:InvoiceTypeCode>
     <cbc:DocumentCurrencyCode>SAR</cbc:DocumentCurrencyCode>
     <cbc:TaxCurrencyCode>SAR</cbc:TaxCurrencyCode>SET_BILLING_REFERENCE
+    <cac:OrderReference>
+        <cbc:ID>SET_PO_NUMBER</cbc:ID>
+    </cac:OrderReference>
+    <cac:ContractDocumentReference>
+    <cbc:ID>SET_FABRICATION_NUMBER</cbc:ID>
+    </cac:ContractDocumentReference>
     <cac:AdditionalDocumentReference>
         <cbc:ID>ICV</cbc:ID>
         <cbc:UUID>SET_INVOICE_COUNTER_NUMBER</cbc:UUID>
@@ -74,6 +80,9 @@ return /* XML */
     </cac:AccountingSupplierParty>
     <cac:AccountingCustomerParty>
         <cac:Party>
+        <cac:PartyIdentification>
+                <cbc:ID schemeID="CRN">CUSTOMER_CR_NUMBER</cbc:ID>
+            </cac:PartyIdentification>
             <cac:PostalAddress>
                 <cbc:StreetName>CUSTOMER_STREET_NAME</cbc:StreetName>
                 <cbc:BuildingNumber>CUSTOMER_BUILDING_NUMBER</cbc:BuildingNumber>

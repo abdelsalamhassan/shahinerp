@@ -44,7 +44,7 @@ class ZATCASimplifiedTaxInvoice
         $populated_template = str_replace('SET_INVOICE_COUNTER_NUMBER', $invoice['invoice_counter_number'], $populated_template);
         $populated_template = str_replace('SET_COMMERCIAL_REGISTRATION_NUMBER', $egs_unit['CRN_number'], $populated_template);
         $populated_template = str_replace('SET_PO_NUMBER', $invoice['po_number'], $populated_template);
-
+        $populated_template = str_replace('SET_FABRICATION_NUMBER', $invoice['fabrication_number'], $populated_template);
 
         $populated_template = str_replace('SET_STREET_NAME', $egs_unit['location']['street'], $populated_template);
         $populated_template = str_replace('SET_BUILDING_NUMBER', $egs_unit['location']['building'], $populated_template);
@@ -67,6 +67,7 @@ class ZATCASimplifiedTaxInvoice
         $customerPostalZone = $invoice['customer']['location']['postal_zone'];
         $customerVatNumber = $invoice['customer']['VAT_number'];
         $customerVatName = $invoice['customer']['VAT_name'];
+        $customerCRNumber = $invoice['customer']['CRN_number'];
 
         // Replace placeholders with actual values from $invoice['customer']
         $populated_template = str_replace('CUSTOMER_STREET_NAME', $customerStreetName, $populated_template);
@@ -77,7 +78,7 @@ class ZATCASimplifiedTaxInvoice
         $populated_template = str_replace('CUSTOMER_POSTAL_NUMBER', $customerPostalZone, $populated_template);
         $populated_template = str_replace('CUSTOMER_VAT_NUMBER', $customerVatNumber, $populated_template);
         $populated_template = str_replace('CUSTOMER_VAT_NAME', $customerVatName, $populated_template);
-
+        $populated_template = str_replace('CUSTOMER_CR_NUMBER', $customerCRNumber, $populated_template);
         // add supply date
         $populated_template = str_replace('SET_SUPPLY_DATE', $invoice['supply_date'], $populated_template);
 

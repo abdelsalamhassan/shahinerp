@@ -21,9 +21,32 @@ class EGS
 
     public function generateNewKeysAndCSR(string $solution_name)
     {
-        $private_key = $this->generateSecp256k1KeyPair();
+        // Define file paths
+        $storagePath = storage_path('app/keys');
+        $privateKeyPath = $storagePath . '/private_key.pem';
+        $csrPath = $storagePath . '/csr.pem';
 
-        return [$private_key, $this->generateCSR($solution_name, $private_key)];
+        // Check if the private key and CSR already exist
+        if (file_exists($privateKeyPath) && file_exists($csrPath)) {
+            // Read and return the existing private key and CSR
+            $private_key = file_get_contents($privateKeyPath);
+            $csr = file_get_contents($csrPath);
+        } else {
+            // Generate new private key and CSR
+            $private_key = $this->generateSecp256k1KeyPair();
+            $csr = $this->generateCSR($solution_name, $private_key);
+
+            // Ensure the storage directory exists
+            if (!file_exists($storagePath)) {
+                mkdir($storagePath, 0775, true);
+            }
+
+            // Store the generated private key and CSR
+            file_put_contents($privateKeyPath, $private_key);
+            file_put_contents($csrPath, $csr);
+        }
+
+        return [$private_key, $csr];
     }
 
     private function generateSecp256k1KeyPair()
@@ -40,41 +63,61 @@ class EGS
         return trim($private_key);
     }
 
-    private function generateCSR(string $solution_name, $private_key)
+    private function generateCSR(string $solution_name)
     {
-        if (!$private_key) throw new Exception('EGS has no private key');
+        $storagePath = storage_path('app/keys');
 
-        if (!is_dir(public_path() . '/tmp/')) {
-            mkdir(public_path() . '/tmp/', 0775);
+        // Ensure the storage directory exists
+        if (!is_dir($storagePath)) {
+            mkdir($storagePath, 0775, true);
         }
 
-        $private_key_file_name = public_path() . '/tmp/' . self::uuid() . '.pem';
-        $csr_config_file_name = public_path() . '/tmp/' . self::uuid() . '.cnf';
+        $private_key_file_name = $storagePath . '/private_key.pem';
 
-        $private_key_file = fopen($private_key_file_name, 'w');
-        $csr_config_file = fopen($csr_config_file_name, 'w');
+        // Check if the private key file does not exist and generate it if necessary
+        if (!file_exists($private_key_file_name)) {
+            $private_key = $this->generateSecp256k1KeyPair(); // This method should return the private key
+            file_put_contents($private_key_file_name, $private_key);
+        } else {
+            // Read the existing private key if it already exists
+            $private_key = file_get_contents($private_key_file_name);
+        }
 
-        require ROOT_INVOICE_PATH_TEMPLATES .'/csr_template.php';
-        fwrite($private_key_file, $private_key);
-        fwrite($csr_config_file, $this->defaultCSRConfig($solution_name));
+        if (!$private_key) throw new Exception('Failed to obtain or generate a private key.');
 
-        $result = shell_exec("openssl req -new -sha256 -key $private_key_file_name -config $csr_config_file_name");
-        $result = explode('-----BEGIN CERTIFICATE REQUEST-----', $result);
-        $result = $result[1];
+        $config_file_name = 'shahinerp';
+        $csr_config_file_name = $storagePath . '/' . $config_file_name . '.cnf';
 
-        $csr = "-----BEGIN CERTIFICATE REQUEST-----$result";
+        // Only proceed if CSR config does not exist
+        if (!file_exists($csr_config_file_name)) {
+            $csr_config_file = fopen($csr_config_file_name, 'w');
+            require ROOT_INVOICE_PATH_TEMPLATES .'/csr_template.php';
+            fwrite($csr_config_file, $this->defaultCSRConfig($solution_name));
+            fclose($csr_config_file);
 
-        //unlink($private_key_file_name);
-        //unlink($csr_config_file_name);
+            $result = shell_exec("openssl req -new -sha256 -key $private_key_file_name -config $csr_config_file_name");
+            if ($result === false) {
+                throw new Exception("Failed to generate CSR.");
+            }
+            $result = explode('-----BEGIN CERTIFICATE REQUEST-----', $result);
+            $result = $result[1];
+
+            $csr = "-----BEGIN CERTIFICATE REQUEST-----$result";
+        } else {
+            throw new Exception('CSR configuration file already exists');
+        }
 
         return $csr;
     }
 
+
+
     private function defaultCSRConfig(string $solution_name)
     {
+        $random_string = "sha753"; // it random string for system serial number
         $config = [
             'egs_model' => $this->egs_info['model'],
-            'egs_serial_number' => $this->egs_info['uuid'],
+            'egs_serial_number' => $random_string,
             'solution_name' => $solution_name,
             'vat_number' => $this->egs_info['VAT_number'],
             'branch_location' => $this->egs_info['location']['building'] . ' ' . $this->egs_info['location']['street'] . ', ' . $this->egs_info['location']['city'],

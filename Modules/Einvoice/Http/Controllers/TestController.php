@@ -18,10 +18,10 @@ class TestController extends Controller
         //AccountingSupplierParty
         $egs_unit = [
             'uuid' => $invoice['unique_id'],
-            'custom_id' => 'EGS1-886431145', //saber
+            'custom_id' => 'mis.alshahinmail.com', //saber
             'model' => 'Windows',
             'CRN_number' => '1010071668',
-            'VAT_name' => 'شركة الشاهين للصناعات المعدنية',  //saber
+            'VAT_name' => 'شركة الشاهين للصناعات المعدنية المحدودة',  //saber
             'VAT_number' => '300050381300003',
             'location' => [
                 'city' => 'الرياض',
@@ -60,8 +60,8 @@ class TestController extends Controller
 
         $egs->production = true;
 
-        $otp = '621346';//'12345';
-        $solution_name = 'solution_name';
+        $otp = '651876';//'12345';
+        $solution_name = 'ShahinERP';
 
         // New Keys & CSR for the EGS
         list($private_key, $csr) = $egs->generateNewKeysAndCSR($solution_name);
@@ -102,6 +102,7 @@ class TestController extends Controller
             'unique_id'=> $invoice->unique_id,
             'supply_date'=> $invoice->supply_date,
             'po_number'=>$invoice->po_number,
+            'fabrication_number'=>$invoice->fabrication_number,
             'customer'=> $invoice->customer->toArray()
         ];
         // Assuming 'invoiceItems' is the correct relationship method name for fetching line items
