@@ -74,11 +74,11 @@ class ZATACAInvoiceServices
         list($request_id, $binary_security_token, $secret) = $egs->issueComplianceCertificate($otp, $csr);
 
         // Sign invoice
-        list($signed_invoice_string, $invoice_hash, $qr,$test_file) = $egs->signInvoice($invoice, $egs_unit, $binary_security_token, $private_key);
-
+        list($signed_invoice_string, $invoice_hash, $qr,$xml_path) = $egs->signInvoice($invoice, $egs_unit, $binary_security_token, $private_key);
         // Check invoice compliance and update status accordingly
         $complianceResult = $egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret);
-        return $this->checkAndUpdateInvoiceStatus($complianceResult);
+
+        return $this->checkAndUpdateInvoiceStatus($complianceResult,$xml_path);
 
         //echo($egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret));
         //echo PHP_EOL;
@@ -142,10 +142,10 @@ class ZATACAInvoiceServices
         return hash('sha256', $data);
     }
 
-    protected function checkAndUpdateInvoiceStatus($complianceResult) {
+    protected function checkAndUpdateInvoiceStatus($complianceResult,$xml_path) {
         $response = json_decode($complianceResult, true);
         if ($response['reportingStatus'] === null && $response['clearanceStatus'] === 'CLEARED') {
-            Invoice::where('id', $this->invoice_id)->update(['is_signed' => 1]);
+            Invoice::where('id', $this->invoice_id)->update(['is_signed' => 1,'xml_path'=>$xml_path]);
             return true;
         }
         return false;

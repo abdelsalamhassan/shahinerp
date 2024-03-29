@@ -169,7 +169,6 @@ class EGS
     public function issueComplianceCertificate(string $otp, $csr): array
     {
         if (!$csr) throw new Exception('EGS needs to generate a CSR first.');
-
         list($issueCertificate, $checkInvoiceCompliance) = $this->api->compliance();
         $issued_data = $issueCertificate($csr, $otp);
 
@@ -237,7 +236,7 @@ class EGS
 
         // Construct the URL to access the file publicly, if needed
         $fileUrl = Storage::disk('public')->url($fileName);
-        return [$signed_invoice_string, $invoice_hash, $qr,$fileUrl];
+        return [$signed_invoice_string, $invoice_hash, $qr,$fileName];
     }
 
     public function checkInvoiceCompliance(string $signed_invoice_string, string $invoice_hash, string $certificate, string $secret): string

@@ -4,11 +4,11 @@ namespace Modules\Einvoice\Http\Services;
 
 use Exception;
 use stdClass;
+use Illuminate\Support\Facades\Storage;
 
 class API
 {
-    //private string $base_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal';
-    //private string $base_url = "https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation";
+
     private string $version = 'V2';
     private string $base_url ;
 
@@ -19,11 +19,10 @@ class API
             case 'sandbox':
                 $this->base_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal';
                 break;
-            case 'simulation': // Assuming sandbox and simulation have the same URL
+            case 'simulation':
                 $this->base_url ="https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation";
                 break;
             case 'production':
-                // Assuming this is the production URL based on standard practices
                 $this->base_url = 'https://gw.zatca.gov.sa/e-invoicing';
                 break;
             default:
@@ -49,16 +48,28 @@ class API
     {
         $auth_headers = $this->getAuthHeaders($certificate, $secret);
 
-        $issueCertificate = function (string $csr, string $otp): stdClass {
+        $certificateFilePath = 'keys/certificate.json'; // Path within storage/app
+
+        $issueCertificate = function (string $csr, string $otp) use ($certificateFilePath, $auth_headers): stdClass {
+            // Define the storage path
+            $fullPath = $certificateFilePath ;
+
+            // Check if the certificate already exists
+            if (Storage::exists($fullPath)) {
+                // Retrieve and return the existing certificate
+                $existingCertificateJson = Storage::get($fullPath);
+                return json_decode($existingCertificateJson);
+            }
+
+            // Set the request headers
             $headers = [
                 'Accept-Version: ' . $this->version,
                 'OTP: ' . $otp,
                 'Content-Type: application/json'
             ];
 
-
+            // Initialize cURL session
             $curl = curl_init($this->base_url . '/compliance');
-
             curl_setopt_array($curl, array(
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => '',
@@ -71,24 +82,29 @@ class API
                 CURLOPT_HTTPHEADER => $headers,
             ));
 
+            // Execute the request
             $response = curl_exec($curl);
             $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
             curl_close($curl);
-            $response_log = $response;
 
-            $response = json_decode($response);
-            info("http_code ".$http_code);
-            info("response ");
-            info(json_decode($response_log,true));
-            info("binary security toekn");
-            //info(json_decode($response_log,true));
-            if ($http_code != 200) throw new Exception('Error issuing a compliance certificate.');
+            // Check the response code
+            if ($http_code != 200) {
+                throw new Exception('Error issuing a compliance certificate.');
+            }
 
-            $issued_certificate = base64_decode($response->binarySecurityToken);
-            $response->binarySecurityToken = "-----BEGIN CERTIFICATE-----\n{$issued_certificate}\n-----END CERTIFICATE-----";
+            // Decode the response
+            $response = json_decode($response, true);
 
-            return $response;
+            // Process and save the certificate
+            $issued_certificate = base64_decode($response['binarySecurityToken']);
+            $response['binarySecurityToken'] = "-----BEGIN CERTIFICATE-----\n{$issued_certificate}\n-----END CERTIFICATE-----";
+
+            // Save the new certificate
+            Storage::put($fullPath, json_encode($response));
+
+            return (object) $response; // Convert array back to object for consistency
         };
+
 
         $checkInvoiceCompliance = function (string $signed_invoice_string, string $invoice_hash, string $uuid) use ($auth_headers): stdClass {
 
@@ -98,6 +114,8 @@ class API
                 'Content-Type: application/json',
             ];
             $curl = curl_init($this->base_url . '/compliance/invoices');
+            info("checkInvoiceCompliance function ");
+            info($this->base_url . '/compliance/invoices');
 
             curl_setopt_array($curl, array(
                 CURLOPT_RETURNTRANSFER => true,
