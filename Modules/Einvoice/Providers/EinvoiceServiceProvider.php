@@ -4,6 +4,7 @@ namespace Modules\Einvoice\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
+use Modules\Einvoice\Http\Services\API;
 
 class EinvoiceServiceProvider extends ServiceProvider
 {
@@ -36,6 +37,10 @@ class EinvoiceServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->register(RouteServiceProvider::class);
+        $this->app->singleton(API::class, function ($app) {
+            $environment = config('einvoice.environment');
+            return new API($environment);
+        });
     }
 
     /**
@@ -91,7 +96,7 @@ class EinvoiceServiceProvider extends ServiceProvider
 
     /**
      * Register an additional directory of factories.
-     * 
+     *
      * @return void
      */
     public function registerFactories()

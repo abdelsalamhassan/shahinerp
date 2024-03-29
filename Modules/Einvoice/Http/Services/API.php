@@ -7,10 +7,29 @@ use stdClass;
 
 class API
 {
-    private string $sandbox_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal';
-    //private string $sandbox_url = "https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation";
+    //private string $base_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal';
+    //private string $base_url = "https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation";
     private string $version = 'V2';
+    private string $base_url ;
 
+    public function __construct($environment = 'sandbox')
+    {
+
+        switch ($environment) {
+            case 'sandbox':
+                $this->base_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal';
+                break;
+            case 'simulation': // Assuming sandbox and simulation have the same URL
+                $this->base_url ="https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation";
+                break;
+            case 'production':
+                // Assuming this is the production URL based on standard practices
+                $this->base_url = 'https://gw.zatca.gov.sa/e-invoicing';
+                break;
+            default:
+                throw new Exception("Invalid environment specified.");
+        }
+    }
     private function getAuthHeaders($certificate, $secret): array
     {
         if ($certificate && $secret) {
@@ -38,7 +57,7 @@ class API
             ];
 
 
-            $curl = curl_init($this->sandbox_url . '/compliance');
+            $curl = curl_init($this->base_url . '/compliance');
 
             curl_setopt_array($curl, array(
                 CURLOPT_RETURNTRANSFER => true,
@@ -78,7 +97,7 @@ class API
                 'Accept-Language: en',
                 'Content-Type: application/json',
             ];
-            $curl = curl_init($this->sandbox_url . '/compliance/invoices');
+            $curl = curl_init($this->base_url . '/compliance/invoices');
 
             curl_setopt_array($curl, array(
                 CURLOPT_RETURNTRANSFER => true,
