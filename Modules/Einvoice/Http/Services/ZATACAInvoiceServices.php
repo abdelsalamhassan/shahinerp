@@ -38,7 +38,7 @@ class ZATACAInvoiceServices
             'branch_name' => 'ALSHAHIN CO. FOR METAL INDUSTRIES',
             'branch_industry' => 'Steel struture',
             'cancelation' => [
-                'cancelation_type' => 'INVOICE',
+                'cancelation_type' => 'INVOICE', //DEBIT_NOTE,CREDIT_NOTE,INVOICE
                 'canceled_invoice_number' => '',
             ],
         ];
@@ -64,7 +64,7 @@ class ZATACAInvoiceServices
 
         $egs->production = true;
 
-        $otp = '651876';//'12345';
+        $otp = '884730';//'12345';
         $solution_name = 'ShahinERP';
 
         // New Keys & CSR for the EGS
@@ -149,5 +149,57 @@ class ZATACAInvoiceServices
             return true;
         }
         return false;
+    }
+
+
+    public function sendComplianceRequest($binary_token, $secret, $request_id)
+    {
+        // Prepare the Authorization header value
+        $auth_value = base64_encode("$binary_token:$secret");
+
+        // cURL headers
+        $headers = [
+            'accept: application/json',
+            "Accept-Version: V2",
+            "Authorization: Basic {$auth_value}",
+            'Content-Type: application/json',
+        ];
+
+        // cURL POST fields
+        $postData = json_encode([
+            'compliance_request_id' => $request_id
+        ]);
+
+        // Initialize cURL
+        $curl = curl_init("https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation/core/csids");
+
+        // Set cURL options
+        curl_setopt_array($curl, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => $postData,
+            CURLOPT_HTTPHEADER => $headers,
+        ]);
+
+        // Execute the request
+        $response = curl_exec($curl);
+        $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        curl_close($curl);
+
+        info("response scids");
+        info(json_decode($response,true));
+
+        // Optionally, you can process $response further here.
+
+        // Return the response and HTTP code
+        return [
+            'response' => json_decode($response, true), // Assuming you want the response as an array
+            'http_code' => $http_code
+        ];
     }
 }

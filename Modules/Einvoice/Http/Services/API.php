@@ -12,9 +12,9 @@ class API
     private string $version = 'V2';
     private string $base_url ;
 
-    public function __construct($environment = 'sandbox')
+    public function __construct()
     {
-
+        $environment = env('EINVOICE_ZATACA_ENVIRONMENT','sandbox');
         switch ($environment) {
             case 'sandbox':
                 $this->base_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal';
@@ -95,13 +95,19 @@ class API
             // Decode the response
             $response = json_decode($response, true);
 
+            info("generate is ...");
+            info($response);
+            $user_name = $response['binarySecurityToken'];
+            $password = $response['secret'];
+            $request_id = $response['requestID'];
+
             // Process and save the certificate
             $issued_certificate = base64_decode($response['binarySecurityToken']);
             $response['binarySecurityToken'] = "-----BEGIN CERTIFICATE-----\n{$issued_certificate}\n-----END CERTIFICATE-----";
-
+            $response['user_name']=$user_name;
             // Save the new certificate
             Storage::put($fullPath, json_encode($response));
-
+            //$this->create_csids($user_name,$password,$request_id);
             return (object) $response; // Convert array back to object for consistency
         };
 
@@ -152,5 +158,65 @@ class API
         $certificate = str_replace('-----END CERTIFICATE-----', '', $certificate);
 
         return trim($certificate);
+    }
+
+    public function create_csids($user_name,$password,$request_id) {
+        // Encode credentials
+        info("user name ...");
+        info($user_name);
+        info("password..");
+        info($password);
+        info("request.....");
+        info($request_id);
+        $certificateFilePath = 'keys/certificate.json'; // Path within storage/app
+        $fullPath = $certificateFilePath ;
+        $credentials = base64_encode($user_name.':'.$password);
+
+        // Prepare headers
+        $headers = [
+            'Accept-Version: ' . $this->version,
+            'Accept-Language: en',
+            'Content-Type: application/json',
+            'Authorization: Basic ' . $credentials,
+        ];
+
+        // Initialize cURL
+        $curl = curl_init($this->base_url.'/core/csids');
+
+
+        // Set cURL options
+        curl_setopt_array($curl, array(
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode([
+                'compliance_request_id' => $request_id,
+            ]),
+            CURLOPT_HTTPHEADER => $headers,
+        ));
+
+        // Execute the request
+        $response = curl_exec($curl);
+        $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        curl_close($curl);
+
+        // Decode the response
+        $response = json_decode($response, true);
+        info('generate csids...');
+        info($http_code);
+        info($response);
+
+        // Process and save the certificate
+        $issued_certificate = base64_decode($response['binarySecurityToken']);
+        $response['binarySecurityToken'] = "-----BEGIN CERTIFICATE-----\n{$issued_certificate}\n-----END CERTIFICATE-----";
+        // Save the new certificate
+        Storage::put($fullPath, json_encode($response));
+
+
+        return $response;
     }
 }

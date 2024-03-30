@@ -37,10 +37,6 @@ class EinvoiceServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->register(RouteServiceProvider::class);
-        $this->app->singleton(API::class, function ($app) {
-            $environment = config('einvoice.environment');
-            return new API($environment);
-        });
     }
 
     /**

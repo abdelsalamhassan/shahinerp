@@ -94,6 +94,7 @@ class EGS
             require ROOT_INVOICE_PATH_TEMPLATES .'/csr_template.php';
             fwrite($csr_config_file, $this->defaultCSRConfig($solution_name));
             fclose($csr_config_file);
+            //openssl req -new -key private_key.pem -out csr.pem -config shahinerp.cnf
 
             $result = shell_exec("openssl req -new -sha256 -key $private_key_file_name -config $csr_config_file_name");
             if ($result === false) {
@@ -171,7 +172,6 @@ class EGS
         if (!$csr) throw new Exception('EGS needs to generate a CSR first.');
         list($issueCertificate, $checkInvoiceCompliance) = $this->api->compliance();
         $issued_data = $issueCertificate($csr, $otp);
-
         return [$issued_data->requestID, $issued_data->binarySecurityToken, $issued_data->secret];
     }
 
@@ -249,4 +249,5 @@ class EGS
 
         return json_encode($issued_data);
     }
+
 }
