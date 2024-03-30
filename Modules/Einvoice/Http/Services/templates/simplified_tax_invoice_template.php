@@ -10,8 +10,8 @@ require ROOT_INVOICE_PATH_TEMPLATES .'/invoice_billing_reference_template.php';
  *  name="0211010": BR-KSA-06 starts with "02" Simplified Tax Invoice. Also explains other positions.
  * cac:AdditionalDocumentReference: ICV: KSA-16, BR-KSA-33 (Invoice Counter number)
  */
-
-return /* XML */
+$invoice_type = $this->ZATCAInvoiceTypes[$egs_unit['cancelation']['cancelation_type']];
+$xml_string =
     <<<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
@@ -25,9 +25,42 @@ return /* XML */
     <cbc:InvoiceTypeCode name="0100000">SET_INVOICE_TYPE</cbc:InvoiceTypeCode>
     <cbc:DocumentCurrencyCode>SAR</cbc:DocumentCurrencyCode>
     <cbc:TaxCurrencyCode>SAR</cbc:TaxCurrencyCode>SET_BILLING_REFERENCE
-    <cac:OrderReference>
-        <cbc:ID>SET_PO_NUMBER</cbc:ID>
-    </cac:OrderReference>
+XML;
+    //debit
+    if($invoice_type == 383){
+        $xml_string .=
+        <<<XML
+        <cac:BillingReference>
+            <cac:InvoiceDocumentReference>
+                <cbc:ID>48</cbc:ID>
+            </cac:InvoiceDocumentReference>
+        </cac:BillingReference>
+        XML;
+    }
+    //invoice
+    if($invoice_type == 388){
+        $xml_string .=
+        <<<XML
+        <cac:OrderReference>
+            <cbc:ID>SET_PO_NUMBER</cbc:ID>
+        </cac:OrderReference>
+        XML;
+    }
+    //credit
+    if($invoice_type == 381){
+        $xml_string .=
+        <<<XML
+        <cac:BillingReference>
+            <cac:InvoiceDocumentReference>
+                <cbc:ID>29</cbc:ID>
+            </cac:InvoiceDocumentReference>
+        </cac:BillingReference>
+        XML;
+    }
+
+
+$xml_string .=
+    <<<XML
     <cac:ContractDocumentReference>
     <cbc:ID>SET_FABRICATION_NUMBER</cbc:ID>
     </cac:ContractDocumentReference>
@@ -108,6 +141,22 @@ return /* XML */
     <cac:Delivery>
 		<cbc:ActualDeliveryDate>SET_SUPPLY_DATE</cbc:ActualDeliveryDate>
 	</cac:Delivery>
+XML;
+
+    //debit
+    if($invoice_type == 383 || $invoice_type == 381){
+        $xml_string .=
+        <<<XML
+        <cac:PaymentMeans>
+        <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
+            <cbc:InstructionNote>تكرر الفاتوره</cbc:InstructionNote>
+        </cac:PaymentMeans>
+        XML;
+    }
+$xml_string .=
+<<<XML
     PARSE_LINE_ITEMS
 </Invoice>
 XML;
+
+return $xml_string;
