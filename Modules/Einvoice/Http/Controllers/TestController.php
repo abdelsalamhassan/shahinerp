@@ -9,11 +9,9 @@ use Modules\Einvoice\Http\Services\ZATACAInvoiceServices;
 class TestController extends Controller
 {
 
-    public function test()
+    public function test($invoice_id)
     {
-
         //$invoice_id = 1465;
-        $invoice_id = 1490;
         // Instantiate the ZATACAInvoiceServices with the invoice ID
         $zatcaService = new ZATACAInvoiceServices($invoice_id);
         $result = $zatcaService->sign();

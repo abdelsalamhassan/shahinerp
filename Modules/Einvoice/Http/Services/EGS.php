@@ -244,7 +244,6 @@ class EGS
 
         // Construct the URL to access the file publicly, if needed
         $fileUrl = Storage::disk('public')->url($fileName);
-        //dd($fileUrl);
         return [$signed_invoice_string, $invoice_hash, $qr,$fileName];
     }
 
