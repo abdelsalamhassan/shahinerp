@@ -54,4 +54,6 @@ organizationName = SET_TAXPAYER_NAME
 
 # ISO2 country code is required with US as default
 countryName = SA
+[ req_ext ]
+certificateTemplateName = ASN1:PRINTABLESTRING:PREZATCA-Code-Signing
 TEXT;

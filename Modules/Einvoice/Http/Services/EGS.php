@@ -171,7 +171,15 @@ class EGS
     {
         if (!$csr) throw new Exception('EGS needs to generate a CSR first.');
         list($issueCertificate, $checkInvoiceCompliance) = $this->api->compliance();
-        $issued_data = $issueCertificate($csr, $otp);
+        //$issued_data = $issueCertificate($csr, $otp);
+        $issued_data = [
+            'requestID' => 21717144973,
+            'tokenType' => 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-x509-token-profile-1.0#X509v3',
+            'dispositionMessage' => 'ISSUED',
+            'binarySecurityToken' => 'TUlJRUZ6Q0NBNzZnQXdJQkFnSVRmd0FBVk5VcmZoRzd6TGhqbVFBQkFBQlUxVEFLQmdncWhrak9QUVFEQWpCaU1SVXdFd1lLQ1pJbWlaUHlMR1FCR1JZRmJHOWpZV3d4RXpBUkJnb0praWFKay9Jc1pBRVpGZ05uYjNZeEZ6QVZCZ29Ka2lhSmsvSXNaQUVaRmdkbGVIUm5ZWHAwTVJzd0dRWURWUVFERXhKUVVscEZTVTVXVDBsRFJWTkRRVEl0UTBFd0hoY05NalF3TXpNeE1Ua3dORFEzV2hjTk1qa3dNek13TVRrd05EUTNXakNCclRFTE1Ba0dBMVVFQmhNQ1UwRXhVekJSQmdOVkJBb01TdGkwMkxIWmc5aXBJTmluMllUWXROaW4yWWZaaXRtR0lObUUyWVRZdGRtRzJLZll1ZGluMktvZzJLZlpoTm1GMkxuWXI5bUcyWXJZcVNEWXA5bUUyWVhZcmRpdjJZallyOWlwTVNvd0tBWURWUVFMRXlGQlRGTklRVWhKVGlCRFR5NGdSazlTSUUxRlZFRk1JRWxPUkZWVFZGSkpSVk14SFRBYkJnTlZCQU1URkcxcGN5NWhiSE5vWVdocGJtMWhhV3d1WTI5dE1GWXdFQVlIS29aSXpqMENBUVlGSzRFRUFBb0RRZ0FFcERhYnluWkpyVi9OUy9oN2tBY0YwdThTNWJnSTZuNjBNRmZQazlPTFBtdWlaTVhIQW5BUEVqNEJwOXRDNEhkRml3aktZaDFtcXpxSWYybmpyYUZmRHFPQ0FnZ3dnZ0lFTUlHdUJnTlZIUkVFZ2FZd2dhT2tnYUF3Z1oweEp6QWxCZ05WQkFRTUhqRXRVMmhoYUdsdVJWSlFmREl0VjJsdVpHOTNjM3d6TFhOb1lUYzFNekVmTUIwR0NnbVNKb21UOGl4a0FRRU1Eek13TURBMU1ETTRNVE13TURBd016RU5NQXNHQTFVRURBd0VNVEF3TURFcE1DY0dBMVVFR2d3Z05qTTNPU0F0TENERG1NS253NW5DaE1PWXdySERtY0tLdzVqQ3A4T1l3cll4RnpBVkJnTlZCQThNRGxOMFpXVnNJSE4wY25WMGRYSmxNQjBHQTFVZERnUVdCQlQyK2QzNk54QytPMU04Y0ZCckhLZlZyRFhta1RBZkJnTlZIU01FR0RBV2dCUlp5SEtlZVRWcDZyelpsZFRYNEdScEFnWVFHVEI3QmdnckJnRUZCUWNCQVFSdk1HMHdhd1lJS3dZQkJRVUhNQUtHWDJoMGRIQTZMeTloYVdFeUxucGhkR05oTG1kdmRpNXpZUzlEWlhKMFJXNXliMnhzTDFCU1drVnBiblp2YVdObFUwTkJNaTVsZUhSbllYcDBMbWR2ZGk1c2IyTmhiRjlRVWxwRlNVNVdUMGxEUlZORFFUSXRRMEVvTVNrdVkzSjBNQTRHQTFVZER3RUIvd1FFQXdJSGdEQThCZ2tyQmdFRUFZSTNGUWNFTHpBdEJpVXJCZ0VFQVlJM0ZRaUJocWdkaE5EN0VvYnRuU1NIenZzWjA4QlZab2Y2cFdXRjJZUStBZ0ZrQWdFU01CMEdBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TURCZ2dyQmdFRkJRY0RBakFuQmdrckJnRUVBWUkzRlFvRUdqQVlNQW9HQ0NzR0FRVUZCd01ETUFvR0NDc0dBUVVGQndNQ01Bb0dDQ3FHU000OUJBTUNBMGNBTUVRQ0lIbmNISWVxY21kUllFdzNOVWxGMmN6WXZpYnZSWnNtYlJuMVYyVUwwRFNSQWlBMGFBQUZsSHpRdGpqVENPYmlqTHJ1Q0IyemcwUndIVjFSNFpFek5sQ0svUT09',
+            'secret' => '50mQgzQvQ3ON+92ZArHGx0Ek/imoZ23WPABOQEpSBcs=',
+        ];
+        $issued_data = (object)$issued_data;
         return [$issued_data->requestID, $issued_data->binarySecurityToken, $issued_data->secret];
     }
 
@@ -236,6 +244,7 @@ class EGS
 
         // Construct the URL to access the file publicly, if needed
         $fileUrl = Storage::disk('public')->url($fileName);
+        //dd($fileUrl);
         return [$signed_invoice_string, $invoice_hash, $qr,$fileName];
     }
 

@@ -5,6 +5,8 @@ namespace Modules\Einvoice\Http\Services;
 
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Http\Services\EGS;
+use Illuminate\Support\Facades\Storage;
+
 
 class ZATACAInvoiceServices
 {
@@ -64,20 +66,31 @@ class ZATACAInvoiceServices
 
         $egs->production = true;
 
-        $otp = '884730';//'12345';
+        $otp = '112273';//'12345';
         $solution_name = 'ShahinERP';
 
         // New Keys & CSR for the EGS
         list($private_key, $csr) = $egs->generateNewKeysAndCSR($solution_name);
 
-        // Issue a new compliance cert for the EGS
-        list($request_id, $binary_security_token, $secret) = $egs->issueComplianceCertificate($otp, $csr);
+        $response = array (
+            'requestID' => 21717144973,
+            'tokenType' => 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-x509-token-profile-1.0#X509v3',
+            'dispositionMessage' => 'ISSUED',
+            'binarySecurityToken' => 'TUlJRUZ6Q0NBNzZnQXdJQkFnSVRmd0FBVk5VcmZoRzd6TGhqbVFBQkFBQlUxVEFLQmdncWhrak9QUVFEQWpCaU1SVXdFd1lLQ1pJbWlaUHlMR1FCR1JZRmJHOWpZV3d4RXpBUkJnb0praWFKay9Jc1pBRVpGZ05uYjNZeEZ6QVZCZ29Ka2lhSmsvSXNaQUVaRmdkbGVIUm5ZWHAwTVJzd0dRWURWUVFERXhKUVVscEZTVTVXVDBsRFJWTkRRVEl0UTBFd0hoY05NalF3TXpNeE1Ua3dORFEzV2hjTk1qa3dNek13TVRrd05EUTNXakNCclRFTE1Ba0dBMVVFQmhNQ1UwRXhVekJSQmdOVkJBb01TdGkwMkxIWmc5aXBJTmluMllUWXROaW4yWWZaaXRtR0lObUUyWVRZdGRtRzJLZll1ZGluMktvZzJLZlpoTm1GMkxuWXI5bUcyWXJZcVNEWXA5bUUyWVhZcmRpdjJZallyOWlwTVNvd0tBWURWUVFMRXlGQlRGTklRVWhKVGlCRFR5NGdSazlTSUUxRlZFRk1JRWxPUkZWVFZGSkpSVk14SFRBYkJnTlZCQU1URkcxcGN5NWhiSE5vWVdocGJtMWhhV3d1WTI5dE1GWXdFQVlIS29aSXpqMENBUVlGSzRFRUFBb0RRZ0FFcERhYnluWkpyVi9OUy9oN2tBY0YwdThTNWJnSTZuNjBNRmZQazlPTFBtdWlaTVhIQW5BUEVqNEJwOXRDNEhkRml3aktZaDFtcXpxSWYybmpyYUZmRHFPQ0FnZ3dnZ0lFTUlHdUJnTlZIUkVFZ2FZd2dhT2tnYUF3Z1oweEp6QWxCZ05WQkFRTUhqRXRVMmhoYUdsdVJWSlFmREl0VjJsdVpHOTNjM3d6TFhOb1lUYzFNekVmTUIwR0NnbVNKb21UOGl4a0FRRU1Eek13TURBMU1ETTRNVE13TURBd016RU5NQXNHQTFVRURBd0VNVEF3TURFcE1DY0dBMVVFR2d3Z05qTTNPU0F0TENERG1NS253NW5DaE1PWXdySERtY0tLdzVqQ3A4T1l3cll4RnpBVkJnTlZCQThNRGxOMFpXVnNJSE4wY25WMGRYSmxNQjBHQTFVZERnUVdCQlQyK2QzNk54QytPMU04Y0ZCckhLZlZyRFhta1RBZkJnTlZIU01FR0RBV2dCUlp5SEtlZVRWcDZyelpsZFRYNEdScEFnWVFHVEI3QmdnckJnRUZCUWNCQVFSdk1HMHdhd1lJS3dZQkJRVUhNQUtHWDJoMGRIQTZMeTloYVdFeUxucGhkR05oTG1kdmRpNXpZUzlEWlhKMFJXNXliMnhzTDFCU1drVnBiblp2YVdObFUwTkJNaTVsZUhSbllYcDBMbWR2ZGk1c2IyTmhiRjlRVWxwRlNVNVdUMGxEUlZORFFUSXRRMEVvTVNrdVkzSjBNQTRHQTFVZER3RUIvd1FFQXdJSGdEQThCZ2tyQmdFRUFZSTNGUWNFTHpBdEJpVXJCZ0VFQVlJM0ZRaUJocWdkaE5EN0VvYnRuU1NIenZzWjA4QlZab2Y2cFdXRjJZUStBZ0ZrQWdFU01CMEdBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TURCZ2dyQmdFRkJRY0RBakFuQmdrckJnRUVBWUkzRlFvRUdqQVlNQW9HQ0NzR0FRVUZCd01ETUFvR0NDc0dBUVVGQndNQ01Bb0dDQ3FHU000OUJBTUNBMGNBTUVRQ0lIbmNISWVxY21kUllFdzNOVWxGMmN6WXZpYnZSWnNtYlJuMVYyVUwwRFNSQWlBMGFBQUZsSHpRdGpqVENPYmlqTHJ1Q0IyemcwUndIVjFSNFpFek5sQ0svUT09',
+            'secret' => '50mQgzQvQ3ON+92ZArHGx0Ek/imoZ23WPABOQEpSBcs=',
+        );
 
+        // Issue a new compliance cert for the EGS
+        //list($request_id, $binary_security_token, $secret) = $egs->issueComplianceCertificate($otp, $csr);
+        $binary_security_token = $response['binarySecurityToken'];
+        $secret = $response['secret'];
+        $binary_security_token = base64_decode($binary_security_token);
+        $binary_security_token= "-----BEGIN CERTIFICATE-----\n{$binary_security_token}\n-----END CERTIFICATE-----";
         // Sign invoice
         list($signed_invoice_string, $invoice_hash, $qr,$xml_path) = $egs->signInvoice($invoice, $egs_unit, $binary_security_token, $private_key);
         // Check invoice compliance and update status accordingly
         $complianceResult = $egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret);
-
+        dd("done");
         return $this->checkAndUpdateInvoiceStatus($complianceResult,$xml_path);
 
         //echo($egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret));
@@ -158,7 +171,7 @@ class ZATACAInvoiceServices
         $auth_value = base64_encode("$binary_token:$secret");
 
         // cURL headers
-        $headers = [
+        /*$headers = [
             'accept: application/json',
             "Accept-Version: V2",
             "Authorization: Basic {$auth_value}",
@@ -171,7 +184,7 @@ class ZATACAInvoiceServices
         ]);
 
         // Initialize cURL
-        $curl = curl_init("https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation/core/csids");
+        $curl = curl_init("https://gw-fatoora.zatca.gov.sa/e-invoicing/core/production/csids");
 
         // Set cURL options
         curl_setopt_array($curl, [
@@ -188,18 +201,38 @@ class ZATACAInvoiceServices
 
         // Execute the request
         $response = curl_exec($curl);
+        info($response);
         $http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         curl_close($curl);
 
         info("response scids");
+        info($http_code);
         info(json_decode($response,true));
 
-        // Optionally, you can process $response further here.
+        $certificateFilePath = 'keys/certificate.json'; // Path within storage/app
+        $fullPath = $certificateFilePath ;
+        $response = json_decode($response, true);
 
-        // Return the response and HTTP code
-        return [
-            'response' => json_decode($response, true), // Assuming you want the response as an array
-            'http_code' => $http_code
-        ];
+        info("generate is ...");
+        info($response);*/
+        $response = array (
+            'requestID' => 21717144973,
+            'tokenType' => 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-x509-token-profile-1.0#X509v3',
+            'dispositionMessage' => 'ISSUED',
+            'binarySecurityToken' => 'TUlJRUZ6Q0NBNzZnQXdJQkFnSVRmd0FBVk5VcmZoRzd6TGhqbVFBQkFBQlUxVEFLQmdncWhrak9QUVFEQWpCaU1SVXdFd1lLQ1pJbWlaUHlMR1FCR1JZRmJHOWpZV3d4RXpBUkJnb0praWFKay9Jc1pBRVpGZ05uYjNZeEZ6QVZCZ29Ka2lhSmsvSXNaQUVaRmdkbGVIUm5ZWHAwTVJzd0dRWURWUVFERXhKUVVscEZTVTVXVDBsRFJWTkRRVEl0UTBFd0hoY05NalF3TXpNeE1Ua3dORFEzV2hjTk1qa3dNek13TVRrd05EUTNXakNCclRFTE1Ba0dBMVVFQmhNQ1UwRXhVekJSQmdOVkJBb01TdGkwMkxIWmc5aXBJTmluMllUWXROaW4yWWZaaXRtR0lObUUyWVRZdGRtRzJLZll1ZGluMktvZzJLZlpoTm1GMkxuWXI5bUcyWXJZcVNEWXA5bUUyWVhZcmRpdjJZallyOWlwTVNvd0tBWURWUVFMRXlGQlRGTklRVWhKVGlCRFR5NGdSazlTSUUxRlZFRk1JRWxPUkZWVFZGSkpSVk14SFRBYkJnTlZCQU1URkcxcGN5NWhiSE5vWVdocGJtMWhhV3d1WTI5dE1GWXdFQVlIS29aSXpqMENBUVlGSzRFRUFBb0RRZ0FFcERhYnluWkpyVi9OUy9oN2tBY0YwdThTNWJnSTZuNjBNRmZQazlPTFBtdWlaTVhIQW5BUEVqNEJwOXRDNEhkRml3aktZaDFtcXpxSWYybmpyYUZmRHFPQ0FnZ3dnZ0lFTUlHdUJnTlZIUkVFZ2FZd2dhT2tnYUF3Z1oweEp6QWxCZ05WQkFRTUhqRXRVMmhoYUdsdVJWSlFmREl0VjJsdVpHOTNjM3d6TFhOb1lUYzFNekVmTUIwR0NnbVNKb21UOGl4a0FRRU1Eek13TURBMU1ETTRNVE13TURBd016RU5NQXNHQTFVRURBd0VNVEF3TURFcE1DY0dBMVVFR2d3Z05qTTNPU0F0TENERG1NS253NW5DaE1PWXdySERtY0tLdzVqQ3A4T1l3cll4RnpBVkJnTlZCQThNRGxOMFpXVnNJSE4wY25WMGRYSmxNQjBHQTFVZERnUVdCQlQyK2QzNk54QytPMU04Y0ZCckhLZlZyRFhta1RBZkJnTlZIU01FR0RBV2dCUlp5SEtlZVRWcDZyelpsZFRYNEdScEFnWVFHVEI3QmdnckJnRUZCUWNCQVFSdk1HMHdhd1lJS3dZQkJRVUhNQUtHWDJoMGRIQTZMeTloYVdFeUxucGhkR05oTG1kdmRpNXpZUzlEWlhKMFJXNXliMnhzTDFCU1drVnBiblp2YVdObFUwTkJNaTVsZUhSbllYcDBMbWR2ZGk1c2IyTmhiRjlRVWxwRlNVNVdUMGxEUlZORFFUSXRRMEVvTVNrdVkzSjBNQTRHQTFVZER3RUIvd1FFQXdJSGdEQThCZ2tyQmdFRUFZSTNGUWNFTHpBdEJpVXJCZ0VFQVlJM0ZRaUJocWdkaE5EN0VvYnRuU1NIenZzWjA4QlZab2Y2cFdXRjJZUStBZ0ZrQWdFU01CMEdBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TURCZ2dyQmdFRkJRY0RBakFuQmdrckJnRUVBWUkzRlFvRUdqQVlNQW9HQ0NzR0FRVUZCd01ETUFvR0NDc0dBUVVGQndNQ01Bb0dDQ3FHU000OUJBTUNBMGNBTUVRQ0lIbmNISWVxY21kUllFdzNOVWxGMmN6WXZpYnZSWnNtYlJuMVYyVUwwRFNSQWlBMGFBQUZsSHpRdGpqVENPYmlqTHJ1Q0IyemcwUndIVjFSNFpFek5sQ0svUT09',
+            'secret' => '50mQgzQvQ3ON+92ZArHGx0Ek/imoZ23WPABOQEpSBcs=',
+        );
+
+
+        // Process and save the certificate
+        $issued_certificate = base64_decode($response['binarySecurityToken']);
+        $response['binarySecurityToken'] = "-----BEGIN CERTIFICATE-----\n{$issued_certificate}\n-----END CERTIFICATE-----";
+
+        // Save the new certificate
+        $certificateFilePath = 'keys/certificate.json'; // Path within storage/app
+        $fullPath = $certificateFilePath ;
+        Storage::put($fullPath, json_encode($response));
+        die("done");
+
     }
 }

@@ -11,11 +11,12 @@ class API
 
     private string $version = 'V2';
     private string $base_url ;
+    private $environment ;
 
     public function __construct()
     {
-        $environment = env('EINVOICE_ZATACA_ENVIRONMENT','sandbox');
-        switch ($environment) {
+        $this->environment = 'production';
+        switch ($this->environment) {
             case 'sandbox':
                 $this->base_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal';
                 break;
@@ -23,7 +24,8 @@ class API
                 $this->base_url ="https://gw-fatoora.zatca.gov.sa/e-invoicing/simulation";
                 break;
             case 'production':
-                $this->base_url = 'https://gw.zatca.gov.sa/e-invoicing';
+                //$this->base_url = 'https://gw.zatca.gov.sa/e-invoicing';
+                $this->base_url = 'https://gw-fatoora.zatca.gov.sa/e-invoicing/core';
                 break;
             default:
                 throw new Exception("Invalid environment specified.");
@@ -60,7 +62,6 @@ class API
                 $existingCertificateJson = Storage::get($fullPath);
                 return json_decode($existingCertificateJson);
             }
-
             // Set the request headers
             $headers = [
                 'Accept-Version: ' . $this->version,
@@ -111,7 +112,6 @@ class API
             return (object) $response; // Convert array back to object for consistency
         };
 
-
         $checkInvoiceCompliance = function (string $signed_invoice_string, string $invoice_hash, string $uuid) use ($auth_headers): stdClass {
 
             $headers = [
@@ -119,9 +119,15 @@ class API
                 'Accept-Language: en',
                 'Content-Type: application/json',
             ];
-            $curl = curl_init($this->base_url . '/compliance/invoices');
+            if($this->environment == 'simulationnnn') {
+                $url = $this->base_url . '/core/csids/compliance';
+            }else{
+                $url = $this->base_url . '/compliance/invoices';
+            }
+            $url = "https://gw-fatoora.zatca.gov.sa/e-invoicing/core/invoices/clearance/single";
+            $curl = curl_init($url);
             info("checkInvoiceCompliance function ");
-            info($this->base_url . '/compliance/invoices');
+            info($url);
 
             curl_setopt_array($curl, array(
                 CURLOPT_RETURNTRANSFER => true,
@@ -181,8 +187,7 @@ class API
         ];
 
         // Initialize cURL
-        $curl = curl_init($this->base_url.'/core/csids');
-
+        $curl = curl_init('https://gw-fatoora.zatca.gov.sa/e-invoicing/core/production/csids');
 
         // Set cURL options
         curl_setopt_array($curl, array(
@@ -211,8 +216,9 @@ class API
         info($response);
 
         // Process and save the certificate
-        $issued_certificate = base64_decode($response['binarySecurityToken']);
+        $issued_certificate = base64_decode($user_name);
         $response['binarySecurityToken'] = "-----BEGIN CERTIFICATE-----\n{$issued_certificate}\n-----END CERTIFICATE-----";
+        $response['requestID'] = $request_id;
         // Save the new certificate
         Storage::put($fullPath, json_encode($response));
 

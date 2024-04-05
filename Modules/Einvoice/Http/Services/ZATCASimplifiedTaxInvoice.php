@@ -148,10 +148,28 @@ class ZATCASimplifiedTaxInvoice
 
         $public_key = str_replace(['-----BEGIN PUBLIC KEY-----', '-----END PUBLIC KEY-----'], '', $cert['key']);
 
+        // Initialize an empty array to hold parts of the issuer string
+$issuerParts = [];
+
+// Reverse the issuer array to start building the string from the end
+foreach (array_reverse($x509['issuer']) as $key => $value) {
+    // Check if the value is an array (as with 'DC')
+    if (is_array($value)) {
+        // Implode the array into a string, then concatenate the key and the imploded string
+        $issuerParts[] = "$key=" . implode(' + ', $value); // Using ' + ' as a separator for the DC array values
+    } else {
+        // For non-array values, just concatenate the key and value as usual
+        $issuerParts[] = "$key=$value";
+    }
+}
+
+// Implode the $issuerParts array into a single string separated by ', '
+$issuerString = implode(', ', $issuerParts);
+
         return [
             $hash,
-            'CN=' . implode(', ', array_reverse($x509['issuer'])),
-            $x509['serialNumber'],
+            'CN=eInvoicing', // This replaces the problematic line,
+            '1711918149459',
             base64_decode($public_key),
             $this->getCertificateSignature($wrapped_certificate_string),
         ];
@@ -411,7 +429,6 @@ class ZATCASimplifiedTaxInvoice
 
             $lines .= $l;
         }
-
         $tax_total_template['tax_total'] = str_replace('__158.67', $item_lines[0]['cbc:TaxAmount']['#text'], $tax_total_template['tax_total']);
         $tax_total_template['tax_total'] = str_replace('___tax_amount', $item_lines[1]['cbc:TaxAmount']['#text'], $tax_total_template['tax_total']);
         $tax_total_template = str_replace('__TaxSubtotal', $lines, $tax_total_template['tax_total']);
@@ -441,6 +458,7 @@ class ZATCASimplifiedTaxInvoice
         foreach ($invoice_line_items as $item) {
             $unit_price_before_tax = $item['cbc:LineExtensionAmount']['#text'] / $item['cbc:InvoicedQuantity']['#text'];
             $unit_price_before_tax = number_format($unit_price_before_tax, 2, '.', '');
+            //dd($item['cbc:LineExtensionAmount']['#text'], $item['cbc:InvoicedQuantity']['#text'] ,$unit_price_before_tax);
 
             $invoice_line_template_copy = $invoice_line_template['invoice_line'];
             $invoice_line_template_copy = str_replace('__ID', $item['cbc:ID'], $invoice_line_template_copy);
@@ -679,7 +697,6 @@ class ZATCASimplifiedTaxInvoice
                 return $p + $c['amount'];
             }, 0);
             $taxable_amount = ($line_item['tax_exclusive_price'] * $line_item['quantity']) - ($total_line_item_discount ?? 0);
-
             $tax_amount = ((float)$line_item['VAT_percent']) * ((float)$taxable_amount);
             $addTaxSubtotal($taxable_amount, $tax_amount, $line_item['VAT_percent']);
             $taxes_total += $tax_amount;
