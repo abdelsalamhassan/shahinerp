@@ -4,7 +4,6 @@ namespace Modules\Einvoice\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
-use Modules\Einvoice\Http\Services\API;
 
 class EinvoiceServiceProvider extends ServiceProvider
 {

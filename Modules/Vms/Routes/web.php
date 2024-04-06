@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('vms')->middleware([])->group(function() {
+Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'VmsController@index')->name('vmsHome');
 
 	/*Vehicles Types*/
@@ -471,9 +471,6 @@ Route::prefix('vms')->middleware([])->group(function() {
     Route::post('trips/{trip}/upload','TripController@uploadTripAttachment');
     Route::get('trips/{trip}/download','TripController@downloadTripAttachment');
     /*--------------     end Routes Routes      ----------------*/
-
-
     /*--------------    End Trip Routes    ----------------*/
-
 
 });
