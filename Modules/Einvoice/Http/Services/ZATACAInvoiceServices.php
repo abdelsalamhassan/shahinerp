@@ -166,6 +166,7 @@ class ZATACAInvoiceServices
         $response = json_decode($complianceResult, true);
         if ($response['clearanceStatus'] === 'CLEARED') {
             Invoice::where('id', $this->invoice_id)->update(['is_signed' => 1,'xml_path'=>$xml_path]);
+            dd($response);
             return true;
         }
         return false;
