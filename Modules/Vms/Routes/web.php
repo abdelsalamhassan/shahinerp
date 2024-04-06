@@ -181,8 +181,8 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('Vehicles/VehicleKeys','VehicleController@getVehicleKeys');
     Route::post('Vehicles/AddVehicleKey','VehicleController@addVehicleKey');
     Route::delete('Vehicles/{vehicle}','VehicleController@destroy');
-    
-    
+
+
     Route::post('Vehicles/get_vehicles_data','VehicleController@getDataTable')->name('vehicles.datatable');
 
 
@@ -471,9 +471,6 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('trips/{trip}/upload','TripController@uploadTripAttachment');
     Route::get('trips/{trip}/download','TripController@downloadTripAttachment');
     /*--------------     end Routes Routes      ----------------*/
-
-
     /*--------------    End Trip Routes    ----------------*/
-
 
 });

@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
             'Notice'    => 'Modules\Einvoice\Entities\Notice',
             'InvoiceMail'    => 'Modules\Einvoice\Entities\InvoiceMail',
         ]);
+
     }
 
     /**
@@ -37,6 +38,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+           if (!defined('ROOT_INVOICE_PATH_TEMPLATES')) {
+                define('ROOT_INVOICE_PATH_TEMPLATES', base_path('Modules/Einvoice/Http/Services/templates'));
+            }
     }
 }
