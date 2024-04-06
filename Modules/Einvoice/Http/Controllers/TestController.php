@@ -11,7 +11,6 @@ class TestController extends Controller
 
     public function test($invoice_id)
     {
-        dd("yes here");
         //$invoice_id = 1465;
         // Instantiate the ZATACAInvoiceServices with the invoice ID
         $zatcaService = new ZATACAInvoiceServices($invoice_id);
