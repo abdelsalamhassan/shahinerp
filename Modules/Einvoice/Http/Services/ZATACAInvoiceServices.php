@@ -92,7 +92,9 @@ class ZATACAInvoiceServices
         // Check invoice compliance and update status accordingly
         $complianceResult = $egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret);
 
-        return $this->checkAndUpdateInvoiceStatus($complianceResult,$xml_path);
+        $this->checkAndUpdateInvoiceStatus($complianceResult,$xml_path);
+
+        return response()->json($complianceResult);
 
         //echo($egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret));
         //echo PHP_EOL;
@@ -164,7 +166,6 @@ class ZATACAInvoiceServices
         $response = json_decode($complianceResult, true);
         if ($response['clearanceStatus'] === 'CLEARED') {
             Invoice::where('id', $this->invoice_id)->update(['is_signed' => 1,'xml_path'=>$xml_path]);
-            dd($complianceResult);
             return true;
         }
         return false;
