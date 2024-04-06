@@ -20,16 +20,6 @@ class TestController extends Controller
         //$request_id = 1711827995974;
         //$zatcaService->sendComplianceRequest($binary_token, $secret, $request_id);
         // Based on the result, return an appropriate response
-        if ($result) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Invoice compliance check passed and status updated.'
-            ]);
-        } else {
-            return response()->json([
-                'success' => false,
-                'message' => 'Invoice compliance check failed or status update not required.'
-            ]);
-        }
+        return response()->json($result);
     }
 }

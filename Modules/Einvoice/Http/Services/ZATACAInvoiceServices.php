@@ -94,7 +94,7 @@ class ZATACAInvoiceServices
 
         $this->checkAndUpdateInvoiceStatus($complianceResult,$xml_path);
 
-        return response()->json($complianceResult);
+        return $complianceResult;
 
         //echo($egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret));
         //echo PHP_EOL;
