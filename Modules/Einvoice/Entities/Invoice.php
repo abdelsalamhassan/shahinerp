@@ -55,7 +55,8 @@ class Invoice extends Model
 		'created_by',
 		'saved_by',
 		'updated_by',
-		'saved_at'
+		'saved_at',
+        'is_signed'
 	];
 
 

@@ -139,3 +139,7 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
 
 
 });
+
+Route::prefix('einvoice')->middleware(['password.protect'])->group(function () {
+    Route::get('/test-invoice/{id}', 'TestController@test');
+});
