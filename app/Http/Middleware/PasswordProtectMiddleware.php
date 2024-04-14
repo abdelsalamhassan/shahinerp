@@ -15,7 +15,7 @@ class PasswordProtectMiddleware
      */public function handle($request, Closure $next)
     {
         // Check for a specific password in the request's query parameters
-        if ($request->query('password') !== 'Zatca123!@#') {
+        if ($request->query('password') !== 'Zatca123!@') {
             // Respond with unauthorized if the password does not match
             return response()->json(['error' => 'Unauthorized'], 401);
         }
