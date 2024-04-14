@@ -19,6 +19,7 @@ class ZATACAInvoiceServices
 
     public function sign()
     {
+        info("invoice id is ".$this->invoice_id);
         $invoice = $this->showInvoice();
 
         //AccountingSupplierParty
@@ -91,7 +92,9 @@ class ZATACAInvoiceServices
         // Check invoice compliance and update status accordingly
         $complianceResult = $egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret);
 
-        return $this->checkAndUpdateInvoiceStatus($complianceResult,$xml_path);
+        $this->checkAndUpdateInvoiceStatus($complianceResult,$xml_path);
+
+        return $complianceResult;
 
         //echo($egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret));
         //echo PHP_EOL;
@@ -161,8 +164,9 @@ class ZATACAInvoiceServices
 
     protected function checkAndUpdateInvoiceStatus($complianceResult,$xml_path) {
         $response = json_decode($complianceResult, true);
-        if ($$response['clearanceStatus'] === 'CLEARED') {
+        if ($response['clearanceStatus'] === 'CLEARED') {
             Invoice::where('id', $this->invoice_id)->update(['is_signed' => 1,'xml_path'=>$xml_path]);
+            dd($response);
             return true;
         }
         return false;
