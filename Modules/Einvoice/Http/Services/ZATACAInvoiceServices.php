@@ -120,7 +120,9 @@ class ZATACAInvoiceServices
             dd("invoice not found");
         }
 
-        invoice
+        if($invoice->is_signed){
+            dd("it is already signed.");
+        }
 
 
         $invoiceData = [
