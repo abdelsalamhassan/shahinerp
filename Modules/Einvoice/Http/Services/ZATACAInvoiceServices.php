@@ -103,7 +103,6 @@ class ZATACAInvoiceServices
 
     public function showInvoice()
     {
-        //dd($this->invoice_id);
         $invoice = Invoice::with([
             'customer.customerType.company.services',
             'customer.customerType.company.invoicers',
@@ -119,6 +118,10 @@ class ZATACAInvoiceServices
 
         if(!$invoice) {
             dd("invoice not found");
+        }
+
+        if($invoice->is_signed){
+            dd("it is already signed.");
         }
 
 
