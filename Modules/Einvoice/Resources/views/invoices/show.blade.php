@@ -180,6 +180,10 @@
                                     <input name="amount_in_words" form="frm_save_invoice" id="amount_in_words" type="text" class="form-control" style="height: 27px !important;" value="@if(old('amount_in_wrods')){{ old('amount_in_wrods') }}@else{{$amount_in_wrods}}@endif" @if($invoice->saved_by) readonly @endif >
                                 </td>
                             </tr>
+                            <tr>
+                                <td colspan="1" class="bg-primary">{{__('تم إرسالها الى هيئة الزكاه : ')}}</td>
+                                <td class="text-center" colspan="1">{{$invoice->is_signed ? 'نعم' : 'لا' }}
+                            </tr>
                         </table>
                         <hr class="light-grey-hr" />
                         @if(!$invoice->saved_by)
