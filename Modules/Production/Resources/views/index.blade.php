@@ -95,8 +95,21 @@
                                             </tr>
                                             </thead>
                                             <tbody>
+{{--                                            <tr>--}}
+{{--                                                <td><span class="font-12 head-font txt-dark">Parts Completed--}}
+{{--                                                        <span  id="part_completed" class="pull-right">0%</span>--}}
+{{--                                                    </span>--}}
+{{--                                                    <div class="progress progress-xs mb-0 " id="part_percentage"></div></td>--}}
+{{--                                                <td id="part_completed_number" style="text-align: center">0</td>--}}
+{{--                                                <td style="text-align: center"><span  id="part_completed_weight" class="label" style="background: #34abeb;">0</span></td>--}}
+{{--                                            </tr>--}}
                                             <tr>
-                                                <td><span class="font-12 head-font txt-dark">Preparation Completed<span  id="prep_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="prep_percentage"></div></td>
+                                                <td>
+                                                    <span class="font-12 head-font txt-dark">Preparation Completed
+                                                        <span  id="prep_completed" class="pull-right">0%</span>
+                                                        </span>
+                                                    <div class="progress progress-xs mb-0 " id="prep_percentage"></div>
+                                                </td>
                                                 <td id="prep_completed_number" style="text-align: center">0</td>
                                                 <td style="text-align: center"><span  id="prep_completed_weight" class="label" style="background: #34abeb;">0</span></td>
                                             </tr>
@@ -323,6 +336,7 @@
                     blockElement($('body'));
                     $("div#pie_chart_legend").html("");
                     option1.series[0].data=[];
+                    // $('#part_percentage').empty();
                     $('#prep_percentage').empty();
                     $('#fit_up_percentage').empty();
                     $('#welding_percentage').empty();
@@ -334,6 +348,7 @@
                     $('#delivery_percentage').empty();
                     $('#rejected_percentage').empty();
 
+                    // $('#part_completed').empty();
                     $('#prep_completed').empty();
                     $('#fit_up_completed').empty();
                     $('#welding_completed').empty();
@@ -441,6 +456,7 @@
                     eChart_2.setOption(option1);
                     eChart_2.resize();
 
+                    // $('#part_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #4dc0b5 ;width: ${data['partPercentageCompleted']}%"> </div> `);
                     $('#prep_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #34abeb ;width: ${data['Preparation']}%"> </div> `);
                     $('#fit_up_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: orange ;width: ${data['Fit-Up']}%"> </div> `);
                     $('#welding_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #DD1144 ;width:  ${data['Welding']}%"></div> `);
@@ -452,6 +468,7 @@
                     $('#delivery_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Green ;width:${data['Delivery']}%"></div> `);
                     $('#rejected_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Red ;width:${data['Rejected']}%"></div> `);
 
+                    // $('#part_completed').text(parseFloat(`${data['partPercentageCompleted']}`).toFixed(2)+'%');
                     $('#prep_completed').text(parseFloat(`${data['Preparation']}`).toFixed(2)+'%');
                     $('#fit_up_completed').text(parseFloat(`${data['Fit-Up']}`).toFixed(2)+'%');
                     $('#welding_completed').text(parseFloat(`${data['Welding']}`).toFixed(2)+'%');
@@ -463,6 +480,7 @@
                     $('#delivery_completed').text(parseFloat(`${data['Delivery']}`).toFixed(2)+'%');
                     $('#reject').text(parseFloat(`${data['Rejected']}`).toFixed(2)+'%');
 
+                    // $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
                     $('#prep_completed_number').text(`(${data['total_pieces_count']}) ${data['preparationQB']}`);
                     $('#fit_up_completed_number').text(`(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}`);
                     $('#welding_completed_number').text(`(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}`);
