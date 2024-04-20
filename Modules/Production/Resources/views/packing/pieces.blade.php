@@ -722,6 +722,7 @@
             });
 
             $('#frmGetDvPieces').submit(function (e) {
+                $(this).prop('disabled', true);
                 e.preventDefault();
                 var url = $(this).attr('action');
                 var building_id = $('#building_id').val();
@@ -769,6 +770,7 @@
                         },
                         complete: function () {
                             $('body').unblock();
+                            $(this).prop('disabled', false);
                         }
                     });
             });
