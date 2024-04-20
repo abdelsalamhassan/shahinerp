@@ -719,7 +719,8 @@
         });
 
         $('button#btn_submit_inspect_action').click(function () {
-            $(this).prop('disabled', true);
+            let submitQCButton = $(this); // Store a reference to the button
+            submitQCButton.prop('disabled', true);
             let dataObj = {
                 id: $('input#inscpect_piece_id').val(),
                 action: $('input#inscpect_action').val(),
@@ -761,9 +762,11 @@
                 },
                 complete: function () {
                     $('div#piece_qc_inspection_modal').unblock();
+                    // Re-enable the button again after AJAX call completes
+                    submitQCButton.prop('disabled', false);
                 }
             });
-            $(this).prop('disabled', false);
+
         });
 
         $('button#btn_submit_foreman_action').click(function () {

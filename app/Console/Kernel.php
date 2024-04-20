@@ -4,6 +4,7 @@ namespace App\Console;
 
 use App\Console\Commands\RequestExpire;
 use Illuminate\Console\Scheduling\Schedule;
+use Modules\Production\Console\RemoveExtraPartsAdded;
 use Modules\Production\Console\RestoreIssuedPartsForDeletedPieces;
 use Modules\Production\Console\UpdateNoFitupPieces;
 use Modules\Production\Console\UpdatePiecesBarcodes;
@@ -34,7 +35,8 @@ class Kernel extends ConsoleKernel
         UpdatePiecesBarcodes::class,
         UpdateNoFitupPieces::class,
         UpdatePiecesMarkRevision::class,
-        RestoreIssuedPartsForDeletedPieces::class
+        RestoreIssuedPartsForDeletedPieces::class,
+        RemoveExtraPartsAdded::class
     ];
 
     /**
