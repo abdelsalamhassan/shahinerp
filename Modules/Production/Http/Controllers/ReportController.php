@@ -59,6 +59,7 @@ class ReportController extends Controller
             ->leftJoin('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
             ->leftJoin('qc_statuses', 'qc_statuses.id', '=', 'qc_logs.qc_status_id')
             ->leftJoin('users', 'users.id', '=', 'qc_logs.qc_by_id')
+            ->whereNull('qc_logs.deleted_at')
             ->whereBetween('qc_logs.created_at', [$start_date, $end_date]);
 
       if ($request->qc_engineer_id != 'all' && $request->status_id == 'all')
