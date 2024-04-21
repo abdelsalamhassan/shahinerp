@@ -8,7 +8,7 @@ use Modules\Management\Entities\User;
 
 class PieceLog extends Model
 {
-    // use SoftDeletes;
+     use SoftDeletes;
     protected $guarded = [];
     public $timestamps =false;
 
