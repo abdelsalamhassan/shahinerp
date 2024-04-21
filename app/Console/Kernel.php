@@ -4,6 +4,7 @@ namespace App\Console;
 
 use App\Console\Commands\RequestExpire;
 use Illuminate\Console\Scheduling\Schedule;
+use Modules\Production\Console\DeleteDuplicatedRecord;
 use Modules\Production\Console\RemoveExtraPartsAdded;
 use Modules\Production\Console\RestoreIssuedPartsForDeletedPieces;
 use Modules\Production\Console\UpdateNoFitupPieces;
@@ -36,7 +37,8 @@ class Kernel extends ConsoleKernel
         UpdateNoFitupPieces::class,
         UpdatePiecesMarkRevision::class,
         RestoreIssuedPartsForDeletedPieces::class,
-        RemoveExtraPartsAdded::class
+        RemoveExtraPartsAdded::class,
+        DeleteDuplicatedRecord::class
     ];
 
     /**
