@@ -123,7 +123,7 @@ class Notice extends Model
 
     public function paymentTerm()
     {
-        return $this->belongsTo(paymentTerm::class,'payment_term_id');
+        return $this->belongsTo(PaymentTerm::class,'payment_term_id');
     }
 
     public function noticeType()
