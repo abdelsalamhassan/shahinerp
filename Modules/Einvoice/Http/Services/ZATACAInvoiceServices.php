@@ -169,7 +169,7 @@ class ZATACAInvoiceServices
     protected function checkAndUpdateInvoiceStatus($complianceResult,$xml_path) {
         $response = json_decode($complianceResult, true);
         if ($response['clearanceStatus'] === 'CLEARED') {
-            Notice::where('id', $this->invoice_id)->update(['is_signed' => 1,'xml_path'=>$xml_path]);
+            Invoice::where('id', $this->invoice_id)->update(['is_signed' => 1,'xml_path'=>$xml_path]);
             dd($response);
             return true;
         }
@@ -324,7 +324,7 @@ class ZATACAInvoiceServices
         // Check invoice compliance and update status accordingly
         $complianceResult = $egs->checkInvoiceCompliance($signed_invoice_string, $invoice_hash, $binary_security_token, $secret);
 
-        $this->checkAndUpdateInvoiceStatus($complianceResult,$xml_path);
+        $this->checkAndUpdateNoticeStatus($complianceResult,$xml_path);
 
         return $complianceResult;
     }
@@ -391,4 +391,13 @@ class ZATACAInvoiceServices
         }
         return $noticeData;
     }
+
+
+    protected function checkAndUpdateNoticeStatus($complianceResult,$xml_path) {
+        $response = json_decode($complianceResult, true);
+        if ($response['clearanceStatus'] === 'CLEARED') {
+            Notice::where('id', $this->invoice_id)->update(['is_signed' => 1,'xml_path'=>$xml_path]);
+            dd($response);
+            return true;
+        }
 }
