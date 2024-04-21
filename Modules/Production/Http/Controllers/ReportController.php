@@ -309,6 +309,8 @@ class ReportController extends Controller
             ->leftJoin('pieces', 'pieces.id', '=', 'foremen_logs.item_id')
             ->leftJoin('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
             ->leftJoin('users', 'users.id', '=', 'foremen_logs.foremen_id')
+            ->where('foremen_logs.item_type','Piece')
+            ->whereNull('foremen_logs.deleted_at')
             ->whereBetween('foremen_logs.created_at', [$start_date, $end_date]);
 
         if ($request->foremen_id != 'all' && $request->status_id != 'all') {
