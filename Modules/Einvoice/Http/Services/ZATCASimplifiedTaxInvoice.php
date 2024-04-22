@@ -43,7 +43,7 @@ class ZATCASimplifiedTaxInvoice
         $populated_template = str_replace('SET_PREVIOUS_INVOICE_HASH', $invoice['previous_invoice_hash'], $populated_template);
         $populated_template = str_replace('SET_INVOICE_COUNTER_NUMBER', $invoice['invoice_counter_number'], $populated_template);
         $populated_template = str_replace('SET_COMMERCIAL_REGISTRATION_NUMBER', $egs_unit['CRN_number'], $populated_template);
-        $populated_template = str_replace('SET_PO_NUMBER', $invoice['po_number'], $populated_template);
+        //$populated_template = str_replace('SET_PO_NUMBER', $invoice['po_number'], $populated_template);
         $populated_template = str_replace('SET_FABRICATION_NUMBER', $invoice['fabrication_number'], $populated_template);
 
         $populated_template = str_replace('SET_STREET_NAME', $egs_unit['location']['street'], $populated_template);

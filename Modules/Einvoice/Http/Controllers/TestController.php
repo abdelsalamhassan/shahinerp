@@ -22,4 +22,10 @@ class TestController extends Controller
         // Based on the result, return an appropriate response
         return response()->json($result);
     }
+
+    public function signNotice($notice_id)
+    {
+        $zatcaService = new ZATACAInvoiceServices($notice_id);
+        $result = $zatcaService->signNotice();
+    }
 }
