@@ -137,6 +137,7 @@ class ZATACAInvoiceServices
             'po_number'=>$invoice->po_number,
             'fabrication_number'=>$invoice->fabrication_number,
             'customer'=> $invoice->customer->toArray(),
+            'company_id'=>$invoice->company_id,
             'id'=>$invoice->id,
         ];
         // Assuming 'invoiceItems' is the correct relationship method name for fetching line items
@@ -400,4 +401,5 @@ class ZATACAInvoiceServices
             dd($response);
             return true;
         }
+    }
 }
