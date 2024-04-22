@@ -10,8 +10,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\MarkPart;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\PieceMark;
+use Modules\Production\Entities\PreparedPart;
 use Modules\Production\Entities\Status;
 use Modules\Production\Entities\Zone;
 
@@ -79,10 +81,39 @@ class ProductionController extends Controller
                 }
                 $jobNotes = Job::where('id', $request->job_id)->pluck('project_notes')->first() ?? '';
 
-                $total_pieces_count =$piecesQuery->count();
-                $total_fitup_welding_pieces_count =(clone $piecesQuery)->where('is_fitup', true)->count();
-                $total_galv_pieces_count =(clone $piecesQuery)->where('is_galvanized', true)->count();
-                $total_paint_pieces_count =(clone $piecesQuery)->where('is_painted', true)->count();
+                $total_pieces_count = $piecesQuery->count();
+                $total_fitup_welding_pieces_count = (clone $piecesQuery)->where('is_fitup', true)->count();
+                $total_galv_pieces_count = (clone $piecesQuery)->where('is_galvanized', true)->count();
+                $total_paint_pieces_count = (clone $piecesQuery)->where('is_painted', true)->count();
+
+                // Calculate total parts needed for the job
+                $totalPartsNeeded = DB::table('piece_marks')
+                    ->selectRaw('SUM(mark_parts.quantity * COALESCE(piece_counts.piece_count, 0)) AS total_parts_needed')
+                    ->join('buildings', 'piece_marks.building_id', '=', 'buildings.id')
+                    ->join('zones', 'buildings.zone_id', '=', 'zones.id')
+                    ->join('jobs', 'zones.job_id', '=', 'jobs.id')
+                    ->leftJoin(DB::raw('(SELECT mark_id, COUNT(*) as piece_count FROM pieces WHERE deleted_at IS NULL GROUP BY mark_id) as piece_counts'), 'piece_marks.id', '=', 'piece_counts.mark_id')
+                    ->leftJoin('mark_parts', 'piece_marks.id', '=', 'mark_parts.mark_id')
+                    ->whereNull('mark_parts.deleted_at')
+                    ->whereNull('piece_marks.deleted_at')
+                    ->whereNull('buildings.deleted_at')
+                    ->whereNull('zones.deleted_at')
+                    ->whereNull('jobs.deleted_at')
+                    ->where('jobs.id', $request->job_id)
+                    ->value('total_parts_needed');
+
+                $totalCompletedParts = PreparedPart::where('job_id', $request->job_id)
+                    ->sum('quantity');
+                // Calculate the percentage of completed parts
+                if ($totalPartsNeeded > 0) {
+                    $partPercentageCompleted = ($totalCompletedParts / $totalPartsNeeded) * 100;
+
+                } else {
+                    $partPercentageCompleted = 0; // Prevent division by zero
+
+                }
+
+
 
                 $acceptedPieces = (clone $piecesQuery)
                     ->where(function ($q) {
@@ -233,6 +264,10 @@ class ProductionController extends Controller
                         'total_paint_pieces_count' => $total_paint_pieces_count,
                         'released_at' => $released_at,
                         'jobNotes' => $jobNotes,
+
+                        'totalCompletedParts'    =>$totalCompletedParts,
+                        'totalPartsNeeded'       =>$totalPartsNeeded,
+                        'partPercentageCompleted'=>$partPercentageCompleted,
 
                     ]);
             }
