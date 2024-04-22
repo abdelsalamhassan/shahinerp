@@ -361,7 +361,7 @@ class ZATACAInvoiceServices
 
 
         $noticeData = [
-            'invoice_counter_number' => $notice->id, // or another field that acts as counter
+            'invoice_counter_number' => $notice->invoice_id, // or another field that acts as counter
             'invoice_serial_number' => $notice->serial_number, // Adjust based on actual data
             'issue_date' => $notice->issue_date,
             'issue_time' => $notice->created_at->format('H:i:s'), // Adjust if there's a specific issue time field
@@ -373,7 +373,7 @@ class ZATACAInvoiceServices
             'customer'=> $notice->customer->toArray(),
             'is_credit'=>$notice->is_credit,
             'company_id'=>$notice->company_id,
-            "id"=>$notice->id
+            "id"=>$notice->id,
         ];
         // Assuming 'invoiceItems' is the correct relationship method name for fetching line items
         if ($notice->relationLoaded('noticeItems') && $notice->noticeItems->isNotEmpty()) {
