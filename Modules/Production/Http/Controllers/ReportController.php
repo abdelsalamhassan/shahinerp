@@ -36,7 +36,7 @@ class ReportController extends Controller
             $q->where('group_name','like','%QC%');
         })->get();
         $foremans = User::whereHas('groups',function ($q){
-            $q->where('group_name','like','%Foreman%')->orWhere('group_name' , 'Shipping Supervisor')->orWhere('group_name' , 'Production Engineer')->orWhere('group_name' , 'Production Manager');
+            $q->where('group_name','like','%Foreman%')->orWhere('group_name' , 'Main Steel Packing')->orWhere('group_name' , 'Shipping Supervisor')->orWhere('group_name' , 'Production Engineer')->orWhere('group_name' , 'Production Manager');
         })->get();
         $users = User::where('is_active',1)->get();
         $statuses = Status::whereNotIn('name', ['Storing'])->get();
@@ -59,6 +59,7 @@ class ReportController extends Controller
             ->leftJoin('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
             ->leftJoin('qc_statuses', 'qc_statuses.id', '=', 'qc_logs.qc_status_id')
             ->leftJoin('users', 'users.id', '=', 'qc_logs.qc_by_id')
+            ->whereNull('qc_logs.deleted_at')
             ->whereBetween('qc_logs.created_at', [$start_date, $end_date]);
 
       if ($request->qc_engineer_id != 'all' && $request->status_id == 'all')
@@ -308,6 +309,8 @@ class ReportController extends Controller
             ->leftJoin('pieces', 'pieces.id', '=', 'foremen_logs.item_id')
             ->leftJoin('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
             ->leftJoin('users', 'users.id', '=', 'foremen_logs.foremen_id')
+            ->where('foremen_logs.item_type','Piece')
+            ->whereNull('foremen_logs.deleted_at')
             ->whereBetween('foremen_logs.created_at', [$start_date, $end_date]);
 
         if ($request->foremen_id != 'all' && $request->status_id != 'all') {
