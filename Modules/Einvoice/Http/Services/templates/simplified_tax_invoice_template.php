@@ -39,12 +39,12 @@ XML;
     }
     //invoice
     if($invoice_type == 388){
-        $xml_string .=
+      /* $xml_string .=
         <<<XML
         <cac:OrderReference>
             <cbc:ID>SET_PO_NUMBER</cbc:ID>
         </cac:OrderReference>
-        XML;
+        XML;*/
     }
     //credit
     if($invoice_type == 381){

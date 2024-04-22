@@ -236,8 +236,15 @@ class EGS
 
         $signed_invoice_string = $signed_invoice->saveXML();
         //$signed_invoice_string = $zatca_simplified_tax_invoice->signedPropertiesIndentationFix($signed_invoice_string);
-
-        $fileName = 'tmp/xml/signed_invoice_' . date('YmdHis') . '.xml';
+        if(isset($invoice['is_credit']) && $invoice['is_credit'] ){
+            $type="credit";
+        }elseif(isset($invoice['is_credit']) && !$invoice['is_credit'] ){
+            $type="debit";
+        }else{
+            $type="invoice";
+        }
+        $company_id = $invoice['company_id'];
+        $fileName = 'tmp/xml/'.$company_id.'/'.$type.'/'.$invoice['id'].'_signed_invoice_' . date('Y-m-d') . '.xml';
 
         // Save the signed invoice string to the public disk
         Storage::disk('public')->put($fileName, $signed_invoice_string);
