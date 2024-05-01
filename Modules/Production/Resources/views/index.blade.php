@@ -110,9 +110,17 @@
                                                         </span>
                                                     <div class="progress progress-xs mb-0 " id="prep_percentage"></div>
                                                 </td>
-                                                <td id="prep_completed_number" style="text-align: center">0</td>
+                                                <td id="prep_completed_number" style="text-align: center">0 </td>
                                                 <td style="text-align: center"><span  id="prep_completed_weight" class="label" style="background: #34abeb;">0</span></td>
                                             </tr>
+{{--                                            <tr>--}}
+{{--                                                <td>--}}
+{{--                                                  <span class="font-12 head-font txt-dark">Preparation Time</span>--}}
+{{--                                                </td>--}}
+{{--                                                <td colspan="2" style="text-align: center"><span  id="prep_time">0</span></td>--}}
+
+
+{{--                                            </tr>--}}
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">FitUp Completed<span  id="fit_up_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="fit_up_percentage"></div></td>
                                                 <td id="fit_up_completed_number" style="text-align: center">0</td>
@@ -338,6 +346,7 @@
                     option1.series[0].data=[];
                     // $('#part_percentage').empty();
                     $('#prep_percentage').empty();
+                    $('#prep_time').empty();
                     $('#fit_up_percentage').empty();
                     $('#welding_percentage').empty();
                     $('#galv_percentage').empty();
@@ -479,6 +488,22 @@
                     $('#shipping_completed').text(parseFloat(`${data['Shipping']}`).toFixed(2)+'%');
                     $('#delivery_completed').text(parseFloat(`${data['Delivery']}`).toFixed(2)+'%');
                     $('#reject').text(parseFloat(`${data['Rejected']}`).toFixed(2)+'%');
+
+
+
+                    var durations = data.calculateTimes[0];
+
+                    // $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
+                    // $('#prep_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['preparationQB']}</label><br><label> ${durations.preparation_duration_formatted}</label>`);
+                    // $('#fit_up_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}</label><br><label> ${durations.fitup_duration_formatted}</label>`);
+                    // $('#welding_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}</label><br><label> ${durations.welding_duration_formatted}</label>`);
+                    // $('#galv_completed_number').html(`<label>(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}</label><br><label> ${durations.galvanize_duration_formatted}</label>`);
+                    // $('#paint_completed_number').html(`<label>(${data['total_paint_pieces_count']}) ${data['paintQB']}</label><br><label> ${durations.paint_duration_formatted}</label>`);
+                    // $('#packing_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['packingQB']}</label><br><label> ${durations.packing_duration_formatted}</label>`);
+                    // // $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
+                    // $('#shipping_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['shippingQB']}</label><br><label> ${durations.shipping_duration_formatted}</label>`);
+                    // $('#delivery_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['deliveryQB']}</label><br><label> ${durations.delivery_duration_formatted}</label>`);
+                    // $('#rejected_number').html(`<label>(${data['total_pieces_count']}) ${data['statuses_reject_count']}</label><br><label></label>`);
 
                     // $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
                     $('#prep_completed_number').text(`(${data['total_pieces_count']}) ${data['preparationQB']}`);
