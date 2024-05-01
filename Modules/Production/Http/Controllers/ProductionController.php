@@ -2,10 +2,12 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Carbon\CarbonInterval;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Building;
@@ -63,6 +65,7 @@ class ProductionController extends Controller
                     ->whereNull('buildings.deleted_at')
                     ->whereNull('zones.deleted_at')
                     ->whereNull('jobs.deleted_at');
+
                 if ($request->has('building_id')) {
                     $piecesQuery->groupBy('building_id');
                     $piecesQuery->Where('building_id', $request->building_id);
@@ -79,6 +82,7 @@ class ProductionController extends Controller
                     $colsArray[] = 'job_id';
                     $released_at = Job::where('id', $request->job_id)->pluck('created_at')->first()->toDateString();
                 }
+
                 $jobNotes = Job::where('id', $request->job_id)->pluck('project_notes')->first() ?? '';
 
                 $total_pieces_count = $piecesQuery->count();
@@ -211,6 +215,191 @@ class ProductionController extends Controller
 
                 $total_pro_pieces_weight =(clone $piecesQuery)->sum('weight');
 
+               // Prepare the base query
+                $piecesQuery2 = DB::table('pieces')
+                    ->join('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
+                    ->join('buildings', 'buildings.id', '=', 'piece_marks.building_id')
+                    ->join('zones', 'zones.id', '=', 'buildings.zone_id')
+                    ->join('jobs', 'jobs.id', '=', 'zones.job_id')
+                    ->whereNull('pieces.deleted_at')
+                    ->whereNull('piece_marks.deleted_at')
+                    ->whereNull('buildings.deleted_at')
+                    ->whereNull('zones.deleted_at')
+                    ->whereNull('jobs.deleted_at');
+
+
+                if ($request->has('building_id')) {
+                    $piecesQuery2->where('buildings.id', $request->building_id);
+                } elseif ($request->has('zone_id')) {
+                    $piecesQuery2->where('zones.id', $request->zone_id);
+                } elseif ($request->has('job_id')) {
+                    $piecesQuery2->where('jobs.id', $request->job_id);
+                }
+                // Calculate Actual Time That Foremen Take ( Man Power )
+                 /*$actualDurationQuery = clone $piecesQuery2->select(
+                    DB::raw('SUM(CASE WHEN pieces.preparation_qc_status_id IN (1, 2)
+                      THEN TIMESTAMPDIFF(SECOND, pieces.created_at, pieces.preparation_qc_date)
+                      ELSE 0 END) AS preparation_duration'),
+
+                    DB::raw('SUM(CASE WHEN pieces.fit_up_qc_status_id IN (1, 2)
+                      THEN TIMESTAMPDIFF(SECOND, pieces.preparation_qc_date, pieces.fit_up_qc_date)
+                      ELSE 0 END) AS fit_up_duration'),
+
+                    DB::raw('SUM(CASE WHEN pieces.welding_qc_status_id IN (1, 2)
+                      THEN TIMESTAMPDIFF(SECOND, COALESCE(pieces.fit_up_qc_date, pieces.preparation_qc_date), pieces.welding_qc_date)
+                      ELSE 0 END) AS welding_duration'),
+
+                    DB::raw('SUM(CASE WHEN pieces.galvanize_receive_qc_status_id IN (1, 2)
+                      THEN TIMESTAMPDIFF(SECOND, COALESCE(pieces.welding_qc_date, pieces.fit_up_qc_date, pieces.preparation_qc_date), pieces.galvanize_receive_qc_date)
+                      ELSE 0 END) AS galvanize_duration'),
+
+                    DB::raw('SUM(CASE WHEN pieces.paint_qc_status_id IN (1, 2)
+                      THEN TIMESTAMPDIFF(SECOND, COALESCE(pieces.galvanize_receive_qc_date, pieces.welding_qc_date, pieces.fit_up_qc_date, pieces.preparation_qc_date), pieces.paint_qc_date)
+                      ELSE 0 END) AS paint_duration'),
+
+                    DB::raw('SUM(TIMESTAMPDIFF(SECOND, COALESCE(pieces.paint_qc_date, pieces.galvanize_receive_qc_date, pieces.welding_qc_date, pieces.fit_up_qc_date, pieces.preparation_qc_date), pieces.packing_date)) AS packing_duration'),
+
+                    DB::raw('SUM(TIMESTAMPDIFF(SECOND, pieces.packing_date, pieces.shipping_date)) AS shipping_duration'),
+
+                    DB::raw('SUM(CASE WHEN pieces.delivery_qc_status_id IN (1, 2)
+                      THEN TIMESTAMPDIFF(SECOND, pieces.shipping_date, pieces.delivery_qc_date)
+                      ELSE 0 END) AS delivery_duration')
+                );*/
+
+
+
+                // Calculate duration that every status start until it finished
+                $durationQuery = clone $piecesQuery2->select(
+                    DB::raw('(CASE WHEN pieces.preparation_qc_status_id IN (1,2) AND  EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NULL)
+                                   THEN TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), MAX(pieces.preparation_qc_date))
+                                   ELSE  TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), NOW()) END)
+                                   AS preparation_duration'),
+
+                    DB::raw('( CASE  WHEN pieces.fit_up_qc_status_id IN (1, 2)
+                                          AND  EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NULL AND piece_marks.is_fitup = 1)
+                                           THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.fit_up_qc_date))
+                                           ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
+                                    END )  AS fit_up_duration'),
+
+                    DB::raw('( CASE WHEN pieces.welding_qc_status_id IN (1, 2) AND  EXISTS (SELECT 1 FROM pieces WHERE ( welding_qc_date IS NULL AND piece_marks.is_fitup = 1) )
+                                THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), MAX(pieces.welding_qc_date))
+                            WHEN EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NULL)
+                                THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), NOW())
+                            WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NULL AND piece_marks.is_fitup = 0)  AND EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NULL)
+                                THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
+                            ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.welding_qc_date))
+                        END ) AS welding_duration'),
+                    DB::raw('(CASE
+                        WHEN piece_marks.is_galvanized = 1 THEN
+                            CASE
+                                WHEN pieces.galvanize_receive_qc_status_id IN (1, 2)
+                                    AND EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL AND piece_marks.is_galvanized = 1)
+                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), MAX(pieces.galvanize_receive_qc_date))
+                                WHEN NOT EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL AND piece_marks.is_galvanized = 1)
+                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), NOW())
+                                WHEN NOT EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NULL AND piece_marks.is_fitup = 1)
+                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), MAX(pieces.galvanize_receive_qc_date))
+                                WHEN NOT EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL AND piece_marks.is_galvanized = 1)
+                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), NOW())
+                                WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NULL AND piece_marks.is_fitup = 0)
+                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.galvanize_receive_qc_date))
+                                WHEN EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL AND piece_marks.is_galvanized = 1)
+                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
+                                ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
+                            END
+                        ELSE 0
+                    END) AS galvanize_duration'),
+
+                   DB::raw(' CASE      WHEN pieces.paint_qc_status_id IN (1, 2)
+                                        AND  EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL)
+                                        AND EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NOT NULL AND galvanize_receive_qc_status_id IN (1, 2))
+                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), MAX(pieces.paint_qc_date))
+
+                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NOT NULL )
+                                            THEN
+                                                CASE
+                                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL )
+                                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), NOW())
+                                                    ELSE
+                                                        TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), MAX(pieces.paint_qc_date))
+                                                END
+
+                                    WHEN  EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NOT NULL)
+                                            THEN
+                                                CASE
+                                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL )
+                                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), NOW())
+                                                    ELSE
+                                                        TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), MAX(pieces.paint_qc_date))
+                                                END
+
+                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NULL )
+                                            THEN
+                                                CASE
+                                                   WHEN EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL )
+                                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
+                                                    ELSE
+                                                        TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.paint_qc_date))
+                                                END
+
+                                    ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), NOW())
+                                END AS paint_duration'),
+
+
+                    DB::raw('(CASE
+                                WHEN EXISTS (SELECT 1 FROM pieces WHERE packing_date IS NULL)
+                                 THEN TIMESTAMPDIFF(SECOND, MIN(pieces.paint_qc_date), MAX(pieces.packing_date))
+
+                                 WHEN   EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL AND piece_marks.is_painted = 0)
+                                    THEN
+                                        CASE
+                                           WHEN EXISTS (SELECT 1 FROM pieces WHERE packing_date IS NULL)
+                                                THEN TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), NOW())
+                                            ELSE
+                                                TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), MAX(pieces.packing_date))
+                                        END
+                                ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.paint_qc_date), NOW())
+                                END) AS packing_duration'),
+
+                    DB::raw('(CASE WHEN EXISTS (SELECT 1 FROM pieces WHERE shipping_date IS NULL)
+                            THEN TIMESTAMPDIFF(SECOND, MIN(pieces.packing_date), MAX(pieces.shipping_date))
+                        ELSE
+                            TIMESTAMPDIFF(SECOND, MIN(pieces.packing_date), NOW())
+                    END) AS shipping_duration'),
+
+                    DB::raw('(CASE WHEN  pieces.delivery_qc_status_id IN (1, 2)
+                                 AND EXISTS (SELECT 1 FROM pieces WHERE delivery_qc_date IS NULL)
+                                  THEN TIMESTAMPDIFF(SECOND, MIN(pieces.shipping_date), MAX(pieces.delivery_qc_date))
+                             ELSE 0
+                             END) AS delivery_duration')
+
+
+                );
+
+
+                $calculateTimes = $durationQuery->get();
+//                $calculateTimes = $actualDurationQuery->get();
+
+                foreach ($calculateTimes as $result) {
+                    $durations = collect($result)->map(function ($duration) {
+                        return CarbonInterval::seconds($duration);
+                    });
+
+                    $formattedDurations = $durations->map(function ($duration) {
+                        return $duration->cascade()->format('%d D, %h hour, %i minutes, %s S');
+                    });
+
+                    $result->preparation_duration_formatted = $formattedDurations->get('preparation_duration');
+                    $result->fitup_duration_formatted = $formattedDurations->get('fit_up_duration');
+                    $result->welding_duration_formatted = $formattedDurations->get('welding_duration');
+                    $result->galvanize_duration_formatted = $formattedDurations->get('galvanize_duration');
+                    $result->paint_duration_formatted = $formattedDurations->get('paint_duration');
+                    $result->packing_duration_formatted = $formattedDurations->get('packing_duration');
+                    $result->shipping_duration_formatted = $formattedDurations->get('shipping_duration');
+                    $result->delivery_duration_formatted = $formattedDurations->get('delivery_duration');
+                }
+
+
                 return response()->json(
                     [
 
@@ -268,6 +457,7 @@ class ProductionController extends Controller
                         'totalCompletedParts'    =>$totalCompletedParts,
                         'totalPartsNeeded'       =>$totalPartsNeeded,
                         'partPercentageCompleted'=>$partPercentageCompleted,
+                        'calculateTimes'=>$calculateTimes,
 
                     ]);
             }
@@ -340,4 +530,5 @@ class ProductionController extends Controller
     {
         //
     }
+
 }
