@@ -40,14 +40,12 @@ class RemoveExtraPartsAdded extends Command
      */
     public function handle()
     {
-//        $builder = PreparedPart::where('job_id',5)->get();
-
         $totalPartsNeeded = DB::table('piece_marks')
             ->selectRaw('SUM(mark_parts.quantity * COALESCE(piece_counts.piece_count, 0)) AS total_parts_needed')
             ->join('buildings', 'piece_marks.building_id', '=', 'buildings.id')
             ->join('zones', 'buildings.zone_id', '=', 'zones.id')
             ->join('jobs', 'zones.job_id', '=', 'jobs.id')
-            ->leftJoin(DB::raw('(SELECT mark_id, COUNT(*) as piece_count FROM pieces WHERE deleted_at IS NULL GROUP BY mark_id) as piece_counts'), 'piece_marks.id', '=', 'piece_counts.mark_id')
+            ->leftJoin(DB::raw('(SELECT mark_id, COUNT(*) as piece_count FROM pieces WHERE deleted_at IS NULL AND status_id > 1 GROUP BY mark_id) as piece_counts'), 'piece_marks.id', '=', 'piece_counts.mark_id')
             ->leftJoin('mark_parts', 'piece_marks.id', '=', 'mark_parts.mark_id')
             ->whereNull('mark_parts.deleted_at')
             ->whereNull('piece_marks.deleted_at')
@@ -57,10 +55,11 @@ class RemoveExtraPartsAdded extends Command
             ->where('jobs.id', 5)
             ->value('total_parts_needed');
 
-        $totalCompletedParts = PreparedPart::where('job_id', 5)
-            ->sum('quantity');
-        $preparedParts = PreparedPart::where('job_id', 5)->get();
-//        dd($preparedParts->whereNotNull('deleted_at'));
+        $totalCompletedParts = PreparedPart::where('job_id', 5)->sum('quantity');
+
+           $preparedParts = PreparedPart::where('job_id', 5)->whereNull('deleted_at')->where('remaining' ,'>',0)->get();
+           dd($totalCompletedParts ,$totalPartsNeeded);
+
 
         $count = $preparedParts->count();
         $bar = $this->output->createProgressBar($count);
@@ -69,28 +68,17 @@ class RemoveExtraPartsAdded extends Command
         DB::beginTransaction();
         try {
             if ($totalCompletedParts > $totalPartsNeeded) {
-                $excessQuantity = $totalCompletedParts - $totalPartsNeeded;
-                foreach ($preparedParts as $preparedPart) {
 
-                    if ($excessQuantity <= 0) {
-                        break; // No more excess quantity to adjust
-                    }
-                    if($preparedPart->quantity > $excessQuantity) {
-                        $preparedPart->remaining -= $excessQuantity;
-                        $preparedPart->save();
-                        $excessQuantity = 0; // All excess quantity adjusted
-                    }
-                   else {
-                       $excessQuantity -= $preparedPart->quantity;
-                       $preparedPart->delete();
-                   }
-                    $bar->advance();
+                foreach ($preparedParts as $part) {
+                        $part->quantity -= $part->remaining;
+                        $part->remaining = 0;
+                        $part->save();
                 }
             }
             DB::commit();
             $this->info('');
             $this->info("Success: Total ({$count}) of prepared parts have been removed");
-        }  catch (\Exception $e) {
+        } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());
             $this->error('Failed to remove prepared parts');
