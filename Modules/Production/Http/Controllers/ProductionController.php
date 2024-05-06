@@ -106,6 +106,7 @@ class ProductionController extends Controller
                     ->where('jobs.id', $request->job_id)
                     ->value('total_parts_needed');
 
+
                 $totalCompletedParts = PreparedPart::where('job_id', $request->job_id)
                     ->sum('quantity');
                 // Calculate the percentage of completed parts
@@ -116,7 +117,6 @@ class ProductionController extends Controller
                     $partPercentageCompleted = 0; // Prevent division by zero
 
                 }
-
 
 
                 $acceptedPieces = (clone $piecesQuery)
@@ -266,113 +266,68 @@ class ProductionController extends Controller
                       ELSE 0 END) AS delivery_duration')
                 );*/
 
-
-
                 // Calculate duration that every status start until it finished
                 $durationQuery = clone $piecesQuery2->select(
-                    DB::raw('(CASE WHEN pieces.preparation_qc_status_id IN (1,2) AND  EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NULL)
+                    DB::raw('(CASE WHEN pieces.preparation_qc_status_id IN (1,2) AND EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NULL)
                                    THEN TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), MAX(pieces.preparation_qc_date))
-                                   ELSE  TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), NOW()) END)
-                                   AS preparation_duration'),
+                                   ELSE  TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), NOW())
+                                   END)AS preparation_duration'),
 
-                    DB::raw('( CASE  WHEN pieces.fit_up_qc_status_id IN (1, 2)
-                                          AND  EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NULL AND piece_marks.is_fitup = 1)
-                                           THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.fit_up_qc_date))
-                                           ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
-                                    END )  AS fit_up_duration'),
+                    DB::raw('( CASE  WHEN  EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NOT NULL)
+                                    THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_fitup = 1 THEN pieces.preparation_qc_date END), MAX(pieces.fit_up_qc_date))
+                                     END )  AS fit_up_duration'),
 
-                    DB::raw('( CASE WHEN pieces.welding_qc_status_id IN (1, 2) AND  EXISTS (SELECT 1 FROM pieces WHERE ( welding_qc_date IS NULL AND piece_marks.is_fitup = 1) )
-                                THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), MAX(pieces.welding_qc_date))
-                            WHEN EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NULL)
-                                THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), NOW())
-                            WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NULL AND piece_marks.is_fitup = 0)  AND EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NULL)
-                                THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
-                            ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.welding_qc_date))
+                    DB::raw('( CASE  WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NOT NULL)
+                             THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_fitup = 1 THEN pieces.fit_up_qc_date END),  MAX(pieces.welding_qc_date))
+                            WHEN EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NOT NULL )
+                               THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_fitup = 1 THEN pieces.preparation_qc_date END),  MAX(pieces.welding_qc_date))
                         END ) AS welding_duration'),
-                    DB::raw('(CASE
-                        WHEN piece_marks.is_galvanized = 1 THEN
-                            CASE
-                                WHEN pieces.galvanize_receive_qc_status_id IN (1, 2)
-                                    AND EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL AND piece_marks.is_galvanized = 1)
-                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), MAX(pieces.galvanize_receive_qc_date))
-                                WHEN NOT EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL AND piece_marks.is_galvanized = 1)
-                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), NOW())
-                                WHEN NOT EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NULL AND piece_marks.is_fitup = 1)
-                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), MAX(pieces.galvanize_receive_qc_date))
-                                WHEN NOT EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL AND piece_marks.is_galvanized = 1)
-                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), NOW())
-                                WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NULL AND piece_marks.is_fitup = 0)
-                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.galvanize_receive_qc_date))
-                                WHEN EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL AND piece_marks.is_galvanized = 1)
-                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
-                                ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
-                            END
-                        ELSE 0
+
+                    DB::raw('(CASE WHEN EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NOT NULL )
+                                     THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_galvanized = 1 THEN pieces.welding_qc_date END), MAX(pieces.galvanize_receive_qc_date))
+                                WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NOT NULL )
+                                       THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_galvanized = 1 THEN pieces.fit_up_qc_date END), MAX(pieces.galvanize_receive_qc_date))
+                                WHEN EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NOT NULL)
+                                THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_galvanized = 1 THEN pieces.preparation_qc_date END), MAX(pieces.galvanize_receive_qc_date))
+
                     END) AS galvanize_duration'),
 
-                   DB::raw(' CASE      WHEN pieces.paint_qc_status_id IN (1, 2)
-                                        AND  EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL)
-                                        AND EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NOT NULL AND galvanize_receive_qc_status_id IN (1, 2))
-                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), MAX(pieces.paint_qc_date))
+                    DB::raw(' CASE  WHEN NOT EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NULL)
+                                 THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_painted = 1 THEN pieces.galvanize_receive_qc_date END), MAX(pieces.paint_qc_date))
 
-                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NOT NULL )
-                                            THEN
-                                                CASE
-                                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL )
-                                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), NOW())
-                                                    ELSE
-                                                        TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), MAX(pieces.paint_qc_date))
-                                                END
-
-                                    WHEN  EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NOT NULL)
-                                            THEN
-                                                CASE
-                                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL )
-                                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), NOW())
-                                                    ELSE
-                                                        TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), MAX(pieces.paint_qc_date))
-                                                END
-
-                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NULL )
-                                            THEN
-                                                CASE
-                                                   WHEN EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL )
-                                                        THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), NOW())
-                                                    ELSE
-                                                        TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.paint_qc_date))
-                                                END
-
-                                    ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), NOW())
-                                END AS paint_duration'),
+                                    WHEN  EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NOT NULL  )
+                                 THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_painted = 1 THEN pieces.welding_qc_date END), MAX(pieces.paint_qc_date))
 
 
-                    DB::raw('(CASE
-                                WHEN EXISTS (SELECT 1 FROM pieces WHERE packing_date IS NULL)
-                                 THEN TIMESTAMPDIFF(SECOND, MIN(pieces.paint_qc_date), MAX(pieces.packing_date))
+                                    WHEN  EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NOT NULL)
+                                   THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_painted = 1 THEN pieces.fit_up_qc_date END), MAX(pieces.paint_qc_date))
 
-                                 WHEN   EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NULL AND piece_marks.is_painted = 0)
-                                    THEN
-                                        CASE
-                                           WHEN EXISTS (SELECT 1 FROM pieces WHERE packing_date IS NULL)
-                                                THEN TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), NOW())
-                                            ELSE
-                                                TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), MAX(pieces.packing_date))
-                                        END
-                                ELSE TIMESTAMPDIFF(SECOND, MIN(pieces.paint_qc_date), NOW())
-                                END) AS packing_duration'),
 
-                    DB::raw('(CASE WHEN EXISTS (SELECT 1 FROM pieces WHERE shipping_date IS NULL)
-                            THEN TIMESTAMPDIFF(SECOND, MIN(pieces.packing_date), MAX(pieces.shipping_date))
-                        ELSE
-                            TIMESTAMPDIFF(SECOND, MIN(pieces.packing_date), NOW())
-                    END) AS shipping_duration'),
+                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NOT NULL  )
+                                   THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_painted = 1 THEN pieces.preparation_qc_date END), MAX(pieces.paint_qc_date))
 
-                    DB::raw('(CASE WHEN  pieces.delivery_qc_status_id IN (1, 2)
-                                 AND EXISTS (SELECT 1 FROM pieces WHERE delivery_qc_date IS NULL)
-                                  THEN TIMESTAMPDIFF(SECOND, MIN(pieces.shipping_date), MAX(pieces.delivery_qc_date))
-                             ELSE 0
-                             END) AS delivery_duration')
+                                   END AS paint_duration'),
 
+                    DB::raw('(CASE WHEN EXISTS (SELECT 1 FROM pieces WHERE paint_qc_date IS NOT NULL)
+                                   THEN TIMESTAMPDIFF(SECOND, MIN(pieces.paint_qc_date), MAX(pieces.packing_date))
+
+                                   WHEN EXISTS (SELECT 1 FROM pieces WHERE galvanize_receive_qc_date IS NOT NULL)
+                                   THEN TIMESTAMPDIFF(SECOND, MIN(pieces.galvanize_receive_qc_date), MAX(pieces.packing_date))
+
+                                   WHEN EXISTS (SELECT 1 FROM pieces WHERE welding_qc_date IS NOT NULL)
+                                   THEN TIMESTAMPDIFF(SECOND, MIN(pieces.welding_qc_date), MAX(pieces.packing_date))
+
+                                   WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NOT NULL)
+                                   THEN TIMESTAMPDIFF(SECOND, MIN(pieces.fit_up_qc_date), MAX(pieces.packing_date))
+
+                                    WHEN EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NOT NULL  )
+                                    THEN TIMESTAMPDIFF(SECOND, MIN(pieces.preparation_qc_date), MAX(pieces.packing_date))
+
+                                    END) AS packing_duration'),
+
+                    DB::raw(' TIMESTAMPDIFF(SECOND, MIN(pieces.packing_date), MAX(pieces.shipping_date)) AS shipping_duration'),
+
+                    DB::raw(' TIMESTAMPDIFF(SECOND, MIN(pieces.shipping_date), MAX(pieces.delivery_qc_date)) AS delivery_duration')
 
                 );
 
@@ -386,7 +341,7 @@ class ProductionController extends Controller
                     });
 
                     $formattedDurations = $durations->map(function ($duration) {
-                        return $duration->cascade()->format('%d D, %h hour, %i minutes, %s S');
+                        return $duration->cascade()->format('%d Day : %h hour : %i minutes');
                     });
 
                     $result->preparation_duration_formatted = $formattedDurations->get('preparation_duration');
