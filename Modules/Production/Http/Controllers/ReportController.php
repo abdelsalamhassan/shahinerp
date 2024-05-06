@@ -14,6 +14,7 @@ use Modules\Management\Entities\User;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\QcLog;
 use Modules\Production\Entities\Status;
 
