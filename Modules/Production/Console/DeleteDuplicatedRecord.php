@@ -43,7 +43,8 @@ class DeleteDuplicatedRecord extends Command
     {
 //        $this->updateQcLogs();
 //         $this->updateForemenLogs();
-         $this->updatePieceLogs();
+//         $this->updatePieceLogs();
+         $this->updatePreparationPart();
     }
 
     protected function updateQcLogs()
@@ -177,6 +178,47 @@ class DeleteDuplicatedRecord extends Command
         }
     }
 
+    protected function updatePreparationPart()
+    {
+        $duplicatedCount = DB::table('prepared_parts')
+            ->whereIn('id', function ($query) {
+                $query->select(DB::raw('MIN(id)'))
+                    ->from('prepared_parts')
+                    ->groupBy('job_id', 'part_id', 'quantity', 'created_at')
+                    ->havingRaw('COUNT(*) > 1');
+            })
+            ->whereNull('deleted_at')
+            ->count();
+        $bar = $this->output->createProgressBar($duplicatedCount);
+        $this->info("Start updating prepared parts");
+        $bar->start();
+        DB::beginTransaction();
+        try {
+            DB::table('prepared_parts AS t1')
+                ->joinSub(function ($query) {
+                    $query->select(DB::raw('MIN(id) AS id'))
+                        ->from('prepared_parts')
+                        ->whereNull('deleted_at')
+                        ->groupBy('job_id', 'part_id', 'quantity', 'created_at')
+                        ->havingRaw('COUNT(*) > 1');
+                }, 't2', function ($join) {
+                    $join->on('t1.id', '=', 't2.id');
+                })
+                ->whereNull('t1.deleted_at')
+                ->update(['t1.deleted_at' => now()]);
+
+            $bar->advance();
+            DB::commit();
+            $this->info('');
+            $this->info("Success: Total part have been updated of {$duplicatedCount}");
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            $this->error('Failed to update part');
+        } finally {
+            $bar->finish();
+        }
+    }
 
 
 }

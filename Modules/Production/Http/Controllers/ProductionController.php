@@ -106,6 +106,7 @@ class ProductionController extends Controller
                     ->where('jobs.id', $request->job_id)
                     ->value('total_parts_needed');
 
+
                 $totalCompletedParts = PreparedPart::where('job_id', $request->job_id)
                     ->sum('quantity');
                 // Calculate the percentage of completed parts
@@ -116,7 +117,6 @@ class ProductionController extends Controller
                     $partPercentageCompleted = 0; // Prevent division by zero
 
                 }
-
 
 
                 $acceptedPieces = (clone $piecesQuery)
