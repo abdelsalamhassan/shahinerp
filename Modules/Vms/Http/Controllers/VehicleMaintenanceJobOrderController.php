@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Validator;
 use Modules\Vms\Entities\JobOrderWork;
 use Modules\Vms\Entities\PurchaseInvoice;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
@@ -38,7 +39,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->select('vehicle_maintenance_job_orders.*');
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
-        $pageTitle  = 'أوامر العمل';
+        $pageTitle  = __('vms::vehicle.job_order');
         $lang       = app()->getLocale();
         if(request()->ajax()){
             return DataTables::of($cards)
@@ -181,7 +182,8 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Read')){
             abort(403);
         }
-        $pageTitle = __('vms::vehicle.Job order details');
+
+        $pageTitle           = __('vms::vehicle.Job order details');
         $storeItems          = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
         $itemsFreeQuantities = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $vehicles            = Collection::make([$card->vehicle]);
@@ -190,9 +192,11 @@ class VehicleMaintenanceJobOrderController extends Controller
         })->with('supplier')->where('is_finance_approved','=',1)->latest()->get();
         $issued_for_type     = 'JobOrder';
         $storeIssues         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
+        $total_issue_price   = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->sum('total_price');
         $works               = $card->works()->with(['employee','user'])->latest();
         $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->select('vehicle_maintenance_services.*');
-        $lang      = app()->getLocale();
+        $total_services_price = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','purchaseRequest','user'])->sum('total_price');
+        $lang                = app()->getLocale();
 
 
         if(request()->ajax()){
@@ -390,7 +394,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             'emp_on_job'    => true
         ])->orderBy('employee_number','ASC')->get();
 
-        return view('vms::JobOrders.show', compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices','employees','works' , 'lang',]));
+        return view('vms::JobOrders.show', compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices','employees','works' ,'total_issue_price', 'total_services_price','lang',]));
     }
 
     /**
@@ -427,14 +431,20 @@ class VehicleMaintenanceJobOrderController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Cannot edit a closed Job Order',
+                'message'   => __('vms::vehicle.Cannot_edit_closed_Order'),
                 ],500);
         }
 
         $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
         $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->get();
         if(count($storeIssues) || count($maintenanceServices)){
-            return back()->withErrors(['error_msg'=>'Cannot edit Job Order with issues or services']);
+            //return back()->withErrors(['error_msg'=>'Cannot edit Job Order with issues or services']);
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية الاضافه'],
+                'message'   => __('vms::vehicle.Cannot_edit_Order_issues_services'),
+                ],500);
         }
 
 
@@ -448,20 +458,20 @@ class VehicleMaintenanceJobOrderController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'المركبة لديها أمر عمل مفتوح',
+                'message'   => __('vms::vehicle.vehicle_job_order_open'),
                 ],500);
         }
 
         if($request->hasFile('job_order_attachment')){
             $filePath = $request->file('job_order_attachment')->store('public/vehicle_job_orders');
             if($filePath){
-                $card->card_attachment = $filePath;
+                $card->job_order_attachment = $filePath;
             }else{
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => 'فشلت عملية إضافة المرفق',
+                    'message'   => __('vms::vehicle.fail_add_folder'),
                     ],500);
             }
         }
@@ -513,7 +523,7 @@ class VehicleMaintenanceJobOrderController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Cannot edit a closed Job Order',
+                'message'   => __('vms::vehicle.Cannot_edit_closed_Order'),
                 ],500);
         }
         if($request->job_order_problem){

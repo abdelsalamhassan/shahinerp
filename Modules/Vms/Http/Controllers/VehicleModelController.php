@@ -170,7 +170,7 @@ class VehicleModelController extends Controller
             return response()->json([
                 'success'   => true,
                 'status'    => 500,
-                'message'   => __('vms::vehicle.You Can not Update Used Record'),
+                'message'   => __('vms::vehicle.You Can not Update This Record'),
             ],500);
         }else{
 
@@ -237,7 +237,7 @@ class VehicleModelController extends Controller
             return response()->json([
                 'success'   => true,
                 'status'    => 500,
-                'message'   => __('vms::vehicle.You Can not Delete used Record'),
+                'message'   => __('vms::vehicle.You Can not Delete This Record'),
             ],500);
         }else{
             try{

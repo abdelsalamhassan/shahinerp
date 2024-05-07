@@ -29,8 +29,8 @@ return [
     'vehicle_owner_id'                      => 'Vehicle owner',
     'vehicle_ownership_status_id'           => 'Ownership status',
     'vehicle_chassis_number'                => 'Chassis number',
-    'vehicle_engine_number'                 => 'Engine number',
-    'vehicle_gear_number'                   => 'Gear_number',
+    'vehicle_engine_number'                 => 'Engine Number',
+    'vehicle_gear_number'                   => 'Gear Number',
     'vehicle_license_number'                => 'License number',
     'vehicle_weight'                        => 'Vehicle weight (KG)',
     'vehicle_license_end_date'              => 'License end date',
@@ -42,17 +42,58 @@ return [
     'vehicle_notes'                         => 'Vehicle notes',
     'add_data'                              => 'Add Data',
     'vehicle_added_successfully'                => 'Vehicle Added Successfully',
-    'external_vehicle_added_successfully'                => 'External Vehicle Added Successfully',
-    'vehicle_add_failed'                        => 'Vehicle Adding Failed',
-    'external_vehicle_add_failed'                        => 'External Vehicle Adding Failed',
-    'external_vehicle_updated_successfully'                        => 'External Vehicle Updated Successfully',
-    'external_vehicle_updating_failed'                        => 'External Vehicle Updating Failed',
-    'added_successfully'                        => 'Added Successfully',
+    'external_vehicle_added_successfully'   => 'External Vehicle Added Successfully',
+    'vehicle_add_failed'                    => 'Vehicle Adding Failed',
+    'external_vehicle_add_failed'           => 'External Vehicle Adding Failed',
+    'external_vehicle_updated_successfully' => 'External Vehicle Updated Successfully',
+    'external_vehicle_updating_failed'      => 'External Vehicle Updating Failed',
+    'added_successfully'                    => 'Added Successfully',
     'updated_successfully'                  => 'Update Successfully',
     'update_failed'                         => 'Update Failed',
     'deleted_successfully'                  => 'Deleted Successfully',
     'delete_failed'                         => 'Deleted Failed',
     'vehicle'                               => 'Vehicle',
+    'Vehicles_data'                         => 'Vehicles Data ',
+    'Sold_vehicle_data'                     => 'Sold Vehicle Data',
+    'Stolen_vehicle_data'                   => 'Stolen Vehicle Data',
+    'External_vehicle_data'                 => 'External Vehicle Data',
+    'Status'                                => 'Status',
+    'Model'                                 => 'Model',
+    'Color'                                 => 'Color',
+    'Type'                                  => 'Type',
+    'Classification'                        => 'Classification',
+    'vehicle_plate'                         => 'Vehicle Plate',
+    'manufacturing_year'                    => 'Manufacturing Year',
+    'vehicle_weight(Kg)'                    => 'Vehicle Weight(Kg)' ,     
+    'inspection_end'                        => 'Inspection End',
+    'Current_driver'                        => 'Current Driver',
+    'owner'                                 => 'Owner',
+    'service_location'                      => 'Service Location',
+    'Ownership_status'                      => 'Ownership Status',
+    'insurance_type'                        => 'Insurance Type',
+    'serial_number'                         => 'Serial Number',
+    'vehicle_value'                         => 'Vehicle Value',
+    'Engine_number'                         => 'Engine Number',
+    'Vin_No'                                => 'Vin No',
+    'Attachment_Type'                       => 'Attachment Type',
+    'download'                              => 'Download',
+    'Accessory_Type'                        => 'Accessory Type',
+    'vehicles_Key'                          => 'Vehicles Key',
+    'Received'                              => 'Received',
+    'number_keys'                           => 'Keys Number',
+    'add_key'                               => 'Add Key',
+    'key_type'                              => 'Keies Type',
+    'Vehicle_authorizations'                => 'Vehicle Authorizations',
+    'Modifying_the_vehicle_value'           => 'Modifying the vehicle value',
+
+
+
+
+
+
+
+
+
 
 
     //Vehicles Colors
@@ -463,7 +504,10 @@ return [
     'Store Entry'     => 'Store Entry',
     'Amount'          => 'Amount',
 
+////////////////////////Store Issues//////////////////////////////////
 
+'Cannot_delete_closed_job_order'                         => 'Cannot delete issues of a closed Job Order',
+'The Issued Quantity is Greater Than the Avaliable Stook'=> 'The Issued Quantity is Greater Than the Avaliable Stook',
 
 /////////////////////////////////////////////////////////////////////////////////
 
@@ -507,6 +551,13 @@ return [
     'cost_per_hour_of_work'                 => 'Cost per Hour of Work',
     'total_cost'                            => 'Total Cost',
     'purchase_request_number'               => 'Purchase Request Number',
+    'fail_add_folder'                       => 'Failed to Upload Folder',
+    'vehicle_job_order_open'                => 'Vehicle has opened job order',
+    'Cannot_edit_closed_Order'              => 'Cannot Edit a Closed Job Order',
+    'Cannot_edit_Order_issues_services'     => 'Cannot edit Job Order with issues or services',
+    'job_order'                             => 'Job Order',
+    'Total_Issues_Price'                    => 'Total Issues Price',
+    'Servise_Total_Price'                   => 'Servise Total Price',
 
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -575,6 +626,7 @@ return [
 'Job Number'               => 'Job Number',
 'Vehicles Drivers'         => 'Vehicles Drivers',
 'This Driver Not Found'         => 'This Driver Not Found',
+'Can not delete used vehicle driver' => 'Can not delete used vehicle driver',
 
 
 /////////////////Vehicle Attachment/////////////////////////
@@ -583,6 +635,7 @@ return [
 'Vehicles Attachments'         => 'Vehicles Attachments',
 'Add Vehicle Attachment Type'  => 'Add Vehicle Attachment Type',
 'Vehicles Attachments Types'   => 'Vehicles Attachments Types',
+'Can not delete used attachment type' => 'Can not delete used attachment type',
 
 
 ///////////////Vehicle Accessory////////////////////////
@@ -591,6 +644,7 @@ return [
 'Vehicles Accessories Types'  => 'Vehicles Accessories Types',
 'Accessories Types - Arabic'  => 'Accessories Types - Arabic',
 'Accessories Types - English' => 'Accessories Types - English',
+'Can not delete used accessory type' => 'Can not delete used accessory type',
 
 ///////////////Vehicle Key///////////////////////////
 'Add Vehicle Key Type'  => 'Add Vehicle Key Type',
@@ -673,7 +727,10 @@ return [
 'Do You Want To Delete This Record?'                     => 'Do You Want To Delete This Record?',
 'This Record will be permanently deleted from the system' => 'The Record will be permanently deleted from the system',
 'Delete Record'                                          => 'Delete Record',
-'Cancel'                                                 => 'Cancel'
+'Cancel'                                                 => 'Cancel',
+'You Can not Delete This Record'                         => 'You Can not Delete This Record',
+'You Can not Update This Record'                         => 'You Can not Update This Record',
+
 
 
 

@@ -182,40 +182,40 @@
            order: [[1, "desc"]]
        });
 
-        // Get Data For One Record To Update It
-        $('table#vehicleAuthorizationsTable').on('click', ".edit_auth_btn", function () {
-                var currentID = vehicleAuthorizationsTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: '{{ url('vms/Authorizations')}}/'+currentID+'/edit',
-                    dataType: 'json',
-                    type: 'GET',
-                    beforeSend: function () {
-                        blockElement($('vehicleAuthorizationsForm'));
-                    },
-                    success: function (data) {
-                        $('input#vehicleAuthorizationsId').val(data.id);
-                        $('select#vehicle_id').val(data.vehicle_id).trigger('change',{vehicle_id:data.vehicle_id});
-                        $('select#driver_id').val(data.driver_id).trigger('change',{driver_id:data.driver_id});
-                        $('input#start_date').val(data.start_date);
-                        $('input#end_date').val(data.end_date);
-                        $('input[name = is_international]').prop('checked',false);
-                        $('input[name = is_international][value='+data.is_international+']').prop('checked',true);
-                        //$('input#auth_type_loc').val(data.auth_type_loc);
-                         $('textarea#notes').val(data.notes);
-                        $('div#vehicleAuthorizationsModal').modal();
-                    },
-                    error: function () {
-                        showError('error', 'Unexpected error occurred');
-                    },
-                    complete: function () {
-                        $('vehicleAuthorizationsForm').unblock();
-                    }
-                });
+        // // Get Data For One Record To Update It
+        // $('table#vehicleAuthorizationsTable').on('click', ".edit_auth_btn", function () {
+        //         var currentID = vehicleAuthorizationsTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+        //         $.ajax({
+        //             headers: {
+        //                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        //             },
+        //             url: '{{ url('vms/Authorizations')}}/'+currentID+'/edit',
+        //             dataType: 'json',
+        //             type: 'GET',
+        //             beforeSend: function () {
+        //                 blockElement($('vehicleAuthorizationsForm'));
+        //             },
+        //             success: function (data) {
+        //                 $('input#vehicleAuthorizationsId').val(data.id);
+        //                 $('select#vehicle_id').val(data.vehicle_id).trigger('change',{vehicle_id:data.vehicle_id});
+        //                 $('select#driver_id').val(data.driver_id).trigger('change',{driver_id:data.driver_id});
+        //                 $('input#start_date').val(data.start_date);
+        //                 $('input#end_date').val(data.end_date);
+        //                 $('input[name = is_international]').prop('checked',false);
+        //                 $('input[name = is_international][value='+data.is_international+']').prop('checked',true);
+        //                 //$('input#auth_type_loc').val(data.auth_type_loc);
+        //                 $('textarea#notes').val(data.notes);
+        //                 $('div#vehicleAuthorizationsModal').modal();
+        //             },
+        //             error: function () {
+        //                 showError('error', 'Unexpected error occurred');
+        //             },
+        //             complete: function () {
+        //                 $('vehicleAuthorizationsForm').unblock();
+        //             }
+        //         });
 
-        });
+        // });
 
 
 
@@ -229,7 +229,7 @@
             url : (!isNaN(purchaseRequestId)) && purchaseRequestId > 0 ? '{{ url('vms/Authorizations')}}/'+vehicleAuthorizationsId : "{{ route('PurchaseRequests.store') }}" ,
             data: {
                 '_token'                : "{{csrf_token()}}" ,
-                'id'                    : $("input[name = 'vehicleAuthorizationsId']").val(),
+                'id'                    : $("input[name = 'purchaseRequestId']").val(),
                 'request_date'          : $("input[name  = 'request_date']").val(),
                 //'_method'               : (!isNaN(vehicleAuthorizationsId) && vehicleAuthorizationsId > 0)?"PUT":"POST"
             },
@@ -262,17 +262,17 @@
 
 
          //Delete Record
-         $('body').on('click', '.deleteAuthorization', function (e) {
+         $('body').on('click', '.deletePurchaseRequest', function (e) {
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title:"{{__('vms::vehicle.delete_query')}}",
+                    text: "{{__('vms::vehicle.delete_body')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                    cancelButtonText: "{{__('vms::vehicle.cancel')}}",
                     closeOnConfirm: false
                 }, function (isConfirmed) {
                     if (isConfirmed) {
@@ -286,7 +286,7 @@
                             type: 'delete',
                             success: function (data) {
                                 showSuccess('Success', data.message);
-                                vehicleAuthorizationsTbl.draw();
+                                purchaseTbl.draw();
                             },
                             error: function (data) {
                                 showError('error', data.responseJSON.message);
