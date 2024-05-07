@@ -79,7 +79,7 @@ class LengthsController extends Controller
                     'message'   => __('production::production.add_failed'),
                 ],500);
             }
-        }catch (\Throwable $e){
+        }             catch (\Throwable $e){
             Log::error($e->getMessage());
             return response()->json([
                 'success'   => false,

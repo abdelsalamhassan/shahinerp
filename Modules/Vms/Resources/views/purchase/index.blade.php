@@ -204,7 +204,7 @@
                         $('input[name = is_international]').prop('checked',false);
                         $('input[name = is_international][value='+data.is_international+']').prop('checked',true);
                         //$('input#auth_type_loc').val(data.auth_type_loc);
-                        $('textarea#notes').val(data.notes);
+                         $('textarea#notes').val(data.notes);
                         $('div#vehicleAuthorizationsModal').modal();
                     },
                     error: function () {
