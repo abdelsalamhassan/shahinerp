@@ -52,6 +52,9 @@ class ProductionController extends Controller
                     'building_id' => 'sometimes|required|exists:buildings,id'
                 ]);
 
+            $showTimeUser = User::whereHas('groups',function ($q){
+                    $q->where('group_name' , 'Production Manager')->orWhere('group_name','System Administrator');
+                })->where('id',Auth::user()->id)->count();
 
                 /**********         get total piece count and weight in each status     **********/
                 $colsArray = [DB::raw('SUM(piece_marks.weight) As total_weight'), DB::raw("count(pieces.id) as pieces_count")];
@@ -413,6 +416,7 @@ class ProductionController extends Controller
                         'totalPartsNeeded'       =>$totalPartsNeeded,
                         'partPercentageCompleted'=>$partPercentageCompleted,
                         'calculateTimes'=>$calculateTimes,
+                        'showTimeUser' => $showTimeUser
 
                     ]);
             }
