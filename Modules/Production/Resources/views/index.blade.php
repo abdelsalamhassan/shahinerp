@@ -492,30 +492,36 @@
 
 
                     var durations = data.calculateTimes[0];
+                    if(data['showTimeUser']){
+                        $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
+                        $('#prep_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['preparationQB']}</label><br><label style="color: tomato"> ${durations.preparation_duration_formatted}</label>`);
+                        $('#fit_up_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}</label><br><label> ${durations.fitup_duration_formatted}</label>`);
+                        $('#welding_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}</label><br><label> ${durations.welding_duration_formatted}</label>`);
+                        $('#galv_completed_number').html(`<label>(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}</label><br><label> ${durations.galvanize_duration_formatted}</label>`);
+                        $('#paint_completed_number').html(`<label>(${data['total_paint_pieces_count']}) ${data['paintQB']}</label><br><label> ${durations.paint_duration_formatted}</label>`);
+                        $('#packing_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['packingQB']}</label><br><label> ${durations.packing_duration_formatted}</label>`);
+                        // $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
+                        $('#shipping_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['shippingQB']}</label><br><label> ${durations.shipping_duration_formatted}</label>`);
+                        $('#delivery_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['deliveryQB']}</label><br><label> ${durations.delivery_duration_formatted}</label>`);
+                        $('#rejected_number').html(`<label>(${data['total_pieces_count']}) ${data['statuses_reject_count']}</label><br><label></label>`);
+                    }
 
-                    $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
-                    $('#prep_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['preparationQB']}</label><br><label style="color: tomato"> ${durations.preparation_duration_formatted}</label>`);
-                    $('#fit_up_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}</label><br><label> ${durations.fitup_duration_formatted}</label>`);
-                    $('#welding_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}</label><br><label> ${durations.welding_duration_formatted}</label>`);
-                    $('#galv_completed_number').html(`<label>(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}</label><br><label> ${durations.galvanize_duration_formatted}</label>`);
-                    $('#paint_completed_number').html(`<label>(${data['total_paint_pieces_count']}) ${data['paintQB']}</label><br><label> ${durations.paint_duration_formatted}</label>`);
-                    $('#packing_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['packingQB']}</label><br><label> ${durations.packing_duration_formatted}</label>`);
-                    // $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
-                    $('#shipping_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['shippingQB']}</label><br><label> ${durations.shipping_duration_formatted}</label>`);
-                    $('#delivery_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['deliveryQB']}</label><br><label> ${durations.delivery_duration_formatted}</label>`);
-                    $('#rejected_number').html(`<label>(${data['total_pieces_count']}) ${data['statuses_reject_count']}</label><br><label></label>`);
+                   else
+                    {
+                        $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
+                        $('#prep_completed_number').text(`(${data['total_pieces_count']}) ${data['preparationQB']}`);
+                        $('#fit_up_completed_number').text(`(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}`);
+                        $('#welding_completed_number').text(`(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}`);
+                        $('#galv_completed_number').text(`(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}`);
+                        $('#paint_completed_number').text(`(${data['total_paint_pieces_count']}) ${data['paintQB']}`);
+                        $('#packing_completed_number').text(`(${data['total_pieces_count']}) ${data['packingQB']}`);
+                        // $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
+                        $('#shipping_completed_number').text(`(${data['total_pieces_count']}) ${data['shippingQB']}`);
+                        $('#delivery_completed_number').text(`(${data['total_pieces_count']}) ${data['deliveryQB']}`);
+                        $('#rejected_number').text(`(${data['total_pieces_count']}) ${data['statuses_reject_count']}`);
+                    }
 
-                    // // $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
-                    // $('#prep_completed_number').text(`(${data['total_pieces_count']}) ${data['preparationQB']}`);
-                    // $('#fit_up_completed_number').text(`(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}`);
-                    // $('#welding_completed_number').text(`(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}`);
-                    // $('#galv_completed_number').text(`(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}`);
-                    // $('#paint_completed_number').text(`(${data['total_paint_pieces_count']}) ${data['paintQB']}`);
-                    // $('#packing_completed_number').text(`(${data['total_pieces_count']}) ${data['packingQB']}`);
-                    // // $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
-                    // $('#shipping_completed_number').text(`(${data['total_pieces_count']}) ${data['shippingQB']}`);
-                    // $('#delivery_completed_number').text(`(${data['total_pieces_count']}) ${data['deliveryQB']}`);
-                    // $('#rejected_number').text(`(${data['total_pieces_count']}) ${data['statuses_reject_count']}`);
+
 
                     $('#prep_completed_weight').text(`${data['preparationWeight']}`);
                     $('#fit_up_completed_weight').text(`${data['fitUpWeight']}`);
