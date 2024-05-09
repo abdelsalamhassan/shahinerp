@@ -26,7 +26,7 @@
                                             <th>#</th>
                                             <th>id</th>
                                             <th>{{__('vms::vehicle.location_name_ar')}}</th>
-                                            <th>{{__('vms::vehicle.location_name_ar')}}</th>
+                                            <th>{{__('vms::vehicle.location_name_en')}}</th>
                                             <th>{{__('vms::vehicle.city')}}</th>
                                             <th>{{__('vms::vehicle.created_by')}}</th>
                                             <th>{{__('vms::vehicle.created_at')}}</th>
@@ -68,15 +68,15 @@
                                                 <input type="hidden" name="location_id" id="location_id" class="form-control">
 
                                                 <div class="form-group">
-                                                    <label class="control-label mb-10 text-left" for="location_name_ar">الإسم بالعربى</label>
+                                                    <label class="control-label mb-10 text-left" for="location_name_ar">{{__('vms::vehicle.location_name_ar')}}</label>
                                                     <input name="location_name_ar" id="location_name_ar" type="text" class="form-control input-sm" value="" required>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label class="control-label mb-10 text-left" for="location_name_en">الإسم بالإنجليزية</label>
+                                                    <label class="control-label mb-10 text-left" for="location_name_en">{{__('vms::vehicle.location_name_en')}} </label>
                                                     <input name="location_name_en" id="location_name_en" type="text" class="form-control input-sm" value="" required>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label class="control-label mb-10 text-left" for="location_name_en"> إختر مدينة  </label>
+                                                    <label class="control-label mb-10 text-left" for="city_id">{{__('vms::vehicle.select_city')}}</label>
                                                     <select name="city_id" id="city_id" class="select2 form-control optional" >
                                                         <option value=""></option>
                                                         @forelse($cities as $city)
@@ -98,8 +98,8 @@
                 </div>
                 <!-- /Form Row -->
                 <div class="modal-footer">
-                    <button type="submit" id="saveBtn" form="locationForm" class="btn btn-primary fa fa-plus"></button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                    <button type="submit" id="saveBtn" form="locationForm" style="width: 130px;height: 45px;" class="btn btn-primary fa fa-plus"></button>
+                    <button type="button" style="width: 90px;height: 45px;" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>

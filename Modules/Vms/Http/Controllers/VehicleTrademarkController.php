@@ -139,7 +139,7 @@ class VehicleTrademarkController extends Controller
             return response()->json([
                 'success'   => true,
                 'status'    => 500,
-                'message'   => "You Can not Update This Record",
+                'message'   => __('vms::vehicle.You Can not Update used Record'),
             ],500);
         }else{
                 $vehicleTrademark->vehicle_trademark_ar = $request->vehicle_trademark_ar;
