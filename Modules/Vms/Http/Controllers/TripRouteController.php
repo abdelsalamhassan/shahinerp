@@ -25,17 +25,19 @@ class TripRouteController extends Controller
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read') && !Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
-        $pageTitle= __('vms::vehicle.routes');
+        $pageTitle= __('vms::vehicle.tripsRoutes');
         $locations = Location::with('city')->get();
-        $tripRoutes = Route::with('user');
+        $tripRoutes = Route::with('startLocation','endLocation','user');
         $lang      = app()->getLocale();
         if($request->ajax()){
             return DataTables::of($tripRoutes)
-                ->addColumn('options',function ($row){
+                ->addColumn('options',function ($row) use($locations){
+                    //$locations = Location::with('city')->get();
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_tripRoute_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              ' . '
+                              '.
+                        (!count($locations)?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('tripRoute.destroy', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -43,16 +45,33 @@ class TripRouteController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>'
-                        ;
+                            </form>' : '');
                 })
+//                ->filterColumn('startLocation.location_name_ar', function($query, $keyword) {
+//                    $query->whereHas('startLocation',function($q)use($keyword){
+//                        if(app()->getLocale() == 'en'){
+//                            $q->where('location_name_en','like',"%{$keyword}%");
+//                        }else{
+//                            $q->where('location_name_ar','like',"%{$keyword}%");
+//                        }
+//                    });
+//                })
+//                ->filterColumn('endLocation.location_name_ar', function($query, $keyword) {
+//                    $query->whereHas('endLocation',function($q)use($keyword){
+//                        if(app()->getLocale() == 'en'){
+//                            $q->where('location_name_en','like',"%{$keyword}%");
+//                        }else{
+//                            $q->where('location_name_ar','like',"%{$keyword}%");
+//                        }
+//                    });
+//                })
                 ->editColumn('startLocation.location_name_ar', function($row)use($lang){
                     return $lang == 'en' ? $row->startLocation->location_name_en : $row->startLocation->location_name_ar;
                 })
                 ->editColumn('endLocation.location_name_ar', function($row)use($lang){
                     return $lang == 'en' ? $row->endLocation->location_name_en : $row->endLocation->location_name_ar;
                 })
-                ->rawColumns(['options','location_name_ar','location_name_ar'])
+                ->rawColumns(['options','startLocation.location_name_ar','endLocation.location_name_ar'])
                 ->addIndexColumn()
                 ->make(true);
         }
@@ -85,7 +104,7 @@ class TripRouteController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('لا يمكن اختيار نفس الموقع للبداية والنهاية'),
+                'message'   => __('vms::vehicle.you can not choose the same location for the start and the end of route'),
             ],500);
         }
 
@@ -182,7 +201,7 @@ class TripRouteController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('لا يمكن اختيار نفس الموقع للبداية والنهاية'),
+                'message'   => __('vms::vehicle.you can not choose the same location for the start and the end of route'),
             ],500);
         }
         $tripRoute= Route::find($request->tripRoute_id);
@@ -250,9 +269,19 @@ class TripRouteController extends Controller
                 'success'   => false,
                 'status'    => 404,
                 'errors'    => [],
-                'message'   => __('TripRoute not Found'),
+                'message'   => __('vms::vehicle.TripRoute not Found'),
             ],404);
         }
+
+        if ($tripRoute->startLocation->count() && $tripRoute->endLocation->count())
+        {
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.Can not delete used trip route'),
+            ],500);
+        }
+
         try {
             if ($tripRoute->delete()) {
                 return response()->json([

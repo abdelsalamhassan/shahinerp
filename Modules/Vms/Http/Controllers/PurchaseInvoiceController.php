@@ -263,7 +263,7 @@ class PurchaseInvoiceController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
+                'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                 'message'   => __('vms::vehicle.add_failed'),
             ],500);
         }
@@ -351,7 +351,7 @@ class PurchaseInvoiceController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['فشلت عملية الاضافه'],
+                'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                 'message'   => __('vms::vehicle.add_failed'),
             ],500);
         }
@@ -454,7 +454,8 @@ class PurchaseInvoiceController extends Controller
                         $options = '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode(\''.$item->storeItem->item_code.'\',\''.$item->storeItem->item_description.'\')">
                                         <i class="fa fa-barcode"></i>
                                     </button>';
-                        if (!$purchaseInvoice->saved_by):
+
+                        if (!$purchaseInvoice->is_saved):
                             $options .= '
                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="' . route('PurchaseInvoice.deleteItem', $item->id) . '">'
@@ -536,7 +537,7 @@ class PurchaseInvoiceController extends Controller
                         });
                     })
                     ->addColumn('options', function ($service) use ($purchaseInvoice) {
-                        if (!$purchaseInvoice->saved_by):
+                        if (!$purchaseInvoice->is_saved):
                             return $options = '
                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="' . route('PurchaseInvoice.deleteService', $service->id) . '">'
@@ -593,7 +594,6 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
         }
-        $pageTitle  = 'تعديل بيانات فاتورة مشتريات';
         $pageTitle  = __('vms::vehicle.edit_data_of_purchase_Invoice');
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $suppliers  = StoreSupplier::all();
@@ -668,7 +668,7 @@ class PurchaseInvoiceController extends Controller
             return response()->json([
             'success'   => false,
             'status'    => 500,
-            'errors'    => ['Unexpected error occured, kindly contact system admin'],
+            'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
             ],500);
             }
     }
@@ -705,7 +705,7 @@ class PurchaseInvoiceController extends Controller
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
-                        'errors'    => ['Unexpected error occured, kindly contact system admin'],
+                        'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                     ],500);
                 }
         }else{
@@ -757,7 +757,7 @@ class PurchaseInvoiceController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
+                    'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                     'message'   => __('vms::vehicle.delete_failed'),
                 ],500);
             }
@@ -766,7 +766,7 @@ class PurchaseInvoiceController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('vms::vehicle.can_not_delete_item'),
+                'message'   => __('vms::vehicle.can_not_delete_saved_item'),
             ],500);
         }
     }
@@ -808,7 +808,7 @@ class PurchaseInvoiceController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية الحذف'],
+                    'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                     'message'   => __('vms::vehicle.delete_failed'),
                 ],500);
             }
@@ -883,27 +883,39 @@ class PurchaseInvoiceController extends Controller
                         ]);
                         $maintenanceService->save();
                     }
-                }else{
-                    $purchaseInvoice->is_saved = false;
                 }
-                $purchaseInvoice->save();
+//                else{
+//                    $purchaseInvoice->is_saved = false;
+//                }
+//                $purchaseInvoice->save();
             }
+
+            if ($purchaseInvoice->save()){
             DB::commit();
 
             return response()->json([
                 'success'   => true,
                 'status'    => 200,
                 'errors'    => [],
-                'message'   => __('vms::vehicle.updated_accepting_purchaseInvoice'),
+                'message'   => __('vms::vehicle.accepting_purchaseInvoice'),
             ],200);
+            }
+            else{
+                $purchaseInvoice->is_saved = false;
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [ __('vms::vehicle.failed_accepting_purchaseInvoice')],
+                    'message'   => __('vms::vehicle.failed_accepting_purchaseInvoice'),
+                ],500);
+            }
         } catch (Exception $e) {
             DB::rollBack();
 
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
-                'errors'    => ['Failed Update Accepting PurchaseInvoice'],
-                'message'   => __('vms::vehicle.failed_update_accepting_purchaseInvoice'),
+                'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
             ],500);
         }
     }
@@ -997,7 +1009,7 @@ class PurchaseInvoiceController extends Controller
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
-                    'errors'    => ['فشلت عملية اضافة الخصم على الفاتورة'],
+                    'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                     'message'   =>  __('vms::vehicle.failed_adding_discount_on_purchaseInvoice'),
                 ],500);
             }
@@ -1063,11 +1075,10 @@ class PurchaseInvoiceController extends Controller
                     ],200);
                 } catch (Exception $e) {
                     DB::rollBack();
-
                     return response()->json([
                         'success'   => false,
                         'status'    => 500,
-                        'errors'    => ['فشلت عملية الغاء الخصم على الفاتورة'],
+                        'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
                         'message'   =>  __('vms::vehicle.failed_cancelling_discount_on_purchaseInvoice'),
                     ],500);
                 }

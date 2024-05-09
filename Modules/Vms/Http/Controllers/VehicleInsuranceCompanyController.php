@@ -166,17 +166,17 @@ class VehicleInsuranceCompanyController extends Controller
         {
             return response()->json([
                 'success'   => false,
-                'status'    => 404,
-                'message'   =>  __('Can not delete used  insurance companies'),
-            ],404);
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.Can not delete used  insurance companies'),
+            ],500);
         }
         if (!$vehicleInsuranceCompany) {
             return response()->json([
                 'success'   => false,
-                'status'    => 500,
+                'status'    => 404,
                 'errors'    => [],
-                'message'   => __('VehicleInsuranceCompany not Found'),
-            ],500);
+                'message'   => __('vms::vehicle.VehicleInsuranceCompany not Found'),
+            ],404);
         }
         try {
             if ($vehicleInsuranceCompany->delete()) {

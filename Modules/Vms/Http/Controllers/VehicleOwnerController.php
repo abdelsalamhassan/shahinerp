@@ -170,7 +170,7 @@ class VehicleOwnerController extends Controller
             return response()->json([
                 'success'   => false,
                 'status'    => 404,
-                'message'   =>  __('Can not delete used vehicle owner'),
+                'message'   =>  __('vms::vehicle.Can not delete used vehicle owner'),
             ],404);
         }
         if (!$vehicleOwner) {
@@ -178,7 +178,7 @@ class VehicleOwnerController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => [],
-                'message'   => __('VehicleOwner not Found'),
+                'message'   => __('vms::vehicle.VehicleOwner not Found'),
             ],500);
         }
         try {

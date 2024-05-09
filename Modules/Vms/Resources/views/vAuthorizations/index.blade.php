@@ -55,7 +55,7 @@
     <!-- /DataTable Row -->
 
     <div class="modal fade" id="vehicleAuthorizationsModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
           <div class="modal-content">
             <div class="modal-header">
               <table style="width:100%">
@@ -71,11 +71,23 @@
                   </tr>
               </table>
             </div>
-            <div class="modal-body">
+              <!-- Form Row -->
+              <div class="row" style="margin: auto;">
+                  <div class="col-md-12">
+                      <div class="panel panel-default card-view border-panel">
+                          <div class="refresh-container">
+                              <div class="la-anim-1"></div>
+                          </div>
+
+                          <div >
+                              <div  class="panel-body">
+                                  <div class="form-wrap">
+                                      <div class="form-body">
               <form id="vehicleAuthorizationsForm" method="POST" role="form">
                   @csrf
                   <input type="hidden" name="vehicleAuthorizationsId" id="vehicleAuthorizationsId" class="form-control" value="0">
-                  <div class="form-group col-md-6">
+                  <div class="row">
+                  <div class="form-group col-md-8">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.Vehicle Number')}}</label>
                     <select name="vehicle_id" id="vehicle_id" required class="optional" style="direction: ltr">
                         <option></option>
@@ -85,7 +97,9 @@
                         @endforelse
                     </select>
                   </div>
-                  <div class="form-group col-md-6">
+                  </div>
+                  <div class="row">
+                  <div class="form-group col-md-8">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
                     <select name="driver_id" id="driver_id" class="optional" required>
                         <option></option>
@@ -95,14 +109,18 @@
                         @endforelse
                     </select>
                  </div>
-                 <div class="form-group col-md-6">
+                  </div>
+                  <div class="row">
+                 <div class="form-group col-md-4">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.Start Date')}}</label>
                     <input name="start_date"  id="start_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('start_date') }}" required>
                 </div>
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-4">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.End Date')}}</label>
                     <input name="end_date" id="end_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('end_date') }}" required>
                 </div>
+                </div>
+                <div class="row">
                 <div class="form-group">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.Authorization Type')}}</label>
                     <div class="radio-list">
@@ -120,15 +138,24 @@
                         </div>
                     </div>
                 </div>
+                </div>
+                <div class="row">
                 <div class="form-group">
                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.Notes')}}</label>
                     <textarea name="notes" id="notes" class="form-control" rows="3" style="resize: none;">{{ old('notes') }}</textarea>
                 </div>
+                </div>
               </form>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc;width: 90px;height: 40px;" class="btn btn-secondary" data-dismiss="modal">{{__('vms::vehicle.Close')}}</button>
-              <button id="vehicleAuthorizationsSave" type="submit" style="width: 90px;height: 40px;" form="vehicleAuthorizationsForm" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
+              <button id="vehicleAuthorizationsSave" type="submit" style="width: 120px;height: 40px;" form="vehicleAuthorizationsForm" class="btn btn-primary btn-icon-anim "><span> </span>&nbsp;&nbsp;<i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
