@@ -1006,10 +1006,14 @@
                         },
                         error: function (error) {
                             var err = JSON.parse(error.responseText);
-                            if (typeof err.errors[0] !== "undefined")
+                            if (typeof err.errors[0] !== "undefined"){
                                 showError('error', err.errors[0]);
-                            else
+                                setTimeout(()=>{
+                                    window.location.href="{{url('vms/PurchaseInvoices/')}}"
+                                },3000);
+                            }else{
                                 showError('error', err.message);
+                            }
                         },
                     });
             });
