@@ -838,7 +838,7 @@ class PiecesController extends Controller
             if ( (!$request->packing_id) &&  $data['success']) {
                 $data['success'] = $piece->save();
             }
-            if ($request->action != 'storing' &&  $request->action != 'delivery') {
+            if (/*$request->action != 'storing' &&*/  $request->action != 'delivery') {
                 QcLog::create([
                     'item_id' => $piece->id,
                     'item_type' => 'Piece',
