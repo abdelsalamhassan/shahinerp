@@ -339,7 +339,10 @@ class ReportController extends Controller
                     $pieces = $pieces->where('status', 'Shipping Receive');
                     break;
                 case 9:
-                    $pieces = $pieces->where('status', 'delivery');
+                    $pieces = $pieces->where('status', 'Delivery');
+                    break;
+                case 10:
+                    $pieces = $pieces->where('status', 'Delivered');
                     break;
                 case 'return':
                     $pieces = $pieces->where('status', 'return');
@@ -374,6 +377,9 @@ class ReportController extends Controller
                     break;
                 case '9':
                     $pieces = $pieces->where('status', 'delivery');
+                    break;
+                case '10':
+                    $pieces = $pieces->where('status', 'Delivered');
                     break;
                 case 'return':
                     $pieces = $pieces->where('status', 'return');
