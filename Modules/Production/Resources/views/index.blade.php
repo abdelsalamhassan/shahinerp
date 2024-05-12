@@ -78,14 +78,18 @@
                                         <table class="table table-hover mb-0">
                                             <thead>
                                             <tr>
-                                                <th class=" col-sm-4"></th>
                                                 <th style="text-align: center" class="col-md-4">
                                                     <div class="form-group  text-center">
                                                         <input  id="pro_total_weight" type="text" readonly class="form-control input-sm text-center"
                                                                 style="background-color: lightblue;color: darkblue;font-size: medium;font-weight: bold" >
                                                     </div>
                                                 </th>
-                                                <th></th>
+                                                <th colspan="2">
+                                                    <div class="form-group  text-center ">
+                                                        <input  id="pro_total_time" type="text" readonly class="form-control input-sm text-center"
+                                                                style="background-color: lightblue;color: darkblue;font-size: medium;font-weight: bold;font-family:'Cambria Math' " >
+                                                    </div>
+                                                </th>
                                             </tr>
 
                                             <tr>
@@ -494,15 +498,15 @@
                     var durations = data.calculateTimes[0];
                     if(data['showTimeUser']){
                         $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
-                        $('#prep_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['preparationQB']}</label><br><label style="color: tomato"> ${durations.preparation_duration_formatted}</label>`);
-                        $('#fit_up_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}</label><br><label> ${durations.fitup_duration_formatted}</label>`);
-                        $('#welding_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}</label><br><label> ${durations.welding_duration_formatted}</label>`);
-                        $('#galv_completed_number').html(`<label>(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}</label><br><label> ${durations.galvanize_duration_formatted}</label>`);
-                        $('#paint_completed_number').html(`<label>(${data['total_paint_pieces_count']}) ${data['paintQB']}</label><br><label> ${durations.paint_duration_formatted}</label>`);
-                        $('#packing_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['packingQB']}</label><br><label> ${durations.packing_duration_formatted}</label>`);
+                        $('#prep_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['preparationQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.preparation_duration_formatted}</label>`);
+                        $('#fit_up_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.fitup_duration_formatted}</label>`);
+                        $('#welding_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['weldingQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.welding_duration_formatted}</label>`);
+                        $('#galv_completed_number').html(`<label>(${data['total_galv_pieces_count']}) ${data['galvanizedQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.galvanize_duration_formatted}</label>`);
+                        $('#paint_completed_number').html(`<label>(${data['total_paint_pieces_count']}) ${data['paintQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.paint_duration_formatted}</label>`);
+                        $('#packing_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['packingQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.packing_duration_formatted}</label>`);
                         // $('#storing_completed_number').text(`(${data['total_pieces_count']}) ${data['storingQB']}`);
-                        $('#shipping_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['shippingQB']}</label><br><label> ${durations.shipping_duration_formatted}</label>`);
-                        $('#delivery_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['deliveryQB']}</label><br><label> ${durations.delivery_duration_formatted}</label>`);
+                        $('#shipping_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['shippingQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.shipping_duration_formatted}</label>`);
+                        $('#delivery_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['deliveryQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.delivery_duration_formatted}</label>`);
                         $('#rejected_number').html(`<label>(${data['total_pieces_count']}) ${data['statuses_reject_count']}</label><br><label></label>`);
                     }
 
@@ -536,6 +540,7 @@
 
                     $('#released_at').val(`${data['released_at']}`);
                     $('#pro_total_weight').val(`Total Weight : ${data['total_pro_pieces_weight']}`);
+                    $('#pro_total_time').val(`Total Time : ${durations.total_project_time}`);
                     // $('#jobNotes').val(`${data['jobNotes']}`);
                     if (data['jobNotes']) {
                            $('#jobNotes').append(`
