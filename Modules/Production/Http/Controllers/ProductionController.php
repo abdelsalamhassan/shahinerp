@@ -10,6 +10,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Modules\Management\Entities\User;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\MarkPart;
@@ -92,6 +93,7 @@ class ProductionController extends Controller
                 $total_fitup_welding_pieces_count = (clone $piecesQuery)->where('is_fitup', true)->count();
                 $total_galv_pieces_count = (clone $piecesQuery)->where('is_galvanized', true)->count();
                 $total_paint_pieces_count = (clone $piecesQuery)->where('is_painted', true)->count();
+
 
                 // Calculate total parts needed for the job
                 $totalPartsNeeded = DB::table('piece_marks')
@@ -185,6 +187,7 @@ class ProductionController extends Controller
 
                 $preparationQB = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
                 $preparationQCQB = (clone $acceptedPieces)->where('status_id', 1)->whereNotNull('preparation_date')->whereNull('preparation_qc_date')->select($colsArray);
+
                 $fitupQB = (clone $acceptedPieces)->where('is_fitup', 1)->where('status_id', '>', 2)->select($colsArray);
                 $fitupQCQB = (clone $acceptedPieces)->where('status_id', 2)->whereNotNull('fit_up_date')->whereNull('fit_up_qc_date')->select($colsArray);
 
@@ -218,6 +221,7 @@ class ProductionController extends Controller
 
                 $total_pro_pieces_weight =(clone $piecesQuery)->sum('weight');
 
+
                // Prepare the base query
                 $piecesQuery2 = DB::table('pieces')
                     ->join('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
@@ -228,16 +232,11 @@ class ProductionController extends Controller
                     ->whereNull('piece_marks.deleted_at')
                     ->whereNull('buildings.deleted_at')
                     ->whereNull('zones.deleted_at')
-                    ->whereNull('jobs.deleted_at');
+                    ->whereNull('jobs.deleted_at')
+                    ->where('jobs.id', $request->job_id);
 
 
-                if ($request->has('building_id')) {
-                    $piecesQuery2->where('buildings.id', $request->building_id);
-                } elseif ($request->has('zone_id')) {
-                    $piecesQuery2->where('zones.id', $request->zone_id);
-                } elseif ($request->has('job_id')) {
-                    $piecesQuery2->where('jobs.id', $request->job_id);
-                }
+//
                 // Calculate Actual Time That Foremen Take ( Man Power )
                  /*$actualDurationQuery = clone $piecesQuery2->select(
                     DB::raw('SUM(CASE WHEN pieces.preparation_qc_status_id IN (1, 2)
@@ -270,15 +269,16 @@ class ProductionController extends Controller
                 );*/
 
                 // Calculate duration that every status start until it finished
-                $durationQuery = clone $piecesQuery2->select(
-                    DB::raw('(CASE WHEN pieces.preparation_qc_status_id IN (1,2) AND EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NULL)
-                                   THEN TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), MAX(pieces.preparation_qc_date))
-                                   ELSE  TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), NOW())
-                                   END)AS preparation_duration'),
+                $durationQuery = $piecesQuery2->select(
+                    DB::raw('(TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), MAX(pieces.preparation_qc_date)) )AS preparation_duration'),
 
                     DB::raw('( CASE  WHEN  EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NOT NULL)
                                     THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_fitup = 1 THEN pieces.preparation_qc_date END), MAX(pieces.fit_up_qc_date))
                                      END )  AS fit_up_duration'),
+
+                    DB::raw('(CASE WHEN EXISTS (SELECT 1 FROM pieces WHERE preparation_qc_date IS NOT NULL)
+                                THEN TIMESTAMPDIFF(SECOND,MIN(CASE WHEN piece_marks.is_fitup THEN pieces.preparation_qc_date END),  MAX(pieces.fit_up_qc_date) )
+                                END) AS fit_up_duration'),
 
                     DB::raw('( CASE  WHEN EXISTS (SELECT 1 FROM pieces WHERE fit_up_qc_date IS NOT NULL)
                              THEN TIMESTAMPDIFF(SECOND, MIN(CASE WHEN piece_marks.is_fitup = 1 THEN pieces.fit_up_qc_date END),  MAX(pieces.welding_qc_date))
@@ -330,23 +330,21 @@ class ProductionController extends Controller
 
                     DB::raw(' TIMESTAMPDIFF(SECOND, MIN(pieces.packing_date), MAX(pieces.shipping_date)) AS shipping_duration'),
 
-                    DB::raw(' TIMESTAMPDIFF(SECOND, MIN(pieces.shipping_date), MAX(pieces.delivery_qc_date)) AS delivery_duration')
+                    DB::raw(' TIMESTAMPDIFF(SECOND, MIN(pieces.shipping_date), MAX(pieces.delivery_qc_date)) AS delivery_duration'),
+
+                    DB::raw(' TIMESTAMPDIFF(SECOND, MIN(pieces.created_at), COALESCE(MAX(delivery_qc_date), NOW())) AS total_project_time')
 
                 );
 
-
                 $calculateTimes = $durationQuery->get();
-//                $calculateTimes = $actualDurationQuery->get();
 
                 foreach ($calculateTimes as $result) {
                     $durations = collect($result)->map(function ($duration) {
                         return CarbonInterval::seconds($duration);
                     });
-
                     $formattedDurations = $durations->map(function ($duration) {
-                        return $duration->cascade()->format('%d Day : %h hour : %i minutes');
+                        return $duration->cascade()->format('%M Month :%d Day : %h hour : %i minutes');
                     });
-
                     $result->preparation_duration_formatted = $formattedDurations->get('preparation_duration');
                     $result->fitup_duration_formatted = $formattedDurations->get('fit_up_duration');
                     $result->welding_duration_formatted = $formattedDurations->get('welding_duration');
@@ -355,6 +353,7 @@ class ProductionController extends Controller
                     $result->packing_duration_formatted = $formattedDurations->get('packing_duration');
                     $result->shipping_duration_formatted = $formattedDurations->get('shipping_duration');
                     $result->delivery_duration_formatted = $formattedDurations->get('delivery_duration');
+                    $result->total_project_time = $formattedDurations->get('total_project_time');
                 }
 
 
