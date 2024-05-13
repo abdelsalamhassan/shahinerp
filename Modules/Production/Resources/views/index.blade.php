@@ -85,7 +85,7 @@
                                                     </div>
                                                 </th>
                                                 <th colspan="2">
-                                                    <div class="form-group  text-center ">
+                                                    <div   id="show_time" class="form-group  text-center">
                                                         <input  id="pro_total_time" type="text" readonly class="form-control input-sm text-center"
                                                                 style="background-color: lightblue;color: darkblue;font-size: medium;font-weight: bold;font-family:'Cambria Math' " >
                                                     </div>
@@ -189,6 +189,9 @@
     <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
     <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script>
     <script>
+         // Hide Total Time div for all and show it again for user have this permission
+           $('div#show_time').hide();
+
         var chartColors = {@foreach($colors as $statusName=>$color) {!! '\''.$statusName.'\':\''.$color.'\',' !!} @endforeach}
         var eChart_2 = echarts.init(document.getElementById('e_chart_2'));
         var option1 = {
@@ -457,8 +460,6 @@
                         appendQcStatus(stage.label, stage.data, stage.color);
                     });
 
-
-
                     $('#pie_chart_legend').append(`
                         <div class="mb-">
                             <span class="clabels inline-block mr-5" style="background-color: Red"></span>
@@ -496,7 +497,11 @@
 
 
                     var durations = data.calculateTimes[0];
+
                     if(data['showTimeUser']){
+                        // Show Total Time div for user have this permission
+                        $('div#show_time').show();
+
                         $('#part_completed_number').text(`(${data['totalPartsNeeded']}) ${data['totalCompletedParts']}`);
                         $('#prep_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['preparationQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.preparation_duration_formatted}</label>`);
                         $('#fit_up_completed_number').html(`<label>(${data['total_fitup_welding_pieces_count']}) ${data['fitupQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.fitup_duration_formatted}</label>`);
@@ -508,6 +513,7 @@
                         $('#shipping_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['shippingQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.shipping_duration_formatted}</label>`);
                         $('#delivery_completed_number').html(`<label>(${data['total_pieces_count']}) ${data['deliveryQB']}</label><br><label style="font-family:'Cambria Math'"> ${durations.delivery_duration_formatted}</label>`);
                         $('#rejected_number').html(`<label>(${data['total_pieces_count']}) ${data['statuses_reject_count']}</label><br><label></label>`);
+                        $('#pro_total_time').val(`Total Time : ${durations.total_project_time}`);
                     }
 
                    else
@@ -540,7 +546,6 @@
 
                     $('#released_at').val(`${data['released_at']}`);
                     $('#pro_total_weight').val(`Total Weight : ${data['total_pro_pieces_weight']}`);
-                    $('#pro_total_time').val(`Total Time : ${durations.total_project_time}`);
                     // $('#jobNotes').val(`${data['jobNotes']}`);
                     if (data['jobNotes']) {
                            $('#jobNotes').append(`
