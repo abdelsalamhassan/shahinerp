@@ -884,10 +884,10 @@ class PurchaseInvoiceController extends Controller
                         $maintenanceService->save();
                     }
                 }
-//                else{
-//                    $purchaseInvoice->is_saved = false;
-//                }
-//                $purchaseInvoice->save();
+                else{
+                    $purchaseInvoice->is_saved = false;
+                }
+                $purchaseInvoice->save();
             }
 
             if ($purchaseInvoice->save()){
