@@ -612,7 +612,7 @@ class DeliveryController extends Controller
     //////////////////////////////////////////////////////////////////////
     public function saveDelivery(Request $request ,  Delivery $delivery)
     {
-        if (!Auth::user()->hasPermission('Delivery', 'Create')) {
+        if (!Auth::user()->hasPermission('Delivery Save', 'Create')) {
             abort(403);
         }
         $request->validate([
