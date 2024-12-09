@@ -189,6 +189,23 @@
     <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
     <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script>
     <script>
+
+        /*****Load function start*****/
+        $(window).on("load",function(){
+            window.setTimeout(function(){
+                $.toast({
+                    heading: 'Welcome to Production Dashboard',
+                    text: 'All information you needed about production project.',
+                    position: 'bottom-left',
+                    loaderBg:'#e3c94b',
+                    icon: '',
+                    hideAfter: 3500,
+                    stack: 6
+                });
+            }, 3000);
+        });
+        /*****Load function* end*****/
+
          // Hide Total Time div for all and show it again for user have this permission
            $('div#show_time').hide();
 
