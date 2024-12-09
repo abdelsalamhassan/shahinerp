@@ -114,6 +114,13 @@ class ProductionController extends Controller
 
                 $totalCompletedParts = PreparedPart::where('job_id', $request->job_id)
                     ->sum('quantity');
+
+//                $totalWeightCompletedParts2 = PreparedPart::where('job_id', $request->job_id)
+//                    ->join('building_parts', 'prepared_parts.part_id', '=', 'building_parts.id')  // Join with buildingPart table
+//                    ->whereNull('building_parts.deleted_at')  // Ensure the building parts are not deleted
+//                    ->sum('building_parts.weight');
+//                dd($totalWeightCompletedParts2);
+
                 // Calculate the percentage of completed parts
                 if ($totalPartsNeeded > 0) {
                     $partPercentageCompleted = ($totalCompletedParts / $totalPartsNeeded) * 100;
@@ -376,6 +383,7 @@ class ProductionController extends Controller
 
                         'rejectedTotalWeight' => $rejectedTotalWeight,
                         'Preparation' => ($preparationQB->count() * 100) / $total_piece,
+//                        'Preparation' => ($preparationQB->get()->sum('total_weight') * 100) / $total_pro_pieces_weight,
                         'Fit-Up' => ($total_fitup_welding_pieces_count>0)?($fitupQB->count() * 100) / $total_fitup_welding_pieces_count:0,
                         'Welding' => ($total_fitup_welding_pieces_count>0)?($weldingQB->count() * 100) / $total_fitup_welding_pieces_count:0,
                         'Galvanization' => ($galvanized_pieces_count>0)?($galvanizedQB->count() * 100) / $total_galv_pieces_count:0,
@@ -383,6 +391,8 @@ class ProductionController extends Controller
                         'Packing' => ($packingQB->count() * 100) / $total_piece,
 //                        'Storing' => ($storingQB->count() * 100) / $total_piece,
                         'Shipping' => ($shippingQB->count() * 100) / $total_piece,
+//                        'Shipping' => ($shippingQB->get()->sum('total_weight') * 100) / $total_pro_pieces_weight,
+
                         'Delivery' => ($deliveryQB->count() * 100) / $total_piece,
                         'Rejected' => ($statuses_rejected->sum('pieces_count') * 100) / ($total_piece + $statuses_rejected->sum('pieces_count')),
 

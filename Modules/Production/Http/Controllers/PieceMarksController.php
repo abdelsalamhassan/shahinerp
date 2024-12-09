@@ -500,6 +500,7 @@ class PieceMarksController extends Controller
 
     }
 
+    // download file with open it automatically
     public function downloadDrawing(PieceMark $drawing)
     {
         if (!Auth::user()->hasPermission('Piece Marks Drawing', 'Read')) {
@@ -512,5 +513,25 @@ class PieceMarksController extends Controller
             return back()->withErrors(['error_message', 'Drawing not available for download.']);
         }
     }
+
+    // Download File and open it directly  in the browser
+//    public function downloadDrawing(PieceMark $drawing)
+//    {
+//        if (!Auth::user()->hasPermission('Piece Marks Drawing', 'Read')) {
+//            abort(403);
+//        }
+//
+//        if ($drawing->drawing_path && Storage::exists($drawing->drawing_path)) {
+//            $filePath = $drawing->drawing_path;
+//            $fileName = $drawing->name . ' Drawing.pdf';
+//
+//            return response()->file(Storage::path($filePath), [
+//                'Content-Type' => 'application/pdf',
+//                'Content-Disposition' => 'inline; filename="' . $fileName . '"'
+//            ]);
+//        } else {
+//            return back()->withErrors(['error_message' => __('Drawing not available for download.')]);
+//        }
+//    }
 
 }

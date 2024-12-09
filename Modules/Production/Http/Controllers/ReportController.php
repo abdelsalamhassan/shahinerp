@@ -897,6 +897,36 @@ class ReportController extends Controller
         return view('production::reports.technical',compact('start_date','end_date','marks','totalWeight','total_pieces_count'));
     }
 
+    public function technicalAllJobsReport(Request $request,$jobId=null){
+        if (!Auth::user()->hasPermission('Technical Reports', 'Read')) {
+            abort(403);
+        }
+        $start_date = Carbon::parse($request->start_date);
+        $end_date = Carbon::parse($request->end_date)->endOfDay();
+
+        $marksQuery = PieceMark::select(
+            'contract.Name AS job_name',                        // Project name (contract)
+            DB::raw('SUM(piece_marks.weight) AS total_weight'),      // Total weight of piece_marks across all jobs in the project
+            DB::raw('COUNT(pieces.id) AS piece_count'),              // Total count of pieces for all jobs in the project
+            DB::raw('COUNT(DISTINCT jobs.id) AS job_count')          // Number of distinct jobs in each project
+        )
+            ->leftJoin('buildings', 'buildings.id', '=', 'piece_marks.building_id')
+            ->leftJoin('zones', 'zones.id', '=', 'buildings.zone_id')
+            ->leftJoin('jobs', 'jobs.id', '=', 'zones.job_id')
+            ->leftJoin('contract', 'contract.ContractID', '=', 'jobs.project_id')
+            ->leftJoin('pieces', 'pieces.mark_id', '=', 'piece_marks.id')
+            ->whereNull('piece_marks.deleted_at')
+            ->whereNull('pieces.deleted_at')
+            ->groupBy('contract.ContractID')                             // Group by project
+            ->orderBy('contract.ContractID');
+        $marks = $marksQuery->get();
+
+        $totalWeight = $marks->sum('total_weight');
+        $total_pieces_count = $marks->sum('piece_count');
+
+        return view('production::reports.technical',compact('start_date','end_date','marks','totalWeight','total_pieces_count'));
+    }
+
     /**
      * @param Request $request
      * @param \Illuminate\Database\Query\Builder $piecesQuery
