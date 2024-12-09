@@ -61,6 +61,8 @@ class RestoreIssuedPartsForDeletedPieces extends Command
                     $piece_part->preparedPart->save();
                     $piece_part->delete();
                     $bar->advance();
+
+//                    foreach ($mark_parts as $mark_part) {
 //                        $pieceParts = PiecePart::with('preparedPart')->whereHas('piece', function ($q) use ($mark_part) {
 //                            $q->where('mark_id', $mark_part->mark_id);
 //                        })->get();
