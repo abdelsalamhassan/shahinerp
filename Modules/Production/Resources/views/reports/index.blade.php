@@ -30,9 +30,11 @@
             <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="pieces_summary_details_tab" class="nav-link" role="tab" href="#pieces_summary_details" aria-expanded="false"> Pieces Summary </a>
             </li>
-            <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="technical_tab" class="nav-link" role="tab" href="#technical" aria-expanded="false"> Technical Report </a>
-            </li>
+{{--            <li role="presentation" class="nav-item">--}}
+{{--                <a data-toggle="tab" id="technical_tab" class="nav-link" role="tab" href="#technical" aria-expanded="false"> Technical Report </a>--}}
+{{--            </li>  <li role="presentation" class="nav-item">--}}
+{{--                <a data-toggle="tab" id="technical_all_jobs_tab" class="nav-link" role="tab" href="#technicalAllJobs" aria-expanded="false"> Technical All Jobs Report </a>--}}
+{{--            </li>--}}
 {{--            @endif--}}
 
         </ul>
@@ -559,6 +561,54 @@
                                                         <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim ">
                                                             <span class="fa fa-file-text"></span>
                                                             <span class="btn-text">Technical Report</span>
+
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <br/>
+                                            <br>
+
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="technicalAllJobs" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark"> Technical All Jobs</h6>
+                                </div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15" data-toggle="" href=""
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix"></div>
+
+                            </div>
+                            <br>
+                            <div class="panel-wrapper " id="">
+                                <div class="panel-body">
+                                    <div align="center">
+                                        <form class="form-inline" method="post" action="{{route('report.technicalAllJobs')}}">
+                                            @csrf
+                                            <div class="row">
+
+                                                <div class="row text-center">
+                                                    <div class="form-group col-md-3">
+                                                        <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim ">
+                                                            <span class="fa fa-file-text"></span>
+                                                            <span class="btn-text">Technical All Jobs Report</span>
 
                                                         </button>
                                                     </div>
