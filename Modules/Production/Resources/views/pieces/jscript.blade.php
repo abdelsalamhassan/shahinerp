@@ -236,10 +236,35 @@
                 const timeString = formatTimeDifference(timeDifference);
                 fieldsArr.push(`<i class="text-primary" style="font-weight: bold;font-family:'Cambria Math'; "> ${timeString}</i> `);
             } else {
-                const timerId = `${timerType}-timer-${piece.id}`;
+                const timerId = `${timerType}-timer-${piece.id} `;
                 fieldsArr.push(`<i id="${timerId}"></i>`);
                 statusTimers[timerType][timerId] = startDate;
             }
+            // Another else for different color for example red if it takes more than 30 minutes
+        // else {
+        //         const timerId = `${timerType}-timer-${piece.id}`;
+        //
+        //         // Add the timer field with an initial green color
+        //         fieldsArr.push(`<i id="${timerId}" style="color: green;"></i>`);
+        //
+        //         // Store the timer start date
+        //         statusTimers[timerType][timerId] = startDate;
+        //
+        //         // Function to update the timer color dynamically
+        //         setInterval(() => {
+        //             const currentTime = new Date();
+        //             const elapsedTime = (currentTime - new Date(startDate)) / (1000 * 60); // Time in minutes
+        //
+        //             const timerElement = document.getElementById(timerId);
+        //             if (timerElement) {
+        //                 // Change color based on elapsed time
+        //                 if (elapsedTime > 30) {
+        //                     timerElement.style.color = 'red';
+        //                 } else {
+        //                     timerElement.style.color = 'green';
+        //                 }
+        //             }
+        //         }, 1000); // Check every second
         } catch (error) {
             console.error(`[${timerType} Timer Error]:`, error.message);
         }
