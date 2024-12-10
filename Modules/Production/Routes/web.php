@@ -11,6 +11,8 @@
 |
 */
 
+use Modules\Production\Http\Controllers\TechnicalUploadRequestController;
+
 Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
 
@@ -250,7 +252,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/returnStatusPieces', 'ReturnStatusPiecesController@showPieces')->name('returnStatus.showPieces');
     Route::post('/returnStatus/edit','ReturnStatusPiecesController@editPieces')->name('returnStatus.editPieces');
 
-
+    /* Technical Upload Request */
+    Route::get('technicalUploadRequests', 'TechnicalUploadRequestController@index')->name('technicalUploadRequests.index');
 
 
 
