@@ -49,6 +49,8 @@
         welding: initializeTimers(),
         painting: initializeTimers(),
         packing: initializeTimers(),
+        shipping: initializeTimers(),
+        delivery: initializeTimers(),
     };
 
     // Initialize timers for each status
@@ -215,6 +217,30 @@
         return fieldsArr;
     }
 
+    function getShippingStatusTimer(piece) {
+        if ( piece.packing_date) {
+            return generateTimer({
+                piece,
+                startDateField: 'packing_date',
+                endDateField: 'shipping_date',
+                timerType: 'packing',
+            });
+        }
+        return [];
+    }
+    function getDeliveryStatusTimer(piece) {
+        if (piece.shipping_date) {
+            // If shipping is completed but delivery is not, start the timer
+            return generateTimer({
+                piece,
+                startDateField: 'shipping_date',
+                endDateField: 'delivery_date',
+                timerType: 'delivery',
+            });
+        }
+
+        return []; // Return an empty array if prerequisites are not met
+    }
 
 
     // Generate Timer (Reusable Function)

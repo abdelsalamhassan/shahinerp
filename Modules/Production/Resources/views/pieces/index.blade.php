@@ -177,7 +177,9 @@
 {{--                                            <th>{{__('Shipping Store Out')}}</th>--}}
 {{--                                            <th>{{__('Shipping Store Out QC')}}</th>--}}
                                             <th>{{__('Shipping Received')}}</th>
+                                            <th>{{__('Timer')}}</th>
                                             <th>{{__('Delivery')}}</th>
+                                            <th>{{__('Timer')}}</th>
                                             <th>{{__('Delivery QC')}}</th>
                                             <th>{{__('Return')}}</th>
                                             <th>{{__('Return QC')}}</th>
@@ -372,14 +374,14 @@
                     },
                     {
                         render: function (data, type, row) {
-                            return getPackingStatusTimer(row)[0] || '';
+                            return getPackingStatus(row)[0];
                         },
                         searchable: false,
                         orderable: false
                     },
                     {
                         render: function (data, type, row) {
-                            return getPackingStatus(row)[0];
+                            return getPackingStatusTimer(row)[0] || '';
                         },
                         searchable: false,
                         orderable: false
@@ -421,7 +423,21 @@
                     },
                     {
                         render: function (data, type, row) {
+                            return getShippingStatusTimer(row)[0] || '';
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
                             return getDeliveryStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getDeliveryStatusTimer(row)[0] || '';
                         },
                         searchable: false,
                         orderable: false
