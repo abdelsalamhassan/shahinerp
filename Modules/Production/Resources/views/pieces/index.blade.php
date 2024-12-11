@@ -157,6 +157,7 @@
                                             <th>{{__('Prep')}}</th>
                                             <th>{{__('Prep Timer')}}</th>
                                             <th>{{__('Prep QC')}}</th>
+{{--                                            <th>{{__('Timer')}}</th>--}}
                                             <th>{{__('Fit-Up')}}</th>
                                             <th>{{__('Timer')}}</th>
                                             <th>{{__('Fit-Up QC')}}</th>
@@ -267,16 +268,23 @@
                         searchable: false,
                         orderable: false
                     },
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getPreparationStatusTimer(row)[0]|| '';
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
                     {
                         render: function (data, type, row) {
-                            return getPreparationStatusTimer(row)[0]|| '';
+                            return getPreparationStatus(row)[1];
                         },
                         searchable: false,
                         orderable: false
                     },
                     {
                         render: function (data, type, row) {
-                            return getPreparationStatus(row)[1];
+                            return getPreparationQCTimer(row)[0] || '';
                         },
                         searchable: false,
                         orderable: false

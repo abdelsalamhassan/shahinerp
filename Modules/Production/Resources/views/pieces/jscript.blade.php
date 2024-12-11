@@ -45,6 +45,7 @@
     // Global timer storage
     const statusTimers = {
         preparation: initializeTimers(),
+        preparation_qc: initializeTimers(),
         fitup: initializeTimers(),
         welding: initializeTimers(),
         painting: initializeTimers(),
@@ -89,6 +90,22 @@
             timerType: 'preparation',
         });
     }
+
+    // Get QC Preparation Timer
+    function getPreparationQCTimer(piece) {
+        if (piece.preparation_date) {
+
+            return generateTimer({
+                piece,
+                startDateField: 'preparation_date',
+                endDateField: 'preparation_qc_date',
+                timerType: 'preparation_qc',
+            });
+        }
+        return [];
+    }
+
+
 
     // Get Fitup Timer
     function getFitupStatusTimer(piece) {
@@ -228,6 +245,7 @@
         }
         return [];
     }
+
     function getDeliveryStatusTimer(piece) {
         if (piece.shipping_date) {
             // If shipping is completed but delivery is not, start the timer
