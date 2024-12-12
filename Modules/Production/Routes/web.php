@@ -150,7 +150,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('/pieces/{piece}', 'PiecesController@update')->name('pieces.update');
     Route::delete('/pieces/{id}', 'PiecesController@destroy')->name('pieces.delete');
 
-    // In the future we will make sperate page for every status and this route for preparation for test that
+    // In the future we will make separate page for every status and this route for preparation for test that
 //    Route::get('/preparationPieces', 'PiecesController@piecePreparationUpdate')->name('preparationPieces.preparation');
 
     /* Packing*/
@@ -250,6 +250,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/reports/technical','ReportController@technicalReport')->name('report.technical');
     Route::post('/reports/technicalAllJobs','ReportController@technicalAllJobsReport')->name('report.technicalAllJobs');
 
+    // calculate actual time for every status group by job
+//    Route::get('calculateStatusDurations', 'ReportController@calculateStatusDurations')->name('report.calculateStatusDurations');
+
     /*        Return Status Piece        */
     Route::get('/returnStatus','ReturnStatusPiecesController@index')->name('ReturnStatus.index');
     Route::post('/returnStatusPieces', 'ReturnStatusPiecesController@showPieces')->name('returnStatus.showPieces');
@@ -257,6 +260,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /* Technical Upload Request */
     Route::get('technicalUploadRequests', 'TechnicalUploadRequestController@index')->name('technicalUploadRequests.index');
+
 
 
 

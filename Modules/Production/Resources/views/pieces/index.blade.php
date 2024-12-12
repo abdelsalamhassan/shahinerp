@@ -268,13 +268,14 @@
                         searchable: false,
                         orderable: false
                     },
-                    // {
-                    //     render: function (data, type, row) {
-                    //         return getPreparationStatusTimer(row)[0]|| '';
-                    //     },
-                    //     searchable: false,
-                    //     orderable: false
-                    // },
+                    {
+                        render: function (data, type, row) {
+                            return getPreparationStatusTimer(row)[0]|| '';
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+
                     {
                         render: function (data, type, row) {
                             return getPreparationStatus(row)[1];
@@ -282,13 +283,14 @@
                         searchable: false,
                         orderable: false
                     },
-                    {
-                        render: function (data, type, row) {
-                            return getPreparationQCTimer(row)[0] || '';
-                        },
-                        searchable: false,
-                        orderable: false
-                    },
+
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getPreparationQCTimer(row)[0] || '';
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
                     {
                         render: function (data, type, row) {
                             return getFetupStatus(row)[0];
