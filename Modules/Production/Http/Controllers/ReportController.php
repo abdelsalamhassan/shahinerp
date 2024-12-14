@@ -1120,29 +1120,41 @@ class ReportController extends Controller
     /**
      * Calculate the actual time each status takes for every project.
      */
-   /* public function calculateStatusDurations(Request $request, $jobId = null)
+    /*public function calculateStatusDurations(Request $request, $jobId = null)
     {
         // Authorization check
-//        if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read')) {
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Pieces Summary Reports', 'Read')) {
+            abort(403);
+        }
 
         $piecesQuery = DB::table('pieces')
             ->join('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
             ->join('buildings', 'buildings.id', '=', 'piece_marks.building_id')
             ->join('zones', 'zones.id', '=', 'buildings.zone_id')
             ->join('jobs', 'jobs.id', '=', 'zones.job_id')
+            ->join('contract', 'contract.ContractID', '=', 'jobs.project_id')
             ->select(
                 'jobs.id as job_id',
-                DB::raw('SUM(TIMESTAMPDIFF(SECOND, pieces.created_at, preparation_qc_date)) as preparation_duration'),
-                DB::raw('SUM(IF(piece_marks.is_fitup, TIMESTAMPDIFF(SECOND, preparation_qc_date, fit_up_qc_date), 0)) as fit_up_duration'),
-                DB::raw('SUM(IF(piece_marks.is_fitup, TIMESTAMPDIFF(SECOND, fit_up_qc_date, welding_qc_date), TIMESTAMPDIFF(SECOND, preparation_qc_date, welding_qc_date))) as welding_duration'),
-                DB::raw('SUM(IF(piece_marks.is_galvanized, TIMESTAMPDIFF(SECOND, IF(piece_marks.is_fitup, welding_qc_date, preparation_qc_date), galvanize_receive_qc_date), 0)) as galvanization_duration'),
-                DB::raw('SUM(IF(piece_marks.is_painted, TIMESTAMPDIFF(SECOND, IF(piece_marks.is_galvanized, galvanize_receive_qc_date, IF(piece_marks.is_fitup, welding_qc_date, preparation_qc_date)), paint_qc_date), 0)) as paint_duration'),
-
-                DB::raw('SUM(IF(piece_marks.is_painted, TIMESTAMPDIFF(SECOND, IF(piece_marks.is_painted, paint_qc_date, IF(piece_marks.is_galvanized, galvanize_receive_qc_date, IF(piece_marks.is_fitup, welding_qc_date, preparation_qc_date))), packing_date), 0)) as packing_duration'),
+                'contract.Name as job_name',
+                // Durations with the additional QC status condition
+                DB::raw('SUM(IF(preparation_qc_status_id = 1, TIMESTAMPDIFF(SECOND, preparation_date, preparation_qc_date), 0)) as preparation_duration'),
+                DB::raw('SUM(IF(fit_up_qc_status_id = 1 AND piece_marks.is_fitup, TIMESTAMPDIFF(SECOND, preparation_qc_date, fit_up_qc_date), 0)) as fit_up_duration'),
+                DB::raw('SUM(IF(welding_qc_status_id = 1 AND piece_marks.is_fitup, TIMESTAMPDIFF(SECOND, fit_up_qc_date, welding_qc_date), 0)) as welding_duration'),
+                DB::raw('SUM(IF(galvanize_receive_qc_status_id = 1 AND piece_marks.is_galvanized, TIMESTAMPDIFF(SECOND, IF(piece_marks.is_fitup, welding_qc_date, preparation_qc_date), galvanize_receive_qc_date), 0)) as galvanization_duration'),
+                DB::raw('SUM(IF(paint_qc_status_id = 1 AND piece_marks.is_painted, TIMESTAMPDIFF(SECOND, IF(piece_marks.is_galvanized, galvanize_receive_qc_date, IF(piece_marks.is_fitup, welding_qc_date, preparation_qc_date)), paint_qc_date), 0)) as paint_duration'),
+                DB::raw('SUM(IF(piece_marks.is_painted, TIMESTAMPDIFF(SECOND, paint_qc_date, packing_date), 0)) as packing_duration'),
                 DB::raw('SUM(TIMESTAMPDIFF(SECOND, packing_date, shipping_date)) as shipping_duration'),
-                DB::raw('SUM(TIMESTAMPDIFF(SECOND, shipping_date, delivery_qc_date)) as delivery_duration')
+                DB::raw('SUM(IF(delivery_qc_status_id = 1, TIMESTAMPDIFF(SECOND, shipping_date, delivery_qc_date), 0)) as delivery_duration'),
+
+                // Weight calculations with the additional QC status condition
+                DB::raw('SUM(IF(preparation_qc_status_id = 1, piece_marks.weight, 0)) as preparation_weight'),
+                DB::raw('SUM(IF(fit_up_qc_status_id = 1 AND piece_marks.is_fitup, piece_marks.weight, 0)) as fit_up_weight'),
+                DB::raw('SUM(IF(welding_qc_status_id = 1 AND piece_marks.is_fitup, piece_marks.weight, 0)) as welding_weight'),
+                DB::raw('SUM(IF(galvanize_receive_qc_status_id = 1 AND piece_marks.is_galvanized, piece_marks.weight, 0)) as galvanization_weight'),
+                DB::raw('SUM(IF(paint_qc_status_id = 1 AND piece_marks.is_painted, piece_marks.weight, 0)) as paint_weight'),
+                DB::raw('SUM(IF(packing_date IS NOT NULL, piece_marks.weight, 0)) as packing_weight'),
+                DB::raw('SUM(IF(shipping_date IS NOT NULL, piece_marks.weight, 0)) as shipping_weight'),
+                DB::raw('SUM(IF(delivery_qc_status_id = 1, piece_marks.weight, 0)) as delivery_weight')
             )
             ->whereNull('pieces.deleted_at')
             ->whereNull('piece_marks.deleted_at')
@@ -1150,6 +1162,7 @@ class ReportController extends Controller
             ->whereNull('zones.deleted_at')
             ->whereNull('jobs.deleted_at')
             ->groupBy('jobs.id');
+
 
         if ($jobId) {
             $piecesQuery->where('jobs.id', $jobId);
@@ -1161,30 +1174,102 @@ class ReportController extends Controller
 
         foreach ($statusDurations as $data) {
             $formattedData[$data->job_id] = [
+                'job_name' => $data->job_name,
                 'preparation_duration' => $this->formatDuration($data->preparation_duration),
+                'preparation_weight' => $data->preparation_weight,
                 'fit_up_duration' => $this->formatDuration($data->fit_up_duration),
+                'fit_up_weight' => $data->fit_up_weight,
                 'welding_duration' => $this->formatDuration($data->welding_duration),
+                'welding_weight' => $data->welding_weight,
                 'galvanization_duration' => $this->formatDuration($data->galvanization_duration),
+                'galvanization_weight' => $data->galvanization_weight,
                 'paint_duration' => $this->formatDuration($data->paint_duration),
+                'paint_weight' => $data->paint_weight,
                 'packing_duration' => $this->formatDuration($data->packing_duration),
+                'packing_weight' => $data->packing_weight,
                 'shipping_duration' => $this->formatDuration($data->shipping_duration),
+                'shipping_weight' => $data->shipping_weight,
                 'delivery_duration' => $this->formatDuration($data->delivery_duration),
+                'delivery_weight' => $data->delivery_weight,
             ];
         }
 
-        return response()->json($formattedData);
-    }
+        return view('production::reports.status_durations', ['statusDurations' => $formattedData]);
 
-    private function formatDuration($seconds)
+        return response()->json($formattedData);
+    }*/
+
+
+    /**
+     * Calculate QC duration (finished or ongoing).
+     * almost same calculateStatusDurations but calculate based on current time (Note Not working correct need to review and update )
+     */
+    /*public function calculateQCDuration(Request $request, $jobId = null)
+        {
+            $piecesQuery = DB::table('pieces')
+                ->join('piece_marks', 'pieces.mark_id', '=', 'piece_marks.id')
+                ->join('buildings', 'buildings.id', '=', 'piece_marks.building_id')
+                ->join('zones', 'zones.id', '=', 'buildings.zone_id')
+                ->join('jobs', 'jobs.id', '=', 'zones.job_id')
+                ->select(
+                    'jobs.id as job_id',
+                    DB::raw('SUM(IF(preparation_qc_status_id = 1, TIMESTAMPDIFF(SECOND, preparation_date, COALESCE(preparation_qc_date, NOW())), 0)) as preparation_qc_duration'),
+                    DB::raw('SUM(IF(fit_up_qc_status_id = 1 AND piece_marks.is_fitup, TIMESTAMPDIFF(SECOND, preparation_qc_date, COALESCE(fit_up_qc_date, NOW())), 0)) as fit_up_qc_duration'),
+                    DB::raw('SUM(IF(welding_qc_status_id = 1 AND piece_marks.is_fitup, TIMESTAMPDIFF(SECOND, fit_up_qc_date, COALESCE(welding_qc_date, NOW())), 0)) as welding_qc_duration'),
+                    DB::raw('SUM(IF(galvanize_receive_qc_status_id = 1 AND piece_marks.is_galvanized, TIMESTAMPDIFF(SECOND, COALESCE(welding_qc_date, preparation_qc_date), COALESCE(galvanize_receive_qc_date, NOW())), 0)) as galvanization_qc_duration'),
+                    DB::raw('SUM(IF(paint_qc_status_id = 1 AND piece_marks.is_painted, TIMESTAMPDIFF(SECOND, COALESCE(galvanize_receive_qc_date, welding_qc_date, preparation_qc_date), COALESCE(paint_qc_date, NOW())), 0)) as paint_qc_duration'),
+                    DB::raw('SUM(TIMESTAMPDIFF(SECOND, COALESCE(paint_qc_date, NOW()), COALESCE(packing_date, NOW()))) as packing_qc_duration'),
+                    DB::raw('SUM(TIMESTAMPDIFF(SECOND, COALESCE(packing_date, NOW()), COALESCE(shipping_date, NOW()))) as shipping_qc_duration'),
+                    DB::raw('SUM(IF(delivery_qc_status_id = 1, TIMESTAMPDIFF(SECOND, shipping_date, COALESCE(delivery_qc_date, NOW())), 0)) as delivery_qc_duration')
+                )
+                ->whereNull('pieces.deleted_at')
+                ->whereNull('piece_marks.deleted_at')
+                ->whereNull('buildings.deleted_at')
+                ->whereNull('zones.deleted_at')
+                ->whereNull('jobs.deleted_at')
+                ->groupBy('jobs.id');
+
+            if ($jobId) {
+                $piecesQuery->where('jobs.id', $jobId);
+            }
+
+            $qcDurations = $piecesQuery->get();
+
+            $formattedData = [];
+
+            foreach ($qcDurations as $data) {
+                $formattedData[$data->job_id] = [
+                    'preparation_qc_duration' => $this->formatDuration($data->preparation_qc_duration),
+                    'fit_up_qc_duration' => $this->formatDuration($data->fit_up_qc_duration),
+                    'welding_qc_duration' => $this->formatDuration($data->welding_qc_duration),
+                    'galvanization_qc_duration' => $this->formatDuration($data->galvanization_qc_duration),
+                    'paint_qc_duration' => $this->formatDuration($data->paint_qc_duration),
+                    'packing_qc_duration' => $this->formatDuration($data->packing_qc_duration),
+                    'shipping_qc_duration' => $this->formatDuration($data->shipping_qc_duration),
+                    'delivery_qc_duration' => $this->formatDuration($data->delivery_qc_duration),
+                ];
+            }
+
+            return response()->json($formattedData);
+        }*/
+
+
+    /**
+     * Format a duration in seconds to months, days, hours, minutes, and seconds.
+     *
+     * @param int $seconds
+     * @return string
+     */
+    /*private function formatDuration($seconds)
     {
         if ($seconds <= 0 || $seconds === null) {
-            return '0 months 0 days 0 hours 0 minutes 0 seconds';
+            return '0 M, 0 D, 00:00:00';
         }
 
         $interval = \Carbon\CarbonInterval::seconds($seconds)->cascade();
 
         return sprintf(
-            '%d months %d days %d hours %d minutes %d seconds',
+            ' %d M, %d D, %02d:%02d:%02d',
             $interval->months,
             $interval->days,
             $interval->hours,
@@ -1192,6 +1277,7 @@ class ReportController extends Controller
             $interval->seconds
         );
     }*/
+
 
     // *********************      End calculate actual time for every status group by job     *********************//
 

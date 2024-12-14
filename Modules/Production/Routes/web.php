@@ -252,6 +252,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     // calculate actual time for every status group by job
 //    Route::get('calculateStatusDurations', 'ReportController@calculateStatusDurations')->name('report.calculateStatusDurations');
+//    Route::get('calculateQCDuration', 'ReportController@calculateQCDuration')->name('report.calculateQCDuration');
 
     /*        Return Status Piece        */
     Route::get('/returnStatus','ReturnStatusPiecesController@index')->name('ReturnStatus.index');
