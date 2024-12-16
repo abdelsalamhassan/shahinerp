@@ -155,24 +155,32 @@
                                             <th>{{__('Weight(Kg)')}}</th>-->
                                             <th>{{__('Status')}}</th>
                                             <th>{{__('Prep')}}</th>
+                                            <th>{{__('Prep Timer')}}</th>
                                             <th>{{__('Prep QC')}}</th>
+{{--                                            <th>{{__('Timer')}}</th>--}}
                                             <th>{{__('Fit-Up')}}</th>
+                                            <th>{{__('Timer')}}</th>
                                             <th>{{__('Fit-Up QC')}}</th>
                                             <th>{{__('Weld.')}}</th>
+                                            <th>{{__('Timer')}}</th>
                                             <th>{{__('Weld. QC')}}</th>
                                             <th>{{__('Galv. Sent')}}</th>
                                             <th>{{__('Galv. Sent QC')}}</th>
                                             <th>{{__('Galv. Receive')}}</th>
                                             <th>{{__('Galv. Receive QC')}}</th>
                                             <th>{{__('Paint')}}</th>
+                                            <th>{{__('Timer')}}</th>
                                             <th>{{__('Paint QC')}}</th>
                                             <th>{{__('Packing')}}</th>
+                                            <th>{{__('Timer')}}</th>
 {{--                                            <th>{{__('Packing QC')}}</th>--}}
 {{--                                            <th>{{__('Shipping Store In')}}</th>--}}
 {{--                                            <th>{{__('Shipping Store Out')}}</th>--}}
 {{--                                            <th>{{__('Shipping Store Out QC')}}</th>--}}
                                             <th>{{__('Shipping Received')}}</th>
+                                            <th>{{__('Timer')}}</th>
                                             <th>{{__('Delivery')}}</th>
+                                            <th>{{__('Timer')}}</th>
                                             <th>{{__('Delivery QC')}}</th>
                                             <th>{{__('Return')}}</th>
                                             <th>{{__('Return QC')}}</th>
@@ -255,11 +263,19 @@
                     },
                     {
                         render: function (data, type, row) {
-                            return getPreparationStatus(row)[0];
+                            return getPreparationStatus(row)[0]|| '';
                         },
                         searchable: false,
                         orderable: false
                     },
+                    {
+                        render: function (data, type, row) {
+                            return getPreparationStatusTimer(row)[0]|| '';
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+
                     {
                         render: function (data, type, row) {
                             return getPreparationStatus(row)[1];
@@ -267,12 +283,27 @@
                         searchable: false,
                         orderable: false
                     },
+
+                    // {
+                    //     render: function (data, type, row) {
+                    //         return getPreparationQCTimer(row)[0] || '';
+                    //     },
+                    //     searchable: false,
+                    //     orderable: false
+                    // },
                     {
                         render: function (data, type, row) {
                             return getFetupStatus(row)[0];
                         },
                         searchable: false,
                         orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getFitupStatusTimer(row)[0]|| '';
+                        },
+                        searchable: false,
+                        orderable: false,
                     },
                     {
                         render: function (data, type, row) {
@@ -287,6 +318,13 @@
                         },
                         searchable: false,
                         orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getWeldingStatusTimer(row)[0]|| '';
+                        },
+                        searchable: false,
+                        orderable: false,
                     },
                     {
                         render: function (data, type, row) {
@@ -325,10 +363,17 @@
                     },
                     {
                         render: function (data, type, row) {
-                            return getPaintingStatus(row)[0];
+                            return getPaintingStatus(row)[0] || '';
                         },
                         searchable: false,
                         orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPaintingStatusTimer(row)[0] || '';
+                        },
+                        searchable: false,
+                        orderable: false,
                     },
                     {
                         render: function (data, type, row) {
@@ -340,6 +385,13 @@
                     {
                         render: function (data, type, row) {
                             return getPackingStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getPackingStatusTimer(row)[0] || '';
                         },
                         searchable: false,
                         orderable: false
@@ -381,7 +433,21 @@
                     },
                     {
                         render: function (data, type, row) {
+                            return getShippingStatusTimer(row)[0] || '';
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
                             return getDeliveryStatus(row)[0];
+                        },
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        render: function (data, type, row) {
+                            return getDeliveryStatusTimer(row)[0] || '';
                         },
                         searchable: false,
                         orderable: false

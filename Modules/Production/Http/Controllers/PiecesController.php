@@ -1080,4 +1080,85 @@ class PiecesController extends Controller
         $piece = Piece::find($request->id);
         return response()->json($piece->logs()->with('user')->orderBy('action_date','Desc')->get());
     }
+
+    public function piecePreparationUpdate(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Pieces', 'Read')) {
+            abort(403);
+        }
+        if($request->ajax()){
+            $badgeColors = [
+                'label-default',
+                'label-primary',
+                'label-warning',
+                'label-danger',
+                'label-success',
+                'label-info',
+                'label-primary'
+            ];
+            $qbuilder = Piece::where('status_id',1)->with(['mark.building.zone.job.contract','mark.building.zone.job','mark.building.zone',
+                'mark.building','mark.profileName', 'mark.profileSize','mark.length','mark.parts.buildingPart.profileSize','mark.parts.buildingPart.grade',
+                'mark.parts.buildingPart.length', 'status','user','preparationUser','preparationArea','preparationQcInspector']);
+
+            if($request->mark_id) {
+                $qbuilder->whereHas('mark',function($query)use($request){
+                    $query->where('id', $request->mark_id);
+                });
+            }elseif($request->building_id) {
+                $qbuilder->whereHas('mark.building',function($query)use($request){
+                    $query->where('id', $request->building_id);
+                });
+            }else if($request->zone_id) {
+                $qbuilder->whereHas('mark.building.zone',function($query)use($request){
+                    $query->where('id', $request->zone_id);
+                });
+            }else if($request->job_id) {
+                $qbuilder->whereHas('mark.building.zone.job',function($query)use($request){
+                    $query->where('id', $request->job_id);
+                });
+            }
+
+            if($request->status_id){
+                if($request->status_id == 11)
+                {
+                    $qbuilder->where('preparation_qc_status_id', 2)
+                        ->orWhere('fit_up_qc_status_id', 2)
+                        ->orWhere('welding_qc_status_id', 2)
+                        ->orWhere('galvanize_send_qc_status_id', 2)
+                        ->orWhere('galvanize_receive_qc_status_id', 2)
+                        ->orWhere('paint_qc_status_id', 2)
+                        ->orWhere('packing_qc_status_id', 2)
+                        ->orWhere('storing_qc_status_id', 2)
+                        ->orWhere('delivery_qc_status_id', 2)
+                        ->orWhere('return_qc_status_id', 2);
+                }else
+                {
+                    $qbuilder->where('status_id',$request->status_id);
+
+                }
+            }
+
+            if($request->has('revision') && !is_null($request->revision)) {
+                $qbuilder->where('pieces.revision', $request->revision);
+
+            }
+            $qbuilder->select(['pieces.*']);
+            return DataTables::of($qbuilder)
+                ->addIndexColumn()
+                ->setRowAttr([
+                    'title' => function($piece) {
+                        return $piece->mark->name.' - '.$piece->barcode.' - '.$piece->status->name;
+                    },
+                ])
+                ->make(true);
+        }else{
+            $pageTitle  = "Pieces";
+            $jobs       = Job::with('zones.buildings','contract')->latest()->get();
+            $statuses = Status::whereNotIn('name', ['storing'])->get();
+            $qc_statuses   = QcStatus::all();
+            $dataFiles = [];
+
+            return view('production::pieces.preparation',compact('jobs','pageTitle','dataFiles','statuses','qc_statuses'));
+        }
+    }
 }
