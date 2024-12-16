@@ -92,18 +92,18 @@
     }
 
     // Get QC Preparation Timer
-    function getPreparationQCTimer(piece) {
-        if (piece.preparation_date) {
-
-            return generateTimer({
-                piece,
-                startDateField: 'preparation_date',
-                endDateField: 'preparation_qc_date',
-                timerType: 'preparation_qc',
-            });
-        }
-        return [];
-    }
+    // function getPreparationQCTimer(piece) {
+    //     if (piece.preparation_date) {
+    //
+    //         return generateTimer({
+    //             piece,
+    //             startDateField: 'preparation_date',
+    //             endDateField: 'preparation_qc_date',
+    //             timerType: 'preparation_qc',
+    //         });
+    //     }
+    //     return [];
+    // }
 
 
 
