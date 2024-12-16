@@ -47,6 +47,28 @@ class ProductionController extends Controller
                 'Delivered' => 'Green',
                 'Rejected' => 'Red'
             ];
+
+//            if (Auth::user()->hasPermission('Production', 'Read')) {
+//                // Check for pieces that need updating
+//                $count = Piece::where('paint_qc_status_id', 1)->where('packing_date', null)->count();
+//
+//                $toastData = [
+//                    'heading' => 'Welcome Admin!',
+//                    'text' => $count > 0
+//                        ? "You have $count pieces that need to be updated."
+//                        : "All pieces are up to date.",
+//                    'icon' => 'success',
+//                    'loaderBg' => '#4caf50',
+//                ];
+//            } else {
+//                $toastData = [
+//                    'heading' => 'Welcome User!',
+//                    'text' => 'Explore the production dashboard for updates.',
+//                    'icon' => 'warning',
+//                    'loaderBg' => '#ffc107',
+//                ];
+//            }
+
             if ($request->ajax()) {
                 $request->validate([
                     'job_id' => 'required|exists:jobs,id',
