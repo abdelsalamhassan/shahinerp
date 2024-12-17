@@ -13,6 +13,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Modules\Management\Entities\User;
 use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\ForemenLog;
 use Modules\Production\Entities\Job;
@@ -31,6 +32,7 @@ use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
 use Modules\Production\Entities\ProfileSize;
 use Illuminate\Support\Facades\Log as ErrorLog;
+use Modules\Production\Notifications\UpdatePieceStatusNotification;
 use Yajra\DataTables\Facades\DataTables;
 
 class PiecesController extends Controller
@@ -561,6 +563,59 @@ class PiecesController extends Controller
                     ]);
                 }
                 DB::commit();
+                // Define group names based on actions
+                $notificationGroup = [];
+
+                switch ($request->action) {
+                    case 'preparation':
+                        $notificationGroup = ['Preparation QC Engineer']; // Group names for Preparation QC
+                        break;
+                    case 'fitup':
+                        $notificationGroup = ['Fabrication QC Engineer']; // Group names for FitUp QC
+                        break;
+                    case 'welding':
+                        $notificationGroup = ['Welding QC Engineer']; // Group names for Welding QC
+                        break;
+                    case 'galvanization_send':
+                        $notificationGroup = ['Material Send QC Engineer']; // Group names for Galvanization QC
+                        break;
+                    case 'galvanization_receive':
+                        $notificationGroup = ['Material Receiving QC Engineer']; // Group names for Galvanization QC
+                        break;
+                    case 'paint':
+                        $notificationGroup = ['Painting QC Engineer']; // Group names for Painting QC
+                        break;
+                    case 'packing':
+                        $notificationGroup = ['Shipping Receive']; // Group names for Packing QC
+                        break;
+                    case 'shipping':
+                        $notificationGroup = ['Shipping Supervisor']; // Group names for Shipping QC
+                        break;
+                    case 'delivery':
+                        $notificationGroup = ['Delivery QC Engineer']; // Group names for Shipping QC
+                        break;
+                    default:
+                        // No specific group for this action
+                        break;
+                }
+                // Add 'QC Manager' to all statuses
+                if (!empty($notificationGroup)) {
+                    $notificationGroup[] = 'QC Manager';
+                }
+
+                // Fetch users from the group(s) and send notifications
+                if (!empty($notificationGroup)) {
+                    $users = User::whereHas('groups', function ($query) use ($notificationGroup) {
+                        $query->whereIn('group_name', $notificationGroup); // Use whereIn for multiple groups
+                    })->get();
+
+                    // Send notification to all users in the group(s)
+                    foreach ($users as $user) {
+                        $user->notify(new UpdatePieceStatusNotification($piece));
+                    }
+                }
+
+
             } catch (\Exception $e) {
                 DB::rollBack();
                 $data['success']= false;
@@ -573,6 +628,7 @@ class PiecesController extends Controller
                 }
             }
         }
+
         return response()->json($data);
     }
 
@@ -885,6 +941,82 @@ class PiecesController extends Controller
             }
 
             DB::commit();
+
+            // Define group names based on actions
+            $notificationGroup = [];
+
+            if ($request->inspection == 1)
+            {
+                switch ($request->action) {
+                    case 'preparation':
+                        if ($piece->mark->is_fitup == 1)
+                        {
+                            $notificationGroup = ['Fabrication Foreman']; // Group names for Preparation QC
+                            break;
+                        }elseif ($piece->mark->is_galvanized == 1)
+                        {
+                            $notificationGroup = ['Shipping Supervisor'];
+                        }elseif ($piece->mark->is_painted == 1){
+                            $notificationGroup = ['Painting Foreman'];
+                        }else
+                        {
+                            $notificationGroup = ['Main Steel Packing'];
+                        }
+                        break;
+                    case 'fitup':
+                        $notificationGroup = ['Welding Foreman'];
+                        break;
+                    case 'welding':
+                        if ($piece->mark->is_galvanized == 1)
+                        {
+                            $notificationGroup = ['Shipping Supervisor'];
+                        }elseif ($piece->mark->is_painted == 1){
+                            $notificationGroup = ['Painting Foreman'];
+                        }else
+                        {
+                            $notificationGroup = ['Main Steel Packing'];
+                        }
+                        break;
+                    case 'galvanization_send':
+                        $notificationGroup = ['Shipping Supervisor'];
+                        break;
+                    case 'galvanization_receive':
+                        if ($piece->mark->is_painted == 1){
+                            $notificationGroup = ['Painting Foreman'];
+                        }else
+                        {
+                            $notificationGroup = ['Main Steel Packing'];
+                        }
+                        break;
+                    case 'paint':
+                        $notificationGroup = ['Main Steel Packing'];
+                        break;
+                    case 'delivery':
+                        $notificationGroup = ['Production Manager']; //
+                        break;
+                    default:
+                        // No specific group for this action
+                        break;
+                }
+                // Add 'QC Manager' to all statuses
+                if (!empty($notificationGroup)) {
+                    $notificationGroup[] = 'Production Manager';
+                }
+
+                // Fetch users from the group(s) and send notifications
+                if (!empty($notificationGroup)) {
+                    $users = User::whereHas('groups', function ($query) use ($notificationGroup) {
+                        $query->whereIn('group_name', $notificationGroup); // Use whereIn for multiple groups
+                    })->get();
+
+                    // Send notification to all users in the group(s)
+                    foreach ($users as $user) {
+                        $user->notify(new UpdatePieceStatusNotification($piece));
+                    }
+                }
+            }
+
+
         } catch (\Exception $e) {
             DB::rollBack();
             $data['success']= false;
