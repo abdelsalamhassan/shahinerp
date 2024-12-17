@@ -218,7 +218,7 @@
                                                 </span>
                                                 <span class="inline-block font-11  pull-right notifications-time" style="direction: ltr;">{{$notification->created_at}}</span>
                                                 <div class="clearfix"></div>
-                                                <p class="truncate">{{$notification->data['body']}}</p>
+                                                <p class="truncate" style="white-space: nowrap;direction: ltr !important;">{{$notification->data['body']}}</p>
                                             </div>
                                         </a>
                                     </div>
