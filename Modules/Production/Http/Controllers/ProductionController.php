@@ -76,7 +76,9 @@ class ProductionController extends Controller
                 ]);
 
             $showTimeUser = User::whereHas('groups',function ($q){
-                    $q->where('group_name' , 'Production Manager')->orWhere('group_name','System Administrator');
+                    $q->where('group_name' , 'Production Manager')
+                        ->orWhere('group_name','Production Monitoring')
+                        ->orWhere('group_name','System Administrator');
                 })->where('id',Auth::user()->id)->count();
 
                 /**********         get total piece count and weight in each status     **********/
