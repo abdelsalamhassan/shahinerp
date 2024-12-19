@@ -42,6 +42,281 @@
         return fieldsArr;
     }
 
+    // Global timer storage
+    const statusTimers = {
+        preparation: initializeTimers(),
+        preparation_qc: initializeTimers(),
+        fitup: initializeTimers(),
+        welding: initializeTimers(),
+        painting: initializeTimers(),
+        packing: initializeTimers(),
+        shipping: initializeTimers(),
+        delivery: initializeTimers(),
+    };
+
+    // Initialize timers for each status
+    function initializeTimers() {
+        const timerElements = {};
+
+        setInterval(() => {
+            const currentTime = new Date();
+
+            for (const [timerId, startDate] of Object.entries(timerElements)) {
+                const timerElement = document.getElementById(timerId);
+                if (timerElement) {
+                    const timeDifference = currentTime - new Date(startDate);
+                    timerElement.innerText = formatTimeDifference(timeDifference);
+                }
+            }
+        }, 1000);
+
+        return timerElements;
+    }
+
+    // Format time difference as HH:MM:SS
+    function formatTimeDifference(timeDifference) {
+        const seconds = Math.floor((timeDifference / 1000) % 60);
+        const minutes = Math.floor((timeDifference / 1000 / 60) % 60);
+        const hours = Math.floor((timeDifference / 1000 / 60 / 60));
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    // Get Preparation Timer
+    function getPreparationStatusTimer(piece) {
+        return generateTimer({
+            piece,
+            startDateField: 'created_at',
+            endDateField: 'preparation_date',
+            timerType: 'preparation',
+        });
+    }
+
+    // Get QC Preparation Timer
+    // function getPreparationQCTimer(piece) {
+    //     if (piece.preparation_date) {
+    //
+    //         return generateTimer({
+    //             piece,
+    //             startDateField: 'preparation_date',
+    //             endDateField: 'preparation_qc_date',
+    //             timerType: 'preparation_qc',
+    //         });
+    //     }
+    //     return [];
+    // }
+
+
+
+    // Get Fitup Timer
+    function getFitupStatusTimer(piece) {
+        if (piece.mark.is_fitup === 1 && piece.preparation_qc_date && piece.preparation_qc_status_id === 1) {
+            return generateTimer({
+                piece,
+                startDateField: 'preparation_qc_date',
+                endDateField: 'fit_up_date',
+                timerType: 'fitup',
+            });
+        }
+        return [];
+    }
+
+    // Get Welding Timer
+    function getWeldingStatusTimer(piece) {
+        if (piece.mark.is_fitup === 1 && piece.fit_up_qc_date && piece.fit_up_qc_status_id === 1) {
+            return generateTimer({
+                piece,
+                startDateField: 'fit_up_qc_date',
+                endDateField: 'welding_date',
+                timerType: 'welding',
+            });
+        }
+        return [];
+    }
+
+    // Get Painting Timer
+    function getPaintingStatusTimer(piece) {
+        const fieldsArr = [];
+
+        try {
+            // Check prerequisites for painting timer
+            if (
+                (piece.galvanize_receive_qc_date && piece.galvanize_receive_qc_status_id === 1) ||
+                (piece.welding_qc_date && piece.welding_qc_status_id === 1) ||
+                (piece.preparation_qc_date && piece.preparation_qc_status_id === 1 && !piece.mark.is_fitup && !piece.mark.is_galvanized)
+            ) {
+                const paintingStartDate =
+                    piece.galvanize_receive_qc_date || piece.welding_qc_date || piece.preparation_qc_date;
+                const paintingEndDate = new Date(piece.paint_date);
+
+                const startDate = new Date(paintingStartDate);
+
+                if (isNaN(startDate.getTime())) {
+                    throw new Error("Invalid date format for painting start");
+                }
+
+                if (piece.paint_date) {
+                    // If painting is completed, calculate and display the duration
+                    const timeDifference = paintingEndDate - startDate;
+
+                    const seconds = Math.floor((timeDifference / 1000) % 60);
+                    const minutes = Math.floor((timeDifference / 1000 / 60) % 60);
+                    const hours = Math.floor((timeDifference / 1000 / 60 / 60));
+
+                    const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    fieldsArr.push(`<i class="text-primary" style="font-weight: bold;font-family:'Cambria Math'; ">${timeString}</i>  `);
+                } else {
+                    // If painting is not yet completed, set up a real-time timer
+                    const timerId = `painting-timer-${piece.id}`;
+                    fieldsArr.push(`<i id="${timerId}"></i>`);
+                    statusTimers.painting[timerId] = paintingStartDate; // Add to the global timer tracking
+                }
+            }
+        } catch (error) {
+            console.error(error.message);
+        }
+
+        return fieldsArr;
+    }
+
+    function getPackingStatusTimer(piece) {
+        const fieldsArr = [];
+
+        try {
+            // Determine the start date for packing
+            let packingStartDate = null;
+
+            if (piece.mark.is_painted === 1) {
+                // If the piece requires painting
+                if (piece.paint_date && piece.paint_qc_status_id === 1) {
+                    packingStartDate = new Date(piece.paint_date); // Use paint_date as the start date
+                } else {
+                    return fieldsArr; // Do not start the timer if painting is incomplete
+                }
+            } else if (piece.mark.is_galvanized === 1) {
+                // If the piece requires galvanizing
+                if (piece.galvanize_receive_qc_date && piece.galvanize_receive_qc_status_id === 1) {
+                    packingStartDate = new Date(piece.galvanize_receive_qc_date); // Use galvanize_receive_qc_date
+                } else {
+                    return fieldsArr; // Do not start the timer if galvanizing is incomplete
+                }
+            } else if (piece.mark.is_fitup === 1) {
+                // If the piece requires fit-up
+                if (piece.welding_qc_date && piece.welding_qc_status_id === 1) {
+                    packingStartDate = new Date(piece.welding_qc_date); // Use welding_qc_date
+                } else {
+                    return fieldsArr; // Do not start the timer if fit-up is incomplete
+                }
+            } else if (piece.preparation_qc_date && piece.preparation_qc_status_id === 1) {
+                // Fallback to preparation_qc_date if no other conditions apply
+                packingStartDate = new Date(piece.preparation_qc_date);
+            } else {
+                return fieldsArr; // Do not start the timer if preparation is incomplete
+            }
+
+            const packingEndDate = piece.packing_date ? new Date(piece.packing_date) : null;
+
+            if (packingEndDate) {
+                // Packing is completed; calculate and display the duration
+                const timeDifference = packingEndDate - packingStartDate;
+                const timeString = formatTimeDifference(timeDifference);
+
+                fieldsArr.push(`<i class="text-primary" style="font-weight: bold;font-family:'Cambria Math'; ">${timeString}</i>`);
+            } else {
+                // Packing is in progress; set up a live timer
+                const timerId = `packing-timer-${piece.id}`;
+                fieldsArr.push(`<i id="${timerId}"></i>`);
+                statusTimers.packing[timerId] = packingStartDate;
+            }
+        } catch (error) {
+            console.error(`[Packing Timer Error]: Piece ID ${piece.id} - ${error.message}`);
+        }
+
+        return fieldsArr;
+    }
+
+    function getShippingStatusTimer(piece) {
+        if ( piece.packing_date) {
+            return generateTimer({
+                piece,
+                startDateField: 'packing_date',
+                endDateField: 'shipping_date',
+                timerType: 'packing',
+            });
+        }
+        return [];
+    }
+
+    function getDeliveryStatusTimer(piece) {
+        if (piece.shipping_date) {
+            // If shipping is completed but delivery is not, start the timer
+            return generateTimer({
+                piece,
+                startDateField: 'shipping_date',
+                endDateField: 'delivery_date',
+                timerType: 'delivery',
+            });
+        }
+
+        return []; // Return an empty array if prerequisites are not met
+    }
+
+
+    // Generate Timer (Reusable Function)
+    function generateTimer({ piece, startDateField, fallbackStartDateField = [], endDateField, timerType }) {
+        const fieldsArr = [];
+
+        try {
+            const startDate = new Date(
+                piece[startDateField] || fallbackStartDateField.find((field) => piece[field])
+            );
+            const endDate = piece[endDateField] ? new Date(piece[endDateField]) : null;
+
+            if (isNaN(startDate.getTime())) {
+                throw new Error(`Invalid start date for ${timerType} timer`);
+            }
+
+            if (endDate) {
+                const timeDifference = endDate - startDate;
+                const timeString = formatTimeDifference(timeDifference);
+                fieldsArr.push(`<i class="text-primary" style="font-weight: bold;font-family:'Cambria Math'; "> ${timeString}</i> `);
+            } else {
+                const timerId = `${timerType}-timer-${piece.id} `;
+                fieldsArr.push(`<i id="${timerId}"></i>`);
+                statusTimers[timerType][timerId] = startDate;
+            }
+            // Another else for different color for example red if it takes more than 30 minutes
+        // else {
+        //         const timerId = `${timerType}-timer-${piece.id}`;
+        //
+        //         // Add the timer field with an initial green color
+        //         fieldsArr.push(`<i id="${timerId}" style="color: green;"></i>`);
+        //
+        //         // Store the timer start date
+        //         statusTimers[timerType][timerId] = startDate;
+        //
+        //         // Function to update the timer color dynamically
+        //         setInterval(() => {
+        //             const currentTime = new Date();
+        //             const elapsedTime = (currentTime - new Date(startDate)) / (1000 * 60); // Time in minutes
+        //
+        //             const timerElement = document.getElementById(timerId);
+        //             if (timerElement) {
+        //                 // Change color based on elapsed time
+        //                 if (elapsedTime > 30) {
+        //                     timerElement.style.color = 'red';
+        //                 } else {
+        //                     timerElement.style.color = 'green';
+        //                 }
+        //             }
+        //         }, 1000); // Check every second
+        } catch (error) {
+            console.error(`[${timerType} Timer Error]:`, error.message);
+        }
+
+        return fieldsArr;
+    }
+
+
     function getFetupStatus(piece) {
         let fieldsArr = [];
         if (piece.mark.is_fitup) {
