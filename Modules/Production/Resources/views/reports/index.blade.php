@@ -27,12 +27,16 @@
 {{--            <li role="presentation" class="nav-item">--}}
 {{--                <a data-toggle="tab" id="pieces_summary_tab" class="nav-link" role="tab" href="#pieces_summary" aria-expanded="false"> Pieces </a>--}}
 {{--            </li>--}}
+
             <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="pieces_summary_details_tab" class="nav-link" role="tab" href="#pieces_summary_details" aria-expanded="false"> Pieces Summary </a>
             </li>
+
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="technical_tab" class="nav-link" role="tab" href="#technical" aria-expanded="false"> Technical Report </a>
+            </li>
+
 {{--            <li role="presentation" class="nav-item">--}}
-{{--                <a data-toggle="tab" id="technical_tab" class="nav-link" role="tab" href="#technical" aria-expanded="false"> Technical Report </a>--}}
-{{--            </li>  <li role="presentation" class="nav-item">--}}
 {{--                <a data-toggle="tab" id="technical_all_jobs_tab" class="nav-link" role="tab" href="#technicalAllJobs" aria-expanded="false"> Technical All Jobs Report </a>--}}
 {{--            </li>--}}
 {{--            @endif--}}
