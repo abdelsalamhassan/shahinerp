@@ -105,77 +105,111 @@
     //     return [];
     // }
 
-
-
     // Get Fitup Timer
     function getFitupStatusTimer(piece) {
-        if (piece.mark.is_fitup === 1 && piece.preparation_qc_date && piece.preparation_qc_status_id === 1) {
-            return generateTimer({
-                piece,
-                startDateField: 'preparation_qc_date',
-                endDateField: 'fit_up_date',
-                timerType: 'fitup',
-            });
+        const fieldsArr = [];
+
+        if (piece.mark.is_fitup) {
+            if (piece.preparation_qc_date && piece.preparation_qc_status_id === 1) {
+                fieldsArr.push(
+                    generateTimer({
+                        piece,
+                        startDateField: 'preparation_qc_date',
+                        endDateField: 'fit_up_date',
+                        timerType: 'fitup',
+                    })
+                );
+            }
+        } else {
+            fieldsArr.push(
+                `<i class="fa fa-times-circle fa-2x text-danger" title="Fit-up is not required"></i>`
+            );
         }
-        return [];
+
+        return fieldsArr;
     }
 
     // Get Welding Timer
     function getWeldingStatusTimer(piece) {
-        if (piece.mark.is_fitup === 1 && piece.fit_up_qc_date && piece.fit_up_qc_status_id === 1) {
-            return generateTimer({
-                piece,
-                startDateField: 'fit_up_qc_date',
-                endDateField: 'welding_date',
-                timerType: 'welding',
-            });
+        const fieldsArr = [];
+
+        if (piece.mark.is_fitup) {
+            if (piece.fit_up_qc_date && piece.fit_up_qc_status_id === 1) {
+                fieldsArr.push(
+                    generateTimer({
+                        piece,
+                        startDateField: 'fit_up_qc_date',
+                        endDateField: 'welding_date',
+                        timerType: 'welding',
+                    })
+                );
+            }
+        } else {
+            fieldsArr.push(
+                `<i class="fa fa-times-circle fa-2x text-danger" title="Welding is not required"></i>`
+            );
         }
-        return [];
+
+        return fieldsArr;
     }
 
     // Get Painting Timer
     function getPaintingStatusTimer(piece) {
+
+
         const fieldsArr = [];
+        if(piece.mark.is_painted)
+        {
 
-        try {
-            // Check prerequisites for painting timer
-            if (
-                (piece.galvanize_receive_qc_date && piece.galvanize_receive_qc_status_id === 1) ||
-                (piece.welding_qc_date && piece.welding_qc_status_id === 1) ||
-                (piece.preparation_qc_date && piece.preparation_qc_status_id === 1 && !piece.mark.is_fitup && !piece.mark.is_galvanized)
-            ) {
-                const paintingStartDate =
-                    piece.galvanize_receive_qc_date || piece.welding_qc_date || piece.preparation_qc_date;
-                const paintingEndDate = new Date(piece.paint_date);
+            try {
+                // Check prerequisites for painting timer
+                if (
+                    (piece.galvanize_receive_qc_date && piece.galvanize_receive_qc_status_id === 1) ||
+                    (piece.welding_qc_date && piece.welding_qc_status_id === 1) ||
+                    (piece.preparation_qc_date && piece.preparation_qc_status_id === 1 && !piece.mark.is_fitup && !piece.mark.is_galvanized)
+                ) {
+                    const paintingStartDate =
+                        piece.galvanize_receive_qc_date || piece.welding_qc_date || piece.preparation_qc_date;
+                    const paintingEndDate = new Date(piece.paint_date);
 
-                const startDate = new Date(paintingStartDate);
+                    const startDate = new Date(paintingStartDate);
 
-                if (isNaN(startDate.getTime())) {
-                    throw new Error("Invalid date format for painting start");
+                    if (isNaN(startDate.getTime())) {
+                        throw new Error("Invalid date format for painting start");
+                    }
+
+                    if (piece.paint_date) {
+                        // If painting is completed, calculate and display the duration
+                        const timeDifference = paintingEndDate - startDate;
+
+                        const seconds = Math.floor((timeDifference / 1000) % 60);
+                        const minutes = Math.floor((timeDifference / 1000 / 60) % 60);
+                        const hours = Math.floor((timeDifference / 1000 / 60 / 60));
+
+                        const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        fieldsArr.push(`<i class="text-primary" style="font-weight: bold;font-family:'Cambria Math'; ">${timeString}</i>  `);
+                    } else {
+                        // If painting is not yet completed, set up a real-time timer
+                        const timerId = `painting-timer-${piece.id}`;
+                        fieldsArr.push(`<i id="${timerId}"></i>`);
+                        statusTimers.painting[timerId] = paintingStartDate; // Add to the global timer tracking
+                    }
                 }
-
-                if (piece.paint_date) {
-                    // If painting is completed, calculate and display the duration
-                    const timeDifference = paintingEndDate - startDate;
-
-                    const seconds = Math.floor((timeDifference / 1000) % 60);
-                    const minutes = Math.floor((timeDifference / 1000 / 60) % 60);
-                    const hours = Math.floor((timeDifference / 1000 / 60 / 60));
-
-                    const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-                    fieldsArr.push(`<i class="text-primary" style="font-weight: bold;font-family:'Cambria Math'; ">${timeString}</i>  `);
-                } else {
-                    // If painting is not yet completed, set up a real-time timer
-                    const timerId = `painting-timer-${piece.id}`;
-                    fieldsArr.push(`<i id="${timerId}"></i>`);
-                    statusTimers.painting[timerId] = paintingStartDate; // Add to the global timer tracking
-                }
+            } catch (error) {
+                console.error(error.message);
             }
-        } catch (error) {
-            console.error(error.message);
+
+            return fieldsArr;
+        }else
+        {
+            fieldsArr.push(
+                `<i class="fa fa-times-circle fa-2x text-danger" title="Painting is not required"></i>`
+            );
+            return fieldsArr;
+
         }
 
-        return fieldsArr;
+
     }
 
     function getPackingStatusTimer(piece) {
