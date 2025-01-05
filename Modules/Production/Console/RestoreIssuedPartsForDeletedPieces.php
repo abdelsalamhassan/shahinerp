@@ -42,7 +42,7 @@ class RestoreIssuedPartsForDeletedPieces extends Command
      * @return mixed
      */
 
-    // Command For PiecePart
+    //      Command For PiecePart
     /*public function handle()
     {
         $builder = PiecePart::with('preparedPart')->whereHas('piece', function ($q) {
@@ -73,7 +73,7 @@ class RestoreIssuedPartsForDeletedPieces extends Command
         }
     }*/
 
-    // Command For MarkPart
+    //     Command For MarkPart
    public function handle()
     {
         $markPartBuilder = MarkPart::onlyTrashed();
