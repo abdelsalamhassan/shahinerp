@@ -151,7 +151,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('/pieces/{id}', 'PiecesController@destroy')->name('pieces.delete');
 
     // In the future we will make separate page for every status and this route for preparation for test that
-//    Route::get('/preparationPieces', 'PiecesController@piecePreparationUpdate')->name('preparationPieces.preparation');
+    Route::get('preparationPieces', 'PiecesController@piecePreparationUpdate')->name('preparationPieces.preparation');
 
     /* Packing*/
     Route::get('/packing','PackingController@index')->name('packing.index');
