@@ -181,51 +181,51 @@
 			<li class="dropdown alert-drp">
 				<a href="#" class="dropdown-toggle" data-toggle="dropdown">
                     <i class="zmdi zmdi-notifications top-nav-icon"></i>
-                    @php
-                        $unreadNotificationsCount   = auth()->user()->unreadNotifications->count();
-                        $unreadNotifications        = auth()->user()->unreadNotifications;
+{{--                    @php--}}
+{{--                        $unreadNotificationsCount   = auth()->user()->unreadNotifications->count();--}}
+{{--                        $unreadNotifications        = auth()->user()->unreadNotifications;--}}
 
-                    @endphp
-                    @if($unreadNotificationsCount)
-                    <span class="top-nav-icon-badge" id="sys_user_notifications_count">
-                        {{$unreadNotificationsCount}}
-                    </span>
-                    @endif
+{{--                    @endphp--}}
+{{--                    @if($unreadNotificationsCount)--}}
+{{--                    <span class="top-nav-icon-badge" id="sys_user_notifications_count">--}}
+{{--                        {{$unreadNotificationsCount}}--}}
+{{--                    </span>--}}
+{{--                    @endif--}}
                 </a>
 				<ul  class="dropdown-menu alert-dropdown" data-dropdown-in="bounceIn" data-dropdown-out="bounceOut">
 					<li>
 						<div class="notification-box-head-wrap">
 							<span class="notification-box-head pull-left inline-block">notifications</span>
 
-                            @if($unreadNotificationsCount)
-							<a class="txt-danger pull-right clear-notifications inline-block lnk_read_all_sys_notifications" href="{{url('/management')}}/notifications/read"> clear all </a>
-                            @endif
+{{--                            @if($unreadNotificationsCount)--}}
+{{--							<a class="txt-danger pull-right clear-notifications inline-block lnk_read_all_sys_notifications" href="{{url('/management')}}/notifications/read"> clear all </a>--}}
+{{--                            @endif--}}
 							<div class="clearfix"></div>
 							<hr class="light-grey-hr ma-0"/>
 						</div>
 					</li>
 					<li>
 						<div class="streamline message-nicescroll-bar" id="sys_user_notifications">
-                            @foreach($unreadNotifications as $notification)
-                                    <div class="sl-item">
-                                        <a href="{{url('/management')}}/notifications/{{$notification->id}}/read">
-                                            <div class="icon bg-green">
-                                                <i class="zmdi zmdi-flag"></i>
-                                            </div>
-                                            <div class="sl-content">
-												<span class="inline-block capitalize-font  pull-left truncate head-notifications">
-												{{$notification->data['title']}}
-                                                </span>
-                                                <span class="inline-block font-11  pull-right notifications-time" style="direction: ltr;">{{$notification->created_at}}</span>
-                                                <div class="clearfix"></div>
-                                                <p class="truncate" style="white-space: nowrap;direction: ltr !important;">{{$notification->data['body']}}</p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                @if($loop->iteration < $unreadNotificationsCount || $unreadNotificationsCount < 4)
-                                    <hr class="light-grey-hr ma-0"/>
-                                @endif
-                            @endforeach
+{{--                            @foreach($unreadNotifications as $notification)--}}
+{{--                                    <div class="sl-item">--}}
+{{--                                        <a href="{{url('/management')}}/notifications/{{$notification->id}}/read">--}}
+{{--                                            <div class="icon bg-green">--}}
+{{--                                                <i class="zmdi zmdi-flag"></i>--}}
+{{--                                            </div>--}}
+{{--                                            <div class="sl-content">--}}
+{{--												<span class="inline-block capitalize-font  pull-left truncate head-notifications">--}}
+{{--												{{$notification->data['title']}}--}}
+{{--                                                </span>--}}
+{{--                                                <span class="inline-block font-11  pull-right notifications-time" style="direction: ltr;">{{$notification->created_at}}</span>--}}
+{{--                                                <div class="clearfix"></div>--}}
+{{--                                                <p class="truncate" style="white-space: nowrap;direction: ltr !important;">{{$notification->data['body']}}</p>--}}
+{{--                                            </div>--}}
+{{--                                        </a>--}}
+{{--                                    </div>--}}
+{{--                                @if($loop->iteration < $unreadNotificationsCount || $unreadNotificationsCount < 4)--}}
+{{--                                    <hr class="light-grey-hr ma-0"/>--}}
+{{--                                @endif--}}
+{{--                            @endforeach--}}
 							<!--<div class="sl-item">
 								<a href="javascript:void(0)">
 									<div class="icon bg-yellow">

@@ -231,6 +231,24 @@
                     $('table#pieces_table').unblock();
                 }
             }).DataTable({
+                // dom: 'Blfrtip',
+                // buttons: [
+                //     {
+                //         extend: 'excelHtml5',
+                //         text: '<i class="fa fa-file-excel-o"></i>',
+                //         titleAttr: 'Excel',
+                //         exportOptions: {
+                //             columns: ':visible',  // Export only visible columns
+                //             format: {
+                //                 body: function (data, row, column, node) {
+                //                     // Use a temporary div to strip the HTML and get plain text
+                //                     return $(node).text().trim();
+                //                 }
+                //             }
+                //         }
+                //     }
+                // ],
+
                 stateSave: true,
                 lengthMenu: [[10, 25, 50, 100, 200, 500], [10, 25, 50, 100, 200, 500]],
                 processing: false,
@@ -293,7 +311,7 @@
                     // },
                     {
                         render: function (data, type, row) {
-                            return getFetupStatus(row)[0];
+                            return getFetupStatus(row)[0]|| '';
                         },
                         searchable: false,
                         orderable: false
