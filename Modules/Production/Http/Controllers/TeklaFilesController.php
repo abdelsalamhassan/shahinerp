@@ -340,6 +340,11 @@ class TeklaFilesController extends Controller
                         $bool_new_revision = true;
                         $changes['is_fitup'] = 1;
                     }
+                    // NEW CONDITION: Check and update the weight field
+                    if ($old_mark->weight != $mark->weight) {
+                        $old_mark->weight = $mark->weight;
+                        $bool_new_revision = true;
+                    }
                     if($old_mark->pieces_count!=$mark->pieces_count){
                         $bool_new_revision = true;
                         $new_revision_number = (!$bool_no_revision)?$old_mark->revision + 1:$old_mark->revision;
