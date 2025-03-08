@@ -145,7 +145,7 @@ class JobsController extends Controller
      * @param int $id
      * @return JsonResponse
      */
-    public function update(JobRequest $request)//, Job $job)
+    public function update(JobRequest $request)//, ScsJob $job)
     {
         if (!Auth::user()->hasPermission('Jobs', 'Update')) {
             abort(403);
@@ -169,7 +169,7 @@ class JobsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('Job has been updated successfully'),
+                    'message'   => __('ScsJob has been updated successfully'),
                 ],200);
             }else{
                 return response()->json([
@@ -208,7 +208,7 @@ class JobsController extends Controller
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => __('production::production.Cannot delete Job with existing zones'),
+                    'message'   => __('production::production.Cannot delete ScsJob with existing zones'),
                 ],500);
             }
             if($job->delete())

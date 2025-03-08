@@ -469,7 +469,7 @@
                     {
                         extend: 'print',
                         title: '<h3 class="panel-title txt-dark" style="direction: ltr !important;">' +
-                            '<span class="text-danger bolder">  Job: {{$delivery->job->contract->Name}} @if ($total_delivery_pieces_weight) -- Total Pieces Weight: {{$total_delivery_pieces_weight}}@endif</span></h3>',
+                            '<span class="text-danger bolder">  ScsJob: {{$delivery->job->contract->Name}} @if ($total_delivery_pieces_weight) -- Total Pieces Weight: {{$total_delivery_pieces_weight}}@endif</span></h3>',
                         customize: function (win) {
                             $(win.document.body).find('h3').css('text-align', 'center');
                         }

@@ -455,7 +455,7 @@ class PieceMarksController extends Controller
                     'success' => false,
                     'status' => 500,
                     'errors' => ['فشلت عملية الإضافة'],
-                    'message' => __('Piece Mark Does Not Exist In This Building or Zones Or Job'),
+                    'message' => __('Piece Mark Does Not Exist In This Building or Zones Or ScsJob'),
                 ], 500);
             }
 

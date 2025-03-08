@@ -54,7 +54,7 @@
 		0: { name: 'id', title: 'ID', width: 80, type: 'number' },
 		1: { name: 'firstName', title: 'First Name', sorted: true, direction: 'ASC' },
 		2: { name: 'lastName', title: 'Last Name', hide: 'phone' },
-		3: { name: 'jobTitle', title: 'Job Title', hide: 'phone', maxWidth: 200, ellipsis: true },
+		3: { name: 'jobTitle', title: 'ScsJob Title', hide: 'phone', maxWidth: 200, ellipsis: true },
 		4: { name: 'started', title: 'Started', hide: 'phone tablet' },
 		5: { name: 'dob', title: 'DOB', hide: 'phone tablet' }
 	};

@@ -21,7 +21,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read') && !Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Read') && !Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Create')) {
             abort(403);
         }
         $cards = MaintenanceJobOrder::with(['user', 'receivedBy', 'works', 'issueOrder', 'location'])->latest()->get();
@@ -41,7 +41,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -86,7 +86,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function show(MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Read')) {
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.jobOrderDetails');
@@ -112,7 +112,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function edit(MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Update')) {
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.editJobOrder');
@@ -131,7 +131,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function update(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Update')) {
             abort(403);
         }
         $request->validate([
@@ -140,7 +140,7 @@ class MaintenanceJobOrdersController extends Controller
         ]);
 
         if ($card->is_closed) {
-            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed ScsJob Order']);
         }
 
         $OpenCard = MaintenanceJobOrder::where([
@@ -154,7 +154,7 @@ class MaintenanceJobOrdersController extends Controller
         $storeIssues = $card->issues()->with(['user'])->latest()->get();
         $workers = $card->works()->with(['user'])->latest()->get();
         if (count($storeIssues) || count($workers)) {
-            return back()->withErrors(['error_msg' => 'Cannot edit Job Order with issues or services']);
+            return back()->withErrors(['error_msg' => 'Cannot edit ScsJob Order with issues or services']);
         }
         $card->location_id = $request->location_id;
 
@@ -176,7 +176,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function saveJobOrder(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -187,7 +187,7 @@ class MaintenanceJobOrdersController extends Controller
         ]);
 
         if ($card->is_closed) {
-            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed ScsJob Order']);
         }
         $card->job_order_problem = $request->job_order_problem;
         $card->inspection_before_work = $request->inspection_before_work;
@@ -203,7 +203,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function addJobOrderWork(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -219,7 +219,7 @@ class MaintenanceJobOrdersController extends Controller
         }
 
         if ($card->is_closed) {
-            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed ScsJob Order']);
         }
         if (0 >= ($request->work_hours + $request->work_minutes)) {
             return back()->withErrors(['error_msg' => 'Invalid work time']);
@@ -268,15 +268,15 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function destroy(MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Delete')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Delete')) {
             abort(403);
         }
         if ($card->is_closed) {
-            return back()->withErrors(['error_msg' => 'Cannot delete a closed Job Order']);
+            return back()->withErrors(['error_msg' => 'Cannot delete a closed ScsJob Order']);
         } else {
             $issues = $card->issueOrder;
             if (count($issues)) {
-                return back()->withErrors(['error_msg' => 'Cannot delete Job Order with issues or services']);
+                return back()->withErrors(['error_msg' => 'Cannot delete ScsJob Order with issues or services']);
             } else {
                 if ($card->delete()) {
                     return back()->with('success_msg', 'تمت عملية حذف أمر العمل بنجاح');
@@ -289,13 +289,13 @@ class MaintenanceJobOrdersController extends Controller
 
     public function deleteJobWork(JobOrderWork $work)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Update')) {
             abort(403);
         }
         if ($work->type == 'maintenanceJO') {
             $jobOrder = MaintenanceJobOrder::findOrFail($work->type_id);
             if ($jobOrder->is_closed) {
-                return back()->withErrors(['error_msg' => 'Job Order is closed']);
+                return back()->withErrors(['error_msg' => 'ScsJob Order is closed']);
             } else {
                 if ($work->delete()) {
                     return back()->with('success_msg', 'تمت عملية حذف العمل بنجاح');
@@ -308,7 +308,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function closeJobOrder(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -342,7 +342,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function downloadJobOrderAttachment(MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Read')) {
             abort(403);
         }
 
@@ -351,7 +351,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function uploadJobOrderAttachment(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Update')) {
             abort(403);
         }
         $request->validate([
@@ -384,12 +384,12 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function printJobOrder(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance ScsJob Orders', 'Read')) {
             abort(403);
         }
         $reportTitle = 'أمر العمل';
         $storeName = 'مستودع الصيانة';
-        $reportTitle_en = 'Job Order';
+        $reportTitle_en = 'ScsJob Order';
         $storeName_en = 'Maintenance Store';
         $storeIssues = $card->issueOrder ? $card->issueOrder->issues->load(['item']) : [];
         $serviceIssues = $card->issueOrder ? $card->issueOrder->serviceIssues->load(['service']) : [];

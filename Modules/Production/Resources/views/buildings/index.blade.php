@@ -28,7 +28,7 @@
                                         <th>ID</th>
                                         <th>{{__('production::production.Building')}}</th>
                                         <th>{{__('production::production.Zone')}}</th>
-                                        <th>{{__('production::production.Job')}}</th>
+                                        <th>{{__('production::production.ScsJob')}}</th>
                                         <th>{{__('production::production.Created By')}}</th>
                                         <th>{{__('production::production.Created At')}}</th>
                                         <th>{{__('production::production.Options')}}</th>
@@ -71,7 +71,7 @@
                   value="0">
                   <div class="row">
                     <div style="width: 500px !important;"  class="form-group col-sm-4">
-                        <label class="control-label mb-10 text-left">{{__('production::production.Select Job')}}</label>
+                        <label class="control-label mb-10 text-left">{{__('production::production.Select ScsJob')}}</label>
                         <select  class="optional" required name="job_id" id="job_id" required style="width: 100% !important;">
                             <option value=""></option>
                         @foreach ($jobs as $item)

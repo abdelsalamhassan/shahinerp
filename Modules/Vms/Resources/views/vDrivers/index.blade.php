@@ -25,7 +25,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Id</th>
-                                            <th>{{__('vms::vehicle.Job Number')}}</th>
+                                            <th>{{__('vms::vehicle.ScsJob Number')}}</th>
                                             <th>{{__('vms::vehicle.Driver Name - Arabic')}}</th>
                                             <th>{{__('vms::vehicle.Driver Name - English')}}</th>
                                             <th>{{__('vms::vehicle.Identity Number')}}</th>
@@ -69,7 +69,7 @@
                   @csrf
                   <input type="hidden" name="vehicleDriversId" id="vehicleDriversId" class="form-control" value="0">
                 <div class="form-group">
-                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.Job Number')}}</label>
+                    <label for="recipient-name" class="col-form-label">{{__('vms::vehicle.ScsJob Number')}}</label>
                     <input type="text"  name="employee_id" id="employee_id" class="form-control"  value=""/>
                 </div>
                 <div class="form-group">

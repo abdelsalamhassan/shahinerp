@@ -177,7 +177,7 @@ class PreparedPartsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Total Entered Quantity Is More Than Job Requirements',
+                'message'   => 'Total Entered Quantity Is More Than ScsJob Requirements',
             ],500);
         }
         try{
@@ -289,7 +289,7 @@ class PreparedPartsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['فشلت عملية الاضافه'],
-                'message'   => 'Total Entered Quantity Is More Than Job Requirements',
+                'message'   => 'Total Entered Quantity Is More Than ScsJob Requirements',
             ],500);
         }
         $part->job_id       = $buildingPart->building->zone->job_id;

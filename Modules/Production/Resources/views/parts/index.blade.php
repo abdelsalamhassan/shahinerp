@@ -79,7 +79,7 @@
                         <div class="form-body" >
                             <div class="row">
                                 <div class="form-group col-md-4">
-                                    <label class="control-label mb-10 text-left">{{__('production::production.Job Number')}}</label>
+                                    <label class="control-label mb-10 text-left">{{__('production::production.ScsJob Number')}}</label>
                                     <select name="job_id" id="job_id" class="optional" required style="width: 40% !important;">
                                         <option value=""></option>
                                         @forelse($jobs as $job)

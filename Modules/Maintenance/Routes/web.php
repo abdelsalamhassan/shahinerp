@@ -191,7 +191,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     Route::post('/service_report', 'MaintenanceReportsController@serviceReport');
 
-    /* Job Order */
+    /* ScsJob Order */
     Route::get('JobOrders', 'MaintenanceJobOrdersController@index');
     Route::post('JobOrders', 'MaintenanceJobOrdersController@store');
     Route::get('JobOrders/{card}', 'MaintenanceJobOrdersController@show');

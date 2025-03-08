@@ -285,7 +285,7 @@
 {{--                                            @csrf--}}
 {{--                                            <div class="row">--}}
 {{--                                                <div class="form-group col-md-3">--}}
-{{--                                                    <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>--}}
+{{--                                                    <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>--}}
 {{--                                                    <select name="job_id" id="job_id" class="optional" required>--}}
 {{--                                                        <option value=""></option>--}}
 {{--                                                        @forelse($jobs as $job)--}}
@@ -393,7 +393,7 @@
                                             @csrf
                                             <div class="row">
                                                 <div class="form-group col-md-3">
-                                                    <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                    <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
                                                     <select name="job_id" id="job_id" class="optional" required>
                                                         <option value=""></option>
                                                         @forelse($jobs as $job)
@@ -504,7 +504,7 @@
                                             @csrf
 <!--                                            <div class="row">
                                                 <div class="form-group col-md-3">
-                                                    <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                    <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
                                                     <select name="job_id" id="job_id" class="optional" required>
                                                         <option value=""></option>
                                                         @forelse($jobs as $job)

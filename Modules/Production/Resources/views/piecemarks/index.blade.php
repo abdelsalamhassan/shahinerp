@@ -29,7 +29,7 @@
                                 <div class="form-body">
                                     <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
                                             <select name="filter_job_id" id="filter_job_id" class="optional" required>
                                                 <option value=""></option>
                                                 @forelse($jobs as $job)
@@ -135,7 +135,7 @@
                                                     <input type="hidden" name="pieceMark_id" id="pieceMark_id" class="form-control">
 
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                        <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
                                                         <select name="job_id" id="job_id" class="optional" required>
                                                             <option value=""></option>
                                                             @forelse($jobs as $job)
@@ -299,7 +299,7 @@
                                                 <div class="row">
                                                     <input type="hidden" name="pieceMarkDrawing_id" id="pieceMarkDrawing_id" class="form-control">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                        <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
                                                         <select name="drawing_job_id" id="drawing_job_id" class="optional" required>
                                                             <option value=""></option>
                                                             @forelse($jobs as $job)

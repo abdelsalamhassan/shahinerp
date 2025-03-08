@@ -160,7 +160,7 @@
     </div>
     <!-- /DataTable Row -->
 
-    <!-- Job Order Attachments Modal -->
+    <!-- ScsJob Order Attachments Modal -->
     <div id="job_order_attachment_modal" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
@@ -202,7 +202,7 @@
             </div>
         </div>
     </div>
-    <!-- /Job Order Attachment Modal -->
+    <!-- /ScsJob Order Attachment Modal -->
 @endsection
 
 

@@ -64,7 +64,7 @@
                                                 </thead>
                                                 <tbody>
                                                     <tr>
-                                                        <th class="bg-primary txt-light">{{__('Job Number')}}</th>
+                                                        <th class="bg-primary txt-light">{{__('ScsJob Number')}}</th>
                                                         <td id="td_job_number"></td>
                                                     </tr>
                                                     <tr>
