@@ -38,7 +38,7 @@
                                     <div class="form-body">
                                         <div class="row">
                                             <div class="form-group col-md-2">
-                                                <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
+                                                <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
                                                 <select name="filter_job_id" id="filter_job_id" class="optional" required>
                                                     <option value=""></option>
                                                     @forelse($jobs as $job)
@@ -85,7 +85,7 @@
                                             <tr>
                                                 <th>#</th>
                                                 <th>id</th>
-                                                <th>{{__('production::production.ScsJob No.')}}</th>
+                                                <th>{{__('production::production.Job No.')}}</th>
                                                 <th>{{__('Zone')}}</th>
                                                 <th>{{__('Building')}}</th>
                                                 <th>{{__('Part Name')}}</th>
@@ -116,7 +116,7 @@
                                     <div class="form-body">
                                         <div class="row">
                                             <div class="form-group col-md-2">
-                                                <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
+                                                <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
                                                 <select name="sfilter_job_id" id="sfilter_job_id" class="optional" required>
                                                     <option value=""></option>
                                                     @forelse($jobs as $job)
@@ -162,7 +162,7 @@
                                             <thead class="bg-primary txt-light">
                                             <tr>
                                                 <th>#</th>
-                                                <th>{{__('production::production.ScsJob No.')}}</th>
+                                                <th>{{__('production::production.Job No.')}}</th>
                                                 <th>{{__('Zone')}}</th>
                                                 <th>{{__('Building')}}</th>
                                                 <th>{{__('Part Name')}}</th>
@@ -217,7 +217,7 @@
                   <div class="form-body" >
                     <div class="row">
                         <div class="form-group col-md-12">
-                            <label class="control-label mb-10 text-left">{{__('production::production.ScsJob Number')}}</label>
+                            <label class="control-label mb-10 text-left">{{__('production::production.Job Number')}}</label>
                             <select name="job_id" id="job_id" class="optional" required>
                                 <option value=""></option>
                                 @forelse($jobs as $job)

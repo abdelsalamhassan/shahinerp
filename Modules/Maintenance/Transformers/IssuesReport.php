@@ -26,7 +26,7 @@ class IssuesReport extends Resource
             "Issue Number"       => $this->issue_number,
             "alpha Code"         => $this->item->alpha_code,
             "Added By"           => $this->issueOrder->user->name,
-            "Issue Type"         => $this->issueOrder->type == 'maintenancejobOrder'?  'Maintenance ScsJob Order' : (  $this->issueOrder->type == 'maintenanceRequest' ? 'Maintenance Request': 'Maintenance Daily'),
+            "Issue Type"         => $this->issueOrder->type == 'maintenancejobOrder'?  'Maintenance Job Order' : (  $this->issueOrder->type == 'maintenanceRequest' ? 'Maintenance Request': 'Maintenance Daily'),
         ];
     }
 }

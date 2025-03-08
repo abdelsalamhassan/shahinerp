@@ -113,7 +113,7 @@ class TeklaFilesController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['بيانات المشروع غير متطابقة'],
-                'message'   => __('production::production.ScsJob Number Mismatch'),
+                'message'   => __('production::production.Job Number Mismatch'),
             ],500);
         }
         $bool_no_revision = $request->check_no_revision;

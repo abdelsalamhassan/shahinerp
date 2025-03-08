@@ -34,7 +34,7 @@
                             <td></td>
                             <th class="bg-primary txt-light">{{__('zone')}}</th>
                             <td></td>
-                            <th class="bg-primary txt-light">{{__('ScsJob')}}</th>
+                            <th class="bg-primary txt-light">{{__('Job')}}</th>
                             <td></td>
                         </tr>
                         </tbody>
@@ -121,7 +121,7 @@
                                     <input name="revision_num" id="revision_num" type="number" min="0"  step="1" class="form-control input-sm" value="{{ old('revision_num')?:0}}" required>
                                 </div>
                                 <div class="form-group col-md-4">
-                                    <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
+                                    <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
                                     <select name="job_id" id="sp_job_id" class="optional" required>
                                         <option value=""></option>
                                         @forelse($jobs as $job)

@@ -10,7 +10,7 @@
                     </div>
                     <div style="text-align:{{($lang=='ar'? 'left' : 'right')}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobModal">
-                            <span> {{__('production::production.Add ScsJob')}}&nbsp;&nbsp;<i class="fa fa-plus"></i></span>
+                            <span> {{__('production::production.Add Job')}}&nbsp;&nbsp;<i class="fa fa-plus"></i></span>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -26,7 +26,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>id</th>
-                                        <th>{{__('production::production.ScsJob Name')}}</th>
+                                        <th>{{__('production::production.Job Name')}}</th>
                                         <th>{{__('production::production.Customer Name')}}</th>
                                         <th>{{__('Notes')}}</th>
                                         <th>{{__('production::production.Created by')}}</th>
@@ -54,7 +54,7 @@
                 <table style="width:100%">
                     <tr>
                         <td>
-                            <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Add ScsJob')}}</h5>
+                            <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Add Job')}}</h5>
                         </td>
                         <td>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close" >

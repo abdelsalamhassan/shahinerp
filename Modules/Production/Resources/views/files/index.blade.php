@@ -35,7 +35,7 @@
                                         <th>#</th>
                                         <th>id</th>
                                         <th>{{__('production::production.File Name')}}</th>
-                                        <th>{{__('production::production.ScsJob No.')}}</th>
+                                        <th>{{__('production::production.Job No.')}}</th>
                                         <th>{{__('production::production.Zone')}}</th>
                                         <th>{{__('production::production.Building')}}</th>
                                         <th>{{__('production::production.Import Status')}}</th>
@@ -78,7 +78,7 @@
                             <div class="row">
                                 <div class="form-group col-md-4">
                                     <label
-                                        class="control-label mb-10 text-left">{{__('production::production.ScsJob Number')}}</label>
+                                        class="control-label mb-10 text-left">{{__('production::production.Job Number')}}</label>
                                     <select name="contract_id" id="contract_id" class="optional" required>
                                         <option value=""></option>
                                         @forelse($strumisContracts as $contract)

@@ -20,9 +20,9 @@ class JobOrdersReport extends Resource
             'Service Location'  => $this->vehicle->serviceLocation->vehicle_service_location_ar,
             'Driver Name'       => $this->driver->employee_name_ar,
             'Total Amount'      => $this->total_amount,
-            'ScsJob Order Number'  => $this->job_order_number,
-            'ScsJob Order Status'  => ($this->is_closed)?'Closed':'Open',
-            'ScsJob Order Date'    => $this->job_order_date
+            'Job Order Number'  => $this->job_order_number,
+            'Job Order Status'  => ($this->is_closed)?'Closed':'Open',
+            'Job Order Date'    => $this->job_order_date
         ];
     }
 }

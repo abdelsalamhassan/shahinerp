@@ -478,7 +478,7 @@
                 }
             });
 
-            // Save ScsJob Order Problem
+            // Save Job Order Problem
             $('button#jobOrderProblemSave').click(function(e){
             e.preventDefault();
             let txt = $("textarea[name = 'job_order_problem']").val();
@@ -673,7 +673,7 @@
            order: [[1, "desc"]]
        });
 
-            // Save ScsJob Data
+            // Save Job Data
             $('form#addHumanWork').submit(function(e){
             e.preventDefault();
             //let storeItemId = parseInt($('input#storeItemId').val());

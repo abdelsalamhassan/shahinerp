@@ -69,7 +69,7 @@ return [
     'Classification'                    => 'التصنيف',
     'vehicle_plate'                     => 'رقم اللوحه',
     'manufacturing_year'                => 'سنه الصنع',
-    'vehicle_weight(Kg)'                => 'وزن المركبة(كجم)' ,
+    'vehicle_weight(Kg)'                => 'وزن المركبة(كجم)' ,     
     'inspection_end'                    => 'انتهاء الفحص',
     'Current_driver'                    => 'السائق الحالي',
     'owner'                             => 'المالك',
@@ -88,9 +88,9 @@ return [
     'number_keys'                       => 'عدد المفاتيح',
     'add_key'                           => 'اضافه مفتاح',
     'key_type'                          => 'نوع المفاتيح',
-    'Vehicle_authorizations'            => 'التفاويض على المركبة',
+    'Vehicle_authorizations'            => 'التفاويض على المركبة',   
     'Modifying_the_vehicle_value'       => 'تعديل قيمة المركبة',
-
+                       
 
 
 
@@ -496,7 +496,7 @@ return [
 
 
 ////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////// Vehicle Maintenance ScsJob Orders //////////////////////////////
+////////////////////////// Vehicle Maintenance Job Orders //////////////////////////////
 'vehicle_data'  => 'بيانات المركبة',
 'plate_number'  => 'رقم لوحة السيارة',
 'driver_name'   => 'إسم السائق',
@@ -511,11 +511,11 @@ return [
 'inspection_before_work'     => 'نتيجة الفحص والمعاينة',
 'work_performed'     => 'العمل المنجز',
 'inspection_after_work'     => 'الفحص والمعاينة النهائية',
-'Add ScsJob Order' => 'اضافه امر عمل',
+'Add Job Order' => 'اضافه امر عمل',
 'Final examination and inspection' => 'الفحص والمعاينه النهائيه',
 'Work Performed' => 'العمل المنجز',
 'Add Spare Parts and Services' => 'إضافة قطع الغيار والخدمات',
-'ScsJob order details' => 'تفاصيل أمر العمل',
+'Job order details' => 'تفاصيل أمر العمل',
 'purchase_invoice_number' => 'رقم فاتورة الشراء',
 'maintenance_component'  => 'عنصر الصيانة',
 'total'         => 'الاجمالى',
@@ -621,7 +621,7 @@ return [
 'Identity Number'          => 'رقم الهوية - الإقامة',
 'Driver Name - Arabic'     => 'إسم السائق - عربى',
 'Driver Name - English'    => 'إسم السائق - إنجليزي',
-'ScsJob Number'               => 'الرقم الوظيفى',
+'Job Number'               => 'الرقم الوظيفى',
 'Vehicles Drivers'         => 'سائقى المركبات',
 'This Driver Not Found'         => 'السائق غير موجود',
 'Can not delete used vehicle driver' => 'لا يمكنك حذف هذا السائق',

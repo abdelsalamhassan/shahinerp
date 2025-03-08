@@ -2,7 +2,7 @@
     @csrf
     <div class="row">
         <div class="form-group col-sm-4">
-            <label class="control-label mb-10 text-left">{{__('Select ScsJob')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Select Job')}}</label>
             <select  class="select2" required name="job_id" id="job_id">
             @foreach ($jobs as $item)
                 <option value="{{$item->id}}">{{$item->contract->Name}}</option>

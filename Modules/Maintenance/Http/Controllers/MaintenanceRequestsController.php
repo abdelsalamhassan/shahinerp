@@ -450,7 +450,7 @@ class MaintenanceRequestsController extends Controller
         ]);
 
         if ($maintenanceRequest->is_closed) {
-            return back()->withInput($request->input())->withErrors(['error_msg' => 'Cannot edit a closed ScsJob Order']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
         }
         if (0 >= ($request->work_hours + $request->work_minutes)) {
             return back()->withErrors(['error_msg' => 'Invalid work time']);
@@ -500,7 +500,7 @@ class MaintenanceRequestsController extends Controller
         if ($work->type == 'maintenanceMR') {
             $jobOrder = MaintenanceRequest::findOrFail($work->type_id);
             if ($jobOrder->is_finished) {
-                return back()->withErrors(['error_msg' => 'ScsJob Order is Finished You Can Not Change Anything Now']);
+                return back()->withErrors(['error_msg' => 'Job Order is Finished You Can Not Change Anything Now']);
             } else {
                 if ($work->delete()) {
                     return back()->with('success_msg', 'تمت عملية الحذف  بنجاح');

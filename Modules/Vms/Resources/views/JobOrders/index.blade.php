@@ -15,7 +15,7 @@
                     </div>
                     <div style="text-align:{{($lang=='ar')?'left':'right'}};">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobOrderModal" >
-                             <span>{{__('vms::vehicle.Add ScsJob Order')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
+                             <span>{{__('vms::vehicle.Add Job Order')}}</span>&nbsp;&nbsp;<i class="fa fa-plus"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -54,7 +54,7 @@
     </div>
     <!-- /DataTable Row -->
 
-    <!-- ScsJob Order Attachments Modal -->
+    <!-- Job Order Attachments Modal -->
     <div id="job_order_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
@@ -95,7 +95,7 @@
             </div>
         </div>
     </div>
-    <!-- /ScsJob Order Attachment Modal -->
+    <!-- /Job Order Attachment Modal -->
 
     <div class="modal fade" id="jobOrderModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">

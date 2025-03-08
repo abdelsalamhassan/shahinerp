@@ -94,7 +94,7 @@
                         <td class="tbl_td">
                             @if($issue->issueOrder)
                                 @if($issue->issueOrder->type == 'maintenancejobOrder')
-                                    {{ 'Maintenance ScsJob Order'}}<br/>
+                                    {{ 'Maintenance Job Order'}}<br/>
                                 @elseif($issue->issueOrder->type == 'maintenanceRequest')
                                     {{ 'Maintenance Request'}} <br/>
                                 @else

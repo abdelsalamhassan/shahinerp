@@ -4,7 +4,7 @@
     'Delivering'            => 'التسليم',
     'deliveries'            => 'التسليمات',
     'delivering'            => 'التسليم',
-    'ScsJob Number'            => 'رقم المشروع',
+    'Job Number'            => 'رقم المشروع',
     'Vechile plate No.'      => 'رقم لوحه العربيه',
     'Driver Name'           => 'اسم السائق',
     'Delivery Note Number'  => 'رقم التسليم',
@@ -36,8 +36,8 @@
     'Open'                  => 'تحت الانشاء',
     'Edit Arrival'          => 'تعديل الوصول',
     'All Jobs'              => 'المشروعات',
-    'Add ScsJob'               => 'اضف مشروع',
-    'ScsJob Name'              => 'اسم المشروع',
+    'Add Job'               => 'اضف مشروع',
+    'Job Name'              => 'اسم المشروع',
     'Customer Name'         => 'اسم العميل',
     'Select Project'        => 'اختر المشروع',
 
@@ -47,7 +47,7 @@
     'Add Building'                    => 'اضف المبنى',
     'Insert New Building'             => 'ادخل المبنى الجديد',
     'Building Name'                   => 'اسم المبنى',
-    'ScsJob'                             => 'المشروع',
+    'Job'                             => 'المشروع',
     'Zone'                            => 'المنطقه',
     'Building'                        => 'المبنى',
     'Cannot_readd_removed_building'   => 'لا يمكن اعاده مبنى تمت حذفه يرجى الاتصال بمسؤول النظام',
@@ -64,7 +64,7 @@
      'Select Building'       => 'اختر المبنى',
      'Show'                  => 'اعرض',
      'Items of delivery'     => 'القطعه المسلمه',
-     'for ScsJob'               => 'للمشروع',
+     'for Job'               => 'للمشروع',
 
 
     //table of pieces
@@ -78,7 +78,7 @@
     'Save Deliveries'       => 'حفظ التسليم',
 
     //edit deliveries
-    'Select ScsJob'            => 'اختر المشروع',
+    'Select Job'            => 'اختر المشروع',
     'Select Vechile'        => 'اختر المركبه',
     'Select Driver'         => 'اختر السائق',
     'Edit Delivery'         => 'تعديل عمليه التسليم',
@@ -218,7 +218,7 @@
       //////////////// Jobs ///////////////////////////////////////////////////////////////
       'Cannot re add a removed job, kindly contact system admin'     => 'لا يمكن اعادة اضافة مشروع تم حذفة بالفعل',
       'You have no changes to be applied to job'        => 'لم تقم بأى تعديل على المشروع',
-      'Cannot delete ScsJob with existing zones'        => 'لا يمكن حذف مشروع مرتبط بمناطق مستخدمة',
+      'Cannot delete Job with existing zones'        => 'لا يمكن حذف مشروع مرتبط بمناطق مستخدمة',
       'deleted job not found'        => 'لا يوجد مشروع تم حذفه من قبل',
       'deleted job has been restored successfully'        => 'تم ارجاع المشروع الذى تم حذفه بنجاح',
       'failed to restore deleted job'        => 'فشلت عملية اعاده المشروع الذى تم حذفه',
@@ -231,7 +231,7 @@
       'adding_new_zone' => 'اضافة منطقه جديده',
       'edit_zone'       => 'تغيير المنطقه',
       'cannot re add a removed zone, kindly contact system admin'  => 'لا يمكن اعادة اضافة منطقة محذوفة من قبل,الرجاء التواصل مع نظام الادمن',
-      'you already added this zone before, for this ScsJob'       => 'تم اضافة هذة المنطقة الى المشروع من قبل',
+      'you already added this zone before, for this Job'       => 'تم اضافة هذة المنطقة الى المشروع من قبل',
       'you have no changes to be applied to zone'       => 'لم تقم بعمل أى تغييرات على المنطقة',
       'you already added this zone before'            => 'تم اضافة هذة المنطقة من قبل',
       'zone not Found'                                => 'هذه المنطقة غير موجودة',
@@ -303,7 +303,7 @@
       'Quantity'             => 'الكميه',
       'Grade'                => 'الدرجه',
       'Remaining'            => 'المتبقى',
-      'ScsJob No.'              => 'رقم المشروع',
+      'Job No.'              => 'رقم المشروع',
       'Prepared Materials'   => 'المواد الجاهزه',
       'Save Material'        => 'حفظ الماده',
 
@@ -316,7 +316,7 @@
       'AMI Assembly List Files' => 'قائمه بملفات المشروع',
       'Imported_files'          => 'الملفات الموردة',
       'Wrong Structure, empty File, multiple sheets or file error found' => 'بنية خاطئة أو ملف فارغ أو أوراق متعددة أو خطأ في الملف',
-      'ScsJob Number Mismatch'     => 'رقم المشروع غير متطابق',
+      'Job Number Mismatch'     => 'رقم المشروع غير متطابق',
 
 
 
@@ -389,7 +389,7 @@
       'add_new_part' => 'اضف قطعه جديده',
 
 
-      //ScsJob
+      //Job
       'Deleted job not found'                      => 'المشروع المحذوف غير موجود',
       'Deleted job has been restored successfully' => 'تم استعاده المشروع الذى تم حذفه',
       'Failed to restore deleted job'              => 'فشل استعاده المشروع الذى تم حذفه',

@@ -21,7 +21,7 @@
                             <div class="form-body">
                                 <div class="row">
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
+                                        <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
                                         <select name="job_id" id="job_id" class="optional" required>
                                             <option value=""></option>
                                             @forelse($jobs as $job)
@@ -344,7 +344,7 @@
                 || ((zone_id.length > 0 && (isNaN(parseInt(zone_id)) || parseInt(zone_id) < 1)) && job_id.length>0)
                 || ((building_id.length >0 && (isNaN(parseInt(building_id)) || parseInt(building_id) < 1)) && job_id.length > 0 && zone_id.length > 0)
             ) {
-                showError("Error",'Kindly Select Building Or ScsJob');
+                showError("Error",'Kindly Select Building Or Job');
                 return false;
             }
             let datatObj = {

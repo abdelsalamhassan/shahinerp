@@ -21,8 +21,8 @@ class LocationJobOrderReport extends Resource
         [
             '#' => $this->id,
             'Location Name' => $this->location->en_name,
-            'ScsJob Order Number' => $this->job_order_number,
-            'ScsJob Order Date' => $this->job_order_date ,
+            'Job Order Number' => $this->job_order_number,
+            'Job Order Date' => $this->job_order_date ,
             'Total Cost' => $this->total_amount,
 
         ];

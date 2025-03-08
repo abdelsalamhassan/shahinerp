@@ -5,7 +5,7 @@
     'Delivering'            => 'Delivering',
     'deliveries'            => 'Deliveries',
     'delivering'            => 'Delivering',
-    'ScsJob Number'            => 'ScsJob Number',
+    'Job Number'            => 'Job Number',
     'Vechile plate No.'     => 'Vechile Plate No.',
     'Driver Name'           => 'Driver Name',
     'Delivery Note Number'  => 'Delivery Note Number',
@@ -20,7 +20,7 @@
 
     //table
     'delivery_note_no.'     => 'Delivery Note No',
-    'job'                   => 'ScsJob',
+    'job'                   => 'Job',
     'vechile'               => 'Vechile',
     'driver'                => 'Driver' ,
     'arrival_date'          => 'Arrival Date',
@@ -45,7 +45,7 @@
     'Add Building'                     => 'Add Building',
     'Insert New Building'              => 'Insert New Building',
     'Building Name'                    => 'Building Name' ,
-    'ScsJob'                              => 'ScsJob',
+    'Job'                              => 'Job',
     'Zone'                             => 'Zone',
     'Building'                         => 'Building',
     'Cannot_readd_removed_building'    => 'Cannot readd a removed Building, kindly contact system admin',
@@ -64,7 +64,7 @@
     'Select Building'       => 'Select Building',
     'Show'                  => 'Show',
     'Items of delivery'     => 'Items of delivery',
-    'for ScsJob'               => 'for ScsJob',
+    'for Job'               => 'for Job',
 
      //table of pieces
     'Code'                  => 'Code',
@@ -78,7 +78,7 @@
 
 
     //edit deliveries
-    'Select ScsJob'            => 'Select ScsJob',
+    'Select Job'            => 'Select Job',
     'Select Vechile'        => 'Select Vechile',
     'Select Driver'         => 'Select Driver',
     'Edit Delivery'         =>  'Edit Delivery',
@@ -93,7 +93,7 @@
     'delete_element' => 'Are You Sure You want to delete This Item?',
     'remove_element_completely' => 'Element will be Removed Completely',
     'remove_element' => 'Remove Element',
-    'job_name' => 'ScsJob Name',
+    'job_name' => 'Job Name',
     'customer_name' => 'Customer Name',
     'vehicle_plate' => 'Vehicle Plate',
     'driver_name' => 'Driver Name',
@@ -130,7 +130,7 @@
     //Retrieve
     'retrieves' => 'Retrieves',
     'adding_new_retrieve' => 'Adding New Retrieve',
-    'select_job' => 'Select ScsJob',
+    'select_job' => 'Select Job',
     'departure_km' => 'Departure KM',
     'arrival_km' => 'Arrival KM',
     'return_number' => 'Return Number',
@@ -186,7 +186,7 @@
     'view_pieces_details' => 'View Pieces Details',
     'back_to_retrieve_page' => 'Back TO Retrieve Page',
     'items_of_retrieve' => 'Items OF Retrieve',
-    'for_job' => 'For ScsJob',
+    'for_job' => 'For Job',
     'barCode' => 'BarCode',
     'mark_name' => 'Mark Number',
     'profile' => 'Profile',
@@ -218,13 +218,13 @@
 
       /////////////////// Jobs ////////////////////////////
       'All Jobs'              => 'All Jobs',
-      'Add ScsJob'               => 'Add ScsJob',
-      'ScsJob Name'              => 'ScsJob Name',
+      'Add Job'               => 'Add Job',
+      'Job Name'              => 'Job Name',
       'Customer Name'         => 'Customer Name',
       'Select Project'        => 'Select Project',
       'Cannot re add a removed job, kindly contact system admin' => 'Cannot re add a removed job, kindly contact system admin',
       'You have no changes to be applied to job'        => 'You have no changes to be applied to job',
-      'Cannot delete ScsJob with existing zones'        => 'Cannot delete ScsJob with existing zones',
+      'Cannot delete Job with existing zones'        => 'Cannot delete Job with existing zones',
       'deleted job not found'        => 'Deleted job not found',
       'deleted job has been restored successfully'        => 'Deleted job has been restored successfully',
       'failed to restore deleted job'        => 'Failed to restore deleted job',
@@ -236,7 +236,7 @@
       'adding_new_zone' => 'Add new Zone',
       'edit_zone'       => 'Edit Zone',
       'cannot re add a removed zone, kindly contact system admin'       => 'Cannot re add a removed zone, kindly contact system admin',
-      'you already added this zone before, for this ScsJob'       => 'You already added this zone before, for this ScsJob',
+      'you already added this zone before, for this Job'       => 'You already added this zone before, for this Job',
       'you have no changes to be applied to zone'           => 'You have no changes to be applied to zone',
       'you already added this zone before'                  => 'You already added this zone before',
       'zone not Found'                                      => 'Zone not Found',
@@ -306,7 +306,7 @@
     'Quantity'             => 'Quantity',
     'Grade'                => 'Grade',
     'Remaining'            => 'Remaining',
-    'ScsJob No.'              => 'ScsJob No.',
+    'Job No.'              => 'Job No.',
     'Prepared Materials'   => 'Prepared Materials',
     'Save Material'        => 'Save Material',
 
@@ -319,7 +319,7 @@
     'AMI Assembly List Files' => 'AMI Assembly List Files',
     'Imported_files'          => 'Imported Files',
     'Wrong Structure, empty File, multiple sheets or file error found' => 'Wrong Structure, empty File, multiple sheets or file error found',
-    'ScsJob Number Mismatch'     => 'ScsJob Number Mismatch',
+    'Job Number Mismatch'     => 'Job Number Mismatch',
 
 
 
@@ -370,12 +370,12 @@
       'all_ami_part_list_files'    => 'All AMI Part List Files',
       'file_name'      => 'File Name',
       'add_new_partListFile' => 'Add New PartListFile',
-      'job_no.' => 'ScsJob No.',
+      'job_no.' => 'Job No.',
       'zone_name' => 'Zone Name',
       'zone' => 'Zone',
       'import_status' => 'Import Status',
       'create_time' => 'Create Time',
-      'job_number' => 'ScsJob Number',
+      'job_number' => 'Job Number',
       'part_list_file' => 'Part List File',
       'assembly_list_file' => 'Assembly List File',
       'Failed_To_Store_Data_File' => 'Failed To Store Data File',
@@ -391,13 +391,13 @@
       'add_new_part' => 'Add New Part',
 
 
-      //ScsJob///////////
+      //Job///////////
       'Deleted job not found'                      => 'Deleted job not found',
       'Deleted job has been restored successfully' => 'Deleted job has been restored successfully',
       'Failed to restore deleted job'              => 'Failed to restore deleted job',
       'Cannot_readd_removed_job'                   => 'Cannot readd a removed job, kindly contact system admin',
       'job_added_before'                           => 'You already added this job before',
-      'Cannot_delete_Job_with_existing_zones'      => 'Cannot delete ScsJob with existing zones',
+      'Cannot_delete_Job_with_existing_zones'      => 'Cannot delete Job with existing zones',
       'Deleted_job_not_found'                      => 'Deleted job not found',
       'restored_successfully'                      => 'Deleted job has been restored successfully',
       'restored_Failed'                            => 'Failed to restore deleted job',

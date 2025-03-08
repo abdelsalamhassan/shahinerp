@@ -80,7 +80,7 @@
                                 <div class="form-body">
                                         <div class="row">
                                             <div class="form-group col-md-2">
-                                                <label class="control-label mb-10 text-left">{{__('ScsJob Number')}}</label>
+                                                <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
                                                 <select name="job_id" id="job_id" class="optional" required>
                                                     <option value=""></option>
                                                     @forelse($jobs as $job)
@@ -147,7 +147,7 @@
                                             <th>{{__('Mark')}}</th>
 <!--                                            <th>{{__('Building')}}</th>
                                             <th>{{__('zone')}}</th>
-                                            <th>{{__('ScsJob')}}</th>-->
+                                            <th>{{__('Job')}}</th>-->
 <!--                                        <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
                                             <th>{{__('Length(mm)')}}</th>

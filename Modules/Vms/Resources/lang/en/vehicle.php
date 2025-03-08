@@ -64,7 +64,7 @@ return [
     'Classification'                        => 'Classification',
     'vehicle_plate'                         => 'Vehicle Plate',
     'manufacturing_year'                    => 'Manufacturing Year',
-    'vehicle_weight(Kg)'                    => 'Vehicle Weight(Kg)' ,
+    'vehicle_weight(Kg)'                    => 'Vehicle Weight(Kg)' ,     
     'inspection_end'                        => 'Inspection End',
     'Current_driver'                        => 'Current Driver',
     'owner'                                 => 'Owner',
@@ -472,7 +472,7 @@ return [
 
 ////////////////////////Store Issues//////////////////////////////////
 
-'Cannot_delete_closed_job_order'                         => 'Cannot delete issues of a closed ScsJob Order',
+'Cannot_delete_closed_job_order'                         => 'Cannot delete issues of a closed Job Order',
 'The Issued Quantity is Greater Than the Avaliable Stook'=> 'The Issued Quantity is Greater Than the Avaliable Stook',
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -484,7 +484,7 @@ return [
     'edit_material_unit'  => 'edit material unit',
 
 /////////////////////////////////////////////////////////////////////////////////
-////////////////////////// Vehicle Maintenance ScsJob Orders //////////////////////////////
+////////////////////////// Vehicle Maintenance Job Orders //////////////////////////////
     'vehicle_data'  => 'Vehicle Data',
     'plate_number'  => 'Plate Number',
     'driver_name'   => 'Driver Name',
@@ -499,11 +499,11 @@ return [
     'inspection_before_work'     => 'Initial Inspection',
     'work_performed'     => 'Work Performed',
     'inspection_after_work'     => 'Final Inspection',
-    'Add ScsJob Order' => 'Add ScsJob Order',
+    'Add Job Order' => 'Add Job Order',
     'Final examination and inspection' => 'Final examination and inspection',
     'Work Performed' => 'Work Performed',
     'Add Spare Parts and Services' => 'Add Spare Parts and Services',
-    'ScsJob order details' => 'ScsJob order details',
+    'Job order details' => 'Job order details',
     'purchase_invoice_number' => 'Purchase Invoice Number',
     'total'         => 'Total',
     'employee_name' => 'Employee Name',
@@ -519,9 +519,9 @@ return [
     'purchase_request_number'               => 'Purchase Request Number',
     'fail_add_folder'                       => 'Failed to Upload Folder',
     'vehicle_job_order_open'                => 'Vehicle has opened job order',
-    'Cannot_edit_closed_Order'              => 'Cannot Edit a Closed ScsJob Order',
-    'Cannot_edit_Order_issues_services'     => 'Cannot edit ScsJob Order with issues or services',
-    'job_order'                             => 'ScsJob Order',
+    'Cannot_edit_closed_Order'              => 'Cannot Edit a Closed Job Order',
+    'Cannot_edit_Order_issues_services'     => 'Cannot edit Job Order with issues or services',
+    'job_order'                             => 'Job Order',
     'Total_Issues_Price'                    => 'Total Issues Price',
     'Servise_Total_Price'                   => 'Servise Total Price',
 
@@ -587,7 +587,7 @@ return [
 'Identity Number'          => 'Identity Number',
 'Driver Name - Arabic'     => 'Driver Name - Arabic',
 'Driver Name - English'    => 'Driver Name - English',
-'ScsJob Number'               => 'ScsJob Number',
+'Job Number'               => 'Job Number',
 'Vehicles Drivers'         => 'Vehicles Drivers',
 'This Driver Not Found'         => 'This Driver Not Found',
 'Can not delete used vehicle driver' => 'Can not delete used vehicle driver',

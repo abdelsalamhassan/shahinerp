@@ -225,7 +225,7 @@
                     $('#TypeSelect').append(
                                                 '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
                                                 '<select name="jobNumber" id="JobNumber" class="select2 form-control" required>'+
-                                                '<option value="">Choose ScsJob Order</option>'+
+                                                '<option value="">Choose Job Order</option>'+
                                                 '@forelse($jobOrders as $job)'+
                                                 '<option value="{{$job->id}}">{{ $job->job_order_number." ".$job->location->ar_name.' '.$job->location->en_name }}</option>'+
                                                 '@empty'+
