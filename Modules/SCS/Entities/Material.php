@@ -21,6 +21,8 @@ class Material extends Model
         'unit',
         'unit_weight',
         'unit_book_price',
+        'added_by',
+        'updated_by',
     ];
     protected function serializeDate(DateTimeInterface $date)
     {

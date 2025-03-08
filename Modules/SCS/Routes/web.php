@@ -12,6 +12,7 @@
 */
 
 
+use Modules\SCS\Http\Controllers\MaterialController;
 use Modules\SCS\Http\Controllers\ScsCategoryMaterialController;
 use Modules\SCS\Http\Controllers\SCSController;
 use Modules\SCS\Http\Controllers\ScsJobController;
@@ -39,4 +40,6 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::put('/{category}', [ScsCategoryMaterialController::class, 'update'])->name('scsCategoryMaterial.update');
         Route::delete('/{category}', [ScsCategoryMaterialController::class, 'destroy'])->name('scsCategoryMaterial.destroy');
     });
+
+    Route::resource('materials', MaterialController::class);
 });

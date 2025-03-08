@@ -2,78 +2,121 @@
 
 namespace Modules\SCS\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Modules\SCS\Entities\Material;
+use Modules\SCS\Entities\ScsCategoryMaterial;
+use Yajra\DataTables\Facades\DataTables;
+
 
 class MaterialController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
     public function index()
     {
-        return view('scs::index');
+        if (!Auth::user()->hasPermission('Materials', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = "Materials";
+        $lang = app()->getLocale();
+        $categories = ScsCategoryMaterial::all(); // For the dropdown in the view
+
+        $materials = Material::with(['category', 'addedBy'])->select('materials.*');
+
+        if (request()->ajax()) {
+            return DataTables::of($materials)
+                ->addColumn('category_name', function ($material) {
+                    return $material->category->name ?? 'N/A';
+                })
+                ->addColumn('added_by', function ($material) {
+                    return $material->addedBy->name ?? 'N/A';
+                })
+                ->addColumn('tbl_options', function ($material) {
+                    $buttons = '
+                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    ';
+                    return $buttons;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+
+        return view('scs::materials.index', compact('pageTitle', 'lang', 'categories'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('scs::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
     public function store(Request $request)
     {
-        //
+        if (!Auth::user()->hasPermission('Materials', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'category_id' => 'required|exists:scs_category_materials,id',
+            'name' => 'required|string|max:255',
+            'specs' => 'required|string|max:255',
+            'unit' => 'required|string|max:50',
+            'unit_weight' => 'required|numeric',
+            'unit_book_price' => 'required|numeric',
+        ]);
+
+        $material = new Material();
+        $material->category_id = $request->category_id;
+        $material->name = $request->name;
+        $material->specs = $request->specs;
+        $material->unit = $request->unit;
+        $material->unit_weight = $request->unit_weight;
+        $material->unit_book_price = $request->unit_book_price;
+        $material->added_by = Auth::id();
+        $material->save();
+
+        return response()->json(['success' => true, 'message' => 'Material created successfully']);
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
+    public function edit(Material $material)
     {
-        return view('scs::show');
+        if (!Auth::user()->hasPermission('Materials', 'Update')) {
+            abort(403);
+        }
+        return response()->json($material);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
+    public function update(Request $request, Material $material)
     {
-        return view('scs::edit');
+        if (!Auth::user()->hasPermission('Materials', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'category_id' => 'required|exists:scs_category_materials,id',
+            'name' => 'required|string|max:255',
+            'specs' => 'required|string|max:255',
+            'unit' => 'required|string|max:50',
+            'unit_weight' => 'required|numeric',
+            'unit_book_price' => 'required|numeric',
+        ]);
+
+        $material->category_id = $request->category_id;
+        $material->name = $request->name;
+        $material->specs = $request->specs;
+        $material->unit = $request->unit;
+        $material->unit_weight = $request->unit_weight;
+        $material->unit_book_price = $request->unit_book_price;
+        $material->updated_by = Auth::id();
+        $material->save();
+
+        return response()->json(['success' => true, 'message' => 'Material updated successfully']);
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
+    public function destroy(Material $material)
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        if (!Auth::user()->hasPermission('Materials', 'Delete')) {
+            abort(403);
+        }
+        $material->delete();
+        return response()->json(['success' => true, 'message' => 'Material deleted successfully']);
     }
 }
