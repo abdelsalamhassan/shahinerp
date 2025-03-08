@@ -1,0 +1,42 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+
+use Modules\SCS\Http\Controllers\ScsCategoryMaterialController;
+use Modules\SCS\Http\Controllers\SCSController;
+use Modules\SCS\Http\Controllers\ScsJobController;
+
+Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
+    Route::get('/', [SCSController::class, 'index']);
+
+    Route::prefix('scsJobs')->group(function () {
+        Route::get('/', [ScsJobController::class, 'index'])->name('scsJob.index');
+        Route::post('/', [ScsJobController::class, 'store'])->name('scsJob.store');
+        Route::get('/{job}/edit', [ScsJobController::class, 'edit'])->name('scsJob.edit');
+        Route::put('/{job}', [ScsJobController::class, 'update'])->name('scsJob.update');
+        Route::delete('/{job}', [ScsJobController::class, 'destroy'])->name('scsJob.destroy');
+        Route::post('/{job}/close', [ScsJobController::class, 'close'])->name('scsJob.close');
+
+        // routes/web.php or routes file under your module
+        Route::get('/{job}/show', [ScsJobController::class, 'show'])->name('scsJob.show');
+
+    });
+
+    Route::prefix('scsCategoryMaterials')->group(function () {
+        Route::get('/', [ScsCategoryMaterialController::class, 'index'])->name('scsCategoryMaterial.index');
+        Route::post('/', [ScsCategoryMaterialController::class, 'store'])->name('scsCategoryMaterial.store');
+        Route::get('/{category}/edit', [ScsCategoryMaterialController::class, 'edit'])->name('scsCategoryMaterial.edit');
+        Route::put('/{category}', [ScsCategoryMaterialController::class, 'update'])->name('scsCategoryMaterial.update');
+        Route::delete('/{category}', [ScsCategoryMaterialController::class, 'destroy'])->name('scsCategoryMaterial.destroy');
+    });
+});
