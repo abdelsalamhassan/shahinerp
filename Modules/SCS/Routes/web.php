@@ -40,6 +40,14 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::delete('/{category}', [ScsCategoryMaterialController::class, 'destroy'])->name('scsCategoryMaterial.destroy');
     });
 
+    Route::prefix('materials')->group(function () {
+        Route::get('/', [MaterialController::class, 'index'])->name('materials.index');
+        Route::post('/', [MaterialController::class, 'store'])->name('materials.store');
+        Route::get('/{material}/edit', [MaterialController::class, 'edit'])->name('materials.edit');
+        Route::put('/{material}', [MaterialController::class, 'update'])->name('materials.update');
+        Route::delete('/{material}', [MaterialController::class, 'destroy'])->name('materials.destroy');
+    });
+
     Route::get('/get-materials/{category}', [ScsJobController::class, 'getMaterialsByCategory'])->name('scs.getMaterials');
 
 });

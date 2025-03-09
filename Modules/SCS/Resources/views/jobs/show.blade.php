@@ -3,6 +3,7 @@
 @section('pageContent')
     <div class="form-wrap">
         <!-- Form Row -->
+        @if(!$job->is_closed)
         <div class="row">
             <div class="col-md-12">
                 <div class="panel panel-default card-view border-panel">
@@ -60,7 +61,7 @@
                                         </div>
 
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10">{{ __('Quantity') }} (<span id="unit_label"></span>)</label>
+                                            <label class="control-label mb-10">{{ __('Quantity') }} <span id="unit_label"></span></label>
                                             <input name="quantity" id="quantity" type="number" step="0.01" class="form-control" required>
                                         </div>
 
@@ -85,6 +86,7 @@
                 </div>
             </div>
         </div>
+        @endif
         <!-- /Form Row -->
 
         <!-- Materials Table -->
@@ -92,7 +94,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Materials For Job: <span style="color: #ffff00">{{ $job->job_number }}</span></h6>
+                        <h6 class="panel-title txt-dark">Materials For Job : <span style="color: #ffff00">{{ $job->job_number }}</span></h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -129,8 +131,16 @@
                         </div>
                         <!-- Total Cost Display -->
                         <div class="mt-20 text-right">
-                            <h5><strong>{{ __('Total Materials Cost') }}: <span style="color: #00cc00">{{ number_format($totalMaterialsCost, 2) }}</span></strong></h5>
+                            <h5><strong>{{ __('Total Materials Cost') }} : <span style="color: #00cc00">{{ number_format($totalMaterialsCost, 2) }}</span></strong></h5>
                         </div>
+
+                        @if(!$job->is_closed)
+                            <div class="text-center mt-20">
+                                <button type="button" class="btn btn-warning btn-icon-anim closeJob" data-id="{{ $job->id }}">
+                                    <i class="fa fa-lock"></i> Close Job
+                                </button>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -231,6 +241,38 @@
                             icon: 'error',
                             title: 'Error',
                             text: 'An error occurred while adding the material.'
+                        });
+                    }
+                });
+            });
+
+            // Handle close job button click
+            $(document).on('click', '.closeJob', function() {
+                var jobId = $(this).data('id');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You are about to close this job. This action cannot be undone!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, close it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                            url: "{{ route('scsJob.close', ':id') }}".replace(':id', jobId),
+                            type: 'POST',
+                            success: function(data) {
+                                if (data.success) {
+                                    Swal.fire('Closed!', data.message, 'success').then(() => {
+                                        location.reload(); // Reload to update the page
+                                    });
+                                } else {
+                                    Swal.fire('Error', data.message, 'error');
+                                }
+                            },
+                            error: function(xhr) {
+                                Swal.fire('Error', 'Failed to close the job.', 'error');
+                            }
                         });
                     }
                 });
