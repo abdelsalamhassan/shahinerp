@@ -10,28 +10,42 @@ use Modules\Management\Entities\User;
 
 class ScsJob extends Model
 {
-    use HasFactory,softDeletes;
-
+    use SoftDeletes;
+    protected $table = 'scs_jobs';
     protected $fillable = [
         'job_number', 'inquiry_number', 'client_name', 'project_name', 'building_type',
-        'building_length', 'building_width', 'has_crane', 'has_mezzanine', 'revision_number',
-        'total_cost', 'is_closed', 'closed_at', 'added_by', 'updated_by', 'closed_by',
+        'building_length', 'building_width', 'revision_number', 'has_crane', 'has_mezzanine',
+        'total_cost', 'is_closed', 'added_by', 'updated_by'
     ];
 
-    protected $dates = ['closed_at', 'deleted_at'];
-    protected function serializeDate(DateTimeInterface $date)
+    protected $casts = [
+        'has_crane' => 'boolean',
+        'has_mezzanine' => 'boolean',
+        'is_closed' => 'boolean'
+    ];
+
+    public function addedBy()
     {
-        return $date->format('Y-m-d H:i:s');
+        return $this->belongsTo(User::class, 'added_by');
     }
 
-    protected static function newFactory()
+    public function updatedBy()
     {
-        return \Modules\SCS\Database\factories\ScsJobFactory::new();
+        return $this->belongsTo(User::class, 'updated_by');
     }
-    public function addedBy(){
-        return $this->belongsTo(User::class,'added_by');
+
+    public function materials()
+    {
+        return $this->belongsToMany(Material::class, 'job_materials', 'job_id', 'material_id')
+            ->withPivot('quantity', 'total_weight', 'total_cost', 'added_by')
+            ->withTimestamps();
     }
-    public function updatedBy(){
-        return $this->belongsTo(User::class,'updated_by');
-    }
+//
+//    // Calculate total cost dynamically
+//    public function getTotalCostAttribute()
+//    {
+//        return $this->materials->sum(function ($material) {
+//            return $material->pivot->quantity * $material->unit_book_price;
+//        }) ?? 0;
+//    }
 }

@@ -14,26 +14,24 @@ class Material extends Model
 
     use SoftDeletes;
 
-    protected $fillable = [
-        'category_id',
-        'name',
-        'specs',
-        'unit',
-        'unit_weight',
-        'unit_book_price',
-        'added_by',
-        'updated_by',
-    ];
+    protected $guarded = [];
     protected function serializeDate(DateTimeInterface $date)
     {
         return $date->format('Y-m-d H:i:s');
+    }
+
+
+    public function jobs()
+    {
+        return $this->belongsToMany(ScsJob::class, 'job_materials', 'material_id', 'job_id')
+            ->withPivot('quantity', 'total_weight', 'total_cost', 'added_by')
+            ->withTimestamps();
     }
 
     public function category()
     {
         return $this->belongsTo(ScsCategoryMaterial::class, 'category_id');
     }
-
 
     public function addedBy(){
         return $this->belongsTo(User::class,'added_by');

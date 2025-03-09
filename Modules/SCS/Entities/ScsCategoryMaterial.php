@@ -19,7 +19,10 @@ class ScsCategoryMaterial extends Model
     {
         return $date->format('Y-m-d H:i:s');
     }
-
+    public function materials()
+    {
+        return $this->hasMany(Material::class, 'category_id');
+    }
     public function addedBy(){
         return $this->belongsTo(User::class,'added_by');
     }

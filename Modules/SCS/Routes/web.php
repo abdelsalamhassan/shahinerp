@@ -20,6 +20,7 @@ use Modules\SCS\Http\Controllers\ScsJobController;
 Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/', [SCSController::class, 'index']);
 
+
     Route::prefix('scsJobs')->group(function () {
         Route::get('/', [ScsJobController::class, 'index'])->name('scsJob.index');
         Route::post('/', [ScsJobController::class, 'store'])->name('scsJob.store');
@@ -27,10 +28,8 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::put('/{job}', [ScsJobController::class, 'update'])->name('scsJob.update');
         Route::delete('/{job}', [ScsJobController::class, 'destroy'])->name('scsJob.destroy');
         Route::post('/{job}/close', [ScsJobController::class, 'close'])->name('scsJob.close');
-
-        // routes/web.php or routes file under your module
         Route::get('/{job}/show', [ScsJobController::class, 'show'])->name('scsJob.show');
-
+        Route::post('/{job}/materials', [ScsJobController::class, 'storeMaterials'])->name('scsJob.materials.store');
     });
 
     Route::prefix('scsCategoryMaterials')->group(function () {
@@ -41,5 +40,6 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::delete('/{category}', [ScsCategoryMaterialController::class, 'destroy'])->name('scsCategoryMaterial.destroy');
     });
 
-    Route::resource('materials', MaterialController::class);
+    Route::get('/get-materials/{category}', [ScsJobController::class, 'getMaterialsByCategory'])->name('scs.getMaterials');
+
 });

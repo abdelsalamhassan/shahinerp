@@ -18,6 +18,8 @@ return new class extends Migration
             $table->unsignedBigInteger('category_id');
             $table->string('name');
             $table->string('specs');
+            $table->string('code');
+            $table->string('grade');
             $table->string('unit');
             $table->decimal('unit_weight', 10, 2);
             $table->decimal('unit_book_price', 10, 2);
@@ -29,7 +31,7 @@ return new class extends Migration
 
             $table->integer('updated_by')->unsigned()->nullable();
             $table->foreign('updated_by')->references('id')->on('users');
-            
+
             $table->timestamps();
             $table->softDeletes();
 

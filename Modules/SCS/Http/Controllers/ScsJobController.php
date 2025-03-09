@@ -6,6 +6,8 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Modules\SCS\Entities\Material;
+use Modules\SCS\Entities\ScsCategoryMaterial;
 use Modules\SCS\Entities\ScsJob;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -23,17 +25,9 @@ class ScsJobController extends Controller
 
         if (request()->ajax()) {
             return DataTables::of($jobs)
-                // New 'status' column
                 ->addColumn('status', function ($job) {
                     return $job->is_closed ? 'Closed' : 'Open';
                 })
-                ->addColumn('has_crane', function ($job) {
-                    return $job->has_crane ? 'Yes' : 'No';
-                })
-                ->addColumn('has_mezzanine', function ($job) {
-                    return $job->has_mezzanine ? 'Yes' : 'No';
-                })
-
                 ->addColumn('has_crane', function ($job) {
                     return $job->has_crane ? 'Yes' : 'No';
                 })
@@ -48,33 +42,22 @@ class ScsJobController extends Controller
                         <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_job_btn" data-id="' . $job->id . '">
                             <i class="fa fa-pencil"></i>
                         </button>
+                        <a href="' . route('scsJob.show', $job->id) . '" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                            <i class="fa fa-folder"></i>
+                        </a>
+                    ';
 
-                          <!-- Commented out Delete button -->
-                            <!--
-                                <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteJob" data-id="' . $job->id . '">
-                                    <i class="fa fa-trash"></i>
-                                </button>
-                            -->
-                   ';
-
-                    // Add a "Close" button only if the job is not closed
                     if (!$job->is_closed) {
                         $buttons .= '
-                        <button class="btn btn-warning btn-icon-anim btn-square btn-xsm closeJob" data-id="' . $job->id . '">
-                            <i class="fa fa-lock"></i>
-                        </button>';
-                        }
+                            <button class="btn btn-warning btn-icon-anim btn-square btn-xsm closeJob" data-id="' . $job->id . '">
+                                <i class="fa fa-lock"></i>
+                            </button>
 
-                    // **New**: Add a "View" or "Show" button that redirects to the show page
-                    $showUrl = route('scsJob.show', $job->id);
-                    $buttons .= '
-                    <a href="' . $showUrl . '" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                        <i class="fa fa-folder"></i>
-                    </a>';
+                        ';
+                    }
 
                     return $buttons;
                 })
-
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
@@ -120,14 +103,60 @@ class ScsJobController extends Controller
 
     public function show(ScsJob $job)
     {
-        // If you have permissions, check them here, e.g.:
-        // if (!Auth::user()->hasPermission('Jobs', 'Read')) {
-        //    abort(403);
-        // }
+        $pageTitle = "Job Materials";
+        $categories = ScsCategoryMaterial::all();
+        $job->load('materials.category'); // Eager load materials and their categories
 
-        // Return a view for the show page
-        return view('scs::jobs.show', compact('job'));
+        // Calculate the total cost of all materials
+        $totalMaterialsCost = $job->materials->sum('pivot.total_cost');
+
+        return view('scs::jobs.show', compact('job', 'categories', 'pageTitle', 'totalMaterialsCost'));
     }
+
+    public function getMaterialsByCategory($categoryId)
+    {
+        $materials = Material::where('category_id', $categoryId)->get();
+        return response()->json($materials);
+    }
+
+    public function storeMaterials(Request $request, ScsJob $job)
+    {
+        if ($job->is_closed) {
+            return response()->json(['success' => false, 'message' => 'Cannot add materials to a closed job.'], 403);
+        }
+
+        $request->validate([
+            'material_id' => 'required|exists:materials,id',
+            'quantity' => 'required|numeric|min:0',
+        ]);
+
+        $material = Material::findOrFail($request->material_id);
+        $quantity = $request->quantity;
+
+        // Calculate total_weight and total_cost server-side for security
+        $total_weight = $quantity * $material->unit_weight;
+        $total_cost = $quantity * $material->unit_book_price;
+
+        // Check for duplicate material
+        if ($job->materials()->where('material_id', $material->id)->exists()) {
+            return response()->json(['success' => false, 'message' => 'Material already added to this job.'], 400);
+        }
+
+        // Attach the material with pivot data
+        $job->materials()->attach($material->id, [
+            'quantity' => $quantity,
+            'total_weight' => $total_weight,
+            'total_cost' => $total_cost,
+            'added_by' => Auth::id(),
+        ]);
+
+        // Optionally update job's total_cost
+        $job->total_cost = $job->materials()->sum('book_price');
+        $job->save();
+
+        return response()->json(['success' => true, 'message' => 'Material added successfully']);
+    }
+
 
     public function edit(ScsJob $job)
     {
