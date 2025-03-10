@@ -5,8 +5,10 @@ namespace Modules\SCS\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 use Modules\SCS\Entities\Material;
 use Modules\SCS\Entities\ScsCategoryMaterial;
+use Modules\SCS\Imports\MaterialPriceImport;
 use Yajra\DataTables\Facades\DataTables;
 
 class MaterialController extends Controller
@@ -31,13 +33,16 @@ class MaterialController extends Controller
                 })
                 ->addColumn('tbl_options', function ($material) {
                     return '
-                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '">
-                            <i class="fa fa-pencil"></i>
-                        </button>
-                        <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    ';
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn" data-id="' . $material->id . '" data-price="' . $material->unit_book_price . '">
+                        <i class="fa fa-dollar"></i>
+                    </button>
+                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '">
+                        <i class="fa fa-pencil"></i>
+                    </button>
+                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                ';
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -100,35 +105,48 @@ class MaterialController extends Controller
         if (!Auth::user()->hasPermission('Materials', 'Update')) {
             abort(403, 'Unauthorized action.');
         }
+
         $request->validate([
-            'category_id' => 'required|exists:scs_category_materials,id',
-            'name' => 'required|string|max:255',
-            'specs' => 'required|string|max:255',
-            'code' => 'required|string|max:255',
-            'grade' => 'required|string|max:255',
-            'unit' => 'required|string|max:255',
-            'unit_weight' => 'required|numeric',
-            'unit_book_price' => 'required|numeric',
+            'unit_book_price' => 'sometimes|numeric|min:0', // Only validate price if provided
+            'category_id' => 'sometimes|exists:scs_category_materials,id',
+            'name' => 'sometimes|string|max:255',
+            'specs' => 'sometimes|string|max:255',
+            'code' => 'sometimes|string|max:255',
+            'grade' => 'sometimes|string|max:255',
+            'unit' => 'sometimes|string|max:255',
+            'unit_weight' => 'sometimes|numeric',
         ]);
 
-        $material->category_id = $request->category_id ;
-        $material->name = $request->name ;
-        $material-> specs= $request-> specs;
-        $material->code = $request->code ;
-        $material->grade = $request->grade ;
-        $material->unit = $request->unit ;
-        $material->unit_weight = $request->unit_weight ;
-        $material->unit_book_price = $request-> unit_book_price;
-        $material->updated_by = Auth::id();
-
-
-        if ($material->save()) {
-            return response()->json(['success' => true, 'message' => 'Material updated successfully']);
-        }else
-        {
-            return response()->json(['success' => false, 'message' => 'Something went wrong']);
+        // Update only the fields that are provided in the request
+        if ($request->has('unit_book_price')) {
+            $material->unit_book_price = $request->unit_book_price;
+        }
+        if ($request->has('category_id')) {
+            $material->category_id = $request->category_id;
+        }
+        if ($request->has('name')) {
+            $material->name = $request->name;
+        }
+        if ($request->has('specs')) {
+            $material->specs = $request->specs;
+        }
+        if ($request->has('code')) {
+            $material->code = $request->code;
+        }
+        if ($request->has('grade')) {
+            $material->grade = $request->grade;
+        }
+        if ($request->has('unit')) {
+            $material->unit = $request->unit;
+        }
+        if ($request->has('unit_weight')) {
+            $material->unit_weight = $request->unit_weight;
         }
 
+        $material->updated_by = Auth::id();
+        $material->save();
+
+        return response()->json(['success' => true, 'message' => 'Material updated successfully']);
     }
 
     public function destroy(Material $material)
@@ -138,5 +156,23 @@ class MaterialController extends Controller
         }
         $material->delete();
         return response()->json(['success' => true, 'message' => 'Material deleted successfully']);
+    }
+
+    public function importPrice(Request $request)
+    {
+//        if (!Auth::user()->hasPermission('Materials', 'Update')) {
+//            abort(403, 'Unauthorized action.');
+//        }
+
+        $request->validate([
+            'excel_file' => 'required|mimes:xlsx,xls|max:2048', // Limit file size to 2MB
+        ]);
+
+        try {
+            Excel::import(new MaterialPriceImport, $request->file('excel_file'));
+            return response()->json(['success' => true, 'message' => 'Material prices updated successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Failed to process the file: ' . $e->getMessage()], 500);
+        }
     }
 }

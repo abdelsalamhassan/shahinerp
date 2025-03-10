@@ -8,9 +8,13 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">Materials</h6>
                     </div>
+
                     <div style="text-align:{{ $lang == 'ar' ? 'left' : 'right' }};">
                         <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#materialModal" onclick="resetForm()">
                             <span>Add Material</span> <i class="fa fa-plus"></i>
+                        </button>
+                        <button type="button" class="btn btn-success btn-icon-anim" data-toggle="modal" data-target="#importPriceModal">
+                            <span>Import Prices</span> <i class="fa fa-upload"></i>
                         </button>
                     </div>
                     <div class="clearfix"></div>
@@ -123,6 +127,60 @@
                         <button id="materialSave" type="submit" form="materialForm" class="btn btn-primary btn-icon-anim">
                             <span>Save</span> <i class="fa fa-plus"></i>
                         </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="updatePriceModal" role="dialog" aria-labelledby="updatePriceLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="updatePriceLabel">Update Price</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="updatePriceForm">
+                            @csrf
+                            <input type="hidden" name="materialId" id="updateMaterialId">
+                            <div class="form-group">
+                                <label for="newPrice">New Price</label>
+                                <input type="number" step="0.01" class="form-control" id="newPrice" name="unit_book_price" required>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" form="updatePriceForm" class="btn btn-primary">Update Price</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- New Import Price Modal -->
+        <div class="modal fade" id="importPriceModal" role="dialog" aria-labelledby="importPriceLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="importPriceLabel">Import Material Prices</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="importPriceForm" enctype="multipart/form-data">
+                            @csrf
+                            <div class="form-group">
+                                <label for="excel_file">Upload Excel File</label>
+                                <input type="file" class="form-control" id="excel_file" name="excel_file" accept=".xlsx, .xls" required>
+                                <small class="text-muted">File must have headers: <code>name</code> and <code>price</code></small>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" form="importPriceForm" class="btn btn-primary">Import</button>
                     </div>
                 </div>
             </div>
@@ -241,6 +299,63 @@
                                 Swal.fire('Error', 'Failed to delete material.', 'error');
                             }
                         });
+                    }
+                });
+            });
+
+            $(document).on('click', '.updatePriceBtn', function() {
+                var materialId = $(this).data('id');
+                var currentPrice = $(this).data('price');
+                $('#updateMaterialId').val(materialId);
+                $('#newPrice').val(currentPrice);
+                $('#updatePriceModal').modal('show');
+            });
+
+            $('#updatePriceForm').submit(function(e) {
+                e.preventDefault();
+                var materialId = $('#updateMaterialId').val();
+                var newPrice = $('#newPrice').val();
+
+                $.ajax({
+                    type: 'PUT',
+                    url: "{{ route('materials.update', ':id') }}".replace(':id', materialId),
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    data: {
+                        unit_book_price: newPrice
+                    },
+                    success: function(data) {
+                        Swal.fire('Success', data.message, 'success');
+                        $('#updatePriceModal').modal('hide');
+                        materialTbl.ajax.reload();
+                    },
+                    error: function(xhr) {
+                        Swal.fire('Error', 'Failed to update price.', 'error');
+                    }
+                });
+            });
+
+            // Import Price via Excel
+            $('#importPriceForm').submit(function(e) {
+                e.preventDefault();
+                var formData = new FormData(this);
+
+                $.ajax({
+                    url: "{{ route('materials.importPrice') }}",
+                    type: 'POST',
+                    data: formData,
+                    processData: false, // Prevent jQuery from processing the data
+                    contentType: false, // Let the browser set the content type (multipart/form-data)
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    success: function(data) {
+                        Swal.fire('Success', data.message, 'success');
+                        $('#importPriceModal').modal('hide');
+                        materialTbl.ajax.reload();
+                    },
+                    error: function(xhr) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message
+                            ? xhr.responseJSON.message
+                            : 'Failed to import prices.';
+                        Swal.fire('Error', errorMessage, 'error');
                     }
                 });
             });
