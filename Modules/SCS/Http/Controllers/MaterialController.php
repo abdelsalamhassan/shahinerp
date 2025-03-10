@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\SCS\Entities\Material;
+use Modules\SCS\Entities\MaterialPriceHistory;
 use Modules\SCS\Entities\ScsCategoryMaterial;
 use Modules\SCS\Imports\MaterialPriceImport;
 use Yajra\DataTables\Facades\DataTables;
@@ -46,6 +47,9 @@ class MaterialController extends Controller
                     </button>
                     <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
                         <i class="fa fa-trash"></i>
+                    </button>
+                    <button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '">
+                        <i class="fa fa-history"></i>
                     </button>
                 ';
                 })
@@ -112,7 +116,7 @@ class MaterialController extends Controller
         }
 
         $request->validate([
-            'unit_book_price' => 'sometimes|numeric|min:0', // Only validate price if provided
+            'unit_book_price' => 'sometimes|numeric|min:0',
             'category_id' => 'sometimes|exists:scs_category_materials,id',
             'name' => 'sometimes|string|max:255',
             'specs' => 'sometimes|string|max:255',
@@ -122,7 +126,19 @@ class MaterialController extends Controller
             'unit_weight' => 'sometimes|numeric',
         ]);
 
-        // Update only the fields that are provided in the request
+        // Log price change if unit_book_price is updated
+        if ($request->has('unit_book_price') && $material->unit_book_price != $request->unit_book_price) {
+            MaterialPriceHistory::create([
+                'material_id' => $material->id,
+                'old_price' => $material->unit_book_price,
+                'new_price' => $request->unit_book_price,
+                'updated_by' => Auth::id(),
+                'changed_at' => now(),
+                'update_method' => 'manual',
+            ]);
+        }
+
+        // Update only provided fields
         if ($request->has('unit_book_price')) {
             $material->unit_book_price = $request->unit_book_price;
         }
@@ -165,12 +181,12 @@ class MaterialController extends Controller
 
     public function importPrice(Request $request)
     {
-//        if (!Auth::user()->hasPermission('Materials', 'Update')) {
-//            abort(403, 'Unauthorized action.');
-//        }
+        if (!Auth::user()->hasPermission('Materials', 'Update')) {
+            abort(403, 'Unauthorized action.');
+        }
 
         $request->validate([
-            'excel_file' => 'required|mimes:xlsx,xls|max:2048', // Limit file size to 2MB
+            'excel_file' => 'required|mimes:xlsx,xls|max:2048',
         ]);
 
         try {
@@ -179,5 +195,19 @@ class MaterialController extends Controller
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Failed to process the file: ' . $e->getMessage()], 500);
         }
+    }
+
+    public function getPriceHistory($materialId)
+    {
+        if (!Auth::user()->hasPermission('Materials', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $history = MaterialPriceHistory::where('material_id', $materialId)
+            ->with('user')
+            ->orderBy('changed_at', 'desc')
+            ->get();
+
+        return response()->json($history);
     }
 }

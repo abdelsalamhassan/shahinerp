@@ -5,6 +5,7 @@ namespace Modules\SCS\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\SCS\Entities\ScsJob;
 
 class SCSController extends Controller
 {
@@ -15,8 +16,9 @@ class SCSController extends Controller
     public function index()
     {
         $pageTitle = "SHIMCO COSTING SYSTEM";
+        $jobsCount = ScsJob::withoutTrashed()->count();
 
-        return view('scs::index',compact('pageTitle'));
+        return view('scs::index',compact('pageTitle','jobsCount'));
     }
 
     /**

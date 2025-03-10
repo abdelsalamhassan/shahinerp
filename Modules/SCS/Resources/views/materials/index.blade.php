@@ -158,7 +158,7 @@
                 </div>
             </div>
         </div>
-        <!-- New Import Price Modal -->
+        <!-- Import Price Modal -->
         <div class="modal fade" id="importPriceModal" role="dialog" aria-labelledby="importPriceLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
@@ -181,6 +181,37 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                         <button type="submit" form="importPriceForm" class="btn btn-primary">Import</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Price History Modal -->
+        <div class="modal fade" id="priceHistoryModal" role="dialog" aria-labelledby="priceHistoryLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="priceHistoryLabel">Price Change History</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <table class="table table-bordered">
+                            <thead>
+                            <tr>
+                                <th>Old Price</th>
+                                <th>New Price</th>
+                                <th>Updated By</th>
+                                <th>Changed At</th>
+                                <th>Method</th>
+                            </tr>
+                            </thead>
+                            <tbody id="priceHistoryBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
@@ -356,6 +387,39 @@
                             ? xhr.responseJSON.message
                             : 'Failed to import prices.';
                         Swal.fire('Error', errorMessage, 'error');
+                    }
+                });
+            });
+
+            // Update Price History
+            $(document).on('click', '.priceHistoryBtn', function() {
+                var materialId = $(this).data('id');
+                $.ajax({
+                    url: "{{ route('materials.priceHistory', ':id') }}".replace(':id', materialId),
+                    type: 'GET',
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    success: function(data) {
+                        var tbody = $('#priceHistoryBody');
+                        tbody.empty();
+                        if (data.length === 0) {
+                            tbody.append('<tr><td colspan="5">No price history available.</td></tr>');
+                        } else {
+                            $.each(data, function(index, entry) {
+                                tbody.append(`
+                        <tr>
+                            <td>${entry.old_price ?? 'N/A'}</td>
+                            <td>${entry.new_price}</td>
+                            <td>${entry.user ? entry.user.name : 'N/A'}</td>
+                            <td>${new Date(entry.changed_at).toLocaleString()}</td>
+                            <td>${entry.update_method || 'N/A'}</td>
+                        </tr>
+                    `);
+                            });
+                        }
+                        $('#priceHistoryModal').modal('show');
+                    },
+                    error: function(xhr) {
+                        Swal.fire('Error', 'Failed to load price history.', 'error');
                     }
                 });
             });

@@ -46,7 +46,8 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::get('/{material}/edit', [MaterialController::class, 'edit'])->name('materials.edit');
         Route::put('/{material}', [MaterialController::class, 'update'])->name('materials.update');
         Route::delete('/{material}', [MaterialController::class, 'destroy'])->name('materials.destroy');
-        Route::post('/import-price', [MaterialController::class, 'importPrice'])->name('materials.importPrice'); // New route
+        Route::post('/import-price', [MaterialController::class, 'importPrice'])->name('materials.importPrice');
+        Route::get('/{material}/price-history', [MaterialController::class, 'getPriceHistory'])->name('materials.priceHistory');
     });
 
     Route::get('/get-materials/{category}', [ScsJobController::class, 'getMaterialsByCategory'])->name('scs.getMaterials');

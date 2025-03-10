@@ -19,6 +19,7 @@
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block font-13 txt-light">Projects</span>
+                                                <span class="weight-300 uppercase-font block font-8 txt-light">{{$jobsCount}}</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
                                                 <i class="icon-social-dropbox data-right-rep-icon txt-light"></i>
