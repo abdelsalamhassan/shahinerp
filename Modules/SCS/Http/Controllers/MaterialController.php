@@ -28,6 +28,11 @@ class MaterialController extends Controller
                 ->addColumn('category_name', function ($material) {
                     return $material->category->name ?? 'N/A';
                 })
+                ->filterColumn('category_name', function ($query, $keyword) {
+                    $query->whereHas('category', function($q) use ($keyword) {
+                        $q->where('name', 'like', "%{$keyword}%");
+                    });
+                })
                 ->addColumn('added_by', function ($material) {
                     return $material->addedBy->name ?? 'N/A';
                 })
