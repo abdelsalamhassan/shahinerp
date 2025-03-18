@@ -115,6 +115,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
+                                    <!-- Materials Table -->
                                     @foreach ($job->materials as $material)
                                         <tr>
                                             <td>{{ $material->category->name }}</td>
@@ -122,7 +123,7 @@
                                             <td>{{ $material->pivot->quantity }}</td>
                                             <td>{{ $material->unit }}</td>
                                             <td>{{ $material->pivot->total_weight }}</td>
-                                            <td>{{ $material->pivot->total_cost }}</td>
+                                            <td>{{ number_format($material->pivot->total_cost, 2) }}</td> <!-- Use stored total_cost -->
                                         </tr>
                                     @endforeach
                                     </tbody>
@@ -131,16 +132,21 @@
                         </div>
                         <!-- Total Cost Display -->
                         <div class="mt-20 text-right">
-                            <h5><strong>{{ __('Total Materials Cost') }} : <span style="color: #00cc00">{{ number_format($totalMaterialsCost, 2) }}</span></strong></h5>
+                            <h5><strong>{{ __('Total Materials Cost') }} : <span style="color: #00cc00">{{ number_format($job->materials->sum('pivot.total_cost'), 2) }}</span></strong></h5>
                         </div>
 
-                        @if(!$job->is_closed)
-                            <div class="text-center mt-20">
+                        <!-- Inside the panel-body, after the total cost display -->
+                        <div class="text-center mt-20">
+                            <a href="{{ route('scsJob.exportPdf', $job->id) }}" class="btn btn-primary btn-icon-anim ">
+                                <i class="fa fa-file-pdf-o"></i> Export PDF
+                            </a>
+{{--                            @if(!$job->is_closed)--}}
                                 <button type="button" class="btn btn-warning btn-icon-anim closeJob" data-id="{{ $job->id }}">
                                     <i class="fa fa-lock"></i> Close Job
                                 </button>
-                            </div>
-                        @endif
+{{--                            @endif--}}
+                        </div>
+
                     </div>
                 </div>
             </div>

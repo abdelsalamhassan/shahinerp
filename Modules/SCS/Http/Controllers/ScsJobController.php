@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Modules\SCS\Entities\Material;
 use Modules\SCS\Entities\ScsCategoryMaterial;
 use Modules\SCS\Entities\ScsJob;
+use Mpdf\Mpdf as Mpdf;
 use Yajra\DataTables\Facades\DataTables;
 
 class ScsJobController extends Controller
@@ -105,10 +106,8 @@ class ScsJobController extends Controller
     {
         $pageTitle = "Job Materials";
         $categories = ScsCategoryMaterial::all();
-        $job->load('materials.category'); // Eager load materials and their categories
-
-        // Calculate the total cost of all materials
-        $totalMaterialsCost = $job->materials->sum('pivot.total_cost');
+        $job->load('materials.category');
+        $totalMaterialsCost = $job->materials->sum('pivot.total_cost'); // Use stored total_cost
 
         return view('scs::jobs.show', compact('job', 'categories', 'pageTitle', 'totalMaterialsCost'));
     }
@@ -133,26 +132,20 @@ class ScsJobController extends Controller
         $material = Material::findOrFail($request->material_id);
         $quantity = $request->quantity;
 
-        // Calculate total_weight and total_cost server-side for security
         $total_weight = $quantity * $material->unit_weight;
         $total_cost = $quantity * $material->unit_book_price;
 
-        // Check for duplicate material
         if ($job->materials()->where('material_id', $material->id)->exists()) {
             return response()->json(['success' => false, 'message' => 'Material already added to this job.'], 400);
         }
 
-        // Attach the material with pivot data
         $job->materials()->attach($material->id, [
             'quantity' => $quantity,
             'total_weight' => $total_weight,
+            'unit_book_price' => $material->unit_book_price, // Store the price at the time of adding
             'total_cost' => $total_cost,
             'added_by' => Auth::id(),
         ]);
-
-        // Optionally update job's total_cost
-        $job->total_cost = $job->materials()->sum('book_price');
-        $job->save();
 
         return response()->json(['success' => true, 'message' => 'Material added successfully']);
     }
@@ -226,5 +219,35 @@ class ScsJobController extends Controller
         $job->save();
 
         return response()->json(['success' => true, 'message' => 'Job closed successfully']);
+    }
+
+    public function exportPdf(ScsJob $job)
+    {
+        if (!Auth::user()->hasPermission('Jobs', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $job->load('materials.category');
+
+        // Calculate total cost using current prices
+        $totalMaterialsCost = $job->materials->sum(function ($material) {
+            return $material->pivot->quantity * $material->unit_book_price;
+        });
+
+        $mpdf = new Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'orientation' => 'P',
+            'margin_left' => 15,
+            'margin_right' => 15,
+            'margin_top' => 20,
+            'margin_bottom' => 20,
+            'default_font' => 'Arial',
+        ]);
+
+        $html = view('scs::jobs.pdf', compact('job', 'totalMaterialsCost'))->render();
+        $mpdf->WriteHTML($html);
+
+        return $mpdf->Output('Job_' . $job->job_number . '_Report.pdf', 'D');
     }
 }

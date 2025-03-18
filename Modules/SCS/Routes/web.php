@@ -30,6 +30,9 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::post('/{job}/close', [ScsJobController::class, 'close'])->name('scsJob.close');
         Route::get('/{job}/show', [ScsJobController::class, 'show'])->name('scsJob.show');
         Route::post('/{job}/materials', [ScsJobController::class, 'storeMaterials'])->name('scsJob.materials.store');
+        Route::get('/{job}/export-pdf', [ScsJobController::class, 'exportPdf'])->name('scsJob.exportPdf');
+
+        Route::post('/{job}/upload-design-file', [ScsJobController::class, 'uploadDesignFile'])->name('scsJob.uploadDesignFile');
     });
 
     Route::prefix('scsCategoryMaterials')->group(function () {

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->unsignedBigInteger('material_id');
             $table->decimal('quantity', 10, 2);
             $table->decimal('total_weight', 10, 2);
+            $table->decimal('unit_book_price', 10, 2);
             $table->decimal('total_cost', 10, 2);
             $table->foreign('job_id')->references('id')->on('scs_jobs')->onDelete('cascade');
             $table->foreign('material_id')->references('id')->on('materials')->onDelete('cascade');

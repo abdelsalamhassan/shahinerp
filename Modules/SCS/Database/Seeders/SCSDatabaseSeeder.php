@@ -12,6 +12,8 @@ class SCSDatabaseSeeder extends Seeder
     public function run()
     {
         Model::unguard();
+        $this->call(CategoryMaterialsSeederTableSeeder::class);
         // $this->call("OthersTableSeeder");
+
     }
 }

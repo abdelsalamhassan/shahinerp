@@ -2,6 +2,9 @@
 namespace Modules\SCS\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
+use Modules\SCS\Entities\Material;
+use Modules\SCS\Observers\MaterialObserver;
+
 class SCSServiceProvider extends ServiceProvider
 {
     /**
@@ -23,6 +26,7 @@ class SCSServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+        Material::observe(MaterialObserver::class);
     }
     /**
      * Register the service provider.
