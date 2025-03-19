@@ -4,88 +4,88 @@
     <div class="form-wrap">
         <!-- Form Row -->
         @if(!$job->is_closed)
-        <div class="row">
-            <div class="col-md-12">
-                <div class="panel panel-default card-view border-panel">
-                    <div class="refresh-container">
-                        <div class="la-anim-1"></div>
-                    </div>
-                    <div class="panel-heading">
-                        <div class="pull-left">
-                            <h6 class="panel-title txt-dark">Job Materials</h6>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="panel panel-default card-view border-panel">
+                        <div class="refresh-container">
+                            <div class="la-anim-1"></div>
                         </div>
-                        <div class="pull-right">
-                            <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                                <i class="zmdi zmdi-chevron-down"></i>
-                                <i class="zmdi zmdi-chevron-up"></i>
-                            </a>
+                        <div class="panel-heading">
+                            <div class="pull-left">
+                                <h6 class="panel-title txt-dark">Job Materials</h6>
+                            </div>
+                            <div class="pull-right">
+                                <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                                    <i class="zmdi zmdi-chevron-down"></i>
+                                    <i class="zmdi zmdi-chevron-up"></i>
+                                </a>
+                            </div>
+                            <div class="clearfix"></div>
                         </div>
-                        <div class="clearfix"></div>
-                    </div>
-                    <div id="collapse_1" class="panel-wrapper collapse in">
-                        <div class="panel-body">
-                            <div class="form-wrap">
-                                <form action="{{ route('scsJob.materials.store', $job->id) }}" method="post" id="frmGetDvPieces">
-                                    @csrf
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{ __('Category') }}</label>
-                                            <select class="optional" required name="category_id" id="category_id">
-                                                <option value="">{{ __('Select Category') }}</option>
-                                                @foreach ($categories as $category)
-                                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
+                        <div id="collapse_1" class="panel-wrapper collapse in">
+                            <div class="panel-body">
+                                <div class="form-wrap">
+                                    <form action="{{ route('scsJob.materials.store', $job->id) }}" method="post" id="frmGetDvPieces">
+                                        @csrf
+                                        <div class="row">
+                                            <div class="form-group col-md-4">
+                                                <label class="control-label mb-10 text-left">{{ __('Category') }}</label>
+                                                <select class="optional" required name="category_id" id="category_id">
+                                                    <option value="">{{ __('Select Category') }}</option>
+                                                    @foreach ($categories as $category)
+                                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
 
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{ __('Material') }}</label>
-                                            <select class="select2" required name="material_id" id="material_id">
-                                                <option value="">{{ __('Select Material') }}</option>
-                                            </select>
-                                        </div>
+                                            <div class="form-group col-md-4">
+                                                <label class="control-label mb-10 text-left">{{ __('Material') }}</label>
+                                                <select class="select2" required name="material_id" id="material_id">
+                                                    <option value="">{{ __('Select Material') }}</option>
+                                                </select>
+                                            </div>
 
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10">{{ __('Code') }}</label>
-                                            <input name="code" id="code" type="text" class="form-control" readonly>
-                                        </div>
+                                            <div class="form-group col-md-4">
+                                                <label class="control-label mb-10">{{ __('Code') }}</label>
+                                                <input name="code" id="code" type="text" class="form-control" readonly>
+                                            </div>
 
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10">{{ __('Unit Book Price') }}</label>
-                                            <input name="unit_book_price" id="unit_book_price" type="number" step="0.01" class="form-control" readonly>
-                                        </div>
+                                            <div class="form-group col-md-4">
+                                                <label class="control-label mb-10">{{ __('Unit Book Price') }}</label>
+                                                <input name="unit_book_price" id="unit_book_price" type="number" step="0.01" class="form-control" readonly>
+                                            </div>
 
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10">{{ __('Unit Weight') }}</label>
-                                            <input name="unit_weight" id="unit_weight" type="number" step="0.01" class="form-control" readonly>
-                                        </div>
+                                            <div class="form-group col-md-4">
+                                                <label class="control-label mb-10">{{ __('Unit Weight') }}</label>
+                                                <input name="unit_weight" id="unit_weight" type="number" step="0.01" class="form-control" readonly>
+                                            </div>
 
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10">{{ __('Quantity') }} <span id="unit_label"></span></label>
-                                            <input name="quantity" id="quantity" type="number" step="0.01" class="form-control" required>
-                                        </div>
+                                            <div class="form-group col-md-4">
+                                                <label class="control-label mb-10">{{ __('Quantity') }} <span id="unit_label"></span></label>
+                                                <input name="quantity" id="quantity" type="number" step="0.01" class="form-control" required>
+                                            </div>
 
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10">{{ __('Total Weight') }}</label>
-                                            <input name="total_weight" id="total_weight" type="number" step="0.01" class="form-control" readonly>
-                                        </div>
+                                            <div class="form-group col-md-4">
+                                                <label class="control-label mb-10">{{ __('Total Weight') }}</label>
+                                                <input name="total_weight" id="total_weight" type="number" step="0.01" class="form-control" readonly>
+                                            </div>
 
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10">{{ __('Total Cost') }}</label>
-                                            <input name="total_cost" id="total_cost" type="number" step="0.01" class="form-control" readonly>
-                                        </div>
+                                            <div class="form-group col-md-4">
+                                                <label class="control-label mb-10">{{ __('Total Cost') }}</label>
+                                                <input name="total_cost" id="total_cost" type="number" step="0.01" class="form-control" readonly>
+                                            </div>
 
-                                        <div class="form-group col-md-2">
-                                            <button type="submit" class="btn btn-primary btn-icon-anim mt-30">{{ __('Add') }}</button>
+                                            <div class="form-group col-md-2">
+                                                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">{{ __('Add') }}</button>
+                                            </div>
                                         </div>
-                                    </div>
-                                </form>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
         @endif
         <!-- /Form Row -->
 
@@ -112,10 +112,12 @@
                                         <th>{{ __('Unit') }}</th>
                                         <th>{{ __('Total Weight') }}</th>
                                         <th>{{ __('Total Cost') }}</th>
+                                        @if(!$job->is_closed)
+                                            <th>{{ __('Actions') }}</th>
+                                        @endif
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    <!-- Materials Table -->
                                     @foreach ($job->materials as $material)
                                         <tr>
                                             <td>{{ $material->category->name }}</td>
@@ -123,7 +125,16 @@
                                             <td>{{ $material->pivot->quantity }}</td>
                                             <td>{{ $material->unit }}</td>
                                             <td>{{ $material->pivot->total_weight }}</td>
-                                            <td>{{ number_format($material->pivot->total_cost, 2) }}</td> <!-- Use stored total_cost -->
+                                            <td>{{ number_format($material->pivot->total_cost, 2) }}</td>
+                                            @if(!$job->is_closed)
+                                                <td>
+                                                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial"
+                                                            data-job-id="{{ $job->id }}"
+                                                            data-material-id="{{ $material->id }}">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            @endif
                                         </tr>
                                     @endforeach
                                     </tbody>
@@ -137,16 +148,13 @@
 
                         <!-- Inside the panel-body, after the total cost display -->
                         <div class="text-center mt-20">
-                            <a href="{{ route('scsJob.exportPdf', $job->id) }}" class="btn btn-primary btn-icon-anim ">
+                            <a href="{{ route('scsJob.exportPdf', $job->id) }}" class="btn btn-primary btn-icon-anim">
                                 <i class="fa fa-file-pdf-o"></i> Export PDF
                             </a>
-{{--                            @if(!$job->is_closed)--}}
-                                <button type="button" class="btn btn-warning btn-icon-anim closeJob" data-id="{{ $job->id }}">
-                                    <i class="fa fa-lock"></i> Close Job
-                                </button>
-{{--                            @endif--}}
+                            <button type="button" class="btn btn-warning btn-icon-anim closeJob" data-id="{{ $job->id }}">
+                                <i class="fa fa-lock"></i> Close Job
+                            </button>
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -232,7 +240,7 @@
                                 title: 'Success',
                                 text: data.message
                             }).then(() => {
-                                location.reload(); // Reload to update the table and total cost
+                                location.reload();
                             });
                         } else {
                             Swal.fire({
@@ -270,7 +278,7 @@
                             success: function(data) {
                                 if (data.success) {
                                     Swal.fire('Closed!', data.message, 'success').then(() => {
-                                        location.reload(); // Reload to update the page
+                                        location.reload();
                                     });
                                 } else {
                                     Swal.fire('Error', data.message, 'error');
@@ -278,6 +286,41 @@
                             },
                             error: function(xhr) {
                                 Swal.fire('Error', 'Failed to close the job.', 'error');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Handle delete material button click
+            $(document).on('click', '.deleteMaterial', function() {
+                var jobId = $(this).data('job-id');
+                var materialId = $(this).data('material-id');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You are about to delete this material from the job!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                            url: "{{ route('scsJob.materials.destroy', ['job' => ':jobId', 'material' => ':materialId']) }}"
+                                .replace(':jobId', jobId)
+                                .replace(':materialId', materialId),
+                            type: 'DELETE',
+                            success: function(data) {
+                                if (data.success) {
+                                    Swal.fire('Deleted!', data.message, 'success').then(() => {
+                                        location.reload();
+                                    });
+                                } else {
+                                    Swal.fire('Error', data.message, 'error');
+                                }
+                            },
+                            error: function(xhr) {
+                                Swal.fire('Error', 'Failed to delete the material.', 'error');
                             }
                         });
                     }

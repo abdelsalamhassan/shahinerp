@@ -26,6 +26,7 @@ return new class extends Migration
             $table->boolean('has_mezzanine');   // Indicates if the building has a mezzanine
             $table->integer('revision_number'); // Revision number of the job
             $table->decimal('total_cost', 19, 4)->default(0);
+            $table->text('notes')->nullable();
 
             $table->timestamp('closed_at')->nullable();
             $table->boolean('is_closed')->nullable();

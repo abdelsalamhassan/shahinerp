@@ -2,7 +2,6 @@
 
 namespace Modules\SCS\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -16,7 +15,7 @@ class ScsJobController extends Controller
 {
     public function index()
     {
-        if (!Auth::user()->hasPermission('Jobs', 'Read')) {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
             abort(403);
         }
         $pageTitle = "Jobs";
@@ -35,6 +34,9 @@ class ScsJobController extends Controller
                 ->addColumn('has_mezzanine', function ($job) {
                     return $job->has_mezzanine ? 'Yes' : 'No';
                 })
+                ->addColumn('notes', function ($job) {
+                    return $job->notes ?? '';
+                })
                 ->addColumn('added_by', function ($job) {
                     return $job->addedBy->name ?? 'N/A';
                 })
@@ -47,16 +49,13 @@ class ScsJobController extends Controller
                             <i class="fa fa-folder"></i>
                         </a>
                     ';
-
                     if (!$job->is_closed) {
                         $buttons .= '
                             <button class="btn btn-warning btn-icon-anim btn-square btn-xsm closeJob" data-id="' . $job->id . '">
                                 <i class="fa fa-lock"></i>
                             </button>
-
                         ';
                     }
-
                     return $buttons;
                 })
                 ->rawColumns(['tbl_options'])
@@ -81,6 +80,7 @@ class ScsJobController extends Controller
             'building_length'=> 'required|numeric',
             'building_width' => 'required|numeric',
             'revision_number'=> 'required|integer',
+            'notes'          => 'nullable|string',
         ]);
 
         $job = new ScsJob();
@@ -92,11 +92,10 @@ class ScsJobController extends Controller
         $job->building_length = $request->building_length;
         $job->building_width  = $request->building_width;
         $job->revision_number = $request->revision_number;
-        // Convert checkboxes to boolean
+        $job->notes           = $request->notes;
         $job->has_crane       = $request->has('has_crane') ? 1 : 0;
         $job->has_mezzanine   = $request->has('has_mezzanine') ? 1 : 0;
-
-        $job->added_by = Auth::id();
+        $job->added_by        = Auth::id();
         $job->save();
 
         return response()->json([
@@ -111,7 +110,7 @@ class ScsJobController extends Controller
         $pageTitle = "Job Materials";
         $categories = ScsCategoryMaterial::all();
         $job->load('materials.category');
-        $totalMaterialsCost = $job->materials->sum('pivot.total_cost'); // Use stored total_cost
+        $totalMaterialsCost = $job->materials->sum('pivot.total_cost');
 
         return view('scs::jobs.show', compact('job', 'categories', 'pageTitle', 'totalMaterialsCost'));
     }
@@ -146,7 +145,7 @@ class ScsJobController extends Controller
         $job->materials()->attach($material->id, [
             'quantity' => $quantity,
             'total_weight' => $total_weight,
-            'unit_book_price' => $material->unit_book_price, // Store the price at the time of adding
+            'unit_book_price' => $material->unit_book_price,
             'total_cost' => $total_cost,
             'added_by' => Auth::id(),
         ]);
@@ -154,6 +153,20 @@ class ScsJobController extends Controller
         return response()->json(['success' => true, 'message' => 'Material added successfully']);
     }
 
+    public function destroyMaterial(ScsJob $job, Material $material)
+    {
+        if ($job->is_closed) {
+            return response()->json(['success' => false, 'message' => 'Cannot delete materials from a closed job.'], 403);
+        }
+
+        if (!$job->materials()->where('material_id', $material->id)->exists()) {
+            return response()->json(['success' => false, 'message' => 'Material not found in this job.'], 404);
+        }
+
+        $job->materials()->detach($material->id);
+
+        return response()->json(['success' => true, 'message' => 'Material deleted successfully']);
+    }
 
     public function edit(ScsJob $job)
     {
@@ -165,7 +178,7 @@ class ScsJobController extends Controller
 
     public function update(Request $request, ScsJob $job)
     {
-        if (!Auth::user()->hasPermission('Jobs', 'Update')) {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Update')) {
             abort(403);
         }
         $request->validate([
@@ -178,6 +191,7 @@ class ScsJobController extends Controller
             'building_width' => 'required|numeric',
             'revision_number'=> 'required|integer',
             'total_cost'     => 'sometimes|nullable|numeric',
+            'notes'          => 'nullable|string',
         ]);
 
         $job->job_number      = $request->job_number;
@@ -188,6 +202,7 @@ class ScsJobController extends Controller
         $job->building_length = $request->building_length;
         $job->building_width  = $request->building_width;
         $job->revision_number = $request->revision_number;
+        $job->notes           = $request->notes;
         $job->has_crane       = $request->has('has_crane') ? 1 : 0;
         $job->has_mezzanine   = $request->has('has_mezzanine') ? 1 : 0;
         if ($request->filled('total_cost')) {
@@ -211,9 +226,6 @@ class ScsJobController extends Controller
 
     public function close(ScsJob $job)
     {
-//        if (!Auth::user()->hasPermission('Jobs', 'Close')) {
-//            abort(403);
-//        }
         if ($job->is_closed) {
             return response()->json(['success' => false, 'message' => 'Job is already closed']);
         }
@@ -232,8 +244,6 @@ class ScsJobController extends Controller
         }
 
         $job->load('materials.category');
-
-        // Calculate total cost using current prices
         $totalMaterialsCost = $job->materials->sum(function ($material) {
             return $material->pivot->quantity * $material->unit_book_price;
         });
