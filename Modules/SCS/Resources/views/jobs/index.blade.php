@@ -252,6 +252,7 @@
                             $('#jobModal').modal('hide');
                             resetForm();
                             jobTbl.ajax.reload();
+                            window.location.href = data.redirect_url;
                         } else {
                             Swal.fire({
                                 icon: 'error',

@@ -99,7 +99,11 @@ class ScsJobController extends Controller
         $job->added_by = Auth::id();
         $job->save();
 
-        return response()->json(['success' => true, 'message' => 'Job created successfully']);
+        return response()->json([
+            'success' => true,
+            'message' => 'Job created successfully',
+            'redirect_url' => route('scsJob.show', $job->id)
+        ]);
     }
 
     public function show(ScsJob $job)

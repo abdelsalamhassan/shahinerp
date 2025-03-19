@@ -39,7 +39,10 @@ class MaterialController extends Controller
                 })
                 ->addColumn('tbl_options', function ($material) {
                     return '
-                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn" data-id="' . $material->id . '" data-price="' . $material->unit_book_price . '">
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
+                      data-id="' . $material->id . '"
+                      data-price="' . $material->unit_book_price . '"
+                      data-name="' . $material->name . '">
                         <i class="fa fa-dollar"></i>
                     </button>
                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '">
@@ -48,7 +51,7 @@ class MaterialController extends Controller
                     <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
                         <i class="fa fa-trash"></i>
                     </button>
-                    <button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '">
+                    <button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '">
                         <i class="fa fa-history"></i>
                     </button>
                 ';

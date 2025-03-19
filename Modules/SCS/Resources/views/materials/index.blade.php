@@ -136,7 +136,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="updatePriceLabel">Update Price</h5>
+                        <h5 class="modal-title" id="updatePriceLabel">Update Price For : </h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -159,11 +159,11 @@
             </div>
         </div>
         <!-- Import Price Modal -->
-        <div class="modal fade" id="importPriceModal" role="dialog" aria-labelledby="importPriceLabel" aria-hidden="true">
+        <div class="modal fade" id="importPriceModal" role="dialog" {{--aria-labelledby="importPriceLabel"--}} aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="importPriceLabel">Import Material Prices</h5>
+                        <h5 class="modal-title" >Import Material Prices</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -191,7 +191,7 @@
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="priceHistoryLabel">Price Change History</h5>
+                        <h5 class="modal-title" id="priceHistoryLabel" >Price Change History</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
@@ -337,9 +337,12 @@
             $(document).on('click', '.updatePriceBtn', function() {
                 var materialId = $(this).data('id');
                 var currentPrice = $(this).data('price');
+                var currentMaterialName = $(this).data('name');
+
                 $('#updateMaterialId').val(materialId);
                 $('#newPrice').val(currentPrice);
                 $('#updatePriceModal').modal('show');
+                $('#updatePriceLabel').text("Update Price For: "+ currentMaterialName);
             });
 
             $('#updatePriceForm').submit(function(e) {
@@ -394,6 +397,7 @@
             // Update Price History
             $(document).on('click', '.priceHistoryBtn', function() {
                 var materialId = $(this).data('id');
+                var currentMaterialName = $(this).data('name');
                 $.ajax({
                     url: "{{ route('materials.priceHistory', ':id') }}".replace(':id', materialId),
                     type: 'GET',
@@ -417,6 +421,7 @@
                             });
                         }
                         $('#priceHistoryModal').modal('show');
+                        $('#priceHistoryLabel').text("History Price For: "+ currentMaterialName);
                     },
                     error: function(xhr) {
                         Swal.fire('Error', 'Failed to load price history.', 'error');
