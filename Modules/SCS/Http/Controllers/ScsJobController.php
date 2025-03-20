@@ -325,15 +325,16 @@ class ScsJobController extends Controller
         return Storage::download($filePath, 'Job_' . $job->job_number . '_Report.pdf');
     }
 
-    public function deletePdf(ScsJob $job)
-    {
-        if ($job->pdf_path && Storage::exists($job->pdf_path)) {
-            Storage::delete($job->pdf_path);
-            $job->pdf_path = null;
-            $job->save();
-        }
-        return redirect()->back()->with('success', 'PDF deleted successfully. A new PDF will be generated on the next export.');
-    }
+//    will update in the future to Regenerate PDF If need New updated Or Price
+//    public function deletePdf(ScsJob $job)
+//    {
+//        if ($job->pdf_path && Storage::exists($job->pdf_path)) {
+//            Storage::delete($job->pdf_path);
+//            $job->pdf_path = null;
+//            $job->save();
+//        }
+//        return redirect()->back()->with('success', 'PDF deleted successfully. A new PDF will be generated on the next export.');
+//    }
 
     public function exportEstimate(ScsJob $job)
     {
@@ -368,8 +369,8 @@ class ScsJobController extends Controller
         }
 
         $job->load('materials.category');
-        $totalSteelWeight = $job->materials->where('category.name', 'Steel')->sum('pivot.total_weight');
-        $totalAccessoriesCost = $job->materials->where('category.name', 'Accessories')->sum('pivot.total_cost');
+        $totalSteelWeight = $job->materials->sum('pivot.total_weight');
+//        $totalAccessoriesCost = $job->materials->where('category.name', 'Accessories')->sum('pivot.total_cost');
 
         $mpdf = new Mpdf([
             'mode' => 'utf-8',
@@ -382,7 +383,7 @@ class ScsJobController extends Controller
             'default_font' => 'Arial',
         ]);
 
-        $html = view('scs::jobs.quote_fact_pdf', compact('job', 'totalSteelWeight', 'totalAccessoriesCost'))->render();
+        $html = view('scs::jobs.quote_fact_pdf', compact('job', 'totalSteelWeight'))->render();
         $mpdf->WriteHTML($html);
 
         return $mpdf->Output('QuoteFact_' . $job->job_number . '.pdf', 'D');

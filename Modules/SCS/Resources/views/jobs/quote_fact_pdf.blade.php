@@ -28,8 +28,8 @@
 <p>Crane: {{ $job->has_crane ? 'Yes' : 'No' }}</p>
 <p>Mezzanine: {{ $job->has_mezzanine ? 'Yes' : 'No' }}</p>
 <h3>Material Summary</h3>
-<p>Total Steel Weight: {{ number_format($totalSteelWeight, 2) }} kg</p>
-<p>Total Accessories Cost: {{ number_format($totalAccessoriesCost, 2) }}</p>
+<p>Total Weight: {{ number_format($totalSteelWeight, 2) }} kg</p>
+{{--<p>Total Accessories Cost: {{ number_format($totalAccessoriesCost, 2) }}</p>--}}
 <h3>Design Notes</h3>
 <p>{{ $job->notes ?? 'N/A' }}</p>
 </body>
