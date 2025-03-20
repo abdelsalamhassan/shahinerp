@@ -28,4 +28,13 @@ class MaterialPriceHistory extends Model
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
+
+    protected static function booted()
+    {
+        static::created(function ($history) {
+            $material = $history->material;
+            $material->unit_book_price = $history->new_price;
+            $material->save();
+        });
+    }
 }

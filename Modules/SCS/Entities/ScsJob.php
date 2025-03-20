@@ -52,4 +52,9 @@ class ScsJob extends Model
 //            return $material->pivot->quantity * $material->unit_book_price;
 //        }) ?? 0;
 //    }
+
+    public function designFiles()
+    {
+        return $this->hasMany(JobDesignFile::class, 'job_id');
+    }
 }

@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('scs_jobs', function (Blueprint $table) {
             $table->id();
-            $table->string('job_number');       // Unique job identifier
-            $table->string('inquiry_number');   // Inquiry reference number
+            $table->string('job_number')->unique();
+            $table->string('inquiry_number')->unique();
             $table->string('client_name');      // Name of the client
             $table->string('project_name');     // Name of the project
             $table->string('building_type');    // Type of building (e.g., warehouse, office)
@@ -38,6 +38,10 @@ return new class extends Migration
 
             $table->integer('updated_by')->unsigned()->nullable();
             $table->foreign('updated_by')->references('id')->on('users');
+
+            $table->string('pdf_path')->nullable(); // it is archived for export report
+
+            $table->index('job_number');
 
             $table->timestamps();
             $table->softDeletes();
