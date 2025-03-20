@@ -30,9 +30,19 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::post('/{job}/close', [ScsJobController::class, 'close'])->name('scsJob.close');
         Route::get('/{job}/show', [ScsJobController::class, 'show'])->name('scsJob.show');
         Route::post('/{job}/materials', [ScsJobController::class, 'storeMaterials'])->name('scsJob.materials.store');
+        Route::delete('/{job}/materials/{material}', [ScsJobController::class, 'destroyMaterial'])->name('scsJob.materials.destroy');
+
         Route::get('/{job}/export-pdf', [ScsJobController::class, 'exportPdf'])->name('scsJob.exportPdf');
+    /*
+     // will update in the future to Regenerate PDF If need New updated Or Price
+        Route::delete('/{job}/regenerate-pdf', [ScsJobController::class, 'exportPdf'])->name('scs.jobs.deletePdf');
+    */
+        Route::get('/{job}/export-estimate', [ScsJobController::class, 'exportEstimate'])->name('scsJob.exportEstimate');
+        Route::get('/{job}/export-quote-fact', [ScsJobController::class, 'exportQuoteFact'])->name('scsJob.exportQuoteFact');
 
         Route::post('/{job}/upload-design-file', [ScsJobController::class, 'uploadDesignFile'])->name('scsJob.uploadDesignFile');
+
+
     });
 
     Route::prefix('scsCategoryMaterials')->group(function () {

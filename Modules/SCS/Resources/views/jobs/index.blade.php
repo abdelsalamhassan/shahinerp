@@ -35,8 +35,8 @@
                                         <th>Mezzanine</th>
                                         <th>Revision</th>
                                         <th>Total Cost</th>
-                                        {{-- We remove the old is_closed column and add our new Status column --}}
                                         <th>Status</th>
+                                        <th>Notes</th>
                                         <th>Added By</th>
                                         <th>Added Date</th>
                                         <th>Options</th>
@@ -123,6 +123,12 @@
                                     <label class="form-check-label" for="has_mezzanine">Has Mezzanine</label>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="form-group col-md-12">
+                                    <label class="control-label mb-10" for="notes">Notes</label>
+                                    <textarea name="notes" id="notes" class="form-control" rows="3"></textarea>
+                                </div>
+                            </div>
                         </form>
                     </div>
                     <div class="modal-footer">
@@ -138,9 +144,7 @@
 @endsection
 
 @section('addCustomScripts')
-    {{-- Make sure SweetAlert2 is included in your layout or here --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
     <script>
         function resetForm() {
             $('#jobForm')[0].reset();
@@ -160,10 +164,7 @@
                         titleAttr: 'JSON Collection',
                         action: function(e, dt, button, config) {
                             var data = dt.buttons.exportData();
-                            $.fn.dataTable.fileSave(
-                                new Blob([JSON.stringify(data)]),
-                                'Export.json'
-                            );
+                            $.fn.dataTable.fileSave(new Blob([JSON.stringify(data)]), 'Export.json');
                         }
                     },
                     { extend: 'colvis', text: '<i class="fa fa-eye-slash"></i>', titleAttr: 'Column visibility' }
@@ -174,7 +175,7 @@
                 serverSide: true,
                 ajax: "{{ route('scsJob.index') }}",
                 columns: [
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false },
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'id', name: 'id', visible: false },
                     { data: 'job_number', name: 'job_number' },
                     { data: 'inquiry_number', name: 'inquiry_number' },
@@ -187,8 +188,8 @@
                     { data: 'has_mezzanine', name: 'has_mezzanine' },
                     { data: 'revision_number', name: 'revision_number' },
                     { data: 'total_cost', name: 'total_cost' },
-                    // Our new 'status' column
                     { data: 'status', name: 'status' },
+                    { data: 'notes', name: 'notes' },
                     { data: 'added_by', name: 'added_by' },
                     { data: 'created_at', name: 'created_at' },
                     { data: 'tbl_options', name: 'tbl_options', orderable: false, searchable: false }
@@ -204,7 +205,6 @@
                     url: "{{ route('scsJob.edit', ':id') }}".replace(':id', jobId),
                     type: 'GET',
                     success: function(data) {
-                        // Populate form
                         $('#jobId').val(data.id);
                         $('#job_number').val(data.job_number);
                         $('#inquiry_number').val(data.inquiry_number);
@@ -214,7 +214,7 @@
                         $('#building_length').val(data.building_length);
                         $('#building_width').val(data.building_width);
                         $('#revision_number').val(data.revision_number);
-                        // Fix checkbox: if has_crane == 1 => checked
+                        $('#notes').val(data.notes || ''); // Handle null notes
                         $('#has_crane').prop('checked', data.has_crane == 1);
                         $('#has_mezzanine').prop('checked', data.has_mezzanine == 1);
 
@@ -223,6 +223,7 @@
                     },
                     error: function(xhr) {
                         console.error('Error fetching job:', xhr.responseText);
+                        Swal.fire('Error', 'Failed to load job data.', 'error');
                     }
                 });
             });
@@ -231,16 +232,15 @@
             $('#jobForm').submit(function(e) {
                 e.preventDefault();
                 let jobId = parseInt($('#jobId').val());
-                let token = $('#myForm').find('input[name="_token"]').val();
-                let method = (jobId > 0) ? 'PUT' : 'POST';
-                let url = (jobId > 0)
+                let method = jobId > 0 ? 'PUT' : 'POST';
+                let url = jobId > 0
                     ? "{{ route('scsJob.update', ':id') }}".replace(':id', jobId)
                     : "{{ route('scsJob.store') }}";
 
                 $.ajax({
-                    type: 'post',
+                    type: 'POST',
                     url: url,
-                    headers: { 'X-CSRF-TOKEN': token },
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     data: $(this).serialize() + '&_method=' + method,
                     success: function(data) {
                         if (data.success) {
@@ -248,11 +248,14 @@
                                 icon: 'success',
                                 title: 'Success',
                                 text: data.message
+                            }).then(() => {
+                                $('#jobModal').modal('hide');
+                                resetForm();
+                                jobTbl.ajax.reload();
+                                if (method === 'POST') {
+                                    window.location.href = data.redirect_url;
+                                }
                             });
-                            $('#jobModal').modal('hide');
-                            resetForm();
-                            jobTbl.ajax.reload();
-                            window.location.href = data.redirect_url;
                         } else {
                             Swal.fire({
                                 icon: 'error',
@@ -262,7 +265,6 @@
                         }
                     },
                     error: function(xhr) {
-                        // You can parse validation errors here if needed
                         console.error('Error saving job:', xhr.responseText);
                         Swal.fire({
                             icon: 'error',
@@ -277,7 +279,6 @@
             $(document).on('click', '.deleteJob', function(e) {
                 e.preventDefault();
                 var jobId = $(this).data('id');
-
                 Swal.fire({
                     title: 'Are you sure you want to delete this job?',
                     text: "This action cannot be undone!",
@@ -325,7 +326,6 @@
             $(document).on('click', '.closeJob', function(e) {
                 e.preventDefault();
                 var jobId = $(this).data('id');
-
                 Swal.fire({
                     title: 'Are you sure you want to close this job?',
                     icon: 'warning',

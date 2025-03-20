@@ -26,6 +26,7 @@ return new class extends Migration
             $table->unique(['job_id', 'material_id']);
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');
+            $table->index('material_id');
             $table->timestamps();
         });
     }

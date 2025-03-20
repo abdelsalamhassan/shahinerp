@@ -15,7 +15,7 @@ class ScsJob extends Model
     protected $fillable = [
         'job_number', 'inquiry_number', 'client_name', 'project_name', 'building_type',
         'building_length', 'building_width', 'revision_number', 'has_crane', 'has_mezzanine',
-        'total_cost', 'is_closed', 'added_by', 'updated_by'
+        'notes','total_cost', 'is_closed', 'added_by', 'updated_by'
     ];
 
     protected $casts = [
@@ -24,6 +24,10 @@ class ScsJob extends Model
         'is_closed' => 'boolean'
     ];
 
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
     public function addedBy()
     {
         return $this->belongsTo(User::class, 'added_by');
@@ -48,4 +52,9 @@ class ScsJob extends Model
 //            return $material->pivot->quantity * $material->unit_book_price;
 //        }) ?? 0;
 //    }
+
+    public function designFiles()
+    {
+        return $this->hasMany(JobDesignFile::class, 'job_id');
+    }
 }
