@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('scs_category_materials', function (Blueprint $table) {
             $table->id();
+            $table->string('parent_category');
             $table->string('name');
             $table->text('description');
 
