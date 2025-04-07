@@ -368,9 +368,32 @@ class ScsJobController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
+        // Load the materials with their category and parent_category
         $job->load('materials.category');
+
+        // Calculate the total steel weight (sum of all materials)
         $totalSteelWeight = $job->materials->sum('pivot.total_weight');
-//        $totalAccessoriesCost = $job->materials->where('category.name', 'Accessories')->sum('pivot.total_cost');
+
+        // Group materials by parent_category and calculate total weight and cost for each group
+        $materialsByParentCategory = $job->materials
+            ->groupBy('category.parent_category')
+            ->map(function ($materials, $parentCategory) {
+                return [
+                    'parent_category' => $parentCategory,
+                    'total_weight' => $materials->sum('pivot.total_weight'),
+                    'total_cost' => $materials->sum('pivot.total_cost'), // Add total cost calculation
+                    'materials' => $materials->map(function ($material) {
+                        return [
+                            'name' => $material->name,
+                            'category_name' => $material->category->name,
+                            'total_weight' => $material->pivot->total_weight,
+                            'total_cost' => $material->pivot->total_cost, // Include total cost for each material
+                        ];
+                    })->sortBy('category_name')->values(),
+                ];
+            })
+            ->sortBy('parent_category')
+            ->values();
 
         $mpdf = new Mpdf([
             'mode' => 'utf-8',
@@ -383,7 +406,7 @@ class ScsJobController extends Controller
             'default_font' => 'Arial',
         ]);
 
-        $html = view('scs::jobs.quote_fact_pdf', compact('job', 'totalSteelWeight'))->render();
+        $html = view('scs::jobs.quote_fact_pdf', compact('job', 'totalSteelWeight', 'materialsByParentCategory'))->render();
         $mpdf->WriteHTML($html);
 
         return $mpdf->Output('QuoteFact_' . $job->job_number . '.pdf', 'D');
