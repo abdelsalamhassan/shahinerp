@@ -1,4 +1,3 @@
-<!-- resources/views/scs/jobs/quote_fact_pdf.blade.php -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +15,32 @@
         p {
             margin: 5px 0;
         }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        th:nth-child(2), td:nth-child(2),
+        th:nth-child(3), td:nth-child(3) {
+            text-align: right;
+        }
+
+        .group-header {
+            background-color: #e0e0e0;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -29,7 +54,51 @@
 <p>Mezzanine: {{ $job->has_mezzanine ? 'Yes' : 'No' }}</p>
 <h3>Material Summary</h3>
 <p>Total Weight: {{ number_format($totalSteelWeight, 2) }} kg</p>
-{{--<p>Total Accessories Cost: {{ number_format($totalAccessoriesCost, 2) }}</p>--}}
+
+<h3>Materials by Parent Category</h3>
+<table>
+    <thead>
+    <tr>
+        <th>Parent Category</th>
+        <th>Total Weight (kg)</th>
+        <th>Total Cost</th>
+    </tr>
+    </thead>
+    <tbody>
+    @forelse ($materialsByParentCategory as $group)
+        <tr>
+            <td>{{ $group['parent_category'] }}</td>
+            <td style="text-align: center">{{ number_format($group['total_weight'], 2) }}</td>
+            <td style="text-align: center">{{ number_format($group['total_cost'], 2) }}</td>
+        </tr>
+    @empty
+        <tr>
+            <td colspan="3">No materials found for this job.</td>
+        </tr>
+    @endforelse
+    </tbody>
+</table>
+
+{{-- Commented out detailed material table as per your current view --}}
+{{-- <table>
+    <thead>
+    <tr>
+        <th>Category</th>
+        <th>Material</th>
+        <th>Total Weight (kg)</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach ($group['materials'] as $material)
+        <tr>
+            <td>{{ $material['category_name'] }}</td>
+            <td>{{ $material['name'] }}</td>
+            <td>{{ number_format($material['total_weight'], 2) }}</td>
+        </tr>
+    @endforeach
+    </tbody>
+</table> --}}
+
 <h3>Design Notes</h3>
 <p>{{ $job->notes ?? 'N/A' }}</p>
 </body>

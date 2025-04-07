@@ -27,7 +27,7 @@
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label class="control-label mb-10 text-left">{{ __('Category') }}</label>
-                                            <select class="form-control" required name="category_id" id="category_id">
+                                            <select class="form-control select2" required name="category_id" id="category_id">
                                                 <option value="">{{ __('Select Category') }}</option>
                                                 @foreach ($categories as $category)
                                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -138,6 +138,7 @@
                             <table class="table table-condensed table-hover table-bordered display txt-center">
                                 <thead class="bg-primary txt-light">
                                 <tr>
+                                    <th>{{ __('Parent Category') }}</th>
                                     <th>{{ __('Category') }}</th>
                                     <th>{{ __('Material') }}</th>
                                     <th>{{ __('Quantity') }}</th>
@@ -152,6 +153,7 @@
                                 <tbody>
                                 @foreach ($job->materials as $material)
                                     <tr>
+                                        <td>{{ $material->category->parent_category }}</td>
                                         <td>{{ $material->category->name }}</td>
                                         <td>{{ $material->name }}</td>
                                         <td>{{ $material->pivot->quantity }}</td>
