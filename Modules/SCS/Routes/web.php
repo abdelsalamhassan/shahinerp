@@ -20,6 +20,7 @@ use Modules\SCS\Http\Controllers\ScsJobController;
 Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/', [SCSController::class, 'index']);
 
+    Route::get('/dashboard', [SCSController::class, 'dashboard'])->name('scs.dashboard');
 
     Route::prefix('scsJobs')->group(function () {
         Route::get('/', [ScsJobController::class, 'index'])->name('scsJob.index');
@@ -64,6 +65,8 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
     });
 
     Route::get('/get-materials/{category}', [ScsJobController::class, 'getMaterialsByCategory'])->name('scs.getMaterials');
+
+
 
 
 

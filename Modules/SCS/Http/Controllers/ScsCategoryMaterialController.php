@@ -49,11 +49,13 @@ class ScsCategoryMaterialController extends Controller
             abort(403);
         }
         $request->validate([
+            'parent_category' => ['required', 'in:Steel,BO,CO,AA'],
             'name' => 'required|unique:scs_category_materials,name',
             'description' => 'required',
         ]);
 
         $category = new ScsCategoryMaterial();
+        $category->parent_category = $request->parent_category;
         $category->name = $request->name;
         $category->description = $request->description;
         $category->added_by = Auth::id();
@@ -76,10 +78,12 @@ class ScsCategoryMaterialController extends Controller
             abort(403);
         }
         $request->validate([
+            'parent_category' => ['required', 'in:Steel,BO,CO,AA'],
             'name' => 'required|unique:scs_category_materials,name,' . $category->id,
             'description' => 'required',
         ]);
 
+        $category->parent_category = $request->parent_category;
         $category->name = $request->name;
         $category->description = $request->description;
         $category->updated_by = Auth::id();

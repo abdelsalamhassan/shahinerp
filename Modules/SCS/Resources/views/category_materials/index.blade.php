@@ -24,6 +24,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>ID</th>
+                                        <th>Parent Category</th>
                                         <th>Name</th>
                                         <th>Description</th>
                                         <th>Added By</th>
@@ -62,6 +63,15 @@
                         <form id="categoryForm" method="post">
                             @csrf
                             <input type="hidden" name="categoryId" id="categoryId" value="0">
+                            <label for="parent_category">Parent Category:</label>
+                            <select name="parent_category" id="parent_category" class="select2" required>
+                                <option value="">Select a category</option>
+                                <option value="Steel">Steel</option>
+                                <option value="BO">BO</option>
+                                <option value="CO">CO</option>
+                                <option value="AA">AA</option>
+                            </select>
+
                             <div class="form-group">
                                 <label class="control-label mb-10">Name</label>
                                 <input name="name" id="name" type="text" class="form-control" required>
@@ -121,6 +131,7 @@
                 columns: [
                     { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'id', name: 'id', visible: false },
+                    { data: 'parent_category', name: 'parent_category' },
                     { data: 'name', name: 'name' },
                     { data: 'description', name: 'description' },
                     { data: 'added_by', name: 'added_by' },

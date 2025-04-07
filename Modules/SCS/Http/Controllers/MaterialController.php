@@ -26,6 +26,9 @@ class MaterialController extends Controller
         if (request()->ajax()) {
             $materials = Material::with(['category', 'addedBy'])->select('materials.*');
             return DataTables::of($materials)
+                ->addColumn('parent_category', function ($material) {
+                    return $material->category->parent_category ?? 'N/A';
+                })
                 ->addColumn('category_name', function ($material) {
                     return $material->category->name ?? 'N/A';
                 })

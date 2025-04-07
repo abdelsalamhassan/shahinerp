@@ -13,6 +13,7 @@ class SCSDatabaseSeeder extends Seeder
     {
         Model::unguard();
         $this->call(CategoryMaterialsSeederTableSeeder::class);
+        $this->call(MaterialsSeeder::class);
         // $this->call("OthersTableSeeder");
 
     }

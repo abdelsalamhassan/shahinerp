@@ -28,6 +28,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>ID</th>
+                                        <th>Parent Category</th>
                                         <th>Category</th>
                                         <th>Name</th>
                                         <th>Specs</th>
@@ -240,6 +241,7 @@
                 columns: [
                     { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'id', name: 'id', visible: false },
+                    { data: 'parent_category', name: 'parent_category' },
                     { data: 'category_name', name: 'category_name' },
                     { data: 'name', name: 'name' },
                     { data: 'specs', name: 'specs' },
