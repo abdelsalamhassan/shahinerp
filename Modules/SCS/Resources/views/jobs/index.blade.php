@@ -159,15 +159,15 @@
                     { extend: 'copyHtml5', text: '<i class="fa fa-copy"></i>', titleAttr: 'Copy' },
                     { extend: 'excelHtml5', text: '<i class="fa fa-file-excel-o"></i>', titleAttr: 'Excel' },
                     { extend: 'print', text: '<i class="fa fa-print"></i>', exportOptions: { columns: ':visible' } },
-                    {
-                        text: '<i class="fa fa-file-code-o"></i>',
-                        titleAttr: 'JSON Collection',
-                        action: function(e, dt, button, config) {
-                            var data = dt.buttons.exportData();
-                            $.fn.dataTable.fileSave(new Blob([JSON.stringify(data)]), 'Export.json');
-                        }
-                    },
-                    { extend: 'colvis', text: '<i class="fa fa-eye-slash"></i>', titleAttr: 'Column visibility' }
+                    // {
+                    //     text: '<i class="fa fa-file-code-o"></i>',
+                    //     titleAttr: 'JSON Collection',
+                    //     action: function(e, dt, button, config) {
+                    //         var data = dt.buttons.exportData();
+                    //         $.fn.dataTable.fileSave(new Blob([JSON.stringify(data)]), 'Export.json');
+                    //     }
+                    // },
+                    // { extend: 'colvis', text: '<i class="fa fa-eye-slash"></i>', titleAttr: 'Column visibility' }
                 ],
                 stateSave: true,
                 lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],

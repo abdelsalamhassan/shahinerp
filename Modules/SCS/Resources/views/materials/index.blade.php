@@ -13,9 +13,9 @@
                         <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#materialModal" onclick="resetForm()">
                             <span>Add Material</span> <i class="fa fa-plus"></i>
                         </button>
-                        <button type="button" class="btn btn-success btn-icon-anim" data-toggle="modal" data-target="#importPriceModal">
-                            <span>Import Prices</span> <i class="fa fa-upload"></i>
-                        </button>
+{{--                        <button type="button" class="btn btn-success btn-icon-anim" data-toggle="modal" data-target="#importPriceModal">--}}
+{{--                            <span>Import Prices</span> <i class="fa fa-upload"></i>--}}
+{{--                        </button>--}}
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -232,7 +232,7 @@
         $(document).ready(function() {
             let materialTbl = $('#materialTable').DataTable({
                 dom: 'Blfrtip',
-                buttons: ['copyHtml5', 'excelHtml5', 'print', 'colvis'],
+                buttons: ['copyHtml5', 'excelHtml5', 'print'/*, 'colvis'*/],
                 stateSave: true,
                 lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
                 processing: true,
