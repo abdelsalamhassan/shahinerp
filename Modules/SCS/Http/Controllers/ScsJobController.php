@@ -411,4 +411,108 @@ class ScsJobController extends Controller
 
         return $mpdf->Output('QuoteFact_' . $job->job_number . '.pdf', 'D');
     }
+
+    public function readStaadAnalysis(ScsJob $job)
+    {
+        if (!Auth::user()->hasPermission('Jobs', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $staadFile = $job->designFiles()
+            ->where('file_type', 'Staad')
+            ->latest()
+            ->first();
+
+        if (!$staadFile || !Storage::exists($staadFile->file_path)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No Staad analysis file found for this job.'
+            ], 404);
+        }
+
+        try {
+            $fileContent = Storage::get($staadFile->file_path);
+            
+            $analysisData = [
+                'file_info' => [
+                    'units' => null,
+                    'length_unit' => null,
+                    'force_unit' => null
+                ],
+                'load_cases' => [],
+                'member_forces' => [],
+                'beam_properties' => []
+            ];
+
+            $lines = explode("\n", $fileContent);
+            $currentSection = null;
+            $currentLoadCase = null;
+
+            foreach ($lines as $line) {
+                $line = trim($line);
+                
+                // Parse units
+                if (preg_match('/UNIT\s+(FEET|METER)/', $line, $matches)) {
+                    $analysisData['file_info']['units'] = $matches[1];
+                    $analysisData['file_info']['length_unit'] = ($matches[1] === 'FEET') ? 'ft' : 'm';
+                    $analysisData['file_info']['force_unit'] = ($matches[1] === 'FEET') ? 'KIP' : 'KN';
+                }
+
+                // Parse load cases
+                if (preg_match('/LOAD\s+CASE\s+(\d+)/', $line, $matches)) {
+                    $currentLoadCase = $matches[1];
+                    $analysisData['load_cases'][$currentLoadCase] = [
+                        'number' => $currentLoadCase,
+                        'title' => '',
+                        'forces' => []
+                    ];
+                }
+
+                // Parse member forces
+                if (strpos($line, 'MEMBER FORCE') !== false) {
+                    $currentSection = 'member_forces';
+                    continue;
+                }
+
+                // Parse beam properties
+                if (preg_match('/MEMBER\s+(\d+)\s+PROPERTY/', $line, $matches)) {
+                    $memberNo = $matches[1];
+                    if (preg_match('/WIDTH\s+(\d+\.?\d*)\s+DEPTH\s+(\d+\.?\d*)/', $line, $propMatches)) {
+                        $analysisData['beam_properties'][$memberNo] = [
+                            'width' => floatval($propMatches[1]),
+                            'depth' => floatval($propMatches[2])
+                        ];
+                    }
+                }
+
+                // Parse force data
+                if ($currentSection === 'member_forces' && preg_match('/^\d+/', $line)) {
+                    $values = preg_split('/\s+/', $line);
+                    if (count($values) >= 7) {
+                        $analysisData['member_forces'][] = [
+                            'member' => intval($values[0]),
+                            'axial_force' => floatval($values[1]),
+                            'shear_y' => floatval($values[2]),
+                            'shear_z' => floatval($values[3]),
+                            'torsion' => floatval($values[4]),
+                            'moment_y' => floatval($values[5]),
+                            'moment_z' => floatval($values[6])
+                        ];
+                    }
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => $analysisData,
+                'filename' => $staadFile->original_file_name
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error parsing Staad analysis file: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }

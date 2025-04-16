@@ -43,6 +43,7 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
 
         Route::post('/{job}/upload-design-file', [ScsJobController::class, 'uploadDesignFile'])->name('scsJob.uploadDesignFile');
 
+        Route::get('jobs/{job}/staad-analysis', 'ScsJobController@readStaadAnalysis')->name('scsJob.staadAnalysis');
 
     });
 

@@ -5,6 +5,7 @@ namespace Modules\SCS\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\SCS\Entities\Material;
 use Modules\SCS\Entities\MaterialPriceHistory;
@@ -69,6 +70,7 @@ class MaterialController extends Controller
 
     public function store(Request $request)
     {
+//        dd($request->all());
         if (!Auth::user()->hasPermission('Materials', 'Create')) {
             abort(403, 'Unauthorized action.');
         }
@@ -76,7 +78,12 @@ class MaterialController extends Controller
             'category_id' => 'required|exists:scs_category_materials,id',
             'name' => 'required|string|max:255',
             'specs' => 'required|string|max:255',
-            'code' => 'required|string|max:255',
+            'code' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('materials', 'code')->ignore($request->materialId ?? null),
+            ],
             'grade' => 'required|string|max:255',
 
             'unit' => 'required|string|max:255',
@@ -126,7 +133,12 @@ class MaterialController extends Controller
             'category_id' => 'sometimes|exists:scs_category_materials,id',
             'name' => 'sometimes|string|max:255',
             'specs' => 'sometimes|string|max:255',
-            'code' => 'sometimes|string|max:255',
+            'code' => [
+                'sometimes',
+                'string',
+                'max:255',
+                Rule::unique('materials', 'code')->ignore($material->id),
+            ],
             'grade' => 'sometimes|string|max:255',
             'unit' => 'sometimes|string|max:255',
             'unit_weight' => 'sometimes|numeric',

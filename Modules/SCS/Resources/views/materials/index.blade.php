@@ -28,7 +28,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>ID</th>
-                                        <th>Parent Category</th>
+                                        <th>Parent</th>
                                         <th>Category</th>
                                         <th>Name</th>
                                         <th>Specs</th>
