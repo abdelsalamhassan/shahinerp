@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\SCS\Entities\JobDesignFile;
+use Modules\SCS\Entities\Material;
 use Modules\SCS\Entities\ScsCategoryMaterial;
 use Modules\SCS\Entities\ScsJob;
 
@@ -17,7 +18,11 @@ class SCSController extends Controller
         $pageTitle = "SHIMCO COSTING SYSTEM";
         $jobsCount = ScsJob::withoutTrashed()->count();
 
-        return view('scs::index',compact('pageTitle','jobsCount'));
+        $materialsCount = Material::with(['category', 'addedBy'])->whereHas('category',function ($query){
+            return $query->where('name', 'Web Plates');
+        })->count();
+
+        return view('scs::index',compact('pageTitle','jobsCount','materialsCount'));
     }
     public function dashboard()
     {

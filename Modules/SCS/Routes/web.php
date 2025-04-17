@@ -63,6 +63,25 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::delete('/{material}', [MaterialController::class, 'destroy'])->name('materials.destroy');
         Route::post('/import-price', [MaterialController::class, 'importPrice'])->name('materials.importPrice');
         Route::get('/{material}/price-history', [MaterialController::class, 'getPriceHistory'])->name('materials.priceHistory');
+
+
+        Route::get('/web-plates', [MaterialController::class, 'webPlates'])->name('materials.web_plates');
+        Route::get('/flanges', [MaterialController::class, 'flanges'])->name('materials.flanges');
+        Route::get('/heavy-plates', [MaterialController::class, 'heavyPlates'])->name('materials.heavy_plates');
+        Route::get('/connection-bolts-sds', [MaterialController::class, 'connectionBoltsSds'])->name('materials.connection_bolts_sds');
+        Route::get('/hot-rolled-angles', [MaterialController::class, 'hotRolledAngles'])->name('materials.hot_rolled_angles');
+        Route::get('/hot-rolled-tubes', [MaterialController::class, 'hotRolledTubes'])->name('materials.hot_rolled_tubes');
+        Route::get('/hot-rolled-pipes', [MaterialController::class, 'hotRolledPipes'])->name('materials.hot_rolled_pipes');
+        Route::get('/cf-z-sections', [MaterialController::class, 'cfZSections'])->name('materials.cf_z_sections');
+        Route::get('/cf-c-sections', [MaterialController::class, 'cfCSections'])->name('materials.cf_c_sections');
+        Route::get('/single-skin-sheeting-plain', [MaterialController::class, 'singleSkinSheetingPlain'])->name('materials.single_skin_sheeting_plain');
+        Route::get('/single-skin-sheeting-ct', [MaterialController::class, 'singleSkinSheetingCt'])->name('materials.single_skin_sheeting_ct');
+        Route::get('/swp', [MaterialController::class, 'swp'])->name('materials.swp');
+        Route::get('/trims-flashing', [MaterialController::class, 'trimsFlashing'])->name('materials.trims_flashing');
+        Route::get('/accessories', [MaterialController::class, 'accessories'])->name('materials.accessories');
+        Route::get('/buyouts', [MaterialController::class, 'buyouts'])->name('materials.buyouts');
+        Route::get('/skids', [MaterialController::class, 'skids'])->name('materials.skids');
+
     });
 
     Route::get('/get-materials/{category}', [ScsJobController::class, 'getMaterialsByCategory'])->name('scs.getMaterials');
