@@ -1,4 +1,5 @@
 <!-- Price History Modal -->
+@can('view-price-history')
 <div class="modal fade" id="priceHistoryModal" role="dialog" aria-labelledby="priceHistoryLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -28,3 +29,4 @@
         </div>
     </div>
 </div>
+@endcan

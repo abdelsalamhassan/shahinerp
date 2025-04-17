@@ -14,30 +14,42 @@
                     <input type="hidden" name="materialId" id="updateMaterialId">
 
                     <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label class="control-label mb-10" for="raw_material_price_update">Raw Material Price</label>
-                            <input type="number" step="0.01" class="form-control price-component-update" id="raw_material_price_update" name="raw_material_price" required>
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label class="control-label mb-10" for="std_welding_price_update">STD Welding Price</label>
-                            <input type="number" step="0.01" class="form-control price-component-update" id="std_welding_price_update" name="std_welding_price" required>
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label class="control-label mb-10" for="std_mhr_price_for_mfg_update">STD MHR Price for MFG</label>
-                            <input type="number" step="0.01" class="form-control price-component-update" id="std_mhr_price_for_mfg_update" name="std_mhr_price_for_mfg" required>
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label class="control-label mb-10" for="over_head_update">Overhead</label>
-                            <input type="number" step="0.01" class="form-control price-component-update" id="over_head_update" name="over_head" required>
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label class="control-label mb-10" for="machine_depreciation_update">Machine Depreciation</label>
-                            <input type="number" step="0.01" class="form-control price-component-update" id="machine_depreciation_update" name="machine_depreciation" required>
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label class="control-label mb-10" for="newPrice">Unit Book Price ( Total )</label>
-                            <input type="number" step="0.01" class="form-control" id="newPrice" name="unit_book_price" readonly>
-                        </div>
+{{--                        @if (Auth::user()->hasPermission('Materials', 'Update Raw Material Price'))--}}
+                            <div class="col-md-6 form-group">
+                                <label class="control-label mb-10" for="raw_material_price_update">Raw Material Price</label>
+                                <input type="number" step="0.01" class="form-control price-component-update" id="raw_material_price_update" name="raw_material_price" required>
+                            </div>
+{{--                        @endif--}}
+{{--                        @if (Auth::user()->hasPermission('Materials', 'Update STD Welding Price'))--}}
+                            <div class="col-md-6 form-group">
+                                <label class="control-label mb-10" for="std_welding_price_update">STD Welding Price</label>
+                                <input type="number" step="0.01" class="form-control price-component-update" id="std_welding_price_update" name="std_welding_price" required>
+                            </div>
+{{--                        @endif--}}
+{{--                        @if (Auth::user()->hasPermission('Materials', 'Update STD MHR Price'))--}}
+                            <div class="col-md-6 form-group">
+                                <label class="control-label mb-10" for="std_mhr_price_for_mfg_update">STD MHR Price for MFG</label>
+                                <input type="number" step="0.01" class="form-control price-component-update" id="std_mhr_price_for_mfg_update" name="std_mhr_price_for_mfg" required>
+                            </div>
+{{--                        @endif--}}
+{{--                        @if (Auth::user()->hasPermission('Materials', 'Update Overhead'))--}}
+                            <div class="col-md-6 form-group">
+                                <label class="control-label mb-10" for="over_head_update">Overhead</label>
+                                <input type="number" step="0.01" class="form-control price-component-update" id="over_head_update" name="over_head" required>
+                            </div>
+{{--                        @endif--}}
+{{--                        @if (Auth::user()->hasPermission('Materials', 'Update Machine Depreciation'))--}}
+                            <div class="col-md-6 form-group">
+                                <label class="control-label mb-10" for="machine_depreciation_update">Machine Depreciation</label>
+                                <input type="number" step="0.01" class="form-control price-component-update" id="machine_depreciation_update" name="machine_depreciation" required>
+                            </div>
+{{--                        @endif--}}
+{{--                        @if (Auth::user()->hasPermission('Materials', 'View Unit Book Price'))--}}
+                            <div class="col-md-6 form-group">
+                                <label class="control-label mb-10" for="newPrice">Unit Book Price (Total)</label>
+                                <input type="number" step="0.01" class="form-control" id="newPrice" name="unit_book_price" readonly>
+                            </div>
+{{--                        @endif--}}
                     </div>
                 </form>
             </div>
