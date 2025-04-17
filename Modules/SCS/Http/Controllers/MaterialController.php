@@ -231,11 +231,30 @@ class MaterialController extends Controller
 
     public function destroy(Material $material)
     {
+        // Check if the user has the required permission
         if (!Auth::user()->hasPermission('Materials', 'Delete')) {
-            abort(403, 'Unauthorized action.');
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized: You do not have permission to delete materials.'
+            ], 403);
         }
+
+        // Check if the material is associated with any jobs
+        if ($material->jobs()->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Cannot delete material because it is associated with one or more jobs.'
+            ], 422);
+        }
+
+        // Delete the material
         $material->delete();
-        return response()->json(['success' => true, 'message' => 'Material deleted successfully']);
+
+        // Return success response
+        return response()->json([
+            'success' => true,
+            'message' => 'Material deleted successfully.'
+        ], 200);
     }
 
     public function importPrice(Request $request)

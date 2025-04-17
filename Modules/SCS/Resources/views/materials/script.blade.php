@@ -124,13 +124,17 @@
         });
 
         // Delete Material
-        $(document).on('click', '.deleteMaterial', function() {
+        $(document).on('click', '.deleteMaterial', function(e) {
+            e.preventDefault();
             var materialId = $(this).data('id');
+
             Swal.fire({
                 title: 'Are you sure?',
                 text: "This action cannot be undone!",
                 icon: 'warning',
                 showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
                 confirmButtonText: 'Yes, delete it!'
             }).then((result) => {
                 if (result.isConfirmed) {
@@ -139,11 +143,37 @@
                         url: "{{ route('materials.destroy', ':id') }}".replace(':id', materialId),
                         type: 'DELETE',
                         success: function(data) {
-                            Swal.fire('Deleted!', data.message, 'success');
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: data.message
+                            });
                             materialTbl.ajax.reload();
                         },
                         error: function(xhr) {
-                            Swal.fire('Error', 'Failed to delete material.', 'error');
+                            let errorMessage = 'An error occurred while deleting the material.';
+                            let errorTitle = 'Error';
+
+                            if (xhr.status === 403) {
+                                errorMessage = xhr.responseJSON.message || 'You do not have permission to delete this material.';
+                                errorTitle = 'Unauthorized';
+                            } else if (xhr.status === 422) {
+                                errorMessage = xhr.responseJSON.message || 'Cannot delete material because it is associated with one or more jobs.';
+                                errorTitle = 'Cannot Delete';
+                            } else if (xhr.status === 404) {
+                                errorMessage = 'Material not found.';
+                                errorTitle = 'Not Found';
+                            } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            }
+
+                            Swal.fire({
+                                icon: 'error',
+                                title: errorTitle,
+                                text: errorMessage
+                            });
+
+                            console.error('Error deleting material:', xhr.responseText);
                         }
                     });
                 }

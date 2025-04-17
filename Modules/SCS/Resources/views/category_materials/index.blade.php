@@ -66,10 +66,10 @@
                             <label for="parent_category">Parent Category:</label>
                             <select name="parent_category" id="parent_category" class="select2" required>
                                 <option value="">Select a category</option>
-                                <option value="Steel">Steel</option>
-                                <option value="BO">BO</option>
-                                <option value="CO">CO</option>
-                                <option value="AA">AA</option>
+                                <option value="steel">Steel</option>
+                                <option value="accessories">Accessories (ACC)</option>
+                                <option value="buyouts">Buyouts (BO)</option>
+                                <option value="insulation">Insulation</option>
                             </select>
 
                             <div class="form-group">
@@ -225,28 +225,37 @@
                             url: "{{ route('scsCategoryMaterial.destroy', ':id') }}".replace(':id', categoryId),
                             type: 'DELETE',
                             success: function(data) {
-                                if (data.success) {
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: 'Deleted!',
-                                        text: data.message
-                                    });
-                                    categoryTbl.ajax.reload();
-                                } else {
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Error',
-                                        text: data.message
-                                    });
-                                }
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted!',
+                                    text: data.message
+                                });
+                                categoryTbl.ajax.reload();
                             },
                             error: function(xhr) {
-                                console.error('Error deleting category:', xhr.responseText);
+                                let errorMessage = 'An error occurred while deleting the category.';
+                                let errorTitle = 'Error';
+
+                                if (xhr.status === 403) {
+                                    errorMessage = xhr.responseJSON.message || 'You do not have permission to delete this category.';
+                                    errorTitle = 'Unauthorized';
+                                } else if (xhr.status === 422) {
+                                    errorMessage = xhr.responseJSON.message || 'Cannot delete category because it has associated materials.';
+                                    errorTitle = 'Cannot Delete';
+                                } else if (xhr.status === 404) {
+                                    errorMessage = 'Category not found.';
+                                    errorTitle = 'Not Found';
+                                } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                                    errorMessage = xhr.responseJSON.message;
+                                }
+
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'Error',
-                                    text: 'An error occurred while deleting the category.'
+                                    title: errorTitle,
+                                    text: errorMessage
                                 });
+
+                                console.error('Error deleting category:', xhr.responseText);
                             }
                         });
                     }
