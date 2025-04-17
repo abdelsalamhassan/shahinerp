@@ -65,6 +65,8 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::get('/{material}/price-history', [MaterialController::class, 'getPriceHistory'])->name('materials.priceHistory');
 
 
+
+
         Route::get('/web-plates', [MaterialController::class, 'webPlates'])->name('materials.web_plates');
         Route::get('/flanges', [MaterialController::class, 'flanges'])->name('materials.flanges');
         Route::get('/heavy-plates', [MaterialController::class, 'heavyPlates'])->name('materials.heavy_plates');

@@ -70,10 +70,10 @@ class MaterialController extends Controller
 
     public function store(Request $request)
     {
-//        dd($request->all());
         if (!Auth::user()->hasPermission('Materials', 'Create')) {
             abort(403, 'Unauthorized action.');
         }
+
         $request->validate([
             'category_id' => 'required|exists:scs_category_materials,id',
             'name' => 'required|string|max:255',
@@ -85,33 +85,37 @@ class MaterialController extends Controller
                 Rule::unique('materials', 'code')->ignore($request->materialId ?? null),
             ],
             'grade' => 'required|string|max:255',
-
             'unit' => 'required|string|max:255',
             'unit_weight' => 'required|numeric',
-            'unit_book_price' => 'required|numeric',
-
+            'raw_material_price' => 'required|numeric|min:0',
+            'std_welding_price' => 'required|numeric|min:0',
+            'std_mhr_price_for_mfg' => 'required|numeric|min:0',
+            'over_head' => 'required|numeric|min:0',
+            'machine_depreciation' => 'required|numeric|min:0',
+            'unit_book_price' => 'required|numeric|min:0',
         ]);
 
         $material = new Material();
-        $material->category_id = $request->category_id ;
-        $material->name = $request->name ;
-        $material-> specs= $request-> specs;
-        $material->code = $request->code ;
-        $material->grade = $request->grade ;
-        $material->unit = $request->unit ;
-        $material->unit_weight = $request->unit_weight ;
-        $material->unit_book_price = $request-> unit_book_price;
+        $material->category_id = $request->category_id;
+        $material->name = $request->name;
+        $material->specs = $request->specs;
+        $material->code = $request->code;
+        $material->grade = $request->grade;
+        $material->unit = $request->unit;
+        $material->unit_weight = $request->unit_weight;
+        $material->raw_material_price = $request->raw_material_price;
+        $material->std_welding_price = $request->std_welding_price;
+        $material->std_mhr_price_for_mfg = $request->std_mhr_price_for_mfg;
+        $material->over_head = $request->over_head;
+        $material->machine_depreciation = $request->machine_depreciation;
+        $material->unit_book_price = $request->unit_book_price;
         $material->added_by = Auth::id();
 
         if ($material->save()) {
             return response()->json(['success' => true, 'message' => 'Material created successfully']);
-        }else
-        {
+        } else {
             return response()->json(['success' => false, 'message' => 'Something went wrong']);
         }
-
-
-
     }
 
     public function edit(Material $material)
@@ -129,7 +133,6 @@ class MaterialController extends Controller
         }
 
         $request->validate([
-            'unit_book_price' => 'sometimes|numeric|min:0',
             'category_id' => 'sometimes|exists:scs_category_materials,id',
             'name' => 'sometimes|string|max:255',
             'specs' => 'sometimes|string|max:255',
@@ -141,15 +144,38 @@ class MaterialController extends Controller
             ],
             'grade' => 'sometimes|string|max:255',
             'unit' => 'sometimes|string|max:255',
-            'unit_weight' => 'sometimes|numeric',
+            'unit_weight' => 'sometimes|numeric|min:0',
+            'raw_material_price' => 'sometimes|numeric|min:0',
+            'std_welding_price' => 'sometimes|numeric|min:0',
+            'std_mhr_price_for_mfg' => 'sometimes|numeric|min:0',
+            'over_head' => 'sometimes|numeric|min:0',
+            'machine_depreciation' => 'sometimes|numeric|min:0',
+            'unit_book_price' => 'sometimes|numeric|min:0',
         ]);
 
-        // Log price change if unit_book_price is updated
-        if ($request->has('unit_book_price') && $material->unit_book_price != $request->unit_book_price) {
+        // Log price change if any price-related field is updated
+        $priceFields = [
+            'unit_book_price',
+            'raw_material_price',
+            'std_welding_price',
+            'std_mhr_price_for_mfg',
+            'over_head',
+            'machine_depreciation',
+        ];
+
+        $priceChanged = false;
+        foreach ($priceFields as $field) {
+            if ($request->has($field) && $material->$field != $request->$field) {
+                $priceChanged = true;
+                break;
+            }
+        }
+
+        if ($priceChanged) {
             MaterialPriceHistory::create([
                 'material_id' => $material->id,
                 'old_price' => $material->unit_book_price,
-                'new_price' => $request->unit_book_price,
+                'new_price' => $request->unit_book_price ?? $material->unit_book_price,
                 'updated_by' => Auth::id(),
                 'changed_at' => now(),
                 'update_method' => 'manual',
@@ -157,9 +183,6 @@ class MaterialController extends Controller
         }
 
         // Update only provided fields
-        if ($request->has('unit_book_price')) {
-            $material->unit_book_price = $request->unit_book_price;
-        }
         if ($request->has('category_id')) {
             $material->category_id = $request->category_id;
         }
@@ -180,6 +203,24 @@ class MaterialController extends Controller
         }
         if ($request->has('unit_weight')) {
             $material->unit_weight = $request->unit_weight;
+        }
+        if ($request->has('raw_material_price')) {
+            $material->raw_material_price = $request->raw_material_price;
+        }
+        if ($request->has('std_welding_price')) {
+            $material->std_welding_price = $request->std_welding_price;
+        }
+        if ($request->has('std_mhr_price_for_mfg')) {
+            $material->std_mhr_price_for_mfg = $request->std_mhr_price_for_mfg;
+        }
+        if ($request->has('over_head')) {
+            $material->over_head = $request->over_head;
+        }
+        if ($request->has('machine_depreciation')) {
+            $material->machine_depreciation = $request->machine_depreciation;
+        }
+        if ($request->has('unit_book_price')) {
+            $material->unit_book_price = $request->unit_book_price;
         }
 
         $material->updated_by = Auth::id();
@@ -233,14 +274,11 @@ class MaterialController extends Controller
     {
         $pageTitle = "Web Plates Materials";
         $categories = ScsCategoryMaterial::where('name', 'Web Plates')->get(); // For the category dropdown
-
         $lang = app()->getLocale();
-
         if (request()->ajax()) {
             $materials = Material::with(['category', 'addedBy'])->whereHas('category',function ($query){
                 return $query->where('name', 'Web Plates');
             })->select('materials.*');
-
             return DataTables::of($materials)
                 ->addColumn('parent_category', function ($material) {
                     return $material->category->parent_category ?? 'N/A';
@@ -279,8 +317,6 @@ class MaterialController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-
         return view('scs::materials.webPlates', compact('pageTitle', 'lang','categories'));
-
     }
 }

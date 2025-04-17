@@ -22,6 +22,13 @@ return new class extends Migration
             $table->string('grade');
             $table->string('unit');
             $table->decimal('unit_weight', 10, 2);
+            // New fields for price components
+            $table->decimal('raw_material_price', 10, 2)->default(0.00);
+            $table->decimal('std_welding_price', 10, 2)->default(0.00);
+            $table->decimal('std_mhr_price_for_mfg', 10, 2)->default(0.00);
+            $table->decimal('over_head', 10, 2)->default(0.00);
+            $table->decimal('machine_depreciation', 10, 2)->default(0.00);
+
             $table->decimal('unit_book_price', 10, 2);
 
 
