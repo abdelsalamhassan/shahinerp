@@ -354,14 +354,17 @@ class ScsJobController extends Controller
 
     public function exportPdf(ScsJob $job)
     {
+
         if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
             return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to read jobs.'], 403);
         }
 
         $job->load('contract');
-        if ($job->pdf_path && Storage::exists($job->pdf_path)) {
-            return Storage::download($job->pdf_path, 'Job_' . $job->contract->Name . '_Report.pdf');
-        }
+
+        // this check if need to download the old report that already saved before
+//        if ($job->pdf_path && Storage::exists($job->pdf_path)) {
+//            return Storage::download($job->pdf_path, 'Job_' . $job->contract->Name . '_Report.pdf');
+//        }
 
         $job->load('materials.category');
         $totalMaterialsCost = $job->materials->sum('pivot.total_cost');
@@ -383,7 +386,6 @@ class ScsJobController extends Controller
         $fileName = 'Job_' . $job->contract->Name . '_Report_' . time() . '.pdf';
         $filePath = 'public/pdf_reports/' . $fileName;
         Storage::put($filePath, $mpdf->Output('', 'S'));
-
         $job->pdf_path = $filePath;
         $job->save();
 

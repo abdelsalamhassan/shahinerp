@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Estimate Sheet - {{ $job->job_number }}</title>
+    <title>Estimate Sheet - {{ $job->contract->Name}}</title>
     <style>
         body { font-family: Arial, sans-serif; }
         table { width: 100%; border-collapse: collapse; }
@@ -13,7 +13,7 @@
     </style>
 </head>
 <body>
-<h1>Estimate Sheet for Job: {{ $job->job_number }}</h1>
+<h1>Estimate Sheet for Job: {{ $job->contract->Name}}</h1>
 <table>
     <thead>
     <tr>
