@@ -49,7 +49,7 @@ class ScsCategoryMaterialController extends Controller
             abort(403);
         }
         $request->validate([
-            'parent_category' => ['required', 'in:Steel,BO,CO,AA'],
+            'parent_category' => ['required', 'in:steel,accessories,buyouts,insulation'],
             'name' => 'required|unique:scs_category_materials,name',
             'description' => 'required',
         ]);
@@ -94,10 +94,29 @@ class ScsCategoryMaterialController extends Controller
 
     public function destroy(ScsCategoryMaterial $category)
     {
+        // Check if the user has the required permission
         if (!Auth::user()->hasPermission('CategoryMaterials', 'Delete')) {
-            abort(403);
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized: You do not have permission to delete categories.'
+            ], 403);
         }
+
+        // Check if the category has related materials
+        if ($category->materials()->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Cannot delete category because it has associated materials.'
+            ], 422);
+        }
+
+        // Delete the category
         $category->delete();
-        return response()->json(['success' => true, 'message' => 'Category deleted successfully']);
+
+        // Return success response
+        return response()->json([
+            'success' => true,
+            'message' => 'Category deleted successfully.'
+        ], 200);
     }
 }
