@@ -10,6 +10,7 @@ use Modules\SCS\Entities\JobDesignFile;
 use Modules\SCS\Entities\Material;
 use Modules\SCS\Entities\ScsCategoryMaterial;
 use Modules\SCS\Entities\ScsJob;
+use Modules\Strumis\Entities\Contract;
 use Mpdf\Mpdf as Mpdf;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -23,10 +24,20 @@ class ScsJobController extends Controller
         $pageTitle = "Jobs";
         $lang = app()->getLocale();
 
-        $jobs = ScsJob::with('addedBy')->select('scs_jobs.*');
+        $contracts = Contract::with(['customer'])->latest()->get();
+        $jobs = ScsJob::with('addedBy', 'contract.enquiry', 'contract.customer')->select('scs_jobs.*');
 
         if (request()->ajax()) {
             return DataTables::of($jobs)
+                ->addColumn('project_name', function ($job) {
+                    return $job->contract->Name ?? 'N/A';
+                })
+                ->addColumn('inquiry_number', function ($job) {
+                    return $job->contract->enquiry->Name ?? 'N/A';
+                })
+                ->addColumn('customer_name', function ($job) {
+                    return $job->contract->customer->Name ?? 'N/A';
+                })
                 ->addColumn('status', function ($job) {
                     return $job->is_closed ? 'Closed' : 'Open';
                 })
@@ -53,13 +64,16 @@ class ScsJobController extends Controller
                     <a href="' . route('scsJob.exportPdf', $job->id) . '" class="btn btn-info btn-icon-anim btn-square btn-xsm" title="Download PDF">
                         <i class="fa fa-file-pdf-o"></i>
                     </a>
-                ';
+                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteJob" data-id="' . $job->id . '">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                    ';
                     if (!$job->is_closed) {
                         $buttons .= '
                         <button class="btn btn-warning btn-icon-anim btn-square btn-xsm closeJob" data-id="' . $job->id . '">
                             <i class="fa fa-lock"></i>
                         </button>
-                    ';
+                        ';
                     }
                     return $buttons;
                 })
@@ -68,53 +82,66 @@ class ScsJobController extends Controller
                 ->make(true);
         }
 
-        return view('scs::jobs.index', compact('pageTitle', 'lang'));
+        return view('scs::jobs.index', compact('pageTitle', 'contracts', 'lang'));
     }
 
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Jobs', 'Create')) {
-            abort(403);
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Create')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized: You do not have permission to create jobs.'
+            ], 403);
         }
+
         $request->validate([
-            'job_number'     => 'required|unique:scs_jobs,job_number',
-            'inquiry_number' => 'required',
-            'client_name'    => 'required',
-            'project_name'   => 'required',
-            'building_type'  => 'required',
-            'building_length'=> 'required|numeric',
+            'project_id' => ['required', 'exists:Contract,ContractID'],
+//            'inquiry_number' => 'required',
+//            'client_name' => 'required',
+//            'project_name' => 'required',
+            'building_type' => 'required',
+            'building_length' => 'required|numeric',
             'building_width' => 'required|numeric',
-            'revision_number'=> 'required|integer',
-            'notes'          => 'nullable|string',
+            'revision_number' => 'required|integer',
+            'notes' => 'nullable|string',
         ]);
 
+        $target = ScsJob::withTrashed()->where('project_id', $request->project_id)->first();
+        if ($target) {
+            return response()->json([
+                'success' => false,
+                'message' => $target->trashed() ? __('The job was previously deleted.') : __('A job with this project ID already exists.')
+            ], 422);
+        }
+
         $job = new ScsJob();
-        $job->job_number      = $request->job_number;
-        $job->inquiry_number  = $request->inquiry_number;
-        $job->client_name     = $request->client_name;
-        $job->project_name    = $request->project_name;
-        $job->building_type   = $request->building_type;
+        $job->project_id = $request->project_id;
+//        $job->inquiry_number = $request->inquiry_number;
+//        $job->client_name = $request->client_name;
+//        $job->project_name = $request->project_name;
+        $job->building_type = $request->building_type;
         $job->building_length = $request->building_length;
-        $job->building_width  = $request->building_width;
+        $job->building_width = $request->building_width;
         $job->revision_number = $request->revision_number;
-        $job->notes           = $request->notes;
-        $job->has_crane       = $request->has('has_crane') ? 1 : 0;
-        $job->has_mezzanine   = $request->has('has_mezzanine') ? 1 : 0;
-        $job->added_by        = Auth::id();
+        $job->notes = $request->notes;
+        $job->has_crane = $request->has('has_crane') ? 1 : 0;
+        $job->has_mezzanine = $request->has('has_mezzanine') ? 1 : 0;
+        $job->added_by = Auth::id();
         $job->save();
 
         return response()->json([
             'success' => true,
-            'message' => 'Job created successfully',
+            'message' => 'Job created successfully.',
             'redirect_url' => route('scsJob.show', $job->id)
-        ]);
+        ], 200);
     }
 
     public function show(ScsJob $job)
     {
         $pageTitle = "Job Materials";
         $categories = ScsCategoryMaterial::all();
-        $job->load('materials.category', 'designFiles');
+        $job->load('materials.category', 'designFiles', 'contract');
+
         $totalMaterialsCost = $job->materials->sum('pivot.total_cost');
 
         return view('scs::jobs.show', compact('job', 'categories', 'pageTitle', 'totalMaterialsCost'));
@@ -144,7 +171,7 @@ class ScsJobController extends Controller
         $total_cost = $quantity * $material->unit_book_price;
 
         if ($job->materials()->where('material_id', $material->id)->exists()) {
-            return response()->json(['success' => false, 'message' => 'Material already added to this job.'], 400);
+            return response()->json(['success' => false, 'message' => 'Material already added to this job.'], 422);
         }
 
         $job->materials()->attach($material->id, [
@@ -155,7 +182,7 @@ class ScsJobController extends Controller
             'added_by' => Auth::id(),
         ]);
 
-        return response()->json(['success' => true, 'message' => 'Material added successfully']);
+        return response()->json(['success' => true, 'message' => 'Material added successfully.'], 200);
     }
 
     public function destroyMaterial(ScsJob $job, Material $material)
@@ -170,133 +197,175 @@ class ScsJobController extends Controller
 
         $job->materials()->detach($material->id);
 
-        return response()->json(['success' => true, 'message' => 'Material deleted successfully']);
+        return response()->json(['success' => true, 'message' => 'Material deleted successfully.'], 200);
     }
 
     public function edit(ScsJob $job)
     {
-        if (!Auth::user()->hasPermission('Jobs', 'Update')) {
-            abort(403);
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Update')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to update jobs.'], 403);
         }
-        return response()->json($job);
+        $job->load('contract');
+        return response()->json([
+            'id' => $job->id,
+            'project_id' => $job->project_id,
+            'project_name' => $job->contract->Name ?? '',
+            'inquiry_number' => $job->inquiry_number,
+            'client_name' => $job->client_name,
+            'building_type' => $job->building_type,
+            'building_length' => $job->building_length,
+            'building_width' => $job->building_width,
+            'revision_number' => $job->revision_number,
+            'notes' => $job->notes,
+            'has_crane' => $job->has_crane,
+            'has_mezzanine' => $job->has_mezzanine
+        ], 200);
     }
 
     public function update(Request $request, ScsJob $job)
     {
         if (!Auth::user()->hasPermission('SCS Jobs', 'Update')) {
-            abort(403);
+            return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to update jobs.'], 403);
         }
+
         $request->validate([
-            'job_number'     => 'required|unique:scs_jobs,job_number,' . $job->id,
-            'inquiry_number' => 'required',
-            'client_name'    => 'required',
-            'project_name'   => 'required',
-            'building_type'  => 'required',
-            'building_length'=> 'required|numeric',
+            'project_id' => ['required', 'exists:Contract,ContractID'],
+//            'inquiry_number' => 'required',
+//            'client_name' => 'required',
+//            'project_name' => 'required',
+            'building_type' => 'required',
+            'building_length' => 'required|numeric',
             'building_width' => 'required|numeric',
-            'revision_number'=> 'required|integer',
-            'total_cost'     => 'sometimes|nullable|numeric',
-            'notes'          => 'nullable|string',
+            'revision_number' => 'required|integer',
+            'total_cost' => 'sometimes|nullable|numeric',
+            'notes' => 'nullable|string',
         ]);
 
-        $job->job_number      = $request->job_number;
-        $job->inquiry_number  = $request->inquiry_number;
-        $job->client_name     = $request->client_name;
-        $job->project_name    = $request->project_name;
-        $job->building_type   = $request->building_type;
+        // Check for duplicate project_id (excluding current job)
+        $existingJob = ScsJob::where('project_id', $request->project_id)->where('id', '!=', $job->id)->first();
+        if ($existingJob) {
+            return response()->json([
+                'success' => false,
+                'message' => __('A job with this project ID already exists.')
+            ], 422);
+        }
+
+        $job->project_id = $request->project_id;
+//        $job->inquiry_number = $request->inquiry_number;
+//        $job->client_name = $request->client_name;
+//        $job->project_name = $request->project_name;
+        $job->building_type = $request->building_type;
         $job->building_length = $request->building_length;
-        $job->building_width  = $request->building_width;
+        $job->building_width = $request->building_width;
         $job->revision_number = $request->revision_number;
-        $job->notes           = $request->notes;
-        $job->has_crane       = $request->has('has_crane') ? 1 : 0;
-        $job->has_mezzanine   = $request->has('has_mezzanine') ? 1 : 0;
+        $job->notes = $request->notes;
+        $job->has_crane = $request->has('has_crane') ? 1 : 0;
+        $job->has_mezzanine = $request->has('has_mezzanine') ? 1 : 0;
         if ($request->filled('total_cost')) {
             $job->total_cost = $request->total_cost;
         }
-
         $job->updated_by = Auth::id();
-        $job->save();
 
-        return response()->json(['success' => true, 'message' => 'Job updated successfully']);
+        if ($job->save()) {
+            return response()->json([
+                'success' => true,
+                'message' => __('Job updated successfully.')
+            ], 200);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => __('Failed to update job.')
+        ], 500);
     }
 
     public function destroy(ScsJob $job)
     {
-        if (!Auth::user()->hasPermission('Jobs', 'Delete')) {
-            abort(403);
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Delete')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized: You do not have permission to delete jobs.'
+            ], 403);
         }
-        $job->delete();
-        return response()->json(['success' => true, 'message' => 'Job deleted successfully']);
+
+        if ($job->materials()->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => __('Cannot delete job because it has associated materials.')
+            ], 422);
+        }
+
+        if ($job->delete()) {
+            return response()->json([
+                'success' => true,
+                'message' => __('Job deleted successfully.')
+            ], 200);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => __('Failed to delete job.')
+        ], 500);
     }
 
     public function close(ScsJob $job)
     {
         if ($job->is_closed) {
-            return response()->json(['success' => false, 'message' => 'Job is already closed']);
+            return response()->json(['success' => false, 'message' => 'Job is already closed.'], 422);
         }
+
         $job->is_closed = true;
         $job->closed_at = now();
         $job->closed_by = Auth::id();
         $job->save();
 
-        return response()->json(['success' => true, 'message' => 'Job closed successfully']);
+        return response()->json(['success' => true, 'message' => 'Job closed successfully.'], 200);
     }
 
     public function uploadDesignFile(Request $request, ScsJob $job)
     {
-        // Check permissions
-        if (!Auth::user()->hasPermission('Jobs', 'Update')) {
-            abort(403, 'Unauthorized action.');
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Update')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to update jobs.'], 403);
         }
 
-        // Check if job is closed
         if ($job->is_closed) {
             return response()->json(['success' => false, 'message' => 'Cannot upload files to a closed job.'], 403);
         }
 
-        // Validate the request
         $request->validate([
-            'design_file' => 'required|file|mimes:pdf,zip,txt|max:2048', // 2MB max
+            'design_file' => 'required|file|mimes:pdf,zip,txt|max:2048',
             'file_type' => 'required|in:MBS,Staad,Sap',
         ]);
 
-        // Handle the file upload
         $file = $request->file('design_file');
         $filePath = $file->store('design_files', 'public');
 
-        // Save the design file with the original file name
         $designFile = new JobDesignFile([
             'job_id' => $job->id,
             'file_path' => $filePath,
             'file_type' => $request->file_type,
-            'original_file_name' => $file->getClientOriginalName(), // Add original file name
+            'original_file_name' => $file->getClientOriginalName(),
             'added_by' => Auth::id(),
         ]);
         $designFile->save();
 
-        return response()->json(['success' => true, 'message' => 'Design file uploaded successfully']);
+        return response()->json(['success' => true, 'message' => 'Design file uploaded successfully.'], 200);
     }
 
     public function exportPdf(ScsJob $job)
     {
-        // Check user permissions
-        if (!Auth::user()->hasPermission('Jobs', 'Read')) {
-            abort(403, 'Unauthorized action.');
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to read jobs.'], 403);
         }
 
-        // Check if an archived PDF exists
+        $job->load('contract');
         if ($job->pdf_path && Storage::exists($job->pdf_path)) {
-            // Download the existing PDF
-            return Storage::download($job->pdf_path, 'Job_' . $job->job_number . '_Report.pdf');
+            return Storage::download($job->pdf_path, 'Job_' . $job->contract->Name . '_Report.pdf');
         }
 
-        // If no PDF exists, generate a new one
         $job->load('materials.category');
-        $totalMaterialsCost = $job->materials->sum(function ($material) {
-            return $material->pivot->quantity * $material->unit_book_price;
-        });
+        $totalMaterialsCost = $job->materials->sum('pivot.total_cost');
 
-        // Initialize mPDF
         $mpdf = new Mpdf([
             'mode' => 'utf-8',
             'format' => 'A4',
@@ -308,41 +377,26 @@ class ScsJobController extends Controller
             'default_font' => 'Arial',
         ]);
 
-        // Generate the PDF content
         $html = view('scs::jobs.pdf', compact('job', 'totalMaterialsCost'))->render();
         $mpdf->WriteHTML($html);
 
-        // Save the PDF to storage
-        $fileName = 'Job_' . $job->job_number . '_Report_' . time() . '.pdf';
+        $fileName = 'Job_' . $job->contract->Name . '_Report_' . time() . '.pdf';
         $filePath = 'public/pdf_reports/' . $fileName;
         Storage::put($filePath, $mpdf->Output('', 'S'));
 
-        // Store the file path in the database
         $job->pdf_path = $filePath;
         $job->save();
 
-        // Download the newly generated PDF
-        return Storage::download($filePath, 'Job_' . $job->job_number . '_Report.pdf');
+        return Storage::download($filePath, 'Job_' . $job->contract->Name . '_Report.pdf');
     }
-
-//    will update in the future to Regenerate PDF If need New updated Or Price
-//    public function deletePdf(ScsJob $job)
-//    {
-//        if ($job->pdf_path && Storage::exists($job->pdf_path)) {
-//            Storage::delete($job->pdf_path);
-//            $job->pdf_path = null;
-//            $job->save();
-//        }
-//        return redirect()->back()->with('success', 'PDF deleted successfully. A new PDF will be generated on the next export.');
-//    }
 
     public function exportEstimate(ScsJob $job)
     {
-        if (!Auth::user()->hasPermission('Jobs', 'Read')) {
-            abort(403, 'Unauthorized action.');
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to read jobs.'], 403);
         }
 
-        $job->load('materials.category');
+        $job->load('materials.category', 'contract');
         $materials = $job->materials;
 
         $mpdf = new Mpdf([
@@ -359,35 +413,32 @@ class ScsJobController extends Controller
         $html = view('scs::jobs.estimate_pdf', compact('job', 'materials'))->render();
         $mpdf->WriteHTML($html);
 
-        return $mpdf->Output('Estimate_' . $job->job_number . '.pdf', 'D');
+        return $mpdf->Output('Estimate_' . $job->contract->Name . '.pdf', 'D');
     }
 
     public function exportQuoteFact(ScsJob $job)
     {
-        if (!Auth::user()->hasPermission('Jobs', 'Read')) {
-            abort(403, 'Unauthorized action.');
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to read jobs.'], 403);
         }
 
-        // Load the materials with their category and parent_category
-        $job->load('materials.category');
+        $job->load('materials.category', 'contract');
 
-        // Calculate the total steel weight (sum of all materials)
         $totalSteelWeight = $job->materials->sum('pivot.total_weight');
 
-        // Group materials by parent_category and calculate total weight and cost for each group
         $materialsByParentCategory = $job->materials
             ->groupBy('category.parent_category')
             ->map(function ($materials, $parentCategory) {
                 return [
                     'parent_category' => $parentCategory,
                     'total_weight' => $materials->sum('pivot.total_weight'),
-                    'total_cost' => $materials->sum('pivot.total_cost'), // Add total cost calculation
+                    'total_cost' => $materials->sum('pivot.total_cost'),
                     'materials' => $materials->map(function ($material) {
                         return [
                             'name' => $material->name,
                             'category_name' => $material->category->name,
                             'total_weight' => $material->pivot->total_weight,
-                            'total_cost' => $material->pivot->total_cost, // Include total cost for each material
+                            'total_cost' => $material->pivot->total_cost,
                         ];
                     })->sortBy('category_name')->values(),
                 ];
@@ -409,13 +460,13 @@ class ScsJobController extends Controller
         $html = view('scs::jobs.quote_fact_pdf', compact('job', 'totalSteelWeight', 'materialsByParentCategory'))->render();
         $mpdf->WriteHTML($html);
 
-        return $mpdf->Output('QuoteFact_' . $job->job_number . '.pdf', 'D');
+        return $mpdf->Output('QuoteFact_' . $job->contract->Name . '.pdf', 'D');
     }
 
     public function readStaadAnalysis(ScsJob $job)
     {
-        if (!Auth::user()->hasPermission('Jobs', 'Read')) {
-            abort(403, 'Unauthorized action.');
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to read jobs.'], 403);
         }
 
         $staadFile = $job->designFiles()
@@ -432,7 +483,7 @@ class ScsJobController extends Controller
 
         try {
             $fileContent = Storage::get($staadFile->file_path);
-            
+
             $analysisData = [
                 'file_info' => [
                     'units' => null,
@@ -450,15 +501,13 @@ class ScsJobController extends Controller
 
             foreach ($lines as $line) {
                 $line = trim($line);
-                
-                // Parse units
+
                 if (preg_match('/UNIT\s+(FEET|METER)/', $line, $matches)) {
                     $analysisData['file_info']['units'] = $matches[1];
                     $analysisData['file_info']['length_unit'] = ($matches[1] === 'FEET') ? 'ft' : 'm';
                     $analysisData['file_info']['force_unit'] = ($matches[1] === 'FEET') ? 'KIP' : 'KN';
                 }
 
-                // Parse load cases
                 if (preg_match('/LOAD\s+CASE\s+(\d+)/', $line, $matches)) {
                     $currentLoadCase = $matches[1];
                     $analysisData['load_cases'][$currentLoadCase] = [
@@ -468,13 +517,11 @@ class ScsJobController extends Controller
                     ];
                 }
 
-                // Parse member forces
                 if (strpos($line, 'MEMBER FORCE') !== false) {
                     $currentSection = 'member_forces';
                     continue;
                 }
 
-                // Parse beam properties
                 if (preg_match('/MEMBER\s+(\d+)\s+PROPERTY/', $line, $matches)) {
                     $memberNo = $matches[1];
                     if (preg_match('/WIDTH\s+(\d+\.?\d*)\s+DEPTH\s+(\d+\.?\d*)/', $line, $propMatches)) {
@@ -485,7 +532,6 @@ class ScsJobController extends Controller
                     }
                 }
 
-                // Parse force data
                 if ($currentSection === 'member_forces' && preg_match('/^\d+/', $line)) {
                     $values = preg_split('/\s+/', $line);
                     if (count($values) >= 7) {
@@ -506,7 +552,7 @@ class ScsJobController extends Controller
                 'success' => true,
                 'data' => $analysisData,
                 'filename' => $staadFile->original_file_name
-            ]);
+            ], 200);
 
         } catch (\Exception $e) {
             return response()->json([

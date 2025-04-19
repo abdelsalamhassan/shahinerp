@@ -30,8 +30,8 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::delete('/{job}', [ScsJobController::class, 'destroy'])->name('scsJob.destroy');
         Route::post('/{job}/close', [ScsJobController::class, 'close'])->name('scsJob.close');
         Route::get('/{job}/show', [ScsJobController::class, 'show'])->name('scsJob.show');
-        Route::post('/{job}/materials', [ScsJobController::class, 'storeMaterials'])->name('scsJob.materials.store');
-        Route::delete('/{job}/materials/{material}', [ScsJobController::class, 'destroyMaterial'])->name('scsJob.materials.destroy');
+        Route::post('/{job}/materials', [ScsJobController::class, 'storeMaterials'])->name('scsJob.storeMaterials');
+        Route::delete('/{job}/materials/{material}', [ScsJobController::class, 'destroyMaterial'])->name('scsJob.destroyMaterial');
 
         Route::get('/{job}/export-pdf', [ScsJobController::class, 'exportPdf'])->name('scsJob.exportPdf');
     /*
@@ -86,7 +86,7 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
 
     });
 
-    Route::get('/get-materials/{category}', [ScsJobController::class, 'getMaterialsByCategory'])->name('scs.getMaterials');
+    Route::get('/get-materials/{category}', [ScsJobController::class, 'getMaterialsByCategory'])->name('scsJob.getMaterialsByCategory');
 
 
 
