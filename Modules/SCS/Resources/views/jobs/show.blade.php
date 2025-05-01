@@ -83,7 +83,7 @@
                 </div>
 
                 <!-- Upload Design File Form -->
-                <div class="col-md-12">
+               {{-- <div class="col-md-12">
                     <div class="panel panel-default card-view border-panel">
                         <div class="panel-heading">
                             <div class="pull-left">
@@ -119,7 +119,8 @@
                             </form>
                         </div>
                     </div>
-                </div>
+                </div>--}}
+
             </div>
         @endif
 
@@ -129,7 +130,7 @@
                 <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <h6 class="panel-title txt-dark">Materials For Job: <span style="color: #ffff00">{{ $job->job_number }}</span></h6>
+                            <h6 class="panel-title txt-dark">Materials For Job: <span style="font-size: 20px;color: #dd4b39">{{ $job->job_number }}</span></h6>
                         </div>
                         <div class="clearfix"></div>
                     </div>
@@ -138,12 +139,14 @@
                             <table class="table table-condensed table-hover table-bordered display txt-center">
                                 <thead class="bg-primary txt-light">
                                 <tr>
-                                    <th>{{ __('Parent Category') }}</th>
+                                    <th>{{ __('Parent') }}</th>
                                     <th>{{ __('Category') }}</th>
                                     <th>{{ __('Material') }}</th>
                                     <th>{{ __('Quantity') }}</th>
-                                    <th>{{ __('Unit') }}</th>
+                                    <th>{{ __('Unit Weight') }}</th>
+                                    <th>{{ __('Unit Weight') }}</th>
                                     <th>{{ __('Total Weight') }}</th>
+                                    <th>{{ __('Unit Book Price') }}</th>
                                     <th>{{ __('Total Cost') }}</th>
                                     @if(!$job->is_closed)
                                         <th>{{ __('Actions') }}</th>
@@ -157,8 +160,11 @@
                                         <td>{{ $material->category->name }}</td>
                                         <td>{{ $material->name }}</td>
                                         <td>{{ $material->pivot->quantity }}</td>
+
                                         <td>{{ $material->unit }}</td>
+                                        <td>{{ $material->unit_weight }}</td>
                                         <td>{{ $material->pivot->total_weight }}</td>
+                                        <td>{{ $material->unit_book_price }}</td>
                                         <td>{{ number_format($material->pivot->total_cost, 2) }}</td>
                                         @if(!$job->is_closed)
                                             <td>
@@ -183,7 +189,7 @@
         </div>
 
         <!-- Design Files Table -->
-        <div class="row mt-20">
+      {{--  <div class="row mt-20">
             <div class="col-sm-12">
                 <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">
@@ -228,7 +234,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div>--}}
 
         <!-- Action Buttons -->
         <div class="row mt-20">
