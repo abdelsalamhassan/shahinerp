@@ -11,7 +11,7 @@ class CategoryMaterialsSeederTableSeeder extends Seeder
     public function run()
     {
         $categories = [
-            [
+           /* [
                 'parent_category' => 'steel',
                 'name' => 'Connection bolts and SDS',
                 'description' => 'Materials for connection bolts and SDS',
@@ -87,23 +87,23 @@ class CategoryMaterialsSeederTableSeeder extends Seeder
                 'description' => 'Materials for accessories',
                 'added_by' => 1,
                 'updated_by' => null,
-            ],
+            ],*/
             [
-                'parent_category' => 'steel',
+                'parent_category' => 'AA',
                 'name' => 'Buyouts',
                 'description' => 'Materials for buyouts',
                 'added_by' => 1,
                 'updated_by' => null,
             ],
             [
-                'parent_category' => 'steel',
+                'parent_category' => 'CO',
                 'name' => 'Skids',
                 'description' => 'Materials for skids',
                 'added_by' => 1,
                 'updated_by' => null,
             ],
             [
-                'parent_category' => 'steel',
+                'parent_category' => 'BO',
                 'name' => 'Flanges',
                 'description' => 'Materials for flanges (see flanges sheet - Heavy plates sheet)',
                 'added_by' => 1,

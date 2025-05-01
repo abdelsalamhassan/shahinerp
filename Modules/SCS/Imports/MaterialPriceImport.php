@@ -12,27 +12,43 @@ class MaterialPriceImport implements ToModel, WithHeadingRow
 {
     public function model(array $row)
     {
-        $material = Material::where('name', trim($row['name']))->first();
+        $material = Material::where('name', $row['name'])->first();
 
-        if ($material && $material->unit_book_price != $row['price']) {
-            // Log price change
-            MaterialPriceHistory::create([
-                'material_id' => $material->id,
-                'old_price' => $material->unit_book_price,
-                'new_price' => $row['price'],
-                'updated_by' => Auth::id(),
-                'changed_at' => now(),
-                'update_method' => 'excel',
-            ]);
+        if ($material) {
+            $priceFields = [
+                'unit_book_price' => $row['price'] ?? null,
+                'raw_material_price' => $row['raw_material_price'] ?? null,
+                'std_welding_price' => $row['std_welding_price'] ?? null,
+                'std_mhr_price_for_mfg' => $row['std_mhr_price_for_mfg'] ?? null,
+                'over_head' => $row['over_head'] ?? null,
+                'machine_depreciation' => $row['machine_depreciation'] ?? null,
+            ];
 
-            // Update the price
-            $material->unit_book_price = $row['price'];
-            $material->updated_by = Auth::id();
-            $material->save();
+            $priceChanged = false;
+            foreach ($priceFields as $field => $newValue) {
+                if (!is_null($newValue) && $material->$field != $newValue) {
+                    $priceChanged = true;
+                    $material->$field = $newValue;
+                }
+            }
+
+            if ($priceChanged) {
+                MaterialPriceHistory::create([
+                    'material_id' => $material->id,
+                    'old_price' => $material->unit_book_price,
+                    'new_price' => $row['price'] ?? $material->unit_book_price,
+                    'updated_by' => Auth::id(),
+                    'changed_at' => now(),
+                    'update_method' => 'import',
+                ]);
+
+                $material->updated_by = Auth::id();
+                $material->save();
+            }
 
             return $material;
         }
 
-        return null; // Skip if no change or material not found
+        return null; // Skip if material not found
     }
 }
