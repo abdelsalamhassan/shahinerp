@@ -82,7 +82,7 @@
     <div class="header">
         <img src="{{ public_path('images/logo.png') }}" alt="Company Logo">
         <h1>Job Report</h1>
-        <h2>Job Number: {{ $job->job_number }}</h2>
+        <h2>Job Number: {{ $job->contract->Name }}</h2>
     </div>
 
     <div class="job-details">
@@ -90,10 +90,10 @@
         <table>
             <tr>
                 <th>Inquiry Number</th>
-                <td>{{ $job->inquiry_number }}</td>
+                <td>{{ $job->contract->enquiry->Name}}</td>
 
                 <th>Client Name</th>
-                <td>{{ $job->client_name }}</td>
+                <td>{{ $job->contract->customer->Name }}</td>
             </tr>
             <tr>
                 <th>Project Name</th>
