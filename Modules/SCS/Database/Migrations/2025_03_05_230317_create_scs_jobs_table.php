@@ -15,10 +15,11 @@ return new class extends Migration
     {
         Schema::create('scs_jobs', function (Blueprint $table) {
             $table->id();
-            $table->string('job_number')->unique();
-            $table->string('inquiry_number')->unique();
-            $table->string('client_name');      // Name of the client
-            $table->string('project_name');     // Name of the project
+            $table->integer('project_id')->unsigned();
+
+//            $table->string('inquiry_number')->unique();
+//            $table->string('client_name');      // Name of the client
+//            $table->string('project_name');     // Name of the project
             $table->string('building_type');    // Type of building (e.g., warehouse, office)
             $table->decimal('building_length', 8, 2); // Building length in meters (e.g., 123456.78)
             $table->decimal('building_width', 8, 2);  // Building width in meters
@@ -33,6 +34,9 @@ return new class extends Migration
             $table->integer('closed_by')->unsigned()->nullable();
             $table->foreign('closed_by')->references('id')->on('users');
 
+            $table->foreign('project_id')->references('ContractID')->on('Contract');
+            $table->unique(['project_id']);
+
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');
 
@@ -41,7 +45,7 @@ return new class extends Migration
 
             $table->string('pdf_path')->nullable(); // it is archived for export report
 
-            $table->index('job_number');
+            $table->index('project_id');
 
             $table->timestamps();
             $table->softDeletes();

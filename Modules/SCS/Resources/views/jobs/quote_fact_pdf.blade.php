@@ -44,10 +44,10 @@
     </style>
 </head>
 <body>
-<h1>Quote Fact Sheet for Job: {{ $job->job_number }}</h1>
+<h1>Quote Fact Sheet for Job: {{ $job->contract->Name }}</h1>
 <h3>Building Information</h3>
-<p>Client: {{ $job->client_name }}</p>
-<p>Project: {{ $job->project_name }}</p>
+<p>Client: {{ $job->contract->customer->Name }}</p>
+{{--<p>Project: {{ $job->project_name }}</p>--}}
 <p>Building Type: {{ $job->building_type }}</p>
 <p>Dimensions: {{ $job->building_length }}m x {{ $job->building_width }}m</p>
 <p>Crane: {{ $job->has_crane ? 'Yes' : 'No' }}</p>
