@@ -414,4 +414,53 @@ class MaterialController extends Controller
         }
         return view('scs::materials.flanges', compact('pageTitle', 'lang', 'categories'));
     }
+    public function heavyPlates()
+    {
+        $pageTitle = "Heavy Plates Materials";
+        $categories = ScsCategoryMaterial::where('name', 'Heavy Plates')->get(); // For the category dropdown
+        $lang = app()->getLocale();
+        if (request()->ajax()) {
+            $materials = Material::with(['category', 'addedBy'])->whereHas('category', function ($query) {
+                return $query->where('name', 'Heavy Plates');
+            })->select('materials.*');
+            return DataTables::of($materials)
+                ->addColumn('parent_category', function ($material) {
+                    return $material->category->parent_category ?? 'N/A';
+                })
+                ->addColumn('category_name', function ($material) {
+                    return $material->category->name ?? 'N/A';
+                })
+                ->filterColumn('category_name', function ($query, $keyword) {
+                    $query->whereHas('category', function ($q) use ($keyword) {
+                        $q->where('name', 'like', "%{$keyword}%");
+                    });
+                })
+                ->addColumn('added_by', function ($material) {
+                    return $material->addedBy->name ?? 'N/A';
+                })
+                ->addColumn('tbl_options', function ($material) {
+                    return '
+                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
+                          data-id="' . $material->id . '"
+                          data-price="' . $material->unit_book_price . '"
+                          data-name="' . $material->name . '">
+                            <i class="fa fa-dollar"></i>
+                        </button>
+                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                        <button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '">
+                            <i class="fa fa-history"></i>
+                        </button>
+                    ';
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('scs::materials.heavyPlates', compact('pageTitle', 'lang', 'categories'));
+    }
 }

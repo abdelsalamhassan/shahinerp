@@ -112,7 +112,14 @@ class CategoryMaterialsSeederTableSeeder extends Seeder
             [
                 'parent_category' => 'steel',
                 'name' => 'Web plates',
-                'description' => 'Materials for web plates (see web plates sheet)',
+                'description' => 'Materials for web plates',
+                'added_by' => 1,
+                'updated_by' => null,
+            ],
+            [
+                'parent_category' => 'steel',
+                'name' => 'Heavy Plates',
+                'description' => 'Materials for heavyPlates',
                 'added_by' => 1,
                 'updated_by' => null,
             ],
