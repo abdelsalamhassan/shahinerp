@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use Modules\Strumis\Entities\Contract;
 
 class ScsJob extends Model
 {
     use SoftDeletes;
     protected $table = 'scs_jobs';
     protected $fillable = [
-        'job_number', 'inquiry_number', 'client_name', 'project_name', 'building_type',
+        /*'job_number', 'inquiry_number', 'client_name',*/ 'project_id', 'building_type',
         'building_length', 'building_width', 'revision_number', 'has_crane', 'has_mezzanine',
         'notes','total_cost', 'is_closed', 'added_by', 'updated_by'
     ];
@@ -23,6 +24,11 @@ class ScsJob extends Model
         'has_mezzanine' => 'boolean',
         'is_closed' => 'boolean'
     ];
+
+    public function contract()
+    {
+        return $this->belongsTo(Contract::class,'project_id','ContractID');
+    }
 
     protected function serializeDate(DateTimeInterface $date)
     {

@@ -9,9 +9,11 @@
                         <h6 class="panel-title txt-dark">Jobs</h6>
                     </div>
                     <div style="text-align:{{ ($lang == 'ar') ? 'left' : 'right' }};">
-                        <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#jobModal" onclick="resetForm()">
-                            <span>Add Job</span>  <i class="fa fa-plus"></i>
-                        </button>
+                        @if (Auth::user()->hasPermission('SCS Jobs', 'Create'))
+                            <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#jobModal" onclick="resetForm()">
+                                <span>Add Job</span> <i class="fa fa-plus"></i>
+                            </button>
+                        @endif
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -24,10 +26,9 @@
                                     <tr>
                                         <th>#</th>
                                         <th>ID</th>
-                                        <th>Job Number</th>
+                                        <th>Project Name</th>
                                         <th>Inquiry Number</th>
                                         <th>Client Name</th>
-                                        <th>Project Name</th>
                                         <th>Building Type</th>
                                         <th>Length (m)</th>
                                         <th>Width (m)</th>
@@ -52,94 +53,104 @@
         </div>
 
         <!-- Job Modal -->
-        <div class="modal fade" id="jobModal" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <table style="width:100%">
-                            <tr>
-                                <td>
-                                    <h5 class="modal-title" id="exampleModalLabel">Add Job</h5>
-                                </td>
-                                <td>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">×</span>
-                                    </button>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div class="modal-body">
-                        <form id="jobForm" method="post">
-                            @csrf
-                            <input type="hidden" name="jobId" id="jobId" value="0">
-                            <div class="row">
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10">Job Number</label>
-                                    <input name="job_number" id="job_number" type="text" class="form-control" required>
+        @if (Auth::user()->hasPermission('SCS Jobs', 'Create') || Auth::user()->hasPermission('SCS Jobs', 'Update'))
+            <div class="modal fade" id="jobModal" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <table style="width:100%">
+                                <tr>
+                                    <td>
+                                        <h5 class="modal-title" id="exampleModalLabel">Add Job</h5>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">×</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="modal-body">
+                            <form id="jobForm" method="post">
+                                @csrf
+                                <input type="hidden" name="jobId" id="jobId" value="0">
+                                <div class="row">
+                                    <div class="form-group col-md-12">
+                                        <label class="control-label mb-10 text-left">{{ __('Select Project') }}</label>
+                                        <select name="project_id" id="project_id" class="select2" required>
+                                            <option value="">{{ __('Choose Project') }}</option>
+                                            @foreach($contracts as $contract)
+                                                <option value="{{ $contract->ContractID }}"
+                                                        @if($contract->ContractID == old('project_id')) selected @endif>
+                                                    {{ $contract->Name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+{{--                                    <div class="form-group col-md-6">--}}
+{{--                                        <label class="control-label mb-10">Inquiry Number</label>--}}
+{{--                                        <input name="inquiry_number" id="inquiry_number" type="text" class="form-control" required>--}}
+{{--                                    </div>--}}
                                 </div>
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10">Inquiry Number</label>
-                                    <input name="inquiry_number" id="inquiry_number" type="text" class="form-control" required>
+                                <div class="row">
+{{--                                    <div class="form-group col-md-6">--}}
+{{--                                        <label class="control-label mb-10">Client Name</label>--}}
+{{--                                        <input name="client_name" id="client_name" type="text" class="form-control" required>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="form-group col-md-6">--}}
+{{--                                        <label class="control-label mb-10">Project Name</label>--}}
+{{--                                        <input name="project_name" id="project_name" type="text" class="form-control" required>--}}
+{{--                                    </div>--}}
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10">Client Name</label>
-                                    <input name="client_name" id="client_name" type="text" class="form-control" required>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10">Building Type</label>
+                                        <input name="building_type" id="building_type" type="text" class="form-control" required>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10">Building Length (m)</label>
+                                        <input name="building_length" id="building_length" type="number" step="0.01" class="form-control" required>
+                                    </div>
                                 </div>
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10">Project Name</label>
-                                    <input name="project_name" id="project_name" type="text" class="form-control" required>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10">Building Width (m)</label>
+                                        <input name="building_width" id="building_width" type="number" step="0.01" class="form-control" required>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10">Revision Number</label>
+                                        <input name="revision_number" id="revision_number" type="number" step="1" class="form-control" required>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10">Building Type</label>
-                                    <input name="building_type" id="building_type" type="text" class="form-control" required>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <input type="checkbox" name="has_crane" id="has_crane" class="form-check-input">
+                                        <label class="form-check-label" for="has_crane">Has Crane</label>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <input type="checkbox" name="has_mezzanine" id="has_mezzanine" class="form-check-input">
+                                        <label class="form-check-label" for="has_mezzanine">Has Mezzanine</label>
+                                    </div>
                                 </div>
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10">Building Length (m)</label>
-                                    <input name="building_length" id="building_length" type="number" step="0.01" class="form-control" required>
+                                <div class="row">
+                                    <div class="form-group col-md-12">
+                                        <label class="control-label mb-10" for="notes">Notes</label>
+                                        <textarea name="notes" id="notes" class="form-control" rows="3"></textarea>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10">Building Width (m)</label>
-                                    <input name="building_width" id="building_width" type="number" step="0.01" class="form-control" required>
-                                </div>
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10">Revision Number</label>
-                                    <input name="revision_number" id="revision_number" type="number" step="1" class="form-control" required>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="form-group col-md-6">
-                                    <input type="checkbox" name="has_crane" id="has_crane" class="form-check-input">
-                                    <label class="form-check-label" for="has_crane">Has Crane</label>
-                                </div>
-                                <div class="form-group col-md-6">
-                                    <input type="checkbox" name="has_mezzanine" id="has_mezzanine" class="form-check-input">
-                                    <label class="form-check-label" for="has_mezzanine">Has Mezzanine</label>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="form-group col-md-12">
-                                    <label class="control-label mb-10" for="notes">Notes</label>
-                                    <textarea name="notes" id="notes" class="form-control" rows="3"></textarea>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button id="jobSave" type="submit" form="jobForm" class="btn btn-primary btn-icon-anim">
-                            <span>Save</span>  <i class="fa fa-plus"></i>
-                        </button>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button id="jobSave" type="submit" form="jobForm" class="btn btn-primary btn-icon-anim">
+                                <span>Save</span> <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        @endif
     </div>
 @endsection
 
@@ -149,6 +160,7 @@
         function resetForm() {
             $('#jobForm')[0].reset();
             $('#jobId').val('0');
+            $('#project_id').val('').trigger('change'); // Reset Select2
             $('.modal-title').text('Add Job');
         }
 
@@ -159,15 +171,6 @@
                     { extend: 'copyHtml5', text: '<i class="fa fa-copy"></i>', titleAttr: 'Copy' },
                     { extend: 'excelHtml5', text: '<i class="fa fa-file-excel-o"></i>', titleAttr: 'Excel' },
                     { extend: 'print', text: '<i class="fa fa-print"></i>', exportOptions: { columns: ':visible' } },
-                    // {
-                    //     text: '<i class="fa fa-file-code-o"></i>',
-                    //     titleAttr: 'JSON Collection',
-                    //     action: function(e, dt, button, config) {
-                    //         var data = dt.buttons.exportData();
-                    //         $.fn.dataTable.fileSave(new Blob([JSON.stringify(data)]), 'Export.json');
-                    //     }
-                    // },
-                    // { extend: 'colvis', text: '<i class="fa fa-eye-slash"></i>', titleAttr: 'Column visibility' }
                 ],
                 stateSave: true,
                 lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
@@ -177,10 +180,9 @@
                 columns: [
                     { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'id', name: 'id', visible: false },
-                    { data: 'job_number', name: 'job_number' },
-                    { data: 'inquiry_number', name: 'inquiry_number' },
-                    { data: 'client_name', name: 'client_name' },
                     { data: 'project_name', name: 'project_name' },
+                    { data: 'inquiry_number', name: 'inquiry_number' },
+                    { data: 'contract.customer.Name', name: 'contract.customer.Name' },
                     { data: 'building_type', name: 'building_type' },
                     { data: 'building_length', name: 'building_length' },
                     { data: 'building_width', name: 'building_width' },
@@ -197,6 +199,12 @@
                 order: [[1, "desc"]]
             });
 
+            // Initialize Select2
+            $('#project_id').select2({
+                placeholder: "{{ __('Choose Project') }}",
+                allowClear: true
+            });
+
             // Edit Job
             $(document).on('click', '.edit_job_btn', function() {
                 var jobId = $(this).data('id');
@@ -206,15 +214,15 @@
                     type: 'GET',
                     success: function(data) {
                         $('#jobId').val(data.id);
-                        $('#job_number').val(data.job_number);
-                        $('#inquiry_number').val(data.inquiry_number);
-                        $('#client_name').val(data.client_name);
-                        $('#project_name').val(data.project_name);
+                        $('#project_id').val(data.project_id).trigger('change');
+                        // $('#inquiry_number').val(data.inquiry_number);
+                        // $('#client_name').val(data.client_name);
+                        // $('#project_name').val(data.project_name);
                         $('#building_type').val(data.building_type);
                         $('#building_length').val(data.building_length);
                         $('#building_width').val(data.building_width);
                         $('#revision_number').val(data.revision_number);
-                        $('#notes').val(data.notes || ''); // Handle null notes
+                        $('#notes').val(data.notes || '');
                         $('#has_crane').prop('checked', data.has_crane == 1);
                         $('#has_mezzanine').prop('checked', data.has_mezzanine == 1);
 
@@ -223,7 +231,11 @@
                     },
                     error: function(xhr) {
                         console.error('Error fetching job:', xhr.responseText);
-                        Swal.fire('Error', 'Failed to load job data.', 'error');
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Failed to load job data.'
+                        });
                     }
                 });
             });
@@ -243,34 +255,38 @@
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     data: $(this).serialize() + '&_method=' + method,
                     success: function(data) {
-                        if (data.success) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success',
-                                text: data.message
-                            }).then(() => {
-                                $('#jobModal').modal('hide');
-                                resetForm();
-                                jobTbl.ajax.reload();
-                                if (method === 'POST') {
-                                    window.location.href = data.redirect_url;
-                                }
-                            });
-                        } else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: data.message
-                            });
-                        }
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: data.message
+                        }).then(() => {
+                            $('#jobModal').modal('hide');
+                            resetForm();
+                            jobTbl.ajax.reload();
+                            if (method === 'POST' && data.redirect_url) {
+                                window.location.href = data.redirect_url;
+                            }
+                        });
                     },
                     error: function(xhr) {
-                        console.error('Error saving job:', xhr.responseText);
+                        let errorMessage = xhr.responseJSON?.message || 'An error occurred while saving the job.';
+                        let errorTitle = 'Error';
+
+                        if (xhr.status === 403) {
+                            errorTitle = 'Unauthorized';
+                            errorMessage = xhr.responseJSON.message || 'You do not have permission to perform this action.';
+                        } else if (xhr.status === 422) {
+                            errorTitle = 'Cannot Save';
+                            errorMessage = xhr.responseJSON.message || 'Validation error occurred.';
+                        }
+
                         Swal.fire({
                             icon: 'error',
-                            title: 'Error',
-                            text: 'An error occurred while saving the job.'
+                            title: errorTitle,
+                            text: errorMessage
                         });
+
+                        console.error('Error saving job:', xhr.responseText);
                     }
                 });
             });
@@ -294,28 +310,35 @@
                             url: "{{ route('scsJob.destroy', ':id') }}".replace(':id', jobId),
                             type: 'DELETE',
                             success: function(data) {
-                                if (data.success) {
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: 'Deleted!',
-                                        text: data.message
-                                    });
-                                    jobTbl.ajax.reload();
-                                } else {
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Error',
-                                        text: data.message
-                                    });
-                                }
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted!',
+                                    text: data.message
+                                });
+                                jobTbl.ajax.reload();
                             },
                             error: function(xhr) {
-                                console.error('Error deleting job:', xhr.responseText);
+                                let errorMessage = xhr.responseJSON?.message || 'An error occurred while deleting the job.';
+                                let errorTitle = 'Error';
+
+                                if (xhr.status === 403) {
+                                    errorTitle = 'Unauthorized';
+                                    errorMessage = xhr.responseJSON.message || 'You do not have permission to delete this job.';
+                                } else if (xhr.status === 422) {
+                                    errorTitle = 'Cannot Delete';
+                                    errorMessage = xhr.responseJSON.message || 'Cannot delete job because it has associated materials.';
+                                } else if (xhr.status === 404) {
+                                    errorTitle = 'Not Found';
+                                    errorMessage = 'Job not found.';
+                                }
+
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'Error',
-                                    text: 'An error occurred while deleting the job.'
+                                    title: errorTitle,
+                                    text: errorMessage
                                 });
+
+                                console.error('Error deleting job:', xhr.responseText);
                             }
                         });
                     }
@@ -340,28 +363,32 @@
                             url: "{{ route('scsJob.close', ':id') }}".replace(':id', jobId),
                             type: 'POST',
                             success: function(data) {
-                                if (data.success) {
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: 'Closed!',
-                                        text: data.message
-                                    });
-                                    jobTbl.ajax.reload();
-                                } else {
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Error',
-                                        text: data.message
-                                    });
-                                }
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Closed!',
+                                    text: data.message
+                                });
+                                jobTbl.ajax.reload();
                             },
                             error: function(xhr) {
-                                console.error('Error closing job:', xhr.responseText);
+                                let errorMessage = xhr.responseJSON?.message || 'An error occurred while closing the job.';
+                                let errorTitle = 'Error';
+
+                                if (xhr.status === 403) {
+                                    errorTitle = 'Unauthorized';
+                                    errorMessage = xhr.responseJSON.message || 'You do not have permission to close this job.';
+                                } else if (xhr.status === 422) {
+                                    errorTitle = 'Cannot Close';
+                                    errorMessage = xhr.responseJSON.message || 'Job is already closed.';
+                                }
+
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'Error',
-                                    text: 'An error occurred while closing the job.'
+                                    title: errorTitle,
+                                    text: errorMessage
                                 });
+
+                                console.error('Error closing job:', xhr.responseText);
                             }
                         });
                     }
