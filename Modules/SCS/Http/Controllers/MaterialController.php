@@ -5,6 +5,7 @@ namespace Modules\SCS\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\SCS\Entities\Material;
@@ -34,7 +35,7 @@ class MaterialController extends Controller
                     return $material->category->name ?? 'N/A';
                 })
                 ->filterColumn('category_name', function ($query, $keyword) {
-                    $query->whereHas('category', function($q) use ($keyword) {
+                    $query->whereHas('category', function ($q) use ($keyword) {
                         $q->where('name', 'like', "%{$keyword}%");
                     });
                 })
@@ -44,28 +45,26 @@ class MaterialController extends Controller
                 ->addColumn('tbl_options', function ($material) {
                     $buttons = '';
 
-                    if (Auth::user()->hasPermission('Materials', 'Update Price')) {
-                        $buttons .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
+                    // if (Auth::user()->hasPermission('Materials', 'Update Price')) {
+                    $buttons .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
                             data-id="' . $material->id . '"
                             data-price="' . $material->unit_book_price . '"
                             data-name="' . $material->name . '">
                             <i class="fa fa-dollar"></i>
                         </button>';
-                    }
+                    // }
                     if (Auth::user()->hasPermission('Materials', 'Update')) {
                         $buttons .= '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn"
                             data-id="' . $material->id . '">
                             <i class="fa fa-pencil"></i>
                         </button>';
                     }
-
                     if (Auth::user()->hasPermission('Materials', 'Delete')) {
                         $buttons .= '<button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial"
                             data-id="' . $material->id . '">
                             <i class="fa fa-trash"></i>
                         </button>';
                     }
-
                     if (Auth::user()->hasPermission('Materials', 'Read')) {
                         $buttons .= '<button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn"
                             data-id="' . $material->id . '"
@@ -127,10 +126,14 @@ class MaterialController extends Controller
         $material->unit_book_price = $request->unit_book_price;
         $material->added_by = Auth::id();
 
-        if ($material->save()) {
-            return response()->json(['success' => true, 'message' => 'Material created successfully']);
-        } else {
-            return response()->json(['success' => false, 'message' => 'Something went wrong']);
+        try {
+            if ($material->save()) {
+                return response()->json(['success' => true, 'message' => 'Content created successfully']);
+            } else {
+                return response()->json(['success' => false, 'message' => 'Failed to create content']);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()], 500);
         }
     }
 
@@ -156,7 +159,7 @@ class MaterialController extends Controller
                 'sometimes',
                 'string',
                 'max:255',
-                Rule::unique('materials', 'code')->ignore($material->id),
+//                Rule::unique('materials', 'code')->ignore($material->id),
             ],
             'grade' => 'sometimes|string|max:255',
             'unit' => 'sometimes|string|max:255',
@@ -186,63 +189,70 @@ class MaterialController extends Controller
                 break;
             }
         }
+        try {
+            DB::beginTransaction();
 
-        if ($priceChanged) {
-            MaterialPriceHistory::create([
-                'material_id' => $material->id,
-                'old_price' => $material->unit_book_price,
-                'new_price' => $request->unit_book_price ?? $material->unit_book_price,
-                'updated_by' => Auth::id(),
-                'changed_at' => now(),
-                'update_method' => 'manual',
-            ]);
-        }
+            if ($priceChanged) {
+                MaterialPriceHistory::create([
+                    'material_id' => $material->id,
+                    'old_price' => $material->unit_book_price,
+                    'new_price' => $request->unit_book_price ?? $material->unit_book_price,
+                    'updated_by' => Auth::id(),
+                    'changed_at' => now(),
+                    'update_method' => 'manual',
+                ]);
+            }
 
-        // Update only provided fields
-        if ($request->has('category_id')) {
-            $material->category_id = $request->category_id;
-        }
-        if ($request->has('name')) {
-            $material->name = $request->name;
-        }
-        if ($request->has('specs')) {
-            $material->specs = $request->specs;
-        }
-        if ($request->has('code')) {
-            $material->code = $request->code;
-        }
-        if ($request->has('grade')) {
-            $material->grade = $request->grade;
-        }
-        if ($request->has('unit')) {
-            $material->unit = $request->unit;
-        }
-        if ($request->has('unit_weight')) {
-            $material->unit_weight = $request->unit_weight;
-        }
-        if ($request->has('raw_material_price')) {
-            $material->raw_material_price = $request->raw_material_price;
-        }
-        if ($request->has('std_welding_price')) {
-            $material->std_welding_price = $request->std_welding_price;
-        }
-        if ($request->has('std_mhr_price_for_mfg')) {
-            $material->std_mhr_price_for_mfg = $request->std_mhr_price_for_mfg;
-        }
-        if ($request->has('over_head')) {
-            $material->over_head = $request->over_head;
-        }
-        if ($request->has('machine_depreciation')) {
-            $material->machine_depreciation = $request->machine_depreciation;
-        }
-        if ($request->has('unit_book_price')) {
-            $material->unit_book_price = $request->unit_book_price;
-        }
+            // Update only provided fields
+            if ($request->has('category_id')) {
+                $material->category_id = $request->category_id;
+            }
+            if ($request->has('name')) {
+                $material->name = $request->name;
+            }
+            if ($request->has('specs')) {
+                $material->specs = $request->specs;
+            }
+            if ($request->has('code')) {
+                $material->code = $request->code;
+            }
+            if ($request->has('grade')) {
+                $material->grade = $request->grade;
+            }
+            if ($request->has('unit')) {
+                $material->unit = $request->unit;
+            }
+            if ($request->has('unit_weight')) {
+                $material->unit_weight = $request->unit_weight;
+            }
+            if ($request->has('raw_material_price')) {
+                $material->raw_material_price = $request->raw_material_price;
+            }
+            if ($request->has('std_welding_price')) {
+                $material->std_welding_price = $request->std_welding_price;
+            }
+            if ($request->has('std_mhr_price_for_mfg')) {
+                $material->std_mhr_price_for_mfg = $request->std_mhr_price_for_mfg;
+            }
+            if ($request->has('over_head')) {
+                $material->over_head = $request->over_head;
+            }
+            if ($request->has('machine_depreciation')) {
+                $material->machine_depreciation = $request->machine_depreciation;
+            }
+            if ($request->has('unit_book_price')) {
+                $material->unit_book_price = $request->unit_book_price;
+            }
 
-        $material->updated_by = Auth::id();
-        $material->save();
+            $material->updated_by = Auth::id();
+            $material->save();
 
-        return response()->json(['success' => true, 'message' => 'Material updated successfully']);
+            DB::commit();
+            return response()->json(['success' => true, 'message' => 'Material updated successfully']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
     }
 
     public function destroy(Material $material)
@@ -311,7 +321,7 @@ class MaterialController extends Controller
         $categories = ScsCategoryMaterial::where('name', 'Web Plates')->get(); // For the category dropdown
         $lang = app()->getLocale();
         if (request()->ajax()) {
-            $materials = Material::with(['category', 'addedBy'])->whereHas('category',function ($query){
+            $materials = Material::with(['category', 'addedBy'])->whereHas('category', function ($query) {
                 return $query->where('name', 'Web Plates');
             })->select('materials.*');
             return DataTables::of($materials)
@@ -322,7 +332,7 @@ class MaterialController extends Controller
                     return $material->category->name ?? 'N/A';
                 })
                 ->filterColumn('category_name', function ($query, $keyword) {
-                    $query->whereHas('category', function($q) use ($keyword) {
+                    $query->whereHas('category', function ($q) use ($keyword) {
                         $q->where('name', 'like', "%{$keyword}%");
                     });
                 })
@@ -331,27 +341,77 @@ class MaterialController extends Controller
                 })
                 ->addColumn('tbl_options', function ($material) {
                     return '
-                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
-                      data-id="' . $material->id . '"
-                      data-price="' . $material->unit_book_price . '"
-                      data-name="' . $material->name . '">
-                        <i class="fa fa-dollar"></i>
-                    </button>
-                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '">
-                        <i class="fa fa-pencil"></i>
-                    </button>
-                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
-                        <i class="fa fa-trash"></i>
-                    </button>
-                    <button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '">
-                        <i class="fa fa-history"></i>
-                    </button>
-                ';
+                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
+                          data-id="' . $material->id . '"
+                          data-price="' . $material->unit_book_price . '"
+                          data-name="' . $material->name . '">
+                            <i class="fa fa-dollar"></i>
+                        </button>
+                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                        <button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '">
+                            <i class="fa fa-history"></i>
+                        </button>
+                    ';
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('scs::materials.webPlates', compact('pageTitle', 'lang','categories'));
+        return view('scs::materials.webPlates', compact('pageTitle', 'lang', 'categories'));
+    }
+
+    public function flanges()
+    {
+        $pageTitle = "Flanges Materials";
+        $categories = ScsCategoryMaterial::where('name', 'flanges')->get(); // For the category dropdown
+        $lang = app()->getLocale();
+        if (request()->ajax()) {
+            $materials = Material::with(['category', 'addedBy'])->whereHas('category', function ($query) {
+                return $query->where('name', 'flanges');
+            })->select('materials.*');
+            return DataTables::of($materials)
+                ->addColumn('parent_category', function ($material) {
+                    return $material->category->parent_category ?? 'N/A';
+                })
+                ->addColumn('category_name', function ($material) {
+                    return $material->category->name ?? 'N/A';
+                })
+                ->filterColumn('category_name', function ($query, $keyword) {
+                    $query->whereHas('category', function ($q) use ($keyword) {
+                        $q->where('name', 'like', "%{$keyword}%");
+                    });
+                })
+                ->addColumn('added_by', function ($material) {
+                    return $material->addedBy->name ?? 'N/A';
+                })
+                ->addColumn('tbl_options', function ($material) {
+                    return '
+                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
+                          data-id="' . $material->id . '"
+                          data-price="' . $material->unit_book_price . '"
+                          data-name="' . $material->name . '">
+                            <i class="fa fa-dollar"></i>
+                        </button>
+                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                        <button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '">
+                            <i class="fa fa-history"></i>
+                        </button>
+                    ';
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('scs::materials.flanges', compact('pageTitle', 'lang', 'categories'));
     }
 }
