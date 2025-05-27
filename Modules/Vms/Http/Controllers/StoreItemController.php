@@ -85,25 +85,47 @@ class StoreItemController extends Controller
                 ->editColumn('itemTotalQuantity' , function($storeItem){
                     return $storeItem->itemTotalQuantity();
                 })
+                ->editColumn('itemCompTotalQuantity' , function($storeItem){
+                    return $storeItem->itemCompTotalQuantity();
+                })
                 ->filterColumn('itemTotalQuantity' ,function($query , $keyword){
                     $query->whereHas('itemQuantities' , function($q)use($keyword){
                         $q->where('available_quantity' , 'like' , "%$keyword%");
                     });
                 })
+                ->filterColumn('itemCompTotalQuantity' ,function($query , $keyword){
+                    $query->whereHas('itemCompQuantities' , function($q)use($keyword){
+                        $q->where('available_compQuantity' , 'like' , "%$keyword%");
+                    });
+                })
                 ->editColumn('itemFreeQuantity' , function($storeItem){
                     return $storeItem->itemFreeQuantity();
+                })
+                ->editColumn('itemCompFreeQuantity' , function($storeItem){
+                    return $storeItem->itemCompFreeQuantity();
                 })
                 ->filterColumn('itemFreeQuantity' ,function($query , $keyword){
                     $query->whereHas('itemFreeQuantities' , function($q)use($keyword){
                         $q->where('available_quantity' , 'like' , "%$keyword%");
                     });
                 })
+                ->filterColumn('itemFreeCompQuantity' ,function($query , $keyword){
+                    $query->whereHas('itemFreeCompQuantities' , function($q)use($keyword){
+                        $q->where('available_compQuantity' , 'like' , "%$keyword%");
+                    });
+                })
                 ->editColumn('itemReservedQuantity' , function($storeItem){
                     return $storeItem->itemReservedQuantity();
+                }) ->editColumn('itemCompReservedQuantity' , function($storeItem){
+                    return $storeItem->itemCompReservedQuantity();
                 })
                 ->filterColumn('itemReservedQuantity' ,function($query , $keyword){
                     $query->whereHas('itemReservedQuantities' , function($q)use($keyword){
                         $q->where('available_quantity' , 'like' , "%$keyword%");
+                    });
+                })->filterColumn('itemCompReservedQuantity' ,function($query , $keyword){
+                    $query->whereHas('itemCompReservedQuantities' , function($q)use($keyword){
+                        $q->where('available_compQuantity' , 'like' , "%$keyword%");
                     });
                 })
                 ->addColumn('tbl_options' , function ($storeItem){
@@ -296,12 +318,14 @@ class StoreItemController extends Controller
         if(!Auth::user()->hasPermission('Store Items','Delete')){
             abort(403);
         }
-        $storeItem->loadCount(['invoiceItems','itemEntries','itemIssues']);
-        if ($storeItem->invoice_items_count || $storeItem->item_entries_count || $storeItem->item_issues_count){
+        $storeItem->loadCount(['invoiceItems','invoiceItemsComp','itemEntries','itemCompEntries','itemIssues','itemCompIssues']);
+        if ($storeItem->invoice_items_count || $storeItem->invoice_itemsComp_count
+            || $storeItem->item_entries_count || $storeItem->itemComp_entries_count
+            || $storeItem->item_issues_count || $storeItem->itemComp_issues_count){
             return response()->json([
                 'success'   => false,
                 'status'    => 400,
-                'message'   =>  __('Cannot delete store item with related entries, issues or invoice items'),
+                'message'   =>  __('Cannot delete store item with related entries, issues , invoice items or invoice itemsComp'),
             ],400);
         }
         try{

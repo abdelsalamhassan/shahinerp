@@ -16,12 +16,16 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Modules\Vms\Entities\PurchaseInvoice;
 use Modules\Vms\Entities\PurchaseInvoiceItem;
+use Modules\Vms\Entities\PurchaseInvoiceItemComp;
 use Modules\Vms\Entities\PurchaseInvoiceService;
 use Modules\Vms\Entities\PurchaseRequest;
 use Modules\Vms\Entities\PurchaseRequestItem;
+use Modules\Vms\Entities\PurchaseRequestItemComp;
 use Modules\Vms\Entities\PurchaseRequestService;
 use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemClassification;
+use Modules\Vms\Entities\StoreItemCompEntry;
+use Modules\Vms\Entities\StoreItemCompQuantity;
 use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemQuantity;
 use Modules\Vms\Entities\StoreItemType;
@@ -32,6 +36,7 @@ use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleMaintenanceService;
 use Modules\Vms\Http\Requests\ApprovePurchaseInvoiceRequest;
 use Modules\Vms\Http\Requests\PurchaseInvoiceItemRequest;
+use Modules\Vms\Http\Requests\PurchaseInvoiceItemCompRequest;
 use Modules\Vms\Http\Requests\PurchaseInvoiceRequest;
 use Modules\Vms\Http\Requests\PurchaseInvoiceServiceRequest;
 use Modules\Vms\Http\Requests\SavePurchaseInvoiceRequest;
@@ -269,6 +274,92 @@ class PurchaseInvoiceController extends Controller
         }
     }
 
+    public function addPurchaseInvoiceItemComp(PurchaseInvoiceItemCompRequest $request,PurchaseInvoice $purchaseInvoice)
+    {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
+        if($request->purchase_request_id){
+            $purchaseItemExists = PurchaseRequestItemComp::where('store_item_id','=',$request->store_item_id)->where('vehicle_id','=',$request->vehicle_id)->get();
+            if(!count($purchaseItemExists)){
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => ['الصنف غير موجود بطلب الشراء المختار'],
+                    'message'   => __('vms::vehicle.item_not_found_in_PurchaseRequestItem'),
+                ],404);
+            }
+        }
+        $item_exists = $purchaseInvoice->itemsComp()
+            ->where('store_item_id','=',$request->store_item_id)
+            ->where('vehicle_id','=',$request->vehicle_id)
+            ->get();
+
+        if(count($item_exists)){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['تمت إضافة الصنف مسبقا للفاتورة'],
+                'message'   => __('vms::vehicle.this_item_has_been_added_before_to_invoice'),
+            ],500);
+        }
+        if($purchaseInvoice->total_discount > 0){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فضلا إزالة الخصم قبل إضافة الصنف'],
+                'message'   => __('vms::vehicle.please_remove_discount_before_adding_item'),
+            ],500);
+        }
+        $item = new PurchaseInvoiceItemComp([
+            'invoice_id'                => $purchaseInvoice->id,
+            'store_item_id'             => $request->store_item_id,
+            'purchase_requester_id'     => $request->purchase_requester_id,
+            'purchase_request_id'       => $request->purchase_request_id,
+            'vehicle_id'                => $request->vehicle_id,
+            'quantity'                  => $request->quantity,
+            'unit_price_without_vat'    => $request->unit_price_without_vat,
+            'vat_percentage'            => $request->vat_percentage,
+            'unit_price_vat_amount'     => round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),
+            'unit_price'                => round($request->unit_price_without_vat + round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),4),
+            'total_price_without_vat'   => round($request->quantity*$request->unit_price_without_vat,4),
+            'total_price'               => round($request->quantity*round($request->unit_price_without_vat + round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),4),4),
+            'item_notes'                => $request->item_notes,
+            'added_by'                  => Auth::user()->id
+        ]);
+
+        $purchaseInvoice->total_amount_without_vat  =  $purchaseInvoice->total_amount_without_vat + round($request->quantity*$request->unit_price_without_vat,4);
+        $purchaseInvoice->total_amount              =  $purchaseInvoice->total_amount + round($request->quantity*round($request->unit_price_without_vat + round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),4),4);
+        $purchaseInvoice->vat_amount                =  $purchaseInvoice->total_amount - $purchaseInvoice->total_amount_without_vat;
+        $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,4):0;
+
+        try{
+            DB::beginTransaction();
+            $item->save();
+            $purchaseInvoice->save();
+            DB::commit();
+
+            return response()->json([
+                'success'   => true,
+                'status'    => 200,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.added_successfully'),
+                'data'      => [
+                    'invoice'=>$purchaseInvoice
+                ]
+            ],200);
+        }catch (Exception $e){
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
+                'message'   => __('vms::vehicle.add_failed'),
+            ],500);
+        }
+    }
+
     public function addPurchaseInvoiceService(PurchaseInvoiceServiceRequest $request,PurchaseInvoice $purchaseInvoice)
     {
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
@@ -363,7 +454,7 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
 
-        if(count($purchaseInvoice->items) < 1 && count($purchaseInvoice->services) < 1){
+        if(count($purchaseInvoice->items) < 1 && count($purchaseInvoice->itemsComp) < 1 && count($purchaseInvoice->services) < 1){
             return response()->json([
                 'success'   => false,
                 'status'    => 500,
@@ -436,6 +527,11 @@ class PurchaseInvoiceController extends Controller
             'items.storeItem.itemUnit',
             'items.purchaseRequest',
             'items.vehicle',
+            'itemsComp.storeItem.itemType',
+            'itemsComp.storeItem.itemTrademark',
+            'itemsComp.storeItem.itemUnit',
+            'itemsComp.purchaseRequest',
+            'itemsComp.vehicle',
             'services.unit',
             'services.purchaseRequest',
             'services.vehicle'
@@ -459,6 +555,81 @@ class PurchaseInvoiceController extends Controller
                             $options .= '
                                   <form class="inline-block frm_del_vClassification" method="post"
                                    action="' . route('PurchaseInvoice.deleteItem', $item->id) . '">'
+                                . csrf_field()
+                                . method_field('delete') . '
+                                               <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                 <i class="fa fa-trash"></i>
+                                               </button>
+                                   </form>';
+                        endif;
+                        return $options;
+                    })
+                    ->filterColumn('storeItem.itemType.item_type_name' , function($query , $keyword){
+                        $query->whereHas('storeItem.itemType' , function($q) use($keyword){
+                            $q->where('item_type_ar','like',"%$keyword%")
+                                ->orWhere('item_type_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('storeItem.itemTrademark.trademark_name',function ($query,$keyword){
+                        $query->whereHas('storeItem.itemTrademark',function ($q)use($keyword){
+                            $q->where('item_trademark_ar','like',"%$keyword%")
+                                ->orWhere('item_trademark_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('storeItem.itemUnit.item_unit_name',function ($query,$keyword){
+                        $query->whereHas('storeItem.itemUnit',function ($q)use($keyword){
+                            $q->where('item_unit_ar','like',"%$keyword%")
+                                ->orWhere('item_unit_en','like',"%$keyword%");
+                        });
+                    })
+                    ->filterColumn('vehicle.plate_number',function ($query,$keyword){
+                        $query->whereHas('vehicle',function ($q)use($keyword){
+                            $q->where('vehicle_plate_no_en','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_char_en','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_no_ar','like',"%$keyword%")
+                              ->orWhere('vehicle_plate_char_ar','like',"%$keyword%");
+                        });
+                    })
+                    ->editColumn('store_item.item_trademark.trademark_name', function ($item) {
+                        if ($item->storeItem->itemTrademark):
+                            return $item->storeItem->itemTrademark->trademark_name;
+                        endif;
+                    })
+                    ->editColumn('purchase_request.request_number', function ($item) {
+                        if ($item->purchaseRequest):
+                            return $item->purchaseRequest->request_number;
+                        else:
+                            return '--';
+                        endif;
+                    })
+                    ->editColumn('vehicle.plate_number', function ($item) {
+                        if ($item->vehicle):
+                            return $item->vehicle->plate_number;
+                        else:
+                            return __('vms::vehicle.workshop');
+                        endif;
+                    })
+                    ->rawColumns(['options','store_item.item_trademark.trademark_name','purchase_request.request_number','vehicle.plate_number'])
+                    ->addIndexColumn()
+                    ->make(true);
+            }
+            elseif ($table_id == "tbl_invoiceItemComp") {
+                $itemsComp = $purchaseInvoice->itemsComp()->with([
+                    'storeItem.itemType',
+                    'storeItem.itemTrademark',
+                    'storeItem.itemUnit',
+                    'purchaseRequest',
+                    'vehicle'])->select('purchase_invoice_itemscomp.*');
+                return DataTables::of($itemsComp)
+                    ->addColumn('options', function ($item) use ($purchaseInvoice) {
+                        $options = '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode(\''.$item->storeItem->item_code.'\',\''.$item->storeItem->item_description.'\')">
+                                        <i class="fa fa-barcode"></i>
+                                    </button>';
+
+                        if (!$purchaseInvoice->is_saved):
+                            $options .= '
+                                  <form class="inline-block frm_del_vClassification" method="post"
+                                   action="' . route('PurchaseInvoice.deleteItemComp', $item->id) . '">'
                                 . csrf_field()
                                 . method_field('delete') . '
                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -771,6 +942,59 @@ class PurchaseInvoiceController extends Controller
         }
     }
 
+    public function deleteItemComp(PurchaseInvoiceItemComp $purchaseInvoiceItemComp){
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
+        if (!$purchaseInvoiceItemComp->invoice->is_saved){
+
+            if($purchaseInvoiceItemComp->invoice->total_discount > 0){
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.please_remove_discount_before_delete_invoice_service'),
+                ],500);
+            }
+            $purchaseInvoiceItemComp->invoice->total_amount_without_vat  =  $purchaseInvoiceItemComp->invoice->total_amount_without_vat - $purchaseInvoiceItemComp->total_price_without_vat;
+            $purchaseInvoiceItemComp->invoice->total_amount              =  $purchaseInvoiceItemComp->invoice->total_amount - $purchaseInvoiceItemComp->total_price;
+            $purchaseInvoiceItemComp->invoice->vat_amount                =  $purchaseInvoiceItemComp->invoice->total_amount - $purchaseInvoiceItemComp->invoice->total_amount_without_vat;
+            $purchaseInvoiceItemComp->invoice->vat_percentage            = ($purchaseInvoiceItemComp->invoice->total_amount_without_vat > 0 )?round($purchaseInvoiceItemComp->invoice->vat_amount / $purchaseInvoiceItemComp->invoice->total_amount_without_vat * 100.00,4):0;
+
+            DB::beginTransaction();
+            try{
+                $purchaseInvoiceItemComp->invoice->save();
+                $purchaseInvoice = $purchaseInvoiceItemComp->invoice;
+                $purchaseInvoiceItemComp->delete();
+                DB::commit();
+                return response()->json([
+                    'success'   => true,
+                    'status'    => 200,
+                    'errors'    => [],
+                    'message'   =>  __('vms::vehicle.deleted_successfully'),
+                    'data'      => [
+                        'invoice'=>$purchaseInvoice
+                    ]
+                ],200);
+            }catch (Exception $e){
+                DB::rollBack();
+                return response()->json([
+                    'success'   => false,
+                    'status'    => 500,
+                    'errors'    => [__('vms::vehicle.unexpected error occured, kindly contact system admin')],
+                    'message'   => __('vms::vehicle.delete_failed'),
+                ],500);
+            }
+        }else{
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.can_not_delete_saved_item'),
+            ],500);
+        }
+    }
+
     public function deleteService(PurchaseInvoiceService $purchaseInvoiceService){
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
@@ -869,6 +1093,32 @@ class PurchaseInvoiceController extends Controller
                         $itemEntry->storeQuantity()->save($quantity);
                     }
 
+                    $itemsComp = $purchaseInvoice->itemsComp;
+                    foreach ($itemsComp as $item){
+                        $itemCompEntry = new StoreItemCompEntry([
+                            'store_item_id'         => $item->store_item_id,
+                            'purchase_requester_id' => $item->purchase_requester_id,
+                            'purchase_request_id'   => $item->purchase_request_id,
+                            'purchase_invoice_id'   => $item->invoice_id,
+                            'vehicle_id'            => $item->vehicle_id,
+                            'quantity'              => $item->quantity,
+                            'unit_price'            => $item->unit_price,
+                            'total_price'           => $item->total_price,
+                            'added_by'              => Auth::user()->id
+                        ]);
+                        $itemCompEntry->save();
+                        $compQuantity = new StoreItemCompQuantity([
+                            'store_item_id'         => $item->store_item_id,
+                            'vehicle_id'            => $item->vehicle_id,
+                            'entry_quantity'        => $item->quantity,
+                            'available_compQuantity'    => $item->quantity,
+                            'entry_unit_price'      => $item->unit_price,
+                            'avg_unit_price'        => $item->unit_price,
+                            'added_by'              => Auth::user()->id
+                        ]);
+                        $itemCompEntry->storeCompQuantity()->save($compQuantity);
+                    }
+
                     $services = $purchaseInvoice->services;
                     foreach ($services as $service){
                         $maintenanceService = new VehicleMaintenanceService([
@@ -883,11 +1133,12 @@ class PurchaseInvoiceController extends Controller
                         ]);
                         $maintenanceService->save();
                     }
+                    $purchaseInvoice->save();
                 }
                 else{
                     $purchaseInvoice->is_saved = false;
                 }
-                $purchaseInvoice->save();
+
             }
 
             if ($purchaseInvoice->save()){
@@ -930,8 +1181,9 @@ class PurchaseInvoiceController extends Controller
             'total_discount' => 'required|numeric|min:0.01'
         ]);
         $items      = $purchaseInvoice->items;
+        $itemsComp      = $purchaseInvoice->itemsComp;
         $services   = $purchaseInvoice->services;
-        if(count($items) || count($services)){
+        if(count($items) || count($itemsComp) || count($services)){
             if($purchaseInvoice->total_discount > 0){
                 return response()->json([
                     'success'   => false,
@@ -953,6 +1205,23 @@ class PurchaseInvoiceController extends Controller
                 DB::beginTransaction();
                 $total = $purchaseInvoice->total_amount_without_vat;
                 foreach ($items as $item){
+                    $invoice_percent                    = round($item->total_price_without_vat / $total,2);
+                    $item_total_discount                = round($invoice_percent*$request->total_discount, 2);
+                    $item->unit_price_discount          = round($item_total_discount / $item->quantity,2);
+                    $item->total_price_without_vat      = round($item->total_price_without_vat - $item_total_discount,2);
+
+                    $item->unit_price_before_discount   = $item->unit_price_without_vat;
+                    $item->unit_price_without_vat       = round($item->total_price_without_vat / $item->quantity,2);
+
+                    $item->unit_price_vat_amount        = round($item->unit_price_without_vat * $item->vat_percentage / 100.00,2);
+                    $item->unit_price                   = round($item->unit_price_without_vat + $item->unit_price_vat_amount,2);
+                    $item->total_price                  = round($item->unit_price * $item->quantity,2);
+
+
+                    $item->save();
+                }
+
+                foreach ($itemsComp as $item){
                     $invoice_percent                    = round($item->total_price_without_vat / $total,2);
                     $item_total_discount                = round($invoice_percent*$request->total_discount, 2);
                     $item->unit_price_discount          = round($item_total_discount / $item->quantity,2);
@@ -1030,14 +1299,23 @@ class PurchaseInvoiceController extends Controller
         }
         if($purchaseInvoice->total_discount > 0){
             $items      = $purchaseInvoice->items;
+            $itemsComp      = $purchaseInvoice->itemsComp;
             $services   = $purchaseInvoice->services;
-            if(count($items) || count($services)){
+            if(count($items) || count($itemsComp) || count($services)){
                 try {
                     DB::beginTransaction();
 
                     $total = $purchaseInvoice->total_amount_without_vat;
 
                     foreach ($items as $item){
+                        $item->unit_price_without_vat   = $item->unit_price_before_discount;
+                        $item->total_price_without_vat  = round($item->unit_price_without_vat * $item->quantity,4);
+                        $item->unit_price_vat_amount    = round($item->unit_price_without_vat * $item->vat_percentage / 100.00,4);
+                        $item->unit_price               = round($item->unit_price_without_vat + $item->unit_price_vat_amount,4);
+                        $item->total_price              = round($item->unit_price * $item->quantity,4);
+                        $item->save();
+                    }
+                    foreach ($itemsComp as $item){
                         $item->unit_price_without_vat   = $item->unit_price_before_discount;
                         $item->total_price_without_vat  = round($item->unit_price_without_vat * $item->quantity,4);
                         $item->unit_price_vat_amount    = round($item->unit_price_without_vat * $item->vat_percentage / 100.00,4);

@@ -3,11 +3,19 @@
 @section('addStyles')
     {{--<link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>--}}
     <style>
-        button.btn_create_new_request span i {
+        button#btn_create_new_request span i {
             color: #ffffff;
         }
 
-        button.btn_create_new_request:hover > span i {
+        button#btn_create_new_requestComp span i {
+            color: #ffffff;
+        }
+
+        button#btn_create_new_request:hover > span i {
+            color: #d2252b;
+        }
+
+        button#btn_create_new_request:hover > span i {
             color: #d2252b;
         }
 
@@ -35,7 +43,10 @@
                 <a data-toggle="tab" id="profile_tab_13" role="tab" href="#profile_13" aria-expanded="false"> خدمات الصيانه الخارجيه </a>
             </li>
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="profile_tab_19" role="tab" href="#profile_19" aria-expanded="false">  الجرد الفعلى </a>
+                <a data-toggle="tab" id="profile_tab_19" role="tab" href="#profile_19" aria-expanded="false">  الجرد الفعلى للمواد الجديدة </a>
+            </li>
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_19" role="tab" href="#profile_20" aria-expanded="false">  الجرد الفعلى لمواد تمت صيانتها </a>
             </li>
             <li role="presentation" class="nav-item">
             <a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">مصروفات المركبات </a>
@@ -489,11 +500,60 @@
                                             <br>
                                             <br><br>
                                             <!--------------------------------------------------------------------------------->
-                                            <button
-                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                            <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
                                                 <span class="btn-text">تقرير المواد </span>
                                                 <span class="fa fa-file-text"></span>
+                                            </button>
+                                        </form>
+                                    </div>
 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profile_20" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left"><h6 class="panel-title txt-dark">الجــرد الفعلــي للمواد التى تمت صيانتها</h6></div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15" aria-expanded="true"><i class="zmdi zmdi-chevron-down"></i><i class="zmdi zmdi-chevron-up"></i></a>
+                                </div>
+                                <div class="clearfix">تقرير الجرد الفعلي بالتاريخ</div>
+                            </div>
+                            <div class="panel-wrapper">
+                                <div class="panel-body">
+                                    <div align="center">
+                                        <form class="form-inline" method="post" target="_blank" action="{{url('/vms')}}/compQuantity_report">
+                                            @csrf
+                                            <br><br>
+                                            <div class='input-group  col-md-6 datetimepickerDate'>
+                                                <input type='text' name="reportDate" class="form-control" placeholder="تاريخ التقرير"/>
+                                                <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+                                            </div>
+                                            <br><br><br>
+                                            <!-----------------                  Pick date                      -------------->
+                                            <br>
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger"><input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="export_xls"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                        <div class="checkbox checkbox-success"><input type="checkbox" name="chk_available" value='true'>
+                                                            <label for="chk_available"><span class="fa fa-check-circle"> Available </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <br><br>
+                                            <!--------------------------------------------------------------------------------->
+                                            <button id="btn_create_new_requestComp" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                                <span class="btn-text">تقرير المواد التى تمت صيانتها</span>
+                                                <span class="fa fa-file-text"></span>
                                             </button>
                                         </form>
                                     </div>

@@ -19,7 +19,7 @@ class UpdatePurchaseInvoiceRequest extends FormRequest
             'invoice_number'        => [
                     'required',
                     'string',
-                    Rule::unique('purchase_invoices')->ignore($this->invoice_id)
+                   // Rule::unique('purchase_invoices')->ignore($this->invoice_id)
                     ],
             'invoice_date'          => 'required|date|before:tomorrow',
             'supplier_id'           => 'required|integer|exists:store_suppliers,id',

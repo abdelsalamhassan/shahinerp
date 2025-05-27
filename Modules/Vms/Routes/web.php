@@ -169,6 +169,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
     Route::get('ExternalVehicles/{vehicle}/editExternal','VehicleController@editExternal')->name('ExternalVehicle.editExternal');
     Route::put('Vehicles/{vehicle}','VehicleController@update');
+
     Route::put('ExternalVehicles/{vehicle}','VehicleController@updateExternal')->name('ExternalVehicle.updateExternal');
 
     Route::post('Vehicles/VehicleAttachments','VehicleController@getVehicleAttachments');
@@ -300,7 +301,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::get('PurchaseInvoices','PurchaseInvoiceController@index')->name('PurchaseInvoice.index');
     Route::post('PurchaseInvoices','PurchaseInvoiceController@store')->name('PurchaseInvoice.store');
     Route::get('PurchaseInvoices/{purchaseInvoice}/edit','PurchaseInvoiceController@edit')->name('PurchaseInvoice.edit');
+
     Route::post('PurchaseInvoices/{purchaseInvoice}/addItem','PurchaseInvoiceController@addPurchaseInvoiceItem')->name('PurchaseInvoice.addPurchaseInvoiceItem');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/addItemComp','PurchaseInvoiceController@addPurchaseInvoiceItemComp')->name('PurchaseInvoice.addPurchaseInvoiceItemComp');
+
     Route::post('PurchaseInvoices/{purchaseInvoice}/addService','PurchaseInvoiceController@addPurchaseInvoiceService')->name('PurchaseInvoice.addPurchaseInvoiceService');
     Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice')->name('PurchaseInvoice.savePurchaseInvoice');
 
@@ -318,7 +322,9 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::put('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@update')->name('PurchaseInvoice.update');
     Route::get('PurchaseInvoices/{purchaseInvoice}/download','PurchaseInvoiceController@downloadInvoiceAttachment')->name('PurchaseInvoice.downloadInvoiceAttachment');
     Route::delete('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@destroy')->name('PurchaseInvoice.destroy');
+
     Route::delete('PurchaseInvoiceItem/{purchaseInvoiceItem}','PurchaseInvoiceController@deleteItem')->name('PurchaseInvoice.deleteItem');
+    Route::delete('PurchaseInvoiceItemComp/{purchaseInvoiceItemComp}','PurchaseInvoiceController@deleteItemComp')->name('PurchaseInvoice.deleteItemComp');
 
     Route::delete('PurchaseInvoiceService/{purchaseInvoiceService}','PurchaseInvoiceController@deleteService')->name('PurchaseInvoice.deleteService');
     Route::post('PurchaseInvoices/{purchaseInvoice}/approve', 'PurchaseInvoiceController@approvePurchaseInvoice')->name('PurchaseInvoice.approvePurchaseInvoice');
@@ -328,13 +334,16 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
     /* Store Items Entries */
     //<editor-fold>
-    Route::get('StoreItemEntries','StoreItemEntryController@index');
+    Route::get('StoreItemEntries','StoreItemEntryController@index')->name('getStoreItemEntries');
     /*Route::post('StoreItemEntries','StoreItemEntryController@store');*///This Route Is Disabled Permanently
     Route::get('StoreItemEntries/{storeItemEntry}/download','StoreItemEntryController@downloadEntryAttachment');
+    Route::get('StoreItemCompEntries/{storeItemCompEntry}/download','StoreItemEntryController@downloadCompEntryAttachment');
     Route::post('StoreItemEntries/{storeItemEntry}/upload','StoreItemEntryController@uploadEntryAttachment');
+    Route::post('StoreItemCompEntries/{storeItemCompEntry}/upload','StoreItemEntryController@uploadCompEntryAttachment');
 //    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
 //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
     /*Route::delete('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@destroy');*///This Route Is Disabled Permanently
+    /*Route::delete('StoreItemCompEntries/{storeItemCompEntry}','StoreItemEntryController@destroyComp');*///This Route Is Disabled Permanently
     //</editor-fold>
 
     /* Store Items Quantities */
@@ -350,18 +359,43 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 //    Route::delete('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@destroy');
     //</editor-fold>
 
+
+    /* Store Items Returns */
+    // <editor-fold>
+    Route::get('StoreItemReturns','StoreItemReturnController@index');
+    Route::post('StoreItemReturns/ReturnFreeMaterial','StoreItemReturnController@returnFreeQuantity')->name('StoreItemReturns.returnFreeQuantity');
+    Route::post('StoreItemReturns/ReturnReservedMaterial','StoreItemReturnController@returnReservedQuantity')->name('StoreItemReturns.returnReservedQuantity');
+//    Route::post('StoreItemIssues/IssueFreeMaterial','StoreItemIssueController@issueFreeQuantity')->name('StoreItemIssues.issueFreeQuantity');
+//    Route::post('StoreItemIssues/IssueReservedMaterial','StoreItemIssueController@issueReservedQuantity');
+    Route::post('StoreItemReturns/{storeItemReturn}/upload','StoreItemReturnController@uploadReturnAttachment');
+    Route::get('StoreItemReturns/{storeItemReturn}/download','StoreItemReturnController@downloadReturnAttachment')->name('StoreItemReturns.downloadReturnAttachment');
+
+
+//    Route::post('StoreItemIssues/return','StoreItemIssueController@returnIssueQuantity');
+
+//    Route::post('StoreItemEntries','StoreItemEntryController@store');
+//    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
+//    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
+    Route::delete('StoreItemReturns/{storeItemReturn}','StoreItemReturnController@destroy')->name('StoreItemReturns.destroy');
+    // </editor-fold>
+
+
     /* Store Items Issues */
     //<editor-fold>
     Route::get('StoreItemIssues','StoreItemIssueController@index');
-    Route::post('StoreItemIssues/IssueFreeMaterial','StoreItemIssueController@issueFreeQuantity');
+    Route::post('StoreItemIssues/IssueFreeMaterial','StoreItemIssueController@issueFreeQuantity')->name('StoreItemIssues.issueFreeQuantity');
+    Route::post('StoreItemCompIssues/CompIssueFreeMaterial','StoreItemIssueController@issueFreeCompQuantity')->name('StoreItemCompIssues.issueFreeCompQuantity');
     Route::post('StoreItemIssues/IssueReservedMaterial','StoreItemIssueController@issueReservedQuantity');
     Route::post('StoreItemIssues/{storeItemIssue}/upload','StoreItemIssueController@uploadIssueAttachment');
+    Route::post('StoreItemCompIssues/{storeItemCompIssue}/upload','StoreItemIssueController@uploadCompIssueAttachment');
     Route::get('StoreItemIssues/{storeItemIssue}/download','StoreItemIssueController@downloadIssueAttachment')->name('StoreItemIssues.downloadIssueAttachment');
+    Route::get('StoreItemCompIssues/{storeItemCompIssue}/download','StoreItemIssueController@downloadCompIssueAttachment')->name('StoreItemCompIssues.downloadCompIssueAttachment');
 //    Route::post('StoreItemIssues/return','StoreItemIssueController@returnIssueQuantity');
 //    Route::post('StoreItemEntries','StoreItemEntryController@store');
 //    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
 //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
     Route::delete('StoreItemIssues/{storeItemIssue}','StoreItemIssueController@destroy')->name('StoreItemIssues.destroy');
+    Route::delete('StoreItemCompIssues/{storeItemCompIssue}','StoreItemIssueController@destroyComp')->name('StoreItemCompIssues.destroy');
     //</editor-fold>
 
 
@@ -422,6 +456,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('/maintenance-services_report' , 'VehicleReportController@maintenanceServicesReport');
     Route::post('/job_order_report' , 'VehicleReportController@JobOrderReport');
     Route::post('/quantity_report' , 'VehicleReportController@QuantityReport');
+    Route::post('/compQuantity_report' , 'VehicleReportController@CompQuantityReport');
 
     Route::post('/vehicle_expenses_report' , 'VehicleReportController@VehicleExpensesReport');
 

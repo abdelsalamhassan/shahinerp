@@ -353,6 +353,84 @@ class VehicleReportController extends Controller
         return view('vms::reports.quantityDateReport', compact('data', 'date', 'totalIssue', 'totalEntry', 'totalPrice'));
 
     }
+    public function CompQuantityReport(Request $request)
+    {
+
+        $request->validate([
+            'reportDate' => 'required:date|date|before:tomorrow',
+        ]);
+        $date = $request->reportDate;
+        $data = [];
+        if ($request->export_xls) {
+            $data[] = [
+                'كود الصنف',
+                'وصف الصنف',
+                'وحدة الصنف',
+                'اجمالي الادخالات',
+                'سعر الادخالات',
+                'اجمالي الاخراجات',
+                'سعر الاخراجات',
+                'المتبقي',
+                'اجمالي السعر'
+            ];
+        }
+
+        $itemsComp = StoreItem::with(['itemCompEntries'=>function($query)use($date){
+            $query->whereHas('purchaseInvoice',function($filter)use($date){
+                $filter->where('invoice_date', '<=', $date);
+            });
+        }, 'itemCompIssues'=>function($query)use($date){
+            $query->whereDate('created_at', '<=', $date);
+        }, 'itemUnit'])->get();
+
+        foreach ($itemsComp as $item) {
+
+            $issQ = doubleval($item->itemCompIssues->sum('quantity'));
+            $issP = doubleval($item->itemCompIssues->sum('total_price'));
+            $entQ = doubleval($item->itemCompEntries->sum('quantity'));
+            $entP = doubleval($item->itemCompEntries->sum('total_price'));
+            $remQ = $entQ - $issQ;
+            $remP = round($entP - $issP , 4);
+            if($request->chk_available && !$remQ){
+                continue;
+            }
+            if($request->export_xls){
+                $data[] = [
+                    $item->item_code,
+                    $item->item_description_ar,
+                    $item->itemUnit->item_unit_ar,
+                    $entQ,
+                    $entP,
+                    $issQ,
+                    $issP,
+                    $remQ,
+                    $remP,
+                ];
+            }else{
+                $data[] = (object)([
+                    'itemCode' => $item->item_code,
+                    'itemDescription' => $item->item_description_ar,
+                    'itemUnit' => $item->itemUnit->item_unit_ar,
+                    'itemIssueQuantity' => $issQ,
+                    'itemIssuePrice' => $issP,
+                    'itemEntryQuantity' => $entQ,
+                    'itemEntryPrice' => $entP,
+                ]);
+            }
+        }
+
+        $data = collect($data);
+        if($request->export_xls){
+            return $data->downloadExcel('QuantitiesReport.xlsx');
+        }
+
+        $totalCompIssue = $data->sum(['itemIssuePrice']);
+        $totalCompEntry = $data->sum(['itemEntryPrice']);
+        $totalCompPrice = $totalCompEntry - $totalCompIssue;
+
+        return view('vms::reports.compQuantityDateReport', compact('data', 'date', 'totalCompIssue', 'totalCompEntry', 'totalCompPrice'));
+
+    }
 
     public function VehicleExpensesReport(Request $request)
     {

@@ -355,8 +355,10 @@ return [
     'item_description' => 'Item Description',
     'invoice_date' => 'Invoice Date',
     'add_items' => 'Add Items',
+    'add_compItems' => 'Add CompItems',
     'add_services' => 'Add Services',
     'invoice_items' => 'Invoice Items',
+    'invoice_compItems' => 'Invoice CompItems',
     'invoice_services' => 'Invoice Services',
     'unit' => 'Unit',
     'add_service_to_invoice' => 'Add Service To Invoice',
@@ -423,11 +425,39 @@ return [
     'total_discount_can_not_be_larger_than_total_invoice_amount' => 'Total Discount Can Not be Larger Than Total Invoice Amount',
 
 ////////////////////////////////////////////////////////////////////////////////
+///
+///    ////////////////////////StoreItemEntries//////////////////////////////////
+    'storeItemEntries' => 'Store Item Entries',
+    'storeItemCompEntries'=> 'Store ItemComp Entries',
+
+/////////////////////////////////////////////////////////////////////////////////
+///
+///     ////////////////////////StoreItemIssues//////////////////////////////////
+    'storeItemIssues' => '',
+    'storeItemCompIssues'=> 'مخرجات مواد تمت صيانتها',
+    'total_compIssues_price'=> 'Total CompIssues Price',
+
+    /////////////////////////////////////////////////////////////////////////////////
+    ///
+    ///
+    ////////////////////////StoreItem Returns//////////////////////////////////
+    'store_returns'=> 'Store Returns',
+    'storeItemReturns' => 'StoreItems Returns',
+    'total_returns_price'=> 'Total Price OF Returns',
+    'return_date'=> 'Return Date',
+    'return_number'=> 'Return Number',
+    'returnStoreItems'=> 'StoreItem Returns',
+    'return_notes'=> 'Return Notes',
+    'sorry,The returned Quantity is Greater Than the Avaliable Store Stock'=> 'Sorry, The Returned Quantity Greater Than the Avaliable Store Stock',
+
+    /////////////////////////////////////////////////////////////////////////////////
+
 
 
 ///////////////////////////StoreItemQuantities//////////////////////////////////
     'StoreItemQuantities' => 'Store Items Quantities',
     'StoreQuantities' => 'Store Quantities',
+    'StoreCompQuantities' => 'Store CompQuantities',
     'VehicleItems' => 'Vehicle Items',
     'add_quantity' => 'Add Quantity To Store',
     'itemFor' => 'Item For',
