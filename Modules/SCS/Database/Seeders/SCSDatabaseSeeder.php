@@ -12,22 +12,27 @@ class SCSDatabaseSeeder extends Seeder
     public function run()
     {
         Model::unguard();
-        $this->call(CategoryMaterialsSeederTableSeeder::class);
+/******  To Run Seeder For Only This Module ****/
+/******     php artisan module:seed SCS     ***/
+
+//        $this->call(CategoryMaterialsSeederTableSeeder::class);
 //        $this->call(MaterialsSeeder::class);
-        $this->call(WebPlatesSeeder::class);
-        $this->call(FlangesSeederTableSeeder::class);
-        $this->call(HeavyPlatesSeederTableSeeder::class);
-        $this->call(BoltsTableSeeder::class);
-        $this->call(HrAnglesTableSeeder::class);
-        $this->call(AnchorBoltsTableSeeder::class);
-        $this->call(HRChannelsTableSeeder::class);
-        $this->call(HRTubesTableSeeder::class);
-        $this->call(HRPipesTableSeeder::class);
-        $this->call(CFZSectionsTableSeeder::class);
-        $this->call(CFCSectionsTableSeeder::class);
-        $this->call(SingleSkinSheetingPlainGalvTableSeeder::class);
-        $this->call(TrimsFlashingTableSeeder::class);
-        $this->call(SingleSkinSheetingClrTableSeeder::class);
+//        $this->call(WebPlatesSeeder::class);
+//        $this->call(FlangesSeederTableSeeder::class);
+//        $this->call(HeavyPlatesSeederTableSeeder::class);
+//        $this->call(BoltsTableSeeder::class);
+//        $this->call(HrAnglesTableSeeder::class);
+//        $this->call(AnchorBoltsTableSeeder::class);
+//        $this->call(HRChannelsTableSeeder::class);
+//        $this->call(HRTubesTableSeeder::class);
+//        $this->call(HRPipesTableSeeder::class);
+//        $this->call(CFZSectionsTableSeeder::class);
+//        $this->call(CFCSectionsTableSeeder::class);
+//        $this->call(SingleSkinSheetingPlainGalvTableSeeder::class);
+//        $this->call(TrimsFlashingTableSeeder::class);
+//        $this->call(SingleSkinSheetingClrTableSeeder::class);
+//        $this->call(AcessoriesTableSeeder::class);
+        $this->call(BuyoutsTableSeeder::class);
         // $this->call("OthersTableSeeder");
 
     }
