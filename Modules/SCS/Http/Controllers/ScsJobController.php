@@ -72,8 +72,13 @@ class ScsJobController extends Controller
                         $buttons .= '
                         <button class="btn btn-warning btn-icon-anim btn-square btn-xsm closeJob" data-id="' . $job->id . '">
                             <i class="fa fa-lock"></i>
-                        </button>
-                        ';
+                        </button>';
+                        if ($job->form_type === 'quotation') {
+                            $buttons .= '
+                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm convertToJob" data-id="' . $job->id . '">
+                                <i class="fa fa-exchange"></i>
+                            </button>';
+                        }
                     }
                     return $buttons;
                 })
@@ -96,9 +101,7 @@ class ScsJobController extends Controller
 
         $request->validate([
             'project_id' => ['required', 'exists:Contract,ContractID'],
-//            'inquiry_number' => 'required',
-//            'client_name' => 'required',
-//            'project_name' => 'required',
+            'form_type' => ['required', 'in:job,quotation'],
             'building_type' => 'required',
             'building_length' => 'required|numeric',
             'building_width' => 'required|numeric',
@@ -116,9 +119,7 @@ class ScsJobController extends Controller
 
         $job = new ScsJob();
         $job->project_id = $request->project_id;
-//        $job->inquiry_number = $request->inquiry_number;
-//        $job->client_name = $request->client_name;
-//        $job->project_name = $request->project_name;
+        $job->form_type = $request->form_type;
         $job->building_type = $request->building_type;
         $job->building_length = $request->building_length;
         $job->building_width = $request->building_width;
@@ -131,14 +132,14 @@ class ScsJobController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Job created successfully.',
+            'message' => ($request->form_type === 'quotation' ? 'Quotation' : 'Job') . ' created successfully.',
             'redirect_url' => route('scsJob.show', $job->id)
         ], 200);
     }
 
     public function show(ScsJob $job)
     {
-        $pageTitle = "Job Materials";
+        $pageTitle = ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . " Materials";
         $categories = ScsCategoryMaterial::all();
         $job->load('materials.category', 'designFiles', 'contract');
 
@@ -210,8 +211,7 @@ class ScsJobController extends Controller
             'id' => $job->id,
             'project_id' => $job->project_id,
             'project_name' => $job->contract->Name ?? '',
-            'inquiry_number' => $job->inquiry_number,
-            'client_name' => $job->client_name,
+            'form_type' => $job->form_type,
             'building_type' => $job->building_type,
             'building_length' => $job->building_length,
             'building_width' => $job->building_width,
@@ -230,9 +230,7 @@ class ScsJobController extends Controller
 
         $request->validate([
             'project_id' => ['required', 'exists:Contract,ContractID'],
-//            'inquiry_number' => 'required',
-//            'client_name' => 'required',
-//            'project_name' => 'required',
+            'form_type' => ['required', 'in:job,quotation'],
             'building_type' => 'required',
             'building_length' => 'required|numeric',
             'building_width' => 'required|numeric',
@@ -251,9 +249,7 @@ class ScsJobController extends Controller
         }
 
         $job->project_id = $request->project_id;
-//        $job->inquiry_number = $request->inquiry_number;
-//        $job->client_name = $request->client_name;
-//        $job->project_name = $request->project_name;
+        $job->form_type = $request->form_type;
         $job->building_type = $request->building_type;
         $job->building_length = $request->building_length;
         $job->building_width = $request->building_width;
@@ -269,13 +265,43 @@ class ScsJobController extends Controller
         if ($job->save()) {
             return response()->json([
                 'success' => true,
-                'message' => __('Job updated successfully.')
+                'message' => ($request->form_type === 'quotation' ? 'Quotation' : 'Job') . ' updated successfully.'
             ], 200);
         }
 
         return response()->json([
             'success' => false,
             'message' => __('Failed to update job.')
+        ], 500);
+    }
+
+    public function convertToJob(ScsJob $job)
+    {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Update')) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to update jobs.'], 403);
+        }
+
+        if ($job->form_type !== 'quotation') {
+            return response()->json(['success' => false, 'message' => 'This record is not a quotation.'], 422);
+        }
+
+        if ($job->is_closed) {
+            return response()->json(['success' => false, 'message' => 'Cannot convert a closed quotation.'], 403);
+        }
+
+        $job->form_type = 'job';
+        $job->updated_by = Auth::id();
+
+        if ($job->save()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Quotation converted to job successfully.'
+            ], 200);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Failed to convert quotation to job.'
         ], 500);
     }
 
@@ -298,7 +324,7 @@ class ScsJobController extends Controller
         if ($job->delete()) {
             return response()->json([
                 'success' => true,
-                'message' => __('Job deleted successfully.')
+                'message' => ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . ' deleted successfully.'
             ], 200);
         }
 
@@ -311,7 +337,7 @@ class ScsJobController extends Controller
     public function close(ScsJob $job)
     {
         if ($job->is_closed) {
-            return response()->json(['success' => false, 'message' => 'Job is already closed.'], 422);
+            return response()->json(['success' => false, 'message' => ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . ' is already closed.'], 422);
         }
 
         $job->is_closed = true;
@@ -319,7 +345,7 @@ class ScsJobController extends Controller
         $job->closed_by = Auth::id();
         $job->save();
 
-        return response()->json(['success' => true, 'message' => 'Job closed successfully.'], 200);
+        return response()->json(['success' => true, 'message' => ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . ' closed successfully.'], 200);
     }
 
     public function uploadDesignFile(Request $request, ScsJob $job)
@@ -329,7 +355,7 @@ class ScsJobController extends Controller
         }
 
         if ($job->is_closed) {
-            return response()->json(['success' => false, 'message' => 'Cannot upload files to a closed job.'], 403);
+            return response()->json(['success' => false, 'message' => 'Cannot upload files to a closed ' . ($job->form_type === 'quotation' ? 'quotation' : 'job') . '.'], 403);
         }
 
         $request->validate([
@@ -354,17 +380,11 @@ class ScsJobController extends Controller
 
     public function exportPdf(ScsJob $job)
     {
-
         if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
             return response()->json(['success' => false, 'message' => 'Unauthorized: You do not have permission to read jobs.'], 403);
         }
 
         $job->load('contract');
-
-        // this check if need to download the old report that already saved before
-//        if ($job->pdf_path && Storage::exists($job->pdf_path)) {
-//            return Storage::download($job->pdf_path, 'Job_' . $job->contract->Name . '_Report.pdf');
-//        }
 
         $job->load('materials.category');
         $totalMaterialsCost = $job->materials->sum('pivot.total_cost');
@@ -383,13 +403,13 @@ class ScsJobController extends Controller
         $html = view('scs::jobs.pdf', compact('job', 'totalMaterialsCost'))->render();
         $mpdf->WriteHTML($html);
 
-        $fileName = 'Job_' . $job->contract->Name . '_Report_' . time() . '.pdf';
+        $fileName = ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . '_' . $job->contract->Name . '_Report_' . time() . '.pdf';
         $filePath = 'public/pdf_reports/' . $fileName;
         Storage::put($filePath, $mpdf->Output('', 'S'));
         $job->pdf_path = $filePath;
         $job->save();
 
-        return Storage::download($filePath, 'Job_' . $job->contract->Name . '_Report.pdf');
+        return Storage::download($filePath, ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . '_' . $job->contract->Name . '_Report.pdf');
     }
 
     public function exportEstimate(ScsJob $job)

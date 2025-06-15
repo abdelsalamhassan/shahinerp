@@ -45,6 +45,9 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
 
         Route::get('jobs/{job}/staad-analysis', 'ScsJobController@readStaadAnalysis')->name('scsJob.staadAnalysis');
 
+        Route::post('scs-jobs/{job}/convert-to-job', [ScsJobController::class, 'convertToJob'])->name('scsJob.convertToJob');
+        Route::post('scs-jobs/{job}/reopen', [ScsJobController::class, 'reopen'])->name('scsJob.reopen');
+
     });
 
     Route::prefix('scsCategoryMaterials')->group(function () {
