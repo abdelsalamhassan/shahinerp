@@ -22,7 +22,7 @@
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
-                                                <h5 class="text-white mb-5 font-weight-bold text-uppercase">Category Items</h5>
+                                                <h5 class="text-white mb-5 font-weight-bold text-uppercase">Insert New Item </h5>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
                                                 <i class="icon-social-dropbox data-right-rep-icon txt-light"></i>
@@ -49,7 +49,7 @@
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
-                                                <h5 class="text-white mb-5 font-weight-bold text-uppercase">Items</h5>
+                                                <h5 class="text-white mb-5 font-weight-bold text-uppercase">Items Materials</h5>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
                                                 <i class="icon-social-dropbox data-right-rep-icon txt-light"></i>
@@ -76,7 +76,7 @@
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
-                                                <h5 class="text-white mb-5 font-weight-bold text-uppercase">Projects</h5>
+                                                <h5 class="text-white mb-5 font-weight-bold text-uppercase">Files</h5>
                                                 <span class="weight-300 uppercase-font block font-50">{{$jobsCount}}</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
