@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('category_id');
             $table->string('name');
             $table->string('specs');
-            $table->string('code');
+            $table->string('code')->nullable();
             $table->string('grade');
             $table->string('unit');
             $table->decimal('unit_weight', 10, 2);
