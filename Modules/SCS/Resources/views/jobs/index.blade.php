@@ -11,7 +11,10 @@
                     <div style="text-align:{{ ($lang == 'ar') ? 'left' : 'right' }};">
                         @if (Auth::user()->hasPermission('SCS Jobs', 'Create'))
                             <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal" data-target="#jobModal" onclick="resetForm()">
-                                <span>Add Job</span> <i class="fa fa-plus"></i>
+                                <span>Add File (Job)</span> <i class="fa fa-plus"></i>
+                            </button>
+                            <button type="button" class="btn btn-info btn-icon-anim" data-toggle="modal" data-target="#QuotationModal" onclick="resetForm()">
+                                <span>Add File (Quotation)</span> <i class="fa fa-plus"></i>
                             </button>
                         @endif
                     </div>
@@ -74,6 +77,7 @@
                         <div class="modal-body">
                             <form id="jobForm" method="post">
                                 @csrf
+                                <input type="hidden" name="form_type" value="job">
                                 <input type="hidden" name="jobId" id="jobId" value="0">
                                 <div class="row">
                                     <div class="form-group col-md-12">
@@ -88,20 +92,6 @@
                                             @endforeach
                                         </select>
                                     </div>
-{{--                                    <div class="form-group col-md-6">--}}
-{{--                                        <label class="control-label mb-10">Inquiry Number</label>--}}
-{{--                                        <input name="inquiry_number" id="inquiry_number" type="text" class="form-control" required>--}}
-{{--                                    </div>--}}
-                                </div>
-                                <div class="row">
-{{--                                    <div class="form-group col-md-6">--}}
-{{--                                        <label class="control-label mb-10">Client Name</label>--}}
-{{--                                        <input name="client_name" id="client_name" type="text" class="form-control" required>--}}
-{{--                                    </div>--}}
-{{--                                    <div class="form-group col-md-6">--}}
-{{--                                        <label class="control-label mb-10">Project Name</label>--}}
-{{--                                        <input name="project_name" id="project_name" type="text" class="form-control" required>--}}
-{{--                                    </div>--}}
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-6">
@@ -151,6 +141,93 @@
                 </div>
             </div>
         @endif
+
+        <!-- Quotation Modal -->
+        @if (Auth::user()->hasPermission('SCS Jobs', 'Create') || Auth::user()->hasPermission('SCS Jobs', 'Update'))
+            <div class="modal fade" id="QuotationModal" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <table style="width:100%">
+                                <tr>
+                                    <td>
+                                        <h5 class="modal-title" id="exampleModalLabel">Add Quotation</h5>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">×</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="modal-body">
+                            <form id="QuotationForm" method="post">
+                                @csrf
+                                <input type="hidden" name="form_type" value="quotation">
+                                <input type="hidden" name="jobId" id="jobId" value="0">
+                                <div class="row">
+                                    <div class="form-group col-md-12">
+                                        <label class="control-label mb-10 text-left">{{ __('Select Project') }}</label>
+                                        <select name="project_id" id="project_id" class="select2" required>
+                                            <option value="">{{ __('Choose Project') }}</option>
+                                            @foreach($contracts as $contract)
+                                                <option value="{{ $contract->ContractID }}"
+                                                        @if($contract->ContractID == old('project_id')) selected @endif>
+                                                    {{ $contract->Name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10">Building Type</label>
+                                        <input name="building_type" id="building_type" type="text" class="form-control" required>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10">Building Length (m)</label>
+                                        <input name="building_length" id="building_length" type="number" step="0.01" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10">Building Width (m)</label>
+                                        <input name="building_width" id="building_width" type="number" step="0.01" class="form-control" required>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10">Revision Number</label>
+                                        <input name="revision_number" id="revision_number" type="number" step="1" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <input type="checkbox" name="has_crane" id="has_crane" class="form-check-input">
+                                        <label class="form-check-label" for="has_crane">Has Crane</label>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <input type="checkbox" name="has_mezzanine" id="has_mezzanine" class="form-check-input">
+                                        <label class="form-check-label" for="has_mezzanine">Has Mezzanine</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-12">
+                                        <label class="control-label mb-10" for="notes">Notes</label>
+                                        <textarea name="notes" id="notes" class="form-control" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button id="jobSave" type="submit" form="QuotationForm" class="btn btn-primary btn-icon-anim">
+                                <span>Save</span> <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
     </div>
 @endsection
 
@@ -159,6 +236,7 @@
     <script>
         function resetForm() {
             $('#jobForm')[0].reset();
+            $('#QuotationForm')[0].reset();
             $('#jobId').val('0');
             $('#project_id').val('').trigger('change'); // Reset Select2
             $('.modal-title').text('Add Job');
@@ -215,9 +293,6 @@
                     success: function(data) {
                         $('#jobId').val(data.id);
                         $('#project_id').val(data.project_id).trigger('change');
-                        // $('#inquiry_number').val(data.inquiry_number);
-                        // $('#client_name').val(data.client_name);
-                        // $('#project_name').val(data.project_name);
                         $('#building_type').val(data.building_type);
                         $('#building_length').val(data.building_length);
                         $('#building_width').val(data.building_width);
@@ -225,9 +300,10 @@
                         $('#notes').val(data.notes || '');
                         $('#has_crane').prop('checked', data.has_crane == 1);
                         $('#has_mezzanine').prop('checked', data.has_mezzanine == 1);
+                        $('input[name="form_type"]').val(data.form_type || 'job');
 
-                        $('.modal-title').text('Edit Job');
-                        $('#jobModal').modal('show');
+                        $('.modal-title').text('Edit ' + (data.form_type === 'quotation' ? 'Quotation' : 'Job'));
+                        $('#' + (data.form_type === 'quotation' ? 'QuotationModal' : 'jobModal')).modal('show');
                     },
                     error: function(xhr) {
                         console.error('Error fetching job:', xhr.responseText);
@@ -287,6 +363,57 @@
                         });
 
                         console.error('Error saving job:', xhr.responseText);
+                    }
+                });
+            });
+
+            // Save Quotation (Add/Update)
+            $('#QuotationForm').submit(function(e) {
+                e.preventDefault();
+                let jobId = parseInt($('#jobId').val());
+                let method = jobId > 0 ? 'PUT' : 'POST';
+                let url = jobId > 0
+                    ? "{{ route('scsJob.update', ':id') }}".replace(':id', jobId)
+                    : "{{ route('scsJob.store') }}";
+
+                $.ajax({
+                    type: 'POST',
+                    url: url,
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    data: $(this).serialize() + '&_method=' + method,
+                    success: function(data) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: data.message
+                        }).then(() => {
+                            $('#QuotationModal').modal('hide');
+                            resetForm();
+                            jobTbl.ajax.reload();
+                            if (method === 'POST' && data.redirect_url) {
+                                window.location.href = data.redirect_url;
+                            }
+                        });
+                    },
+                    error: function(xhr) {
+                        let errorMessage = xhr.responseJSON?.message || 'An error occurred while saving the quotation.';
+                        let errorTitle = 'Error';
+
+                        if (xhr.status === 403) {
+                            errorTitle = 'Unauthorized';
+                            errorMessage = xhr.responseJSON.message || 'You do not have permission to perform this action.';
+                        } else if (xhr.status === 422) {
+                            errorTitle = 'Cannot Save';
+                            errorMessage = xhr.responseJSON.message || 'Validation error occurred.';
+                        }
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: errorTitle,
+                            text: errorMessage
+                        });
+
+                        console.error('Error saving quotation:', xhr.responseText);
                     }
                 });
             });
@@ -394,6 +521,58 @@
                     }
                 });
             });
+
+            // Convert Quotation to Job
+            $(document).on('click', '.convertToJob', function(e) {
+                e.preventDefault();
+                var jobId = $(this).data('id');
+                Swal.fire({
+                    title: 'Are you sure you want to convert this quotation to a job?',
+                    text: "This action cannot be undone!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, convert it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                            url: "{{ route('scsJob.convertToJob', ':id') }}".replace(':id', jobId),
+                            type: 'POST',
+                            success: function(data) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Converted!',
+                                    text: data.message
+                                });
+                                jobTbl.ajax.reload();
+                            },
+                            error: function(xhr) {
+                                let errorMessage = xhr.responseJSON?.message || 'An error occurred while converting the quotation.';
+                                let errorTitle = 'Error';
+
+                                if (xhr.status === 403) {
+                                    errorTitle = 'Unauthorized';
+                                    errorMessage = xhr.responseJSON.message || 'You do not have permission to convert this quotation.';
+                                } else if (xhr.status === 422) {
+                                    errorTitle = 'Cannot Convert';
+                                    errorMessage = xhr.responseJSON.message || 'This record is not a quotation.';
+                                }
+
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: errorTitle,
+                                    text: errorMessage
+                                });
+
+                                console.error('Error converting quotation:', xhr.responseText);
+                            }
+                        });
+                    }
+                });
+            });
+
         });
     </script>
 @endsection

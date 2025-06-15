@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('scs_jobs', function (Blueprint $table) {
             $table->id();
             $table->integer('project_id')->unsigned();
-
+            $table->string('form_type')->default('job');
 //            $table->string('inquiry_number')->unique();
 //            $table->string('client_name');      // Name of the client
 //            $table->string('project_name');     // Name of the project
