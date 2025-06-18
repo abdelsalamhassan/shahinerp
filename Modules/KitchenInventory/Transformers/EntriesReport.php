@@ -26,6 +26,7 @@ class EntriesReport extends Resource
             'secondary_unit'=>$this->kitchenItem->itemSecondaryUnit->item_unit_ar,
             'secondary_price'=>$this->secondary_unit_price,
             'invoice_number'=>$this->kitchenInvoice->invoice_number,
+            'supplier'=>$this->kitchenInvoice->supplier->supplier_name_ar,
             'invoice_date'=>$this->kitchenInvoice->created_at->toString(),
             'invoice_account'=>$this->kitchenInvoice->user->name,
             'invoice_ca'=>$this->kitchenInvoice->user->name,

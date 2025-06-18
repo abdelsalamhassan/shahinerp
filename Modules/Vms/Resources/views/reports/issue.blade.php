@@ -108,7 +108,21 @@
             <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="2">
                 <thead>
                 <tr>
-                    <th colspan="4" class="head_table" style="text-align:right;">
+                    
+                    <th colspan="2" class="head_table" style="text-align:right;">
+                        <p style="color: #9e1847;   font-size: 16px; text-align: center"> إجمالي الكمية ---
+                            @php($total = 0)
+                            @foreach($issues as $issue)
+                                @if(!$is_totals_report)
+                                    @php($total += $issue->quantity)
+                                @else
+                                    @php($total += $issue->tot_quantity)
+                                @endif
+                            @endforeach
+                            {{$total}}
+                        </p>
+                    </th>
+                    <th colspan="2" class="head_table" style="text-align:right;">
                         <p style="color: #9e1847;   font-size: 16px; text-align: center"> اجمالى السعر ---
                             @php($total = 0)
                             @foreach($issues as $issue)
