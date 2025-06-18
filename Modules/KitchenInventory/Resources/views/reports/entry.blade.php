@@ -53,6 +53,11 @@
                         الفاتوره</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
+                
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> المورد</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">
                         تاريخ الانشاء</p>
@@ -84,6 +89,7 @@
                 @endif
                 @if(!$is_totals_report)
                 <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->supplier->supplier_name_ar }}</td>
                 <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_date }}{{-- $entry->created_at --}}</td>
                 <td class="tbl_td">{{ $entry->expiry_date }}</td>
                 @endif

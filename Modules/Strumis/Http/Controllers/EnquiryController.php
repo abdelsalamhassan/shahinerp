@@ -25,6 +25,14 @@ class EnquiryController extends Controller
         }
         $pageTitle = 'Enquiry';
         $enquiries = Enquiry::with(['customer']);
+         if (!(
+            Auth::user()->groups()->where('group_name', 'System Administrator')->count() ||
+            Auth::user()->groups()->where('group_name', 'Finance Audit')->count() ||
+            Auth::user()->groups()->where('group_name', 'Strumis Sales Manager')->count() ||
+            Auth::user()->groups()->where('group_name', 'Strumis Finance')->count()
+       )) {
+            $enquiries->where('CreatedBy', Auth::user()->name);
+      }
 //        $enquiries = Enquiry::with(['customer','category','bidStatus','status','attachments','address','salesArea','buildingType'])->latest()->get();
         if(request()->ajax()){
             return DataTables::of($enquiries)

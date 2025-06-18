@@ -85,9 +85,9 @@ class ZATCASimplifiedTaxInvoice
         $parseLineItems = $this->parseLineItems($invoice['line_items']);
         $populated_template = str_replace('PARSE_LINE_ITEMS', $parseLineItems, $populated_template);
 
+        $populated_template = preg_replace('/&(?!#?[a-z0-9]+;)/', '&amp;', $populated_template);
         $document = new DOMDocument();
         $document->loadXML($populated_template);
-
         return $document;
     }
 
@@ -149,22 +149,22 @@ class ZATCASimplifiedTaxInvoice
         $public_key = str_replace(['-----BEGIN PUBLIC KEY-----', '-----END PUBLIC KEY-----'], '', $cert['key']);
 
         // Initialize an empty array to hold parts of the issuer string
-$issuerParts = [];
+        $issuerParts = [];
 
-// Reverse the issuer array to start building the string from the end
-foreach (array_reverse($x509['issuer']) as $key => $value) {
-    // Check if the value is an array (as with 'DC')
-    if (is_array($value)) {
-        // Implode the array into a string, then concatenate the key and the imploded string
-        $issuerParts[] = "$key=" . implode(' + ', $value); // Using ' + ' as a separator for the DC array values
-    } else {
-        // For non-array values, just concatenate the key and value as usual
-        $issuerParts[] = "$key=$value";
-    }
-}
+        // Reverse the issuer array to start building the string from the end
+        foreach (array_reverse($x509['issuer']) as $key => $value) {
+            // Check if the value is an array (as with 'DC')
+            if (is_array($value)) {
+                // Implode the array into a string, then concatenate the key and the imploded string
+                $issuerParts[] = "$key=" . implode(' + ', $value); // Using ' + ' as a separator for the DC array values
+            } else {
+                // For non-array values, just concatenate the key and value as usual
+                $issuerParts[] = "$key=$value";
+            }
+        }
 
-// Implode the $issuerParts array into a single string separated by ', '
-$issuerString = implode(', ', $issuerParts);
+        // Implode the $issuerParts array into a single string separated by ', '
+        $issuerString = implode(', ', $issuerParts);
 
         return [
             $hash,
@@ -266,7 +266,6 @@ $issuerString = implode(', ', $issuerParts);
             ->getElementsByTagName('RegistrationName')[0]->textContent;
 
         $VAT_number = $invoice_xml->getElementsByTagName('CompanyID')[0]->textContent;
-
         $invoice_total = $invoice_xml->getElementsByTagName('TaxInclusiveAmount')[0]->textContent;
 
         $VAT_total = 0;
@@ -394,20 +393,20 @@ $issuerString = implode(', ', $issuerParts);
 
             list($line_item_xml, $line_item_totals) = $this->constructLineItem($line_item);
 
-            $total_taxes += $line_item_totals['taxes_total'];
-            $total_subtotal += (float)$line_item_totals['subtotal'];
-
+            $total_taxes += round($line_item_totals['taxes_total'],2);
+            $total_subtotal += round($line_item_totals['subtotal'],2);
+           
             $invoice_line_items[] = $line_item_xml;
         }, $line_items);
 
-//        if(props.cancelation) {
-//            // Invoice canceled. Tunred into credit/debit note. Must have PaymentMeans
-//            // BR-KSA-17
-//            $this->invoice_xml.set('Invoice/cac:PaymentMeans', false, {
-//                'cbc:PaymentMeansCode': props.cancelation.payment_method,
-//                'cbc:InstructionNote': props.cancelation.reason ?? 'No note Specified'
-//            });
-//        }
+        //        if(props.cancelation) {
+        //            // Invoice canceled. Tunred into credit/debit note. Must have PaymentMeans
+        //            // BR-KSA-17
+        //            $this->invoice_xml.set('Invoice/cac:PaymentMeans', false, {
+        //                'cbc:PaymentMeansCode': props.cancelation.payment_method,
+        //                'cbc:InstructionNote': props.cancelation.reason ?? 'No note Specified'
+        //            });
+        //        }
 
         /*
          * <cac:TaxTotal>
@@ -586,7 +585,7 @@ $issuerString = implode(', ', $issuerParts);
         // Calc total taxes
         // BR-KSA-DEC-02
         $line_item_total_taxes = $line_item_total_taxes + ($line_item_subtotal * $line_item['VAT_percent']);
-
+        
         array_map(function ($tax) use (&$line_item_total_taxes, $line_item_subtotal, &$cacClassifiedTaxCategories) {
             $line_item_total_taxes = $line_item_total_taxes + (floatval($tax['percent_amount']) * $line_item_subtotal);
 
@@ -697,7 +696,7 @@ $issuerString = implode(', ', $issuerParts);
                 return $p + $c['amount'];
             }, 0);
             $taxable_amount = ($line_item['tax_exclusive_price'] * $line_item['quantity']) - ($total_line_item_discount ?? 0);
-            $tax_amount = ((float)$line_item['VAT_percent']) * ((float)$taxable_amount);
+            $tax_amount = round(((float)$line_item['VAT_percent']) * ((float)$taxable_amount),2);
             $addTaxSubtotal($taxable_amount, $tax_amount, $line_item['VAT_percent']);
             $taxes_total += $tax_amount;
             array_map(function ($tax) use (&$taxable_amount, &$addTaxSubtotal, &$taxes_total) {
