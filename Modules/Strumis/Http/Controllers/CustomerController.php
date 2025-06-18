@@ -27,31 +27,37 @@ class CustomerController extends Controller
         if (!(Auth::user()->hasPermission('Strumis Customer', 'Read') || Auth::user()->hasPermission('Strumis Customer', 'Create'))) {
             abort(403);
         }
+    
         $pageTitle      = 'Customers';
         $currencies     = Currency::all();
         $paymentTerms   = PaymentTerm::all();
         $taxCodes       = TaxCode::all();
-        $customers      = Customer::with(['customerType','currency']);
-        $customerTypes  = LookupValue::whereHas('lookup',function ($query){
-            $query->where('Name','=','CUSTOMERTYPE');
+        $customerTypes  = LookupValue::whereHas('lookup', function ($query) {
+            $query->where('Name', '=', 'CUSTOMERTYPE');
         })->get();
-
-        if(request()->ajax()){
+    
+        if (request()->ajax()) {
+            $customers = Customer::with(['customerType', 'currency']);
+            if (!(
+                Auth::user()->groups()->where('group_name', 'System Administrator')->count() ||
+                Auth::user()->groups()->where('group_name', 'Finance Audit')->count() ||
+                Auth::user()->groups()->where('group_name', 'Strumis Finance')->count()
+            )) {
+                $customers->where('CreatedBy', Auth::user()->name);
+            }
+    
             return DataTables::of($customers)
-                ->editColumn('customerType.Name', function($customer){
-                    if($customer->customerType){
-                        return $customer->customerType->Name;
-                    }
-                    return '';
+                ->editColumn('customerType.Name', function ($customer) {
+                    return $customer->customerType ? $customer->customerType->Name : '';
                 })
                 ->addColumn('tbl_options', function ($customer) {
                     return '
-                        <a href="'.url('/strumis/customer').'/'.$customer->CustomerID.'">
+                        <a href="' . url('/strumis/customer') . '/' . $customer->CustomerID . '">
                             <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
                         </a>
-                        <form class="inline-block" method="post" action="'.url('/strumis/customer').'/'.$customer->CustomerID.'">'
-                            .csrf_field()
-                            .method_field('Delete').'
+                        <form class="inline-block" method="post" action="' . url('/strumis/customer') . '/' . $customer->CustomerID . '">'
+                            . csrf_field()
+                            . method_field('Delete') . '
                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
                                 <i class="fa fa-trash"></i>
                             </button>
@@ -61,7 +67,8 @@ class CustomerController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        return view('strumis::customers.index',compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes']));//,'customers'
+    
+        return view('strumis::customers.index', compact(['pageTitle', 'customerTypes', 'currencies', 'paymentTerms', 'taxCodes']));
     }
 
 

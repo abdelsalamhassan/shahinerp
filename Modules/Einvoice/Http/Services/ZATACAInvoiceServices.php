@@ -62,7 +62,6 @@ class ZATACAInvoiceServices
             ]
         ];
 
-
         $egs = new EGS($egs_unit);
 
         $egs->production = true;
