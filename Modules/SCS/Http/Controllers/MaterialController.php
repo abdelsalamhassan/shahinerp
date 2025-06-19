@@ -317,6 +317,9 @@ class MaterialController extends Controller
 
     public function webPlates()
     {
+        if (!Auth::user()->hasPermission('Materials', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
         $pageTitle = "Web Plates Materials";
         $categories = ScsCategoryMaterial::where('name', 'Web Plates')->get(); // For the category dropdown
         $lang = app()->getLocale();
@@ -367,6 +370,9 @@ class MaterialController extends Controller
 
     public function flanges()
     {
+        if (!Auth::user()->hasPermission('Materials', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
         $pageTitle = "Flanges Materials";
         $categories = ScsCategoryMaterial::where('name', 'flanges')->get(); // For the category dropdown
         $lang = app()->getLocale();
@@ -416,6 +422,9 @@ class MaterialController extends Controller
     }
     public function heavyPlates()
     {
+        if (!Auth::user()->hasPermission('Materials', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
         $pageTitle = "Heavy Plates Materials";
         $categories = ScsCategoryMaterial::where('name', 'Heavy Plates')->get(); // For the category dropdown
         $lang = app()->getLocale();
