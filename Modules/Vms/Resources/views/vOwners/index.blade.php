@@ -25,8 +25,8 @@
                                         <tr>
                                             <th>#</th>
                                             <th>id</th>
-                                            <th>{{__('vms::vehicle.vehicle_owner_name_ar')}}</th>
-                                            <th>{{__('vms::vehicle.vehicle_owner_name_en')}}</th>
+                                            <th>{{__('vms::vehicle.vehicle_owner_ar')}}</th>
+                                            <th>{{__('vms::vehicle.vehicle_owner_en')}}</th>
                                             <th>{{__('vms::vehicle.vehicle_owner_identity')}}</th>
                                             <th>{{__('vms::vehicle.created_by')}}</th>
                                             <th>{{__('vms::vehicle.created_at')}}</th>

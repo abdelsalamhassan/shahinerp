@@ -22,13 +22,8 @@
                                         <div class="form-body">
                                             <form  id="tripForm"  method="post" role="form" enctype="multipart/form-data">
                                                 <input type="hidden" name="trip_id" id="trip_id" class="form-control">
-
                                                 <div class="row">
-                                                 <div class="form-group col-md-6">
-                                                    <label class="control-label mb-10 text-left" for="trip_date"> تاريخ الرحلة </label>
-                                                    <input name="trip_date" id="trip_date" type="date" class="form-control input-sm" value=" " required>
-                                                </div>
-                                                <div class="form-group col-md-6">
+                                                <div class="form-group col-md-8">
                                                     <label class="control-label mb-10 text-left" for="end_location"> رقم السيارة   </label>
                                                     <select name="vehicle_id" id="vehicle_id" class="select2 form-control optional" required>
                                                         <option value=""></option>
@@ -42,9 +37,13 @@
                                                         @endforelse
                                                     </select>
                                                 </div>
+                                                <div class="form-group col-md-4">
+                                                  <label class="control-label mb-10 text-left" for="trip_date"> تاريخ الرحلة </label>
+                                                   <input name="trip_date" id="trip_date" type="date" class="form-control input-sm" value=" " required>
+                                                </div>
                                                 </div>
                                                 <div class="row">
-                                                <div class="form-group col-md-6">
+                                                <div class="form-group col-md-8">
                                                     <label class="control-label mb-10 text-left" for="end_location">  السائق   </label>
                                                     <select name="vehicle_driver_id" id="vehicle_driver_id" class="select2 form-control optional" required>
                                                         <option value=""></option>
@@ -55,7 +54,7 @@
                                                         @endforelse
                                                     </select>
                                                 </div>
-                                                <div class="form-group col-md-6">
+                                                <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left" for="total_weight">  الوزن الكلى بالطن</label>
                                                     <input name="total_weight" id="total_weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value=" " required>
                                                 </div>
@@ -333,11 +332,13 @@
                         },
                         {data: 'total_weight', name: 'total_weight'},
                         {data: 'total_cost', name: 'total_cost'},
-                        {
-                            render: function ( data, type, row ) {
-                                return `${row.route.startLocation.location_name_ar} - ${row.route.endLocation.location_name_ar}`;
-                            }
-                        },
+
+                         //{data:'route.start_location.location_name_ar', name:'route.startLocation.location_name_ar'},
+                         {
+                             render: function ( data, type, row ) {
+                                 return `${row.route.startLocation.location_name_ar} - ${row.route.endLocation.location_name_ar}`;
+                             }
+                         },
                         {data:'user.name',name:'user.name'},
                         {data: 'notes', name: 'notes'},
                         {data:'created_at',name:'created_at'},

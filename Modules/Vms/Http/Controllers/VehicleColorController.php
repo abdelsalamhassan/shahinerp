@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleColor;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -31,10 +32,12 @@ class VehicleColorController extends Controller
         if($request->ajax()){
             return DataTables::of($vColors)
                 ->addColumn('options',function ($row){
+                    $vehicles = Vehicle::where('vehicle_color_id', $row->id)->get();
                     return '
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_vehicleColor_btn" >
                               <i class="fa fa-pencil"></i> </button>
-                              ' . '
+                              ' .
+                        (!count($vehicles)?'
                             <form class="inline-block frm_del_vClassification"   method="post"
                                   action="' . route('vehicleColor.destroy', ['id' => $row->id]) . '" >'
                         . csrf_field()
@@ -42,7 +45,7 @@ class VehicleColorController extends Controller
                             <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                              <i class="fa fa-trash"></i>
                             </button>
-                            </form>';
+                            </form>' : '');
                 })
                 ->rawColumns(['options'])
                 ->addIndexColumn()
@@ -159,15 +162,16 @@ class VehicleColorController extends Controller
             abort(403);
         }
         $vehicleColor = VehicleColor::find($request->id);
+        $vehicles = Vehicle::where('vehicle_color_id', $request->id)->get();
         if (!$vehicleColor) {
             return response()->json([
                 'success'   => false,
-                'status'    => 500,
+                'status'    => 404,
                 'errors'    => [],
-                'message'   => __('VehicleColor not Found'),
-            ],500);
+                'message'   => __('vms::vehicle.VehicleColor not Found'),
+            ],404);
         }
-        if ($vehicleColor->vehicles->count())
+        if (count($vehicles))
         {
             return response()->json([
                 'success'   => false,

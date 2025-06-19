@@ -154,6 +154,7 @@ class InvoicesController extends Controller
 
         $invoice = new Invoice([
             'company_id'                => $request->company_id,
+            'invoice_classification'    => $request->invoice_classification,
             'customer_id'               => $request->customer_id,
             'salesman_id'               => $request->salesman_id,
             'alpha_serial_number'       => $request->alpha_serial_number,

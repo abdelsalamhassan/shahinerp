@@ -166,17 +166,17 @@ class VehicleStatusController extends Controller
         {
             return response()->json([
                 'success'   => false,
-                'status'    => 404,
-                'message'   =>  __('Can not delete used vehicle status'),
-            ],404);
+                'status'    => 500,
+                'message'   =>  __('vms::vehicle.Can not delete used vehicle status'),
+            ],500);
         }
         if (!$vehicleStatus) {
             return response()->json([
                 'success'   => false,
-                'status'    => 500,
+                'status'    => 404,
                 'errors'    => [],
                 'message'   => __('VehicleServiceLocation not Found'),
-            ],500);
+            ],404);
         }
         try {
             if ($vehicleStatus->delete()) {

@@ -67,9 +67,9 @@ class AddressesController extends Controller
             'district_name' => 'required',
             'street_name' => 'required',
             'building_number' => 'required',
-            'postal_code' => 'required',
+            'postal_code' => 'required|numeric|min:5',
             'additional_no' => 'required',
-            'po_box_number' => 'required',
+            'po_box_number' => 'required|numeric',
 
         ]);
         $addresses = new Address();
@@ -156,9 +156,9 @@ class AddressesController extends Controller
             'district_name' => 'required',
             'street_name' => 'required',
             'building_number' => 'required',
-            'postal_code' => 'required',
+            'postal_code' => 'required|numeric|min:5',
             'additional_no' => 'required',
-            'po_box_number' => 'required',
+            'po_box_number' => 'required|numeric',
 
         ]);
         $addresse->addressable_type = $request->addressable_type;

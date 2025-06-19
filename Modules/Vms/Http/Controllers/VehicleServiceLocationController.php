@@ -163,22 +163,25 @@ class VehicleServiceLocationController extends Controller
         }
         $vehicleServiceLocation = VehicleServiceLocation::find($request->id);
         $vehicles = Vehicle::where('vehicle_service_location_id', $request->id)->get();
+
+        if (!$vehicleServiceLocation) {
+            return response()->json([
+                'success'   => false,
+                'status'    => 404,
+                'errors'    => [],
+                'message'   => __('vms::vehicle.VehicleServiceLocation not Found'),
+            ],404);
+        }
+
         if (count($vehicles))
         {
             return response()->json([
                 'success'   => false,
-                'status'    => 404,
-                'message'   =>  __('Can not delete used vehicle sevice location'),
-            ],404);
-        }
-        if (!$vehicleServiceLocation) {
-            return response()->json([
-                'success'   => false,
                 'status'    => 500,
-                'errors'    => [],
-                'message'   => __('VehicleServiceLocation not Found'),
+                'message'   =>  __('vms::vehicle.Can not delete used vehicle service location'),
             ],500);
         }
+
         try {
             if ($vehicleServiceLocation->delete()) {
                 return response()->json([

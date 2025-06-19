@@ -32,19 +32,19 @@ XML;
         <<<XML
         <cac:BillingReference>
             <cac:InvoiceDocumentReference>
-                <cbc:ID>48</cbc:ID>
+                <cbc:ID>SET_INVOICE_COUNTER_NUMBER</cbc:ID>
             </cac:InvoiceDocumentReference>
         </cac:BillingReference>
         XML;
     }
     //invoice
     if($invoice_type == 388){
-        $xml_string .=
+      /* $xml_string .=
         <<<XML
         <cac:OrderReference>
             <cbc:ID>SET_PO_NUMBER</cbc:ID>
         </cac:OrderReference>
-        XML;
+        XML;*/
     }
     //credit
     if($invoice_type == 381){
@@ -52,7 +52,7 @@ XML;
         <<<XML
         <cac:BillingReference>
             <cac:InvoiceDocumentReference>
-                <cbc:ID>29</cbc:ID>
+                <cbc:ID>SET_INVOICE_COUNTER_NUMBER</cbc:ID>
             </cac:InvoiceDocumentReference>
         </cac:BillingReference>
         XML;
@@ -61,9 +61,6 @@ XML;
 
 $xml_string .=
     <<<XML
-    <cac:ContractDocumentReference>
-    <cbc:ID>SET_FABRICATION_NUMBER</cbc:ID>
-    </cac:ContractDocumentReference>
     <cac:AdditionalDocumentReference>
         <cbc:ID>ICV</cbc:ID>
         <cbc:UUID>SET_INVOICE_COUNTER_NUMBER</cbc:UUID>

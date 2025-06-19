@@ -22,6 +22,7 @@ class EntriesReport extends Resource
             " Invoice Number " => $this->purchaseInvoice->invoice_number,
             " Quantity " => $this->quantity,
             " Total Price " => $this->total_price,
+            " Supplier " => $this->purchaseInvoice->supplier->supplier_name_ar,
             " Created At " => $this->created_at->toString(),
             " Added By " => $this->user->name,
         ];

@@ -88,6 +88,7 @@ class VehicleReportController extends Controller
                     'اسم الصنف',
                     'وحدة الصنف',
                     'الكميه',
+                    'المورد',
                     'السعر',
                 ]];
 
@@ -99,7 +100,9 @@ class VehicleReportController extends Controller
                         $entry->storeItem->item_description_ar,
                         $entry->storeItem->itemUnit->item_unit_ar,
                         $entry->tot_quantity,
+                        $entry->purchaseInvoice->supplier->supplier_name_ar,
                         $entry->tot_price,
+                        
                     ];
                 }
 
