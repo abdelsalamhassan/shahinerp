@@ -139,6 +139,9 @@ class ScsJobController extends Controller
 
     public function show(ScsJob $job)
     {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
+            abort(403);
+        }
         $pageTitle = ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . " Materials";
         $categories = ScsCategoryMaterial::all();
         $job->load('materials.category', 'designFiles', 'contract');
@@ -150,12 +153,18 @@ class ScsJobController extends Controller
 
     public function getMaterialsByCategory($categoryId)
     {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Read')) {
+            abort(403);
+        }
         $materials = Material::where('category_id', $categoryId)->get();
         return response()->json($materials);
     }
 
     public function storeMaterials(Request $request, ScsJob $job)
     {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Create')) {
+            abort(403);
+        }
         if ($job->is_closed) {
             return response()->json(['success' => false, 'message' => 'Cannot add materials to a closed job.'], 403);
         }
@@ -188,6 +197,9 @@ class ScsJobController extends Controller
 
     public function destroyMaterial(ScsJob $job, Material $material)
     {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Delete')) {
+            abort(403);
+        }
         if ($job->is_closed) {
             return response()->json(['success' => false, 'message' => 'Cannot delete materials from a closed job.'], 403);
         }
@@ -336,6 +348,12 @@ class ScsJobController extends Controller
 
     public function close(ScsJob $job)
     {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Update')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized: You do not have permission to delete jobs.'
+            ], 403);
+        }
         if ($job->is_closed) {
             return response()->json(['success' => false, 'message' => ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . ' is already closed.'], 422);
         }
