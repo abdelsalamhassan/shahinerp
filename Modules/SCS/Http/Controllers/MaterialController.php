@@ -16,63 +16,41 @@ use Yajra\DataTables\Facades\DataTables;
 
 class MaterialController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         if (!Auth::user()->hasPermission('Materials', 'Read')) {
             abort(403, 'Unauthorized action.');
         }
+
         $pageTitle = "Materials";
         $lang = app()->getLocale();
-        $categories = ScsCategoryMaterial::all(); // For the category dropdown
+        $categories = ScsCategoryMaterial::all();
 
-        if (request()->ajax()) {
+        if ($request->ajax()) {
             $materials = Material::with(['category', 'addedBy'])->select('materials.*');
+
+            if ($request->filled('category_id')) {
+                $materials->where('category_id', $request->input('category_id'));
+            }
+
             return DataTables::of($materials)
-                ->addColumn('parent_category', function ($material) {
-                    return $material->category->parent_category ?? 'N/A';
-                })
-                ->addColumn('category_name', function ($material) {
-                    return $material->category->name ?? 'N/A';
-                })
+                ->addColumn('parent_category', fn($material) => $material->category->parent_category ?? 'N/A')
+                ->addColumn('category_name', fn($material) => $material->category->name ?? 'N/A')
                 ->filterColumn('category_name', function ($query, $keyword) {
-                    $query->whereHas('category', function ($q) use ($keyword) {
-                        $q->where('name', 'like', "%{$keyword}%");
-                    });
+                    $query->whereHas('category', fn($q) => $q->where('name', 'like', "%{$keyword}%"));
                 })
-                ->addColumn('added_by', function ($material) {
-                    return $material->addedBy->name ?? 'N/A';
-                })
+                ->addColumn('added_by', fn($material) => $material->addedBy->name ?? 'N/A')
                 ->addColumn('tbl_options', function ($material) {
                     $buttons = '';
-
-                    // if (Auth::user()->hasPermission('Materials', 'Update Price')) {
-                    $buttons .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
-                            data-id="' . $material->id . '"
-                            data-price="' . $material->unit_book_price . '"
-                            data-name="' . $material->name . '">
-                            <i class="fa fa-dollar"></i>
-                        </button>';
-                    // }
                     if (Auth::user()->hasPermission('Materials', 'Update')) {
-                        $buttons .= '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn"
-                            data-id="' . $material->id . '">
-                            <i class="fa fa-pencil"></i>
-                        </button>';
+                        $buttons .= '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '"><i class="fa fa-pencil"></i></button>';
                     }
                     if (Auth::user()->hasPermission('Materials', 'Delete')) {
-                        $buttons .= '<button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial"
-                            data-id="' . $material->id . '">
-                            <i class="fa fa-trash"></i>
-                        </button>';
+                        $buttons .= '<button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '"><i class="fa fa-trash"></i></button>';
                     }
                     if (Auth::user()->hasPermission('Materials', 'Read')) {
-                        $buttons .= '<button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn"
-                            data-id="' . $material->id . '"
-                            data-name="' . $material->name . '">
-                            <i class="fa fa-history"></i>
-                        </button>';
+                        $buttons .= '<button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '"><i class="fa fa-history"></i></button>';
                     }
-
                     return $buttons;
                 })
                 ->rawColumns(['tbl_options'])
