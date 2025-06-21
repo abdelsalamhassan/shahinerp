@@ -39,6 +39,11 @@
         $('.price-component').on('input', calculateUnitBookPrice);
         $('.price-component-update').on('input', calculateUnitBookPriceUpdate);
 
+        // Add event handler for category filter
+        $('#categoryFilter').on('change', function() {
+            materialTbl.ajax.reload();
+        });
+
         let materialTbl = $('#materialTable').DataTable({
             dom: 'Blfrtip',
             buttons: ['copyHtml5', 'excelHtml5', 'print'],
@@ -46,7 +51,12 @@
             lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
             processing: true,
             serverSide: true,
-            ajax: "{{ $ajaxUrl ?? route('materials.index') }}", // Use passed $ajaxUrl or default to materials.index
+            ajax: {
+                url: "{{ $ajaxUrl ?? route('materials.index') }}",
+                data: function(d) {
+                    d.category_id = $('#categoryFilter').val();
+                }
+            },
             columns: [
                 { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'id', name: 'id', visible: false },
