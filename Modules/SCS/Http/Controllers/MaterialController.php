@@ -42,6 +42,15 @@ class MaterialController extends Controller
                 ->addColumn('added_by', fn($material) => $material->addedBy->name ?? 'N/A')
                 ->addColumn('tbl_options', function ($material) {
                     $buttons = '';
+
+                 if (Auth::user()->hasPermission('Materials', 'Update Price')) {
+                    $buttons .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
+                            data-id="' . $material->id . '"
+                            data-price="' . $material->unit_book_price . '"
+                            data-name="' . $material->name . '">
+                            <i class="fa fa-dollar"></i>
+                        </button>';
+                   }
                     if (Auth::user()->hasPermission('Materials', 'Update')) {
                         $buttons .= '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '"><i class="fa fa-pencil"></i></button>';
                     }
