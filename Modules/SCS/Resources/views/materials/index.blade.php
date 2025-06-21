@@ -6,10 +6,20 @@
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{ $pageTitle }}</h6>
-                    </div>
+{{--                    <div class="pull-left">--}}
+{{--                        <h6 class="panel-title txt-dark">{{ $pageTitle }}</h6>--}}
+{{--                    </div>--}}
                     <div style="text-align:{{ $lang == 'ar' ? 'left' : 'right' }};">
+                        <div class="form-group col-md-4 mb-0 d-flex align-items-center">
+                            <label for="categoryFilter" class=" control-label mr-2 {{ $lang == 'ar' ? 'ml-2 mr-0' : 'mr-2 ml-0' }}">{{ __('Filter by Category') }}</label>
+                            <select id="categoryFilter" class="form-control select2" style="width: auto; min-width: 150px;">
+                                <option value="">{{ __('All Categories') }}</option>
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal"
                                 data-target="#materialModal" onclick="resetForm()">
                             <span>Add Material</span> <i class="fa fa-plus"></i>
