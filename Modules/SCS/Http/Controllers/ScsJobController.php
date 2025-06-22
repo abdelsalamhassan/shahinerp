@@ -55,24 +55,29 @@ class ScsJobController extends Controller
                 })
                 ->addColumn('tbl_options', function ($job) {
                     $buttons = '
-                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_job_btn" data-id="' . $job->id . '">
-                        <i class="fa fa-pencil"></i>
-                    </button>
                     <a href="' . route('scsJob.show', $job->id) . '" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                         <i class="fa fa-folder"></i>
                     </a>
                     <a href="' . route('scsJob.exportPdf', $job->id) . '" class="btn btn-info btn-icon-anim btn-square btn-xsm" title="Download PDF">
                         <i class="fa fa-file-pdf-o"></i>
                     </a>
-                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteJob" data-id="' . $job->id . '">
-                        <i class="fa fa-trash"></i>
-                    </button>
+
                     ';
                     if (!$job->is_closed) {
                         $buttons .= '
                         <button class="btn btn-warning btn-icon-anim btn-square btn-xsm closeJob" data-id="' . $job->id . '">
                             <i class="fa fa-lock"></i>
                         </button>';
+                        $buttons .=
+                            '   <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_job_btn" data-id="' . $job->id . '">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                            ';
+                        $buttons .=
+                            ' <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteJob" data-id="' . $job->id . '">
+                                <i class="fa fa-trash"></i>
+                              </button>
+                            ';
                         if ($job->form_type === 'quotation') {
                             $buttons .= '
                             <button class="btn btn-primary btn-icon-anim btn-square btn-xsm convertToJob" data-id="' . $job->id . '">

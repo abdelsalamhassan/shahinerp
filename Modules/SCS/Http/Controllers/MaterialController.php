@@ -41,26 +41,33 @@ class MaterialController extends Controller
                 })
                 ->addColumn('added_by', fn($material) => $material->addedBy->name ?? 'N/A')
                 ->addColumn('tbl_options', function ($material) {
-                    $buttons = '';
-
-                 if (Auth::user()->hasPermission('Materials', 'Update Price')) {
-                    $buttons .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
-                            data-id="' . $material->id . '"
-                            data-price="' . $material->unit_book_price . '"
-                            data-name="' . $material->name . '">
-                            <i class="fa fa-dollar"></i>
-                        </button>';
-                   }
+                    $options = '<div class="dropdown">';
+                    $options .= '<button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu-' . $material->id . '" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">';
+                    $options .= '<i class="fa fa-cog"></i> Actions <span class="caret"></span>';
+                    $options .= '</button>';
+                    $options .= '<ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu-' . $material->id . '">';
+                    
                     if (Auth::user()->hasPermission('Materials', 'Update')) {
-                        $buttons .= '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '"><i class="fa fa-pencil"></i></button>';
+                        $options .= '<li><a href="javascript:void(0)" class="updatePriceBtn" data-id="' . $material->id . '" data-price="' . $material->unit_book_price . '" data-name="' . $material->name . '"><i class="fa fa-dollar text-primary"></i> Update Price</a></li>';
                     }
-                    if (Auth::user()->hasPermission('Materials', 'Delete')) {
-                        $buttons .= '<button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '"><i class="fa fa-trash"></i></button>';
+                    
+                    if (Auth::user()->hasPermission('Materials Update Price', 'Update')) {
+                        $options .= '<li><a href="javascript:void(0)" class="edit_material_btn" data-id="' . $material->id . '"><i class="fa fa-pencil text-success"></i> Edit Material</a></li>';
                     }
+                    
                     if (Auth::user()->hasPermission('Materials', 'Read')) {
-                        $buttons .= '<button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '"><i class="fa fa-history"></i></button>';
+                        $options .= '<li><a href="javascript:void(0)" class="priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '"><i class="fa fa-history text-info"></i> Price History</a></li>';
                     }
-                    return $buttons;
+                    
+                    if (Auth::user()->hasPermission('Materials', 'Delete')) {
+                        $options .= '<li role="separator" class="divider"></li>';
+                        $options .= '<li><a href="javascript:void(0)" class="deleteMaterial" data-id="' . $material->id . '"><i class="fa fa-trash text-danger"></i> Delete</a></li>';
+                    }
+                    
+                    $options .= '</ul>';
+                    $options .= '</div>';
+                    
+                    return $options;
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -86,6 +93,7 @@ class MaterialController extends Controller
                 'max:255',
                 Rule::unique('materials', 'code')->ignore($request->materialId ?? null),
             ],
+            'finance_code' => 'nullable|string|max:255',
             'grade' => 'required|string|max:255',
             'unit' => 'required|string|max:255',
             'unit_weight' => 'required|numeric',
@@ -102,6 +110,7 @@ class MaterialController extends Controller
         $material->name = $request->name;
         $material->specs = $request->specs;
         $material->code = $request->code;
+        $material->finance_code = $request->finance_code;
         $material->grade = $request->grade;
         $material->unit = $request->unit;
         $material->unit_weight = $request->unit_weight;
@@ -148,6 +157,7 @@ class MaterialController extends Controller
                 'max:255',
 //                Rule::unique('materials', 'code')->ignore($material->id),
             ],
+            'finance_code' => 'nullable|string|max:255',
             'grade' => 'sometimes|string|max:255',
             'unit' => 'sometimes|string|max:255',
             'unit_weight' => 'sometimes|numeric|min:0',
@@ -202,6 +212,9 @@ class MaterialController extends Controller
             }
             if ($request->has('code')) {
                 $material->code = $request->code;
+            }
+            if ($request->has('finance_code')) {
+                $material->finance_code = $request->finance_code;
             }
             if ($request->has('grade')) {
                 $material->grade = $request->grade;
