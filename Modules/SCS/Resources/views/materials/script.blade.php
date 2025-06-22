@@ -65,6 +65,7 @@
                 { data: 'name', name: 'name' },
                 { data: 'specs', name: 'specs' },
                 { data: 'code', name: 'code' },
+                { data: 'finance_code', name: 'finance_code' },
                 { data: 'grade', name: 'grade' },
                 { data: 'unit', name: 'unit' },
                 { data: 'unit_weight', name: 'unit_weight' },
@@ -89,6 +90,7 @@
                     $('#name').val(data.name);
                     $('#specs').val(data.specs);
                     $('#code').val(data.code);
+                    $('#finance_code').val(data.finance_code);
                     $('#grade').val(data.grade);
                     $('#unit').val(data.unit);
                     $('#unit_weight').val(data.unit_weight);
