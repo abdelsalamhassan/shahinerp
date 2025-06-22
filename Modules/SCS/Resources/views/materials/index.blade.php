@@ -48,6 +48,7 @@
                                         <th>Name</th>
                                         <th>Specs</th>
                                         <th>Code</th>
+                                        <th>Finance Code</th>
                                         <th>Grade</th>
                                         <th>Unit</th>
                                         <th>Unit Weight</th>
@@ -76,4 +77,44 @@
 @section('addCustomScripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @include('scs::materials.script')
+@endsection
+
+@section('addCustomStyles')
+<style>
+    .dropdown-menu > li > a {
+        padding: 8px 20px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .dropdown-menu > li > a i {
+        margin-right: 10px;
+        font-size: 14px;
+    }
+    
+    .dropdown-menu > li > a:hover {
+        background-color: #f5f5f5;
+    }
+    
+    .dropdown-menu .divider {
+        margin: 5px 0;
+    }
+    
+    .dropdown .btn-primary {
+        background-color: #2196F3;
+        border-color: #1E88E5;
+    }
+    
+    .dropdown .btn-primary:hover, .dropdown .btn-primary:focus {
+        background-color: #1E88E5;
+        border-color: #1976D2;
+    }
+    
+    .dropdown-menu {
+        min-width: 180px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        border-radius: 3px;
+        border: none;
+    }
+</style>
 @endsection
