@@ -65,6 +65,8 @@
                                     {{-- <th>Fax </th> --}}
                                     <th>Cell/Mobile </th>
                                     <th>Email </th>
+                                    <th>CR .NO </th>
+                                    <th>VAT .NO </th>
                                     <th>Created On</th>
                                     <th>Created By</th>
                                     <th>Updated On</th>
@@ -197,6 +199,8 @@
                     {data: 'Telephone', name: 'Telephone'},
                     {data: 'Mobile', name: 'Mobile'},
                     {data: 'Email', name: 'Email'},
+                    {data: 'cr_number', name: 'cr_number'},
+                    {data: 'vat_no', name: 'vat_no'},
                     {
                         data: 'CreatedOn',
                         name: 'CreatedOn',
