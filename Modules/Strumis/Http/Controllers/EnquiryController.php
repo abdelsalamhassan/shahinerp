@@ -299,7 +299,10 @@ class EnquiryController extends Controller
             'buildingType',
             'attachments'
         ]);
-        $customers          = Customer::latest()->get();
+        // can not create new enquiry if the customer does not have cr_number and vat_number
+        // Show customer that only have cr_number and vat_no
+        // show the  customer for only the user who created
+        $customers          = Customer::latest()->whereNotNull('cr_number')->whereNotNull('vat_no')->where('CreatedBy', Auth::user()->name)->get();
         $addresses          = ($enquiry->CustomerID)?$enquiry->customer->addresses:[];
         $SystemObjectID     = 8;
         $SystemObjectKey    = $enquiry->EnquiryID;
