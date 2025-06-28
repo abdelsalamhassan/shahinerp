@@ -41,32 +41,41 @@ class MaterialController extends Controller
                 })
                 ->addColumn('added_by', fn($material) => $material->addedBy->name ?? 'N/A')
                 ->addColumn('tbl_options', function ($material) {
-                    $options = '<div class="dropdown">';
-                    $options .= '<button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu-' . $material->id . '" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">';
-                    $options .= '<i class="fa fa-cog"></i> Actions <span class="caret"></span>';
+                    $options = '<div class="tbl_options_wrapper">';
+                    // Primary "More" button to toggle options
+                    $options .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover" title="Show Options">';
+                    $options .= '<i class="ti-more"></i>';
                     $options .= '</button>';
-                    $options .= '<ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu-' . $material->id . '">';
-                    
+                    // Hidden div containing action buttons
+                    $options .= '<div class="tbl_options_div hidden">';
+
                     if (Auth::user()->hasPermission('Materials', 'Update')) {
-                        $options .= '<li><a href="javascript:void(0)" class="updatePriceBtn" data-id="' . $material->id . '" data-price="' . $material->unit_book_price . '" data-name="' . $material->name . '"><i class="fa fa-dollar text-primary"></i> Update Price</a></li>';
+                        $options .= '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn" data-id="' . $material->id . '" data-price="' . $material->unit_book_price . '" data-name="' . $material->name . '" title="Update Price">';
+                        $options .= '<i class="fa fa-dollar"></i>';
+                        $options .= '</button>';
                     }
-                    
+
                     if (Auth::user()->hasPermission('Materials Update Price', 'Update')) {
-                        $options .= '<li><a href="javascript:void(0)" class="edit_material_btn" data-id="' . $material->id . '"><i class="fa fa-pencil text-success"></i> Edit Material</a></li>';
+                        $options .= '<button type="button" class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '" title="Edit Material">';
+                        $options .= '<i class="fa fa-pencil"></i>';
+                        $options .= '</button>';
                     }
-                    
+
                     if (Auth::user()->hasPermission('Materials', 'Read')) {
-                        $options .= '<li><a href="javascript:void(0)" class="priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '"><i class="fa fa-history text-info"></i> Price History</a></li>';
+                        $options .= '<button type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '" title="Price History">';
+                        $options .= '<i class="fa fa-history"></i>';
+                        $options .= '</button>';
                     }
-                    
+
                     if (Auth::user()->hasPermission('Materials', 'Delete')) {
-                        $options .= '<li role="separator" class="divider"></li>';
-                        $options .= '<li><a href="javascript:void(0)" class="deleteMaterial" data-id="' . $material->id . '"><i class="fa fa-trash text-danger"></i> Delete</a></li>';
+                        $options .= '<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '" title="Delete Material">';
+                        $options .= '<i class="fa fa-trash"></i>';
+                        $options .= '</button>';
                     }
-                    
-                    $options .= '</ul>';
+
                     $options .= '</div>';
-                    
+                    $options .= '</div>';
+
                     return $options;
                 })
                 ->rawColumns(['tbl_options'])
