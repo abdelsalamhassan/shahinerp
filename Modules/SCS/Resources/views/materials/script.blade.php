@@ -300,5 +300,20 @@
                 }
             });
         });
+
+        $(document).on('click', '.btn_options_popover', function(e) {
+            e.stopPropagation();
+            const $wrapper = $(this).closest('.tbl_options_wrapper');
+            const $optionsDiv = $wrapper.find('.tbl_options_div');
+            $('.tbl_options_div').not($optionsDiv).addClass('hidden'); // Hide others
+            $optionsDiv.toggleClass('hidden');
+        });
+
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.tbl_options_wrapper').length) {
+                $('.tbl_options_div').addClass('hidden');
+            }
+        });
+
     });
 </script>
