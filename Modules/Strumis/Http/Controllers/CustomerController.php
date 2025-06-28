@@ -27,7 +27,7 @@ class CustomerController extends Controller
         if (!(Auth::user()->hasPermission('Strumis Customer', 'Read') || Auth::user()->hasPermission('Strumis Customer', 'Create'))) {
             abort(403);
         }
-    
+
         $pageTitle      = 'Customers';
         $currencies     = Currency::all();
         $paymentTerms   = PaymentTerm::all();
@@ -35,7 +35,7 @@ class CustomerController extends Controller
         $customerTypes  = LookupValue::whereHas('lookup', function ($query) {
             $query->where('Name', '=', 'CUSTOMERTYPE');
         })->get();
-    
+
         if (request()->ajax()) {
             $customers = Customer::with(['customerType', 'currency']);
             if (!(
@@ -45,7 +45,7 @@ class CustomerController extends Controller
             )) {
                 $customers->where('CreatedBy', Auth::user()->name);
             }
-    
+
             return DataTables::of($customers)
                 ->editColumn('customerType.Name', function ($customer) {
                     return $customer->customerType ? $customer->customerType->Name : '';
@@ -67,7 +67,7 @@ class CustomerController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-    
+
         return view('strumis::customers.index', compact(['pageTitle', 'customerTypes', 'currencies', 'paymentTerms', 'taxCodes']));
     }
 
@@ -106,6 +106,8 @@ class CustomerController extends Controller
              'Fax'                  => 'string|nullable',
              'Mobile'               => 'string|nullable',
              'Email'                => 'string|nullable',
+             'cr_number'            => 'required|string|max:190|unique:customer,cr_number',
+             'vat_no'               => 'required|string|max:190|unique:customer,vat_no',
          ]);
          $customer = new Customer([
              'Name'                 => $request->Name,
@@ -119,6 +121,8 @@ class CustomerController extends Controller
              'Fax'                  => $request->Fax,
              'Mobile'               => $request->Mobile,
              'Email'                => $request->Email,
+             'cr_number'            => $request->cr_number,
+             'vat_no'               => $request->vat_no,
              'CreatedBy'            => auth()->user()->name
          ]);
 
@@ -190,6 +194,8 @@ class CustomerController extends Controller
             'Fax'                  => 'string|nullable',
             'Mobile'               => 'string|nullable',
             'Email'                => 'string|nullable',
+            'cr_number'             => 'required|string|max:190|unique:Customer,cr_number,'.$customer->CustomerID.',CustomerID',
+            'vat_no'                => 'required|string|max:190|unique:Customer,vat_no,'.$customer->CustomerID.',CustomerID',
         ]);
         $customer->Name                 = $request->Name;
         $customer->CustomerTypeID       = $request->CustomerTypeID;
@@ -202,6 +208,8 @@ class CustomerController extends Controller
         $customer->Fax                  = $request->Fax;
         $customer->Mobile               = $request->Mobile;
         $customer->Email                = $request->Email;
+        $customer->cr_number            = $request->cr_number;
+        $customer->vat_no               = $request->vat_no;
         $customer->UpdatedBy            = auth()->user()->name;
 
         if ($customer->save()) {
