@@ -41,6 +41,7 @@ class CustomerController extends Controller
             if (!(
                 Auth::user()->groups()->where('group_name', 'System Administrator')->count() ||
                 Auth::user()->groups()->where('group_name', 'Finance Audit')->count() ||
+                Auth::user()->groups()->where('group_name', 'Strumis Sales Manager')->count() ||
                 Auth::user()->groups()->where('group_name', 'Strumis Finance')->count()
             )) {
                 $customers->where('CreatedBy', Auth::user()->name);
