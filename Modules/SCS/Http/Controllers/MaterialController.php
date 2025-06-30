@@ -42,34 +42,34 @@ class MaterialController extends Controller
                 ->addColumn('added_by', fn($material) => $material->addedBy->name ?? 'N/A')
                 ->addColumn('tbl_options', function ($material) {
                     $options = '<div class="tbl_options_wrapper">';
-                    // Primary "More" button to toggle options
-                    $options .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover" title="Show Options">';
+                    // Popover trigger button
+                    $options .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">';
                     $options .= '<i class="ti-more"></i>';
                     $options .= '</button>';
-                    // Hidden div containing action buttons
+                    // Popover content div
                     $options .= '<div class="tbl_options_div hidden">';
 
                     if (Auth::user()->hasPermission('Materials', 'Update')) {
                         $options .= '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn" data-id="' . $material->id . '" data-price="' . $material->unit_book_price . '" data-name="' . $material->name . '" title="Update Price">';
-                        $options .= '<i class="fa fa-dollar"></i>';
+                        $options .= '<i class="fa fa-dollar"></i> ';
                         $options .= '</button>';
                     }
 
                     if (Auth::user()->hasPermission('Materials Update Price', 'Update')) {
                         $options .= '<button type="button" class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '" title="Edit Material">';
-                        $options .= '<i class="fa fa-pencil"></i>';
+                        $options .= '<i class="fa fa-pencil"></i> ';
                         $options .= '</button>';
                     }
 
                     if (Auth::user()->hasPermission('Materials', 'Read')) {
                         $options .= '<button type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '" title="Price History">';
-                        $options .= '<i class="fa fa-history"></i>';
+                        $options .= '<i class="fa fa-history"></i> ';
                         $options .= '</button>';
                     }
 
                     if (Auth::user()->hasPermission('Materials', 'Delete')) {
                         $options .= '<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '" title="Delete Material">';
-                        $options .= '<i class="fa fa-trash"></i>';
+                        $options .= '<i class="fa fa-trash"></i> ';
                         $options .= '</button>';
                     }
 

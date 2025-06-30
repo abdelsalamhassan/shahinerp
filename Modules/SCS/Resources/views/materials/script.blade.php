@@ -39,6 +39,32 @@
         $('.price-component').on('input', calculateUnitBookPrice);
         $('.price-component-update').on('input', calculateUnitBookPriceUpdate);
 
+        // Popover settings
+        var vSettingsPopover = {
+            html: true,
+            selector: 'button.btn_options_popover',
+            placement: $('html').css('direction') === 'rtl' ? 'right' : 'left',
+            content: function() {
+                return $(this).next('div').html();
+            },
+            animation: true
+        };
+// Initialize popovers
+        $('body').popover(vSettingsPopover);
+
+        // Handle popover toggle
+        $('body').on('click', 'button.btn_options_popover', function() {
+            $('button.btn_options_popover').not(this).popover('hide');
+            $(this).popover('toggle');
+        });
+
+        // Close popover when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.tbl_options_wrapper').length) {
+                $('button.btn_options_popover').popover('hide');
+            }
+        });
+
         // Add event handler for category filter
         $('#categoryFilter').on('change', function() {
             materialTbl.ajax.reload();
@@ -301,19 +327,6 @@
             });
         });
 
-        $(document).on('click', '.btn_options_popover', function(e) {
-            e.stopPropagation();
-            const $wrapper = $(this).closest('.tbl_options_wrapper');
-            const $optionsDiv = $wrapper.find('.tbl_options_div');
-            $('.tbl_options_div').not($optionsDiv).addClass('hidden'); // Hide others
-            $optionsDiv.toggleClass('hidden');
-        });
-
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.tbl_options_wrapper').length) {
-                $('.tbl_options_div').addClass('hidden');
-            }
-        });
 
     });
 </script>
