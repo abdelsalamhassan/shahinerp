@@ -33,6 +33,7 @@
                                         <th>Grade</th>
                                         <th>Unit</th>
                                         <th>Unit Weight</th>
+                                        <th>Scrap</th>
                                         <th>Unit Book Price</th>
                                         <th>Added By</th>
                                         <th>Added Date</th>
