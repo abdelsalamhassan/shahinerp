@@ -103,6 +103,7 @@ class MaterialController extends Controller
                 Rule::unique('materials', 'code')->ignore($request->materialId ?? null),
             ],
             'finance_code' => 'nullable|string|max:255',
+            'scrap' => 'nullable|string|max:255',
             'grade' => 'required|string|max:255',
             'unit' => 'required|string|max:255',
             'unit_weight' => 'required|numeric',
@@ -123,6 +124,7 @@ class MaterialController extends Controller
         $material->grade = $request->grade;
         $material->unit = $request->unit;
         $material->unit_weight = $request->unit_weight;
+        $material->scrap = $request->scrap;
         $material->raw_material_price = $request->raw_material_price;
         $material->std_welding_price = $request->std_welding_price;
         $material->std_mhr_price_for_mfg = $request->std_mhr_price_for_mfg;
@@ -167,6 +169,7 @@ class MaterialController extends Controller
 //                Rule::unique('materials', 'code')->ignore($material->id),
             ],
             'finance_code' => 'nullable|string|max:255',
+            'scrap' => 'nullable|string|max:255',
             'grade' => 'sometimes|string|max:255',
             'unit' => 'sometimes|string|max:255',
             'unit_weight' => 'sometimes|numeric|min:0',
@@ -233,6 +236,9 @@ class MaterialController extends Controller
             }
             if ($request->has('unit_weight')) {
                 $material->unit_weight = $request->unit_weight;
+            }
+            if ($request->has('scrap')) {
+                $material->scrap = $request->scrap;
             }
             if ($request->has('raw_material_price')) {
                 $material->raw_material_price = $request->raw_material_price;

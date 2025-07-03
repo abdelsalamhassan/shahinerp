@@ -95,6 +95,7 @@
                 { data: 'grade', name: 'grade' },
                 { data: 'unit', name: 'unit' },
                 { data: 'unit_weight', name: 'unit_weight' },
+                { data: 'scrap', name: 'scrap' },
                 { data: 'unit_book_price', name: 'unit_book_price' },
                 { data: 'added_by', name: 'added_by' },
                 { data: 'created_at', name: 'created_at' },
@@ -120,6 +121,7 @@
                     $('#grade').val(data.grade);
                     $('#unit').val(data.unit);
                     $('#unit_weight').val(data.unit_weight);
+                    $('#scrap').val(data.scrap);
                     $('#raw_material_price').val(data.raw_material_price);
                     $('#std_welding_price').val(data.std_welding_price);
                     $('#std_mhr_price_for_mfg').val(data.std_mhr_price_for_mfg);
