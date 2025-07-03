@@ -52,6 +52,7 @@
                                         <th>Grade</th>
                                         <th>Unit</th>
                                         <th>Unit Weight</th>
+                                        <th>Scrap</th>
                                         <th>Unit Book Price</th>
                                         <th>Added By</th>
                                         <th>Added Date</th>
@@ -102,12 +103,12 @@
             border-radius: 4px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.12);
         }
-        
+
         .btn-xsm:hover {
             transform: translateY(-2px);
             box-shadow: 0 3px 5px rgba(0,0,0,0.2);
         }
-        
+
         /* Remove unused popover styles */
     </style>
 @endsection

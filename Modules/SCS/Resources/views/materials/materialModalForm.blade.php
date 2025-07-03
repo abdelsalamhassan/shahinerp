@@ -29,7 +29,7 @@
                             <input name="code" id="code" type="text" class="form-control" required>
                         </div>
                     </div>
-                    
+
                     <div class="row">
                         <div class="col-md-6 form-group">
                             <label class="control-label mb-10">Finance Code</label>
@@ -53,6 +53,11 @@
                         <div class="col-md-6 form-group">
                             <label class="control-label mb-10">Unit</label>
                             <input name="unit" id="unit" type="text" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label class="control-label mb-10">Scrap</label>
+                            <input name="scrap" id="scrap" type="text" class="form-control" >
                         </div>
                     </div>
 
