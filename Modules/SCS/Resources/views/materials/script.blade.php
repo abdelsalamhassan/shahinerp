@@ -49,7 +49,7 @@
             },
             animation: true
         };
-// Initialize popovers
+        // Initialize popovers
         $('body').popover(vSettingsPopover);
 
         // Handle popover toggle
@@ -63,6 +63,11 @@
             if (!$(e.target).closest('.tbl_options_wrapper').length) {
                 $('button.btn_options_popover').popover('hide');
             }
+        });
+        
+        // Close popover when clicking on any action button
+        $(document).on('click', '.updatePriceBtn, .edit_material_btn, .priceHistoryBtn, .deleteMaterial', function() {
+            $('button.btn_options_popover').popover('hide');
         });
 
         // Add event handler for category filter
