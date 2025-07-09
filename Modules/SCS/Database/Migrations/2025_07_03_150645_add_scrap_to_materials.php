@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('materials', function (Blueprint $table) {
-            $table->string('scrap')->after('unit_weight')->nullable();
+            $table->decimal('scrap')->after('unit_weight')->default(0.0);
 
         });
     }
