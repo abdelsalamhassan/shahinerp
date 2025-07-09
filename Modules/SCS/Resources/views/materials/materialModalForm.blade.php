@@ -57,7 +57,7 @@
 
                         <div class="col-md-6 form-group">
                             <label class="control-label mb-10">Scrap</label>
-                            <input name="scrap" id="scrap" type="text" class="form-control" >
+                            <input name="scrap" id="scrap" type="number" step="0.1" class="form-control" >
                         </div>
                     </div>
 

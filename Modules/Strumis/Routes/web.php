@@ -65,4 +65,14 @@ Route::prefix('strumis')->middleware(['auth', 'isActive'])->group(function() {
     Route::put('invoice/{invoiceDetail}','InvoicingContractController@editInvoicing');
     Route::delete('/invoice/{invoiceDetail}','InvoicingContractController@destroy');
 
+
+    Route::get('/sales-quotation-reports', 'SalesQuotationReportController@index')->name('sales-quotation-reports.index');
+    Route::get('/sales-quotation-report/create', 'SalesQuotationReportController@create');
+    Route::post('/sales-quotation-report', 'SalesQuotationReportController@store');
+    Route::get('/sales-quotation-report/{salesQuotationReport}', 'SalesQuotationReportController@show');
+    Route::get('/sales-quotation-report/{salesQuotationReport}/edit', 'SalesQuotationReportController@edit');
+    Route::put('/sales-quotation-report/{salesQuotationReport}', 'SalesQuotationReportController@update');
+    Route::delete('/sales-quotation-report/{salesQuotationReport}', 'SalesQuotationReportController@destroy');
+    Route::get('/sales-quotation-reports/pdf/{id}', 'SalesQuotationReportController@generatePdf');
+
 });
