@@ -25,7 +25,7 @@ class SalesQuotationReportController extends Controller
         $pageTitle = 'Sales Quotation Reports';
         $salesQuotationReports = SalesQuotationReport::with(['enquiry', 'customer', 'user']);
         $enquiries = Enquiry::all();
-        $customers = Customer::all();
+        $customers = Customer::latest()->whereNotNull('cr_number')->whereNotNull('vat_no')->where('CreatedBy', Auth::user()->name)->get();
 
         // Filter by user if not admin or manager
         if (!(
@@ -148,7 +148,7 @@ class SalesQuotationReportController extends Controller
 
         $pageTitle = 'Edit Sales Quotation Report';
         $enquiries = Enquiry::all();
-        $customers = Customer::all();
+        $customers = Customer::latest()->whereNotNull('cr_number')->whereNotNull('vat_no')->where('CreatedBy', Auth::user()->name)->get();
 
         return view('strumis::sales_quotation_report.edit', compact(['pageTitle', 'salesQuotationReport', 'enquiries', 'customers']));
     }
