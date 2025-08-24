@@ -29,6 +29,7 @@
                                     {{--<th>Status  </th>--}}
                                     <th> Enquiry </th>
                                     <th> Customers </th>
+                                    <th>Quotation Cost</th>,
                                     <th> Contact </th>
                                     {{--<th> Address </th>--}}
                                     <th> Telephone </th>
@@ -207,6 +208,7 @@
                     {data: 'EnquiryID', name: 'EnquiryID',visible:false},
                     {data: 'Name', name: 'Name'},
                     {data: 'customer.Name', name: 'customer.Name'},
+                    {data: 'salesQuotationReports.quotation_cost', name: 'salesQuotationReports.quotation_cost'},
                     {data: 'Contact', name: 'Contact'},
                     {data: 'Telephone', name: 'Telephone'},
                     {data: 'Fax', name: 'Fax'},

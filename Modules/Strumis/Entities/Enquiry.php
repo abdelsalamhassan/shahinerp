@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 use function intval;
 use function substr;
+use Modules\Strumis\Entities\SalesQuotationReport;
 
 class Enquiry extends Model
 {
@@ -145,4 +146,8 @@ class Enquiry extends Model
         });
     }
 
+    public function salesQuotationReports()
+    {
+        return $this->hasMany(SalesQuotationReport::class, 'EnquiryID', 'EnquiryID');
+    }
 }
