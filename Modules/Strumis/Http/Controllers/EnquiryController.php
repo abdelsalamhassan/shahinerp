@@ -24,16 +24,15 @@ class EnquiryController extends Controller
             abort(403);
         }
         $pageTitle = 'Enquiry';
-        $enquiries = Enquiry::with(['customer']);
-         if (!(
-            Auth::user()->groups()->where('group_name', 'System Administrator')->count() ||
+        $enquiries = Enquiry::with(['customer', 'salesQuotationReports']);
+         if (!(Auth::user()->groups()->where('group_name', 'System Administrator')->count() ||
             Auth::user()->groups()->where('group_name', 'Finance Audit')->count() ||
             Auth::user()->groups()->where('group_name', 'Strumis Sales Manager')->count() ||
             Auth::user()->groups()->where('group_name', 'Strumis Finance')->count()
        )) {
             $enquiries->where('CreatedBy', Auth::user()->name);
       }
-//        $enquiries = Enquiry::with(['customer','category','bidStatus','status','attachments','address','salesArea','buildingType'])->latest()->get();
+
         if(request()->ajax()){
             return DataTables::of($enquiries)
                 ->editColumn('customer.Name', function($enquiry){
@@ -41,6 +40,17 @@ class EnquiryController extends Controller
                         return $enquiry->customer->Name;
                     }
                     return 'New Enquiry';
+                })
+                ->addColumn('salesQuotationReports.quotation_cost', function($enquiry){
+                    // Get the latest quotation report with a quotation_cost
+                    $latestReport = $enquiry->salesQuotationReports()
+                        ->whereNotNull('quotation_cost')
+                        ->first();
+
+                    if ($latestReport && $latestReport->quotation_cost) {
+                        return number_format($latestReport->quotation_cost, 2);
+                    }
+                    return '-';
                 })
                 ->addColumn('tbl_options', function ($enquiry) {
                     return '
