@@ -41,7 +41,7 @@ class EnquiryController extends Controller
                     }
                     return 'New Enquiry';
                 })
-                ->addColumn('salesQuotationReports.quotation_cost', function($enquiry){
+               /* ->addColumn('salesQuotationReports.quotation_cost', function($enquiry){
                     // Get the latest quotation report with a quotation_cost
                     $latestReport = $enquiry->salesQuotationReports()
                         ->whereNotNull('quotation_cost')
@@ -51,7 +51,7 @@ class EnquiryController extends Controller
                         return number_format($latestReport->quotation_cost, 2);
                     }
                     return '-';
-                })
+                })*/
                 ->addColumn('tbl_options', function ($enquiry) {
                     return '
                     <a href="'.url('/strumis/enquiry').'/'.$enquiry->EnquiryID.'">
