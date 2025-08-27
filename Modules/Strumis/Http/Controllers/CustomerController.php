@@ -107,8 +107,8 @@ class CustomerController extends Controller
              'Fax'                  => 'string|nullable',
              'Mobile'               => 'string|nullable',
              'Email'                => 'string|nullable',
-             'cr_number'            => 'required|string|max:190|unique:customer,cr_number',
-             'vat_no'               => 'required|string|max:190|unique:customer,vat_no',
+             'cr_number'            => 'nullable|string|max:190|unique:customer,cr_number',
+             'vat_no'               => 'nullable|string|max:190|unique:customer,vat_no',
          ]);
          $customer = new Customer([
              'Name'                 => $request->Name,
@@ -122,8 +122,8 @@ class CustomerController extends Controller
              'Fax'                  => $request->Fax,
              'Mobile'               => $request->Mobile,
              'Email'                => $request->Email,
-             'cr_number'            => $request->cr_number,
-             'vat_no'               => $request->vat_no,
+             'cr_number'            => null, // Force null until data is provided by MIS database
+             'vat_no'               => null, // Force null until data is provided by MIS database
              'CreatedBy'            => auth()->user()->name
          ]);
 
@@ -195,8 +195,9 @@ class CustomerController extends Controller
             'Fax'                  => 'string|nullable',
             'Mobile'               => 'string|nullable',
             'Email'                => 'string|nullable',
-            'cr_number'             => 'required|string|max:190|unique:Customer,cr_number,'.$customer->CustomerID.',CustomerID',
-            'vat_no'                => 'required|string|max:190|unique:Customer,vat_no,'.$customer->CustomerID.',CustomerID',
+            'cr_number'             => 'nullable|string|max:190|unique:Customer,cr_number,'.$customer->CustomerID.',CustomerID',
+            'vat_no'                => 'nullable|string|max:190|unique:Customer,vat_no,'.$customer->CustomerID.',CustomerID',
+
         ]);
         $customer->Name                 = $request->Name;
         $customer->CustomerTypeID       = $request->CustomerTypeID;
@@ -209,8 +210,8 @@ class CustomerController extends Controller
         $customer->Fax                  = $request->Fax;
         $customer->Mobile               = $request->Mobile;
         $customer->Email                = $request->Email;
-        $customer->cr_number            = $request->cr_number;
-        $customer->vat_no               = $request->vat_no;
+//        $customer->cr_number            = $request->cr_number;
+//        $customer->vat_no               = $request->vat_no;
         $customer->UpdatedBy            = auth()->user()->name;
 
         if ($customer->save()) {
