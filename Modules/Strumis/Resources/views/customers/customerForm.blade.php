@@ -18,11 +18,11 @@
 <div class="row">
     <div class="form-group col-md-6">
         <label for="">Commercial Registration Number</label>
-        <input type="text" name="cr_number"  class="form-control input-sm" value="{{old('cr_number',(isset($customer)?$customer->cr_number:''))}}" required>
+        <input type="text" name="cr_number"  class="form-control input-sm" value="{{old('cr_number',(isset($customer)?$customer->cr_number:''))}}" readonly>
     </div>
     <div class="form-group col-md-6">
         <label for="">VAT Number </label>
-        <input type="text" name="vat_no"  class="form-control input-sm" value="{{old('vat_no',(isset($customer)?$customer->vat_no:''))}}" required>
+        <input type="text" name="vat_no"  class="form-control input-sm" value="{{old('vat_no',(isset($customer)?$customer->vat_no:''))}}" readonly>
 
     </div>
 </div>
