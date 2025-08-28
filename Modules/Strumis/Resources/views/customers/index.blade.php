@@ -123,7 +123,17 @@
                     {
                         extend:    'excelHtml5',
                         text:      '<i class="fa fa-file-excel-o"></i>',
-                        titleAttr: 'Excel'
+                        titleAttr: 'Excel',
+                        customize: function(xlsx) {
+                            var sheet = xlsx.xl.worksheets['sheet1.xml'];
+                            $('row c', sheet).each(function() {
+                                var cell = $(this);
+                                var value = cell.find('v').text();
+                                if (!isNaN(value) && value !== '') {
+                                    cell.removeAttr('s');
+                                }
+                            });
+                        }
                     },
                     //CSV Sheet
                     //     {
