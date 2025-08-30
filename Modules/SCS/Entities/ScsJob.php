@@ -50,6 +50,13 @@ class ScsJob extends Model
             ->withPivot('quantity', 'total_weight', 'total_cost', 'added_by')
             ->withTimestamps();
     }
+
+    public function packings()
+    {
+        return $this->belongsToMany(\Modules\SCS\Entities\ScsSwpPacking::class, 'job_packings', 'job_id', 'packing_id')
+            ->withPivot('quantity', 'added_by')
+            ->withTimestamps();
+    }
 //
 //    // Calculate total cost dynamically
 //    public function getTotalCostAttribute()
