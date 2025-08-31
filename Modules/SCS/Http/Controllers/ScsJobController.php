@@ -10,6 +10,7 @@ use Modules\SCS\Entities\JobDesignFile;
 use Modules\SCS\Entities\Material;
 use Modules\SCS\Entities\ScsCategoryMaterial;
 use Modules\SCS\Entities\ScsJob;
+use Modules\SCS\Entities\ScsSwpPacking;
 use Modules\Strumis\Entities\Contract;
 use Mpdf\Mpdf as Mpdf;
 use Yajra\DataTables\Facades\DataTables;
@@ -149,11 +150,26 @@ class ScsJobController extends Controller
         }
         $pageTitle = ($job->form_type === 'quotation' ? 'Quotation' : 'Job') . " Materials";
         $categories = ScsCategoryMaterial::all();
-        $job->load('materials.category', 'designFiles', 'contract');
+        $packings = ScsSwpPacking::with(['topLayer','bottomLayer','swpType','swpThk'])->get();
+        $job->load('materials.category', 'packings', 'designFiles', 'contract');
+        $totalPackingsCost = 0;
 
-        $totalMaterialsCost = $job->materials->sum('pivot.total_cost');
+        foreach ($packings as $packing) {
+            $packingCost = 0;
+            $packingCost +=
+                (float)($packing->topLayer->unit_book_price ?? 0)
+                +(float)($packing->bottomLayer->unit_book_price ?? 0)
+                +(float)($packing->swpType->unit_book_price ?? 0)
+                + (float)($packing->swpThk->unit_book_price ?? 0);
+            $totalPackingsCost += $packingCost;
+        }
 
-        return view('scs::jobs.show', compact('job', 'categories', 'pageTitle', 'totalMaterialsCost'));
+        $totalMaterialsCost = $job->materials->sum('pivot.total_cost') + $totalPackingsCost;
+
+
+
+
+        return view('scs::jobs.show', compact('job', 'categories', 'pageTitle', 'totalMaterialsCost', 'totalPackingsCost', 'packings'));
     }
 
     public function getMaterialsByCategory($categoryId)
@@ -200,13 +216,44 @@ class ScsJobController extends Controller
         return response()->json(['success' => true, 'message' => 'Material added successfully.'], 200);
     }
 
+    public function storePacking(Request $request, ScsJob $job)
+    {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Create')) {
+            abort(403);
+        }
+        if ($job->is_closed) {
+            return response()->json(['success' => false, 'message' => 'Cannot add packings to a closed job.'], 422);
+        }
+
+        $request->validate([
+            'packing_id' => 'required|exists:scs_swp_packings,id',
+            'quantity' => 'required|numeric|min:0',
+        ]);
+
+        $packing = ScsSwpPacking::with('items')->findOrFail($request->packing_id);
+        $quantity = $request->quantity;
+
+        // Check if packing already added to this job
+        if ($job->packings()->where('packing_id', $packing->id)->exists()) {
+            return response()->json(['success' => false, 'message' => 'Packing already added to this job.'], 422);
+        }
+
+        // Add the packing to the job
+        $job->packings()->attach($packing->id, [
+            'quantity' => $quantity,
+            'added_by' => Auth::id(),
+        ]);
+
+        return response()->json(['success' => true, 'message' => 'Packing added successfully.'], 200);
+    }
+
     public function destroyMaterial(ScsJob $job, Material $material)
     {
         if (!Auth::user()->hasPermission('SCS Jobs', 'Delete')) {
             abort(403);
         }
         if ($job->is_closed) {
-            return response()->json(['success' => false, 'message' => 'Cannot delete materials from a closed job.'], 403);
+            return response()->json(['success' => false, 'message' => 'Cannot delete materials from a closed job.'], 422);
         }
 
         if (!$job->materials()->where('material_id', $material->id)->exists()) {
@@ -216,6 +263,24 @@ class ScsJobController extends Controller
         $job->materials()->detach($material->id);
 
         return response()->json(['success' => true, 'message' => 'Material deleted successfully.'], 200);
+    }
+
+    public function destroyPacking(ScsJob $job, $packingId)
+    {
+        if (!Auth::user()->hasPermission('SCS Jobs', 'Delete')) {
+            abort(403);
+        }
+        if ($job->is_closed) {
+            return response()->json(['success' => false, 'message' => 'Cannot delete packings from a closed job.'], 422);
+        }
+
+        if (!$job->packings()->where('packing_id', $packingId)->exists()) {
+            return response()->json(['success' => false, 'message' => 'Packing not found in this job.'], 404);
+        }
+
+        $job->packings()->detach($packingId);
+
+        return response()->json(['success' => true, 'message' => 'Packing deleted successfully.'], 200);
     }
 
     public function edit(ScsJob $job)
