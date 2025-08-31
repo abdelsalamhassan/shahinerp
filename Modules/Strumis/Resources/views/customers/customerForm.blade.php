@@ -15,7 +15,7 @@
         </select>
     </div>
 </div>
-@if ( Auth::user()->groups()->where('group_name', 'Strumis Customer CRL')->count())
+@if ( Auth::user()->groups()->where('group_name', 'Strumis Customer CRL')->orWhere('group_name', 'System Administrator')->count())
 
     <div class="row">
         <div class="form-group col-md-6">
