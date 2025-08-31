@@ -32,16 +32,20 @@
 
                     <div class="row">
                         <div class="col-md-6 form-group">
-                            <label class="control-label mb-10">Name</label>
-                            <input name="name" id="name" type="text" class="form-control" required>
+                            <label class="control-label mb-10">Finance Code</label>
+                            <input name="finance_code" id="finance_code" type="text" class="form-control">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="control-label mb-10">Specs</label>
-                            <input name="specs" id="specs" type="text" class="form-control" required>
+                            <label class="control-label mb-10">Name</label>
+                            <input name="name" id="name" type="text" class="form-control" required>
                         </div>
                     </div>
 
                     <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label class="control-label mb-10">Specs</label>
+                            <input name="specs" id="specs" type="text" class="form-control" required>
+                        </div>
                         <div class="col-md-6 form-group">
                             <label class="control-label mb-10">Grade</label>
                             <input name="grade" id="grade" type="text" class="form-control" required>
@@ -49,6 +53,11 @@
                         <div class="col-md-6 form-group">
                             <label class="control-label mb-10">Unit</label>
                             <input name="unit" id="unit" type="text" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label class="control-label mb-10">Scrap</label>
+                            <input name="scrap" id="scrap" type="number" step="0.1" class="form-control" >
                         </div>
                     </div>
 

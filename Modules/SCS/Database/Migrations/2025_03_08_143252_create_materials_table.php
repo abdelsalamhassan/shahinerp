@@ -19,9 +19,10 @@ return new class extends Migration
             $table->string('name');
             $table->string('specs');
             $table->string('code')->nullable();
+            $table->string('finance_code')->nullable();
             $table->string('grade');
             $table->string('unit');
-            $table->decimal('unit_weight', 10, 2);
+            $table->decimal('unit_weight', 10, 4);
             // New fields for price components
             $table->decimal('raw_material_price', 10, 2)->default(0.00);
             $table->decimal('std_welding_price', 10, 2)->default(0.00);

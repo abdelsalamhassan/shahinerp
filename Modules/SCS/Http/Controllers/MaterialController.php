@@ -16,64 +16,67 @@ use Yajra\DataTables\Facades\DataTables;
 
 class MaterialController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         if (!Auth::user()->hasPermission('Materials', 'Read')) {
             abort(403, 'Unauthorized action.');
         }
+
         $pageTitle = "Materials";
         $lang = app()->getLocale();
-        $categories = ScsCategoryMaterial::all(); // For the category dropdown
+        $categories = ScsCategoryMaterial::all();
 
-        if (request()->ajax()) {
+        if ($request->ajax()) {
             $materials = Material::with(['category', 'addedBy'])->select('materials.*');
+
+            if ($request->filled('category_id')) {
+                $materials->where('category_id', $request->input('category_id'));
+            }
+
             return DataTables::of($materials)
-                ->addColumn('parent_category', function ($material) {
-                    return $material->category->parent_category ?? 'N/A';
-                })
-                ->addColumn('category_name', function ($material) {
-                    return $material->category->name ?? 'N/A';
-                })
+                ->addColumn('parent_category', fn($material) => $material->category->parent_category ?? 'N/A')
+                ->addColumn('category_name', fn($material) => $material->category->name ?? 'N/A')
                 ->filterColumn('category_name', function ($query, $keyword) {
-                    $query->whereHas('category', function ($q) use ($keyword) {
-                        $q->where('name', 'like', "%{$keyword}%");
-                    });
+                    $query->whereHas('category', fn($q) => $q->where('name', 'like', "%{$keyword}%"));
                 })
-                ->addColumn('added_by', function ($material) {
-                    return $material->addedBy->name ?? 'N/A';
-                })
+                ->addColumn('added_by', fn($material) => $material->addedBy->name ?? 'N/A')
                 ->addColumn('tbl_options', function ($material) {
-                    $buttons = '';
+                    $options = '<div class="tbl_options_wrapper">';
+                    // Popover trigger button
+                    $options .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">';
+                    $options .= '<i class="ti-more"></i>';
+                    $options .= '</button>';
+                    // Popover content div
+                    $options .= '<div class="tbl_options_div hidden">';
 
-                    // if (Auth::user()->hasPermission('Materials', 'Update Price')) {
-                    $buttons .= '<button class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn"
-                            data-id="' . $material->id . '"
-                            data-price="' . $material->unit_book_price . '"
-                            data-name="' . $material->name . '">
-                            <i class="fa fa-dollar"></i>
-                        </button>';
-                    // }
                     if (Auth::user()->hasPermission('Materials', 'Update')) {
-                        $buttons .= '<button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn"
-                            data-id="' . $material->id . '">
-                            <i class="fa fa-pencil"></i>
-                        </button>';
-                    }
-                    if (Auth::user()->hasPermission('Materials', 'Delete')) {
-                        $buttons .= '<button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial"
-                            data-id="' . $material->id . '">
-                            <i class="fa fa-trash"></i>
-                        </button>';
-                    }
-                    if (Auth::user()->hasPermission('Materials', 'Read')) {
-                        $buttons .= '<button class="btn btn-info btn-icon-anim btn-square btn-xsm priceHistoryBtn"
-                            data-id="' . $material->id . '"
-                            data-name="' . $material->name . '">
-                            <i class="fa fa-history"></i>
-                        </button>';
+                        $options .= '<button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm updatePriceBtn" data-id="' . $material->id . '" data-price="' . $material->unit_book_price . '" data-name="' . $material->name . '" title="Update Price">';
+                        $options .= '<i class="fa fa-dollar"></i> ';
+                        $options .= '</button>';
                     }
 
-                    return $buttons;
+                    if (Auth::user()->hasPermission('Materials Update Price', 'Update')) {
+                        $options .= '<button type="button" class="btn btn-success btn-icon-anim btn-square btn-xsm edit_material_btn" data-id="' . $material->id . '" title="Edit Material">';
+                        $options .= '<i class="fa fa-pencil"></i> ';
+                        $options .= '</button>';
+                    }
+
+                    if (Auth::user()->hasPermission('Materials', 'Read')) {
+                        $options .= '<button type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm priceHistoryBtn" data-id="' . $material->id . '" data-name="' . $material->name . '" title="Price History">';
+                        $options .= '<i class="fa fa-history"></i> ';
+                        $options .= '</button>';
+                    }
+
+                    if (Auth::user()->hasPermission('Materials', 'Delete')) {
+                        $options .= '<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial" data-id="' . $material->id . '" title="Delete Material">';
+                        $options .= '<i class="fa fa-trash"></i> ';
+                        $options .= '</button>';
+                    }
+
+                    $options .= '</div>';
+                    $options .= '</div>';
+
+                    return $options;
                 })
                 ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
@@ -99,6 +102,8 @@ class MaterialController extends Controller
                 'max:255',
                 Rule::unique('materials', 'code')->ignore($request->materialId ?? null),
             ],
+            'finance_code' => 'nullable|string|max:255',
+            'scrap' => 'nullable|numeric|min:0',
             'grade' => 'required|string|max:255',
             'unit' => 'required|string|max:255',
             'unit_weight' => 'required|numeric',
@@ -115,9 +120,11 @@ class MaterialController extends Controller
         $material->name = $request->name;
         $material->specs = $request->specs;
         $material->code = $request->code;
+        $material->finance_code = $request->finance_code;
         $material->grade = $request->grade;
         $material->unit = $request->unit;
         $material->unit_weight = $request->unit_weight;
+        $material->scrap = $request->scrap;
         $material->raw_material_price = $request->raw_material_price;
         $material->std_welding_price = $request->std_welding_price;
         $material->std_mhr_price_for_mfg = $request->std_mhr_price_for_mfg;
@@ -161,6 +168,8 @@ class MaterialController extends Controller
                 'max:255',
 //                Rule::unique('materials', 'code')->ignore($material->id),
             ],
+            'finance_code' => 'nullable|string|max:255',
+            'scrap' => 'nullable|numeric|min:0',
             'grade' => 'sometimes|string|max:255',
             'unit' => 'sometimes|string|max:255',
             'unit_weight' => 'sometimes|numeric|min:0',
@@ -216,6 +225,9 @@ class MaterialController extends Controller
             if ($request->has('code')) {
                 $material->code = $request->code;
             }
+            if ($request->has('finance_code')) {
+                $material->finance_code = $request->finance_code;
+            }
             if ($request->has('grade')) {
                 $material->grade = $request->grade;
             }
@@ -224,6 +236,9 @@ class MaterialController extends Controller
             }
             if ($request->has('unit_weight')) {
                 $material->unit_weight = $request->unit_weight;
+            }
+            if ($request->has('scrap')) {
+                $material->scrap = $request->scrap;
             }
             if ($request->has('raw_material_price')) {
                 $material->raw_material_price = $request->raw_material_price;
@@ -317,6 +332,9 @@ class MaterialController extends Controller
 
     public function webPlates()
     {
+        if (!Auth::user()->hasPermission('Materials', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
         $pageTitle = "Web Plates Materials";
         $categories = ScsCategoryMaterial::where('name', 'Web Plates')->get(); // For the category dropdown
         $lang = app()->getLocale();
@@ -367,6 +385,9 @@ class MaterialController extends Controller
 
     public function flanges()
     {
+        if (!Auth::user()->hasPermission('Materials', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
         $pageTitle = "Flanges Materials";
         $categories = ScsCategoryMaterial::where('name', 'flanges')->get(); // For the category dropdown
         $lang = app()->getLocale();
@@ -416,6 +437,9 @@ class MaterialController extends Controller
     }
     public function heavyPlates()
     {
+        if (!Auth::user()->hasPermission('Materials', 'Read')) {
+            abort(403, 'Unauthorized action.');
+        }
         $pageTitle = "Heavy Plates Materials";
         $categories = ScsCategoryMaterial::where('name', 'Heavy Plates')->get(); // For the category dropdown
         $lang = app()->getLocale();

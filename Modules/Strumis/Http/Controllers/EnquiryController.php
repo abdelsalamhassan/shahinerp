@@ -24,8 +24,15 @@ class EnquiryController extends Controller
             abort(403);
         }
         $pageTitle = 'Enquiry';
-        $enquiries = Enquiry::with(['customer']);
-//        $enquiries = Enquiry::with(['customer','category','bidStatus','status','attachments','address','salesArea','buildingType'])->latest()->get();
+        $enquiries = Enquiry::with(['customer', 'salesQuotationReports']);
+         if (!(Auth::user()->groups()->where('group_name', 'System Administrator')->count() ||
+            Auth::user()->groups()->where('group_name', 'Finance Audit')->count() ||
+            Auth::user()->groups()->where('group_name', 'Strumis Sales Manager')->count() ||
+            Auth::user()->groups()->where('group_name', 'Strumis Finance')->count()
+       )) {
+            $enquiries->where('CreatedBy', Auth::user()->name);
+      }
+
         if(request()->ajax()){
             return DataTables::of($enquiries)
                 ->editColumn('customer.Name', function($enquiry){
@@ -34,6 +41,17 @@ class EnquiryController extends Controller
                     }
                     return 'New Enquiry';
                 })
+               /* ->addColumn('salesQuotationReports.quotation_cost', function($enquiry){
+                    // Get the latest quotation report with a quotation_cost
+                    $latestReport = $enquiry->salesQuotationReports()
+                        ->whereNotNull('quotation_cost')
+                        ->first();
+
+                    if ($latestReport && $latestReport->quotation_cost) {
+                        return number_format($latestReport->quotation_cost, 2);
+                    }
+                    return '-';
+                })*/
                 ->addColumn('tbl_options', function ($enquiry) {
                     return '
                     <a href="'.url('/strumis/enquiry').'/'.$enquiry->EnquiryID.'">
@@ -291,7 +309,10 @@ class EnquiryController extends Controller
             'buildingType',
             'attachments'
         ]);
-        $customers          = Customer::latest()->get();
+        // can not create new enquiry if the customer does not have cr_number and vat_number
+        // Show customer that only have cr_number and vat_no
+        // show the  customer for only the user who created
+        $customers          = Customer::latest()->whereNotNull('cr_number')->whereNotNull('vat_no')->where('CreatedBy', Auth::user()->name)->get();
         $addresses          = ($enquiry->CustomerID)?$enquiry->customer->addresses:[];
         $SystemObjectID     = 8;
         $SystemObjectKey    = $enquiry->EnquiryID;

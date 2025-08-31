@@ -51,7 +51,12 @@
                 </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
-                        الكميه </p>
+                    الكميه </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
+                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                    المورد  </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
@@ -84,6 +89,7 @@
                         <td class="tbl_td">@if($entry->purchaseInvoice){{ $entry->purchaseInvoice->invoice_date }}@endif</td>
 
                         <td class="tbl_td">{{ $entry->quantity}} </td>
+                         <td class="tbl_td">{{ $entry->purchaseInvoice->supplier->supplier_name_ar}} </td>
                         <td class="tbl_td">{{ $entry-> total_price}} </td>
                         <td class="tbl_td">{{ $entry->created_at}} </td>
                         <td class="tbl_td">{{ $entry->user->name}} </td>
@@ -109,7 +115,20 @@
             <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="2">
                 <thead>
                 <tr>
-                    <th colspan="4" class="head_table" style="text-align:right;">
+                    <th colspan="2" class="head_table" style="text-align:right;">
+                        <p style="color: #9e1847;   font-size: 16px; text-align: center"> اجمالى الكمية ---
+                            @php($total = 0)
+                            @foreach($entries as $entry)
+                                @if(!$is_totals_report)
+                                    @php($total += $entry->quantity)
+                                @else
+                                    @php($total += $entry->tot_quantity)
+                                @endif
+                            @endforeach
+                            {{$total}}
+                        </p>
+                    </th>
+                    <th colspan="2" class="head_table" style="text-align:right;">
                         <p style="color: #9e1847;   font-size: 16px; text-align: center"> اجمالى السعر ---
                             @php($total = 0)
                             @foreach($entries as $entry)

@@ -198,6 +198,14 @@
                                             <input name="fabrication_number" type="text" class="form-control input-sm"
                                                 value="{{ old('fabrication_number') }}">
                                         </div>
+                                        <div class="form-group col-md-3">
+                                            <label>تصنيف الفاتورة </label>
+                                            <select name="invoice_classification" id="invoice_classification"  class="optional"
+                                                    style="direction: ltr" >
+                                                <option value="0">إيراد</option>
+                                                <option value="1">دفعة مقدمة</option>
+                                            </select>
+                                        </div>
                                         <div class="form-group mt-30 col-md-2">
                                             <button type="submit" class="btn btn-primary btn-icon-anim">
                                                 <i class="fa fa-floppy-o"></i>
@@ -235,6 +243,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th>مسلسل</th>
+                                            <th>تصنيف الفاتورة</th>
                                             <th>إسم العميل</th>
                                             <th>تصنيف العميل</th>
                                             <th>إسم الشركة</th>
@@ -254,6 +263,15 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $invoice->serial_number }}</td>
+                                                <td>
+                                                    @if($invoice->invoice_classification == 0)
+                                                        إيراد
+                                                    @elseif($invoice->invoice_classification == 1)
+                                                        دفعة مقدمة
+                                                    @else
+                                                        غير معروف
+                                                    @endif
+                                                </td>
                                                 <td>{{ $invoice->customer->name_ar }}</td>
                                                 <td>{{ $invoice->customer->customerType->name_ar }}</td>
                                                 <td>{{ $invoice->customer->customerType->company->name_ar }}</td>

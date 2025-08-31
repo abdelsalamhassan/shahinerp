@@ -34,6 +34,8 @@ class Customer extends Model
         'EDIReference',
         'EDIEMail',
         'EDISubjectHeaderSuffix',
+        'cr_number',
+        'vat_no'
     ];
 
     public function addresses(){

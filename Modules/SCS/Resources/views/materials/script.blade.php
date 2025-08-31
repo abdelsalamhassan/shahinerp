@@ -39,6 +39,42 @@
         $('.price-component').on('input', calculateUnitBookPrice);
         $('.price-component-update').on('input', calculateUnitBookPriceUpdate);
 
+        // Popover settings
+        var vSettingsPopover = {
+            html: true,
+            selector: 'button.btn_options_popover',
+            placement: $('html').css('direction') === 'rtl' ? 'right' : 'left',
+            content: function() {
+                return $(this).next('div').html();
+            },
+            animation: true
+        };
+        // Initialize popovers
+        $('body').popover(vSettingsPopover);
+
+        // Handle popover toggle
+        $('body').on('click', 'button.btn_options_popover', function() {
+            $('button.btn_options_popover').not(this).popover('hide');
+            $(this).popover('toggle');
+        });
+
+        // Close popover when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.tbl_options_wrapper').length) {
+                $('button.btn_options_popover').popover('hide');
+            }
+        });
+        
+        // Close popover when clicking on any action button
+        $(document).on('click', '.updatePriceBtn, .edit_material_btn, .priceHistoryBtn, .deleteMaterial', function() {
+            $('button.btn_options_popover').popover('hide');
+        });
+
+        // Add event handler for category filter
+        $('#categoryFilter').on('change', function() {
+            materialTbl.ajax.reload();
+        });
+
         let materialTbl = $('#materialTable').DataTable({
             dom: 'Blfrtip',
             buttons: ['copyHtml5', 'excelHtml5', 'print'],
@@ -46,7 +82,12 @@
             lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
             processing: true,
             serverSide: true,
-            ajax: "{{ $ajaxUrl ?? route('materials.index') }}", // Use passed $ajaxUrl or default to materials.index
+            ajax: {
+                url: "{{ $ajaxUrl ?? route('materials.index') }}",
+                data: function(d) {
+                    d.category_id = $('#categoryFilter').val();
+                }
+            },
             columns: [
                 { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'id', name: 'id', visible: false },
@@ -55,9 +96,11 @@
                 { data: 'name', name: 'name' },
                 { data: 'specs', name: 'specs' },
                 { data: 'code', name: 'code' },
+                { data: 'finance_code', name: 'finance_code' },
                 { data: 'grade', name: 'grade' },
                 { data: 'unit', name: 'unit' },
                 { data: 'unit_weight', name: 'unit_weight' },
+                { data: 'scrap', name: 'scrap' },
                 { data: 'unit_book_price', name: 'unit_book_price' },
                 { data: 'added_by', name: 'added_by' },
                 { data: 'created_at', name: 'created_at' },
@@ -79,9 +122,11 @@
                     $('#name').val(data.name);
                     $('#specs').val(data.specs);
                     $('#code').val(data.code);
+                    $('#finance_code').val(data.finance_code);
                     $('#grade').val(data.grade);
                     $('#unit').val(data.unit);
                     $('#unit_weight').val(data.unit_weight);
+                    $('#scrap').val(data.scrap);
                     $('#raw_material_price').val(data.raw_material_price);
                     $('#std_welding_price').val(data.std_welding_price);
                     $('#std_mhr_price_for_mfg').val(data.std_mhr_price_for_mfg);
@@ -288,5 +333,7 @@
                 }
             });
         });
+
+
     });
 </script>

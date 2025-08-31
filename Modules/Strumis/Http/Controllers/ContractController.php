@@ -17,6 +17,7 @@ use Modules\Strumis\Entities\Contract;
 use Modules\Strumis\Entities\Customer;
 use Modules\Strumis\Entities\LookupValue;
 use Yajra\DataTables\Facades\DataTables;
+use Modules\Management\Entities\User;
 
 class ContractController extends Controller
 {
@@ -32,6 +33,17 @@ class ContractController extends Controller
         $pageTitle = 'Contract Managment';
 //        $contracts = Contract::with(['customer','enquiry','project','attachments','itemLocation.address','status','phaseSource','lotSource'])->latest()->get();
         $contracts = Contract::with(['customer','enquiry','project']);
+        if (!(
+            Auth::user()->groups()->where('group_name', 'System Administrator')->count() ||
+            Auth::user()->groups()->where('group_name', 'Finance Audit')->count() ||
+            Auth::user()->groups()->where('group_name', 'Strumis Sales Manager')->count() ||
+            Auth::user()->groups()->where('group_name', 'Strumis Operations')->count() ||
+            Auth::user()->groups()->where('group_name', 'Strumis Finance')->count()
+       )) {
+            $contracts->where('CreatedBy', Auth::user()->name);
+      }
+
+
 
         if(request()->ajax()){
             return DataTables::of($contracts)
