@@ -72,7 +72,6 @@ class CustomerController extends Controller
         return view('strumis::customers.index', compact(['pageTitle', 'customerTypes', 'currencies', 'paymentTerms', 'taxCodes']));
     }
 
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -122,8 +121,8 @@ class CustomerController extends Controller
              'Fax'                  => $request->Fax,
              'Mobile'               => $request->Mobile,
              'Email'                => $request->Email,
-             'cr_number'            => null, // Force null until data is provided by MIS database
-             'vat_no'               => null, // Force null until data is provided by MIS database
+             'cr_number'            => $request->cr_number,
+             'vat_no'               => $request->vat_no,
              'CreatedBy'            => auth()->user()->name
          ]);
 
@@ -210,8 +209,8 @@ class CustomerController extends Controller
         $customer->Fax                  = $request->Fax;
         $customer->Mobile               = $request->Mobile;
         $customer->Email                = $request->Email;
-//        $customer->cr_number            = $request->cr_number;
-//        $customer->vat_no               = $request->vat_no;
+        $customer->cr_number            = $request->cr_number;
+        $customer->vat_no               = $request->vat_no;
         $customer->UpdatedBy            = auth()->user()->name;
 
         if ($customer->save()) {
