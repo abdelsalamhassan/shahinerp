@@ -22,61 +22,149 @@
                         </div>
                         <div id="collapse_1" class="panel-wrapper collapse in">
                             <div class="panel-body">
-                                <form action="{{ route('scsJob.storeMaterials', $job->id) }}" method="post" id="frmGetDvPieces">
-                                    @csrf
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{ __('Category') }}</label>
-                                            <select class="form-control select2" required name="category_id" id="category_id">
-                                                <option value="">{{ __('Select Category') }}</option>
-                                                @foreach ($categories as $category)
-                                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{ __('Material') }}</label>
-                                            <select class="form-control select2" required name="material_id" id="material_id">
-                                                <option value="">{{ __('Select Material') }}</option>
-                                            </select>
+                                <!-- Tabs -->
+                                <div class="pills-struct " id="Tab">
+                                    <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                                    <li role="presentation" class="active">
+                                        <a href="#materials-tab" aria-controls="materials-tab" role="tab" data-toggle="tab">
+                                            <i class="fa fa-cubes"></i> {{ __('Materials') }}
+                                        </a>
+                                    </li>
+                                    <li role="presentation">
+                                        <a href="#packings-tab" aria-controls="packings-tab" role="tab" data-toggle="tab">
+                                            <i class="fa fa-archive"></i> {{ __('Sandwich Panel Packings') }}
+                                        </a>
+                                    </li>
+                                </ul>
+                                </div>
+
+                                <!-- Tab Content -->
+                                <div class="tab-content">
+                                    <!-- Materials Tab -->
+                                    <div role="tabpanel" class="tab-pane active" id="materials-tab">
+                                        <div class="panel-body">
+                                            <div class="form-wrap">
+                                                <form action="{{ route('scsJob.storeMaterials', $job->id) }}"
+                                                      method="post" id="frmGetDvPieces">
+                                                    @csrf
+                                                    <div class="row">
+                                                        <div class="form-group col-md-6">
+                                                            <label
+                                                                class="control-label mb-10 text-left">{{ __('Category') }}</label>
+                                                            <select class="form-control select2" required
+                                                                    name="category_id" id="category_id">
+                                                                <option value="">{{ __('Select Category') }}</option>
+                                                                @foreach ($categories as $category)
+                                                                    <option
+                                                                        value="{{ $category->id }}">{{ $category->name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label
+                                                                class="control-label mb-10 text-left">{{ __('Material') }}</label>
+                                                            <select class="form-control select2" required
+                                                                    name="material_id" id="material_id">
+                                                                <option value="">{{ __('Select Material') }}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-md-6">
+                                                            <label class="control-label mb-10">{{ __('Code') }}</label>
+                                                            <input name="code" id="code" type="text"
+                                                                   class="form-control" readonly>
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label
+                                                                class="control-label mb-10">{{ __('Unit Book Price') }}</label>
+                                                            <input name="unit_book_price" id="unit_book_price"
+                                                                   type="number" step="0.01" class="form-control"
+                                                                   readonly>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-md-6">
+                                                            <label
+                                                                class="control-label mb-10">{{ __('Unit Weight') }}</label>
+                                                            <input name="unit_weight" id="unit_weight" type="number"
+                                                                   step="0.01" class="form-control" readonly>
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label class="control-label mb-10">{{ __('Quantity') }}
+                                                                <span id="unit_label"></span></label>
+                                                            <input name="quantity" id="quantity" type="number"
+                                                                   step="0.01" class="form-control" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-md-6">
+                                                            <label
+                                                                class="control-label mb-10">{{ __('Total Weight') }}</label>
+                                                            <input name="total_weight" id="total_weight" type="number"
+                                                                   step="0.01" class="form-control" readonly>
+                                                        </div>
+                                                        <div class="form-group col-md-6">
+                                                            <label
+                                                                class="control-label mb-10">{{ __('Total Cost') }}</label>
+                                                            <input name="total_cost" id="total_cost" type="number"
+                                                                   step="0.01" class="form-control" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="form-group col-md-12">
+                                                            <button type="submit"
+                                                                    class="btn btn-primary btn-icon-anim">{{ __('Add Material') }}</button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10">{{ __('Code') }}</label>
-                                            <input name="code" id="code" type="text" class="form-control" readonly>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10">{{ __('Unit Book Price') }}</label>
-                                            <input name="unit_book_price" id="unit_book_price" type="number" step="0.01" class="form-control" readonly>
-                                        </div>
+
+                                    <!-- Packings Tab -->
+                                    <div role="tabpanel" class="tab-pane" id="packings-tab">
+                                        <div class="panel-body">
+                                            <div class="form-wrap">
+                                        <form action="{{ route('scsJob.storePacking', $job->id) }}" method="post" id="frmAddPacking">
+                                            @csrf
+                                            <div class="row">
+                                                <div class="form-group col-md-6">
+                                                    <label class="control-label mb-10 text-left">{{ __('Select Packing') }}</label>
+                                                    <select class="form-control select2" required name="packing_id" id="packing_id">
+                                                        <option value="">{{ __('Select Packing') }}</option>
+                                                        @foreach ($packings as $packing)
+                                                            <option value="{{ $packing->id }}">
+                                                                {{ $packing->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label class="control-label mb-10">{{ __('Quantity') }}</label>
+                                                    <input name="quantity" id="packing_quantity" type="number" step="0.01" class="form-control" required min="1">
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group col-md-12">
+                                                    <div id="packing-details" class="alert alert-info" style="display: none;">
+                                                        <strong>{{ __('Packing Details:') }}</strong>
+                                                        <div id="packing-items-list"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group col-md-12">
+                                                    <button type="submit" class="btn btn-success btn-icon-anim">
+                                                        <i class="fa fa-archive"></i> {{ __('Add Packing') }}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
                                     </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10">{{ __('Unit Weight') }}</label>
-                                            <input name="unit_weight" id="unit_weight" type="number" step="0.01" class="form-control" readonly>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10">{{ __('Quantity') }} <span id="unit_label"></span></label>
-                                            <input name="quantity" id="quantity" type="number" step="0.01" class="form-control" required>
-                                        </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10">{{ __('Total Weight') }}</label>
-                                            <input name="total_weight" id="total_weight" type="number" step="0.01" class="form-control" readonly>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10">{{ __('Total Cost') }}</label>
-                                            <input name="total_cost" id="total_cost" type="number" step="0.01" class="form-control" readonly>
-                                        </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-12">
-                                            <button type="submit" class="btn btn-primary btn-icon-anim">{{ __('Add Material') }}</button>
-                                        </div>
-                                    </div>
-                                </form>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -99,6 +187,7 @@
                             <table class="table table-condensed table-hover table-bordered display txt-center">
                                 <thead class="bg-primary txt-light">
                                 <tr>
+                                    <th>{{ __('Type') }}</th>
                                     <th>{{ __('Parent') }}</th>
                                     <th>{{ __('Category') }}</th>
                                     <th>{{ __('Material') }}</th>
@@ -116,6 +205,9 @@
                                 <tbody>
                                 @foreach ($job->materials as $material)
                                     <tr>
+                                        <td>
+                                            <span class="label label-primary">{{ __('Material') }}</span>
+                                        </td>
                                         <td>{{ $material->category->parent_category ?? 'N/A' }}</td>
                                         <td>{{ $material->category->name }}</td>
                                         <td>{{ $material->name }}</td>
@@ -123,13 +215,46 @@
                                         <td>{{ $material->unit ?? 'N/A' }}</td>
                                         <td>{{ $material->unit_weight }}</td>
                                         <td>{{ $material->pivot->total_weight }}</td>
-                                        <td>{{ number_format($material->unit_book_price, 2) }}</td>
+                                        <td>{{ number_format($material->pivot->unit_book_price, 2) }}</td>
                                         <td>{{ number_format($material->pivot->total_cost, 2) }}</td>
                                         @if(!$job->is_closed && Auth::user()->hasPermission('SCS Jobs', 'Update'))
                                             <td>
                                                 <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteMaterial"
                                                         data-job-id="{{ $job->id }}"
                                                         data-material-id="{{ $material->id }}">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @endforeach
+
+                                @foreach ($job->packings as $packing)
+                                    <tr>
+                                        <td>
+                                            <span class="label label-info">{{ __('Packing') }}</span>
+                                        </td>
+                                        <td>{{ $packing->name }}</td>
+                                        <td>{{ __('Sandwich Panel') }}</td>
+                                        <td>{{ $packing->name }} ({{ $packing->items_count }} items)</td>
+                                        <td>{{ $packing->pivot->quantity }}</td>
+                                        <td>{{ __('Pack') }}</td>
+                                        <td>{{ __('N/A') }}</td>
+                                        <td>{{ __('N/A') }}</td>
+                                        <td>{{ __('N/A') }}</td>
+                                        <td>{{ __('N/A') }}</td>
+                                        @if(!$job->is_closed && Auth::user()->hasPermission('SCS Jobs', 'Update'))
+                                            <td>
+                                                <button class="btn btn-info btn-icon-anim btn-square btn-xsm showPackingDetails"
+                                                        data-packing-id="{{ $packing->id }}"
+                                                        data-packing-name="{{ $packing->name }}"
+                                                        title="{{ __('View Packing Details') }}">
+                                                    <i class="fa fa-info"></i>
+                                                </button>
+                                                <button class="btn btn-danger btn-icon-anim btn-square btn-xsm deletePacking"
+                                                        data-job-id="{{ $job->id }}"
+                                                        data-packing-id="{{ $packing->id }}"
+                                                        title="{{ __('Delete Packing') }}">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </td>
@@ -146,99 +271,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Design Files Table (Commented Out) -->
-        {{-- @if(Auth::user()->hasPermission('SCS Jobs', 'Read'))
-            <div class="row mt-20">
-                <div class="col-sm-12">
-                    <div class="panel panel-default border-panel card-view">
-                        <div class="panel-heading">
-                            <div class="pull-left">
-                                <h6 class="panel-title txt-dark">{{ __('Uploaded Design Files') }}</h6>
-                            </div>
-                            <div class="clearfix"></div>
-                        </div>
-                        <div class="panel-body">
-                            @if($job->designFiles->isEmpty())
-                                <p>{{ __('No design files uploaded yet.') }}</p>
-                            @else
-                                <div class="table-responsive">
-                                    <table class="table table-condensed table-hover table-bordered display txt-center">
-                                        <thead class="bg-primary txt-light">
-                                        <tr>
-                                            <th>{{ __('File Type') }}</th>
-                                            <th>{{ __('Original File Name') }}</th>
-                                            <th>{{ __('Uploaded By') }}</th>
-                                            <th>{{ __('Uploaded At') }}</th>
-                                            <th>{{ __('Actions') }}</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @foreach($job->designFiles as $file)
-                                            <tr>
-                                                <td>{{ $file->file_type }}</td>
-                                                <td>{{ $file->original_file_name ?? basename($file->file_path) }}</td>
-                                                <td>{{ $file->addedBy->name ?? 'N/A' }}</td>
-                                                <td>{{ $file->created_at->format('Y-m-d H:i:s') }}</td>
-                                                <td>
-                                                    <a href="{{ Storage::url($file->file_path) }}" class="btn btn-info btn-icon-anim btn-square btn-xsm" target="_blank">
-                                                        <i class="fa fa-download"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endif --}}
-
-        <!-- Upload Design File Form (Commented Out) -->
-        {{-- @if(!$job->is_closed && Auth::user()->hasPermission('SCS Jobs', 'Update'))
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="panel panel-default card-view border-panel">
-                        <div class="panel-heading">
-                            <div class="pull-left">
-                                <h6 class="panel-title txt-dark">{{ __('Upload Design File') }}</h6>
-                            </div>
-                            <div class="clearfix"></div>
-                        </div>
-                        <div class="panel-body">
-                            <form action="{{ route('scsJob.uploadDesignFile', $job->id SnapLogic, Inc.) }}" method="post" enctype="multipart/form-data" id="uploadDesignForm">
-                                @csrf
-                                <div class="row">
-                                    <div class="form-group col-md-6">
-                                        <label for="file_type">{{ __('File Type') }}</label>
-                                        <select name="file_type" id="file_type" class="form-control" required>
-                                            <option value="">{{ __('Select Type') }}</option>
-                                            <option value="MBS">MBS</option>
-                                            <option value="Staad">Staad</option>
-                                            <option value="Sap">Sap</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <label for="design_file">{{ __('Design File') }}</label>
-                                        <input type="file" name="design_file" id="design_file" class="form-control" required>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group col-md-12">
-                                        <button type="submit" class="btn btn-primary btn-icon-anim">
-                                            <i class="fa fa-upload"></i> {{ __('Upload File') }}
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endif --}}
 
         <!-- Action Buttons -->
         <div class="row mt-20">
@@ -261,15 +293,68 @@
 {{--                @endif--}}
             </div>
         </div>
+
+        <!-- Packing Details Modal -->
+        <div class="modal fade" id="packingDetailsModal" tabindex="-1" role="dialog" aria-labelledby="packingDetailsModalLabel">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="packingDetailsModalLabel">
+                            <i class="fa fa-archive"></i> {{ __('Packing Details') }}: <span id="packingName"></span>
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped">
+                                        <thead class="bg-primary txt-light">
+                                            <tr>
+                                                <th>{{ __('#') }}</th>
+                                                <th>{{ __('Name') }}</th>
+                                                <th>{{ __('Code') }}</th>
+                                                <th>{{ __('Top Layer') }}</th>
+                                                <th>{{ __('Bottom Layer') }}</th>
+                                                <th>{{ __('Foam') }}</th>
+                                                <th>{{ __('Thickness') }}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="packingItemsTable">
+                                            <!-- Packing items will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">{{ __('Close') }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 
 @section('addCustomScripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
+        $('.js-switch-1').each(function () {
+            new Switchery($(this)[0], {
+                color: '#7c8bc7', jackColor: '#9decff', disabled: false
+            });
+        });
+        $('.js-switch-2').each(function () {
+            new Switchery($(this)[0], {
+                color: '#7c8bc7', jackColor: '#9decff', disabled: false
+            });
+        });
         $(document).ready(function() {
             // Initialize Select2
-            $('#category_id, #material_id').select2({
+            $('#category_id, #material_id, #packing_id').select2({
                 placeholder: "{{ __('Select') }}",
                 allowClear: true
             });
@@ -336,6 +421,19 @@
                 $('#total_cost').val(totalCost.toFixed(2));
             });
 
+            // Handle packing selection
+            $('#packing_id').change(function() {
+                var selectedOption = $(this).find('option:selected');
+                var itemsCount = selectedOption.data('items') || 0;
+
+                if (selectedOption.val()) {
+                    $('#packing-details').show();
+                    $('#packing-items-list').html('<p>{{ __("This packing contains") }} ' + itemsCount + ' {{ __("items") }}</p>');
+                } else {
+                    $('#packing-details').hide();
+                }
+            });
+
             // Handle material form submission
             $('#frmGetDvPieces').submit(function(e) {
                 e.preventDefault();
@@ -373,6 +471,44 @@
                         });
 
                         console.error('Error adding material:', xhr.responseText);
+                    }
+                });
+            });
+
+            // Handle packing form submission
+            $('#frmAddPacking').submit(function(e) {
+                e.preventDefault();
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    data: $(this).serialize(),
+                    success: function(data) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: data.message
+                        }).then(() => location.reload());
+                    },
+                    error: function(xhr) {
+                        let errorMessage = xhr.responseJSON?.message || 'An error occurred while adding the packing.';
+                        let errorTitle = 'Error';
+
+                        if (xhr.status === 403) {
+                            errorTitle = 'Unauthorized';
+                            errorMessage = xhr.responseJSON.message || 'You do not have permission to add packings.';
+                        } else if (xhr.status === 422) {
+                            errorTitle = 'Cannot Add';
+                            errorMessage = xhr.responseJSON.message || 'Packing already added to this job.';
+                        }
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: errorTitle,
+                            text: errorMessage
+                        });
+
+                        console.error('Error adding packing:', xhr.responseText);
                     }
                 });
             });
@@ -432,6 +568,104 @@
                 });
             });
 
+            // Handle delete packing
+            $(document).on('click', '.deletePacking', function(e) {
+                e.preventDefault();
+                var jobId = $(this).data('job-id');
+                var packingId = $(this).data('packing-id');
+                Swal.fire({
+                    title: '{{ __('Are you sure?') }}',
+                    text: '{{ __('You are about to delete this packing from the job!') }}',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: '{{ __('Yes, delete it!') }}'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                            url: "{{ route('scsJob.destroyPacking', ['job' => ':jobId', 'packing' => ':packingId']) }}"
+                                .replace(':jobId', jobId).replace(':packingId', packingId),
+                            type: 'DELETE',
+                            success: function(data) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: '{{ __('Deleted!') }}',
+                                    text: data.message
+                                }).then(() => location.reload());
+                            },
+                            error: function(xhr) {
+                                let errorMessage = xhr.responseJSON?.message || 'An error occurred while deleting the packing.';
+                                let errorTitle = 'Error';
+
+                                if (xhr.status === 403) {
+                                    errorTitle = 'Unauthorized';
+                                    errorMessage = xhr.responseJSON.message || 'You do not have permission to delete packings.';
+                                } else if (xhr.status === 404) {
+                                    errorTitle = 'Not Found';
+                                    errorMessage = xhr.responseJSON.message || 'Packing not found in this job.';
+                                } else if (xhr.status === 422) {
+                                    errorTitle = 'Cannot Delete';
+                                    errorMessage = xhr.responseJSON.message || 'Cannot delete packing from a closed job.';
+                                }
+
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: errorTitle,
+                                    text: errorMessage
+                                });
+
+                                console.error('Error deleting packing:', xhr.responseText);
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Handle show packing details
+            $(document).on('click', '.showPackingDetails', function(e) {
+                e.preventDefault();
+                var packingId = $(this).data('packing-id');
+                var packingName = $(this).data('packing-name');
+
+                // Set the packing name in the modal
+                $('#packingName').text(packingName);
+
+                // Show loading in the table
+                $('#packingItemsTable').html('<tr><td colspan="4" class="text-center"><i class="fa fa-spinner fa-spin"></i> {{ __("Loading...") }}</td></tr>');
+
+                // Show the modal
+                $('#packingDetailsModal').modal('show');
+
+                // Load packing details via AJAX
+                $.ajax({
+                    url: "{{ route('swp.show', ':packingId') }}".replace(':packingId', packingId),
+                    type: 'GET',
+                    success: function(data) {
+                        var itemsHtml = '';
+                        if (data && Object.keys(data).length > 0) {
+                            itemsHtml = '<tr>' +
+                                '<td>1</td>' +
+                                '<td>' + (data.name || 'N/A') + '</td>' +
+                                '<td>' + (data.code || 'N/A') + '</td>' +
+                                '<td>' + (data.top_layer ? data.top_layer.name : 'N/A') + '</td>' +
+                                '<td>' + (data.bottom_layer ? data.bottom_layer.name : 'N/A') + '</td>' +
+                                '<td>' + (data.swp_thk ? data.swp_thk.name : 'N/A') + '</td>' +
+                                '<td>' + (data.swp_type ? data.swp_type.name : 'N/A') + '</td>' +
+                                '</tr>';
+                        } else {
+                            itemsHtml = '<tr><td colspan="7" class="text-center">{{ __("No items found in this packing.") }}</td></tr>';
+                        }
+                        $('#packingItemsTable').html(itemsHtml);
+                    },
+                    error: function(xhr) {
+                        $('#packingItemsTable').html('<tr><td colspan="7" class="text-center text-danger">{{ __("Error loading packing details.") }}</td></tr>');
+                        console.error('Error loading packing details:', xhr.responseText);
+                    }
+                });
+            });
+
             // Handle close job
             $(document).on('click', '.closeJob', function(e) {
                 e.preventDefault();
@@ -481,54 +715,6 @@
                     }
                 });
             });
-
-            // Handle file upload (Commented Out)
-            {{-- $('#uploadDesignForm').submit(function(e) {
-                e.preventDefault();
-                Swal.fire({
-                    title: '{{ __('Uploading...') }}',
-                    allowOutsideClick: false,
-                    didOpen: () => Swal.showLoading()
-                });
-                var formData = new FormData(this);
-                $.ajax({
-                    url: $(this).attr('action'),
-                    type: 'POST',
-                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function(data) {
-                        Swal.close();
-                        Swal.fire({
-                            icon: 'success',
-                            title: '{{ __('Success') }}',
-                            text: data.message
-                        }).then(() => location.reload());
-                    },
-                    error: function(xhr) {
-                        Swal.close();
-                        let errorMessage = xhr.responseJSON?.message || 'An error occurred while uploading the file.';
-                        let errorTitle = 'Error';
-
-                        if (xhr.status === 403) {
-                            errorTitle = 'Unauthorized';
-                            errorMessage = xhr.responseJSON.message || 'You do not have permission to upload files.';
-                        } else if (xhr.status === 422) {
-                            errorTitle = 'Cannot Upload';
-                            errorMessage = xhr.responseJSON.message || 'Validation error occurred.';
-                        }
-
-                        Swal.fire({
-                            icon: 'error',
-                            title: errorTitle,
-                            text: errorMessage
-                        });
-
-                        console.error('Error uploading file:', xhr.responseText);
-                    }
-                });
-            }); --}}
         });
     </script>
 @endsection
