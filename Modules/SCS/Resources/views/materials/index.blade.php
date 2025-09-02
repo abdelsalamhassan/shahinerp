@@ -6,10 +6,20 @@
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{ $pageTitle }}</h6>
-                    </div>
+{{--                    <div class="pull-left">--}}
+{{--                        <h6 class="panel-title txt-dark">{{ $pageTitle }}</h6>--}}
+{{--                    </div>--}}
                     <div style="text-align:{{ $lang == 'ar' ? 'left' : 'right' }};">
+                        <div class="form-group col-md-4 mb-0 d-flex align-items-center">
+                            <label for="categoryFilter" class=" control-label mr-2 {{ $lang == 'ar' ? 'ml-2 mr-0' : 'mr-2 ml-0' }}"></label>
+                            <select id="categoryFilter" class="form-control select2" style="width: auto; min-width: 150px;">
+                                <option value="">{{ __('All Categories') }}</option>
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <button type="button" class="btn btn-primary btn-icon-anim" data-toggle="modal"
                                 data-target="#materialModal" onclick="resetForm()">
                             <span>Add Material</span> <i class="fa fa-plus"></i>
@@ -38,9 +48,11 @@
                                         <th>Name</th>
                                         <th>Specs</th>
                                         <th>Code</th>
+                                        <th>Finance Code</th>
                                         <th>Grade</th>
                                         <th>Unit</th>
                                         <th>Unit Weight</th>
+                                        <th>Scrap</th>
                                         <th>Unit Book Price</th>
                                         <th>Added By</th>
                                         <th>Added Date</th>
@@ -66,4 +78,37 @@
 @section('addCustomScripts')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @include('scs::materials.script')
+@endsection
+
+@section('addCustomStyles')
+    <style>
+        .tbl_options_wrapper {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .btn-xsm {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-square {
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        .btn-xsm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Remove unused popover styles */
+    </style>
 @endsection

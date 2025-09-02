@@ -16,6 +16,7 @@ use Modules\SCS\Http\Controllers\MaterialController;
 use Modules\SCS\Http\Controllers\ScsCategoryMaterialController;
 use Modules\SCS\Http\Controllers\SCSController;
 use Modules\SCS\Http\Controllers\ScsJobController;
+use Modules\SCS\Http\Controllers\ScsSwpPackingController;
 
 Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/', [SCSController::class, 'index']);
@@ -31,6 +32,8 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::post('/{job}/close', [ScsJobController::class, 'close'])->name('scsJob.close');
         Route::get('/{job}/show', [ScsJobController::class, 'show'])->name('scsJob.show');
         Route::post('/{job}/materials', [ScsJobController::class, 'storeMaterials'])->name('scsJob.storeMaterials');
+        Route::post('/{job}/packings', [ScsJobController::class, 'storePacking'])->name('scsJob.storePacking');
+        Route::delete('/{job}/packings/{packing}', [ScsJobController::class, 'destroyPacking'])->name('scsJob.destroyPacking');
         Route::delete('/{job}/materials/{material}', [ScsJobController::class, 'destroyMaterial'])->name('scsJob.destroyMaterial');
 
         Route::get('/{job}/export-pdf', [ScsJobController::class, 'exportPdf'])->name('scsJob.exportPdf');
@@ -44,6 +47,9 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::post('/{job}/upload-design-file', [ScsJobController::class, 'uploadDesignFile'])->name('scsJob.uploadDesignFile');
 
         Route::get('jobs/{job}/staad-analysis', 'ScsJobController@readStaadAnalysis')->name('scsJob.staadAnalysis');
+
+        Route::post('scs-jobs/{job}/convert-to-job', [ScsJobController::class, 'convertToJob'])->name('scsJob.convertToJob');
+        Route::post('scs-jobs/{job}/reopen', [ScsJobController::class, 'reopen'])->name('scsJob.reopen');
 
     });
 
@@ -84,6 +90,15 @@ Route::prefix('scs')->middleware(['auth', 'isActive'])->group(function () {
         Route::get('/buyouts', [MaterialController::class, 'buyouts'])->name('materials.buyouts');
         Route::get('/skids', [MaterialController::class, 'skids'])->name('materials.skids');
 
+    });
+
+    Route::prefix('sandwich-panel')->group(function () {
+        Route::get('/', [ScsSwpPackingController::class, 'index'])->name('swp.index');
+        Route::post('/', [ScsSwpPackingController::class, 'store'])->name('swp.store');
+        Route::get('/search', [ScsSwpPackingController::class, 'searchPanels'])->name('swp.search');
+        Route::get('/{id}', [ScsSwpPackingController::class, 'show'])->name('swp.show');
+        Route::post('/{id}', [ScsSwpPackingController::class, 'update'])->name('swp.update');
+        Route::delete('/{id}', [ScsSwpPackingController::class, 'destroy'])->name('swp.destroy');
     });
 
     Route::get('/get-materials/{category}', [ScsJobController::class, 'getMaterialsByCategory'])->name('scsJob.getMaterialsByCategory');

@@ -15,6 +15,22 @@
         </select>
     </div>
 </div>
+@if ( Auth::user()->groups()->where('group_name', 'Strumis Customer CRL')->count() || Auth::user()->groups()->where('group_name', 'System Administrator')->count())
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label for="">Commercial Registration Number</label>
+            <input type="text" name="cr_number"  class="form-control input-sm" value="{{old('cr_number',(isset($customer)?$customer->cr_number:''))}}" >
+        </div>
+        <div class="form-group col-md-6">
+            <label for="">VAT Number </label>
+            <input type="text" name="vat_no"  class="form-control input-sm" value="{{old('vat_no',(isset($customer)?$customer->vat_no:''))}}">
+
+        </div>
+    </div>
+
+@endif
+
 <div class="row">
     <div class="form-group col-md-6">
         <label for="">Customer Currency</label>

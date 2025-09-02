@@ -5,9 +5,10 @@ namespace Modules\Vms\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 use DateTimeInterface;
-
+use Illuminate\Database\Eloquent\SoftDeletes;
 class VehicleMaintenanceService extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'purchase_request_id',
         'invoice_service_id',
