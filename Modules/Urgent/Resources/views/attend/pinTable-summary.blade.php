@@ -36,9 +36,9 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th class="text-center">PIN: رقم الموظف</th>
-                                        <th class="text-center">Total Overtime: اجمالى الاضافى</th>
-                                        <th class="text-center">Total Discounts: اجمالى الخصومات</th>
+                                        <th class="text-center"> : رقم الموظف</th>
+                                        <th class="text-center"> : اجمالى الاضافى</th>
+                                        <th class="text-center"> : اجمالى الخصومات</th>
                                     </tr>
                                     </thead>
                                     <tbody>

@@ -133,14 +133,14 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th class="text-center">PIN: رقم الموظف</th>
-                                        <th class="text-center">Check-in: بصمةالدخول</th>
-                                        <th class="text-center">Break-in: بداية الراحة</th>
-                                        <th class="text-center">Break-out: نهاية الراحة</th>
-                                        <th class="text-center">Check-out: بصمة الخروج</th>
-                                        <th class="text-center">Date: التاريخ</th>
-                                        <th class="text-center">Overtime: الاضافى</th>
-                                        <th class="text-center">Discounts: الخصومات</th>
+                                        <th class="text-center"> رقم الموظف</th>
+                                        <th class="text-center"> بصمةالدخول</th>
+                                        <th class="text-center"> بداية الراحة</th>
+                                        <th class="text-center"> نهاية الراحة</th>
+                                        <th class="text-center">بصمة الخروج</th>
+                                        <th class="text-center"> التاريخ</th>
+                                        <th class="text-center"> الاضافى</th>
+                                        <th class="text-center"> الخصومات</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -150,14 +150,14 @@
                                     <tfoot>
                                     @if(!empty($searchedPin))
                                         <tr class="table-success fw-bold">
-                                            <td colspan="7" class="text-end">Total for PIN {{ $searchedPin }}:</td>
+                                            <td colspan="7" class="text-end">الاجمالى لرقم الموظف {{ $searchedPin }}:</td>
                                             <td class="text-center">{{ $totalOvertime ?? '0:00' }}</td>
                                             <td class="text-center">{{ $totalDiscounts ?? '0:00' }}</td>
                                         </tr>
                                     @endif
 
                                     <tr class="table-primary fw-bold">
-                                        <td colspan="7" class="text-end">Grand Total (All Employees):</td>
+                                        <td colspan="7" class="text-end">الاجمالى لجميع الموظفين:</td>
                                         <td class="text-center" id="grand-total-overtime">0:00</td>
                                         <td class="text-center" id="grand-total-discounts">0:00</td>
                                     </tr>
