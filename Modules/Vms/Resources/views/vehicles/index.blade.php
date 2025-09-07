@@ -594,6 +594,7 @@
         </div>
       </div>
 
+
     <div class="modal fade" id="externalVehicleModal"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
           <div class="modal-content">
@@ -1214,6 +1215,162 @@
               });
               $('div#vehicleModal').modal();
           });
+
+          //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+          // Get Data For One Record To Update It
+          $('table#sold_vehicles_table').on('click', ".edit_vehicle_btn", function (e) {
+              e.preventDefault();
+              var currentID = soldVehiclesTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+              $.ajax({
+                  headers: {
+                      'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                  },
+                  {{--url: "{{route('PurchaseInvoice.edit')}}",--}}
+                  url: '{{url('vms/Vehicles')}}/'+currentID+'/edit',
+                  dataType: 'json',
+                  type: 'GET',
+                  data: {
+                      id: currentID,
+                  },
+                  beforeSend: function () {
+                      $("#modalHeading").html("{{__('vms::vehicle.editing_vehicle_data')}}");
+                      blockElement($('body'));
+                      $("#vehicleModelsSave").html(" {{__('vms::vehicle.update')}}");
+                  },
+                  success: function (data) {
+                      $('input#vehicle_id').val(data.id);
+
+                      //$('select#vehicle_type_id').val(data.vehicle_type_id).trigger('change',{vehicle_type_id:data.vehicle_type_id});
+                      $('select#vehicle_type_id').val(data.vehicle_type_id).trigger('change');
+                      $('select#vehicle_trademark_id').val(data.vehicle_trademark_id).trigger('change');
+                      $('select#vehicle_model_id').val(data.vehicle_model_id).trigger('change');
+                      $('select#vehicle_color_id').val(data.vehicle_color_id).trigger('change');
+                      $('select#vehicle_manufacturing_year').val(data.vehicle_manufacturing_year).trigger('change');
+                      $('select#vehicle_status_id').val(data.vehicle_status_id).trigger('change');
+
+                      $('input#vehicle_plate_char_en').val(data.vehicle_plate_char_en);
+                      $('input#vehicle_plate_no_en').val(data.vehicle_plate_no_en);
+                      $('input#vehicle_GPS_serial').val(data.vehicle_GPS_serial);
+
+                      $('select#vehicle_driver_id').val(data.vehicle_driver_id).trigger('change');
+                      $('select#vehicle_service_location_id').val(data.vehicle_service_location_id).trigger('change');
+                      $('select#vehicle_insurance_policy_id').val(data.vehicle_insurance_policy_id).trigger('change');
+                      $('select#vehicle_insurance_type_id').val(data.vehicle_insurance_type_id).trigger('change');
+
+                      $('input#vehicle_plate_char_ar').val(data.vehicle_plate_char_ar);
+                      $('input#vehicle_plate_no_ar').val(data.vehicle_plate_no_ar);
+
+                      $('select#vehicle_owner_id').val(data.vehicle_owner_id).trigger('change');
+                      $('select#vehicle_ownership_status_id').val(data.vehicle_ownership_status_id).trigger('change');
+
+                      $('input#vehicle_chassis_number').val(data.vehicle_chassis_number);
+                      $('input#vehicle_engine_number').val(data.vehicle_engine_number);
+                      $('input#vehicle_gear_number').val(data.vehicle_gear_number);
+                      $('input#vehicle_weight').val(data.vehicle_weight);
+                      $('input#vehicle_license_end_date').val(data.vehicle_license_end_date);
+                      $('input#vehicle_periodic_inspection_end_date').val(data.vehicle_periodic_inspection_end_date);
+                      $('input#vehicle_balance_card_start_date').val(data.vehicle_balance_card_start_date);
+                      $('input#vehicle_balance_card_end_date').val(data.vehicle_balance_card_end_date);
+                      if (data.vehicle_working_status===1) {
+                          if(!$('input#vehicle_working_status').is(':checked'))
+                              $('input#vehicle_working_status').trigger('click');
+                      } else {
+                          if($('input#vehicle_working_status').is(':checked'))
+                              $('input#vehicle_working_status').trigger('click');
+                      }
+
+                      $('input#vehicle_current_price').val(data.vehicle_current_price);
+                      $('input#vehicle_serial_number').val(data.vehicle_serial_number);
+                      $('input#vehicle_notes').text(data.vehicle_notes);
+                  },
+                  error: function () {
+                      showError('error', 'Unexpected error occurred');
+                  },
+                  complete: function () {
+                      $('body').unblock();
+                  }
+              });
+              $('div#vehicleModal').modal();
+          });
+
+
+          //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+          // Get Data For One Record To Update It
+          $('table#stolen_vehicles_table').on('click', ".edit_vehicle_btn", function (e) {
+              e.preventDefault();
+              var currentID = stolenVehiclesTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+              $.ajax({
+                  headers: {
+                      'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                  },
+                  {{--url: "{{route('PurchaseInvoice.edit')}}",--}}
+                  url: '{{url('vms/Vehicles')}}/'+currentID+'/edit',
+                  dataType: 'json',
+                  type: 'GET',
+                  data: {
+                      id: currentID,
+                  },
+                  beforeSend: function () {
+                      $("#modalHeading").html("{{__('vms::vehicle.editing_vehicle_data')}}");
+                      blockElement($('body'));
+                      $("#vehicleModelsSave").html(" {{__('vms::vehicle.update')}}");
+                  },
+                  success: function (data) {
+                      $('input#vehicle_id').val(data.id);
+
+                      //$('select#vehicle_type_id').val(data.vehicle_type_id).trigger('change',{vehicle_type_id:data.vehicle_type_id});
+                      $('select#vehicle_type_id').val(data.vehicle_type_id).trigger('change');
+                      $('select#vehicle_trademark_id').val(data.vehicle_trademark_id).trigger('change');
+                      $('select#vehicle_model_id').val(data.vehicle_model_id).trigger('change');
+                      $('select#vehicle_color_id').val(data.vehicle_color_id).trigger('change');
+                      $('select#vehicle_manufacturing_year').val(data.vehicle_manufacturing_year).trigger('change');
+                      $('select#vehicle_status_id').val(data.vehicle_status_id).trigger('change');
+
+                      $('input#vehicle_plate_char_en').val(data.vehicle_plate_char_en);
+                      $('input#vehicle_plate_no_en').val(data.vehicle_plate_no_en);
+                      $('input#vehicle_GPS_serial').val(data.vehicle_GPS_serial);
+
+                      $('select#vehicle_driver_id').val(data.vehicle_driver_id).trigger('change');
+                      $('select#vehicle_service_location_id').val(data.vehicle_service_location_id).trigger('change');
+                      $('select#vehicle_insurance_policy_id').val(data.vehicle_insurance_policy_id).trigger('change');
+                      $('select#vehicle_insurance_type_id').val(data.vehicle_insurance_type_id).trigger('change');
+
+                      $('input#vehicle_plate_char_ar').val(data.vehicle_plate_char_ar);
+                      $('input#vehicle_plate_no_ar').val(data.vehicle_plate_no_ar);
+
+                      $('select#vehicle_owner_id').val(data.vehicle_owner_id).trigger('change');
+                      $('select#vehicle_ownership_status_id').val(data.vehicle_ownership_status_id).trigger('change');
+
+                      $('input#vehicle_chassis_number').val(data.vehicle_chassis_number);
+                      $('input#vehicle_engine_number').val(data.vehicle_engine_number);
+                      $('input#vehicle_gear_number').val(data.vehicle_gear_number);
+                      $('input#vehicle_weight').val(data.vehicle_weight);
+                      $('input#vehicle_license_end_date').val(data.vehicle_license_end_date);
+                      $('input#vehicle_periodic_inspection_end_date').val(data.vehicle_periodic_inspection_end_date);
+                      $('input#vehicle_balance_card_start_date').val(data.vehicle_balance_card_start_date);
+                      $('input#vehicle_balance_card_end_date').val(data.vehicle_balance_card_end_date);
+                      if (data.vehicle_working_status===1) {
+                          if(!$('input#vehicle_working_status').is(':checked'))
+                              $('input#vehicle_working_status').trigger('click');
+                      } else {
+                          if($('input#vehicle_working_status').is(':checked'))
+                              $('input#vehicle_working_status').trigger('click');
+                      }
+
+                      $('input#vehicle_current_price').val(data.vehicle_current_price);
+                      $('input#vehicle_serial_number').val(data.vehicle_serial_number);
+                      $('input#vehicle_notes').text(data.vehicle_notes);
+                  },
+                  error: function () {
+                      showError('error', 'Unexpected error occurred');
+                  },
+                  complete: function () {
+                      $('body').unblock();
+                  }
+              });
+              $('div#vehicleModal').modal();
+          });
+
 
           ////////////////////////////////////////////////////////////
           $('#addExternalVehicle').click(function (e) {

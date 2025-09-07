@@ -121,6 +121,117 @@
                 </div>
             </div>
 
+            <div class="modal fade" id="invoiceItemCompModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content" >
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                            <h5 class="modal-title" id="modalHeading"></h5>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-wrap">
+                                <form id="invoiceItemCompForm" action="" method="post">
+                                    @csrf
+                                    <div class="form-body">
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label class="control-label mb-10 text-left">
+                                                    {{__('vms::vehicle.item_name')}}
+                                                    <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Store Item" id="add_store_item_modal_btn"></i>
+                                                </label>
+                                                <select name="store_item_id" id="store_item_id"   tabindex="1" required class="select2 optional" style="direction: ltr">
+                                                    <option></option>
+                                                    @forelse($storeItems as $storeItem)
+                                                        <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
+                                                            {{ $storeItem->item_code }} - {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
+                                                        </option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-3">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
+                                                <input name="quantity" id="item_quantity" tabindex="1" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="{{'1'}}" >
+                                            </div>
+                                            <div class="form-group col-md-3">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
+                                                <input name="unit_price_without_vat" id="item_unit_price_without_vat" tabindex="1" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="{{'0.01'}}" >
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester')}}</label>
+                                                <select name="purchase_requester_id" tabindex="1" id="item_purchase_requester_id" class="select2 optional form-control" >
+                                                    <option></option>
+                                                    @forelse($requesters as $requester)
+                                                        <option value="{{$requester->id}}" @if($requester->id == old('purchase_requester_id')) selected @endif>{{$requester->purchase_requester_ar }}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-3">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
+                                                <input name="vat_percentage" id="item_vat_percentage" tabindex="1" type="number" min="0" step="0.0001" class="form-control input-sm" value="{{config('custom.percentage')}}" >
+                                            </div>
+                                            <div class="form-group col-md-3">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
+                                                <input name="unit_price_vat_amount" tabindex="1" readonly id="item_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="{{'0.01'}}" >
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
+                                                <select name="purchase_request_id" tabindex="1" id="item_purchase_request_id" class="select2 optional form-control" >
+                                                    <option></option>
+                                                    @forelse($requests as $request)
+                                                        <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-3">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price_with_vat')}}</label>
+                                                <input name="unit_price" tabindex="1" readonly id="item_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="{{'1.00'}}" >
+                                            </div>
+                                            <div class="form-group col-md-3">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_no_vat')}}</label>
+                                                <input name="total_price_without_vat" tabindex="1" readonly id="item_total_price_without_vat" class="form-control" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="{{'1.00'}}" >
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_no')}}</label>
+                                                <select name="vehicle_id" id="item_vehicle_id" tabindex="1" class="select2 optional form-control" >
+                                                    <option></option>
+                                                    @forelse($vehicles as $vehicle)
+                                                        <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-3">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
+                                                <input name="total_price" tabindex="1" class="form-control" readonly id="item_total_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="{{'1.00'}}" >
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-9">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
+                                                <textarea name="item_notes" tabindex="1" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" id="saveBtnComp" form="invoiceItemCompForm" class="btn btn-primary fa fa-plus" style="height: 40px;"></button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" style="height: 40px; width: 90px;">{{__('vms::vehicle.close')}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="modal fade" id="invoiceServiceModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
@@ -253,6 +364,11 @@
                                  <i class="fa fa-plus"></i>
                              </button>
 
+                              <button type="submit" id="tab_add_request_itemComp_lnk" class="btn btn-primary btn-icon btn-icon-anim">
+                                 <span>{{__('vms::vehicle.add_compItems')}}</span>
+                                 <i class="fa fa-plus"></i>
+                             </button>
+
                              <button type="submit" id="tab_add_request_service_lnk" class="btn btn-primary btn-icon btn-icon-anim">
                                  <span>{{__('vms::vehicle.add_services')}}</span>
                                  <i class="fa fa-plus"></i>
@@ -276,6 +392,13 @@
                                             {{__('vms::vehicle.invoice_items')}}
                                         </a>
                                     </li>
+
+                                    <li @if(!old('service_description') || old('service_description')) class="nonActive" @endif role="presentation">
+                                        <a aria-expanded="true" data-toggle="tab" role="tab" id="show_request_itemsComp_lnk" href="#tab_request_itemsComp_table">
+                                            {{__('vms::vehicle.invoice_compItems')}}
+                                        </a>
+                                    </li>
+
                                     <li role="presentation" @if(old('service_description')) class="active" @endif>
                                         <a  data-toggle="tab" id="show_request_services_lnk" role="tab" href="#tab_request_services_table" aria-expanded="false">
                                             {{__('vms::vehicle.invoice_services')}}
@@ -316,8 +439,42 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div id="tab_request_services_table" class="tab-pane fade" role="tabpanel">
 
+                                    <div id="tab_request_itemsComp_table" class="tab-pane fade " role="tabpanel">
+                                        <div class="table-wrap">
+                                            <div class="table-responsive">
+                                                <table id="tbl_invoiceItemComp" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%">
+                                                    <thead class="bg-primary txt-light">
+                                                    <tr>
+                                                        <th>#</th>
+                                                        <th>ID</th>
+                                                        <th>{{__('كود الصنف')}}</th>
+                                                        <th>{{__('vms::vehicle.item_type')}}</th>
+                                                        <th>{{__('vms::vehicle.part_number')}}</th>
+                                                        <th>{{__('vms::vehicle.trade_mark')}}</th>
+                                                        <th>{{__('vms::vehicle.unit')}}</th>
+                                                        <th>{{__('vms::vehicle.quantity')}}</th>
+                                                        <th>{{__('vms::vehicle.unit_price')}} </th>
+                                                        <th>{{__('vms::vehicle.vat_percentage')}} </th>
+                                                        <th>{{__('vms::vehicle.vat_amount')}} </th>
+                                                        <th>{{__('vms::vehicle.unit_price_with_vat')}} </th>
+                                                        <th>{{__('vms::vehicle.total_no_vat')}} </th>
+                                                        <th>{{__('vms::vehicle.total_price')}}</th>
+                                                        <th>{{__('vms::vehicle.request_number')}}</th>
+                                                        <th>{{__('vms::vehicle.purchase_for')}}</th>
+                                                        <th>{{__('vms::vehicle.notes')}}</th>
+                                                        <th>{{__('vms::vehicle.options')}}</th>
+                                                    </tr>
+                                                    </thead>
+
+                                                    <tbody>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="tab_request_services_table" class="tab-pane fade" role="tabpanel">
                                         <div class="table-wrap">
                                             <div class="table-responsive">
                                                 <table id="tbl_invoiceService"  class="table table-condensed table-hover table-bordered display txt-center" style="width:100%;" >
@@ -681,6 +838,22 @@
             $('input#item_notes').val('');
         }
 
+        function resetItemCompForm(){
+            $("#invoiceItemCompForm")[0].reset();
+            $('select#store_item_id').trigger('change');
+            $('input#item_quantity').val(1);
+            $('input#item_unit_price_without_vat').val(0.01);
+            $('input#item_vat_percentage').val('{{config('custom.percentage')}}');
+            $('input#item_unit_price_vat_amount').val(0.01);
+            $('input#item_unit_price').val(1);
+            $('select#item_purchase_requester_id').trigger('change');
+            $('select#item_purchase_request_id').trigger('change');
+            $('select#item_vehicle_id').trigger('change');
+            $('input#item_total_price_without_vat').val(1);
+            $('input#item_total_price').val(1);
+            $('input#item_notes').val('');
+        }
+
         function resetServiceForm(){
             $("#invoiceServiceForm")[0].reset();
             $('input#service_description').val('');
@@ -717,6 +890,15 @@
                     $('#invoiceItemModel').modal('show');
                 });
 
+            $('#tab_add_request_itemComp_lnk').click(function(e){
+                e.preventDefault();
+                resetItemCompForm();
+                $("#modalHeading").html("{{__('vms::vehicle.adding_invoiceItem')}}");
+                {{--$("#saveBtnComp").html(" {{__('vms::vehicle.add_item_to_invoice')}}");--}}
+                $("#saveBtnComp").html(" {{__('vms::vehicle.add_item_to_invoice')}}");
+                $('#invoiceItemCompModel').modal('show');
+            });
+
             $('#invoiceItemForm').submit(function (e) {
                     e.preventDefault();
 
@@ -738,6 +920,7 @@
                                 invoiceItemTbl.draw();
                                 updateInvoiceAmounts(data.data.invoice);
                                 showSuccess("Success", data.message);
+                                $('#invoiceItemModel').modal('hide');
                             }
                         },
                         error: function (error) {
@@ -750,7 +933,128 @@
                     });
                 });
 
+            $('#invoiceItemCompForm').submit(function (e) {
+                e.preventDefault();
+
+                var formData = new FormData($('#invoiceItemCompForm')[0]);
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data:formData, //get all values from Form and then pass this Form to URL.
+                    url: '{{ route('PurchaseInvoice.addPurchaseInvoiceItemComp',['purchaseInvoice'=>$purchaseInvoice->id]) }}',
+                    type:"POST",
+                    dataType:'json',
+                    processData: false,
+                    contentType: false,
+                    cache: false,
+                    success: function (data) {
+                        if (data.success) {
+                            resetItemCompForm();
+                            invoiceItemCompTbl.draw();
+                            updateInvoiceAmounts(data.data.invoice);
+                            showSuccess("Success", data.message);
+                            $('#invoiceItemCompModel').modal('hide');
+                        }
+                    },
+                    error: function (error) {
+                        var err = JSON.parse(error.responseText);
+                        if (typeof err.errors[0] !== "undefined")
+                            showError('error', err.errors[0]);
+                        else
+                            showError('error', err.message);
+                    },
+                });
+            });
+
             let invoiceItemTbl =  $('table#tbl_invoiceItem').DataTable({
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend:    'copyHtml5',
+                        text:      '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend:    'excelHtml5',
+                        text:      '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function ( win ) {
+                            $(win.document.body)
+                                .css( 'font-size', '10pt' )
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function ( e, dt, button, config ) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob( [ JSON.stringify( data ) ] ),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend:    'colvis',
+                        colvis: 'Change columns',
+                        columnText: function ( dt, idx, title ) {
+                            return (idx+1)+': '+title;
+                        },
+                        text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                serverSide:true,
+                processing:true,
+                ajax:{
+                    url : window.location.href,
+                    data: {
+                        table_id : 'tbl_invoiceItem'
+                    }
+                },
+                columns:[
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+                    {data:'id',name:'id',visible:false},
+                    {data:'store_item.item_code',name:'storeItem.item_code'},
+                    {data: 'store_item.item_type.item_type_name', name: 'storeItem.itemType.item_type_name'},
+                    {data:'store_item.item_specifications', name:'storeItem.item_specifications'},
+
+                    {data:'store_item.item_trademark.trademark_name', name:'storeItem.itemTrademark.trademark_name'},
+                    //{data:'storeItem.item_description', name:'storeItem.item_description'},
+                    {data:'store_item.item_unit.item_unit_name', name:'storeItem.itemUnit.item_unit_name'},
+                    {data:'quantity', name:'quantity'},
+                    {data:'unit_price_without_vat', name:'unit_price_without_vat'},
+                    {data:'vat_percentage', name:'vat_percentage'},
+                    {data:'unit_price_vat_amount', name:'unit_price_vat_amount'},
+                    {data:'unit_price', name:'unit_price'},
+                    {data:'total_price_without_vat', name:'total_price_without_vat'},
+                    {data:'total_price', name:'total_price'},
+
+                    {data:'purchase_request.request_number', name:'purchaseRequest.request_number'},
+                    {data:'vehicle.plate_number', name:'vehicle.plate_number'},
+                    {data:'item_notes', name:'item_notes'},
+                    {data:'options',name:'options'},
+                ],
+                order: [[ 1, "desc" ]],
+            });
+
+            let invoiceItemCompTbl =  $('table#tbl_invoiceItemComp').DataTable({
                     dom: 'Blfrtip',
                     buttons: [
                         //Copy Table
@@ -808,7 +1112,7 @@
                     ajax:{
                         url : window.location.href,
                         data: {
-                            table_id : 'tbl_invoiceItem'
+                            table_id : 'tbl_invoiceItemComp'
                         }
                     },
                     columns:[
@@ -869,6 +1173,7 @@
                             updateInvoiceAmounts(data.data.invoice);
 
                             showSuccess("Success", data.message);
+                            $('#invoiceServiceModel').modal('hide');
                         }
                     },
                     error: function (error) {
@@ -1042,6 +1347,7 @@
                                 success: function (data) {
                                     if(data.success){
                                         invoiceItemTbl.draw(); //Make automatic refresh for yajra table in index page after
+                                        invoiceItemCompTbl.draw();
                                                                // deleting record to show remaining values.
                                         invoiceServiceTbl.draw();
                                         updateInvoiceAmounts(data.data.invoice);

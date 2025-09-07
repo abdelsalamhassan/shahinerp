@@ -26,4 +26,5 @@ class VehicleTrademark extends Model
     public function models(){
         return $this->hasMany(VehicleModel::class);
     }
+
 }

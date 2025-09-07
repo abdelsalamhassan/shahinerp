@@ -33,6 +33,20 @@ return [
 
     'connections' => [
 
+        'shahin_erp_db' => [
+            'driver' => 'mysql',
+            'host' => env('DB_ATTENDANCE_HOST', '127.0.0.1'),
+            'port' => env('DB_ATTENDANCE_PORT', '3306'),
+            'database' => env('DB_ATTENDANCE_DATABASE', 'shahin_erp_db'),
+            'username' => env('DB_ATTENDANCE_USERNAME', 'root'),
+            'password' => env('DB_ATTENDANCE_PASSWORD', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+            'engine' => null,
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'database' => env('DB_DATABASE', database_path('database.sqlite')),

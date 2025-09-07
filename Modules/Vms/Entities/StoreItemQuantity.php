@@ -39,6 +39,15 @@ class StoreItemQuantity extends Model
 
     public function quantityIssues()
     {
-        return $this->belongsToMany(StoreItemIssue::class,'item_issue_quantities','quantity_id','item_issue_id')->withPivot('issue_quantity', 'issue_unit_price');;
+        return $this->belongsToMany(StoreItemIssue::class,'item_issue_quantities','quantity_id','item_issue_id')->withPivot('issue_quantity', 'issue_unit_price');
     }
+
+    public function quantityReturns(){
+        return $this->belongsToMany(StoreItemReturn::class,'item_return_quantities','quantity_id','item_return_id')->withPivot('return_quantity','return_unit_price');
+    }
+
+    public function quantityReservedReturns(){
+        return $this->belongsToMany(StoreItemReservedReturn::class,'item_return_reservedQuantities','quantity_id','item_return_id')->withPivot('return_quantity','return_unit_price');
+    }
+
 }

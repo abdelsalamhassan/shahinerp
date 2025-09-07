@@ -9,7 +9,23 @@
                 <div class="clearfix"></div>
             </div>
             <div class="panel-wrapper collapse in">
-                <div class="panel-body">
+              <div class="panel-body">
+               <div  class="pills-struct">
+
+                        <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="store_quantities_tab_menu">
+                            <li class="active" role="presentation">
+                                <a aria-expanded="true"  data-toggle="tab" role="tab" id="store_issues_tab_lnk" href="#store_issues_table_tab">
+                                    {{__('vms::vehicle.storeItemIssues')}}
+                                </a>
+                            </li>
+                            <li role="presentation">
+                                <a aria-expanded="true"  data-toggle="tab" role="tab" id="store_compIssues_tab_lnk" href="#store_compIssues_table_tab">
+                                    {{__('vms::vehicle.storeItemCompIssues')}}
+                                </a>
+                            </li>
+                        </ul>
+                  <div class="tab-content">
+                   <div id="store_issues_table_tab" class="tab-pane fade active in" role="tabpanel">
                     <div class="table-wrap">
                         <div class="table-responsive">
                             <table id="tblStoreItemIssues"
@@ -44,10 +60,51 @@
                             <label style="font-weight:bold;" id="total_issue_price">{{$total_issue_price}} </label><label style="font-weight:bold;">&nbsp;SAR</label>
                         </div>
                     </div>
+                   </div>
+
+                      <div id="store_compIssues_table_tab" class="tab-pane fade" role="tabpanel">
+                          <div class="table-wrap">
+                              <div class="table-responsive">
+                                  <table id="tblStoreItemCompIssues"
+                                         class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%" >
+                                      <thead class="bg-primary txt-light">
+                                      <tr>
+                                          <th>#</th>
+                                          <th>id</th>
+                                          <th>{{__('vms::vehicle.item_code')}}</th>
+                                          <th>{{__('vms::vehicle.item_type')}}</th>
+                                          <th>{{__('vms::vehicle.unit')}}</th>
+                                          <th>{{__('vms::vehicle.quantity')}}</th>
+                                          <th>{{__('vms::vehicle.issued_for')}}</th>
+                                          <th>{{__('vms::vehicle.total_price')}}</th>
+                                          <th>{{__('vms::vehicle.issue_number')}}</th>
+                                          <th>{{__('vms::vehicle.issue_date')}}</th>
+                                          <th>{{__('vms::vehicle.vjob_km_read')}}</th>
+                                          <th>{{__('vms::vehicle.added_by')}}</th>
+                                          <th>{{__('vms::vehicle.added_date')}}</th>
+                                          <th>{{__('vms::vehicle.notes')}}</th>
+                                          <th>{{__('vms::vehicle.options')}}</th>
+                                      </tr>
+                                      </thead>
+
+                                      <tbody>
+                                      </tbody>
+                                  </table>
+                              </div>
+                              <br>
+                              <div class="form-group col-md-6">
+                                  <h6 class="panel-title txt-dark">{{__('vms::vehicle.total_compIssues_price')}}:</h6>
+                                  <label style="font-weight:bold;" id="total_compIssue_price">{{$total_compIssue_price}} </label><label style="font-weight:bold;">&nbsp;SAR</label>
+                              </div>
+                          </div>
+                      </div>
+
                 </div>
             </div>
         </div>
     </div>
+</div>
+</div>
 </div>
 <!-- /DataTable Row -->
 

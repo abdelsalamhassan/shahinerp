@@ -44,6 +44,11 @@ class PurchaseInvoice extends Model
         return $this->hasMany(PurchaseInvoiceItem::class,'invoice_id');
     }
 
+    public function itemsComp()
+    {
+        return $this->hasMany(PurchaseInvoiceItemComp::class,'invoice_id');
+    }
+
     public function services()
     {
         return $this->hasMany(PurchaseInvoiceService::class,'invoice_id');

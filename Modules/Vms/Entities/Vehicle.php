@@ -145,6 +145,10 @@ class Vehicle extends Model
     {
         return $this->morphMany('Modules\Vms\Entities\StoreItemIssue', 'issued_for');
     }
+    public function returns()
+    {
+        return $this->hasMany('Modules\Vms\Entities\StoreItemReturn','return_vehicle_id');
+    }
 
     public function externalMaintenanceServices()
     {

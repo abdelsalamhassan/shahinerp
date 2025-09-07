@@ -26,6 +26,7 @@
                 <th>{{__('vms::vehicle.piece_price')}}</th>
                 <th>{{__('vms::vehicle.total_price')}}</th>
                 <th>{{__('vms::vehicle.vehicle')}}</th>
+                <th>{{__('vms::vehicle.notes')}}</th>
                 <th>{{__('vms::vehicle.added_by')}}</th>
                 <th>{{__('vms::vehicle.added_date')}}</th>
                 <th>{{__('vms::vehicle.options')}}</th>
@@ -161,6 +162,7 @@
                     {data: 'unit_price', name: 'unit_price'},
                     {data: 'total_price', name: 'total_price'},
                     {data: 'is_for.plate_number' , name: 'is_for.plate_number',orderable:false},
+                    {data: 'purchase_invoice_service.service_notes' , name:'purchaseInvoiceService.service_notes'},
                     {data: 'user.name', name: 'user.name'},
                     {data: 'created_at', name: 'created_at'},
                     {data: 'tbl_options', name: 'tbl_options'},

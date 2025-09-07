@@ -29,7 +29,7 @@
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.issued_for')}}</label>
                                 <select name="issued_for_id" id="issue_vehicle_id" class="form-control select2">
                                     @forelse($vehicles as $vehicle)
-                                        <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
+                                         <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
                                     @empty
                                     @endforelse
                                 </select>

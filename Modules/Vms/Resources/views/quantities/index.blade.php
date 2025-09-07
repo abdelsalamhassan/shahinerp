@@ -21,6 +21,7 @@
     </div>
     <!-- /DataTable Row -->
     @include('vms::storeIssues.issueFreeModal')
+    @include('vms::storeReturns.returnFreeModal')
     @include('vms::storeIssues.issueReservedModal')
 
 @endsection

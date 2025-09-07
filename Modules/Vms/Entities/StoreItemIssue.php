@@ -51,9 +51,9 @@ class StoreItemIssue extends Model
         return $this->belongsToMany(StoreItemQuantity::class,'item_issue_quantities','item_issue_id','quantity_id')->withPivot('issue_quantity', 'issue_unit_price')->withTimestamps();
     }
 
-    public function issueReturns(){
-        return $this->hasMany(StoreItemReturn::class,'item_issue_id');
-    }
+//    public function issueReturns(){
+//        return $this->hasMany(StoreItemReturn::class,'item_issue_id');
+//    }
 
     public function issued_for()
     {

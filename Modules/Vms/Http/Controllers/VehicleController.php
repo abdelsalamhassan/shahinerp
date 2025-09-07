@@ -99,11 +99,23 @@ class VehicleController extends Controller
         $vehicleClassifications     = VehicleClassification::all();
         $vehicleTypes               = VehicleType::all();
         $vehicleTrademarks          = VehicleTrademark::all();
-        $firstVehicleTrademark      = $vehicleTrademarks->first();
+       // $vehicleTrademarks          = VehicleTrademark::with('models')->get();
+       // $vehicleTrademarks          = VehicleTrademark::with(['models.vehicles'])->where('is_external_vehicle','=',1)->get();
+       /// dd($vehicleTrademarks);
+       // $vehicleTrademarksExternal          = VehicleTrademark::with(['models.vehicles'])->whereHas('is_external_vehicle','=',0)->get();
+            $firstVehicleTrademark      = $vehicleTrademarks->first();
+           // $firstVehicleTrademarkExternal      = $vehicleTrademarksExternal->first();
         $vehicleModels              = (is_null($firstVehicleTrademark))?[]:$firstVehicleTrademark->models;
-        if(old('vehicle_trademark_id')){
-            $vehicleModels = VehicleTrademark::find(old('vehicle_trademark_id'))->models;
-        }
+
+        // $vehicleModels              = (is_null($vehicleTrademarks))?[]:$vehicleTrademarks->models;
+       // $vehicleModelExternals              = (is_null($firstVehicleTrademarkExternal))?[]:$firstVehicleTrademarkExternal->models;
+            if(old('vehicle_trademark_id')){
+                $vehicleModels = VehicleTrademark::find(old('vehicle_trademark_id'))->models;
+            }
+//            if(old('vehicle_trademark_id')){
+//                $vehicleModelExternals = VehicleTrademark::find(old('vehicle_trademark_id'))->models;
+//            }
+
         $vehicleColors              = VehicleColor::orderBy('vehicle_color_hex','asc')->get();
         $vehicleDrivers             = VehicleDriver::all();
         $vehicleOwners              = VehicleOwner::all();
@@ -316,10 +328,14 @@ class VehicleController extends Controller
                         ' <div class="tbl_options_div hidden">
                                  '
                         .'
-                                    <a href="'.url('vms/'.($request->table=='externalVehiclesTable'?'ExternalVehicles':'Vehicles').'/'.$vehicle->id.'/edit').'" class="'.
+                           <a href="'.url('vms/'. ($request->table=='vehiclesTable' || $request->table=='soldVehiclesTable' || $request->table=='stolenVehiclesTable')? 'Vehicles':'ExternalVehicles'
+
+                            .'/'.$vehicle->id.'/edit').'" class="'.
 
                             match($request->table){
                                 'vehiclesTable'         => 'edit_vehicle_btn',
+                                'soldVehiclesTable'         => 'edit_vehicle_btn',
+                                'stolenVehiclesTable'   => 'edit_vehicle_btn',
                                 'externalVehiclesTable' => 'edit_externalVehicle_btn',
                                 default => ''
                             }
@@ -850,6 +866,37 @@ class VehicleController extends Controller
             abort(404);
         }
     }
+
+//    public function getExternalVehicleTrademarkModels(Request $request){
+//        if(!Auth::user()->hasPermission('Vehicles Data','Read')){
+//            abort(403);
+//        }
+//        if($request->ajax()){
+//            $status     = 0;
+//            $message    = '';
+//
+//            $validator = Validator::make($request->all(), [
+//                'trademark_id' => 'required|integer|exists:vehicle_trademarks,id'
+//            ]);
+//            if($validator->fails()){
+//                $message    = 'Invalid Input Data';
+//                $errors     = $validator->errors();
+//                return response()->json(compact(['status','message','errors']));
+//            }
+//
+//            $vehicleTrademark   = VehicleTrademark::findOrFail($request->trademark_id);
+//            $models = $vehicleTrademark->models;
+//            if(count($models)){
+//                $status  = 1;
+//                $message = 'Data has been retrieved successfully';
+//            }else{
+//                $message = 'Data has not been found';
+//            }
+//            return response()->json(compact(['status','message','models']));
+//        }else{
+//            abort(404);
+//        }
+//    }
 
     public function getVehicleAttachments(Request $request){
         if(!Auth::user()->hasPermission('Vehicles Data Attachments','Read')){
