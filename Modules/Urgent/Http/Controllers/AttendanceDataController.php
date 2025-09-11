@@ -9,15 +9,14 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Storage;
-
 use function Symfony\Component\Filesystem\exists;
 use Yajra\DataTables\DataTables;
 
 use Modules\Urgent\Entities\Attendance;
-use App\Imports\AttendanceImport33;
+use Modules\Urgent\Exports\AttendanceExport33;
+use Modules\Urgent\Exports\PinSummaryExport33;
+use Modules\Urgent\Imports\AttendanceImport33;
 
-use App\Exports\AttendanceExport33;
-use App\Exports\PinSummaryExport33;
 use Carbon\Carbon;
 
 
@@ -105,13 +104,6 @@ class AttendanceDataController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-        /*
-        return view('urgent::attend.attendanceTable-view', [
-            'searchPin' => $request->query('pin', ''),
-            'totalOvertime' => $this->calculateTotalOvertime($request->query('pin')),
-            'pageTitle' => $pageTitle
-        ]);
-        */
         return view('urgent::attend.attendanceTable-view', [
             'searchPin' => $searchPin,
             'totalOvertime' => $this->calculateTotalOvertime($searchPin),
@@ -919,8 +911,6 @@ class AttendanceDataController extends Controller
 
     public function export(Request $request)
     {
-//        $pin = $request->query('pin', null);
-//        return Excel::download(new AttendanceExport33($pin), 'attendance.xlsx');
         $pin = $request->query('pin', null);
         $from = $request->query('from_date');
         $to = $request->query('to_date');
@@ -986,11 +976,6 @@ class AttendanceDataController extends Controller
         return view('urgent::attend.pinTable-summary', compact('pageTitle', 'searchPin', 'from', 'to'));
     }
 
-//    public function exportPinSummary(Request $request)
-//    {
-//        $pin = $request->query('pin', null);
-//        return Excel::download(new PinSummaryExport33($pin), 'pin_summary.xlsx');
-//    }
     public function exportPinSummary(Request $request)
     {
         $pin  = $request->query('pin');
